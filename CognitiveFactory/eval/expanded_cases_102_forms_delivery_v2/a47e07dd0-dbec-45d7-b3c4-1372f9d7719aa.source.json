@@ -1,0 +1,433 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+  "source_fingerprint": "ea3d4970de8f9f276eaeb91c9c5501addcb56c0a76bc6222875775e6d48be32f",
+  "package_fingerprint": "0d84d6797c02b401cd85a90794d85dcd3922bb125b96a5d61e91a9fdc14d42b1",
+  "document": {
+    "title": "广东省审计厅关于开展政府和国有企业投资基金运行管理情况专项审计调查的通知",
+    "sender": "市府办",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9a0894b450dfd0d69b7c12827f2fc1f4ef3995cbadd9f3447e4287ba88ab67e2",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 148354,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c5ffe79e70d6755b92cd24b11f431164ada44aedd64670ab5e76aa32dd494528",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/审计文书送达回证.pdf",
+      "name": "审计文书送达回证.pdf",
+      "format": "pdf",
+      "size_bytes": 191367,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "acb4b2993dbb0d2490dd2c078c5c3104f1b1e758105a9c35866227cfb6b5d3ae",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/广东省审计厅关于开展政府和国有企业投资基金运行管理情况专项审计调查的通知.pdf",
+      "name": "广东省审计厅关于开展政府和国有企业投资基金运行管理情况专项审计调查的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 463410,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "38271051398af6ec627abc4138150103892f056915fb9ccb850f4bdd61311260",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 56439,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "5e6215fabae661393b949e3412b11bbb0f68cf00402263a6440cc1c28bb3f504",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 99633,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "4eab9c177013957b8e31a2465fa013e45e2f0464ac8c017205399446d5019174",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/被审计单位承诺书.pdf",
+      "name": "被审计单位承诺书.pdf",
+      "format": "pdf",
+      "size_bytes": 29530,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "8c80839e2f27b40f93107020dafe4c14b90fc9000261b6c120ca85acc8591ceb",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/附件-粤审金调20267号.doc",
+      "name": "附件-粤审金调20267号.doc",
+      "format": "doc",
+      "size_bytes": 249856,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "2e3c43752ec3ed2d4bc681fbd231aa0178a70f1d6ccc5dbbe0fa32090c00876a",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/附件-送达回证（基金项目）.pdf",
+      "name": "附件-送达回证（基金项目）.pdf",
+      "format": "pdf",
+      "size_bytes": 189693,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 65350,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "5e6215fabae661393b949e3412b11bbb0f68cf00402263a6440cc1c28bb3f504",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/拟文/转办处理表.ofd",
+      "name": "转办处理表.ofd",
+      "format": "ofd",
+      "size_bytes": 99633,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "0132b10151192dade3ab43c8ad8067c9b6656ded3b1373feef4f9b1e7a438fc1",
+      "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6398,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "source-authority-cover:5e6215fabae661393b949e3412b11bbb0f68cf00402263a6440cc1c28bb3f504",
+      "path": "验证数据集/a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 0,
+      "source_role": "source_authority_cover",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "read_route_bearing_spans",
+      "purpose": "recover approved upstream instruction",
+      "read_mode": "directive_sentences_only",
+      "forward": true
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n— 1 —\n\u0000 \u0000 \u0000 \u0000 \u0000 \u0000\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n粤审金调〔2026〕7 号\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n广州、深圳、珠海、佛山、惠州、东莞、中山、江门、肇庆市人\n民政府，省委宣传部，省发展改革委、科技厅、工业和信息化厅、\n财政厅、农业农村厅、国资委、林业局，省属有关国有企业：\n根据《中华人民共和国审计法》第二十九条的规定，经省委\n审计委员会批准，省审计厅派出专项审计调查组，自 2026 年 7\n月起，对广州、深圳、珠海、佛山、惠州、东莞、中山、江门、\n肇庆市人民政府，省有关主管部门及国有企业，截至 2026 年 6\n月底仍存续和近 5 年退出的政府和国有企业投资基金运行管理\n情况开展专项审计调查，必要时将追溯到相关年度或者延伸调查\n有关单位。请予以配合，并提供有关资料（包括电子数据资料）\n\n## 第 2 页\n\n— 2 —\n和必要的工作条件。相关单位负责人应当对本单位提供资料的及\n时性、真实性和完整性负责，并作出书面承诺。\n本次专项审计调查由省审计厅统一组织，现场审计共分为 2\n个阶段（第一阶段 2026 年 7 月至 9 月、第二阶段 2026 年 11 月\n至 2027 年 1 月）。专项审计调查组组长由省审计厅党组成员、\n副厅长曾宏武同志担任，副组长由省审计厅二级巡视员刘显辉同\n志、金融债务审计处处长苏洪涛同志担任，省审计厅各参审处室\n和相关市审计局具体实施，赴广州、深圳、珠海、佛山、惠州、\n东莞、中山、江门、肇庆市和省有关主管部门及国有企业开展专\n项审计调查的具体时间、专项审计调查组成员名单，以及具体配\n合要求等另行通知。\n附件：1．需提供的资料清单（第一批）\n2．有关省属国有企业名单\n3．被审计单位承诺书\n4．审计“八不准”工作纪律\n5．广东省审计厅审计组工作情况反馈表\n广东省审计厅\n2026 年 7 月 10 日\n（联系人：李洁婷；联系电话：020-87078247，13660392125）\n\n## 第 3 页\n\n— 3 —\n附件 1\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n一、2023 年至 2026 年 6 月，仍存续和近 5 年退出的地方各\n级政府（含省级、市级、县级不同行政层级）及所属国有企业投\n资基金运行管理管理情况介绍。\n二、截至 2026 年 6 月底，仍存续和近 5 年退出的地方各级\n政府（含省级、市级、县级不同行政层级）及所属国有企业投资\n基金台账及所投资项目台账。\n三、截至 2026 年 6 月底，仍存续和近 5 年退出的地方各级\n政府（含省级、市级、县级不同行政层级）及相关部门和所属国\n有企业涉及的政府、国有企业投资基金的制度文件汇编（提供制\n度目录）。\n四、2023 年至 2026 年 6 月，省、市、县级政府国资等主管\n部门基金运营报告。\n五、截至 2026 年 6 月底，仍存续和近 5 年退出的地方各级\n政府（含省级、市级、县级不同行政层级）及所属国有企业设立\n或参与投资基金的基金设立审批文件、合伙协议或章程、资金缴\n纳证明、投资决策审批文件和投资协议等。\n六、2023 年至 2026 年 6 月，仍存续和近 5 年退出的地方各\n级政府（含省级、市级、县级不同行政层级）及所属国有企业设\n\n## 第 4 页\n\n— 4 —\n立或参与投资基金的国有企业财务报表（导出 JIO 格式文件，并\n提供软件安装包）和序时账。\n七、填报《政府投资基金审计调查表》（8 张表）、《国企\n投资基金审计调查表》（8 张表）、《涉及基金业务的国有企业\n基本情况表》（3 张表）（详见附表）。其中，《涉及基金业务\n的国有企业基本情况表》包含有关国有企业（含所有子公司）的\n银行账户明细、银行流水明细和企业架构表。对于省级政府和国\n有企业投资基金，由省级主管部门统筹填报有关表格；有关市县\n政府和国有企业投资基金，由各市政府统筹填报有关表格。\n请将上述资料电子版刻录光盘，于 2026 年 7 月 15 前，提交\n至省审计厅金融债务审计处联系人。可先按 2025 年 12 月 31 日\n作为基准日提供资料，后期须更新截至 2026 年 6 月底的相关数\n据。\n\n## 第 5 页\n\n— 5 —\n附件 2\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n序号 省属国有企业\n1 广东恒健投资控股有限公司\n2 广东省粤科金融集团有限公司\n3 广东省粤财投资控股有限公司\n4 广东省战略性新兴产业投资引导基金有限公司\n5 广东省铁路建设投资集团有限公司\n6 广东省交通集团有限公司\n7 广东省机场管理集团有限公司\n8 广东粤海控股集团有限公司\n9 广东省能源集团有限公司\n10 广东省环保集团有限公司\n11 广东省广新控股集团有限公司\n12 广东广物控股集团有限公司\n13 广东广播电视台（事业单位）\n14 广东省广播电视网络股份有限公司\n15 珠江电影集团有限公司\n16 广东省出版集团有限公司\n17 南方财经全媒体集团股份有限公司\n18 羊城晚报报业集团有限公司\n19 南方报业传媒集团有限公司\n注：相关省属企（事）业单位包括但不限于以上单位。\n\n## 第 6 页\n\n— 6 —\n附件 3\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n根据《中华人民共和国审计法》第三十四条和《中华人民共\n和国审计法实施条例》第二十八条的规定，在审计期间，我单位\n愿意给予积极配合，按照审计组的要求，及时提供审计所需财务、\n会计资料以及与财政收支、财务收支有关的业务、管理等资料，\n包括电子数据和有关文档，并保证提供资料的及时性、真实性和\n完整性。\n单位负责人（签字）：\n单位（盖章）：\n年 月 日\n\n## 第 7 页\n\n— 7 —\n附件 4\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n一、不准由被审计单位和个人报销或补贴住宿、餐费、交通、\n通信、医疗等费用。\n二、不准接受被审计单位和个人赠送的礼品礼金，或未经批\n准通过授课等方式获取报酬。\n三、不准参加被审计单位和个人安排的宴请、旅游、娱乐等\n活动。\n四、不准利用审计工作知悉的国家秘密、商业秘密和内部信\n息谋取利益。\n五、不准利用审计职权干预被审计单位依法管理的资金、资\n产、资源的审批或分配使用。\n六、不准向被审计单位推销商品或介绍业务。\n七、不准接受被审计单位和个人的请托干预审计工作。\n八、不准向被审计单位和个人提出任何与审计工作无关的要\n求。\n对于违反上述纪律者，视情节轻重作出处理；对负有领导责\n任的，予以追究。\n举报电话：020-83170179（省纪委监委驻省财政厅纪检监察\n组）、020-87078308（省审计厅机关纪委）\n\n## 第 8 页\n\n— 8 —\n附件 5\n\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\n被审计单位（盖章） 年 月 日\n审计项目 政府和国有企业投资基金运行管理情况专项审计调查\n省审计厅\n派出单位 审计时间\n审计组组长 廉政监察员\n审计组成员\n劳动纪律\n廉政纪律\n工作效能（履行审\n计职能等情况）\n填表说明：审计结束后，请被审计单位将反馈表据实填写，并直接邮至广东省审\n计厅机关党委办公室。\n地址：广州市天河区黄埔大道西 361 号，邮政编码：510630，电话：020-87078308\n\n## 第 10 页\n\n抄送：省委金融办。\n厅内分送：厅领导、厅二级巡视员，办公室、综合处、金融处（2）。\n广东省审计厅办公室 2026 年 7 月 10 日印发",
+    "primary_text_sha256": "575fef320328f53f03fb11152f96d9f50c0e03d88443329159123c28b47d6702",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/广东省审计厅关于开展政府和国有企业投资基金运行管理情况专项审计调查的通知.pdf",
+      "text_source_path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/广东省审计厅关于开展政府和国有企业投资基金运行管理情况专项审计调查的通知.pdf",
+      "text_source_sha256": "acb4b2993dbb0d2490dd2c078c5c3104f1b1e758105a9c35866227cfb6b5d3ae",
+      "primary_text_chars": 3037,
+      "selected_text_chars": 3037
+    },
+    "authority_covers": [
+      {
+        "file_id": "source-authority-cover:5e6215fabae661393b949e3412b11bbb0f68cf00402263a6440cc1c28bb3f504",
+        "sha256": "5e6215fabae661393b949e3412b11bbb0f68cf00402263a6440cc1c28bb3f504",
+        "path": "验证数据集/a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/版式文件.ofd",
+        "source_role": "source_authority_cover",
+        "directive_sentences": [
+          "省审计厅通知：自2026年7月起，该厅派出专项审计调查组，对珠三角九市政府、省有关主管部门及国有企业，截至2026年6月底仍存续和近5年退出的政府和国有企业投资基金运行管理情况，开展专项审计调查",
+          "省审计厅要求各单位予以配合，提供有关资料和必要的工作条件",
+          "拟办意见：一、建议请市财政局牵头，会同市委金融办、市国资委、市发改委（含：市药械办）、市科创局、市工信局（含：市汽车办、市AI办）、市交通局、市文广旅体局、市海洋局、前海管理局等相关单位及各区政府（大鹏管委会、深汕管委会），加强与省审计厅汇报沟通，按照通知要求梳理提供相关资料，配合开展专项审计调查，过程中涉及重大事项，按程序及时报告市政府"
+        ],
+        "directive_text_sha256": "122331c437d70d92017b5ddb457521f5243da0c27f33849096fa9b0f9b870af9",
+        "provenance": {
+          "origin": "raw_bundle_original_directory",
+          "answer_side": false,
+          "selection_reason": "approved upstream routing instruction"
+        }
+      }
+    ],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "相关单位负责人应当对本单位提供资料的及\n时性、真实性和完整性负责，并作出书面承诺。",
+        "start": 413,
+        "end": 454,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各市政府统筹填报有关表格。",
+        "start": 1619,
+        "end": 1632,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E09"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请被审计单位将反馈表据实填写，并直接邮至广东省审\n计厅机关党委办公室。",
+        "start": 2871,
+        "end": 2906,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-06",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "4eab9c177013957b8e31a2465fa013e45e2f0464ac8c017205399446d5019174",
+        "path": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa/原文/被审计单位承诺书.pdf",
+        "purpose": "routing_evidence_probe",
+        "parser": "route-bearing-text/pdf+sections/1.0",
+        "source_format": ".pdf",
+        "sections_discovered": 0,
+        "allowed_for_model": false,
+        "review_reason": "未发现明确责任单位组或规范性主体-动作条款；不得将全文作为路由证据"
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 1,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 1,
+    "source_authority_directive_count": 3
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-cf2134d787c0bc7d2b11",
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "role": "lead",
+      "unit": "区财政局（国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局（国资局）林俊驹同志具体负责，会同区金融服务中心、区发改局、区科工信局等相关单位，配合做好专项审计调查各项工作，重大事项按程序及时报告区政府",
+      "locator": "chars:510-599",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0777ef78491769b308d4",
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "role": "co",
+      "unit": "区金融服务中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局（国资局）林俊驹同志具体负责，会同区金融服务中心、区发改局、区科工信局等相关单位，配合做好专项审计调查各项工作，重大事项按程序及时报告区政府",
+      "locator": "chars:510-599",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-572159e24ba6f827a463",
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局（国资局）林俊驹同志具体负责，会同区金融服务中心、区发改局、区科工信局等相关单位，配合做好专项审计调查各项工作，重大事项按程序及时报告区政府",
+      "locator": "chars:510-599",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-96db022c62d1c60a9d83",
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76fc381f602f3e8f9374ad7cc9db9ff6ada1470d576321fab556986b436ee419",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局（国资局）林俊驹同志具体负责，会同区金融服务中心、区发改局、区科工信局等相关单位，配合做好专项审计调查各项工作，重大事项按程序及时报告区政府",
+      "locator": "chars:510-599",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

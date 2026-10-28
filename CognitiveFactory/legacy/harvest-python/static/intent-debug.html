@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>意图识别调试 - Dintal Harvest</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; padding: 32px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { font-size: 1.5em; color: #fff; margin-bottom: 8px; }
+        .subtitle { color: #888; font-size: 13px; margin-bottom: 24px; }
+        .input-row { display: flex; gap: 8px; margin-bottom: 24px; }
+        input { flex: 1; padding: 14px 18px; background: #16213e; border: 1px solid #333; border-radius: 8px; font-size: 15px; color: #fff; }
+        input:focus { outline: none; border-color: #4a90d9; }
+        button { padding: 14px 28px; background: #4a90d9; color: #fff; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: 500; }
+        button:hover { background: #5ba0e9; }
+        .pipeline { display: flex; gap: 16px; margin-bottom: 24px; align-items: stretch; }
+        .layer { flex: 1; background: #16213e; border-radius: 12px; padding: 16px; border: 1px solid #2a2a4a; position: relative; transition: border-color 0.3s; }
+        .layer.active { border-color: #4a90d9; box-shadow: 0 0 12px rgba(74,144,217,0.2); }
+        .layer.hit { border-color: #4caf50; box-shadow: 0 0 12px rgba(76,175,80,0.3); }
+        .layer.miss { border-color: #555; opacity: 0.6; }
+        .layer-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .layer-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+        .l1 .layer-badge { background: #2196f3; }
+        .l2 .layer-badge { background: #ff9800; }
+        .l3 .layer-badge { background: #9c27b0; }
+        .layer-title { font-size: 14px; font-weight: 600; }
+        .layer-desc { font-size: 11px; color: #888; }
+        .layer-time { position: absolute; top: 12px; right: 12px; font-size: 11px; color: #666; }
+        .layer-content { font-size: 12px; line-height: 1.8; }
+        .match-item { background: #1a2744; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; }
+        .match-label { color: #888; font-size: 11px; }
+        .match-value { color: #4caf50; font-weight: 500; }
+        .match-score { color: #ff9800; font-size: 11px; margin-left: 8px; }
+        .arrow { display: flex; align-items: center; justify-content: center; color: #555; font-size: 20px; }
+        .intent-result { background: #16213e; border-radius: 12px; padding: 20px; border: 1px solid #2a2a4a; }
+        .intent-result h3 { font-size: 14px; margin-bottom: 12px; color: #4a90d9; }
+        .intent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .intent-field { background: #1a2744; border-radius: 8px; padding: 12px; }
+        .intent-field-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+        .intent-field-value { font-size: 14px; color: #fff; word-break: break-all; }
+        .trace-section { margin-top: 20px; }
+        .trace-section h3 { font-size: 14px; margin-bottom: 8px; color: #888; }
+        .trace-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .trace-tag { background: #1a2744; border: 1px solid #333; border-radius: 4px; padding: 4px 8px; font-size: 11px; font-family: monospace; }
+        .trace-tag.l1 { border-color: #2196f3; color: #64b5f6; }
+        .trace-tag.l2 { border-color: #ff9800; color: #ffb74d; }
+        .trace-tag.l3 { border-color: #9c27b0; color: #ce93d8; }
+        .trace-tag.cache { border-color: #4caf50; color: #81c784; }
+        .examples { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+        .example-btn { background: #1a2744; border: 1px solid #333; border-radius: 6px; padding: 6px 12px; font-size: 12px; color: #aaa; cursor: pointer; }
+        .example-btn:hover { border-color: #4a90d9; color: #fff; }
+        .confidence-bar { height: 4px; background: #333; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+        .confidence-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>意图识别调试面板</h1>
+        <p class="subtitle">三层路由可视化：L1 规则匹配 → L2 语义向量 → L3 LLM 兜底</p>
+
+        <div class="input-row">
+            <input id="q" placeholder="输入自然语言查询..." autofocus />
+            <button onclick="analyze()">分析</button>
+        </div>
+        <div class="examples">
+            <span class="example-btn" onclick="tryExample(this)">比亚迪汉多少钱</span>
+            <span class="example-btn" onclick="tryExample(this)">20万以内有哪些车型</span>
+            <span class="example-btn" onclick="tryExample(this)">帮我看看张三投了哪些萝卜坑</span>
+            <span class="example-btn" onclick="tryExample(this)">这辆车的保养周期是多久</span>
+            <span class="example-btn" onclick="tryExample(this)">车型配置对比</span>
+            <span class="example-btn" onclick="tryExample(this)">比亚迪汉属于哪个品牌</span>
+            <span class="example-btn" onclick="tryExample(this)">这款车有没有被召回过</span>
+            <span class="example-btn" onclick="tryExample(this)">谁是张三的上级</span>
+            <span class="example-btn" onclick="tryExample(this)">Model 3的竞品有哪些</span>
+        </div>
+
+        <div class="pipeline" id="pipeline" style="margin-top: 24px;">
+            <div class="layer l1" id="layer-l1">
+                <div class="layer-header">
+                    <div class="layer-badge">L1</div>
+                    <div>
+                        <div class="layer-title">规则匹配</div>
+                        <div class="layer-desc">Trie + 关键词 + 正则</div>
+                    </div>
+                </div>
+                <div class="layer-time" id="l1-time"></div>
+                <div class="layer-content" id="l1-content">等待输入...</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="layer l2" id="layer-l2">
+                <div class="layer-header">
+                    <div class="layer-badge">L2</div>
+                    <div>
+                        <div class="layer-title">语义匹配</div>
+                        <div class="layer-desc">预计算向量 cosine</div>
+                    </div>
+                </div>
+                <div class="layer-time" id="l2-time"></div>
+                <div class="layer-content" id="l2-content">等待 L1...</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="layer l3" id="layer-l3">
+                <div class="layer-header">
+                    <div class="layer-badge">L3</div>
+                    <div>
+                        <div class="layer-title">LLM 推理</div>
+                        <div class="layer-desc">结构化 Prompt</div>
+                    </div>
+                </div>
+                <div class="layer-time" id="l3-time"></div>
+                <div class="layer-content" id="l3-content">等待 L2...</div>
+            </div>
+        </div>
+
+        <div class="intent-result" id="intent-result">
+            <h3>最终 Intent</h3>
+            <div class="intent-grid" id="intent-grid">
+                <div class="intent-field"><div class="intent-field-label">状态</div><div class="intent-field-value">等待查询...</div></div>
+            </div>
+            <div class="confidence-bar"><div class="confidence-fill" id="confidence-fill" style="width:0; background:#666;"></div></div>
+            <div class="trace-section">
+                <h3>执行路径</h3>
+                <div class="trace-list" id="trace-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('q');
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') analyze(); });
+
+        function tryExample(el) {
+            input.value = el.textContent;
+            analyze();
+        }
+
+        async function analyze() {
+            const q = input.value.trim();
+            if (!q) return;
+
+            resetLayers();
+
+            try {
+                const resp = await fetch('/intent/debug', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: q }),
+                });
+                const data = await resp.json();
+                renderResult(data);
+            } catch (e) {
+                // 如果后端不可用，用模拟数据演示 UI
+                renderResult(simulateResult(q));
+            }
+        }
+
+        function resetLayers() {
+            ['l1','l2','l3'].forEach(id => {
+                const el = document.getElementById('layer-' + id);
+                el.classList.remove('active','hit','miss');
+                document.getElementById(id + '-content').innerHTML = '处理中...';
+                document.getElementById(id + '-time').textContent = '';
+            });
+        }
+
+        function renderResult(data) {
+            // L1
+            const l1 = document.getElementById('layer-l1');
+            const l1c = document.getElementById('l1-content');
+            document.getElementById('l1-time').textContent = data.l1_ms ? data.l1_ms + 'ms' : '<1ms';
+            if (data.l1 && (data.l1.entities.length > 0 || data.l1.operation)) {
+                l1.classList.add(data.resolved_by === 'rule' ? 'hit' : 'active');
+                l1c.innerHTML = renderMatches(data.l1);
+            } else {
+                l1.classList.add('miss');
+                l1c.innerHTML = '<span style="color:#666">未命中</span>';
+            }
+
+            // L2
+            const l2 = document.getElementById('layer-l2');
+            const l2c = document.getElementById('l2-content');
+            document.getElementById('l2-time').textContent = data.l2_ms ? data.l2_ms + 'ms' : '';
+            if (data.l2 && (data.l2.entities.length > 0 || data.l2.properties.length > 0)) {
+                l2.classList.add(data.resolved_by === 'embedding' ? 'hit' : 'active');
+                l2c.innerHTML = renderMatches(data.l2);
+            } else if (data.resolved_by === 'rule') {
+                l2.classList.add('miss');
+                l2c.innerHTML = '<span style="color:#666">跳过（L1 已完成）</span>';
+            } else {
+                l2.classList.add('miss');
+                l2c.innerHTML = '<span style="color:#666">未命中</span>';
+            }
+
+            // L3
+            const l3 = document.getElementById('layer-l3');
+            const l3c = document.getElementById('l3-content');
+            document.getElementById('l3-time').textContent = data.l3_ms ? data.l3_ms + 'ms' : '';
+            if (data.resolved_by === 'llm') {
+                l3.classList.add('hit');
+                l3c.innerHTML = renderMatches(data.intent);
+            } else if (data.resolved_by === 'rule' || data.resolved_by === 'embedding') {
+                l3.classList.add('miss');
+                l3c.innerHTML = '<span style="color:#666">跳过（已完成）</span>';
+            } else {
+                l3.classList.add('miss');
+                l3c.innerHTML = '<span style="color:#666">未调用</span>';
+            }
+
+            // Intent result
+            renderIntent(data.intent);
+            renderTrace(data.intent.trace || []);
+        }
+
+        function renderMatches(layer) {
+            let html = '';
+            if (layer.entities && layer.entities.length > 0) {
+                layer.entities.forEach(e => {
+                    html += `<div class="match-item"><span class="match-label">实体</span> <span class="match-value">${e.type}</span>${e.confidence ? `<span class="match-score">${(e.confidence*100).toFixed(0)}%</span>` : ''}</div>`;
+                });
+            }
+            if (layer.operation) {
+                html += `<div class="match-item"><span class="match-label">操作</span> <span class="match-value">${layer.operation}</span></div>`;
+            }
+            if (layer.properties && layer.properties.length > 0) {
+                html += `<div class="match-item"><span class="match-label">属性</span> <span class="match-value">${layer.properties.join(', ')}</span></div>`;
+            }
+            if (layer.relation) {
+                html += `<div class="match-item"><span class="match-label">关系</span> <span class="match-value">${layer.relation}</span></div>`;
+            }
+            if (layer.constraints && Object.keys(layer.constraints).length > 0) {
+                html += `<div class="match-item"><span class="match-label">约束</span> <span class="match-value">${JSON.stringify(layer.constraints)}</span></div>`;
+            }
+            return html || '<span style="color:#666">无匹配</span>';
+        }
+
+        function renderIntent(intent) {
+            const grid = document.getElementById('intent-grid');
+            const fields = [
+                { label: '实体', value: intent.entities?.map(e => e.type).join(', ') || '—' },
+                { label: '操作', value: intent.operation || '—' },
+                { label: '属性', value: intent.properties?.join(', ') || '—' },
+                { label: '关系', value: intent.relation || '—' },
+                { label: '约束', value: intent.constraints ? JSON.stringify(intent.constraints) : '—' },
+                { label: '解析层', value: intent.resolved_by || '—' },
+                { label: '置信度', value: intent.confidence ? (intent.confidence * 100).toFixed(0) + '%' : '—' },
+            ];
+            grid.innerHTML = fields.map(f => `<div class="intent-field"><div class="intent-field-label">${f.label}</div><div class="intent-field-value">${f.value}</div></div>`).join('');
+
+            const fill = document.getElementById('confidence-fill');
+            const conf = intent.confidence || 0;
+            fill.style.width = (conf * 100) + '%';
+            fill.style.background = conf >= 0.7 ? '#4caf50' : conf >= 0.4 ? '#ff9800' : '#f44336';
+        }
+
+        function renderTrace(trace) {
+            const list = document.getElementById('trace-list');
+            list.innerHTML = trace.map(t => {
+                let cls = '';
+                if (t.startsWith('L1') || t.startsWith('op:') || t.startsWith('entity:') || t.startsWith('prop:') || t.startsWith('instance:') || t.startsWith('constraint:') || t.startsWith('cap:')) cls = 'l1';
+                else if (t.startsWith('L2')) cls = 'l2';
+                else if (t.startsWith('L3')) cls = 'l3';
+                else if (t.startsWith('cache')) cls = 'cache';
+                return `<span class="trace-tag ${cls}">${t}</span>`;
+            }).join('');
+        }
+
+        // 模拟数据（后端不可用时演示 UI）
+        function simulateResult(query) {
+            if (query.includes('属于') || query.includes('哪个品牌')) {
+                return {
+                    resolved_by: 'rule', l1_ms: 0.3,
+                    l1: { entities:[{type:'VehicleTrim', confidence:0.9}], operation:'traverse', properties:[], relation:'belongs_to', constraints:{} },
+                    l2: { entities:[], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'traverse', properties:[], relation:'belongs_to', constraints:{}, confidence:0.8, resolved_by:'rule', trace:['L1:rule_match','entity:比亚迪汉→VehicleTrim','op:关系→traverse','rel:属于→belongs_to'] }
+                };
+            }
+            if (query.includes('召回')) {
+                return {
+                    resolved_by: 'embedding', l1_ms: 0.2, l2_ms: 11,
+                    l1: { entities:[{type:'VehicleTrim', confidence:0.9}], operation:'traverse', properties:[], constraints:{} },
+                    l2: { entities:[{type:'VehicleTrim',confidence:0.9}], properties:[], relation:'has_recall', constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'traverse', properties:[], relation:'has_recall', constraints:{}, confidence:0.8, resolved_by:'embedding', trace:['L1:rule_match','entity:车→VehicleTrim','L2:rel:has_recall'] }
+                };
+            }
+            if (query.includes('上级') || query.includes('汇报')) {
+                return {
+                    resolved_by: 'embedding', l1_ms: 0.2, l2_ms: 14,
+                    l1: { entities:[], operation:'lookup', properties:[], constraints:{person_name:'张三'} },
+                    l2: { entities:[{type:'Employee',confidence:0.87}], properties:[], relation:'reports_to', constraints:{} },
+                    intent: { entities:[{type:'Employee',confidence:0.87}], operation:'lookup', properties:[], relation:'reports_to', constraints:{person_name:'张三'}, confidence:0.8, resolved_by:'embedding', trace:['L1:rule_match','op:谁是→lookup','L2:entity:Employee','L2:rel:reports_to'] }
+                };
+            }
+            if (query.includes('竞品') || query.includes('竞争')) {
+                return {
+                    resolved_by: 'rule', l1_ms: 0.3,
+                    l1: { entities:[{type:'VehicleTrim', confidence:0.9}], operation:'traverse', properties:[], relation:'competes_with', constraints:{} },
+                    l2: { entities:[], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'traverse', properties:[], relation:'competes_with', constraints:{}, confidence:0.8, resolved_by:'rule', trace:['L1:rule_match','entity:Model 3→VehicleTrim','op:竞品→traverse','rel:竞品→competes_with'] }
+                };
+            }
+            if (query.includes('多少钱') || query.includes('价格')) {
+                return {
+                    resolved_by: 'rule', l1_ms: 0.3,
+                    l1: { entities: [{type:'VehicleTrim', confidence:0.9}], operation:'lookup', properties:['guide_price'], constraints:{} },
+                    l2: { entities:[], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'lookup', properties:['guide_price'], relation:'', constraints:{}, confidence:0.8, resolved_by:'rule', trace:['L1:rule_match','op:多少钱→lookup','entity:车型配置→VehicleTrim','prop:指导价'] }
+                };
+            }
+            if (query.includes('萝卜坑')) {
+                return {
+                    resolved_by: 'embedding', l1_ms: 0.2, l2_ms: 12,
+                    l1: { entities:[], operation:'list', properties:[], constraints:{candidate_name:'张三'} },
+                    l2: { entities:[{type:'JobRequirement',confidence:0.91}], operation:'list', properties:['salary_range'], relation:'application', constraints:{} },
+                    intent: { entities:[{type:'JobRequirement',confidence:0.91}], operation:'list', properties:['salary_range'], relation:'application', constraints:{candidate_name:'张三'}, confidence:0.9, resolved_by:'embedding', trace:['L1:rule_match','op:哪些→list','L2:entity:JobRequirement','L2:prop:salary_range','L2:rel:application'] }
+                };
+            }
+            if (query.includes('保养')) {
+                return {
+                    resolved_by: 'llm', l1_ms: 0.1, l2_ms: 15, l3_ms: 1200,
+                    l1: { entities:[], operation:'', properties:[], constraints:{} },
+                    l2: { entities:[], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.75}], operation:'lookup', properties:['maintenance_interval'], relation:'', constraints:{}, confidence:0.75, resolved_by:'llm', trace:['L1:miss','L2:miss','L3:llm_resolve','model:gpt-4o'] }
+                };
+            }
+            if (query.includes('对比')) {
+                return {
+                    resolved_by: 'rule', l1_ms: 0.2,
+                    l1: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'compare', properties:[], constraints:{} },
+                    l2: { entities:[], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.9}], operation:'compare', properties:[], relation:'', constraints:{}, confidence:0.8, resolved_by:'rule', trace:['L1:rule_match','op:对比→compare','entity:车型配置→VehicleTrim'] }
+                };
+            }
+            if (query.includes('万以内') || query.includes('万以下')) {
+                return {
+                    resolved_by: 'rule', l1_ms: 0.4,
+                    l1: { entities:[], operation:'list', properties:[], constraints:{budget:'20万以内'} },
+                    l2: { entities:[{type:'VehicleTrim',confidence:0.88}], properties:[], constraints:{} },
+                    intent: { entities:[{type:'VehicleTrim',confidence:0.88}], operation:'list', properties:[], relation:'', constraints:{budget:'20万以内'}, confidence:0.8, resolved_by:'embedding', trace:['L1:rule_match','op:有哪些→list','constraint:20万以内','L2:entity:VehicleTrim'] },
+                    resolved_by: 'embedding', l1_ms: 0.4, l2_ms: 8
+                };
+            }
+            return {
+                resolved_by: '', l1_ms: 0.1,
+                l1: { entities:[], operation:'', properties:[], constraints:{} },
+                l2: { entities:[], properties:[], constraints:{} },
+                intent: { entities:[], operation:'', properties:[], relation:'', constraints:{}, confidence:0, resolved_by:'', trace:['L1:miss','L2:miss','L3:miss'] }
+            };
+        }
+    </script>
+</body>
+</html>

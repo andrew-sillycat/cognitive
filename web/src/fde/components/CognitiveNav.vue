@@ -14,10 +14,10 @@
           <router-link
             class="nav-domain-link"
             :class="{ active: isCenterActive(item), 'has-children': item.children?.length }"
-            :to="item.to"
+            :to="scoped(item.to)"
             :title="item.description"
             :aria-current="isCenterActive(item) ? 'page' : undefined">
-            <span class="nav-domain-icon" aria-hidden="true">{{ item.icon }}</span>
+            <span class="nav-domain-icon" aria-hidden="true"><svg v-if="item.key === 'ontology'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="2" y="16" width="6" height="5" rx="1.5"/><rect x="16" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/></svg><svg v-else-if="item.key === 'orchestration'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6"/></svg><template v-else>{{ item.icon }}</template></span>
             <span class="nav-domain-text">
               <span class="nav-domain-label">{{ item.label }}</span>
             </span>
@@ -32,14 +32,16 @@
             {{ isCenterExpanded(item) ? '⌃' : '⌄' }}
           </button>
           <div v-if="isCenterExpanded(item) && item.children?.length" class="nav-subnav">
-            <router-link
-              v-for="child in item.children"
-              :key="child.key"
-              class="nav-subnav-link"
-              :class="{ active: isSubnavActive(child) }"
-              :to="child.to">
-              {{ child.label }}
-            </router-link>
+            <template v-for="child in item.children" :key="child.key">
+              <span v-if="child.section" class="nav-subnav-label">{{ child.section }}</span>
+              <router-link
+                class="nav-subnav-link"
+                :class="{ active: isSubnavActive(child) }"
+                :aria-current="isSubnavActive(child) ? 'page' : undefined"
+                :to="scoped(child.to)">
+                {{ child.label }}
+              </router-link>
+            </template>
           </div>
         </article>
       </div>
@@ -49,7 +51,7 @@
         <router-link
           class="nav-domain-link"
           :class="{ active: isCenterActive(systemItem) }"
-          :to="systemItem.to"
+          :to="scoped(systemItem.to)"
           :title="systemItem.description"
           :aria-current="isCenterActive(systemItem) ? 'page' : undefined">
           <span class="nav-domain-icon" aria-hidden="true">{{ systemItem.icon }}</span>
@@ -62,12 +64,13 @@
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, type RouteLocationRaw } from 'vue-router'
 
 interface NavigationSubitem {
   key: string
   label: string
+  section?: string
   to: RouteLocationRaw
   routeNames: string[]
   // 同一路由的分段深链(如资源目录的 type 参数);空字符串表示该参数必须不存在。
@@ -96,7 +99,12 @@ defineProps<{
 }>()
 
 const route = useRoute()
-const expandedCenters = ref<Record<string, boolean>>({})
+function scoped(to: RouteLocationRaw): RouteLocationRaw {
+ if (typeof to === 'string') return to
+ const context = Object.fromEntries(['scope','workspace_id','group','ux_mode'].filter(key=>route.query[key]).map(key=>[key,route.query[key]]))
+ return {...to, query: {...context,...('query' in to?to.query:{})}}
+}
+const expandedCenter = ref<string | null>(null)
 
 const navigationGroups = computed<NavigationGroup[]>(() => [
   {
@@ -130,19 +138,42 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
     ]
   },
   {
+    key: 'build', label: '构建资产', tone: 'asset',
+    items: [
+      {
+        key: 'ontology', icon: '◎', label: '本体建模',
+        description: '定义术语、值类型、对象、关系、规则、函数与行动。',
+        to: { name: 'CognitiveBusinessMap', query: { page: 'entities' } },
+        routeNames: ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'],
+        children: [
+          { key: 'definitions', label: '建模总览', to: { name: 'CognitiveOntologyDefinitionLibrary' }, routeNames: ['CognitiveOntologyDefinitionLibrary'] },
+          { key: 'glossary', label: 'Terminology', section: '结构与语义', to: { name: 'CognitiveGlossary' }, routeNames: ['CognitiveGlossary'] },
+          { key: 'values', label: 'Value Types', to: { name: 'CognitiveDataStandards' }, routeNames: ['CognitiveDataStandards'] },
+          { key: 'object-types', label: 'Object Types', to: { name: 'CognitiveBusinessMap', query: { page: 'entities' } }, routeNames: ['CognitiveBusinessMap', 'CognitiveCreateEntity', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'], query: { page: 'entities' } },
+          { key: 'links', label: 'Link Types', to: { name: 'CognitiveBusinessMap', query: { page: 'relations' } }, routeNames: ['CognitiveBusinessMap', 'CognitiveCreateRelation'], query: { page: 'relations' } },
+          { key: 'logic', label: 'Logic', section: '规则与行为', to: { name: 'CognitiveBusinessMap', query: { page: 'logic' } }, routeNames: ['CognitiveBusinessMap'], query: { page: 'logic' } },
+          { key: 'actions', label: 'Action Types', to: { name: 'CognitiveBusinessMap', query: { page: 'actions' } }, routeNames: ['CognitiveBusinessMap'], query: { page: 'actions' } },
+        ]
+      },
+      {
+        key: 'orchestration', icon: '⇄', label: 'AI 编排',
+        description: '以 Harness 组织 Agent 目标、本体工具与人工介入。',
+        to: { name: 'CognitiveAiOrchestration' },
+        routeNames: ['CognitiveAiOrchestration']
+      }
+    ]
+  },
+  {
     key: 'assets',
     label: '企业资产',
     tone: 'asset',
     items: [
       {
-        key: 'ontology', icon: '◎', label: '企业本体',
-        description: '领域、术语、定义库、对象与事实图谱。',
-        to: { name: 'CognitiveBusinessMap' },
-        routeNames: ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail', 'CognitiveFileAssetProcessing', 'CognitiveRuleCenter', 'CognitiveExperienceCenter'],
+        key: 'knowledge', icon: '▤', label: '资产浏览与来源',
+        description: '浏览对象实例、事实图谱与来源。',
+        to: { name: 'CognitiveObjectExplorer' },
+        routeNames: ['CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveFileAssetProcessing', 'CognitiveRuleCenter', 'CognitiveExperienceCenter'],
         children: [
-          { key: 'map', label: '语义地图', to: { name: 'CognitiveBusinessMap' }, routeNames: ['CognitiveBusinessMap'] },
-          { key: 'definitions', label: '定义库', to: { name: 'CognitiveOntologyDefinitionLibrary' }, routeNames: ['CognitiveOntologyDefinitionLibrary'] },
-          { key: 'glossary', label: '术语', to: { name: 'CognitiveGlossary' }, routeNames: ['CognitiveGlossary'] },
           { key: 'objects', label: '对象浏览', to: { name: 'CognitiveObjectExplorer' }, routeNames: ['CognitiveObjectExplorer'] },
           { key: 'facts', label: '事实图谱', to: { name: 'CognitiveInstanceGraph' }, routeNames: ['CognitiveInstanceGraph'] },
           { key: 'lineage', label: '语义溯源', to: { name: 'CognitiveLineage' }, routeNames: ['CognitiveLineage'] }
@@ -201,22 +232,25 @@ const activeCenterKey = computed(() => {
   return ''
 })
 
+watch(activeCenterKey, () => { expandedCenter.value = null })
+
 function isCenterActive(item: NavigationCenter): boolean {
   return item.key === activeCenterKey.value
 }
 
 function isCenterExpanded(item: NavigationCenter): boolean {
   if (!item.children?.length) return false
-  return expandedCenters.value[item.key] ?? isCenterActive(item)
+  return (expandedCenter.value ?? activeCenterKey.value) === item.key
 }
 
 function toggleCenter(key: string): void {
-  expandedCenters.value[key] = !(expandedCenters.value[key] ?? activeCenterKey.value === key)
+  expandedCenter.value = (expandedCenter.value ?? activeCenterKey.value) === key ? '' : key
 }
 
 function isSubnavActive(child: NavigationSubitem): boolean {
   if (!child.routeNames.includes(String(route.name || ''))) return false
   if (!child.query) return true
+  if (route.name !== 'CognitiveBusinessMap' && ['object-types', 'links'].includes(child.key)) return true
   return Object.entries(child.query).every(([key, value]) => {
     const current = route.query[key]
     if (value === '') return current === undefined || current === ''
@@ -429,25 +463,36 @@ function isSubnavActive(child: NavigationSubitem): boolean {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  margin: 0 5px 4px 30px;
-  padding: 3px 0 2px 8px;
-  border-left: 1px solid #e2d8ce;
+  margin: 6px 0 4px 26px;
+  padding: 0;
+  border: 0;
 }
 
+.nav-subnav-label { display: flex; align-items: center; gap: 7px; margin: 5px 0; padding: 0 8px; color: #8794a8; font-size: 9px; font-weight: 400; line-height: 1.5; letter-spacing: .08em; white-space: nowrap; }
+.nav-subnav-label::before, .nav-subnav-label::after { content: ''; height: 1px; background: #dbe5f1; }
+.nav-subnav-label::before { flex: 0 0 10px; }
+.nav-subnav-label::after { flex: 1; }
+
 .nav-subnav-link {
-  padding: 5px 6px;
-  border-radius: 4px;
-  color: #8b8279;
-  font-size: 11px;
-  font-weight: 500;
+  position: relative;
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 5px 12px;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
   text-decoration: none;
 }
 
 .nav-subnav-link:hover,
 .nav-subnav-link.active {
-  background: #f4eee8;
+  background: #eff5ff;
   color: #2563EB;
 }
+
+.nav-subnav-link.active::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 0 2px 2px 0; background: #2563eb; }
 
 .nav-domain-text {
   min-width: 0;

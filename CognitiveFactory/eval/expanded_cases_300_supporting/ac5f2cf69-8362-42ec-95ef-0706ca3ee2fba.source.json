@@ -1,0 +1,139 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ac5f2cf69-8362-42ec-95ef-0706ca3ee2fba",
+  "source_fingerprint": "dfa7b8efc3bf4da5a19783b17011af6d0471b59a597c1573c5f15f6fd8112218",
+  "package_fingerprint": "4adf6c0aaf98ab499cf045a44995e98e79de07d538c1edbadddb67c77871ec55",
+  "document": {
+    "title": "市政府七届211次常务会议纪要",
+    "sender": "市政府七届211次常务会议纪要",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0e79a67037d49bb2e34c2da4e6b8e215ecc4a482ea37b8f9d7043afcb71eec4f",
+      "path": "验证数据集-300-md/ac5f2cf69-8362-42ec-95ef-0706ca3ee2fba_市政府七届211次常务会议纪要/市政府七届211次常务会议纪要.docx.md",
+      "name": "市政府七届211次常务会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 7129,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "210800148d20906de75c95ed416b5999643ef80d07ba04818bcbae8b069a4562",
+      "path": "验证数据集-300-md/ac5f2cf69-8362-42ec-95ef-0706ca3ee2fba_市政府七届211次常务会议纪要/市政府七届211次常务会议纪要.ofd.md",
+      "name": "市政府七届211次常务会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 7290,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市政府七届211次常务会议纪要.docx.md\n\n（七届211次）\n\n深圳市人民政府办公厅                2026年5月22日\n\n2026年5月18日上午，市长覃伟中主持召开市政府七届211次常务会议，审议市教育局《深圳市“十五五”时期公办高中学位建设方案（送审稿）》，市水务局《关于布吉水质净化厂一期资产划转推进水务REITs首发有关事宜的请示》。纪要如下：\n\n一、会议审议并原则通过了《深圳市“十五五”时期公办高中学位建设方案（送审稿）》\n\n会议指出，制定我市“十五五”时期公办高中学位建设方案，是深入贯彻落实党的二十届四中全会关于“建立同人口变化相协调的基本公共教育服务供给机制”等决策部署，落实《深圳市基础教育布局专项规划（2023—2035年）》的具体举措，有利于我市实现高中阶段学龄人口平稳度峰，推动高中教育特色多样化发展，加快建设学有优教的教育强市。\n\n会议议定：\n\n（一）原则同意《深圳市“十五五”时期公办高中学位建设方案（送审稿）》（以下简称《方案》），请市教育局按照会议审议意见作进一步修改完善后，按程序报市政府审签。\n\n主要修改意见包括但不限于：1．结合我市城市发展规划、产业结构、人口变化趋势以及教育改革方向，研究优化“总体要求”中“十五五”期间计划新增公办高中学位的数量。2．进一步优化统筹公办高中学位的规划建设，优先推动现有高中园扩建扩容，通过因地制宜灵活布局、盘活周边设施资源等多种方式，更好实现资源集约利用。3．研究优化“简化项目审批程序”中关于“成批次集中立项”的相关表述，明确《方案》经本次市政府常务会议审议通过后，对其中列入2026年、2027年计划开工的项目视同立项。4．认真梳理本轮计划建设高中项目存在“邻避”风险的情况，研究提出相应优化调整措施。\n\n（二）市教育局要会同市发展改革委、市财政局、市规划和自然资源局、市住房建设局、市建筑工务署和各区各有关单位，坚持科学规划、分批实施、动态调整，扎实有序推进我市“十五五”时期公办高中学位建设，系统推进规划、选址、审批、建设等各项工作，优化资金、用地、政策等要素保障，全面提升项目审批和建设管理质效，确保各项建设任务按时保质顺利推进。要持续优化建设模式，坚持办学前置、建管协同、节约集约，更好发挥市教育领域项目指挥部统筹调度作用和市学校规划与建设专家咨询委员会等专业力量，全流程做好高中学校规划建设标准管控，积极探索应用“IPMT+EPC+全过程咨询”等模式，全面提升学校设计深度和各项校舍功能需求匹配度。要强化监测引导和跟踪督办，科学优化学位资源配置，实现高中学位资源总量动态充裕、结构合理、质量提升。\n\n会议要求，市教育局要会同市委编办和各区各有关单位，结合各区实际情况，研究调整部分市属和区属高中的管理权属，更好体现市、区财政事权和支出责任相匹配，推动我市高中教育高质量发展。\n\n二、会议审议并原则通过了《关于布吉水质净化厂一期资产划转推进水务REITs首发有关事宜的请示》\n\n会议指出，做好布吉水质净化厂一期资产划转并推动水务REITs发行工作，是深入贯彻落实党的二十届四中全会关于“盘活用好低效用地、闲置房产、存量基础设施”等决策部署，落实我市本级政府资产盘活实施方案的具体举措，有利于我市统筹增强财政保障能力与支持国资国企发展，实现盘活存量资产、扩大有效投资的良性循环。\n\n会议议定：\n\n（一）原则同意《关于布吉水质净化厂一期资产划转推进水务REITs首发有关事宜的请示》，请市水务局按照会议审议意见，按程序组织实施，同步报告市委。\n\n（二）市水务局要会同市发展改革委、市财政局、市规划和自然资源局、市国资委、环水集团等有关单位，坚持市场化法治化原则，严格落实国有资产监督管理规定，依法依规、有序推进布吉水质净化厂一期资产以无偿划转方式注资至环水集团，严格依程序开展授权经营、按全成本模式进行定价等后续工作，扎实做好财务审计、资产评估、决策审批等工作，坚决防止在盘活存量资产过程中新增地方政府隐性债务，严防国有资产流失。要认真完善我市水务REITs首发项目发行方案，对照发行条件破解堵点卡点问题，切实保障项目运营和收益的可持续性，进一步做好扩募准备工作，谋划做好新建、在建项目的发行预备工作，更好支持全市重点水务工程项目建设。\n\n（三）市国资委、市水务局要指导环水集团，积极落实政府存量水务资产项目盘活条件，规范高效用好水务REITs回收资金，持续提升市场化融资能力和经营水平，促进企业国有权益保值增值；要对标全球、全国行业最优，全面增强企业核心竞争力，提高运营管理效能，全面提升二次供水设施建设、管理、运行、维护的专业化科学化水平，做优做强生物医药等工业废水、再生水深度处理回用等业务，进一步加强对水质、能耗、漏损率等方面管控，持续提升供水安全和服务保障能力。\n\n主持：覃伟中。\n\n出席：陈清、张华、郑泽晖、代金涛、王卫、卢文鹏。\n\n列席：市政府副秘书长罗育德、吴晶、邢继盛、吴筠、吴坤生、朱武，市纪委监委机关王琨，市委组织部吴振兴，市委改革办孙华明，市委编办向晖，市直机关工委孙乡瑜，市政府办公厅邓凌、许琳、刘国海，市发展改革委郑铁军，市司法局袁中毅，市财政局刘伟，市审计局胡重辉，市政府研究室韩荡，市政府新闻办苏荣才。\n\n议题一：市教育局郑秀玉，市规划和自然资源局徐松明，市住房建设局朱恩平，市交通运输局韩立清，市卫生健康委吴红艳，市政务和数据局胡锴，市统计局郭驰，市城市更新局赵亮，市建筑工务署李卓，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波。\n\n议题二：市规划和自然资源局徐松明，市水务局沈凌云，市国资委杨军，市市场监管局蔡英权，龙岗区政府王策飞，环水集团龚利民。\n\n分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，\n\n市委办公厅，各有关单位。\n\n深圳市人民政府办公厅                    2026年5月22日印发",
+    "primary_text_sha256": "2b7ffaeb5bf174928a8421b9c90f8bd0001bcf47e92123f38e96726c7c0555d0",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "210800148d20906de75c95ed416b5999643ef80d07ba04818bcbae8b069a4562",
+        "path": "验证数据集-300-md/ac5f2cf69-8362-42ec-95ef-0706ca3ee2fba_市政府七届211次常务会议纪要/市政府七届211次常务会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:761-788",
+            "source_quote": "（二）市教育局要会同市发展改革委、市财政局、市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1139-1166",
+            "source_quote": "会议要求，市教育局要会同市委编办和各区各有关单位，结",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1515-1542",
+            "source_quote": "（二）市水务局要会同市发展改革委、市财政局、市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "210800148d20906de75c95ed416b5999643ef80d07ba04818bcbae8b069a4562",
+        "path": "验证数据集-300-md/ac5f2cf69-8362-42ec-95ef-0706ca3ee2fba_市政府七届211次常务会议纪要/市政府七届211次常务会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:761-788",
+            "source_quote": "（二）市教育局要会同市发展改革委、市财政局、市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1139-1166",
+            "source_quote": "会议要求，市教育局要会同市委编办和各区各有关单位，结",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1515-1542",
+            "source_quote": "（二）市水务局要会同市发展改革委、市财政局、市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市政府七届211次常务会议纪要.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

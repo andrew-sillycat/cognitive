@@ -1,0 +1,276 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e26a02427d9c74316d7fc6252a9ea552eed38b09b4520fec635b9153ffc61de4",
+    "extraction_context_fingerprint": "424fce9f7f646056701eb43ffb00fc581c590e6e79a489f38dba822039f161cd",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "c79e0664f6fcb2bd82077ad1fe87fb3efee947e90d8679425d3e12a859cb1a30"
+  },
+  "packet_digest": "fa0872b057635e6e2849d5884734a4d14120b4b3b0807d966eb50e34d809a170",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "向的项目。请各单位商务、投资促进部门协助全面摸排辖区内\n2026 年以来引进的外商投资项目，以及外资企业利用境内资金在\n深投资项目，至少推荐 1 个现场签约项目，填写《现场签约项目\n报送信息表》（见附件），于 7 月 13 日（星期一）下班前反馈\n至粤政易“深圳市投资促进局综合业务处”。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协助全面摸排",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "推荐",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "填写",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "2026年以来引进的外商投资项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "外资企业利用境内资金在深投资项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "现场签约项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "《现场签约项目报送信息表》",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "外资企业座谈会现场签约项目组织工作",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "至少推荐1个现场签约项目",
+        "deliverables": [
+          {
+            "text": "《现场签约项目报送信息表》",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区（大鹏新区、深圳特别合作区），市前海管理局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:77-101",
+                "quote": "各区（大鹏新区、深圳特别合作区），市前海管理局：",
+                "source_ref": "seg-006"
+              }
+            ]
+          },
+          {
+            "text": "各单位商务、投资促进部门",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:265-292",
+                "quote": "向的项目。请各单位商务、投资促进部门协助全面摸排辖区内",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（大鹏新区、深圳特别合作区），市前海管理局"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "于7月13日（星期一）下班前反馈至粤政易“深圳市投资促进局综合业务处”"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "7月13日（星期一）下班前",
+            "subject": "反馈《现场签约项目报送信息表》",
+            "handoff": "粤政易“深圳市投资促进局综合业务处”"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:265-292",
+            "quote": "向的项目。请各单位商务、投资促进部门协助全面摸排辖区内",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:293-324",
+            "quote": "2026 年以来引进的外商投资项目，以及外资企业利用境内资金在",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:325-355",
+            "quote": "深投资项目，至少推荐 1 个现场签约项目，填写《现场签约项目",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:356-388",
+            "quote": "报送信息表》（见附件），于 7 月 13 日（星期一）下班前反馈",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:389-409",
+            "quote": "至粤政易“深圳市投资促进局综合业务处”。",
+            "source_ref": "seg-017"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:16-31",
+        "quote": "深投促函〔2026〕191 号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:32-48",
+        "quote": "深圳市投资促进局关于商请协助做好",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:49-65",
+        "quote": "“共进十五五”外资企业座谈会现场",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:66-76",
+        "quote": "签约项目组织工作的函",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:102-131",
+        "quote": "根据省委、省政府工作安排，拟定于 7 月下旬在广州举办“共",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:132-160",
+        "quote": "进十五五”外资企业座谈会，省政府主要领导将出席活动，会议",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:161-189",
+        "quote": "期间将组织一批优质外商投资项目现场签约。现商请贵单位协助",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:190-208",
+        "quote": "做好有关签约项目组织工作，具体如下：",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:209-235",
+        "quote": "根据省商务厅要求，现场签约项目遴选标准为近半年内已签",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:236-264",
+        "quote": "约且未在媒体大范围宣传报道，或者与外资企业达成的有合作意",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:416-430",
+        "quote": "附件：现场签约项目报送信息表",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:431-439",
+        "quote": "深圳市投资促进局",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:440-455",
+        "quote": "2026 年 7 月 10 日",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:457-465",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:473-503",
+        "quote": "（联系人：梁文聪、李徐青，联系电话：15578980526、",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:504-516",
+        "quote": "18681552072）",
+        "source_ref": "seg-023"
+      }
+    ],
+    "document_deadlines": [
+      "于7月13日（星期一）下班前反馈至粤政易“深圳市投资促进局综合业务处”"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "商请"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

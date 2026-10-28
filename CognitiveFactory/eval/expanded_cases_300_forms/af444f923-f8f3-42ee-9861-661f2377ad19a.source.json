@@ -1,0 +1,113 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af444f923-f8f3-42ee-9861-661f2377ad19a",
+  "source_fingerprint": "e7fc442d853bad39ace9a8f9ca2cf73fef9ecbf38d3e6c503dd7962f47263ae3",
+  "package_fingerprint": "33954531d40c4af41d4c9f9836617e5717d47db212e98bba5c6d9d7441171a33",
+  "document": {
+    "title": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函",
+    "sender": "深圳市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "bcb06748fbd3f416eb2b17f82b995fcab5ad14f4ae4dcb9cbd55cc9d2252310c",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1607,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "881d078d580c9b9eca74d8f76263ee53cdfbb6095c53cc7059ee592de0ff0451",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件1：深圳市综合交通十五五规划（征求意见稿）.doc.md",
+      "name": "附件1：深圳市综合交通十五五规划（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 38296,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "5932057e30476c776f7234cfe97c558ef29a76246c638fc465b531df4ac56bb4",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+      "name": "附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+      "format": "doc",
+      "size_bytes": 112682,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "1d655542c7f753f33db2806abbd722fc98077192008f6d5bbaa13639920839d6",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 910,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md\n\n深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》\n\n意见的函\n\n各有关单位：\n\n按照市政府工作部署，我局牵头组织编制了《深圳市综合交通“十五五”规划（征求意见稿）》（以下简称《规划》），现再次征求各相关单位意见，请于2026年5月15日（星期五）前将书面意见反馈我局，电子版同步发送至联系人粤政易，无意见也请书面反馈。反馈意见提醒如下：\n\n一、与正文有关的意见建议，请聚焦需市级层面统筹推动的全局性或跨区域的重大事项，且经过充分论证、具备一定可操作性，并说明修改理由。\n\n二、请认真核对专栏和附件中的项目名称、建设单位、建设周期、建设内容、投资计划等信息。如有增列或删改项目，请说明理由。\n\n三、请严控知悉范围，不得随意转发扩散。\n\n此函。\n\n附件：1.深圳市综合交通“十五五”规划（征求意见稿）\n\n2.深圳市综合交通“十五五”规划编制说明\n\n（此页无正文）\n\n深圳市交通运输局\n\n2026年5月8日\n\n（联系人：余鸿峰，联系电话：13048968889）\n\n公开类型：不予公开\n\n抄送：安全应急处、综合规划处、智慧交通处、静态交通处、建设管理处、物流发展处、港航管理处、民航发展处、路政处、轨道规划处、铁路拓展处、轨道运营处、执法支队、公共交通局、交通设施处、建设中心、质监站、运行中心、道交中心、引航站、各辖区管理局。",
+    "primary_text_sha256": "f8806037b47fda251385f9895e2bec4cb6d9dbca523a25c8a3eb887433227bde",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:1d655542c7f753f33db2806abbd722fc98077192008f6d5bbaa13639920839d6",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-1776bb085a19bbde0ac8",
+      "case_id": "af444f923-f8f3-42ee-9861-661f2377ad19a",
+      "role": "lead",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1d655542c7f753f33db2806abbd722fc98077192008f6d5bbaa13639920839d6",
+      "quote": "转办意见：接市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函，转请市交通运输局福田局牵头研提意见，并于5月13日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:135-244",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

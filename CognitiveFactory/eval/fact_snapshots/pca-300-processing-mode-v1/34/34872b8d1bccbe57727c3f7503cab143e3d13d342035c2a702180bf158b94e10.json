@@ -1,0 +1,387 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "6d84287e19472a8a8f48352f1f8edc53c98d301a7f8507fb2e90ad5ff5b35f72",
+    "extraction_context_fingerprint": "d97f655a029693b2d0b1b24034cf1c1bfd583066eec12240339ebfce0c6ea4f3",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "34872b8d1bccbe57727c3f7503cab143e3d13d342035c2a702180bf158b94e10"
+  },
+  "packet_digest": "e537c68ce445a97a34408c450b838aa5125603c0ffcff54114e9a92393362a13",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a812eca10-83b3-4680-9d4d-d8852936be96a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "核实处理",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "网友留言",
+            "type": "数据材料",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "网友留言反映问题",
+            "concept_id": "event:labor-01"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "核实处理网友留言反映的问题",
+        "deliverables": [
+          {
+            "text": "回复网友的代拟稿",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "协调处置"
+        ],
+        "actors": [
+          {
+            "text": "你单位",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-253",
+                "quote": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+                "source_ref": "seg-003"
+              }
+            ]
+          },
+          {
+            "text": "中共深圳市委办公厅",
+            "normalized_unit": "中共深圳市委办公厅",
+            "relation_hint": "co",
+            "identity_only": true,
+            "evidence_refs": [
+              {
+                "locator": "正文:264-273",
+                "quote": "中共深圳市委办公厅",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [
+            "严格遵守保密纪律，注意保护网友个人隐私"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年5月14日18：00前",
+            "subject": "留言办理情况（盖章版和word电子版）",
+            "handoff": "通过粤政易报至联系人：胡翔；电话：15775813510"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:62-253",
+            "quote": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+            "source_ref": "seg-003"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "留言办理情况（盖章版和word电子版）",
+            "type": "数据材料",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "",
+        "deliverables": [
+          {
+            "text": "留言办理情况（盖章版和word电子版）",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "你单位",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-253",
+                "quote": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+                "source_ref": "seg-003"
+              }
+            ]
+          },
+          {
+            "text": "中共深圳市委办公厅",
+            "normalized_unit": "中共深圳市委办公厅",
+            "relation_hint": "co",
+            "identity_only": true,
+            "evidence_refs": [
+              {
+                "locator": "正文:264-273",
+                "quote": "中共深圳市委办公厅",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年5月14日18：00前",
+            "subject": "留言办理情况（盖章版和word电子版）",
+            "handoff": "通过粤政易报至联系人：胡翔；电话：15775813510"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:62-253",
+            "quote": "根据省委办公厅交办通知，现将网友最近在人民网地方领导留言板上反映“公司拖欠停工留薪工资及一次性伤残就业补助金”“请求协调追讨工程款的诉求”等相关问题的留言转去，请你单位核实处理，并严格遵守保密纪律，注意保护网友个人隐私。复函内容需提供回复网友的代拟稿。留言办理情况（盖章版和word电子版）于2026年5月14日18：00前通过粤政易报至联系人：胡翔；电话：15775813510。",
+            "source_ref": "seg-003"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：网友留言交办函（ID25229184、25093828）福田区.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-54",
+        "quote": "网友留言交办函",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:255-262",
+        "quote": "附件：留言信息",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:264-273",
+        "quote": "中共深圳市委办公厅",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:275-284",
+        "quote": "2026年5月7日",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:286-309",
+        "quote": "（联系人：胡翔，电话：15775813510）",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:316-339",
+        "quote": "1、公司拖欠停工留薪工资及一次性伤残就业补助金",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:341-619",
+        "quote": "本人于2023年4月与深圳市运投供应链有限公司签署劳动合同，成立了劳动关系，在2025年9月22号因工受伤，导致右脚脚踝骨折，在家休养一个月，工伤认定也做了，十级伤残鉴定也评定了，现公司拒不支付一个月的停工留薪工资及一次性伤残就业补助金，在此期间也找过当地的人社局求助过，人社局已将此案移交给劳动监察部门去处理，让等通知，一个多月了，相关部门也没联系过我，打给相关部门的电话一直处于占线状态，不知道该如何是好，公司那边一直拖着也不解决，根本联系不上公司的负责人，好无助啊，所有的证据材料都有，我只是一名快递员，挣得就是一个辛苦钱、血汗钱，望领导能解决此事！",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:621-633",
+        "quote": "行业领域：非工程建设领域",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:635-657",
+        "quote": "拖欠工资单位或个人：深圳市运投供应链有限公司",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:659-674",
+        "quote": "3号恒特美数码印刷大厦1104",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:676-686",
+        "quote": "是否签订劳动合同：是",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:688-703",
+        "quote": "拖欠工资单位负责人姓名：杨沛华",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:705-725",
+        "quote": "拖欠工资单位电话：18566232269",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:727-744",
+        "quote": "实际用工所在地：广东省深圳市福田区",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:746-765",
+        "quote": "详细地址：园岭街道红荔社区园岭一街1号",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:767-774",
+        "quote": "网友姓名：吴嘉",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:776-790",
+        "quote": "电话：13691886157",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:792-806",
+        "quote": "2、请求协调追讨工程款的诉求",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:808-828",
+        "quote": "拖欠工资项目名称:福田区景田南区华泰小区",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:830-838",
+        "quote": "城市单元更新项目",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:840-862",
+        "quote": "总承包单位名称:广东庞大粤西建设工程有限公司",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:864-885",
+        "quote": "拖欠工资单位名称:深圳鹏城岩土科技有限公司",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:887-927",
+        "quote": "拖欠工资单位电话:刘先生:15826393885/段先生:15509695668",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:929-966",
+        "quote": "实际工作地址:广东省深圳市福田区莲花街道广东省深圳市福田区益田路6009号",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:968-1042",
+        "quote": "本人王家华于2021年11月承接福田区景田华泰小区城市单元更新项目土石方、基坑支护工程，已于2022年1月按期完工并通过质量检测，双方完成劳务结算。",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:1044-1113",
+        "quote": "经确认，分包方仍拖欠劳务费用共计236,748.40元，经多次催讨未果。恳请政府主管部门协调追讨欠款，并核查项目总包方是否足额支付工程款。",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:1115-1140",
+        "quote": "申诉人:王家华  联系电话:13825235658",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:1142-1169",
+        "quote": "申诉人身份证号码:342622196610192395",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:1171-1204",
+        "quote": "被申诉方:刘飞(分包方负责人)  联系电话:15826393885",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:1206-1214",
+        "quote": "网友姓名：王家华",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:1215-1229",
+        "quote": "电话：13825235658",
+        "source_ref": "seg-033"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月14日18：00前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_default_processing_mode",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

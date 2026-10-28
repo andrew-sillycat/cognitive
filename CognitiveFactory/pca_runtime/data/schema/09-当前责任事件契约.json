@@ -1,0 +1,49 @@
+{
+  "schema_version": "pca-current-assignment-event-contract/1.0",
+  "revision": "2026-09-02.1",
+  "status": "released",
+  "purpose": "定义 OA、督办、交办、会签或签批系统向 PCA 注入当前责任分派的最小可审计事实。",
+  "required_fields": [
+    "event_id",
+    "case_id",
+    "unit",
+    "role",
+    "source_type",
+    "source_ref"
+  ],
+  "conditional_fields": {
+    "work_item_id": "上游已经分配 PCA WorkItem ID 时必须提供；否则必须提供 quote、locator、action 或 deliverable 中至少一项作为唯一绑定提示。",
+    "independent_contribution": "role=co 时必须为 true，或由受信上游明确记录独立动作和交付物。"
+  },
+  "allowed_roles": ["lead", "co", "review"],
+  "allowed_source_types": [
+    "current_assignment",
+    "current_document",
+    "oa_dispatch",
+    "oa_receipt",
+    "supervision",
+    "supervision_assignment",
+    "meeting_minutes",
+    "signed_instruction"
+  ],
+  "evidence_fields": [
+    "source_ref",
+    "quote",
+    "locator",
+    "observed_at",
+    "effective_from",
+    "effective_to",
+    "supersedes_event_id"
+  ],
+  "runtime_rules": [
+    "事件必须按 case_id 隔离，不得跨案件绑定。",
+    "source_type 不在受信集合时只能形成 open proof。",
+    "缺少 source_ref 或可定位证据时不能闭合 proof。",
+    "协办缺少独立动作或交付物时不能闭合 proof。",
+    "同一 WorkItem 存在多个有效主办事件时必须进入 conflict。",
+    "事件只作为运行时输入，不进入 Factory artifact、Ontology 或 Gold。"
+  ],
+  "transport_formats": ["json", "csv", "tsv", "sqlite"],
+  "adapter": "pca_runtime.scripts.assignment_event_adapter:load_assignment_event_index",
+  "proof_compiler": "pca_runtime.scripts.responsibility_data_plane:build_responsibility_data_plane"
+}

@@ -1,0 +1,176 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "4faceb86ea768a087e6737e7c2db8247467c9f3af700249f6c1a9750fb16eb63",
+    "extraction_context_fingerprint": "7aa4597e0b65b392f798c10d297f6e834db2ecf020518524912c0e7932e0bfd0",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "0dfc3c47e508b866e3f3476a14dfcb44c10694a400b2dcc848c5ee4918526dee"
+  },
+  "packet_digest": "8ce47c8ccf2218400e1a73c60bd73efa4ffb0f0d315133bb0edd395af7d0581e",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "—1—深圳市生态环境局关于商请报送《深圳都市圈生态环境保护规划（2025—2030年）实施方案》落实情况的函各有关单位：为深入贯彻落实《深圳都市圈生态环境保护规划（2025—2030年》及实施方案要求，积极推进深圳都市圈生态环境共保共治，我局拟开展相关任务落实情况调度评估，现请各单位按照职责分工，填报规划指标、重点任务和重点项目落实情况表（附件1、2、3）。反馈任务进展要突出工作举措和成效亮点，查摆存在的问题，研究提出下一步工作计划，并对完成情况进行自评，进展和数据截至2026年6月30日。报送材料经各牵头单位相关负责同志审核把关后，于7月15日（星期三）下班前反馈，电子版可先行通过粤政易发送至我局联系人。此函。附件：1.《深圳都市圈生态环境保护规划（2025—2030年）指标》落实情况表2.《深圳都市圈生态环境保护规划（2025—2030年）重点任务》落实情况表—1—深生态环局",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "规划指标落实情况表",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "重点任务落实情况表",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "重点项目落实情况表",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "深圳都市圈生态环境保护规划实施方案落实情况",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "反馈任务进展要突出工作举措和成效亮点，查摆存在的问题，研究提出下一步工作计划，并对完成情况进行自评",
+        "deliverables": [
+          {
+            "text": "落实情况表",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-405",
+                "quote": "—1—深圳市生态环境局关于商请报送《深圳都市圈生态环境保护规划（2025—2030年）实施方案》落实情况的函各有关单位：为深入贯彻落实《深圳都市圈生态环境保护规划（2025—2030年》及实施方案要求，积极推进深圳都市圈生态环境共保共治，我局拟开展相关任务落实情况调度评估，现请各单位按照职责分工，填报规划指标、重点任务和重点项目落实情况表（附件1、2、3）。反馈任务进展要突出工作举措和成效亮点，查摆存在的问题，研究提出下一步工作计划，并对完成情况进行自评，进展和数据截至2026年6月30日。报送材料经各牵头单位相关负责同志审核把关后，于7月15日（星期三）下班前反馈，电子版可先行通过粤政易发送至我局联系人。此函。附件：1.《深圳都市圈生态环境保护规划（2025—2030年）指标》落实情况表2.《深圳都市圈生态环境保护规划（2025—2030年）重点任务》落实情况表—1—深生态环局",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "各牵头单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-405",
+                "quote": "—1—深圳市生态环境局关于商请报送《深圳都市圈生态环境保护规划（2025—2030年）实施方案》落实情况的函各有关单位：为深入贯彻落实《深圳都市圈生态环境保护规划（2025—2030年》及实施方案要求，积极推进深圳都市圈生态环境共保共治，我局拟开展相关任务落实情况调度评估，现请各单位按照职责分工，填报规划指标、重点任务和重点项目落实情况表（附件1、2、3）。反馈任务进展要突出工作举措和成效亮点，查摆存在的问题，研究提出下一步工作计划，并对完成情况进行自评，进展和数据截至2026年6月30日。报送材料经各牵头单位相关负责同志审核把关后，于7月15日（星期三）下班前反馈，电子版可先行通过粤政易发送至我局联系人。此函。附件：1.《深圳都市圈生态环境保护规划（2025—2030年）指标》落实情况表2.《深圳都市圈生态环境保护规划（2025—2030年）重点任务》落实情况表—1—深生态环局",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "进展和数据截至2026年6月30日",
+            "报送材料经各牵头单位相关负责同志审核把关"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "7月15日（星期三）下班前",
+            "subject": "反馈",
+            "handoff": "电子版可先行通过粤政易发送至我局联系人"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-405",
+            "quote": "—1—深圳市生态环境局关于商请报送《深圳都市圈生态环境保护规划（2025—2030年）实施方案》落实情况的函各有关单位：为深入贯彻落实《深圳都市圈生态环境保护规划（2025—2030年》及实施方案要求，积极推进深圳都市圈生态环境共保共治，我局拟开展相关任务落实情况调度评估，现请各单位按照职责分工，填报规划指标、重点任务和重点项目落实情况表（附件1、2、3）。反馈任务进展要突出工作举措和成效亮点，查摆存在的问题，研究提出下一步工作计划，并对完成情况进行自评，进展和数据截至2026年6月30日。报送材料经各牵头单位相关负责同志审核把关后，于7月15日（星期三）下班前反馈，电子版可先行通过粤政易发送至我局联系人。此函。附件：1.《深圳都市圈生态环境保护规划（2025—2030年）指标》落实情况表2.《深圳都市圈生态环境保护规划（2025—2030年）重点任务》落实情况表—1—深生态环局",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:407-415",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:417-506",
+        "quote": "—2—3.《深圳都市圈生态环境保护规划（2025—2030年）重点项目》落实情况表深圳市生态环境局2026年7月10日（联系人：郭玉，23911893；黄锐菲，23910869）",
+        "source_ref": "seg-004"
+      }
+    ],
+    "document_deadlines": [
+      "7月15日（星期三）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [
+          "请报送"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

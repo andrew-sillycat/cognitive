@@ -1,0 +1,99 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "258cd2fb51b39f3da1ba481de91610a69110ec2b53383d2c979c96c3e6f85938",
+    "extraction_context_fingerprint": "acdb50acacc6e009fbbeaf0b0920ea8b63bfabf4554c4b21adc9e0c6957d2993",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "d09f7062ce297d862a3953493f467e2b0e631ed05a71c531acdb252411b5c126"
+  },
+  "packet_digest": "53e5ed09146744935fadeaab0f463a7062a9eb7be754523ba1ed334fb6ae0d55",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a6da21920-cf69-4eab-a6ac-f108174a3014a",
+    "work_items": [],
+    "background_items": [
+      {
+        "locator": "正文:0-59",
+        "quote": "## 文件：广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:61-96",
+        "quote": "[PDF 没有可提取的文本层，可能是扫描件；需要 OCR 后再补录。]",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    },
+    "extraction_receipt": {
+      "mode": "focused_retry",
+      "reason": "full_document_pass_returned_no_work_items",
+      "source_segment_count": 2,
+      "focused_segment_count": 2,
+      "focus_index_count": 2
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

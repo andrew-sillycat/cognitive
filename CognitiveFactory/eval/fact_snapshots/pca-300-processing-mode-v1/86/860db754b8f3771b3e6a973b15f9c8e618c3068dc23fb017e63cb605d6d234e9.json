@@ -1,0 +1,565 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "3f5c41a8fcd062f3055264045ceee236ee9a6f0d074dd352b90be5a8f48a6231",
+    "extraction_context_fingerprint": "492c1754cf647756eda7165640fe67cc845500d5cbc90a0eba529e56f9bfe173",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "860db754b8f3771b3e6a973b15f9c8e618c3068dc23fb017e63cb605d6d234e9"
+  },
+  "packet_digest": "35b08455a3e1f42dd63539056146e153e5bb527a14314f4c031e2d4d51dd1738",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a56621a94-4e3f-46f9-a52f-821d597a9fa4a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、\n市交通运输局、市商务局、市文化广电旅游体育局，各区人民政\n府、大鹏新区管理委员会：\n根据《深圳市人大常委会关于交付办理市七届人大七次会议\n重点代表建议、行业产业联系点督办建议和代表专业小组督办建\n议的通知》文件精神（详见",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "研提意见",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《关于完善公园配套设施和服务，建设更高水平公园城市的重点建议办理工作方案》意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "各区人民政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:180-208",
+                "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "大鹏新区管理委员会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:180-208",
+                "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:150-179",
+            "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:180-208",
+            "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:209-221",
+            "quote": "府、大鹏新区管理委员会：",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:222-248",
+            "quote": "根据《深圳市人大常委会关于交付办理市七届人大七次会议",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:249-277",
+            "quote": "重点代表建议、行业产业联系点督办建议和代表专业小组督办建",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:278-290",
+            "quote": "议的通知》文件精神（详见",
+            "source_ref": "seg-012"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-76",
+        "quote": "## 文件：深圳市城市管理和综合执法局关于征求《关于完善公园配套设施和服务，建设更高水平公园城市的重点建议办理方案（征求意见稿）》意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:88-105",
+        "quote": "深圳市城市管理和综合执法局关于征求",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:106-123",
+        "quote": "《关于完善公园配套设施和服务，建设",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:124-139",
+        "quote": "更高水平公园城市的重点建议办理",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:140-149",
+        "quote": "工作方案》意见的函",
+        "source_ref": "seg-006"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:222-248",
+            "quote": "根据《深圳市人大常委会关于交付办理市七届人大七次会议",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:249-277",
+            "quote": "重点代表建议、行业产业联系点督办建议和代表专业小组督办建",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:278-290",
+            "quote": "议的通知》文件精神（详见",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "研提意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《关于完善公园配套设施和服务，建设更高水平公园城市的重点建议办理工作方案》意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:150-179",
+            "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:180-208",
+            "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:209-221",
+            "quote": "府、大鹏新区管理委员会：",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:150-179",
+                "quote": "市发展改革委、市财政局、市规划和自然资源局、市生态环境局、",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "各区人民政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:180-208",
+                "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "大鹏新区管理委员会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:180-208",
+                "quote": "市交通运输局、市商务局、市文化广电旅游体育局，各区人民政",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1add032f5f4126ed:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

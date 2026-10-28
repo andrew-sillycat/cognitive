@@ -1,0 +1,169 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af453e011-c75e-4015-9e2e-78b50c674282a",
+  "source_fingerprint": "24f0bd445bbecd48f21271611ff9b24bdc1c9fe923b223a51970204b02c402d7",
+  "package_fingerprint": "0012e0b0f250f3416998da532c6982f9bf6fdcd49355ab9b135b9d08cb6741d6",
+  "document": {
+    "title": "市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "399d1b311bfb346931d6779f92527b5f3094a22010162ec3bfae13f30034b32e",
+      "path": "验证数据集-300-md/af453e011-c75e-4015-9e2e-78b50c674282a_市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函/市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函.docx.md",
+      "name": "市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 960,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0e825160992ef80c98f1075e5d0d38151b991771cf417abc48589786f398164e",
+      "path": "验证数据集-300-md/af453e011-c75e-4015-9e2e-78b50c674282a_市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函/道路设施整治提升设计导则（征求意见稿）.pdf.md",
+      "name": "道路设施整治提升设计导则（征求意见稿）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 118696,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函.docx.md\n\n市交通运输局关于征求《道路设施整治提升\n\n设计导则（征求意见稿）》有关意见的函\n\n各相关单位：\n\n为贯彻落实《深圳市交通秩序治理及道路品质提升工作方案》（深交〔2026〕86号）文件要求，为深圳市道路设施整治提升工作提供系统性、全周期的技术支撑，整体提升深圳市道路功能完整性、平面协调性、风貌整体性，我局编制了《道路设施整治提升设计导则（征求意见稿）》。\n\n为确保指引内容科学严谨、贴合城市治理实际，具备落地可行性与全域适用性，现特向各单位征求意见，请于5月26日前将相关意见书面反馈我局，电子版可先行通过粤政易反馈我局联系人。\n\n此函。\n\n附件：道路设施整治提升设计导则（征求意见稿）\n\n市交通运输局\n\n2026年5月21日\n\n（联系人：叶益芳，联系电话：83183962）\n\n公开类型：不予公开",
+    "primary_text_sha256": "2ad8cfc5695e5cb72c492c68b25ecd6c297705acc7e800849d54e7cde67735b8",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0e825160992ef80c98f1075e5d0d38151b991771cf417abc48589786f398164e",
+        "path": "验证数据集-300-md/af453e011-c75e-4015-9e2e-78b50c674282a_市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函/道路设施整治提升设计导则（征求意见稿）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7508-7569",
+            "source_quote": "转机动车的通行效率，但需配合设置连接人行道和交通岛的人行横道线和减速让行标志标线，确有需要时可设置行人及右转机动车信号灯。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19942-19956",
+            "source_quote": "配合比 严格保证水泥掺量",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32684-32724",
+            "source_quote": "（1）减量设置：全面梳理复核，对不符合最新规范、指引等要求的标志应予以 取消",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:34709-34746",
+            "source_quote": "（7）标志亮化：对标志板病害校多的道路进行整改，更换反光效果差的老旧版",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:35898-35921",
+            "source_quote": "7.1.3 标线整治要点 2）网状线整改要求",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:36437-36454",
+            "source_quote": "路面标线缺损程度评价及整改建议",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 6,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0e825160992ef80c98f1075e5d0d38151b991771cf417abc48589786f398164e",
+        "path": "验证数据集-300-md/af453e011-c75e-4015-9e2e-78b50c674282a_市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函/道路设施整治提升设计导则（征求意见稿）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7508-7569",
+            "source_quote": "转机动车的通行效率，但需配合设置连接人行道和交通岛的人行横道线和减速让行标志标线，确有需要时可设置行人及右转机动车信号灯。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19942-19956",
+            "source_quote": "配合比 严格保证水泥掺量",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32684-32724",
+            "source_quote": "（1）减量设置：全面梳理复核，对不符合最新规范、指引等要求的标志应予以 取消",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:34709-34746",
+            "source_quote": "（7）标志亮化：对标志板病害校多的道路进行整改，更换反光效果差的老旧版",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:35898-35921",
+            "source_quote": "7.1.3 标线整治要点 2）网状线整改要求",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:36437-36454",
+            "source_quote": "路面标线缺损程度评价及整改建议",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市交通运输局关于征求《道路设施整治提升设计导则（征求意见稿）》有关意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a41d2fd38-bbce-48a3-a099-1f3716157ee2a",
+  "source_fingerprint": "2943c85873d0d7e22f233313f068eafa61315b7177d87fe9596679aa809e74fe",
+  "package_fingerprint": "120e0152d6aab3c831b018c028815be0be04a9e4f2c0d316ef33bc4fc3fcce6d",
+  "document": {
+    "title": "文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接待工作会议的通知",
+    "sender": "文博会组委会办公室",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "015392c172743f52b1b097178925965db7833f5db5d2bafe801273f444965751",
+      "path": "验证数据集-300-md/a41d2fd38-bbce-48a3-a099-1f3716157ee2a_文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接/文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接.docx.md",
+      "name": "文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接.docx.md",
+      "format": "docx",
+      "size_bytes": 1777,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a41d2fd38-bbce-48a3-a099-1f3716157ee2a_文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接/文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接待工作会议的通知.pdf.md",
+      "name": "文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接待工作会议的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6b350506c68a3e9ac5364ade4862d63f731dad1e0cb18efc20879b8f24330300",
+      "path": "验证数据集-300-md/a41d2fd38-bbce-48a3-a099-1f3716157ee2a_文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接/附件1：第二十二届文博会和2026文化强国论坛嘉宾接待工作方案.docx.md",
+      "name": "附件1：第二十二届文博会和2026文化强国论坛嘉宾接待工作方案.docx.md",
+      "format": "docx",
+      "size_bytes": 11433,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a990f8246591b30ff853cff6e9405230f52ccf6fe106e3829af0e9faad4fbadc",
+      "path": "验证数据集-300-md/a41d2fd38-bbce-48a3-a099-1f3716157ee2a_文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接/附件2：第二十二届文博会对口接待分工一览表.docx.md",
+      "name": "附件2：第二十二届文博会对口接待分工一览表.docx.md",
+      "format": "docx",
+      "size_bytes": 3340,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "3b0b68d82c39dc5807e557f34b699f8c31590051e10f80ae7c3db7b2bc552623",
+      "path": "验证数据集-300-md/a41d2fd38-bbce-48a3-a099-1f3716157ee2a_文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接/附件3：第二十二届文博会对口接待单位信息回执.wps.md",
+      "name": "附件3：第二十二届文博会对口接待单位信息回执.wps.md",
+      "format": "wps",
+      "size_bytes": 412,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "38ab5bc95a9dc3e56cb0a74be8c8ed7a1047c48357a36d2bc764699b1b0e2da2",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2152,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：文博会组委会办公室关于印发《第二十二届文博会及2026文化强国建设高峰论坛嘉宾接待工作方案》及召开接待工作会议的通知.pdf.md\n\n[PDF 没有可提取的文本层，可能是扫描件；需要 OCR 后再补录。]",
+    "primary_text_sha256": "429c8d8a911896664017718ac47d0baba5c6cade65ae29f1bbd533a52b49f8ee",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 5,
+      "input_file_count": 1,
+      "omitted_attachment_count": 4
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:38ab5bc95a9dc3e56cb0a74be8c8ed7a1047c48357a36d2bc764699b1b0e2da2",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-caf8ff88d8b1012df8a5",
+      "case_id": "a41d2fd38-bbce-48a3-a099-1f3716157ee2a",
+      "role": "lead",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:38ab5bc95a9dc3e56cb0a74be8c8ed7a1047c48357a36d2bc764699b1b0e2da2",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区委宣传部、区机关事务局阅处，按照方案要求认真做好文博会嘉宾接待工作，并派员参加接待工作会议",
+      "locator": "chars:565-635",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d04c04e20e92e8d82257",
+      "case_id": "a41d2fd38-bbce-48a3-a099-1f3716157ee2a",
+      "role": "co",
+      "unit": "区委宣传部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:38ab5bc95a9dc3e56cb0a74be8c8ed7a1047c48357a36d2bc764699b1b0e2da2",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区委宣传部、区机关事务局阅处，按照方案要求认真做好文博会嘉宾接待工作，并派员参加接待工作会议",
+      "locator": "chars:565-635",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-096ee46ee256a6f32051",
+      "case_id": "a41d2fd38-bbce-48a3-a099-1f3716157ee2a",
+      "role": "co",
+      "unit": "区机关事务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:38ab5bc95a9dc3e56cb0a74be8c8ed7a1047c48357a36d2bc764699b1b0e2da2",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区委宣传部、区机关事务局阅处，按照方案要求认真做好文博会嘉宾接待工作，并派员参加接待工作会议",
+      "locator": "chars:565-635",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0079c5d8-2784-40e6-a88f-ce8edfc75e97a",
+  "source_fingerprint": "a53d8ac131842bba7722fc54ec4054957f65f476d1e4ac5ccdb5cc2c15b9da71",
+  "package_fingerprint": "45924a66f043f9ea47844fbecd056c7794c2e7cbe2c8be55660b5bd82fd6b2e7",
+  "document": {
+    "title": "深圳市发展和改革委员会关于开展全市算力摸底调研的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4c8611cd7f61c04d5b7ea81b774aed2faa4ad0a51715def5f8e17603895d0997",
+      "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/深圳市发展和改革委员会关于开展全市算力摸底调研的函.docx.md",
+      "name": "深圳市发展和改革委员会关于开展全市算力摸底调研的函.docx.md",
+      "format": "docx",
+      "size_bytes": 932,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8a598218779388f180fafe3342d6791c07f59fca18fd02af678d9a052d561587",
+      "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/附件：算力摸底情况表.xlsx.md",
+      "name": "附件：算力摸底情况表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 4903,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "93db99e93aefc6463c7a3a2d1daf6be125028ea87a2bea6af608d1d8c99626f4",
+      "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/深圳市发展和改革委员会关于开展全市算力摸底调研的函.ofd.md",
+      "name": "深圳市发展和改革委员会关于开展全市算力摸底调研的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1238,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于开展全市算力摸底调研的函.docx.md\n\n深圳市发展和改革委员会关于开展\n全市算力摸底调研的函\n\n各区政府（新区、深汕特别合作区）：\n\n根据《国家发改委办公厅 工业和信息化部办公厅 国家数据局综合司关于开展全国算力摸底工作的通知》（发改办高技〔2025〕)等有关文件要求，为有序推进全市算力基础设施高质量发展，现对全市算力基础设施进行算力摸底调研，后续按月度对算力基础设施情况进行常态化更新。请按照《算力摸底情况表》要求做好更新摸底调研（详见附件）于每月7号前报送，此期请于2026年5月8日12:00前书面反馈，并将负责此项工作的经办人姓名、职务、联系方式粤政易反馈至我委联系人。\n\n专此致函。\n\n附件：算力摸底情况表\n\n深圳市发展和改革委员会\n\n2026年5月7日\n\n（联系人及联系电话：袁宇翔，13265638710）\n\n20261959",
+    "primary_text_sha256": "d30d16f1776c1fdc28ed9a23ab7aed4883524bda30737c579991cf5bac206c13",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "93db99e93aefc6463c7a3a2d1daf6be125028ea87a2bea6af608d1d8c99626f4",
+        "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/深圳市发展和改革委员会关于开展全市算力摸底调研的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:321-351",
+            "source_quote": "于每月7号前报送，此期请于2026年5月8日12:00前书",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:351-378",
+            "source_quote": "面反馈，并将负责此项工作的经办人姓名、职务、联系方式",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8a598218779388f180fafe3342d6791c07f59fca18fd02af678d9a052d561587",
+        "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/附件：算力摸底情况表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:835-1470",
+            "source_quote": "| 序号 | 所属县/区 | 算力基础设施名称 | 算力基础设施类型 | 建设地点（具体地址） | 是否在枢纽节点内 | 是否在起步区内 | 投资主体（占比最大的前两家单位） | 投资类别 | IT设备投资金额（万元） | 投资总额（万元） | 享受国家资金政策支持金额（万元） | 享受地方政策资金支持金额（万元） | 建设主体 | 建设方类别（按主体性质分） | 建设方类别（按主体功能分） | 运营主体 | 运营方类别（按主体性质分） | 运营方类别（按主体功能分） | 建设状态（分为已建成、在建中、备案未开工、尚未备案规划中） | （计划或实际）开工时间（精确到月） | 计划报送申请书时间（如建设状态为拟建，请补充此列，精确到月） | （计划或实际）完工时间（精确到月） | 通用算力（单精度 FP32，单位PFLOPS） |  |  |  |  |  | 智能算力（半精度 FP16，单位PFLOPS） |  |  |  |  |  |  |  |  |  |  |  |  | 超级算力（双精度 FP64，单位PFLOPS） |  |  |  |  | 业务类型 | 主要服务的行业领域 | 标准机架数（折算成2.5kW） | 算力中心平均单机架功率 | 设计PUE | 绿电占比 | 备注（如有其他需要说明的事项，请填在此处） | 填报人员姓名、电话 | 用电编号 | 用电名称 | 计量点编号 | 月耗电量 | 上架率<br>上电率 |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "93db99e93aefc6463c7a3a2d1daf6be125028ea87a2bea6af608d1d8c99626f4",
+        "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/深圳市发展和改革委员会关于开展全市算力摸底调研的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:321-351",
+            "source_quote": "于每月7号前报送，此期请于2026年5月8日12:00前书",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:351-378",
+            "source_quote": "面反馈，并将负责此项工作的经办人姓名、职务、联系方式",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8a598218779388f180fafe3342d6791c07f59fca18fd02af678d9a052d561587",
+        "path": "验证数据集-300-md/a0079c5d8-2784-40e6-a88f-ce8edfc75e97a_深圳市发展和改革委员会关于开展全市算力摸底调研的函/附件：算力摸底情况表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:835-1470",
+            "source_quote": "| 序号 | 所属县/区 | 算力基础设施名称 | 算力基础设施类型 | 建设地点（具体地址） | 是否在枢纽节点内 | 是否在起步区内 | 投资主体（占比最大的前两家单位） | 投资类别 | IT设备投资金额（万元） | 投资总额（万元） | 享受国家资金政策支持金额（万元） | 享受地方政策资金支持金额（万元） | 建设主体 | 建设方类别（按主体性质分） | 建设方类别（按主体功能分） | 运营主体 | 运营方类别（按主体性质分） | 运营方类别（按主体功能分） | 建设状态（分为已建成、在建中、备案未开工、尚未备案规划中） | （计划或实际）开工时间（精确到月） | 计划报送申请书时间（如建设状态为拟建，请补充此列，精确到月） | （计划或实际）完工时间（精确到月） | 通用算力（单精度 FP32，单位PFLOPS） |  |  |  |  |  | 智能算力（半精度 FP16，单位PFLOPS） |  |  |  |  |  |  |  |  |  |  |  |  | 超级算力（双精度 FP64，单位PFLOPS） |  |  |  |  | 业务类型 | 主要服务的行业领域 | 标准机架数（折算成2.5kW） | 算力中心平均单机架功率 | 设计PUE | 绿电占比 | 备注（如有其他需要说明的事项，请填在此处） | 填报人员姓名、电话 | 用电编号 | 用电名称 | 计量点编号 | 月耗电量 | 上架率<br>上电率 |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会关于开展全市算力摸底调研的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

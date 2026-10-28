@@ -1,0 +1,26 @@
+{
+  "schema_version": "contextengine-tbox-relations/1.0",
+  "revision": "2026-08-27.1",
+  "relations": [
+    {"id": "HAS_JOURNEY", "domain": "Customer", "range": "Journey"},
+    {"id": "HAS_STAGE", "domain": "Journey", "range": "Stage"},
+    {"id": "HAS_STEP", "domain": "Stage", "range": "Step"},
+    {"id": "HAS_EVENT", "domain": "JourneyNode", "range": "Event"},
+    {"id": "IN_STEP", "domain": "Event", "range": "Step"},
+    {"id": "NEXT_STEP", "domain": "Step", "range": "Step"},
+    {"id": "EXPRESSES_INTENT", "domain": "Event", "range": "Intent"},
+    {"id": "PERFORMS_ACTION", "domain": "Event", "range": "Action"},
+    {"id": "RESULTS_IN", "domain": "Event", "range": "Outcome"},
+    {"id": "MENTIONS_PRODUCT", "domain": "Event", "range": "Product"},
+    {"id": "COMPARES_WITH", "domain": "Event", "range": "Competitor"},
+    {"id": "HAS_NEED", "domain": "Customer", "range": "Need"},
+    {"id": "HAS_CONVERSATION", "domain": "Journey", "range": "Conversation"},
+    {"id": "PERFORMED_BY", "domain": "Event", "range": "Guide"},
+    {"id": "HELD_AT", "domain": "Event", "range": "Store"},
+    {"id": "HAS_FOLLOW_UP", "domain": "Journey", "range": "FollowUpTask"},
+    {"id": "GENERATES_INSIGHT", "domain": "Journey", "range": "Insight"},
+    {"id": "HAS_COHORT", "domain": "Customer", "range": "Cohort"},
+    {"id": "SUPPLIES_CONTEXT", "domain": "Journey", "range": "ContextResource"},
+    {"id": "ABOUT_JOURNEY", "domain": "ContextResource", "range": "Journey"}
+  ]
+}

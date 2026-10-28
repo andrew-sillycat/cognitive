@@ -1,0 +1,129 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a",
+  "source_fingerprint": "0d221aec28e971ff4257de9b34a821a5aaa33b23062a20f13b28867d4d306cbb",
+  "package_fingerprint": "1ff0d2c4b08c671d95680ae535a630594dbccc99df8c8e87cbad7c8a488262d8",
+  "document": {
+    "title": "深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函",
+    "sender": "深圳市口岸办",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "16f82fd3d5baa96a6dd248e4cde4287b201c1c7073898bf3d166f000b799efd6",
+      "path": "验证数据集-300-md/a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a_深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函/深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函.docx.md",
+      "name": "深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函.docx.md",
+      "format": "docx",
+      "size_bytes": 713,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8b120dcf252abe21228c4e5cab1c1eba11be5279720ff22664d8d2f9b328ca58",
+      "path": "验证数据集-300-md/a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a_深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函/附件 深圳市发展和改革委员会关于反馈新皇岗口岸联检大楼北广场北侧地下连通道工程建设工程费用审核意见的函.pdf.md",
+      "name": "附件 深圳市发展和改革委员会关于反馈新皇岗口岸联检大楼北广场北侧地下连通道工程建设工程费用审核意见的函.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1694,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "76f4d02c9b658d8f83d785621ccce99e126f11853511422bcf20358eeb43d5d4",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2161,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市口岸办关于加快推进新皇岗口岸联检大楼北广场北侧地下连通道工程建设的函.docx.md\n\n深圳市口岸办关于加快推进新皇岗口岸联检\n\n大楼北广场北侧地下连通道工程建设的函\n\n福田区政府：\n\n2026年5月9日，市发展和改革委员会已就新皇岗口岸联检大楼北广场北侧地下连通道工程反馈相关意见（附件）。请贵区结合该委意见，抓紧完善工程设计方案、完成向有关部门报批工作，后续我办将继续积极配合向市发改委申报工程概算费用。\n\n特此致函。\n\n附件：市发展和改革委员会关于反馈新皇岗口岸联检大楼北广场北侧地下连通道工程建设工程费用审核意见的函\n\n深圳市口岸办\n\n2026年5月14日\n\n（联系人：雷菲菲，电话：18675560219）",
+    "primary_text_sha256": "4d40617bfd18d0bc723fee0cefb6f5556e41f284f0c5a4b5212da74eea628b19",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:76f4d02c9b658d8f83d785621ccce99e126f11853511422bcf20358eeb43d5d4",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-ca15e013aadf6774f4fd",
+      "case_id": "a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a",
+      "role": "lead",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76f4d02c9b658d8f83d785621ccce99e126f11853511422bcf20358eeb43d5d4",
+      "quote": "拟办意见：建议请区建工署马宇政同志牵头，会同区发改局、区财政局，结合市发改委意见，抓紧完善工程设计方案，并按要求完成向有关部门报批工作",
+      "locator": "chars:592-659",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7c063b66c169443390ec",
+      "case_id": "a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76f4d02c9b658d8f83d785621ccce99e126f11853511422bcf20358eeb43d5d4",
+      "quote": "拟办意见：建议请区建工署马宇政同志牵头，会同区发改局、区财政局，结合市发改委意见，抓紧完善工程设计方案，并按要求完成向有关部门报批工作",
+      "locator": "chars:592-659",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0c281ffec9fd62212b2c",
+      "case_id": "a56d0dd05-cee9-451f-a26d-a0fd8c8e9946a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:76f4d02c9b658d8f83d785621ccce99e126f11853511422bcf20358eeb43d5d4",
+      "quote": "拟办意见：建议请区建工署马宇政同志牵头，会同区发改局、区财政局，结合市发改委意见，抓紧完善工程设计方案，并按要求完成向有关部门报批工作",
+      "locator": "chars:592-659",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

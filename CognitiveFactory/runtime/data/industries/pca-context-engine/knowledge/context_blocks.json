@@ -1,0 +1,69 @@
+{
+  "schema_version": "pca-context-blocks/2.0",
+  "revision": "2026-09-03.1",
+  "status": "authoritative",
+  "context_blocks": [
+    {
+      "id": "block:pca:case",
+      "type": "case",
+      "content": {"case_type_id": "government.pca-routing", "goal": "把一次来文转换为可审计的责任拟办提案", "routing_result": "每个 WorkItem 都有证据闭合的角色结论或复核状态"},
+      "version": "2026-09-03.1",
+      "priority": 100,
+      "disclosure": {"level": 0, "mode": "always"},
+      "provenance": {"source_id": "pack:pca:routing-case", "source_kind": "business_pull", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:workflow",
+      "type": "workflow",
+      "content": {"steps": ["抽取事实", "归一事项", "召回候选", "形成证明", "裁决主协办", "发布结果"]},
+      "condition": {"path": "case.current_state", "equals": "received"},
+      "disclosure": {"level": 0, "mode": "always"},
+      "version": "2026-09-03.1",
+      "provenance": {"source_id": "pack:pca:workflow", "source_kind": "manual_card", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:policy",
+      "type": "rule_policy",
+      "content": "动作事实不能直接推出角色；证据不闭合必须复核",
+      "condition": {"any": [{"path": "case.current_state", "equals": "reasoning"}, {"path": "case.current_state", "equals": "adjudicating"}, {"path": "case.current_state", "equals": "proof_checked"}]},
+      "disclosure": {"level": 0, "mode": "always"},
+      "version": "2026-09-03.1",
+      "provenance": {"source_id": "pack:pca:rules", "source_kind": "business_pull", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:knowledge",
+      "type": "knowledge",
+      "content": {"topic": "责任证明", "guidance": "按事项、职责、权限、当前有效性和证据拼接证明链"},
+      "condition": {"path": "case.current_state", "equals": "proof_checked"},
+      "disclosure": {"level": 1},
+      "version": "2026-09-03.1",
+      "provenance": {"source_id": "pack:pca:proof", "source_kind": "business_pull", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:tool",
+      "type": "tool",
+      "content": {"name": "生成责任路由提案", "action": "action.propose", "side_effect": false},
+      "condition": {"path": "case.current_state", "equals": "proposed"},
+      "disclosure": {"level": 1},
+      "version": "2026-09-03.1",
+      "provenance": {"source_id": "pack:pca:proposal", "source_kind": "manual_card", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:glossary",
+      "type": "glossary",
+      "content": "RoutingCase、EntityMention、HandlingObject、ActionClaim、ResponsibilityMatter、WorkItem、OrganizationUnit、RoleAssignment、ResponsibilityProof、PCAProposal、主办、协办",
+      "disclosure": {"level": 0, "mode": "always"},
+      "version": "2026-09-03.1",
+      "priority": 60,
+      "provenance": {"source_id": "pack:pca:glossary", "source_kind": "business_pull", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    },
+    {
+      "id": "block:pca:response",
+      "type": "response",
+      "content": "输出结论时同时给出 WorkItem、责任角色、证明链、证据引用和复核原因；不要把候选召回写成最终事实",
+      "disclosure": {"level": 0, "mode": "always"},
+      "version": "2026-09-03.1",
+      "provenance": {"source_id": "pack:pca:response", "source_kind": "manual_card", "observed_at": "2026-09-03T00:00:00+08:00", "version": "2026-09-03.1", "evidence_status": "asserted"}
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "ebc5d3cee2b3a80f58ede61b01f2642625be8bd8dd4d2abc8f0ad5422528b65c",
+    "extraction_context_fingerprint": "724ef532f6cf81799f2a28186e222d9d97c45c03cc28f2632c592980815bbce3",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "372668216c846701ab31531026226f9c1b6be031859f98ff6bb5b495c4e1d254"
+  },
+  "packet_digest": "3cbc0d2e82dab0a3685038acd5fa7ab63eec88cc6ac202d5cbd33769c3bf6b30",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a0079c5d8-2784-40e6-a88f-ce8edfc75e97a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "根据《国家发改委办公厅 工业和信息化部办公厅 国家数据局综合司关于开展全国算力摸底工作的通知》（发改办高技〔2025〕)等有关文件要求，为有序推进全市算力基础设施高质量发展，现对全市算力基础设施进行算力摸底调研，后续按月度对算力基础设施情况进行常态化更新。请按照《算力摸底情况表》要求做好更新摸底调研（详见附件）于每月7号前报送，此期请于2026年5月8日12:00前书面反馈，并将负责此项工作的经办人姓名、职务、联系方式粤政易反馈至我委联系人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "做好更新摸底调研",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "算力摸底情况表",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "算力摸底调研",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "有序推进全市算力基础设施高质量发展",
+        "deliverables": [
+          {
+            "text": "书面反馈",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（新区、深汕特别合作区）",
+            "normalized_unit": "各区政府（新区、深汕特别合作区）",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:69-86",
+                "quote": "各区政府（新区、深汕特别合作区）：",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "后续按月度对算力基础设施情况进行常态化更新"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "每月7号前报送",
+            "subject": "算力摸底情况表",
+            "handoff": "报送"
+          },
+          {
+            "text": "2026年5月8日12:00前书面反馈",
+            "subject": "算力摸底情况表",
+            "handoff": "书面反馈"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:88-311",
+            "quote": "根据《国家发改委办公厅 工业和信息化部办公厅 国家数据局综合司关于开展全国算力摸底工作的通知》（发改办高技〔2025〕)等有关文件要求，为有序推进全市算力基础设施高质量发展，现对全市算力基础设施进行算力摸底调研，后续按月度对算力基础设施情况进行常态化更新。请按照《算力摸底情况表》要求做好更新摸底调研（详见附件）于每月7号前报送，此期请于2026年5月8日12:00前书面反馈，并将负责此项工作的经办人姓名、职务、联系方式粤政易反馈至我委联系人。",
+            "source_ref": "seg-005"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-39",
+        "quote": "## 文件：深圳市发展和改革委员会关于开展全市算力摸底调研的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:41-56",
+        "quote": "深圳市发展和改革委员会关于开展",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:57-67",
+        "quote": "全市算力摸底调研的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:320-330",
+        "quote": "附件：算力摸底情况表",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:332-343",
+        "quote": "深圳市发展和改革委员会",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:345-354",
+        "quote": "2026年5月7日",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:356-382",
+        "quote": "（联系人及联系电话：袁宇翔，13265638710）",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:384-392",
+        "quote": "20261959",
+        "source_ref": "seg-010"
+      }
+    ],
+    "document_deadlines": [
+      "每月7号前报送",
+      "2026年5月8日12:00前书面反馈"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

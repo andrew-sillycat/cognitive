@@ -1,0 +1,1283 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "2d5b296c9f6a1758a7ced21d738a92f4fd124c9e9e279b956542d2493d5b2ecb",
+    "extraction_context_fingerprint": "4b807b645812f16c6d8f7c32f1c096a39b096e2bdfde28227f3e6738479eaa3d",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "621fc0aa63beddab1a6e50a87d74a0d7dfb00dc6070d2e542ccaf90404950ced"
+  },
+  "packet_digest": "8520408eae5916e479f039ede2d44ec0e885b50bec1315d60f5faf75aa789c09",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a0c6441eb-5140-4f72-9f96-f16458b4d5d1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各地级以上市党委和人民政府，省有关单位：\n广东生态建设工作考核实施细则》印发给你们，请认真贯",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "认真贯彻实施",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《2025年绿美广东生态建设工作考核实施细则》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市党委和人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:144-164",
+                "quote": "各地级以上市党委和人民政府，省有关单位：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:144-164",
+            "quote": "各地级以上市党委和人民政府，省有关单位：",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:193-218",
+            "quote": "广东生态建设工作考核实施细则》印发给你们，请认真贯",
+            "source_ref": "seg-009"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市\n逐一对照考核指标（附件 1）全面梳理绿美广东生态建设工\n作年度重点任务完成情况，并将经市第一林长或林长审定\n后的自评总结，通过智慧林长系统报送省绿美办。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "梳理并报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "自评总结",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "经市第一林长或林长审定后的自评总结",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1311-1343",
+                "quote": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市",
+                "source_ref": "seg-060"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1311-1343",
+            "quote": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1363-1390",
+            "quote": "逐一对照考核指标（附件 1）全面梳理绿美广东生态建设工",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1391-1416",
+            "quote": "作年度重点任务完成情况，并将经市第一林长或林长审定",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1417-1439",
+            "quote": "后的自评总结，通过智慧林长系统报送省绿美办。",
+            "source_ref": "seg-064"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（五）问题整改。各地针对“一市一函”反馈的问题，\n在考核结果公布后 3 个月内，将经市级林长审定同意的整\n改材料报省绿美办，有关整改情况作为下一年度考核评分",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "整改并报送",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“一市一函”反馈的问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "经市级林长审定同意的整改材料",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1677-1702",
+                "quote": "（五）问题整改。各地针对“一市一函”反馈的问题，",
+                "source_ref": "seg-075"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1677-1702",
+            "quote": "（五）问题整改。各地针对“一市一函”反馈的问题，",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1703-1730",
+            "quote": "在考核结果公布后 3 个月内，将经市级林长审定同意的整",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1731-1756",
+            "quote": "改材料报省绿美办，有关整改情况作为下一年度考核评分",
+            "source_ref": "seg-077"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "提出整改措施和期限",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "整改措施和期限",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "conditional",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "连续两年排名后两位的地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1925-1950",
+                "quote": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+                "source_ref": "seg-086"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1925-1950",
+            "quote": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+            "source_ref": "seg-086"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-60",
+        "quote": "## 文件：绿美广东生态建设工作领导小组办公室关于印发《2025年绿美广东生态建设工作考核实施细则》的通知.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:72-87",
+        "quote": "粤绿美办函〔2026〕15 号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:90-109",
+        "quote": "绿美广东生态建设工作领导小组办公室关于",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:110-130",
+        "quote": "印发《2025 年绿美广东生态建设工作",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:131-142",
+        "quote": "考核实施细则》的通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:165-192",
+        "quote": "经省第一总林长和省总林长同意，现将《2025 年绿美",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:228-246",
+        "quote": "绿美广东生态建设工作领导小组办公室",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:254-270",
+        "quote": "2026 年 5 月 11 日",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:272-280",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:282-290",
+        "quote": "公开方式：不公开",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:292-319",
+        "quote": "抄送：黄坤明、孟凡利、张虎、冯忠华、张国智、刘国周、",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:320-344",
+        "quote": "王胜、李运、陈良贤，国家林业和草原局林长办、国",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:345-369",
+        "quote": "家林业和草原局广州专员办，省委组织部、省委督查",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:370-394",
+        "quote": "室、省政府督查室，各地级以上市绿美办、各地级以",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:395-405",
+        "quote": "上市林业主管部门。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:424-432",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:434-456",
+        "quote": "2025 年绿美广东生态建设工作考核实施细则",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:458-482",
+        "quote": "为深入贯彻落实习近平生态文明思想，全面落实省委",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:483-512",
+        "quote": "关于深入推进绿美广东生态建设的决定，根据 2025 年督查",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:513-542",
+        "quote": "检查考核工作要求，结合 2025 年绿美广东生态建设重点工",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:543-551",
+        "quote": "作，制定本细则。",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:552-559",
+        "quote": "一、考核对象",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:560-579",
+        "quote": "考核对象为全省 21 个地级以上市。",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:580-587",
+        "quote": "二、考核实施",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:588-611",
+        "quote": "考核工作由绿美广东生态建设工作领导小组办公室",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:612-638",
+        "quote": "（以下简称“绿美办”）组织开展，省公安厅、省民政厅、",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:639-664",
+        "quote": "省自然资源厅、省住房城乡建设厅、省交通运输厅、省水",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:665-691",
+        "quote": "利厅、省农业农村厅、省应急管理厅、省林业局、团省委、",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:692-703",
+        "quote": "省妇联等单位共同参与。",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:704-711",
+        "quote": "三、考核内容",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:712-731",
+        "quote": "考核内容包括基础项、加分项和减分项。",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:732-757",
+        "quote": "（一）基础项。包括绿美广东生态建设国土绿化、资源",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:758-783",
+        "quote": "保护、自然保护地建设、林长履职尽责、深化集体林权制",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:784-796",
+        "quote": "度改革、水土保持等方面。",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:797-822",
+        "quote": "（二）加分项。包括贯彻落实重大决策部署情况、林草",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:833-841",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:843-868",
+        "quote": "和水土保持工作受到表扬表彰情况、重大林草措施产生影",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:869-894",
+        "quote": "响情况以及推进林草、海洋、水土保持重点工作取得突出",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:895-901",
+        "quote": "成效情况等。",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:902-927",
+        "quote": "（三）减分项。包括发生“四个重大”情况，中央和省",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:928-953",
+        "quote": "巡视、审计、督查发现问题整改不力，发生破坏森林草原",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:954-979",
+        "quote": "资源违法违规问题、水土流失防治不力问题、森林草原火",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:980-1005",
+        "quote": "灾、有害生物灾害未达到重大标准但产生较大负面影响，",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1006-1031",
+        "quote": "林地使用、林木采伐等林草资源保护管理存在严重问题，",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1032-1058",
+        "quote": "未按国家和省要求完成林草、海洋、水土保持重点工作等。",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1059-1066",
+        "quote": "四、考核评价",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1067-1094",
+        "quote": "（一）评分方法。考核采取量化评分方法，基础项 100",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1095-1121",
+        "quote": "分〔缺项则以缺项比率计分法计算：基础项得分=基础项实",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1122-1151",
+        "quote": "际得分/（100-缺项分）×100〕，加分项和减分项累计均",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1152-1161",
+        "quote": "不超过 10 分。",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1162-1187",
+        "quote": "（二）考核等次。考核结果设优秀、良好、合格三个等",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1188-1216",
+        "quote": "次。考核对象总分排名前 30%的，评为“优秀”等次；排名",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1217-1243",
+        "quote": "后 10%的，评为“合格”等次，其余为“良好”等次。",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1244-1251",
+        "quote": "五、考核程序",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1252-1289",
+        "quote": "考核数据采集时间为 2024 年 11 月 1 日至 2025 年 12",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1290-1310",
+        "quote": "月 31 日。考核工作按照以下程序进行：",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1353-1361",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1440-1472",
+        "quote": "（二）综合评分。2026 年 5 月 31 日前，各考核指标责",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1473-1498",
+        "quote": "任单位联系人通过智慧林长系统对各地级以上市自评总结",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1499-1524",
+        "quote": "进行审核，结合中央、省巡视和审计情况以及日常监管发",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1525-1541",
+        "quote": "现问题，在智慧林长系统进行评分。",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1542-1574",
+        "quote": "（三）汇总评分。2026 年 6 月 10 日前，省绿美办汇总",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1575-1600",
+        "quote": "考核指标责任单位审定后的评分意见，形成全省初步考核",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1601-1611",
+        "quote": "结果并提出等次建议。",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1612-1637",
+        "quote": "（四）结果通报。考核结果经省第一总林长、省总林长",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1638-1663",
+        "quote": "审定通过后全省公开通报，并以“一市一函”形式向各地",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1664-1676",
+        "quote": "市反馈考核存在问题情况。",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1757-1763",
+        "quote": "的重要参考。",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1764-1771",
+        "quote": "六、结果运用",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:1772-1796",
+        "quote": "考核结果抄送省委组织部、省委督查室和省政府督查",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:1797-1823",
+        "quote": "室等单位，并纳入市级党委、政府领导班子干部考核评价，",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:1824-1850",
+        "quote": "作为各地级以上市林长自然资源资产离任审计的重要依据。",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:1861-1869",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:1871-1898",
+        "quote": "对年度考核排位前 6 名的地级以上市按照《绿美广东生态",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:1899-1924",
+        "quote": "建设财政激励方案》给予资金奖励；对连续两年排名后两",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:1951-1974",
+        "quote": "逾期不整改或整改不到位的，视情况进行约谈提醒。",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:1977-2004",
+        "quote": "附件：1.2025 年绿美广东生态建设工作考核评分表",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2005-2030",
+        "quote": "2.2025 年绿美广东生态建设工作考核指标评分",
+        "source_ref": "seg-089"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:193-218",
+            "quote": "广东生态建设工作考核实施细则》印发给你们，请认真贯",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "认真贯彻实施",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "《2025年绿美广东生态建设工作考核实施细则》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1311-1343",
+            "quote": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1363-1390",
+            "quote": "逐一对照考核指标（附件 1）全面梳理绿美广东生态建设工",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1391-1416",
+            "quote": "作年度重点任务完成情况，并将经市第一林长或林长审定",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1417-1439",
+            "quote": "后的自评总结，通过智慧林长系统报送省绿美办。",
+            "source_ref": "seg-064"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "梳理并报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "自评总结",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "经市第一林长或林长审定后的自评总结",
+          "artifact_type": "报告"
+        },
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1677-1702",
+            "quote": "（五）问题整改。各地针对“一市一函”反馈的问题，",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1703-1730",
+            "quote": "在考核结果公布后 3 个月内，将经市级林长审定同意的整",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1731-1756",
+            "quote": "改材料报省绿美办，有关整改情况作为下一年度考核评分",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "整改并报送",
+          "concept_id": "action:E18"
+        },
+        "object": {
+          "text": "“一市一函”反馈的问题",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "经市级林长审定同意的整改材料",
+          "artifact_type": "报告"
+        },
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1925-1950",
+            "quote": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+            "source_ref": "seg-086"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "提出整改措施和期限",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "整改措施和期限",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "conditional",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:144-164",
+            "quote": "各地级以上市党委和人民政府，省有关单位：",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:193-218",
+            "quote": "广东生态建设工作考核实施细则》印发给你们，请认真贯",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市党委和人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:144-164",
+                "quote": "各地级以上市党委和人民政府，省有关单位：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1311-1343",
+            "quote": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1363-1390",
+            "quote": "逐一对照考核指标（附件 1）全面梳理绿美广东生态建设工",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1391-1416",
+            "quote": "作年度重点任务完成情况，并将经市第一林长或林长审定",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1417-1439",
+            "quote": "后的自评总结，通过智慧林长系统报送省绿美办。",
+            "source_ref": "seg-064"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1311-1343",
+                "quote": "（一）自评总结。2026 年 5 月 20 日前，各地级以上市",
+                "source_ref": "seg-060"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1677-1702",
+            "quote": "（五）问题整改。各地针对“一市一函”反馈的问题，",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1703-1730",
+            "quote": "在考核结果公布后 3 个月内，将经市级林长审定同意的整",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1731-1756",
+            "quote": "改材料报省绿美办，有关整改情况作为下一年度考核评分",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1677-1702",
+                "quote": "（五）问题整改。各地针对“一市一函”反馈的问题，",
+                "source_ref": "seg-075"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1925-1950",
+            "quote": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+            "source_ref": "seg-086"
+          }
+        ],
+        "actors": [
+          {
+            "text": "连续两年排名后两位的地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1925-1950",
+                "quote": "位的地级以上市，由其党委、政府提出整改措施和期限，",
+                "source_ref": "seg-086"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:530609f743f9cd93:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "经市第一林长或林长审定后的自评总结|报告",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "经市级林长审定同意的整改材料|报告",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:ec017ece45383ad4:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 4,
+        "actor_scope_count": 4,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 4,
+        "work_item_count": 4,
+        "responsibility_matter_count": 4,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "反馈",
+          "汇总",
+          "报送"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（一）",
+          "（二）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "（五）",
+          "一、",
+          "二、",
+          "三、",
+          "四、",
+          "五、",
+          "六、",
+          "2."
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

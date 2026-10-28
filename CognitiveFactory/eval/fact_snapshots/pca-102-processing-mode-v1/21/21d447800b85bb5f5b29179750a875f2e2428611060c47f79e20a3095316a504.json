@@ -1,0 +1,278 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "67d56293a3c3d8f717ab413fb4718b73c217395f27ccd501a10cc2509d508392",
+    "extraction_context_fingerprint": "9fb68633ebe3b727a90a31d47c8b3741db2d639f791bc581d1c7cd11701b8935",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "21d447800b85bb5f5b29179750a875f2e2428611060c47f79e20a3095316a504"
+  },
+  "packet_digest": "5dd2771242a59bffffd5c35a3c2b690fe871d25d493d600223e8cf28872774da",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为深圳巴士集团股份有限公司，用地性质为公共交通用地。恳请\n福田区人民政府协调推进意向土地规划调整，尽快推动解决国贸\n加油站事宜。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协调推进",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意向土地规划调整",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "土地置换",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "尽快推动解决国贸加油站事宜",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "福田区人民政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:437-465",
+                "quote": "福田区人民政府协调推进意向土地规划调整，尽快推动解决国贸",
+                "source_ref": "seg-019"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:408-436",
+            "quote": "为深圳巴士集团股份有限公司，用地性质为公共交通用地。恳请",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:437-465",
+            "quote": "福田区人民政府协调推进意向土地规划调整，尽快推动解决国贸",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:466-472",
+            "quote": "加油站事宜。",
+            "source_ref": "seg-020"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:63-90",
+        "quote": "2026年4月，福田区委副书记、区长周江涛主持召开福田",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:91-119",
+        "quote": "区和巴士集团座谈会，会上与我司就国贸加油站土地整备事宜进",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:120-148",
+        "quote": "行了商讨研究，原则同意国贸加油站地块优先采用跨区土地置换",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:149-178",
+        "quote": "的方式解决。2026年5月，福田区委常委、副区长冯瑞带队前",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:179-215",
+        "quote": "往龙华区协调意向置换用地（编号：BA405-08-06-13）。经沟通，",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:216-243",
+        "quote": "意向置换用地已纳入龙华区福城街道茜坑老围土地整备利益统",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:244-272",
+        "quote": "筹项目，加油站拟调整至该项目机荷高速与龙澜大道交接处发展",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:273-301",
+        "quote": "备用地内，目前暂不具备置换条件。因此，建议巴士集团考虑在",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:302-330",
+        "quote": "自有公交场站内另行寻找一处意向用地，由福田区政府协调共同",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:331-346",
+        "quote": "推进将意向用地调规成油站用地。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:347-373",
+        "quote": "经研究，拟意向将国贸加油站土地置换至我司名下位于宝安",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:374-407",
+        "quote": "区福永街道的福永凤凰公交场站（宗地号：A216-0017），权利人",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:496-523",
+        "quote": "1. 深圳巴士集团关于请求加快解决国贸加油站置换事宜的",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:526-553",
+        "quote": "1-1.市规划和自然资源局福田管理局关于暂停国贸加油站",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:554-563",
+        "quote": "装修租赁等活动的函",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:564-593",
+        "quote": "1-2. 关于《市规划和自然资源局福田管理局关于暂停国贸加",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:594-609",
+        "quote": "油站装修租赁等活动的函》的复函",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:610-629",
+        "quote": "1-3.国贸加油站信访事宜协调会议纪要",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:630-657",
+        "quote": "1-4.深圳市国贸汽车实业有限公司关于请求加快推进国贸",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:658-671",
+        "quote": "加油站土地置换工作的咨询函",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:672-700",
+        "quote": "1-5. 市规划和自然资源局福田管理局关于请求加快推进国",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:701-714",
+        "quote": "贸加油站土地置换工作的复函",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:715-742",
+        "quote": "1-6. 关于请求加快解决国贸油站停业问题建议方案的函",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:743-772",
+        "quote": "1-7. 关于请求解决国贸加油站问题建议方案的函（致福田区",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:777-805",
+        "quote": "1-8. 深圳巴士集团关于请求解决国贸加油站问题建议方案",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:806-815",
+        "quote": "的函（致市规自局）",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:816-843",
+        "quote": "1-9.市规划和自然资源局关于加快解决国贸加油站停业问",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:849-874",
+        "quote": "1-10. 关于国贸加油站地块规划调整的函（市局）",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:875-901",
+        "quote": "1-11. 关于国贸加油站地块规划调整的函（福田局）",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:902-921",
+        "quote": "2.福田区与深圳巴士集团座谈会会议纪要",
+        "source_ref": "seg-040"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "协调"
+        ],
+        "body_hits": [
+          "请支持"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

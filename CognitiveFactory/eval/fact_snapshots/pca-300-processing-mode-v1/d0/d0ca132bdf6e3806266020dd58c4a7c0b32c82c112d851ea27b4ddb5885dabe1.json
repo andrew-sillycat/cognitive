@@ -1,0 +1,437 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "dc703c7059c5df23070ef2ee2802c53db19bde75719f2a25cc03bb86c5ac07b9",
+    "extraction_context_fingerprint": "9283d7558782e1ae358a95b15956c102730e2a8325fdb5dbe40390430e4186ed",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "d0ca132bdf6e3806266020dd58c4a7c0b32c82c112d851ea27b4ddb5885dabe1"
+  },
+  "packet_digest": "48add0d21f4df6f6353c28d523835267baa7662925e40f41fd01b7a4240ad9c0",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "aeef46e47-1bb7-4550-a453-1358e44f79f9a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各区政府、市直各有关单位：\n见，请认真研究并于2026年6月3日前将书面意见反馈我局，\n订征求意见稿）》，现将该征求意见稿及其说明发贵单位征求意\n如无意见也请书面回复。贵单位的意见将作为市政府审议时的正",
+        "intent": [],
+        "actions": [
+          {
+            "text": "研究",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "书面回复",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市机动车道路临时停放管理办法（修订征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "书面意见",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "无意见",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "贵单位的意见将作为市政府审议时的正式依据",
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [
+          "材料汇总",
+          "正式报送",
+          "正式答复"
+        ],
+        "actors": [
+          {
+            "text": "各区政府、市直各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:117-130",
+                "quote": "各区政府、市直各有关单位：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:117-130",
+            "quote": "各区政府、市直各有关单位：",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:273-302",
+            "quote": "见，请认真研究并于2026年6月3日前将书面意见反馈我局，",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:244-272",
+            "quote": "订征求意见稿）》，现将该征求意见稿及其说明发贵单位征求意",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:303-331",
+            "quote": "如无意见也请书面回复。贵单位的意见将作为市政府审议时的正",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:131-156",
+        "quote": "为进一步加强我市机动车道路停放管理，合理利用道路资",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:157-185",
+        "quote": "源，规范机动车道路停放秩序，市交通运输局起草了《深圳市机",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:186-214",
+        "quote": "动车道路临时停放管理办法（修订送审稿）》报我局审查。我局",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:215-243",
+        "quote": "经初步审查，形成了《深圳市机动车道路临时停放管理办法（修",
+        "source_ref": "seg-011"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:244-272",
+            "quote": "订征求意见稿）》，现将该征求意见稿及其说明发贵单位征求意",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:273-302",
+            "quote": "见，请认真研究并于2026年6月3日前将书面意见反馈我局，",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "研究",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《深圳市机动车道路临时停放管理办法（修订征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "贵单位的意见将作为市政府审议时的正式依据",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:273-302",
+            "quote": "见，请认真研究并于2026年6月3日前将书面意见反馈我局，",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "书面意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "贵单位的意见将作为市政府审议时的正式依据",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:303-331",
+            "quote": "如无意见也请书面回复。贵单位的意见将作为市政府审议时的正",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面回复",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "无意见",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "贵单位的意见将作为市政府审议时的正式依据",
+        "modality": "conditional",
+        "process_stage": [
+          "正式答复"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:117-130",
+            "quote": "各区政府、市直各有关单位：",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:273-302",
+            "quote": "见，请认真研究并于2026年6月3日前将书面意见反馈我局，",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府、市直各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:117-130",
+                "quote": "各区政府、市直各有关单位：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "贵单位的意见将作为市政府审议时的正式依据"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 3,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "提出意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

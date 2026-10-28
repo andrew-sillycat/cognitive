@@ -1,0 +1,250 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "c5cc096c40bcd5894dfcda432a1f084fc1d7eb09b88b12921b18569aebb2ee21",
+    "extraction_context_fingerprint": "1784d7eae90ce587bedb09f3ad8ded53bdc1fcc62323f1fb29f44f07e0b7b13a",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "6b9a8982de97e1d72bfc34dab60f7da8165fffb24887a259d9f27677fc89381e"
+  },
+  "packet_digest": "795f6e516ef937f665f4e57df113be6c50248291cc72f2e77710c7ffb0bf5a3d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ac3a28a40-c9bb-4d49-a7cb-4b7094824728a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目清单",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "六网",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "摸清我市“六网”项目投资底数",
+        "deliverables": [
+          {
+            "text": "项目清单",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:91-260",
+                "quote": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各单位负责领域（辖区）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "按照附件1格式"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:91-260",
+            "quote": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+            "source_ref": "seg-004"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "研提",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "存在问题",
+            "type": null,
+            "concept_id": null
+          },
+          {
+            "text": "工作建议",
+            "type": null,
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "六网",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "掌握各领域规划建设存在问题",
+        "deliverables": [
+          {
+            "text": "存在问题和工作建议",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "研提意见"
+        ],
+        "actors": [
+          {
+            "text": "各相关责任部门",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:91-260",
+                "quote": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "对口领域"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "按照附件2分工"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:91-260",
+            "quote": "为落实国常会关于“加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设”的部署，尽快摸清我市“六网”项目投资底数，掌握各领域规划建设存在问题，请各单位按照附件1格式报送负责领域（辖区）的项目清单，并请各相关责任部门按照附件2分工研提对口领域存在问题和工作建议。请于5月15日（周五）12：00前发送至我委粤政易联系人。",
+            "source_ref": "seg-004"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：深圳市发展和改革委员会关于梳理报送“六网”项目和有关材料的通知.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-81",
+        "quote": "深圳市发展和改革委员会关于梳理报送   “六网”项目和有关材料的通知",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:83-89",
+        "quote": "各有关单位：",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:269-288",
+        "quote": "附件：1.“六网”领域项目清单（模板）",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:290-304",
+        "quote": "2.“六网”领域相关责任部门",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:306-317",
+        "quote": "深圳市发展和改革委员会",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:319-329",
+        "quote": "2026年5月13日",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:331-354",
+        "quote": "（联系人及联系方式：李宝钊，88121841）",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:356-364",
+        "quote": "20262096",
+        "source_ref": "seg-010"
+      }
+    ],
+    "document_deadlines": [
+      "5月15日（周五）12：00前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "清单"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

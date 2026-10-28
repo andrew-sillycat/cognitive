@@ -1,0 +1,159 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+  "source_fingerprint": "7154a0091913c6afe43fed8853b7b71f0cd2c2d81fc07a8eb2ee63e97116c8c1",
+  "package_fingerprint": "2f0ad7582605167d06666a91ca5037c9c23a6038115d9192a1cca90516e43a59",
+  "document": {
+    "title": "市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "dda103e39171835afb253d424b867d065c52e3ab928cf1dfbb3b1ed7ea1d59b0",
+      "path": "验证数据集-300-md/aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a_市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知/市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知.ofd.md",
+      "name": "市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2367,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2599,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局文件\n深规划资源〔2026〕341号\n市规划和自然资源局关于进一步加强地面坍塌\n信息报送及防范工作的紧急通知\n各区人民政府（新区、合作区管委会）：\n近期，深圳市某主干路旁绿化带发生了一起地面塌陷。该事\n件经市领导批示转办后，我局核查发现，该起险情目前仅作为“隐\n患”进行了报告，尚未按“事故”完成正式信息报送。按照《深\n圳市地面坍塌防治2026年度实施方案》（深规划资源〔2026〕157\n号）及《市地面坍塌防治工作领导小组办公室关于严格落实地面\n坍塌事故信息报告的通知》（深地防办〔2022〕6号）要求，为\n严格规范地面坍塌信息报送工作，现就有关事项通知如下：\n一、全面梳理报送流程，完善信息报送机制\n请各区高度重视，切实履行属地管理主体责任，立即对本辖\n区地面坍塌信息报送工作展开全链条自查，重点核查信息初报时\n\n## 第 2 页\n\n效性、信息准确性情况，深入排查“发现—核实—研判—报送—\n处置”各环节存在的迟报漏报风险。请各区于2026年5月31日\n前将相关自查情况报送我局。\n二、严格执行标准，确保信息及时准确\n各区须严格按照既定文件要求，落实落细信息报送责任。针\n对辖区内发生的所有地面坍塌事故或事件，务必坚持“实事求是、\n及时准确”的原则，加强初报、续报和终报的全过程管理。要坚\n决杜绝信息倒灌、研判滞后等现象，确保一旦发生险情，能够第\n一时间按规定程序如实上报，严防因报送不及时、不到位影响调\n查处置工作。\n三、强化底线思维，扎实做好汛期防范\n当前我市正处于汛期，地面坍塌风险较高。各区要切实增强\n责任感和紧迫感，举一反三，加强对重点区域、重点路段的巡排\n查。要强化值班值守，确保信息渠道24小时畅通，全面提升应\n对突发地面坍塌事故的处置能力，确保人民群众生命财产安全。\n特此通知。\n市规划和自然资源局\n2026年5月25日\n（联系人：张军，联系电话：83949451、13544068115）\n公开方式：依申请公开\n深圳市规划和自然资源局办公室2026年5月26日印发\n—2—",
+    "primary_text_sha256": "29bde6ef9923478a5ac9c629ca0278d9b81d32934aa4430a2e0ee731df3eda05",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 6,
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-ad7f0cc202ae70a5628a",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "lead",
+      "unit": "区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f00aff7cc674c1c33339",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f0b8555c053080bce841",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-272234ac08a72ee28a39",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9cea071d81e5673d9d74",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-404a43371ac24e92953f",
+      "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:716f4f95dfbedbd9e0134c92fc9e2ac2dd9b9cc7f8f31478266f8c4e991c5652",
+      "quote": "拟办意见：建议请区应急局罗修杰同志牵头，会同市规自局福田局、区住建局、区水务局、区城管和综合执法局、区建工署等部门和各街道办，按照通知要求，对本辖区地面坍塌信息报送工作展开全链条自查，落实落细信息报送责任，全面提升应对突发地面坍塌事故的处置能力，确保人民群众生命财产安全",
+      "locator": "chars:594-729",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

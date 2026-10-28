@@ -1,0 +1,93 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad1f877a4-b330-48b4-b14f-a02add968016a",
+  "source_fingerprint": "266855f30775892fb57c761faa307bf4dbae5d3dfb4cbb66ed9afb3d32990388",
+  "package_fingerprint": "15e31a5b3587dc69c42def9b19abc1b6372f10963a6ea10fbcd461588f36767e",
+  "document": {
+    "title": "市规划和自然资源局关于报送整改工作推进情况佐证材料的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "64bee4a381ace660896a25d0a96bf1bd956f6bc2f6fbf49c7528fef0c623a993",
+      "path": "验证数据集-300-md/ad1f877a4-b330-48b4-b14f-a02add968016a_市规划和自然资源局关于报送整改工作推进情况佐证材料的函/佐证材料-2018年以来已立案未完成处置案件情况表.xls.md",
+      "name": "佐证材料-2018年以来已立案未完成处置案件情况表.xls.md",
+      "format": "xls",
+      "size_bytes": 673,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "67974818def437ecb673bdec084ab2b7f0f26a920d8495e6e628f610f739983e",
+      "path": "验证数据集-300-md/ad1f877a4-b330-48b4-b14f-a02add968016a_市规划和自然资源局关于报送整改工作推进情况佐证材料的函/市规划和自然资源局关于报送整改工作推进情况佐证材料的函.ofd.md",
+      "name": "市规划和自然资源局关于报送整改工作推进情况佐证材料的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1987,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于报送整改工作推进情况佐证材料的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1345号\n市规划和自然资源局关于报送整改工作推进\n情况佐证材料的函\n各区政府(新区、合作区管委会)：\n根据市委通知要求，为做好违建整治有关整改工作推进情况\n佐证材料的报送，现将有关事项通知如下，请各相关区按要求梳\n理报送：\n一、关于2018年以来已立案未完成处置违建案件作出行政\n处罚事宜整改佐证材料\n需报送以下材料：\n1.2018年以来已立案未完成处置案件情况表（表格加盖区\n政府公章）；\n2.每宗案件的立案审批表、行政处罚决定；如采用拆除或其\n他方式处理的，提供立案审批表、结案报告等材料及拆除前后的\n现场照片。\n二、没收违建案件制定处置工作计划事宜整改佐证材料\n需报送以下材料：没收案件计划填报表（表格加盖区政府公\n章）。表格可通过规划土地数字监察平台—没收案件一张图—没\n\n## 第 2 页\n\n收案件计划填报—计划系统导出功能自动生成。\n请各相关区按照“整改措施已按要求完成，形成工作闭环，\n整改成效经得起检验，未发现问题反弹”的标准，加强区级层面\n统筹，进一步核实整改落实情况，形成佐证材料，杜绝弄虚作假。\n已完成整改的，务必确保问题得到解决，实现工作闭环；尚在推\n进中的，应确保工作计划有效落实整改要求、符合实际情况，具\n备可实施性和可完成性。上述佐证材料需于5月11日下班前书\n面反馈我局。材料提交后，相关整改工作仍需按照市级统一部署\n继续推进，确保所有案件在规定时限内处置到位。\n此函。\n附件：1.2018年以来已立案未完成处置案件情况表\n市规划和自然资源局\n2026年5月9日\n（联系人及电话：刘奇州，83949048；孙玉龙，23930128）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "ac8235b54a6e685f8878b012560bfe0bb2929d48f0562ec254b72a675046f867",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 0,
+      "section_count": 0,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": []
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "佐证材料-2018年以来已立案未完成处置案件情况表.xls.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于报送整改工作推进情况佐证材料的函.ofd.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

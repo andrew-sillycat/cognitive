@@ -1,0 +1,81 @@
+{
+  "schema_version": "pca-routing-case-workflow/3.0",
+  "revision": "2026-09-03.1",
+  "case_workflows": [
+    {
+      "case_type_id": "government.pca-routing",
+      "name": "政务来文拟办路由",
+      "initial_state": "received",
+      "terminal_states": ["released", "failed"],
+      "journey_definition": {
+        "journey_id": "journey:pca-routing",
+        "journey_type": "pca_routing",
+        "name": "公文收文拟办路由",
+        "goal": "将一件来文转换为可审计的主办/协办分派建议并完成发布",
+        "subject_type": "RoutingCase",
+        "subject_types": ["RoutingCase"],
+        "identity_rule": "case_id + source_document_ids",
+        "tracked_object_type": "ResponsibilityMatter",
+        "aggregate_types": ["ResponsibilityMatter", "WorkItem"],
+        "terminal_object_type": null,
+        "subject_required_for_matter": false,
+        "target_object_required_for_matter": true,
+        "trigger": {"event_type": "document.received", "identity": "case_id"},
+        "outcome_def": {"terminal_object_type": "PCAProposal", "terminal_states": ["released"], "requires_evidence": true},
+        "states": [
+          {"state": "received", "name": "收文接收"},
+          {"state": "ai_reasoning", "name": "AI事项识别与责任推理"},
+          {"state": "proposed", "name": "拟办建议形成"},
+          {"state": "office_correction", "name": "办公室复核修正"},
+          {"state": "office_corrected", "name": "拟办意见已修正"},
+          {"state": "approved", "name": "领导批办"},
+          {"state": "released", "name": "拟办路由结果发布"},
+          {"state": "review_required", "name": "需要人工复核"},
+          {"state": "blocked", "name": "路由阻断"}
+        ],
+        "parallel_states": [],
+        "transitions": [
+          {"from": "received", "to": "ai_reasoning", "event": "case.proof_checked"},
+          {"from": "ai_reasoning", "to": "proposed", "event": "proposal.created"},
+          {"from": "proposed", "to": "office_correction", "event": "review.required"},
+          {"from": "office_correction", "to": "office_corrected", "event": "proposal.corrected"},
+          {"from": "office_corrected", "to": "approved", "event": "proposal.approved"},
+          {"from": "proposed", "to": "approved", "event": "proposal.approved"},
+          {"from": "approved", "to": "released", "event": "proposal.released"}
+        ],
+        "allowed_actions": ["proposal.create", "proposal.correct", "proposal.approve", "proposal.release"]
+      },
+      "states": [
+        {"state": "received", "name": "已接收"},
+        {"state": "evidence_ready", "name": "证据已装载"},
+        {"state": "matter_compiled", "name": "责任事项已编译"},
+        {"state": "reasoning", "name": "职责推理中"},
+        {"state": "adjudicating", "name": "主协办裁决中"},
+        {"state": "proof_checked", "name": "证据门禁已完成"},
+        {"state": "proposed", "name": "拟办提案已形成"},
+        {"state": "review_required", "name": "需要人工复核"},
+        {"state": "released", "name": "拟办结果已发布"},
+        {"state": "failed", "name": "执行失败"}
+      ],
+      "transitions": [
+        {"from": "received", "to": "evidence_ready", "event": "evidence.loaded"},
+        {"from": "evidence_ready", "to": "matter_compiled", "event": "matter.compiled"},
+        {"from": "matter_compiled", "to": "reasoning", "event": "reasoning.started"},
+        {"from": "reasoning", "to": "adjudicating", "event": "adjudication.started"},
+        {"from": "adjudicating", "to": "proof_checked", "event": "proof.checked"},
+        {"from": "proof_checked", "to": "proposed", "event": "proposal.created"},
+        {"from": "proof_checked", "to": "review_required", "event": "review.required"},
+        {"from": "proposed", "to": "released", "event": "proposal.released"},
+        {"from": "proposed", "to": "review_required", "event": "review.required"},
+        {"from": "review_required", "to": "received", "event": "case.reopened"},
+        {"from": "failed", "to": "received", "event": "case.reopened"},
+        {"from": "received", "to": "failed", "event": "case.failed"},
+        {"from": "evidence_ready", "to": "failed", "event": "case.failed"},
+        {"from": "matter_compiled", "to": "failed", "event": "case.failed"},
+        {"from": "reasoning", "to": "failed", "event": "case.failed"},
+        {"from": "adjudicating", "to": "failed", "event": "case.failed"},
+        {"from": "proof_checked", "to": "failed", "event": "case.failed"}
+      ]
+    }
+  ]
+}

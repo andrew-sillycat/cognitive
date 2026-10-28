@@ -1,0 +1,3474 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "3432732a32616836b7732bc761c817e3a2ba5a1d27678fe7f9f13243a9a118d1",
+    "extraction_context_fingerprint": "9cb8b8054f3916a660c2db9b36d947e9b80b42fa43496d51a59ec245701c622a",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "5586f5ce6525c10cd3e272b9b76590a24fde2bf83904caea1f722573156aff3c"
+  },
+  "packet_digest": "4416e7a21b27a7d40a71ba575393df225fc884f59dab3631d69bf7d041bc7a39",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "一、进一步压实三防责任。各地各部门要坚持把责任落实作\n为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责\n任、行业部门监管责任以及有关企事业单位主要负责人防洪保安\n全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上\n级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指\n挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级\n各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、\n工作不落实。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "压实",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "报备",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "三防责任",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "上级三防指挥部",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "压紧压实地方党委和政府主体责任、行业部门监管责任以及有关企事业单位主要负责人防洪保安全第一责任人责任",
+            "target": "三防责任",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保责任不断档、指挥不脱节",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:254-280",
+                "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地",
+          "各级三防指挥部"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "压实",
+          "三防责任",
+          "报备"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:254-280",
+            "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:281-309",
+            "quote": "为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:310-338",
+            "quote": "任、行业部门监管责任以及有关企事业单位主要负责人防洪保安",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:339-367",
+            "quote": "全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:368-398",
+            "quote": "级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:457-463",
+            "quote": "工作不落实。",
+            "source_ref": "seg-020"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "一、进一步压实三防责任。各地各部门要坚持把责任落实作\n为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责\n任、行业部门监管责任以及有关企事业单位主要负责人防洪保安\n全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上\n级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指\n挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级\n各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、\n工作不落实。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织上岗到位",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "各级各类三防责任人",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "迅速上岗到位，履职尽责",
+            "target": "各级各类三防责任人",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "坚决杜绝责任悬空、工作不落实",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:254-280",
+                "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各级三防指挥部"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "组织",
+          "上岗到位"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:254-280",
+            "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:281-309",
+            "quote": "为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:310-338",
+            "quote": "任、行业部门监管责任以及有关企事业单位主要负责人防洪保安",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:339-367",
+            "quote": "全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:368-398",
+            "quote": "级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:457-463",
+            "quote": "工作不落实。",
+            "source_ref": "seg-020"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "二、进一步完善三防预案和工作机制。各地各部门要结合前\n期防汛防风工作实际，全面检查修订三防应急预案、工作指引以\n及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、\n会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调\n配、信息报送和舆情应对等各项工作机制，提升针对性和可操作\n性，确保实用管用。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "检查修订",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "三防应急预案、工作指引以及《防汛防台风应急响应操作手册和指挥流程》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "完善监测预警、会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调配、信息报送和舆情应对等各项工作机制，提升针对性和可操作性",
+            "target": "三防应急预案、工作指引以及《防汛防台风应急响应操作手册和指挥流程》",
+            "change_type": "其他",
+            "change_dimensions": [
+              "质量",
+              "功能"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保实用管用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:475-501",
+                "quote": "二、进一步完善三防预案和工作机制。各地各部门要结合前",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "检查修订",
+          "三防应急预案"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:475-501",
+            "quote": "二、进一步完善三防预案和工作机制。各地各部门要结合前",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:502-530",
+            "quote": "期防汛防风工作实际，全面检查修订三防应急预案、工作指引以",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:531-560",
+            "quote": "及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:561-589",
+            "quote": "会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:590-618",
+            "quote": "配、信息报送和舆情应对等各项工作机制，提升针对性和可操作",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:619-628",
+            "quote": "性，确保实用管用。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛\n期不过、排查不停、整改不止”要求，持续深入开展行业部门主\n导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分\n级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。\n要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、\n泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行\n洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水\n临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位\n排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空\n间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展排查",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "风险隐患",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "全面梳理完善风险隐患台账，并按照风险程度分级落实管控和整治责任，做到排查、管控、整治、销号管理闭环",
+            "target": "风险隐患",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "信息完整性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "做到排查、管控、整治、销号管理闭环",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:629-655",
+                "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "排查",
+          "风险隐患"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:629-655",
+            "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:656-684",
+            "quote": "期不过、排查不停、整改不止”要求，持续深入开展行业部门主",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:685-713",
+            "quote": "导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:714-743",
+            "quote": "级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:744-772",
+            "quote": "要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:773-801",
+            "quote": "泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:802-830",
+            "quote": "洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:831-859",
+            "quote": "临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:860-888",
+            "quote": "排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:889-917",
+            "quote": "间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+            "source_ref": "seg-037"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛\n期不过、排查不停、整改不止”要求，持续深入开展行业部门主\n导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分\n级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。\n要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、\n泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行\n洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水\n临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位\n排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空\n间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "排查",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "江河湖库堤防、穿堤建筑物、险工险段、溢洪道、泄洪道等水利工程",
+            "type": "基础设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "及时做好泄洪道、溢洪道清淤除杂",
+            "target": "泄洪道、溢洪道",
+            "change_type": "修复",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保行洪排水畅通",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:629-655",
+                "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "排查",
+          "水利工程"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:629-655",
+            "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:656-684",
+            "quote": "期不过、排查不停、整改不止”要求，持续深入开展行业部门主",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:685-713",
+            "quote": "导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:714-743",
+            "quote": "级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:744-772",
+            "quote": "要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:773-801",
+            "quote": "泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:802-830",
+            "quote": "洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:831-859",
+            "quote": "临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:860-888",
+            "quote": "排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:889-917",
+            "quote": "间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+            "source_ref": "seg-037"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛\n期不过、排查不停、整改不止”要求，持续深入开展行业部门主\n导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分\n级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。\n要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、\n泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行\n洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水\n临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位\n排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空\n间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "排查",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "交通设施高边坡、高填方、急弯陡坡、临水临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "type": "基础设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "逐点落实排水、挡水、封控和人员疏散措施",
+            "target": "地铁、地下车库、地下商场、下穿隧道等地下空间",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "严防人员伤亡",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:629-655",
+                "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "排查",
+          "重点部位"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:629-655",
+            "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:656-684",
+            "quote": "期不过、排查不停、整改不止”要求，持续深入开展行业部门主",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:685-713",
+            "quote": "导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:714-743",
+            "quote": "级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:744-772",
+            "quote": "要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:773-801",
+            "quote": "泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:802-830",
+            "quote": "洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:831-859",
+            "quote": "临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:860-888",
+            "quote": "排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:889-917",
+            "quote": "间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+            "source_ref": "seg-037"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、\n台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会\n商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪\n沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、\n旅游景区、养老机构、学校、医院等重点区域和人员密集场所的\n安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬\n性措施，坚决、提前、果断、彻底转移危险区域人员。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强会商研判",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "雨情、水情、风情、汛情变化",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "及时启动应急响应",
+            "target": "应急响应",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "扎实做好防御工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:922-949",
+                "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "会商研判"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:922-949",
+            "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:950-978",
+            "quote": "台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:979-1007",
+            "quote": "商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1008-1037",
+            "quote": "沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1038-1066",
+            "quote": "旅游景区、养老机构、学校、医院等重点区域和人员密集场所的",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1067-1097",
+            "quote": "安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1113-1137",
+            "quote": "性措施，坚决、提前、果断、彻底转移危险区域人员。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、\n台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会\n商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪\n沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、\n旅游景区、养老机构、学校、医院等重点区域和人员密集场所的\n安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬\n性措施，坚决、提前、果断、彻底转移危险区域人员。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强安全管控",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "山洪沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、旅游景区、养老机构、学校、医院等重点区域和人员密集场所",
+            "type": "场所",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "严格落实临灾预警“叫应”、转移避险“四个一律”等硬性措施，坚决、提前、果断、彻底转移危险区域人员",
+            "target": "危险区域人员",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "坚决、提前、果断、彻底转移危险区域人员",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:922-949",
+                "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "安全管控",
+          "转移避险"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:922-949",
+            "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:950-978",
+            "quote": "台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:979-1007",
+            "quote": "商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1008-1037",
+            "quote": "沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1038-1066",
+            "quote": "旅游景区、养老机构、学校、医院等重点区域和人员密集场所的",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1067-1097",
+            "quote": "安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1113-1137",
+            "quote": "性措施，坚决、提前、果断、彻底转移危险区域人员。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "五、进一步强化应急处置。各地各部门要严格执行汛期24\n小时值班值守和领导带班制度，加强关键岗位值班力量，确保指\n挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，\n以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速\n响应、调拨和运输机制，提升断路、断网、断电等极端情况下的\n应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾\n后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险\n情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅\n值班电话：020-83137111，传真：020-83137222）。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "执行值班值守",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "汛期24小时值班值守和领导带班制度",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "加强关键岗位值班力量",
+            "target": "关键岗位值班力量",
+            "change_type": "其他",
+            "change_dimensions": [
+              "规模"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保指挥调度高效顺畅",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1138-1164",
+                "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "值班值守"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "五、进一步强化应急处置。各地各部门要严格执行汛期24\n小时值班值守和领导带班制度，加强关键岗位值班力量，确保指\n挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，\n以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速\n响应、调拨和运输机制，提升断路、断网、断电等极端情况下的\n应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾\n后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险\n情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅\n值班电话：020-83137111，传真：020-83137222）。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强统筹调度和预置布防",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "消防救援、专业抢险和社会救援等力量，以及抢险物资、装备",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "健全应急物资快速响应、调拨和运输机制",
+            "target": "应急物资快速响应、调拨和运输机制",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "提升断路、断网、断电等极端情况下的应急保障能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1138-1164",
+                "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "统筹调度",
+          "预置布防"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "五、进一步强化应急处置。各地各部门要严格执行汛期24\n小时值班值守和领导带班制度，加强关键岗位值班力量，确保指\n挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，\n以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速\n响应、调拨和运输机制，提升断路、断网、断电等极端情况下的\n应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾\n后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险\n情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅\n值班电话：020-83137111，传真：020-83137222）。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "做好受灾群众安置、医疗救治、生活救助和灾后恢复",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "受灾群众",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "加强宣传引导和舆情应对，及时回应社会关切",
+            "target": "社会关切",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "及时回应社会关切",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1138-1164",
+                "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "安置",
+          "救助"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "五、进一步强化应急处置。各地各部门要严格执行汛期24\n小时值班值守和领导带班制度，加强关键岗位值班力量，确保指\n挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，\n以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速\n响应、调拨和运输机制，提升断路、断网、断电等极端情况下的\n应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾\n后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险\n情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅\n值班电话：020-83137111，传真：020-83137222）。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报告",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重要险情灾情",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "第一时间报告省三防办、省应急管理厅",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1138-1164",
+                "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "报告",
+          "险情灾情"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并\n于8月14日前将工作落实情况反馈省三防办。",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "细化工作措施",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "工作措施",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "抓好贯彻落实",
+            "target": "工作措施",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "抓好贯彻落实",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1405-1431",
+                "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "细化",
+          "工作措施"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1405-1431",
+            "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1432-1453",
+            "quote": "于8月14日前将工作落实情况反馈省三防办。",
+            "source_ref": "seg-056"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并\n于8月14日前将工作落实情况反馈省三防办。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "工作落实情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "于8月14日前将工作落实情况反馈省三防办",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1405-1431",
+                "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "反馈",
+          "工作落实情况"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1405-1431",
+            "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1432-1453",
+            "quote": "于8月14日前将工作落实情况反馈省三防办。",
+            "source_ref": "seg-056"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:10-26",
+        "quote": "广东省防汛防旱防风总指挥部办公室",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:27-39",
+        "quote": "粤防办函〔2026〕6号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:40-58",
+        "quote": "广东省防汛防旱防风总指挥部办公室关于",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:59-73",
+        "quote": "进步做好后汛期三防工作的通知",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:74-102",
+        "quote": "各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:103-123",
+        "quote": "旱防风防冻联合指挥部，省防总各成员单位：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:124-149",
+        "quote": "为深入学习贯彻习近平总书记关于防汛救灾工作的重要指",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:150-178",
+        "quote": "示精神，认真落实《中共中央办公厅、国务院办公厅关于全力做",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:179-207",
+        "quote": "好防汛抗旱工作的通知》要求，扎实做好后汛期防风防汛各项工",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:208-236",
+        "quote": "作，全力以赴保障人民群众生命安全和全省平安稳定大局，结合",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:237-253",
+        "quote": "我省实际，现就有关事项通知如下。",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:465-473",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1103-1111",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1470-1479",
+        "quote": "203年公室12日",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1480-1490",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-058"
+      }
+    ],
+    "document_deadlines": [
+      {
+        "text": "8月14日前",
+        "subject": "各地各部门",
+        "handoff": "省三防办"
+      }
+    ],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:254-280",
+            "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:281-309",
+            "quote": "为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:310-338",
+            "quote": "任、行业部门监管责任以及有关企事业单位主要负责人防洪保安",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:339-367",
+            "quote": "全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:368-398",
+            "quote": "级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:457-463",
+            "quote": "工作不落实。",
+            "source_ref": "seg-020"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "压实",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "三防责任",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "压紧压实地方党委和政府主体责任、行业部门监管责任以及有关企事业单位主要负责人防洪保安全第一责任人责任",
+          "target": "三防责任",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保责任不断档、指挥不脱节",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "压实",
+          "三防责任"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:339-367",
+            "quote": "全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:368-398",
+            "quote": "级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "报备",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "上级三防指挥部",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保责任不断档、指挥不脱节",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各级三防指挥部"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "报备"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:399-427",
+            "quote": "挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:457-463",
+            "quote": "工作不落实。",
+            "source_ref": "seg-020"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "组织上岗到位",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "各级各类三防责任人",
+          "type": "人员",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "迅速上岗到位，履职尽责",
+          "target": "各级各类三防责任人",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "坚决杜绝责任悬空、工作不落实",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各级三防指挥部"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "组织",
+          "上岗到位"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:475-501",
+            "quote": "二、进一步完善三防预案和工作机制。各地各部门要结合前",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:502-530",
+            "quote": "期防汛防风工作实际，全面检查修订三防应急预案、工作指引以",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:531-560",
+            "quote": "及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:561-589",
+            "quote": "会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:590-618",
+            "quote": "配、信息报送和舆情应对等各项工作机制，提升针对性和可操作",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:619-628",
+            "quote": "性，确保实用管用。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "检查修订",
+          "concept_id": "action:E18"
+        },
+        "object": {
+          "text": "三防应急预案、工作指引以及《防汛防台风应急响应操作手册和指挥流程》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "完善监测预警、会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调配、信息报送和舆情应对等各项工作机制，提升针对性和可操作性",
+          "target": "三防应急预案、工作指引以及《防汛防台风应急响应操作手册和指挥流程》",
+          "change_type": "其他",
+          "change_dimensions": [
+            "质量",
+            "功能"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保实用管用",
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "检查修订",
+          "三防应急预案"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:629-655",
+            "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:656-684",
+            "quote": "期不过、排查不停、整改不止”要求，持续深入开展行业部门主",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:685-713",
+            "quote": "导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:714-743",
+            "quote": "级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+            "source_ref": "seg-031"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "开展排查",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "风险隐患",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "全面梳理完善风险隐患台账，并按照风险程度分级落实管控和整治责任，做到排查、管控、整治、销号管理闭环",
+          "target": "风险隐患",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "信息完整性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "做到排查、管控、整治、销号管理闭环",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "排查",
+          "风险隐患"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:744-772",
+            "quote": "要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:773-801",
+            "quote": "泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行",
+            "source_ref": "seg-033"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "排查",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "江河湖库堤防、穿堤建筑物、险工险段、溢洪道、泄洪道等水利工程",
+          "type": "基础设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "及时做好泄洪道、溢洪道清淤除杂",
+          "target": "泄洪道、溢洪道",
+          "change_type": "修复",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保行洪排水畅通",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "排查",
+          "水利工程"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:802-830",
+            "quote": "洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:831-859",
+            "quote": "临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:860-888",
+            "quote": "排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:889-917",
+            "quote": "间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+            "source_ref": "seg-037"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "排查",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "交通设施高边坡、高填方、急弯陡坡、临水临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+          "type": "基础设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "逐点落实排水、挡水、封控和人员疏散措施",
+          "target": "地铁、地下车库、地下商场、下穿隧道等地下空间",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "严防人员伤亡",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "排查",
+          "重点部位"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:922-949",
+            "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:950-978",
+            "quote": "台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:979-1007",
+            "quote": "商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪",
+            "source_ref": "seg-040"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加强会商研判",
+          "concept_id": "action:E20"
+        },
+        "object": {
+          "text": "雨情、水情、风情、汛情变化",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "及时启动应急响应",
+          "target": "应急响应",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "扎实做好防御工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "会商研判"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:979-1007",
+            "quote": "商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1008-1037",
+            "quote": "沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1038-1066",
+            "quote": "旅游景区、养老机构、学校、医院等重点区域和人员密集场所的",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1067-1097",
+            "quote": "安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1113-1137",
+            "quote": "性措施，坚决、提前、果断、彻底转移危险区域人员。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加强安全管控",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "山洪沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、旅游景区、养老机构、学校、医院等重点区域和人员密集场所",
+          "type": "场所",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "严格落实临灾预警“叫应”、转移避险“四个一律”等硬性措施，坚决、提前、果断、彻底转移危险区域人员",
+          "target": "危险区域人员",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "坚决、提前、果断、彻底转移危险区域人员",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "安全管控",
+          "转移避险"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "执行值班值守",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "汛期24小时值班值守和领导带班制度",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强关键岗位值班力量",
+          "target": "关键岗位值班力量",
+          "change_type": "其他",
+          "change_dimensions": [
+            "规模"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保指挥调度高效顺畅",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "值班值守"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "加强统筹调度和预置布防",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "消防救援、专业抢险和社会救援等力量，以及抢险物资、装备",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "健全应急物资快速响应、调拨和运输机制",
+          "target": "应急物资快速响应、调拨和运输机制",
+          "change_type": "新增",
+          "change_dimensions": [
+            "功能"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "提升断路、断网、断电等极端情况下的应急保障能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "统筹调度",
+          "预置布防"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "做好受灾群众安置、医疗救治、生活救助和灾后恢复",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "受灾群众",
+          "type": "人员",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强宣传引导和舆情应对，及时回应社会关切",
+          "target": "社会关切",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "及时回应社会关切",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "安置",
+          "救助"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "报告",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "重要险情灾情",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": "第一时间报告省三防办、省应急管理厅",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "报告",
+          "险情灾情"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1405-1431",
+            "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1432-1453",
+            "quote": "于8月14日前将工作落实情况反馈省三防办。",
+            "source_ref": "seg-056"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "细化工作措施",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "工作措施",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "抓好贯彻落实",
+          "target": "工作措施",
+          "change_type": "新增",
+          "change_dimensions": [
+            "功能"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "抓好贯彻落实",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "细化",
+          "工作措施"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1405-1431",
+            "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1432-1453",
+            "quote": "于8月14日前将工作落实情况反馈省三防办。",
+            "source_ref": "seg-056"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "工作落实情况",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": "于8月14日前将工作落实情况反馈省三防办",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "反馈",
+          "工作落实情况"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:254-280",
+            "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:281-309",
+            "quote": "为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:310-338",
+            "quote": "任、行业部门监管责任以及有关企事业单位主要负责人防洪保安",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:339-367",
+            "quote": "全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:368-398",
+            "quote": "级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:457-463",
+            "quote": "工作不落实。",
+            "source_ref": "seg-020"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:254-280",
+                "quote": "一、进一步压实三防责任。各地各部门要坚持把责任落实作",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:475-501",
+            "quote": "二、进一步完善三防预案和工作机制。各地各部门要结合前",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:502-530",
+            "quote": "期防汛防风工作实际，全面检查修订三防应急预案、工作指引以",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:531-560",
+            "quote": "及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:561-589",
+            "quote": "会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:590-618",
+            "quote": "配、信息报送和舆情应对等各项工作机制，提升针对性和可操作",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:619-628",
+            "quote": "性，确保实用管用。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:475-501",
+                "quote": "二、进一步完善三防预案和工作机制。各地各部门要结合前",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:629-655",
+            "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:656-684",
+            "quote": "期不过、排查不停、整改不止”要求，持续深入开展行业部门主",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:685-713",
+            "quote": "导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:714-743",
+            "quote": "级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:744-772",
+            "quote": "要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:773-801",
+            "quote": "泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:802-830",
+            "quote": "洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:831-859",
+            "quote": "临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:860-888",
+            "quote": "排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:889-917",
+            "quote": "间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员",
+            "source_ref": "seg-037"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:629-655",
+                "quote": "三、进一步强化风险隐患排查治理。各地各部门要按照“汛",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:922-949",
+            "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:950-978",
+            "quote": "台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:979-1007",
+            "quote": "商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1008-1037",
+            "quote": "沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1038-1066",
+            "quote": "旅游景区、养老机构、学校、医院等重点区域和人员密集场所的",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1067-1097",
+            "quote": "安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1113-1137",
+            "quote": "性措施，坚决、提前、果断、彻底转移危险区域人员。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:922-949",
+                "quote": "四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1138-1164",
+            "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1165-1193",
+            "quote": "小时值班值守和领导带班制度，加强关键岗位值班力量，确保指",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1194-1223",
+            "quote": "挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1224-1252",
+            "quote": "以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1253-1281",
+            "quote": "响应、调拨和运输机制，提升断路、断网、断电等极端情况下的",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1282-1310",
+            "quote": "应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1311-1339",
+            "quote": "后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1340-1368",
+            "quote": "情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1369-1404",
+            "quote": "值班电话：020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-054"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1138-1164",
+                "quote": "五、进一步强化应急处置。各地各部门要严格执行汛期24",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1405-1431",
+            "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1432-1453",
+            "quote": "于8月14日前将工作落实情况反馈省三防办。",
+            "source_ref": "seg-056"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1405-1431",
+                "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保责任不断档、指挥不脱节"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "坚决杜绝责任悬空、工作不落实"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保实用管用"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "做到排查、管控、整治、销号管理闭环"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保行洪排水畅通"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "严防人员伤亡"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "扎实做好防御工作"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "坚决、提前、果断、彻底转移危险区域人员"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保指挥调度高效顺畅"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升断路、断网、断电等极端情况下的应急保障能力"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "及时回应社会关切"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "第一时间报告省三防办、省应急管理厅"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "抓好贯彻落实"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "于8月14日前将工作落实情况反馈省三防办"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 15,
+        "actor_scope_count": 6,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 14,
+        "work_item_count": 14,
+        "responsibility_matter_count": 14,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

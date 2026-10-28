@@ -1,0 +1,207 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af444f923-f8f3-42ee-9861-661f2377ad19a",
+  "source_fingerprint": "e7fc442d853bad39ace9a8f9ca2cf73fef9ecbf38d3e6c503dd7962f47263ae3",
+  "package_fingerprint": "33954531d40c4af41d4c9f9836617e5717d47db212e98bba5c6d9d7441171a33",
+  "document": {
+    "title": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函",
+    "sender": "深圳市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "bcb06748fbd3f416eb2b17f82b995fcab5ad14f4ae4dcb9cbd55cc9d2252310c",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1607,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "881d078d580c9b9eca74d8f76263ee53cdfbb6095c53cc7059ee592de0ff0451",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件1：深圳市综合交通十五五规划（征求意见稿）.doc.md",
+      "name": "附件1：深圳市综合交通十五五规划（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 38296,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "5932057e30476c776f7234cfe97c558ef29a76246c638fc465b531df4ac56bb4",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+      "name": "附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+      "format": "doc",
+      "size_bytes": 112682,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "28ba937cd520352749347829b42cd911d0207d14d066121d919a629b3a18a6b0",
+      "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1758,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md\n\n深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》\n\n意见的函\n\n各有关单位：\n\n按照市政府工作部署，我局牵头组织编制了《深圳市综合交通“十五五”规划（征求意见稿）》（以下简称《规划》），现再次征求各相关单位意见，请于2026年5月15日（星期五）前将书面意见反馈我局，电子版同步发送至联系人粤政易，无意见也请书面反馈。反馈意见提醒如下：\n\n一、与正文有关的意见建议，请聚焦需市级层面统筹推动的全局性或跨区域的重大事项，且经过充分论证、具备一定可操作性，并说明修改理由。\n\n二、请认真核对专栏和附件中的项目名称、建设单位、建设周期、建设内容、投资计划等信息。如有增列或删改项目，请说明理由。\n\n三、请严控知悉范围，不得随意转发扩散。\n\n此函。\n\n附件：1.深圳市综合交通“十五五”规划（征求意见稿）\n\n2.深圳市综合交通“十五五”规划编制说明\n\n（此页无正文）\n\n深圳市交通运输局\n\n2026年5月8日\n\n（联系人：余鸿峰，联系电话：13048968889）\n\n公开类型：不予公开\n\n抄送：安全应急处、综合规划处、智慧交通处、静态交通处、建设管理处、物流发展处、港航管理处、民航发展处、路政处、轨道规划处、铁路拓展处、轨道运营处、执法支队、公共交通局、交通设施处、建设中心、质监站、运行中心、道交中心、引航站、各辖区管理局。",
+    "primary_text_sha256": "f8806037b47fda251385f9895e2bec4cb6d9dbca523a25c8a3eb887433227bde",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "28ba937cd520352749347829b42cd911d0207d14d066121d919a629b3a18a6b0",
+        "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:170-197",
+            "source_quote": "按照市政府工作部署，我局牵头组织编制了《深圳市综合交",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "5932057e30476c776f7234cfe97c558ef29a76246c638fc465b531df4ac56bb4",
+        "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:406-485",
+            "source_quote": "为全面贯彻落实国家战略部署，科学谋划未来五年深圳综合交通发展蓝图，深圳市交通运输局会同相关部门组织编制了《深圳市综合交通“十五五”规划》（以下简称《规划》）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32035-32170",
+            "source_quote": "| 8-1 | 科创大道工程 | 市交通运输局统筹，会同市发改委、市规自局、南山区、宝安区、光明区、龙岗区等单位 | 2026-2030 | 包括三大工程：交通提质工程，实施同发路拓宽改造、沙河西路慢行系统提升、大眼山非机动车专用隧道新建、风貌提升、龙大高速市政化改造；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:41851-41900",
+            "source_quote": "| 序号 | 领域 | 名称 | 简要内容 | 事权范围 | 市内牵头部门 | 市内配合部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:42787-42846",
+            "source_quote": "完善“定点停靠、就近联检”管理模式，探索允许港澳游艇在指定口岸办理入境手续后，在指定口岸或授权的游艇码头间停靠和移泊。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47284-47641",
+            "source_quote": "| 19 | <br><br><br><br><br><br><br><br>城市交通<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>城市交通 | 健全电动自行车全链条治理机制 | 构建“控总量、扩供给、严监管、强科技、优机制”的综合治理体系，通过出台《深圳市电动自行车管理规定》明确牵头部门职责，实施产品负面清单管理与家庭拥车数量限制以调控规模，建设全市统一的智慧监管平台并推广RFID电子号牌实现全生命周期数字化闭环监管，同步科学补齐非机动车道与停充设施短板，探索实施重点区域分时段限行及差异化停车收费机制 | 深圳市 | 市公安交管局 | 市交通运输局、市市场监管局、市消防救援支队、市住建局、市城管和综合执法局、市司法局 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 6,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "28ba937cd520352749347829b42cd911d0207d14d066121d919a629b3a18a6b0",
+        "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:170-197",
+            "source_quote": "按照市政府工作部署，我局牵头组织编制了《深圳市综合交",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "5932057e30476c776f7234cfe97c558ef29a76246c638fc465b531df4ac56bb4",
+        "path": "验证数据集-300-md/af444f923-f8f3-42ee-9861-661f2377ad19a_深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的/附件2：深圳市综合交通“十五五”规划编制说明+.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:406-485",
+            "source_quote": "为全面贯彻落实国家战略部署，科学谋划未来五年深圳综合交通发展蓝图，深圳市交通运输局会同相关部门组织编制了《深圳市综合交通“十五五”规划》（以下简称《规划》）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32035-32170",
+            "source_quote": "| 8-1 | 科创大道工程 | 市交通运输局统筹，会同市发改委、市规自局、南山区、宝安区、光明区、龙岗区等单位 | 2026-2030 | 包括三大工程：交通提质工程，实施同发路拓宽改造、沙河西路慢行系统提升、大眼山非机动车专用隧道新建、风貌提升、龙大高速市政化改造；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:41851-41900",
+            "source_quote": "| 序号 | 领域 | 名称 | 简要内容 | 事权范围 | 市内牵头部门 | 市内配合部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:42787-42846",
+            "source_quote": "完善“定点停靠、就近联检”管理模式，探索允许港澳游艇在指定口岸办理入境手续后，在指定口岸或授权的游艇码头间停靠和移泊。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47284-47641",
+            "source_quote": "| 19 | <br><br><br><br><br><br><br><br>城市交通<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>城市交通 | 健全电动自行车全链条治理机制 | 构建“控总量、扩供给、严监管、强科技、优机制”的综合治理体系，通过出台《深圳市电动自行车管理规定》明确牵头部门职责，实施产品负面清单管理与家庭拥车数量限制以调控规模，建设全市统一的智慧监管平台并推广RFID电子号牌实现全生命周期数字化闭环监管，同步科学补齐非机动车道与停充设施短板，探索实施重点区域分时段限行及差异化停车收费机制 | 深圳市 | 市公安交管局 | 市交通运输局、市市场监管局、市消防救援支队、市住建局、市城管和综合执法局、市司法局 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市交通运输局关于再次征求《深圳市综合交通“十五五”规划（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件1：深圳市综合交通十五五规划（征求意见稿）.doc.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

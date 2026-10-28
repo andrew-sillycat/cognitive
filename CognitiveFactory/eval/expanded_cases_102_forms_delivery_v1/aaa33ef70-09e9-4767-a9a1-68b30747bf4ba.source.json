@@ -1,0 +1,390 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+  "source_fingerprint": "59e1f36225348dca2c5baa978f83628e461a6f2d2ac23afad52b766e0047692f",
+  "package_fingerprint": "aa5fd005e2e31fb36b2f4c7546bfdc54d92544b4b1466d1a3ff83da33b1656cf",
+  "document": {
+    "title": "7.9市工业和信息化局关于开展北斗典型应用案例征集工作的通知",
+    "sender": "市工业和信息化局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c196604a41625af2af1a5362ca0259441ea95db9ec92d4ab494d987a63b0f13c",
+      "path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 126401,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "038efade6943b574b95055f28879b350b33d69c8197918012466990b7830b700",
+      "path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/原文/市工业和信息化局关于开展北斗典型应用案例征集工作的通知.docx",
+      "name": "市工业和信息化局关于开展北斗典型应用案例征集工作的通知.docx",
+      "format": "docx",
+      "size_bytes": 34694,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3b16fe124086fda7bc01757472f4f1b92d2128b73d02029e9d4f238ebd83ce9c",
+      "path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/原文/市工业和信息化局关于开展北斗典型应用案例征集工作的通知.ofd",
+      "name": "市工业和信息化局关于开展北斗典型应用案例征集工作的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 235411,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "5e1964d0cc791930374e1547936c3bbfdfd7dd81826602ac533bbffda478f848",
+      "path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 49484,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e8cad0dc6b2e29e04654dcf5c3af897bf9cfbe7a3449e79c7ed7ce0017dcfc1c",
+      "path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4434,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n市工业和信息化局关于开展北斗典型应用案例征集工作的通知各区政府，市各有关单位，各有关企业：根据工业和信息化部关于北斗规模应用城市试点工作的统筹安排，第五届北斗规模应用国际峰会拟于2026年9月15—16日在湖南省株洲市举行。本届峰会由工业和信息化部、国家发展改革委、国家网信办、交通运输部、湖南省人民政府共同举办，是业内唯一经党中央、国务院批准的国家级、国际性北斗峰会，将集中展示北斗规模应用城市试点成果，并发布《2026年北斗典型应用案例集》。我市项目可积极申报，力争入选，现就有关事项通知如下：一、征集方向峰会案例主要征集方向如下：（一）大众消费领域：共享出行领域、穿戴设备领域、无人机领域、智能手机领域、平板电脑领域、其他领域。（二）工业制造领域：汽车领域、船舶领域（国内海洋渔船）、轨道交通领域、通信基站领域、航空器领域、机器人领域、基准站领域、其他领域。（三）融合创新领域：智慧城市领域、智能交通领域、智慧\n\n## 第 2 页\n\n-2-海洋领域、智慧文旅领域、应急管理领域、精准农业领域、水务领域、公安领域、城市管理领域、其他领域。二、工作要求（一）推荐与申报1.请各区（含大鹏新区、深汕特别合作区，下同）作为推荐单位，统筹组织辖区内北斗相关企业申报案例并初步遴选，原则上每个区推荐案例不少于3个，并推荐1—2家区内代表企业参展。企事业单位展位搭建布置费用自理（展位费用标准参照去年）。2.各有关单位原则上应申报1个以上案例。3.各北斗相关企业可自荐申报。（二）报送材料要求1.峰会参展意向：请各区汇总参展意向企业名单及联系人后，将电子版材料通过粤政易反馈我局联系人。2.案例材料：材料需包括案例盖章PDF扫描版、word版本（1500字以内）及相关图片、视频。请各推荐单位组织填报附件1—2，通过OA书面反馈我局，并将电子版先行通过粤政易反馈我局联系人。自荐企业填报附件2，发送至深圳信息通信研究院双邮箱（baiyun@caict.ac.cn、zhoujie1@caict.ac.cn），并抄送我局备案邮箱（xxssc@gxj.sz.gov.cn）。3.案例内容须真实、可公开，填报单位须加盖公章并对真实性负责。4.征集截止时间：2026年7月9日上午12点。本次参展及案例入选情况将作为我市北斗规模应用试点建设\n\n## 第 3 页\n\n-3-成效的重要支撑，纳入试点得分参考。请各单位高度重视，广泛动员，确保推荐案例质量。特此通知。附件1.申报案例汇总表2.北斗应用案例申报表深圳市工业和信息化局2026年7月6日（联系人：纪婉华、胡智勇，电话：88102055、88101323）\n\n## 第 4 页\n\n附件1申报案例汇总表推荐单位：序号申报单位应用领域主要做法和创新点联系人及联系方式12345\n\n## 第 5 页\n\n附件2北斗应用案例申报表一、基本信息填报单位（单位全称）单位性质政府部门企事业单位高等院校科研院所社会团体新型研发机构民营企业其他（请注明）通讯地址联系人姓名联系电话职务电子邮箱案例名称案例落地省市所属领域金融能源通信公路水路民航铁路广电自然资源海洋水利气象林草粮食生态城市建设公共卫生可穿戴设备共享单车智能手机其他（请注明）真实性和可公开性承诺我单位提供的所有材料，均真实、完整，如有不实，愿承担相应的责任；我单位提供的案例内容可对外公开。公章：年月日\n\n## 第 6 页\n\n-6-二、案例信息（一）场景描述限300字，需具体阐述案例所涉及的北斗应用场景，例如“北斗+测量测绘”“北斗+城市停车”应用场景等，避免泛化表述（如“北斗+交通”应用场景）。每个应用场景从场景特点、场景难点痛点、应用需求，以及北斗在应用场景中发挥的作用、实现的功能等维度进行阐述。（二）典型案例1.参与单位包括应用提供方、应用落地方等，单位名称用官方全称。2.案例介绍限800字，按照案例背景、解决方案、应用开展情况、商业模式四段进行描述。案例背景：介绍案例开展的政策驱动背景，或该行业发展痛点、挑战或需求，概述北斗系统的功能和优势如何匹配该行业的问题解决方案：介绍案例的技术方案、应用部署架构、关键技术等，图片需高清图片（可另外打包压缩反馈），图片不要有企业LOGO应用开展情况：总结案例的应用落地情况、应用推广情况等。文字描述可参考：“xx与xx合作，在xx开展了xx项目建设，利用xx技术，搭建了xx，实现了xx场景的应用。截至xx，本案例已在xx领域开展规模应用，累计推广xx终端xx台套，实现xx。”商业模式：简单介绍案例的盈利来源、营收方式、运营逻辑，\n\n## 第 7 页\n\n-7-例如通过产品售卖、数据服务、订阅分成等渠道，以及如何进行客户获取、应用复制。3.成效及创新限400字，按照应用成效、创新点两段进行描述。应用成效：提供量化的评估指标，展示应用北斗系统后的成效及推广价值，如成本降低、效率提升等，描述未来市场空间。文字描述可参考：“该案例取得xx大成效：一是通过xx场景实现xx业务升级/功能，取得xx效益；二是xx。随着未来xx行业市场空间xx/xx行业数字化转型需求广泛，利用北斗系统实现xx升级对于推动xx行业发展具有意义。”创新点：总结应用案例的创新点，包括但不限于理念创新、组织创新、技术创新、模式创新、管理创新、机制创新等4.案例展示提供案例应用现场相关的展示图片及视频（2分钟以内），请保证高清质量，可另外打包压缩反馈。",
+    "primary_text_sha256": "a7db4c9b30f91c1cd3b4d414f4dd4bb8243828d7ebf4e5bf40a0049873d12bad",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/原文/市工业和信息化局关于开展北斗典型应用案例征集工作的通知.ofd",
+      "text_source_path": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba/原文/市工业和信息化局关于开展北斗典型应用案例征集工作的通知.ofd",
+      "text_source_sha256": "3b16fe124086fda7bc01757472f4f1b92d2128b73d02029e9d4f238ebd83ce9c",
+      "primary_text_chars": 2273,
+      "selected_text_chars": 2273
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:5e1964d0cc791930374e1547936c3bbfdfd7dd81826602ac533bbffda478f848",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各有关单位原则上应申报1个以上案例。",
+        "start": 610,
+        "end": 628,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-05",
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09",
+          "E12"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请各推荐单位组织填报附件1—2，通过OA书面反馈我局，并将电子版先行通过粤政易反馈我局联系人。",
+        "start": 746,
+        "end": 793,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E09",
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请注明）真实性和可公开性承诺我单位提供的所有材料，均真实、完整，如有不实，愿承担相应的责任；我单位提供的案例内容可对外公开。",
+        "start": 1364,
+        "end": 1426,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:610-628",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各有关单位原则上应申报1个以上案例。",
+          "collective_scope_terms": [
+            "各有关单位"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:746-793",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "请各推荐单位组织填报附件1—2，通过OA书面反馈我局，并将电子版先行通过粤政易反馈我局联系人。",
+          "actions": [
+            "反馈",
+            "组织"
+          ],
+          "object": "填报附件1—2，通过OA书面反馈我局，并将电子版先行通过粤政易反馈我局联系人",
+          "relation_cues": [
+            "组织"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1364-1426",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "请注明）真实性和可公开性承诺我单位提供的所有材料，均真实、完整，如有不实，愿承担相应的责任；我单位提供的案例内容可对外公开。",
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-122",
+          "source_quote": "## 第 1 页 市工业和信息化局关于开展北斗典型应用案例征集工作的通知各区政府，市各有关单位，各有关企业：根据工业和信息化部关于北斗规模应用城市试点工作的统筹安排，第五届北斗规模应用国际峰会拟于2026年9月15—16日在湖南省株洲市举行。",
+          "actions": [
+            "开展"
+          ],
+          "object": "北斗典型应用案例征集工作的通知各区政府，市各有关单位，各有关企业：根据工业和信息化部关于北斗规模应用城市试点工作的统筹安排，第五届北斗规模应用国际峰会拟于2026年9月15—16日在湖南省株洲市举行",
+          "actors": [
+            {
+              "source_actor": "市工业和信息化局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "deadline_texts": [
+            "2026年9月"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:481-580",
+          "source_quote": "二、工作要求（一）推荐与申报1.请各区（含大鹏新区、深汕特别合作区，下同）作为推荐单位，统筹组织辖区内北斗相关企业申报案例并初步遴选，原则上每个区推荐案例不少于3个，并推荐1—2家区内代表企业参展。",
+          "actions": [
+            "组织"
+          ],
+          "object": "辖区内北斗相关企业申报案例并初步遴选，原则上每个区推荐案例不少于3个，并推荐1—2家区内代表企业参展",
+          "collective_scope_terms": [
+            "各区（含大鹏新区、深汕特别合作区，下同）"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "科工局",
+          "source_actor": "市工业和信息化局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:1056-1064",
+          "source_quote": "-3-成效的重要支撑，纳入试点得分参考。请各单位高度重视，广泛动员，确保推荐案例质量。特此通知。附件1.申报案例汇总表2.北斗应用案例申报表深圳市工业和信息化局2026年7月6日（联系人：纪婉华、胡智勇，电话：88102055、88101323）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "2026年9月"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 5,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-909acf5791613049e9df",
+      "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:5e1964d0cc791930374e1547936c3bbfdfd7dd81826602ac533bbffda478f848",
+      "quote": "转办意见：接市工业和信息化局《市工业和信息化局关于开展北斗典型应用案例征集工作的通知》，转请区科工信局牵头，根据来文要求组织辖区内北斗相关企业申报案例并初步遴选，原则上每个区推荐案例不少于3个，并推荐1—2家区内代表企业参展",
+      "locator": "chars:118-230",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

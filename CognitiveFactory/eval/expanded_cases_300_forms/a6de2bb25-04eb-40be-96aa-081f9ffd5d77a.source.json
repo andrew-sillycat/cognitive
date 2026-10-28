@@ -1,0 +1,89 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6de2bb25-04eb-40be-96aa-081f9ffd5d77a",
+  "source_fingerprint": "a02e994ee487bc5cf121a00235f87fa899974876046448ce36ee38b773aaff6f",
+  "package_fingerprint": "fd015a7ae595b6417fb0358d932d5ee2c269d257cc470a513a48774b671e2d4f",
+  "document": {
+    "title": "深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知",
+    "sender": "深圳市人民政府行政执法协调监督局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "aa6898769dda11b66e157767f4acf8f017eceaf0dfed996a2db8685b0200838c",
+      "path": "验证数据集-300-md/a6de2bb25-04eb-40be-96aa-081f9ffd5d77a_深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知/深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知.ofd.md",
+      "name": "深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1326,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ab1461e68924067e5c19ea496a834d4133fb18d8bb0a68112cc90e13d14f84ec",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1070,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知.ofd.md\n\n## 第 1 页\n\n深圳市人民政府行政执法协调监督局\n深圳市人民政府行政执法协调监督局关于\n提供行政执法监督工作开展情况材料的通知\n各区、市直各部门：\n根据《深圳市人大常委会2026年工作要点》安排，市人大\n常委会将于近期听取和审议市政府关于行政执法监督工作情况\n的报告，听取和审议的重点是我市行政执法监督体系建设、规范\n涉企行政执法、监督方式创新等情况。为做好全市行政执法监督\n工作情况报告的起草工作，现就有关事项通知如下：\n请各单位结合前述3项重点情况，按照基本工作情况、存在\n的问题困难和下一步工作安排及建议的结构形成书面报告，报告\n内容可以包括本区域、本系统贯彻落实《行政执法监督条例》以\n及省、市2026年度行政执法监督工作方案工作要点的情况，于\n5月29日前报送我局（粤政易先行反馈电子版至联系人）。根据\n工作安排，我局将适时会同市人大常委会监察司法工委前往相关\n单位开展现场调研。\n\n## 第 2 页\n\n特此通知。\n深圳市人民政府行政执法协调监督局\n2026年5月26日\n（联系人：陈浩、肖静怡，电话：18938087405、82019695）\n公开方式：不予公开\n—2—",
+    "primary_text_sha256": "2bf4b94236b2ce89346981e3c189efeb4ec5becc334fc22b1315926f8441fe0b",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:ab1461e68924067e5c19ea496a834d4133fb18d8bb0a68112cc90e13d14f84ec",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b098f72e06ad3e1f5fcb",
+      "case_id": "a6de2bb25-04eb-40be-96aa-081f9ffd5d77a",
+      "role": "lead",
+      "unit": "区司法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ab1461e68924067e5c19ea496a834d4133fb18d8bb0a68112cc90e13d14f84ec",
+      "quote": "转办意见：接市人民政府行政执法协调监督局《深圳市人民政府行政执法协调监督局关于提供行政执法监督工作开展情况材料的通知》，转请区司法局牵头，根据来文要求围绕我市行政执法监督体系建设、规范涉企行政执法、监督方式创新等情况，按照基本工作情况、存在的问题困难和下一步工作安排及建议的结构形成书面报告，于5月29日前经分管区领导签批后报市人民政府行政执法协调监督局",
+      "locator": "chars:130-307",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/glossary"
+	"dintal.io/harvest/foundry/groups"
 	platformerrors "dintal.io/harvest/platform/errors"
 )
 
@@ -37,6 +38,19 @@ func (s *server) handleGlossaryTerms(w http.ResponseWriter, r *http.Request) {
 			Query:    r.URL.Query().Get("q"),
 		}
 		resp, err := s.deps.SourceGlossary.ListTerms(r.Context(), filter)
+		if err == nil && resp != nil {
+			gs, selected, ok := s.filterGroupRefs(w, r)
+			if !ok {
+				return
+			}
+			items := []glossary.SourceTerm{}
+			for _, term := range resp.Items {
+				if groups.Matches(gs, selected, groups.AssetRef{Kind: "terminology", ID: term.ID}) {
+					items = append(items, term)
+				}
+			}
+			resp.Items = items
+		}
 		writeCognitiveResponse(w, resp, err)
 	case http.MethodPost:
 		var t glossary.SourceTerm

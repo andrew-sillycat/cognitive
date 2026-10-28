@@ -1,0 +1,9 @@
+{
+  "schema_version": "contextengine-auto-retail-rules/1.0",
+  "revision": "2026-08-27.1",
+  "rules": [
+    {"id": "AR-001", "name": "need_to_product", "description": "确认需求后才进入产品推荐"},
+    {"id": "AR-002", "name": "competitor_evidence", "description": "竞品结论必须有客户对话或业务记录证据"},
+    {"id": "AR-003", "name": "followup_action", "description": "行动建议必须关联当前卡点和下一步任务"}
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "a6e4e2d212ce8ee2a88cb5d0aa7e0a9ca8e4df3260a1b5d860f251cc6d059981",
+    "extraction_context_fingerprint": "a9b21688e9e0aa43d1b5b2ceb7e8a3d4d05fffdded5d523bd981b9059850855a",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "39d3a934e38351adb334d953900a0ba7ebde41f4420323159747c7c8c061d39c"
+  },
+  "packet_digest": "8cca63f9b21a82cdb07bd6787a8487e9d8299c74db675068308a3b47cda7e0e9",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a31df7b90-15b4-4812-87c2-eb4d57284c0ba",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "地见效，请各责任单位依职责填报附件3《深圳市低效用地盘整\n和非核心非法定功能用地重点项目工作进展情况表》；并请市发\n展改革委、市财政局、市工业和信息化局、市住房建设局、市国\n资委等部门结合本部门工作反馈低效用地盘活的相关工作情况。\n请各单位高度重视，于2026年5月15日（周五）下班前将\n相关情况反馈我局，并注明联系人及联系方式，电子版可先行粤\n政易反馈，请予以支持。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "附件3《深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表》",
+            "type": "数据材料",
+            "concept_id": "object:data_material"
+          },
+          {
+            "text": "低效用地盘活的相关工作情况",
+            "type": "数据材料",
+            "concept_id": "object:data_material"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "低效用地盘整和非核心非法定功能用地调整",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "落实市政府工作安排，跟踪各责任单位项目实施情况，及时查摆问题、解决问题，齐抓共管，推动该项工作任务高质量开展，落地见效",
+        "deliverables": [
+          {
+            "text": "相关情况",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各责任单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:593-621",
+                "quote": "地见效，请各责任单位依职责填报附件3《深圳市低效用地盘整",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:651-679",
+                "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:651-679",
+                "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:651-679",
+                "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "市住房建设局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:651-679",
+                "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "市国资委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:651-679",
+                "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "电子版可先行粤政易反馈"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "2026年5月15日（周五）下班前",
+            "subject": "相关情况",
+            "handoff": "反馈我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:593-621",
+            "quote": "地见效，请各责任单位依职责填报附件3《深圳市低效用地盘整",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:622-650",
+            "quote": "和非核心非法定功能用地重点项目工作进展情况表》；并请市发",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:651-679",
+            "quote": "展改革委、市财政局、市工业和信息化局、市住房建设局、市国",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "资委等部门结合本部门工作反馈低效用地盘活的相关工作情况。",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-737",
+            "quote": "请各单位高度重视，于2026年5月15日（周五）下班前将",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:738-766",
+            "quote": "相关情况反馈我局，并注明联系人及联系方式，电子版可先行粤",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:767-778",
+            "quote": "政易反馈，请予以支持。",
+            "source_ref": "seg-031"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-53",
+        "quote": "## 文件：市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:243-270",
+        "quote": "根据《深圳市人民政府关于印发2026年市政府重点工作和",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:271-301",
+        "quote": "提质增效“十大计划”责任分工表的通知》（深府〔2026〕12",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:302-330",
+        "quote": "号，附件1）、《市规划和自然资源局关于印发深圳市低效用地",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:331-359",
+        "quote": "盘整和非核心非法定功能用地调整规划及三年行动方案的通知》",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:360-391",
+        "quote": "（深规划资源〔2026〕83号，附件2），我局负责统筹推进低效",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:392-420",
+        "quote": "用地盘整和非核心非法定功能用地调整实施，对各责任单位项目",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:421-439",
+        "quote": "实施情况进行跟踪评价，形成工作报告。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:451-477",
+        "quote": "经梳理，市政府重点工作、提质增效“十大计划”、深圳市",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:478-505",
+        "quote": "低效用地盘整和非核心非法定功能用地调整三年行动方案确定",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:506-534",
+        "quote": "重点推进的低效用地盘整和非核心非法定功能用地共55个。为",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:535-563",
+        "quote": "落实市政府工作安排，跟踪各责任单位项目实施情况，及时查摆",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:564-592",
+        "quote": "问题、解决问题，齐抓共管，推动该项工作任务高质量开展，落",
+        "source_ref": "seg-024"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月15日（周五）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "填报"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

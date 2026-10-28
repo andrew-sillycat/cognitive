@@ -1,0 +1,413 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a31df7b90-15b4-4812-87c2-eb4d57284c0ba",
+  "source_fingerprint": "731b6df0fcbcfb0cb3ccaa4b29f1415e38eef89a387154b0452143a2d6d88691",
+  "package_fingerprint": "39fc5b0ffe52b95391d303a5be7fe03070441b833947ff253bd7a896806f3a8e",
+  "document": {
+    "title": "市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ec62d62b0745497ddb9e89a08cd0bb21b323ea87e4e46ae77752e2c225da7ea3",
+      "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函.ofd.md",
+      "name": "市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2598,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "fbf395f43b1d34b74f9e60e0f5d256921769eabfedd60c35091a0b7be58e00c4",
+      "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/附件1：深圳市人民政府关于印发2026年市政府重点工作和提质增效“十大计划”责任分工表的通知.tar.gz.md",
+      "name": "附件1：深圳市人民政府关于印发2026年市政府重点工作和提质增效“十大计划”责任分工表的通知.tar.gz.md",
+      "format": "gz",
+      "size_bytes": 1437,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "e16ec8a16b914c1db3c7c51070275b22a27a8e5f4e4b63e9c6db06da7dacf6a5",
+      "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/附件2：市规划和自然资源局关于印发深圳市低效用地盘整和非核心非法定功能用地调整规划及三年行动方案的通知.tar.gz.md",
+      "name": "附件2：市规划和自然资源局关于印发深圳市低效用地盘整和非核心非法定功能用地调整规划及三年行动方案的通知.tar.gz.md",
+      "format": "gz",
+      "size_bytes": 1035,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "3f0464711a4c0be595eef22286463afef4b8b87a736c5c8a5e370eedda659ba8",
+      "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.xls.md",
+      "name": "附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.xls.md",
+      "format": "xls",
+      "size_bytes": 84642,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "df693f6e03999e37a9e1522bbb9fc7ad56e5423aa232c0a82c6516217bbfb798",
+      "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/（PDF版）附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.pdf.md",
+      "name": "（PDF版）附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 39583,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1353号\n市规划和自然资源局关于填报低效用地\n盘整和非核心非法定功能用地重点\n项目工作进展的函\n市发展改革委、市财政局、市教育局、市工业和信息化局、市公\n安局、市司法局、市人力资源保障局、市住房建设局、市交通运\n输局、市水务局、市国资委、深圳供电局、各区政府、大鹏新区\n管委会、市前海管理局、市巴士集团：\n根据《深圳市人民政府关于印发2026年市政府重点工作和\n提质增效“十大计划”责任分工表的通知》（深府〔2026〕12\n号，附件1）、《市规划和自然资源局关于印发深圳市低效用地\n盘整和非核心非法定功能用地调整规划及三年行动方案的通知》\n（深规划资源〔2026〕83号，附件2），我局负责统筹推进低效\n用地盘整和非核心非法定功能用地调整实施，对各责任单位项目\n实施情况进行跟踪评价，形成工作报告。\n\n## 第 2 页\n\n经梳理，市政府重点工作、提质增效“十大计划”、深圳市\n低效用地盘整和非核心非法定功能用地调整三年行动方案确定\n重点推进的低效用地盘整和非核心非法定功能用地共55个。为\n落实市政府工作安排，跟踪各责任单位项目实施情况，及时查摆\n问题、解决问题，齐抓共管，推动该项工作任务高质量开展，落\n地见效，请各责任单位依职责填报附件3《深圳市低效用地盘整\n和非核心非法定功能用地重点项目工作进展情况表》；并请市发\n展改革委、市财政局、市工业和信息化局、市住房建设局、市国\n资委等部门结合本部门工作反馈低效用地盘活的相关工作情况。\n请各单位高度重视，于2026年5月15日（周五）下班前将\n相关情况反馈我局，并注明联系人及联系方式，电子版可先行粤\n政易反馈，请予以支持。\n此函。\n附件：1.深圳市人民政府关于印发2026年市政府重点工作\n和提质增效“十大计划”责任分工表的通知\n2.市规划和自然资源局关于印发深圳市低效用地盘\n整和非核心非法定功能用地调整规划及三年行动\n方案的通知\n3.深圳市低效用地盘整和非核心非法定功能用地重\n—2—\n\n## 第 3 页\n\n点项目工作进展情况表\n市规划和自然资源局\n2026年5月8日\n（联系人及电话：黄孚中，15018322728；王琪，\n15975459762）\n—3—\n\n## 第 4 页\n\n公开方式：依申请公开\n—4—",
+    "primary_text_sha256": "19ed2576e1a0751b4766ce64529fbb1096db0ac792f2f62b1592950d490aef94",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 5,
+      "input_file_count": 1,
+      "omitted_attachment_count": 4
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "3f0464711a4c0be595eef22286463afef4b8b87a736c5c8a5e370eedda659ba8",
+        "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2350-3298",
+            "source_quote": "| 序号 | 辖区 | 项目名称 | 用地面积<br>（公顷） | 工作进展 （请更新进展情况） | 下一步计划 | 存在问题及解决方案 | 是否列入土地整备计划 | 土地整备工作开展情况<br>（请补充进展情况） | 是否列入《深圳市低效用地盘整和非核心非法定功能用地调整三年行动方案（2025-2027年）》 | 是否列入《2026年提质增效“十大计划”责任分工表》 | 责任单位<br>(请各责任单位依职责填报工作情况） |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8703-8759",
+            "source_quote": "目前福田区政府正会同特发集团编制详细蓝图，后续结合地铁22号线一期香蜜湖南区停车场工程建设进展确定公园建设时序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11694-11801",
+            "source_quote": "| 7 | 福田区 | 鹏城技师学院侨城校区 | 3 | 关于中职院校的搬迁，市长提出按照“成熟一个、立项一个、搬迁一个”的原则，相关学校搬迁后的用地应依法依规收回，市规划和自然资源局牵头科学合理确定后续使用事宜。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15997-16050",
+            "source_quote": "10月取得《建设用地规划许可证》、《深圳市土地使用权出让合同》和《不动产权证书》，现与全运会同步投入使用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17071-17148",
+            "source_quote": "市规划和自然资源局罗湖管理局已提前介入项目标图建库、土地信息及规划核查工作，同时项目规划方案受到《住宅项目规范》政策影响，中粮集团正在进一步优化规划方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18419-18435",
+            "source_quote": "目前正在办理建设用地规划许可证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19204-19282",
+            "source_quote": "| 14 | 盐田区 | 洪安围片区 | 4.2 | 该项目纳入《2017年深圳市城市更新单元计划盐田区第一批计划》，2022年3月计划调整改造类型居改居。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:23506-23574",
+            "source_quote": "按照市政府和市领导的相关部署，该项目由市住建局牵头，会同我局、安居集团确定开发建设方案，之后我局根据开发建设方案完成所需的法定图则调整。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:23574-23656",
+            "source_quote": "至2024年1月，我局已协助住建部门编制形成了较为稳定开发建设方案，基本确定了项目用地范围与开发强度，形成了规划调整初步方案，同时配合南山区政府开展了收地征拆工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:34387-34439",
+            "source_quote": "1、建议新安街道办会同区城市更新和土地整备局、宝投加快完善土地整备工作，于1月30日前完成土地入库工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:38000-38080",
+            "source_quote": "<br>3.铁岗二站、铁岗泵站（综合楼）和深水铁岗泵站三个泵站均为深水集团及深水宝安已办理产权用地，经初步沟通，暂未有意愿开展土地整备，故尚未列入土地整备计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:56756-56838",
+            "source_quote": "目前该项目实施方案已经新区常务会议审议印发，与相关权利人签订补偿协议书，并完成相关补偿款项支付，正配合相关权利人开展国有资产处置，待处置完成后开展用地清理移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "df693f6e03999e37a9e1522bbb9fc7ad56e5423aa232c0a82c6516217bbfb798",
+        "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/（PDF版）附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:56-72",
+            "source_quote": "土地整备工作开展情 责任单位",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:130-174",
+            "source_quote": "序号 辖区 项目名称 下一步计划 存在问题及解决方案 况 (请各责任单位依职责填报工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2695-2738",
+            "source_quote": "目前福田区政府正会同特发集团编制详细蓝图，后续结合地铁22号线一期香蜜湖南区停车场工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3499-3521",
+            "source_quote": "和自然资源局牵头科学合理确定后续使用事宜。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4754-4796",
+            "source_quote": "许可证》、《深圳市土地使用权出让合同》和《不动产权证书》，现与全运会同步投入使用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5052-5106",
+            "source_quote": "市规划和自然资源局罗湖管理局已提前介入项目标图建库、土地信息及规划核查工作，同时项 否 是 是 罗湖区政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5679-5695",
+            "source_quote": "目前正在办理建设用地规划许可证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5700-5752",
+            "source_quote": "该项目纳入《2017年深圳市城市更新单元计划盐田区第一批计划》，2022年3月计划调整改造类型居改居。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6194-6237",
+            "source_quote": "按照市政府和市领导的相关部署，该项目由市住建局牵头，会同我局、安居集团确定开发建设方",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6299-6348",
+            "source_quote": "基本确定了项目用地范围与开发强度，形成了规划调整初步方案，同时配合南山区政府开展了收地征拆工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8080-8132",
+            "source_quote": "1、建议新安街道办会同区城市更新和土地整备局、宝投加快完善土地整备工作，于1月30日前完成土地入库工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8679-8739",
+            "source_quote": "3.铁岗二站、铁岗泵站（综合楼）和深水铁岗泵站三个泵站均为深水集团及深水宝安已办理产权用地，经初步沟通，暂未有意愿开",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14713-14764",
+            "source_quote": "协议书，并完成相关补偿款项支付，正配合相关权利人开展国有资产处置，待处置完成后开展用地清理移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 25,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "3f0464711a4c0be595eef22286463afef4b8b87a736c5c8a5e370eedda659ba8",
+        "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2350-3298",
+            "source_quote": "| 序号 | 辖区 | 项目名称 | 用地面积<br>（公顷） | 工作进展 （请更新进展情况） | 下一步计划 | 存在问题及解决方案 | 是否列入土地整备计划 | 土地整备工作开展情况<br>（请补充进展情况） | 是否列入《深圳市低效用地盘整和非核心非法定功能用地调整三年行动方案（2025-2027年）》 | 是否列入《2026年提质增效“十大计划”责任分工表》 | 责任单位<br>(请各责任单位依职责填报工作情况） |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8703-8759",
+            "source_quote": "目前福田区政府正会同特发集团编制详细蓝图，后续结合地铁22号线一期香蜜湖南区停车场工程建设进展确定公园建设时序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11694-11801",
+            "source_quote": "| 7 | 福田区 | 鹏城技师学院侨城校区 | 3 | 关于中职院校的搬迁，市长提出按照“成熟一个、立项一个、搬迁一个”的原则，相关学校搬迁后的用地应依法依规收回，市规划和自然资源局牵头科学合理确定后续使用事宜。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15997-16050",
+            "source_quote": "10月取得《建设用地规划许可证》、《深圳市土地使用权出让合同》和《不动产权证书》，现与全运会同步投入使用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17071-17148",
+            "source_quote": "市规划和自然资源局罗湖管理局已提前介入项目标图建库、土地信息及规划核查工作，同时项目规划方案受到《住宅项目规范》政策影响，中粮集团正在进一步优化规划方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18419-18435",
+            "source_quote": "目前正在办理建设用地规划许可证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19204-19282",
+            "source_quote": "| 14 | 盐田区 | 洪安围片区 | 4.2 | 该项目纳入《2017年深圳市城市更新单元计划盐田区第一批计划》，2022年3月计划调整改造类型居改居。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:23506-23574",
+            "source_quote": "按照市政府和市领导的相关部署，该项目由市住建局牵头，会同我局、安居集团确定开发建设方案，之后我局根据开发建设方案完成所需的法定图则调整。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:23574-23656",
+            "source_quote": "至2024年1月，我局已协助住建部门编制形成了较为稳定开发建设方案，基本确定了项目用地范围与开发强度，形成了规划调整初步方案，同时配合南山区政府开展了收地征拆工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:34387-34439",
+            "source_quote": "1、建议新安街道办会同区城市更新和土地整备局、宝投加快完善土地整备工作，于1月30日前完成土地入库工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:38000-38080",
+            "source_quote": "<br>3.铁岗二站、铁岗泵站（综合楼）和深水铁岗泵站三个泵站均为深水集团及深水宝安已办理产权用地，经初步沟通，暂未有意愿开展土地整备，故尚未列入土地整备计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:56756-56838",
+            "source_quote": "目前该项目实施方案已经新区常务会议审议印发，与相关权利人签订补偿协议书，并完成相关补偿款项支付，正配合相关权利人开展国有资产处置，待处置完成后开展用地清理移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "df693f6e03999e37a9e1522bbb9fc7ad56e5423aa232c0a82c6516217bbfb798",
+        "path": "验证数据集-300-md/a31df7b90-15b4-4812-87c2-eb4d57284c0ba_市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函/（PDF版）附件3：深圳市低效用地盘整和非核心非法定功能用地重点项目工作进展情况表.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:56-72",
+            "source_quote": "土地整备工作开展情 责任单位",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:130-174",
+            "source_quote": "序号 辖区 项目名称 下一步计划 存在问题及解决方案 况 (请各责任单位依职责填报工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2695-2738",
+            "source_quote": "目前福田区政府正会同特发集团编制详细蓝图，后续结合地铁22号线一期香蜜湖南区停车场工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3499-3521",
+            "source_quote": "和自然资源局牵头科学合理确定后续使用事宜。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4754-4796",
+            "source_quote": "许可证》、《深圳市土地使用权出让合同》和《不动产权证书》，现与全运会同步投入使用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5052-5106",
+            "source_quote": "市规划和自然资源局罗湖管理局已提前介入项目标图建库、土地信息及规划核查工作，同时项 否 是 是 罗湖区政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5679-5695",
+            "source_quote": "目前正在办理建设用地规划许可证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5700-5752",
+            "source_quote": "该项目纳入《2017年深圳市城市更新单元计划盐田区第一批计划》，2022年3月计划调整改造类型居改居。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6194-6237",
+            "source_quote": "按照市政府和市领导的相关部署，该项目由市住建局牵头，会同我局、安居集团确定开发建设方",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6299-6348",
+            "source_quote": "基本确定了项目用地范围与开发强度，形成了规划调整初步方案，同时配合南山区政府开展了收地征拆工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8080-8132",
+            "source_quote": "1、建议新安街道办会同区城市更新和土地整备局、宝投加快完善土地整备工作，于1月30日前完成土地入库工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8679-8739",
+            "source_quote": "3.铁岗二站、铁岗泵站（综合楼）和深水铁岗泵站三个泵站均为深水集团及深水宝安已办理产权用地，经初步沟通，暂未有意愿开",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14713-14764",
+            "source_quote": "协议书，并完成相关补偿款项支付，正配合相关权利人开展国有资产处置，待处置完成后开展用地清理移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于填报低效用地盘整和非核心非法定功能用地重点项目工作进展的函.ofd.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件1：深圳市人民政府关于印发2026年市政府重点工作和提质增效“十大计划”责任分工表的通知.tar.gz.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2：市规划和自然资源局关于印发深圳市低效用地盘整和非核心非法定功能用地调整规划及三年行动方案的通知.tar.gz.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

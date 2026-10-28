@@ -1,0 +1,430 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b99274cdc8b3125dd4931bc3e11d6585a671910b7738e0da7c654071706d68f4",
+    "extraction_context_fingerprint": "bf49fb86fa8a71ee37dda614ee5dfaeb8255606ec1a2e476ed3ab9b01ceacfce",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "1b91d3759217f4fd33462c7ea6ea327f082c55dedfcace5b357c1cc2d8b4126d"
+  },
+  "packet_digest": "df1829b2f40dc9bf9e6086a687b18c028a8a87fa39387c9d621e1b366d0df8f1",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a9b0b6ddc-7bd6-4204-81d0-73053baf2384a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+        "intent": [
+          {
+            "text": "提请审定",
+            "concept_id": "intent:L1-09"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《办法》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "现按程序将《办法》报送市政府审定",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1288-1332",
+                "quote": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1288-1332",
+            "quote": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-52",
+        "quote": "## 文件：深圳市财政局关于提请审定《深圳市市对区专项转移支付管理办法（送审稿〉》的请示.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:54-92",
+        "quote": "深财预〔2026〕40号                   签发人：赵忠良",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:94-113",
+        "quote": "深圳市财政局关于提请审定《深圳市市对区",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:115-131",
+        "quote": "专项转移支付管理办法（送审稿）》",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:144-365",
+        "quote": "为贯彻落实党的二十大和二十届历次全会精神，按照国务院关于推进省以下财政体制改革工作部署，进一步加强深圳市市对区专项转移支付管理，提高财政资金使用的规范性、安全性和有效性，促进经济社会协调发展，依据《中华人民共和国预算法》《中华人民共和国预算法实施条例》，参照财政部《中央对地方专项转移支付管理办法》，我局经研究并征求相关市直部门和各区财政部门意见，形成《深圳市市对区专项转移支付管理办法（送审稿）》（以下简称《办法》），现就有关事项请示如下。",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:367-373",
+        "quote": "一、起草依据",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:375-384",
+        "quote": "（一）法律法规依据",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:386-443",
+        "quote": "依据《中华人民共和国预算法》《中华人民共和国预算法实施条例》，参考《中央对地方专项转移支付管理办法》制定《办法》。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:445-454",
+        "quote": "（二）政策文件精神",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:456-514",
+        "quote": "党的二十届三中全会决定：完善转移支付制度体系，清理规范专项转移支付，增加一般性转移支付，提升市县财力与事权匹配程度。",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:516-610",
+        "quote": "《国务院办公厅关于进一步推进省以下财政体制改革工作的指导意见》（国办发〔2022〕20号）要求完善省以下转移支付制度，厘清各类转移支付功能定位，优化转移支付结构，科学分配各类转移支付资金。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:612-709",
+        "quote": "《深圳市2023年度本级财政预算执行、决算草案和其他收支情况审计报告》要求加快建立健全市区财政转移支付管理制度，完善专项转移支付评估和退出机制，定期开展评估，及时清理调整不达预期的财政转移支付。",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:711-721",
+        "quote": "二、《办法》主要内容",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:723-792",
+        "quote": "《办法》旨在规范市对区财政转移支付管理，提高财政资金使用的规范性、安全性和有效性，促进经济社会协调发展。全文共八章三十二条，主要内容包括：",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:794-824",
+        "quote": "总则：明确制定依据、适用范围、资金用途、职责分工和管理原则。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:826-857",
+        "quote": "设立和调整：规定转移支付的设立条件、程序、评估机制和退出机制。",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:859-880",
+        "quote": "预算编制：明确预算编制的原则、要求和流程。",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:882-912",
+        "quote": "资金申报、审核和分配：规范申报、审核和分配的具体要求和方法。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:914-947",
+        "quote": "资金下达、拨付和使用：明确资金下达、拨付、使用管理及相关监督要求。",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:949-976",
+        "quote": "预算绩效管理：强化绩效目标管理、监控、评价和结果运用。",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:978-1007",
+        "quote": "监督检查和责任追究：明确监督检查机制和违规行为的责任追究。",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1009-1039",
+        "quote": "附则：规定特殊适用情况、共同财政事权转移支付适用和施行期限。",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:1041-1049",
+        "quote": "三、征求意见情况",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:1051-1166",
+        "quote": "2025年9月，我局就《办法》征求了市直各有关单位和各区财政部门意见，市审计局、市教育局、市水务局、市规划和自然资源局、市工业和信息化局、龙岗区财政局、盐田区财政局共反馈16条意见，其中11条采纳，5条解释说明，其余单位均无意见。",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:1168-1177",
+        "quote": "四、合法性审核情况",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:1179-1237",
+        "quote": "《办法》起草过程中，严格遵循《深圳市行政机关规范性文件管理规定》等相关要求，确保文件内容符合法律法规和上级政策精神。",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:1239-1278",
+        "quote": "《办法》涉及的内容不属于市场主体经济活动的规范性文件，不涉及公平竞争审查范围。",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:1280-1286",
+        "quote": "五、请示事项",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:1334-1341",
+        "quote": "妥否，请批示。",
+        "source_ref": "seg-030"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1288-1332",
+            "quote": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "《办法》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "提请审定",
+          "concept_id": "intent:L1-09"
+        },
+        "scopes": [],
+        "purpose": "现按程序将《办法》报送市政府审定",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1288-1332",
+            "quote": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1288-1332",
+                "quote": "现按程序将《办法》报送市政府审定，建议由市财政局印发实施。信息公开方式建议为依申请公开。",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "现按程序将《办法》报送市政府审定"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "提出意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

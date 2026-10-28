@@ -1,0 +1,275 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a38d53d55-9671-4968-8160-d582bb2e27c6a",
+  "source_fingerprint": "91c89ea5d26b4fab96eff09bb97223b13f89f50c957c9abdd34e9858a177d68d",
+  "package_fingerprint": "f5264d81e324c105cd867f38aec4d68bb06543987a011a33d7450969037875b5",
+  "document": {
+    "title": "市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函",
+    "sender": "市规划和自然资源局 市水务局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "51a32386bf22fac252efff942d8e7af785a584b5563faf74978a42f1d55f4169",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/市规划和自然资源局+市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函.ofd.md",
+      "name": "市规划和自然资源局+市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1224,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/水厂征求意见-盖章版.pdf.md",
+      "name": "水厂征求意见-盖章版.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-图集1.pdf.md",
+      "name": "第一分册：水厂布局规划-图集1.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-图集2.pdf.md",
+      "name": "第一分册：水厂布局规划-图集2.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "122ac44d21f1b1b79c74d3b25e543e3a36d17d475198cb8ffddfc6328fa2a36c",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-图集3.pdf.md",
+      "name": "第一分册：水厂布局规划-图集3.pdf.md",
+      "format": "pdf",
+      "size_bytes": 30568,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "bb5289a09d36fe29a0cb172d8785455d481f7ed077fe23c0e401528a82d526af",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-文本.pdf.md",
+      "name": "第一分册：水厂布局规划-文本.pdf.md",
+      "format": "pdf",
+      "size_bytes": 54246,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d2f39a9e8ca3793912fc55d9b321ba1b5f2c503ed91bdd8214c861497572748e",
+      "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一次征求意见处理情况表.pdf.md",
+      "name": "第一次征求意见处理情况表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 27024,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局+市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深圳市水务局\n深规划资源函〔2026〕1502号\n市规划和自然资源局市水务局关于征求《深圳\n市给水系统专项规划（征求意见稿）》（水厂\n布局规划分册）意见的函\n市发展改革委、市生态环境局、市交通运输局、市应急管理局、\n各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：\n为进一步优化整合全市水厂布局，推动供水系统集约化、规\n模化、品质化发展，深圳市规划和自然资源局、深圳市水务局联\n合编制了《深圳市给水系统专项规划（2024-2035年）》。目前，项\n目已形成阶段成果，下一步拟按程序开展报批工作。现就水厂布\n局规划成果征求各相关单位意见，请于5月29日（星期五）前以\n本单位名义书面将意见反馈深圳市规划和自然资源局，无意见也\n请书面反馈。\n此函。\n\n## 第 2 页\n\n附件：1.水厂布局规划-文本图集\n2.第一次征求意见采纳情况\n市规划和自然资源局\n2026年5月12日\n（联系人：康晓丹、谢倩雯，联系电话：83536384、\n18682377289）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "fd868dfdc3adcf9ddd72f279e33e13da83476d43114e15a9852fb83139c41003",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 7,
+      "input_file_count": 1,
+      "omitted_attachment_count": 6
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "bb5289a09d36fe29a0cb172d8785455d481f7ed077fe23c0e401528a82d526af",
+        "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-文本.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:281-310",
+            "source_quote": "韧性水平，按照市政府工作部署要求，市规划和自然资源局会同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15412-15441",
+            "source_quote": "水单元的双路干管供水保障，复核重点项目周边供水干管网的承",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18809-18833",
+            "source_quote": "市发展和改革委员会负责水厂等城市供水基础设施立",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d2f39a9e8ca3793912fc55d9b321ba1b5f2c503ed91bdd8214c861497572748e",
+        "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一次征求意见处理情况表.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:911-953",
+            "source_quote": "罗湖区人 塘供水服务有限公司运维管理，水厂供水能力 5 万吨/天，主要负责莲塘片",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1335-1373",
+            "source_quote": "量进行了复核，计算盐田区 2035 年最高日用水量为 18 万立方米/日。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4108-4134",
+            "source_quote": "专项规划修编》成果对光明区的规划水量需求进行复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5969-6038",
+            "source_quote": "进行调整，请规划充分考虑相关管控因素，并补充后续规划用地手续办理 划水厂方案与该项目进行了充分衔接，关于水源相关内容以《深圳市城市供水",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9354-9382",
+            "source_quote": "二、我司积极支持配合贵局开展全市供水系统优化整合工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 8,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "bb5289a09d36fe29a0cb172d8785455d481f7ed077fe23c0e401528a82d526af",
+        "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一分册：水厂布局规划-文本.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:281-310",
+            "source_quote": "韧性水平，按照市政府工作部署要求，市规划和自然资源局会同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15412-15441",
+            "source_quote": "水单元的双路干管供水保障，复核重点项目周边供水干管网的承",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18809-18833",
+            "source_quote": "市发展和改革委员会负责水厂等城市供水基础设施立",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d2f39a9e8ca3793912fc55d9b321ba1b5f2c503ed91bdd8214c861497572748e",
+        "path": "验证数据集-300-md/a38d53d55-9671-4968-8160-d582bb2e27c6a_市规划和自然资源局 市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水/第一次征求意见处理情况表.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:911-953",
+            "source_quote": "罗湖区人 塘供水服务有限公司运维管理，水厂供水能力 5 万吨/天，主要负责莲塘片",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1335-1373",
+            "source_quote": "量进行了复核，计算盐田区 2035 年最高日用水量为 18 万立方米/日。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4108-4134",
+            "source_quote": "专项规划修编》成果对光明区的规划水量需求进行复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5969-6038",
+            "source_quote": "进行调整，请规划充分考虑相关管控因素，并补充后续规划用地手续办理 划水厂方案与该项目进行了充分衔接，关于水源相关内容以《深圳市城市供水",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9354-9382",
+            "source_quote": "二、我司积极支持配合贵局开展全市供水系统优化整合工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局+市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "水厂征求意见-盖章版.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第一分册：水厂布局规划-图集1.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第一分册：水厂布局规划-图集2.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第一分册：水厂布局规划-图集3.pdf.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

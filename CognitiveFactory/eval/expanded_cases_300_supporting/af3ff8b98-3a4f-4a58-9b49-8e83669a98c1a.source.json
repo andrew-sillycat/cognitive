@@ -1,0 +1,1173 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a",
+  "source_fingerprint": "b6c57a59356dcd08e159f43ae470bc4381e13bde000a4bbf1d905f0c42c10f3c",
+  "package_fingerprint": "d88672e8f20b3cd0956dabae90150aecbf87f57e7a8d08b1ffa9bd70155aba20",
+  "document": {
+    "title": "关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知",
+    "sender": "",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f30305c6a22c474c135f5d9f53f3fba3461803ad36c2cdc987902bef5b2ed0fb",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.docx.md",
+      "name": "关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 11004,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6701e4fbe6275cd0e55727a442b172fe52aceb24957ab32c1a6b3e58c9ab373d",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件1：中央生态环境保护督察深圳协调联络组任务派遣单.docx.md",
+      "name": "附件1：中央生态环境保护督察深圳协调联络组任务派遣单.docx.md",
+      "format": "docx",
+      "size_bytes": 1108,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "18dbfc68f328a7db1f80b1c69595d3ddc7dde58480008098bb169fe92a1466a1",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件2：中央生态环境保护督察组交办信访举报受理转办清单.docx.md",
+      "name": "附件2：中央生态环境保护督察组交办信访举报受理转办清单.docx.md",
+      "format": "docx",
+      "size_bytes": 1273,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6d6df4364014eeb6e115a5351dfcd9d00d723c1ee19ee797958401b8c7e5efff",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件3：群众信访举报转办和边督边改公开情况一览表.xlsx.md",
+      "name": "附件3：群众信访举报转办和边督边改公开情况一览表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 3385,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "c7599f018af13f203c3ecafdfd3f5e88200d52b6070dfe6db031ceea539b021f",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件4：×××（单位名称）交办环境信访举报案件办理情况统计表.xlsx.md",
+      "name": "附件4：×××（单位名称）交办环境信访举报案件办理情况统计表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 1255,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "55d75e8000a9ebe07dff8e83bae584f4fbacd06d49c573f4a3fd8f3a782f99be",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件5：×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表.xlsx.md",
+      "name": "附件5：×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 2757,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "29de6eb77e0507699f7edbf89cc512d7f04c180169feac4594f707c8d6a7af9c",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件6：《调查处理情况的报告》参照格式模板.docx.md",
+      "name": "附件6：《调查处理情况的报告》参照格式模板.docx.md",
+      "format": "docx",
+      "size_bytes": 2525,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e22f6a82baab3609204b59c064b18b8ecfc6fd1f27f4f581220305e2f22b7824",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件7：《第×批转办件办理情况的报告》参照格式模板.docx.md",
+      "name": "附件7：《第×批转办件办理情况的报告》参照格式模板.docx.md",
+      "format": "docx",
+      "size_bytes": 1339,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "1847ed5a4808f121e21df5351cbcae20056a168f531e14dee8c686cb19645300",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件8：中央生态环境保护督察组交办案件支撑证明材料报送要求.docx.md",
+      "name": "附件8：中央生态环境保护督察组交办案件支撑证明材料报送要求.docx.md",
+      "format": "docx",
+      "size_bytes": 2476,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d1df1f9c5c67ce47e8715839e23bbd7484420a68b3922c5b6e79d9e53d343146",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件9：（粤环督组信〔2026〕2号）关于转发中央第四生态环境保护督察组有关工作要求的通知.pdf.md",
+      "name": "附件9：（粤环督组信〔2026〕2号）关于转发中央第四生态环境保护督察组有关工作要求的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 22806,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6c03c55525261ed11454e6f928c9e7bdc81eac6db0842c77f0b8c3062c1698fc",
+      "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.ofd.md",
+      "name": "关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 11275,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.docx.md\n\n关于做好中央第四生态环境保护督察组交办\n\n信访举报问题办理工作的通知\n\n各区（大鹏新区、深汕特别合作区），市直各单位：\n\n2026年5月9日起，中央第四生态环境保护督察组（以下简称“中央督察组”）将进驻我省开展为期一个月的生态环境保护督察工作。督察期间，中央督察组将交办信访举报案件。为坚决扛起生态环境保护政治责任，确保交办案件快速响应、落实整改、规范办理、按期办结，现将有关要求通知如下：\n\n一、提高政治站位，压实整改责任\n\n中央生态环境保护督察是贯彻落实习近平生态文明思想、推动高质量发展的重大制度安排，是强化政治监督、压实环保责任的关键举措。各区（大鹏新区、深汕特别合作区，以下简称“各区”）、各有关部门要以习近平新时代中国特色社会主义思想为指导，深入学习贯彻党的二十大和二十届历次全会精神，坚定拥护“两个确立”、坚决做到“两个维护”，将中央督察组交办信访举报案件办理作为重大政治任务和重大民生任务，切实扛起生态文明建设和生态环境保护政治责任。各区、各有关部门党政主要负责同志是整改工作第一责任人，对重点案件要亲自部署、亲自过问、亲自协调、亲临现场督办，以最坚决态度、最严实作风稳妥推进立行立改、边督边改，切实解决群众反映强烈的突出生态环境问题。\n\n二、高效闭环推进，从严抓实整改\n\n（一）压实各级责任，精准快速核查\n\n坚决贯彻落实生态环境保护与经济社会发展统筹推进工作要求，合理把握整改节奏、聚焦工作重点。针对中央督察组交办信访举报案件，坚持全面核查、从严整改，严格依法依规、实事求是开展处置，科学设立办结目标，确保目标合理可行、贴合群众诉求、符合整改实际。精准把握整改尺度，坚决杜绝“一刀切”、一律关停、先停再说等简单化、敷衍化的整改模式，接到交办事项第一时间响应处置，杜绝拖延应付，切实做到事事有人管、件件有着落，在规范整改的同时，平稳保障群众生活与企业正常生产秩序。\n\n（二）分级分类施策，从严标本兼治\n\n严格对照群众举报件分类办理工作要求，结合问题实际分类施策、精准治理，同步根据不同问题类型科学设立差异化办结目标，力求办理结果与群众感受相一致、与整改实际相匹配。对餐饮油烟、娱乐噪声等群众身边高频民生环境问题，坚持立行立改、即时整治，彻底消除污染隐患，同步建立长效管控机制，严防问题反弹，严禁以临时管控、应急应付措施替代彻底整改、简单销号。对历史遗留、跨领域、系统性生态环境问题，科学制定整治方案，明确阶段目标、细化推进举措，以阶段性治理成效取信于民。对规划政策、邻避效应、利益纠纷等特殊类诉求，依法依规差异化处置，强化政策解读与沟通疏导，合理界定阶段办结、彻底办结标准，做到整改施策精准合规、治理长效常态。同时从严查处环境违法行为，举一反三补齐管理短板，兼顾当下整改与源头治理。\n\n（三）坚守民生导向，规范闭环办结\n\n始终锚定以人民为中心的工作导向，把群众真实感受、实际体验作为案件办理和整改办结的重要标尺，将合理设立的办结目标贯穿整改全过程、落实到各环节。严谨细致开展调查核实，杜绝未经核实草率定性、简单答复，充分尊重群众合理诉求。全程畅通沟通渠道，主动同步整改进度、及时反馈办理结果，耐心做好解释引导工作。严格规范案件办理流程与办结认定标准，对照既定的合理办结目标严把整改质量关口，落实问题不清不销号、整改不实不通过、群众不满不结案的硬性要求。对合理诉求全力解决，对不合理诉求耐心引导，切实化解群众身边突出生态环境问题，持续提升群众认可度与满意度。\n\n三、及时反馈整改，依法做好公开\n\n5月10日起，中央督察组开始交办群众信访投诉举报案件。各区、各有关部门要严格遵守办结时限，按时报送督察整改情况。全面实行“一案一卷”规范管理，做到一案一档案、一事一闭环，确保资料齐全、逻辑清晰、可核查、可追溯，全力保障中央督察组现场检查、调阅核查。\n\n收到中央生态环境保护督察深圳协调联络组任务派遣单（附件1）、中央第四生态环境保护督察组交办环境问题清单（附件2）后，各区、各有关部门应按要求在任务派遣单上签字确认、盖章后回传市信访案件组（传真：0755-23911917，邮箱yangdu@meeb.sz.gov.cn）。督察进驻期间，要及时、全面做好边督边改的信息公开工作，以监督促整改、促落实、促提升，各区、各有关部门需按要求报送群众信访举报转办和边督边改公开情况一览表（附件3）。\n\n四、严肃各项纪律，督促落实整改\n\n各区、各有关部门在接收、办理中央督察组交办案件期间，务必严守督察纪律、工作纪律、保密纪律，做到令行禁止、步调一致。要认真核实、客观反映案件核查情况，按时保质报送相关办理材料，坚决杜绝迟报、漏报、瞒报等行为。督察进驻期间，市生态环境局、市信访局、市委督查室、市政府督查室等相关单位，将对中央督察组交办的重点信访件、暗访组曝光案件及其他转办重点案件开展现场督导，推动边督边改工作落地。对案件办理重视不够、推进缓慢、整改不力、报送滞后的，予以通报约谈；对虚假整改、表面整改、敷衍整改以及瞒报、漏报、迟报情节严重的，依规依纪严肃追责问责，确保各项办理工作落到实处、取得实效。\n\n五、依法依规办理，严格规范报送\n\n（一）案件交办反馈要求\n\n各区、各有关部门在接到交办案件后1小时内报送任务派遣单至市信访案件组（传真：0755-23911917，邮箱：yangdu@meeb.sz.gov.cn），文件名为“中央生态环保督察组交办案件××（单位名称）确认表”。\n\n（二）案件办结材料报送要求\n\n各区、各有关部门在接到交办案件后第4天（自然日，含案件交办当天，下同）下午18点之前将电子版案件办理情况及时报送至市信访案件组（相关表格需填写责任单位名称并盖章，办理情况报告需出具加盖公章的正式文件；电子版材料包括盖章的扫描版和可编辑的电子版，即2个报告、3个表格以及符合要求的支撑证明材料）。\n\n内容上，需涵盖：1.群众信访举报转办和边督边改公开情况一览表（附件3）；2.交办环境信访举报案件办理情况统计表（附件4）；3.交办环境信访举报案件查处情况及办理信息汇总表（附件5）；4.案件调查处理情况报告（附件6）；5.针对同一批次案件办理情况的汇总报告（附件7）；6.根据案件办理具体情况附上《中央环保督察组交办案件支撑证明材料报送要求》（附件8）要求的支撑证明材料，视实际情况提供现场调查照片、监测报告、专家意见、政府文件、批文批复、承诺书等材料；对标“*”的重点案件必须附上附件8要求的支撑证明材料。\n\n形式上，可编辑的电子版是指2个报告（用Word格式）和3个表格（用Excel格式）的电子文档。在扫描时，对2个报告和3个表格单独扫描形成5个电子文档。对所有符合附件8规定要求的支撑证明材料需扫描形成一个电子文档，文件名为“符合附件8要求的支撑证明材料”，将其它证明材料合并扫描形成一个电子文档，文件名为“其他证明材料”。以上文件压缩成1个文件，文件名为“××（单位名称）关于中央环保督察组第×批交办件第×号（来信/来电）案件办理情况的报告”。\n\n各协办单位在接到交办单后第3天将案件办理情况报主办单位，报送要求参照前款主办单位办理要求。\n\n所有办理材料均通过电子邮箱报送电子版（可编辑的文字版和扫描版）。纸质版材料需经各主办单位的主要负责人签字确认，并出具加盖公章的正式文件材料。各区（新区、特别合作区）、各部门要建立完善案件资料，实行“一案一卷”管理。中央督察组要求报送纸质材料的，根据其要求随时报送，请提前做好纸质材料报送准备工作。\n\n案件办理材料接收人：林武，电话：0755-23911917，电子邮箱：yangdu@meeb.sz.gov.cn。\n\n（三）案件材料审核要求\n\n市信访案件组及时组织召开案件办理材料审核会议（如需主办单位现场汇报，将另行通知）。审核会议结束后，对于需要修改的办理材料，主办单位须根据会议要求修改办理材料，并在规定时限内重新报送办理材料（电子版包括盖章的扫描版和可编辑的电子版），不得延后。\n\n市信访案件组整理汇总案件办理材料后按程序报送至省协调联络组。\n\n（四）其他方面\n\n各区、各有关部门要做好边督边改工作影像资料留存及报送工作，应于案件交办第4天将边督边改工作影像资料及时报送市信访案件组，包括群众举报环境问题现状、地方推动解决情况，以及群众对解决问题点赞情况等。对于立行立改、整改到位的典型案件，及时做好案件整改总结，市信访案件组将适时调度各单位的典型案例。上述工作影像资料以图片、视频格式报送，图片、视频须附带简短的文字说明。单张图片或单段视频的文字说明应不少于15字，文字说明内容包括拍摄时间、地点、对象等要素。对于视频资料，可在拍摄时同步录入简短语音说明。\n\n特此通知。\n\n附件：1.中央生态环境保护督察深圳协调联络组任务\n\n派遣单\n\n2.中央生态环境保护督察组交办信访举报受理转办\n\n清单\n\n3.群众信访举报转办和边督边改公开情况一览表\n\n4.交办环境信访举报案件办理情况统计表\n\n5.交办环境信访举报案件查处情况及办理信息汇总\n\n表\n\n6.《调查处理情况的报告》参照格式模板\n\n7.《第×批转办件办理情况的报告》参照格式模板\n\n8.中央生态环境保护督察组交办案件支撑证明材料\n\n报送要求\n\n中央生态环境保护督察深圳协调联络组\n\n2026年5月10日\n\n（联系人：陈清燕，电话：13423959568；梁儒，电话：15013821816；电子邮箱：yangdu@meeb.sz.gov.cn）",
+    "primary_text_sha256": "dc5ffce77fd1608852053f1054a8f37b0b45cc40eca6d379b1a22156f1e87f31",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 10,
+      "input_file_count": 1,
+      "omitted_attachment_count": 9
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6c03c55525261ed11454e6f928c9e7bdc81eac6db0842c77f0b8c3062c1698fc",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:40-54",
+            "source_quote": "信访举报问题办理工作的通知",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:190-217",
+            "source_quote": "落实整改、规范办理、按期办结，现将有关要求通知如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:217-233",
+            "source_quote": "一、提高政治站位，压实整改责任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:399-427",
+            "source_quote": "督察组交办信访举报案件办理作为重大政治任务和重大民生任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:455-483",
+            "source_quote": "各有关部门党政主要负责同志是整改工作第一责任人，对重点",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:572-588",
+            "source_quote": "二、高效闭环推进，从严抓实整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:588-605",
+            "source_quote": "（一）压实各级责任，精准快速核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:631-650",
+            "source_quote": "要求，合理把握整改节奏、聚焦工作重点。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:659-687",
+            "source_quote": "办信访举报案件，坚持全面核查、从严整改，严格依法依规、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:715-729",
+            "source_quote": "贴合群众诉求、符合整改实际。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:729-743",
+            "source_quote": "精准把握整改尺度，坚决杜绝",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:743-771",
+            "source_quote": "“一刀切”、一律关停、先停再说等简单化、敷衍化的整改模",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:799-827",
+            "source_quote": "到事事有人管、件件有着落，在规范整改的同时，平稳保障群",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:858-884",
+            "source_quote": "严格对照群众举报件分类办理工作要求，结合问题实际分",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:912-940",
+            "source_quote": "结目标，力求办理结果与群众感受相一致、与整改实际相匹配。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1153-1181",
+            "source_quote": "理界定阶段办结、彻底办结标准，做到整改施策精准合规、治",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1209-1224",
+            "source_quote": "短板，兼顾当下整改与源头治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1268-1296",
+            "source_quote": "际体验作为案件办理和整改办结的重要标尺，将合理设立的办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1296-1314",
+            "source_quote": "结目标贯穿整改全过程、落实到各环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1354-1380",
+            "source_quote": "全程畅通沟通渠道，主动同步整改进度、及时反馈办理结",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1393-1408",
+            "source_quote": "严格规范案件办理流程与办结认",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1408-1436",
+            "source_quote": "定标准，对照既定的合理办结目标严把整改质量关口，落实问",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1436-1464",
+            "source_quote": "题不清不销号、整改不实不通过、群众不满不结案的硬性要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1519-1535",
+            "source_quote": "三、及时反馈整改，依法做好公开",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6701e4fbe6275cd0e55727a442b172fe52aceb24957ab32c1a6b3e58c9ab373d",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件1：中央生态环境保护督察深圳协调联络组任务派遣单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:74-150",
+            "source_quote": "| 任务事项及<br>办理要求 | ×××（单位名称）：<br>现转来中央第X生态环境保护督察组办理任务：第×批信访举报来电×项、来信×项（见附件2）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:150-203",
+            "source_quote": "<br><br><br>要求：自任务交办之日起，每日更新附件3，并于中午12点之前发送至案件办理组邮箱：。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:342-392",
+            "source_quote": "<br>各协办单位在接到交办单后第3天将案件办理情况报主办单位（电子版材料，参照主办单位报送要求）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "18dbfc68f328a7db1f80b1c69595d3ddc7dde58480008098bb169fe92a1466a1",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件2：中央生态环境保护督察组交办信访举报受理转办清单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:69-152",
+            "source_quote": "| 序号 | 区域 | 详细地址 | 受理编号 | 主办<br>单位 | 协办<br>单位 | 举报内容 | 行业类型 | 污染类型 | 重复编号 | 重点关注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:430-458",
+            "source_quote": "待市信访案件组确定最终办理意见后，按备注2要求继续办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6d6df4364014eeb6e115a5351dfcd9d00d723c1ee19ee797958401b8c7e5efff",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件3：群众信访举报转办和边督边改公开情况一览表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:246-339",
+            "source_quote": "| 序号 | 受理编号 | 交办问题基本情况 | 行政区域 | 问题类型 | 调查核实情况 | 是否属实 | 办结目标 | 处理和整改情况 | 是否办结 | 责任人被处理情况 |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:404-554",
+            "source_quote": "不属实的需详细说明原因和理由 | 属实、 基本属实、 部分属实、 不属实 | 针对群众举报的具体生态环境问题，明确可落地、可验收、可感知的整改结果，写明解决什么核心问题+达到什么标准+完成时限，确保合理可行、解决实质问题、与群众感受一致 | 采取的措施，取得的成效及下一步计划 |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-859",
+            "source_quote": "经核查，恒耀楼楼下餐饮街共17家餐饮店（6月7日晚现场检查有7家在营业，10家未开门营业），7家在营业餐饮店污水已接入自建隔油沉沙池过滤后排放至市政管网；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:937-1108",
+            "source_quote": "| 部分属实 | 于XX时限内完成楼下餐饮商铺油烟、油污、噪声问题整改，规范安装油烟净化设施并达标排放，清理疏通堵塞下水道、杜绝油污直排，有效治理油烟机低频噪声扰民，确保问题彻底解决、群众满意 | 6月7日晚，组织街道综合执法队、环保水政执法队、派出所、东塘社区工作站、东塘股份公司等对东塘统建楼噪声油烟污染问题进行整治，共出动200余人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1394-1412",
+            "source_quote": "2.一案一报，重复案件不能合并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1412-1439",
+            "source_quote": "3.先报送电子版材料，纸质版材料在审核结案时一并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "c7599f018af13f203c3ecafdfd3f5e88200d52b6070dfe6db031ceea539b021f",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件4：×××（单位名称）交办环境信访举报案件办理情况统计表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:198-286",
+            "source_quote": "| ×××（单位名称）交办环境信访举报案件办理情况统计表 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:353-502",
+            "source_quote": "| 序号 | 受理<br>编号 | 区域 | 交办情况 |  | 交办数量 | 在办数量 | 是否属实 |  |  |  | 责令整改（家） | 立案处罚家） | 罚款金额（万元） | 立案侦查（件） | 查封扣押（家） | 停业、关停、取缔、拆除（家） | 拘留（人） |  | 约谈（人） |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:785-808",
+            "source_quote": "| 备注：1.一案一报，重复案件不能合并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "55d75e8000a9ebe07dff8e83bae584f4fbacd06d49c573f4a3fd8f3a782f99be",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件5：×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:171-255",
+            "source_quote": "| ×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:322-393",
+            "source_quote": "| 序号 | 受理编号 | 交办情况 | 办理情况 |  |  |  |  |  |  |  |  |  | 公开情况 |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:393-509",
+            "source_quote": "|  |  | 举报主要内容 | 办结状态 | 办结时间 | 是否属实 | 区域分布 | 利益关系 | 群众身边 | 调查核实情况 | 处理和整改情况 | 问责情况 | 办理备注 | 是否公开 | 公开时间 | 公开地址 |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:759-803",
+            "source_quote": "| 责令整改 | XX等3人被通报批评 | （非必填项） |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1189-1248",
+            "source_quote": "7.本表“处理和整改情况”需包括：责令整改、立案处罚（处罚金额）、立案侦查、行政拘留、刑事拘留等，填写应与附件4一致。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "29de6eb77e0507699f7edbf89cc512d7f04c180169feac4594f707c8d6a7af9c",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件6：《调查处理情况的报告》参照格式模板.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:66-145",
+            "source_quote": "2026年×月×日，收到中央第×生态环境保护督察组转办的第×批信（电）×号环境举报问题，现已办结，现报告如下：（或现还在办理中，现将阶段办理情况报告如下：）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:434-533",
+            "source_quote": "该举报问题的处理、整改、处罚情况，内容要求（处理措施、处理依据、执法文书编号等要素要完整，内容要详实，依法作出的责改、处罚、关停、查封、行政拘留等处理措施要具体、确凿、完整，并将主要文书作为附件）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:657-698",
+            "source_quote": "第一段必须写明“经办理，此案件已办结（或经办理，此案件正在处理中，尚未办结）”，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:699-734",
+            "source_quote": "第二段对于未办结的注明要跟踪办理，预计什么时候可以办结，及时反馈进展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:773-828",
+            "source_quote": "对于未办结的，要切实围绕解决举报问题，逐一提出可操作性强的处理意见，明确责任部门、责任人、整改时限及整改方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e22f6a82baab3609204b59c064b18b8ecfc6fd1f27f4f581220305e2f22b7824",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件7：《第×批转办件办理情况的报告》参照格式模板.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:10-26",
+            "source_quote": "关于报送中央生态环境保护督察组",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27-41",
+            "source_quote": "第×批转办件办理情况的报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:138-176",
+            "source_quote": "截至×月×日，转办的××件举报材料均已办理（已办结××件，正在办理××件）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:299-324",
+            "source_quote": "对责任企业及企业责任人员采取了责令整改（××家）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "1847ed5a4808f121e21df5351cbcae20056a168f531e14dee8c686cb19645300",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件8：中央生态环境保护督察组交办案件支撑证明材料报送要求.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:34-108",
+            "source_quote": "为确保报送材料质量，现就责令立即改正、限期整改、停产整改、立案处罚、查封扣押、关停取缔、立案侦查、刑拘、约谈、问责等措施需报送的证明材料规范如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:167-220",
+            "source_quote": "对需要一定时间才能完成整改任务的，应提交相关部门依法下达的《限期整改通知书》和排污单位提供的《整改方案》。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:220-252",
+            "source_quote": "《整改方案》要针对存在问题，制定切实可行的对策，明确时限和标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:252-275",
+            "source_quote": "整改完成后，各有关部门要按照整改要求逐项核实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:284-360",
+            "source_quote": "对违法行为严重、依法需要停产整改的，应提交相关部门依法下达的《停产整改通知书》和排污单位提供的《整改方案》，涉及行政处罚的，要提供行政处罚相关法律文书。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:360-392",
+            "source_quote": "《整改方案》要针对存在问题，制定切实可行的对策，明确时限和标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:392-414",
+            "source_quote": "整改完成后，有关部门要按照整改要求逐项核实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d1df1f9c5c67ce47e8715839e23bbd7484420a68b3922c5b6e79d9e53d343146",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件9：（粤环督组信〔2026〕2号）关于转发中央第四生态环境保护督察组有关工作要求的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:155-180",
+            "source_quote": "）受理交办的群众举报件办理和中央生态环境保护督",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:217-244",
+            "source_quote": "生态环境保护督察群众举报件办理要求》 、《转办清单的",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:267-277",
+            "source_quote": "办理数据填报说明》",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:343-372",
+            "source_quote": "责，统筹协调交办信访举报问题的接收、调查、处理、整改、上",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:401-422",
+            "source_quote": "工作组粤政易工作联系群，负责落实交办工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:430-459",
+            "source_quote": "督察组交办信访举报问题办理和中央生态环境保护督察边督边改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:532-552",
+            "source_quote": "中央督察举报案件办理情况要按时反馈，交",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:552-582",
+            "source_quote": "办各地的信访举报问题办理情况汇总表（统计表格见附件 2）以",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:590-611",
+            "source_quote": "每批次信访举报问题办理情况应在交办当日起",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:647-675",
+            "source_quote": "定渠道反馈给省协调联络组信访组，一般以电子文档形式报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:676-704",
+            "source_quote": "中央第四督察组标识为重点件或具体承办单位核查上报为不属",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:704-733",
+            "source_quote": "实的案件，须一同报送具体承办单位制发的调查报告、案件相关",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:767-796",
+            "source_quote": "责令改正文书、监测（检测）报告、相关整改方案以及其他材料",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:796-825",
+            "source_quote": "等能够支撑佐证举报问题办理情况的相关材料，格式为原件的扫",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:867-896",
+            "source_quote": "省协调联络组信访组将根据举报问题办理情况和工作要求随机抽",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:929-953",
+            "source_quote": "中央第四督察组要求报送纸质材料的，按其要求报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:958-971",
+            "source_quote": "参照上述要求报送有关材料。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:971-988",
+            "source_quote": "所有案件办理材料实行“一案一卷”",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:993-1017",
+            "source_quote": "各地、各部门对案件办理情况要认真审核把关，尤其",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1193-1213",
+            "source_quote": "可以即时整改的问题要立行立改，措施到位；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1217-1246",
+            "source_quote": "内不能解决到位的，要科学制定工作方案，明确整改的目标、措",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1246-1268",
+            "source_quote": "施、时限和责任单位，督促各责任主体抓好落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1304-1329",
+            "source_quote": "动式”整改，坚决杜绝打着环保幌子搞“一刀切”行为。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1358-1387",
+            "source_quote": "地、各部门应认真核实、客观反映核查情况，及时报送办理结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 10,
+      "section_count": 83,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6c03c55525261ed11454e6f928c9e7bdc81eac6db0842c77f0b8c3062c1698fc",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:40-54",
+            "source_quote": "信访举报问题办理工作的通知",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:190-217",
+            "source_quote": "落实整改、规范办理、按期办结，现将有关要求通知如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:217-233",
+            "source_quote": "一、提高政治站位，压实整改责任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:399-427",
+            "source_quote": "督察组交办信访举报案件办理作为重大政治任务和重大民生任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:455-483",
+            "source_quote": "各有关部门党政主要负责同志是整改工作第一责任人，对重点",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:572-588",
+            "source_quote": "二、高效闭环推进，从严抓实整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:588-605",
+            "source_quote": "（一）压实各级责任，精准快速核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:631-650",
+            "source_quote": "要求，合理把握整改节奏、聚焦工作重点。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:659-687",
+            "source_quote": "办信访举报案件，坚持全面核查、从严整改，严格依法依规、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:715-729",
+            "source_quote": "贴合群众诉求、符合整改实际。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:729-743",
+            "source_quote": "精准把握整改尺度，坚决杜绝",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:743-771",
+            "source_quote": "“一刀切”、一律关停、先停再说等简单化、敷衍化的整改模",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:799-827",
+            "source_quote": "到事事有人管、件件有着落，在规范整改的同时，平稳保障群",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:858-884",
+            "source_quote": "严格对照群众举报件分类办理工作要求，结合问题实际分",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:912-940",
+            "source_quote": "结目标，力求办理结果与群众感受相一致、与整改实际相匹配。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1153-1181",
+            "source_quote": "理界定阶段办结、彻底办结标准，做到整改施策精准合规、治",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1209-1224",
+            "source_quote": "短板，兼顾当下整改与源头治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1268-1296",
+            "source_quote": "际体验作为案件办理和整改办结的重要标尺，将合理设立的办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1296-1314",
+            "source_quote": "结目标贯穿整改全过程、落实到各环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1354-1380",
+            "source_quote": "全程畅通沟通渠道，主动同步整改进度、及时反馈办理结",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1393-1408",
+            "source_quote": "严格规范案件办理流程与办结认",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1408-1436",
+            "source_quote": "定标准，对照既定的合理办结目标严把整改质量关口，落实问",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1436-1464",
+            "source_quote": "题不清不销号、整改不实不通过、群众不满不结案的硬性要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1519-1535",
+            "source_quote": "三、及时反馈整改，依法做好公开",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6701e4fbe6275cd0e55727a442b172fe52aceb24957ab32c1a6b3e58c9ab373d",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件1：中央生态环境保护督察深圳协调联络组任务派遣单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:74-150",
+            "source_quote": "| 任务事项及<br>办理要求 | ×××（单位名称）：<br>现转来中央第X生态环境保护督察组办理任务：第×批信访举报来电×项、来信×项（见附件2）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:150-203",
+            "source_quote": "<br><br><br>要求：自任务交办之日起，每日更新附件3，并于中午12点之前发送至案件办理组邮箱：。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:342-392",
+            "source_quote": "<br>各协办单位在接到交办单后第3天将案件办理情况报主办单位（电子版材料，参照主办单位报送要求）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "18dbfc68f328a7db1f80b1c69595d3ddc7dde58480008098bb169fe92a1466a1",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件2：中央生态环境保护督察组交办信访举报受理转办清单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:69-152",
+            "source_quote": "| 序号 | 区域 | 详细地址 | 受理编号 | 主办<br>单位 | 协办<br>单位 | 举报内容 | 行业类型 | 污染类型 | 重复编号 | 重点关注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:430-458",
+            "source_quote": "待市信访案件组确定最终办理意见后，按备注2要求继续办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6d6df4364014eeb6e115a5351dfcd9d00d723c1ee19ee797958401b8c7e5efff",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件3：群众信访举报转办和边督边改公开情况一览表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:246-339",
+            "source_quote": "| 序号 | 受理编号 | 交办问题基本情况 | 行政区域 | 问题类型 | 调查核实情况 | 是否属实 | 办结目标 | 处理和整改情况 | 是否办结 | 责任人被处理情况 |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:404-554",
+            "source_quote": "不属实的需详细说明原因和理由 | 属实、 基本属实、 部分属实、 不属实 | 针对群众举报的具体生态环境问题，明确可落地、可验收、可感知的整改结果，写明解决什么核心问题+达到什么标准+完成时限，确保合理可行、解决实质问题、与群众感受一致 | 采取的措施，取得的成效及下一步计划 |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-859",
+            "source_quote": "经核查，恒耀楼楼下餐饮街共17家餐饮店（6月7日晚现场检查有7家在营业，10家未开门营业），7家在营业餐饮店污水已接入自建隔油沉沙池过滤后排放至市政管网；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:937-1108",
+            "source_quote": "| 部分属实 | 于XX时限内完成楼下餐饮商铺油烟、油污、噪声问题整改，规范安装油烟净化设施并达标排放，清理疏通堵塞下水道、杜绝油污直排，有效治理油烟机低频噪声扰民，确保问题彻底解决、群众满意 | 6月7日晚，组织街道综合执法队、环保水政执法队、派出所、东塘社区工作站、东塘股份公司等对东塘统建楼噪声油烟污染问题进行整治，共出动200余人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1394-1412",
+            "source_quote": "2.一案一报，重复案件不能合并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1412-1439",
+            "source_quote": "3.先报送电子版材料，纸质版材料在审核结案时一并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "c7599f018af13f203c3ecafdfd3f5e88200d52b6070dfe6db031ceea539b021f",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件4：×××（单位名称）交办环境信访举报案件办理情况统计表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:198-286",
+            "source_quote": "| ×××（单位名称）交办环境信访举报案件办理情况统计表 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:353-502",
+            "source_quote": "| 序号 | 受理<br>编号 | 区域 | 交办情况 |  | 交办数量 | 在办数量 | 是否属实 |  |  |  | 责令整改（家） | 立案处罚家） | 罚款金额（万元） | 立案侦查（件） | 查封扣押（家） | 停业、关停、取缔、拆除（家） | 拘留（人） |  | 约谈（人） |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:785-808",
+            "source_quote": "| 备注：1.一案一报，重复案件不能合并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "55d75e8000a9ebe07dff8e83bae584f4fbacd06d49c573f4a3fd8f3a782f99be",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件5：×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:171-255",
+            "source_quote": "| ×××（单位名称）交办环境信访举报案件查处情况及办理信息汇总表 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:322-393",
+            "source_quote": "| 序号 | 受理编号 | 交办情况 | 办理情况 |  |  |  |  |  |  |  |  |  | 公开情况 |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:393-509",
+            "source_quote": "|  |  | 举报主要内容 | 办结状态 | 办结时间 | 是否属实 | 区域分布 | 利益关系 | 群众身边 | 调查核实情况 | 处理和整改情况 | 问责情况 | 办理备注 | 是否公开 | 公开时间 | 公开地址 |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:759-803",
+            "source_quote": "| 责令整改 | XX等3人被通报批评 | （非必填项） |  |  |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1189-1248",
+            "source_quote": "7.本表“处理和整改情况”需包括：责令整改、立案处罚（处罚金额）、立案侦查、行政拘留、刑事拘留等，填写应与附件4一致。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "29de6eb77e0507699f7edbf89cc512d7f04c180169feac4594f707c8d6a7af9c",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件6：《调查处理情况的报告》参照格式模板.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:66-145",
+            "source_quote": "2026年×月×日，收到中央第×生态环境保护督察组转办的第×批信（电）×号环境举报问题，现已办结，现报告如下：（或现还在办理中，现将阶段办理情况报告如下：）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:434-533",
+            "source_quote": "该举报问题的处理、整改、处罚情况，内容要求（处理措施、处理依据、执法文书编号等要素要完整，内容要详实，依法作出的责改、处罚、关停、查封、行政拘留等处理措施要具体、确凿、完整，并将主要文书作为附件）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:657-698",
+            "source_quote": "第一段必须写明“经办理，此案件已办结（或经办理，此案件正在处理中，尚未办结）”，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:699-734",
+            "source_quote": "第二段对于未办结的注明要跟踪办理，预计什么时候可以办结，及时反馈进展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:773-828",
+            "source_quote": "对于未办结的，要切实围绕解决举报问题，逐一提出可操作性强的处理意见，明确责任部门、责任人、整改时限及整改方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e22f6a82baab3609204b59c064b18b8ecfc6fd1f27f4f581220305e2f22b7824",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件7：《第×批转办件办理情况的报告》参照格式模板.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:10-26",
+            "source_quote": "关于报送中央生态环境保护督察组",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27-41",
+            "source_quote": "第×批转办件办理情况的报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:138-176",
+            "source_quote": "截至×月×日，转办的××件举报材料均已办理（已办结××件，正在办理××件）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:299-324",
+            "source_quote": "对责任企业及企业责任人员采取了责令整改（××家）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "1847ed5a4808f121e21df5351cbcae20056a168f531e14dee8c686cb19645300",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件8：中央生态环境保护督察组交办案件支撑证明材料报送要求.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:34-108",
+            "source_quote": "为确保报送材料质量，现就责令立即改正、限期整改、停产整改、立案处罚、查封扣押、关停取缔、立案侦查、刑拘、约谈、问责等措施需报送的证明材料规范如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:167-220",
+            "source_quote": "对需要一定时间才能完成整改任务的，应提交相关部门依法下达的《限期整改通知书》和排污单位提供的《整改方案》。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:220-252",
+            "source_quote": "《整改方案》要针对存在问题，制定切实可行的对策，明确时限和标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:252-275",
+            "source_quote": "整改完成后，各有关部门要按照整改要求逐项核实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:284-360",
+            "source_quote": "对违法行为严重、依法需要停产整改的，应提交相关部门依法下达的《停产整改通知书》和排污单位提供的《整改方案》，涉及行政处罚的，要提供行政处罚相关法律文书。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:360-392",
+            "source_quote": "《整改方案》要针对存在问题，制定切实可行的对策，明确时限和标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:392-414",
+            "source_quote": "整改完成后，有关部门要按照整改要求逐项核实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d1df1f9c5c67ce47e8715839e23bbd7484420a68b3922c5b6e79d9e53d343146",
+        "path": "验证数据集-300-md/af3ff8b98-3a4f-4a58-9b49-8e83669a98c1a_关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知/附件9：（粤环督组信〔2026〕2号）关于转发中央第四生态环境保护督察组有关工作要求的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:155-180",
+            "source_quote": "）受理交办的群众举报件办理和中央生态环境保护督",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:217-244",
+            "source_quote": "生态环境保护督察群众举报件办理要求》 、《转办清单的",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:267-277",
+            "source_quote": "办理数据填报说明》",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:343-372",
+            "source_quote": "责，统筹协调交办信访举报问题的接收、调查、处理、整改、上",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:401-422",
+            "source_quote": "工作组粤政易工作联系群，负责落实交办工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:430-459",
+            "source_quote": "督察组交办信访举报问题办理和中央生态环境保护督察边督边改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:532-552",
+            "source_quote": "中央督察举报案件办理情况要按时反馈，交",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:552-582",
+            "source_quote": "办各地的信访举报问题办理情况汇总表（统计表格见附件 2）以",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:590-611",
+            "source_quote": "每批次信访举报问题办理情况应在交办当日起",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:647-675",
+            "source_quote": "定渠道反馈给省协调联络组信访组，一般以电子文档形式报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:676-704",
+            "source_quote": "中央第四督察组标识为重点件或具体承办单位核查上报为不属",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:704-733",
+            "source_quote": "实的案件，须一同报送具体承办单位制发的调查报告、案件相关",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:767-796",
+            "source_quote": "责令改正文书、监测（检测）报告、相关整改方案以及其他材料",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:796-825",
+            "source_quote": "等能够支撑佐证举报问题办理情况的相关材料，格式为原件的扫",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:867-896",
+            "source_quote": "省协调联络组信访组将根据举报问题办理情况和工作要求随机抽",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:929-953",
+            "source_quote": "中央第四督察组要求报送纸质材料的，按其要求报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:958-971",
+            "source_quote": "参照上述要求报送有关材料。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:971-988",
+            "source_quote": "所有案件办理材料实行“一案一卷”",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:993-1017",
+            "source_quote": "各地、各部门对案件办理情况要认真审核把关，尤其",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1193-1213",
+            "source_quote": "可以即时整改的问题要立行立改，措施到位；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1217-1246",
+            "source_quote": "内不能解决到位的，要科学制定工作方案，明确整改的目标、措",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1246-1268",
+            "source_quote": "施、时限和责任单位，督促各责任主体抓好落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1304-1329",
+            "source_quote": "动式”整改，坚决杜绝打着环保幌子搞“一刀切”行为。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1358-1387",
+            "source_quote": "地、各部门应认真核实、客观反映核查情况，及时报送办理结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "关于做好中央第四生态环境保护督察组交办信访举报问题办理工作的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

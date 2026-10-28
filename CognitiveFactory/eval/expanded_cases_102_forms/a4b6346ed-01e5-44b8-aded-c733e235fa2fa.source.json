@@ -1,0 +1,538 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+  "source_fingerprint": "bddbef0452ab414541e82dd316353bce7325b8f40c77a0bc170d3aea12ddb7aa",
+  "package_fingerprint": "946537d61f9cacb329e51549eef403c9af54a9ee7664eac7b44201d45f391071",
+  "document": {
+    "title": "市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知",
+    "sender": "市交通运输局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e609124d7e32d9bf8cf3e0da883d45ed1d498f1a2177489d59e2cba4bbf9cb0e",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 145593,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "34b58d41301f8748ef9c6df98c848d501a14cbeff1d95fefabcd041a2653a2d3",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.docx",
+      "name": "市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.docx",
+      "format": "docx",
+      "size_bytes": 26568,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a80fedfeb80346cc7cf0b974063736906c0892e56cfd9b1b04640c158e0369ef",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.ofd",
+      "name": "市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 175440,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "54a41e19fcd72b134e06f1c9c3654ac869770e7f5e8d904693202acc6cc3eda7",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 55200,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a304d13538769ae56372df081e50e78eea7e8f1272f0e663e5ee21c28cb2621f",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 65294,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "27c498d5aecebe42d9cf0eb3dde5962c6f77d667c184e7867e38ffe8e6c8642a",
+      "path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5863,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—深圳市交通运输局文件深交〔2026〕279号市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知各有关单位：按照市委市政府有关工作部署，根据《深圳市电动自行车治理工作联席会议制度》工作要求，为进一步加强城市道路空间和其他城市公共场所内停放休眠电动自行车的治理工作，提升停放资源利用效率，改善交通秩序与市容环境，现将《休眠电动自行车治理工作方案》（试行）印发给你们，请认真抓好落实。特此通知。\n\n## 第 2 页\n\n—2—（此页无正文）市电动自行车治理工作联席会议办公室（市交通运输局代章）2026年7月15日\n\n## 第 3 页\n\n—3—休眠电动自行车治理工作方案（试行）按照市委、市政府工作部署与要求，为进一步加强城市道路空间和其他城市公共场所内停放休眠电动自行车的治理工作，提升停放资源利用效率，改善交通秩序与市容环境，优化市民出行体验，防范安全风险，结合2026年第一轮休眠电动自行车整治工作开展情况，特制定本方案。一、工作原则坚持部门协同、属地落实。构建权责清晰、联动顺畅的治理体系，按照属地管理、一路一长原则，规范有序推进治理工作。坚持分区分级、分类治理。结合市、区两级部门实际管理需求，合理划分重点与非重点区域，实施差异化分类治理。坚持依法依规、程序严谨。严格遵照法律法规有关要求，扎实履行公示、告知等程序，规范排查、摆放、认领、回收等治理全链条环节操作流程。坚持闭环管理、加强沟通。完善车辆信息台账登记管理，实现全过程信息闭环，畅通市民质询与沟通渠道。二、职责分工市电动自行车治理工作联席会议办公室（以下简称市联席办）：依托电动自行车治理联席会议制度，统筹协调休眠电动自行车治理整体工作。各区政府（含新区、合作区管委会，下同）：负责组织辖区\n\n## 第 4 页\n\n—4—街道等部门开展城市道路空间和其他城市公共场所内休眠电动自行车清理整治工作；负责做好专项治理工作的经费保障、场地保障等。各街道办事处：负责落实城市道路空间和其他城市公共场所内休眠电动自行车清理整治工作，包括但不限于宣传公示、车辆摆放、停放保管、车主告知、车辆认领、群众咨询、信访答复等事宜。三、处置指引结合前期各区休眠电动自行车整治工作实践经验，就车辆认定、处置流程、临时集中停放点设置等事项整理形成处置指引，供各相关单位参考实施。（一）车辆认定满足以下任意一项，可认定为休眠电动自行车：1.车身积尘、轮胎干瘪、部件锈蚀等情况严重，具有明显长期闲置特征的；2.车辆电池、车轮、车座等核心部件缺失，丧失基本驾驶功能，且无维护迹象的；3.在同一位置连续停放达到以下时长的：（1）一类区域：《深圳市交通秩序治理及道路品质提升工作方案》明确的重点片区、交通干道、交通枢纽、口岸等重点治理区域内，以及地铁站出入口200米范围内，连续停放满10天未移动的；（2）二类区域：除一类区域外，各区政府明确的重点商圈、\n\n## 第 5 页\n\n—5—办公区、学校医院周边等重点治理区域内，连续停放满20天未移动的；（3）三类区域：除一类及二类区域外，其他城市道路空间和其他城市公共场所内连续停放满30天未移动的。（二）车辆处置1.排查认定各街道结合实际情况按照“分区分级、分类治理”的原则，对重点道路、区域实行定员、定岗、定责巡查管理，原则上保障每日巡查不少于1次；其余道路、区域统筹调配巡查力量，定期开展排查工作，并依据整治进展及管理工作需要，动态调整重点道路范围。鼓励采取“智能监控+人工排查”相结合的方式开展工作，如依托高位视频进行定点排查与智能监控。2.信息登记对休眠电动自行车登记、摆放、认领等环节信息进行全过程信息登记，包括但不限于车牌号、车辆照片、停放及集中摆放位置、经办人信息等。3.张贴告知在车辆醒目位置张贴《限期清理告知书》，明确清理期限、逾期处置后果及联系方式。4.集中摆放告知期满车辆仍未清理的，由各街道统一摆放至临时集中停放点。摆放过程全程拍照留证，保障车辆不受损坏，并做好摆放时间、经办人、存放地点等信息的登记。摆放完成后，在原停放\n\n## 第 6 页\n\n—6—位置张贴《车辆摆放告知单》，提供二维码、咨询电话等方式，供车主查询车辆信息、存放地点与认领流程。对于现行法律法规规定可采取扣车处置的违法行为，（移交执法部门）依法依规办理。5.通知认领车辆摆放至集中停放点后，属地街道在指定的官方渠道发布摆放车辆清单，向社会公布认领地点、所需材料（购车发票、使用记录等可确定车主的相关材料）、认领时限；对可核查到车主信息的车辆，通过短信、电话方式直接告知车主。车主前来认领的，核验身份信息与车辆权属证明无误后，按规定办理领车手续，并引导其规范停放车辆。对于车辆丧失使用功能或车主继续使用意愿不强的，积极引导通过报废回收、二手交易予以处置。6.逾期处置（法律法规有明确规定的）休眠车同时符合现行法律法规规定处置条件的，限期届满后依法依规采取强制报废等处置措施，并归档留存各类处置凭证。（三）临时集中停放点设置原则1.场地条件优先利用现有低效利用非机动车停车场、闲置公共空地、政府储备用地等设置；优先选择方便消防车通行、距离靠近消防水源或距离市政消火栓不大于150米的场地设置；场地需平整、排水通畅，不得占用城市道路等公共空间。2.消防安全\n\n## 第 7 页\n\n—7—按规范配备干粉灭火器、消防沙、消防钩等消防器材，定期检查维护；场内严禁堆放易燃杂物，车辆停放与人员密集场所保持合理安全距离。科学设置防火分隔，阻隔火情交叉蔓延。对存在安全隐患（如电池破损、线路裸露等）的车辆，先行拆除蓄电池，实行“车电分离”，拆卸下来的蓄电池要做好存放管理，严防起火自燃等风险。3.停放分区结合场地实际条件实行分区分类（如有牌车辆、无牌车辆、待车主认领车辆、无法联系车主车辆等）停放，便于日常巡查与后续处置工作。4.标志标识出入口设置醒目标识牌，标注停放点名称、管理单位、咨询电话、认领须知等信息。5.视频监控出入口、场内重点区域安装视频监控设备，实现有效覆盖，监控录像留存期限不少于30天。6.日常管理建立日常管理工作机制，定期对场内集中摆放车辆的存放及安全设施条件进行盘点检查。四、工作要求（一）压实各级责任各单位要高度重视本次休眠电动自行车清理整治工作，参考本方案指引要求，细化工作举措、明确岗位职责、健全协同机制，\n\n## 第 8 页\n\n—8—规范开展清理整治全流程工作，确保各项工作任务扎实落地。（二）及时调度处置交通、城管、公安交管、各区政府要聚焦重点区域、重点路段以及舆情易发时段，通过会商研判、现场督导、“四不两直”等形式，及时开展休眠电动自行车整治工作调度，并督促相关单位核查处置。（三）加强信息报送依托市电动自行车治理工作联席会议联络机制，由各部门、各区政府联络员负责联系跟踪、汇总、报送工作情况，并按照要求定期总结工作情况（含工作进展、临时集中停放点设置情况、优秀经验做法和案例、意见建议等）报送至市联席办。市联席办将根据各单位报送的工作进展及意见建议动态优化完善工作方案，持续优化完善治理工作。五、保障措施（一）加强宣传引导建立街道、社区、沿街商户等多方联动的宣传机制，依托公共空间宣传栏、新媒体推送、路面播报、沿街商户提醒等渠道，常态化普及休眠电动自行车占用公共空间、堵塞消防通道、滋生安全隐患等危害，引导市民主动挪移休眠车辆、规范停放行为。（二）强化数据支撑常态化做好深圳市电动自行车综合管理平台配套查询系统运维保障，为一线巡查人员核查电动车信息做好数据支撑。针对疑似休眠车辆，凭车辆号牌即可快速核验车辆登记信息与车主联\n\n## 第 9 页\n\n—9—系方式。同步规范查询审批流程，严守数据安全底线。（三）深化科技赋能由各区政府探索引入智能识别设备，对重点停放区域开展立体化扫描采集，自动生成问题台账并推送至属地处置单元，实现“早发现、早提醒、早清理”；鼓励依托属地政务小程序等开发“扫码找车”功能，规范车辆摆放信息公示、台账登记、点位导航等工作流程，全面提升治理工作的规范性、透明度与工作效能。\n\n## 第 10 页\n\n—10—公开类型：不予公开抄送：市委宣传部、市委社会工作部、市委网信办、市公安局、市信访局、前海管理局、市邮政管理局、团市委、静态交通处。深圳市交通运输局办公室2026年7月16日印发",
+    "primary_text_sha256": "97086f05e2289a966027db4ec167b7ccbf13e52f72e885df3ba578e1842f24ea",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.ofd",
+      "text_source_path": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa/原文/市电动自行车治理工作联席会议办公室关于印发《休眠电动自行车治理工作方案》（试行）的通知.ofd",
+      "text_source_sha256": "a80fedfeb80346cc7cf0b974063736906c0892e56cfd9b1b04640c158e0369ef",
+      "primary_text_chars": 3428,
+      "selected_text_chars": 3428
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:a304d13538769ae56372df081e50e78eea7e8f1272f0e663e5ee21c28cb2621f",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请认真抓好落实。",
+        "start": 212,
+        "end": 220,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各区政府要聚焦重点区域、重点路段以及舆情易发时段，通过会商研判、现场督导、“四不两直”等形式，及时开展休眠电动自行车整治工作调度，并督促相关单位核查处置。",
+        "start": 2685,
+        "end": 2762,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-06",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E16",
+          "E17",
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各部门、各区政府联络员负责联系跟踪、汇总、报送工作情况，并按照要求定期总结工作情况（含工作进展、临时集中停放点设置情况、优秀经验做法和案例、意见建议等）报送至市联席办。",
+        "start": 2793,
+        "end": 2877,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E10",
+          "E11",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2685-2762",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各区政府要聚焦重点区域、重点路段以及舆情易发时段，通过会商研判、现场督导、“四不两直”等形式，及时开展休眠电动自行车整治工作调度，并督促相关单位核查处置。",
+          "actions": [
+            "调度",
+            "开展"
+          ],
+          "object": "休眠电动自行车整治工作调度，并督促相关单位核查处置",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "调度"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:731-831",
+          "source_quote": "各区政府（含新区、合作区管委会，下同）：负责组织辖区 ## 第 4 页 —4—街道等部门开展城市道路空间和其他城市公共场所内休眠电动自行车清理整治工作；负责做好专项治理工作的经费保障、场地保障等。",
+          "actions": [
+            "做好",
+            "组织",
+            "保障",
+            "开展"
+          ],
+          "object": "辖区",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市交通局福田",
+          "source_actor": "市交通运输局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:3407-3413",
+          "source_quote": "—10—公开类型：不予公开抄送：市委宣传部、市委社会工作部、市委网信办、市公安局、市信访局、前海管理局、市邮政管理局、团市委、静态交通处。深圳市交通运输局办公室2026年7月16日印发",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-004"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "territorial_grassroots_executor"
+          ],
+          "current_contribution_statuses": [
+            "candidate_only"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-TERRITORIAL-GRASSROOT-EXECUTION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按街道和基层网格属地职责执行巡查、排查、整治、处置或台账反馈"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区政府（含新区、合作区管委会，下同）：负责组织辖区 ## 第 4 页 —4—街道等部门开展城市道路空间和其他城市公共场所内休眠电动自行车清理整治工作；负责做好专项治理工作的经费保障、场地保障等。"
+          ],
+          "include_rules": [
+            "CJ-04"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:731-831",
+              "event_ids": [
+                "EV-004"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "parking_point_rectification_executor"
+          ],
+          "current_contribution_statuses": [
+            "recommended_current_capability_contributor"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-E-BIKE-PARKING-POINT-RECTIFICATION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "拟办数据/organizations.json#区城市管理和综合执法局"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按城市管理和综合执法职责核查并整改电动自行车停放问题点位"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#区城市管理和综合执法局"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区政府要聚焦重点区域、重点路段以及舆情易发时段，通过会商研判、现场督导、“四不两直”等形式，及时开展休眠电动自行车整治工作调度，并督促相关单位核查处置。",
+            "各区政府（含新区、合作区管委会，下同）：负责组织辖区 ## 第 4 页 —4—街道等部门开展城市道路空间和其他城市公共场所内休眠电动自行车清理整治工作；负责做好专项治理工作的经费保障、场地保障等。"
+          ],
+          "include_rules": [
+            "CJ-14"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2685-2762",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:731-831",
+              "event_ids": [
+                "EV-004"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": [
+          {
+            "candidate_unit": "城管局",
+            "target_role": "co",
+            "decision_effect": "recommended_include_co",
+            "event_ids": [
+              "EV-002",
+              "EV-004"
+            ],
+            "relation_types": [],
+            "capability_ids": [
+              "CAP-E-BIKE-PARKING-POINT-RECTIFICATION"
+            ],
+            "knowledge_rule_ids": [
+              "CJ-14"
+            ],
+            "accepted_aliases": [],
+            "reason_codes": [
+              "CAPABILITY-CURRENT-EVENT",
+              "CAPABILITY-ALL-RULE-GATES-MATCHED"
+            ],
+            "recommendation_reasons": [
+              "approved capability rule matched every current-event gate"
+            ],
+            "allowed_drop_reason_codes": [
+              "lead_role_conflict",
+              "parallel_agenda_not_selected",
+              "non_current_event",
+              "no_independent_action",
+              "territory_not_applicable",
+              "closed_matrix_excluded"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b83a6196d7d56b5f3ef7",
+      "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+      "role": "lead",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a304d13538769ae56372df081e50e78eea7e8f1272f0e663e5ee21c28cb2621f",
+      "quote": "拟办意见：建议请市交通局福田局李波同志统筹，会同区城管和综合执法局等部门及各街道办，认真执行落实《工作方案》，持续推动重点区域休眠电动自行车整治工作，抓好各环节措施的落实落细，进一步巩固提升休眠电动自行车整治效果",
+      "locator": "chars:353-459",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b70aaea63411d95ff6e2",
+      "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a304d13538769ae56372df081e50e78eea7e8f1272f0e663e5ee21c28cb2621f",
+      "quote": "拟办意见：建议请市交通局福田局李波同志统筹，会同区城管和综合执法局等部门及各街道办，认真执行落实《工作方案》，持续推动重点区域休眠电动自行车整治工作，抓好各环节措施的落实落细，进一步巩固提升休眠电动自行车整治效果",
+      "locator": "chars:353-459",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

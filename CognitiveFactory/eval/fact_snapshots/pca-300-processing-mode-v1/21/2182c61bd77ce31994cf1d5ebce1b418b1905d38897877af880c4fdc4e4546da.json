@@ -1,0 +1,319 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "a64c931873e126b4560361a389812553e35688b7ce7b763305802a95daeacc04",
+    "extraction_context_fingerprint": "d85a8ea7271cc2533ae3f87c02ff8331f4b71e250c0753d0adaf26f9544660dc",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "2182c61bd77ce31994cf1d5ebce1b418b1905d38897877af880c4fdc4e4546da"
+  },
+  "packet_digest": "303e3dae3128fdb0de092b411bb870c11793d0158430abd8c160d814b8a14cef",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a88f70626-b390-4193-b0d9-97cbea14b5d0a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:90-415",
+                "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各相关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:90-415",
+            "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：中共深圳市委港澳工作办公室关于征求深港合作专班任务清单意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-66",
+        "quote": "中共深圳市委港澳工作办公室关于征求深港",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:68-80",
+        "quote": "合作专班任务清单意见的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:82-88",
+        "quote": "各相关单位：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:90-415",
+        "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+        "source_ref": "seg-005"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:90-415",
+            "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各相关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:90-415",
+            "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:90-415",
+                "quote": "根据2021年深港高层会晤达成的共识，深港两地建立了“深港合作专班机制”。专班机制由深圳市委书记和香港行政长官总负责，深圳市分管市领导和香港各政策局主要领导分别担任各专班牵头负责人，深方各有关部门、港方有关司和政策局参与，并明确牵头部门负责人和责任人员具体对接，就两地合作事项实行清单化、项目化管理，滚动式、动态化推进。深港合作专班机制成立以来运行顺畅，各项任务扎实有效推进，进一步促进了深港两地各领域协同发展。近期，经与香港特区政府部门沟通并达成共识，我办会同市有关牵头单位形成了《新一轮深港合作专班任务清单（深方建议稿）》。根据深港交流合作新形势新任务，拟增加区一级作为配合单位。现征求各单位意见，请于5月21日（星期四）下班前将意见反馈至我办。",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

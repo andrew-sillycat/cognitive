@@ -1,0 +1,316 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "1bfa05d6a058a5bdabfc3767c2544944e5721d40db12508e4df2e12646aeda32",
+    "extraction_context_fingerprint": "ab55fcafdfa1d8e80e0c48ac2784467500e164c6b45ef21246fe4870ba96ec3b",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "5dbe088fb43aa5ca7ac3e50eb806126082eab518639c9dff0bba5037529ee34b"
+  },
+  "packet_digest": "f01ff9cfea297d9dc4842dbcd0ff539eb17285b152f48c38f5a7a086378b5f8d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a3e1929b6-c9f1-4b98-b98c-35f329721762a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈意见",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": null,
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:122-294",
+                "quote": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:122-294",
+            "quote": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-61",
+        "quote": "## 文件：深圳市应急管理委员会办公室关于征求《深圳市安全韧性城市建设协调工作机制（征求意见稿）》意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:63-101",
+        "quote": "深圳市应急管理委员会办公室关于征求《深圳市安全韧性城市建设协调工作机制（征求",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:103-112",
+        "quote": "意见稿）》意见的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:114-120",
+        "quote": "各有关单位：",
+        "source_ref": "seg-004"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:122-294",
+            "quote": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "意见",
+          "type": null,
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:122-294",
+            "quote": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+            "source_ref": "seg-005"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:122-294",
+                "quote": "为贯彻落实习近平总书记关于韧性城市的重要指示批示精神，按照市委市政府关于安全韧性城市建设工作部署要求，市应急管理委员会办公室结合我市实际，起草了《深圳市安全韧性城市建设协调工作机制（征求意见稿）》，现征求各单位意见。请各单位于2026年5月25日（星期一）17时前通过OA将意见反馈我办，无意见也请复函（或在本函首页注明“无意见”并加盖公章）。",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

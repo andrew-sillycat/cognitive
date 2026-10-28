@@ -1,0 +1,596 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "0fc1ef06a086dfd008d3332f0990fb3475d52171f591e919ccb2b8d5b4b00a6b",
+    "extraction_context_fingerprint": "03d27bd361d66d7c7eb66c337cc9c3f7139515c730ef895d4d60922b9da14a46",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "c1ad36247e336a4868af7e0dda1b7480e5a254c6199e8bf4e51e5b27bc5f23b9"
+  },
+  "packet_digest": "9cf65cd454d042ad59bce1399fd1c3c108001241775babcf0baaddb5cf480bdc",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a1bf55246-bf99-4810-a138-399425f281a5a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "一、加快推进未完成项目的整改工作。各区要进一步加强组\n织领导，压实工作责任，严格落实《市规划和自然资源局市工\n业和信息化局关于印发<深圳市关于做好新型产业用地违规改变\n用途问题整改工作方案>的通知》（深规划资源〔2025〕153号）\n要求，逐项明确项目整改牵头单位，用好用足政策工具箱，进一\n步优化具体整改方案，坚决采取有力措施，通过清退、恢复原状、\n## 第 2 页\n功能转换等方式落实整改任务，全力推进未完成项目整改落实，\n及时开展区级验收销号。各区要倒排工期，按照市政府2026年\n“十大计划”工作要求，区级验收销号项目在二季度应达到辖区\n任务总数60%以上，三季度达到75%以上，四季度完成全部整改\n任务，并预留年底前审计、巡察验收时间。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强组织领导",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "压实工作责任",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "逐项明确项目整改牵头单位",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "优化具体整改方案",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "采取有力措施",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "落实整改任务",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "推进未完成项目整改落实",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "开展区级验收销号",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "未完成项目",
+            "type": "项目",
+            "concept_id": "object:project"
+          },
+          {
+            "text": "整改方案",
+            "type": "政策文件",
+            "concept_id": "object:policy"
+          },
+          {
+            "text": "整改任务",
+            "type": "项目",
+            "concept_id": "object:project"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "新型产业用地违规使用问题整改",
+            "concept_id": "event:housing-07"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保整改措施加快落实，项目按期完成整改",
+        "deliverables": [
+          {
+            "text": "区级验收销号",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "福田、罗湖、南山、宝安、龙岗、光明区政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:123-144",
+                "quote": "福田、罗湖、南山、宝安、龙岗、光明区政府：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "二季度应达到辖区任务总数60%以上，三季度达到75%以上，四季度完成全部整改任务，并预留年底前审计、巡察验收时间",
+            "subject": "区级验收销号项目",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:218-244",
+            "quote": "一、加快推进未完成项目的整改工作。各区要进一步加强组",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:245-272",
+            "quote": "织领导，压实工作责任，严格落实《市规划和自然资源局市工",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:273-301",
+            "quote": "业和信息化局关于印发<深圳市关于做好新型产业用地违规改变",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:302-334",
+            "quote": "用途问题整改工作方案>的通知》（深规划资源〔2025〕153号）",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:335-363",
+            "quote": "要求，逐项明确项目整改牵头单位，用好用足政策工具箱，进一",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:364-393",
+            "quote": "步优化具体整改方案，坚决采取有力措施，通过清退、恢复原状、",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:395-403",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:405-433",
+            "quote": "功能转换等方式落实整改任务，全力推进未完成项目整改落实，",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:434-463",
+            "quote": "及时开展区级验收销号。各区要倒排工期，按照市政府2026年",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:464-492",
+            "quote": "“十大计划”工作要求，区级验收销号项目在二季度应达到辖区",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:493-523",
+            "quote": "任务总数60%以上，三季度达到75%以上，四季度完成全部整改",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:524-543",
+            "quote": "任务，并预留年底前审计、巡察验收时间。",
+            "source_ref": "seg-022"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二、做好市级复核和审计、巡察验收准备。对于已经区级验\n收销号的项目，各区要对照《新型产业用地问题项目整改验收销\n号表》，梳理汇总佐证材料，做好市有关部门联合复核和审计、\n巡察部门验收准备。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理汇总佐证材料",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "做好市有关部门联合复核和审计、巡察部门验收准备",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "佐证材料",
+            "type": "数据材料",
+            "concept_id": "object:data"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "新型产业用地问题项目整改验收销号",
+            "concept_id": "event:housing-07"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [
+          {
+            "text": "佐证材料",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "福田、罗湖、南山、宝安、龙岗、光明区政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:123-144",
+                "quote": "福田、罗湖、南山、宝安、龙岗、光明区政府：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:544-570",
+            "quote": "二、做好市级复核和审计、巡察验收准备。对于已经区级验",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:571-599",
+            "quote": "收销号的项目，各区要对照《新型产业用地问题项目整改验收销",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:600-628",
+            "quote": "号表》，梳理汇总佐证材料，做好市有关部门联合复核和审计、",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:629-638",
+            "quote": "巡察部门验收准备。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "三、做好常态长效监管。各区要加强区级统筹，健全完善新\n型产业用地全链条监管机制，强化日常管理。整改牵头单位做好\n统筹协调，加快推进未完成项目整改和销号工作，定期对已经区\n级验收项目组织“回头看”，严防问题回潮。区产业部门要做好\n产业准入、产业监管，加强对入驻企业的资格审核和产业空间使\n用情况常态化监管；区城管部门及街道要做好违规加改建的巡查\n和查处；区住建、市场监管等部门要依职责做好有关监管工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强区级统筹",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "健全完善新型产业用地全链条监管机制",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "强化日常管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "做好统筹协调",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "加快推进未完成项目整改和销号工作",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "定期对已经区级验收项目组织“回头看”",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "严防问题回潮",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "做好产业准入、产业监管",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "加强对入驻企业的资格审核和产业空间使用情况常态化监管",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "做好违规加改建的巡查和查处",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "依职责做好有关监管工作",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新型产业用地全链条监管机制",
+            "type": "政策文件",
+            "concept_id": "object:policy"
+          },
+          {
+            "text": "未完成项目",
+            "type": "项目",
+            "concept_id": "object:project"
+          },
+          {
+            "text": "已经区级验收项目",
+            "type": "项目",
+            "concept_id": "object:project"
+          },
+          {
+            "text": "入驻企业",
+            "type": "企业",
+            "concept_id": "object:enterprise"
+          },
+          {
+            "text": "产业空间使用情况",
+            "type": "其他",
+            "concept_id": "object:other"
+          },
+          {
+            "text": "违规加改建",
+            "type": "建筑物",
+            "concept_id": "object:building"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "新型产业用地监管",
+            "concept_id": "event:housing-07"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "福田、罗湖、南山、宝安、龙岗、光明区政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:123-144",
+                "quote": "福田、罗湖、南山、宝安、龙岗、光明区政府：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "整改牵头单位",
+            "normalized_unit": "整改牵头单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:666-694",
+                "quote": "型产业用地全链条监管机制，强化日常管理。整改牵头单位做好",
+                "source_ref": "seg-028"
+              }
+            ]
+          },
+          {
+            "text": "区产业部门",
+            "normalized_unit": "区产业部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:724-752",
+                "quote": "级验收项目组织“回头看”，严防问题回潮。区产业部门要做好",
+                "source_ref": "seg-030"
+              }
+            ]
+          },
+          {
+            "text": "区城管部门及街道",
+            "normalized_unit": "区城管部门及街道",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:782-810",
+                "quote": "用情况常态化监管；区城管部门及街道要做好违规加改建的巡查",
+                "source_ref": "seg-032"
+              }
+            ]
+          },
+          {
+            "text": "区住建、市场监管等部门",
+            "normalized_unit": "区住建、市场监管等部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:811-839",
+                "quote": "和查处；区住建、市场监管等部门要依职责做好有关监管工作。",
+                "source_ref": "seg-033"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:639-665",
+            "quote": "三、做好常态长效监管。各区要加强区级统筹，健全完善新",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:666-694",
+            "quote": "型产业用地全链条监管机制，强化日常管理。整改牵头单位做好",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:695-723",
+            "quote": "统筹协调，加快推进未完成项目整改和销号工作，定期对已经区",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:724-752",
+            "quote": "级验收项目组织“回头看”，严防问题回潮。区产业部门要做好",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:753-781",
+            "quote": "产业准入、产业监管，加强对入驻企业的资格审核和产业空间使",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:782-810",
+            "quote": "用情况常态化监管；区城管部门及街道要做好违规加改建的巡查",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:811-839",
+            "quote": "和查处；区住建、市场监管等部门要依职责做好有关监管工作。",
+            "source_ref": "seg-033"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-46",
+        "quote": "## 文件：市规划和自然资源局关于进一步做好新型产业用地违规使用整改工作的通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:48-56",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:58-71",
+        "quote": "深圳市规划和自然资源局文件",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:72-87",
+        "quote": "深规划资源〔2026〕327号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:88-108",
+        "quote": "市规划和自然资源局关于进一步做好新型产业",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:109-122",
+        "quote": "用地违规使用整改工作的通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:145-171",
+        "quote": "为扎实做好国家审计署、市委巡察及市审计指出新型产业用",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:172-200",
+        "quote": "地违规使用问题的整改工作，确保整改措施加快落实，项目按期",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:201-217",
+        "quote": "完成整改，现就有关事项通知如下：",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:846-855",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:856-866",
+        "quote": "2026年5月18日",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:867-891",
+        "quote": "（联系人及电话：孙玉龙，13480823706）",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:892-902",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:903-929",
+        "quote": "深圳市规划和自然资源局办公室2026年5月19日印发",
+        "source_ref": "seg-038"
+      }
+    ],
+    "document_deadlines": [
+      "二季度应达到辖区任务总数60%以上，三季度达到75%以上，四季度完成全部整改任务，并预留年底前审计、巡察验收时间"
+    ],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "整改"
+        ],
+        "body_hits": [
+          "整改落实"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

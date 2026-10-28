@@ -1,0 +1,707 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "0810cd3b0f6ca82f7899f1495d8811ffb7d64794604c0c761ee4ef9a07c44d53",
+    "extraction_context_fingerprint": "29c95e6de15a53ab8c5628212435a6c7496e37d81333c8cc164b6daf121beef3",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "fc77f26e52d94093d8fef7a2817d121fa827846b3bbb92295849d31a545dea42"
+  },
+  "packet_digest": "91085fc818100be561a0dc66256f759934d2d92b095d3b08d45c81ff3a8df36b",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a89f74a79-aa10-47c2-94d2-af0688ee57a9a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "行，具有良好的示范效应。各有关区可参照罗湖区做法，结合本\n区实际，依托现有政务服务平台或微信小程序，积极探索建设各\n具特色的便民生活圈智慧服务平台。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "探索建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "便民生活圈智慧服务平台",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "一刻钟便民生活圈",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "建设各具特色的便民生活圈智慧服务平台",
+        "deliverables": [],
+        "modality": "conditional",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区（大鹏新区、深汕特别合作区）",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:74-91",
+                "quote": "各区（大鹏新区、深汕特别合作区）：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "参照罗湖区做法，结合本区实际，依托现有政务服务平台或微信小程序"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:626-654",
+            "quote": "行，具有良好的示范效应。各有关区可参照罗湖区做法，结合本",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:655-683",
+            "quote": "区实际，依托现有政务服务平台或微信小程序，积极探索建设各",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:684-700",
+            "quote": "具特色的便民生活圈智慧服务平台。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（一）清理不合理限制措施。推动便民生活圈智慧服务平台\n全面放开第三方支付接口，保障用户支付选择权。配合市场监管\n部门加强不正当竞争监管，整治平台屏蔽外链、数据垄断、挤压\n小微商户利润等行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "配合",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "第三方支付接口",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "不正当竞争监管",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "便民生活圈智慧服务平台",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [
+          {
+            "text": "全面放开第三方支付接口",
+            "target": "第三方支付接口",
+            "change_type": "扩展",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "保障用户支付选择权",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:736-762",
+                "quote": "各区要结合商务部《通知》提出的规范发展一刻钟便民生活",
+                "source_ref": "seg-029"
+              }
+            ]
+          },
+          {
+            "text": "市场监管部门",
+            "normalized_unit": "市场监管部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:812-840",
+                "quote": "全面放开第三方支付接口，保障用户支付选择权。配合市场监管",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "整治平台屏蔽外链、数据垄断、挤压小微商户利润等行为"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:785-811",
+            "quote": "（一）清理不合理限制措施。推动便民生活圈智慧服务平台",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:812-840",
+            "quote": "全面放开第三方支付接口，保障用户支付选择权。配合市场监管",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:841-869",
+            "quote": "部门加强不正当竞争监管，整治平台屏蔽外链、数据垄断、挤压",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:870-880",
+            "quote": "小微商户利润等行为。",
+            "source_ref": "seg-034"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（二）完善售后维权体系。配合市场监管部门，研究推动跨\n平台售后维权体系，推动建立投诉一键提交、平台协同处理、结\n果统一反馈机制，降低用户维权成本。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "配合",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "研究推动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "跨平台售后维权体系",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "便民生活圈智慧服务平台",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [
+          {
+            "text": "推动建立投诉一键提交、平台协同处理、结果统一反馈机制",
+            "target": "跨平台售后维权体系",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "降低用户维权成本",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:736-762",
+                "quote": "各区要结合商务部《通知》提出的规范发展一刻钟便民生活",
+                "source_ref": "seg-029"
+              }
+            ]
+          },
+          {
+            "text": "市场监管部门",
+            "normalized_unit": "市场监管部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:881-907",
+                "quote": "（二）完善售后维权体系。配合市场监管部门，研究推动跨",
+                "source_ref": "seg-035"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:881-907",
+            "quote": "（二）完善售后维权体系。配合市场监管部门，研究推动跨",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:908-936",
+            "quote": "平台售后维权体系，推动建立投诉一键提交、平台协同处理、结",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:937-954",
+            "quote": "果统一反馈机制，降低用户维权成本。",
+            "source_ref": "seg-037"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "（三）纠正不实宣传。对于企业、组织和个人擅自使用“一\n刻钟便民生活圈”“一刻钟便民生活圈智慧服务平台”进行不实\n宣传，造成不良影响的，要加强督促提醒和批评教育，及时纠正",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强督促提醒",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "纠正",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "不实宣传",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "一刻钟便民生活圈",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "及时纠正不实宣传",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:736-762",
+                "quote": "各区要结合商务部《通知》提出的规范发展一刻钟便民生活",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "对于企业、组织和个人擅自使用“一刻钟便民生活圈”“一刻钟便民生活圈智慧服务平台”进行不实宣传，造成不良影响的"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:955-981",
+            "quote": "（三）纠正不实宣传。对于企业、组织和个人擅自使用“一",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:982-1010",
+            "quote": "刻钟便民生活圈”“一刻钟便民生活圈智慧服务平台”进行不实",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:1011-1039",
+            "quote": "宣传，造成不良影响的，要加强督促提醒和批评教育，及时纠正",
+            "source_ref": "seg-040"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "（四）加大支持力度。有条件的地方可对便民生活圈智慧服\n务平台建设给予资金支持，推动跨平台开展账号互认、支付开放\n等互通技术改造，完善适老化普惠化功能模块开发。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "给予资金支持",
+            "concept_id": "action:E15"
+          },
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "完善",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "便民生活圈智慧服务平台建设",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "跨平台账号互认、支付开放等互通技术改造",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "适老化普惠化功能模块",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "便民生活圈智慧服务平台",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [
+          {
+            "text": "推动跨平台开展账号互认、支付开放等互通技术改造，完善适老化普惠化功能模块开发",
+            "target": "便民生活圈智慧服务平台",
+            "change_type": "改造",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "",
+        "deliverables": [],
+        "modality": "conditional",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:736-762",
+                "quote": "各区要结合商务部《通知》提出的规范发展一刻钟便民生活",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "资金支持"
+          ],
+          "other": [
+            "有条件的地方"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1063-1089",
+            "quote": "（四）加大支持力度。有条件的地方可对便民生活圈智慧服",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1090-1118",
+            "quote": "务平台建设给予资金支持，推动跨平台开展账号互认、支付开放",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1119-1142",
+            "quote": "等互通技术改造，完善适老化普惠化功能模块开发。",
+            "source_ref": "seg-044"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "请各区高度重视一刻钟便民生活圈智慧服务平台建设工作，\n结合实际制定具体落实措施。工作中的典型经验和遇到的问题，\n请及时向我局反馈。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "制定",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "具体落实措施",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "一刻钟便民生活圈智慧服务平台建设",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "",
+        "deliverables": [
+          {
+            "text": "具体落实措施",
+            "artifact_type": "政策文件"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:74-91",
+                "quote": "各区（大鹏新区、深汕特别合作区）：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "高度重视一刻钟便民生活圈智慧服务平台建设工作"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1156-1182",
+            "quote": "请各区高度重视一刻钟便民生活圈智慧服务平台建设工作，",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1183-1211",
+            "quote": "结合实际制定具体落实措施。工作中的典型经验和遇到的问题，",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1212-1221",
+            "quote": "请及时向我局反馈。",
+            "source_ref": "seg-048"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:92-118",
+        "quote": "近期，商务部流通发展司印发了《关于促进一刻钟便民生活",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:119-151",
+        "quote": "圈智慧服务平台规范发展的函》（商流通司函〔2026〕297 号，",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:152-180",
+        "quote": "以下简称《通知》），就进一步规范发展一刻钟便民生活圈智慧",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:181-209",
+        "quote": "服务平台提出了明确要求。现转发给你们，请结合以下意见一并",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:216-244",
+        "quote": "一、推广罗湖区打造“15 分钟便民生活圈”数智化服务平台",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:250-279",
+        "quote": "近年来，罗湖区依托“i 罗湖”平台，积极打造“15 分钟便",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:280-308",
+        "quote": "民生活圈”数智化服务平台，取得了良好成效。一是打造社区生",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:309-337",
+        "quote": "活圈，实现服务资源一键查找。整合构建数字服务地图，按“宜",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:338-366",
+        "quote": "居、宜业、宜游、宜老、宜小”等场景归类呈现服务资源，居民",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:367-400",
+        "quote": "可直观查看身边 5 分钟、10 分钟、15 分钟步行可达的公共服务",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:401-429",
+        "quote": "设施信息。二是打造政务生活圈，提供全生命周期服务。围绕居",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:430-458",
+        "quote": "民从出生到退休的全生命周期，将生育收养、户籍办理、义务教",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:459-487",
+        "quote": "育、就业创业、退休养老等高频政务服务悉数整合到线上平台，",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:489-497",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:505-536",
+        "quote": "支持超 2300 项公共服务设施和应用资源“一键获取”。三是提",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:537-566",
+        "quote": "供个性化精准服务。平台结合用户历史使用记录和个人需求标签，",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:567-595",
+        "quote": "为不同人群推送充电桩、停车场、社康中心、体育场馆等个性化",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:596-625",
+        "quote": "服务信息。罗湖区的经验做法已在“i 罗湖”微信公众号上线运",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:701-727",
+        "quote": "二、按照商务部规范发展一刻钟便民生活圈智慧服务平台要",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:728-735",
+        "quote": "求抓好贯彻落实",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:736-762",
+        "quote": "各区要结合商务部《通知》提出的规范发展一刻钟便民生活",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:763-784",
+        "quote": "圈智慧服务平台要求，结合实际抓好贯彻落实：",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:1143-1155",
+        "quote": "三、及时报送工作进展情况",
+        "source_ref": "seg-045"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

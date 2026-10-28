@@ -1,0 +1,456 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+  "source_fingerprint": "6d600a6dad03618e3fc0106185b71002dfe92091b7b08f083ead57d5c2c17ea1",
+  "package_fingerprint": "8f3d3461a007138fc595a60364fb4b7db345c62100bd77a61d46decf80208421",
+  "document": {
+    "title": "7.10市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "91be193b2eb68e554b1b9e8f407853da3d8b136f1ba0cc0e4359b0d288d0f1cc",
+      "path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 129697,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a0f115ef03f93a40bf4455d6821ef8fbbb197ddd123e7b75ade5b5015ab763da",
+      "path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/原文/市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函.ofd",
+      "name": "市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函.ofd",
+      "format": "ofd",
+      "size_bytes": 103412,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "e6b9844c0a1f4d57dc86765a4c1a55d555335b8e6858cd284db0f66f799893d0",
+      "path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/原文/附件：城市色彩相关落地试点及示范项目清单.xlsx",
+      "name": "附件：城市色彩相关落地试点及示范项目清单.xlsx",
+      "format": "xlsx",
+      "size_bytes": 10136,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 53439,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "fa98a17b6e1f12e7ee8e618a98ac63a916332824cdbdb788ec578b2fef0f7939",
+      "path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5730,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深规划资源函〔2026〕2086号市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函各区（新区、特别合作区）、各有关单位：为贯彻落实国务院领导来深调研期间关于我市城市主色调、城市色彩工作的指示要求，按照市委市政府工作部署，我局正在推进全市城市色彩规划研究工作。现拟在全市范围内遴选一批具有示范效应的落地试点项目，以点带面、示范先行，探索形成契合深圳“山海城”风貌特色的色彩管控路径与实施模式。请各区、各有关单位认真梳理在建及“十五五”期间计划实施的建设项目，主要包括：城市重点片区整体开发、城市更新、土地整备及综合整治类项目；临山、滨海、滨水、门户节点及历史风貌区等敏感区域的公共空间品质提升项目；文化、教育、体育等大型公共建筑及地标性建筑项目；既有建筑立面整治提升、街道空间及城市家具一体化改造项目；其他对城市色彩具有示范意义的建设项目等。请各单位结合上述情况，梳理填报《城市色彩相关落地试点深圳市规划和自然资源局\n\n## 第 2 页\n\n—2—及示范项目清单》（详见附件），请于2026年7月10日（星期五）前将相关材料书面报送我局。专此致函，请予大力支持为盼。附件：城市色彩相关落地试点及示范项目清单市规划和自然资源局2026年7月3日（联系人：刘兴济，联系电话：83949282、15017935153）公开方式：依申请公开",
+    "primary_text_sha256": "dac89bef90a76ca9fece9e9aab83a9db4f2657a97252ae8c62cf9c1d530b57b9",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/原文/市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函.ofd",
+      "text_source_path": "ae9dadb62-4caa-4311-b65a-7289ad07259ba/原文/市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函.ofd",
+      "text_source_sha256": "a0f115ef03f93a40bf4455d6821ef8fbbb197ddd123e7b75ade5b5015ab763da",
+      "primary_text_chars": 584,
+      "selected_text_chars": 584
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 6,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "商请报送城市色彩相关落地试点及示范项目清单的函各区（新区、特别合作区）、各有关单位：为贯彻落实国务院领导来深调研期间关于我市城市主色调、城市色彩工作的指示要求，按照市委市政府工作部署，我局正在推进全市城市色彩规划研究工作。",
+        "start": 38,
+        "end": 149,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-02",
+          "L1-03",
+          "L1-04",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E08",
+          "E11",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请各单位结合上述情况，梳理填报《城市色彩相关落地试点深圳市规划和自然资源局\n\n## 第 2 页\n\n—2—及示范项目清单》（详见附件），请于2026年7月10日（星期五）前将相关材料书面报送我局。",
+        "start": 390,
+        "end": 487,
+        "subject": "各单位",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E09",
+          "E11"
+        ],
+        "deadline_text": "于2026年7月10日（星期五）前",
+        "deadline_texts": [
+          "于2026年7月10日（星期五）前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请予大力支持为盼。",
+        "start": 492,
+        "end": 501,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:38-149",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "商请报送城市色彩相关落地试点及示范项目清单的函各区（新区、特别合作区）、各有关单位：为贯彻落实国务院领导来深调研期间关于我市城市主色调、城市色彩工作的指示要求，按照市委市政府工作部署，我局正在推进全市城市色彩规划研究工作。",
+          "actions": [
+            "推进",
+            "落实",
+            "报送",
+            "研究"
+          ],
+          "object": "城市色彩相关落地试点及示范项目清单的函各区（新区、特别合作区）、各有关单位：为贯彻落实国务院领导来深调研期间关于我市城市主色调、城市色彩工作的指示要求，按照市委市政府工作部署，我局正在推进全市城市色彩规划研究工作",
+          "collective_scope_terms": [
+            "各区（新区、特别合作区）",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:390-487",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "请各单位结合上述情况，梳理填报《城市色彩相关落地试点深圳市规划和自然资源局 ## 第 2 页 —2—及示范项目清单》（详见附件），请于2026年7月10日（星期五）前将相关材料书面报送我局。",
+          "actions": [
+            "报送"
+          ],
+          "object": "我局",
+          "actors": [
+            {
+              "source_actor": "深圳市规划和自然资源局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市规划和自然资源局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "deadline_texts": [
+            "2026年7月10日"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:492-501",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "请予大力支持为盼。",
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:215-390",
+          "source_quote": "请各区、各有关单位认真梳理在建及“十五五”期间计划实施的建设项目，主要包括：城市重点片区整体开发、城市更新、土地整备及综合整治类项目；临山、滨海、滨水、门户节点及历史风貌区等敏感区域的公共空间品质提升项目；文化、教育、体育等大型公共建筑及地标性建筑项目；既有建筑立面整治提升、街道空间及城市家具一体化改造项目；其他对城市色彩具有示范意义的建设项目等。",
+          "actions": [
+            "提升"
+          ],
+          "object": "项目",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:521-530",
+          "source_quote": "—2—及示范项目清单》（详见附件），请于2026年7月10日（星期五）前将相关材料书面报送我局。专此致函，请予大力支持为盼。附件：城市色彩相关落地试点及示范项目清单市规划和自然资源局2026年7月3日（联系人：刘兴济，联系电话：83949282、15017935153）公开方式：依申请公开",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月10日（星期五）前",
+      "2026年7月10日"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 4,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c3fdc3f1120e963b0654",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6efe84a6e3ff756200e4",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5a57e823cc8d6349dcd9",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0b646af6fce317aadba8",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f4a53a5383a930ce4c27",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-fc16f4d5847a0833da98",
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f67aebc427de55671be35373df6cbe2e0301f95c7f55dd9c679f366754119c84",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请报送城市色彩相关落地试点及示范项目清单的函》，转请市规自局福田局牵头，会同区住建局、区教育局、区城管和综合执法局、区文广旅体局、市交通运输局福田局、各街道办等部门根据来文要求，梳理在建及“十五五”期间计划实施的建设项目，填报附件",
+      "locator": "chars:126-269",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

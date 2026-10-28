@@ -1,0 +1,129 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a842ea3aa-2ed6-4910-a555-fd8d963bc708a",
+  "source_fingerprint": "74ebae3500a8297c1158b5bb7ddcfe987926d208994fe7de145ecbd339225feb",
+  "package_fingerprint": "4f7a085d2353d935a8c7faaed31a6f8788937de2b5d7e81c405b7b3fc65c5229",
+  "document": {
+    "title": "市政府七届209次常务会议纪要（之一）",
+    "sender": "市政府七届209次常务会议纪要（之一）",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "583113afb0d1db45867e13457cc501a4544fcc96892b1ee6c93bebce1f80e6eb",
+      "path": "验证数据集-300-md/a842ea3aa-2ed6-4910-a555-fd8d963bc708a_市政府七届209次常务会议纪要（之一）/市政府七届209次常务会议纪要（之一）.docx.md",
+      "name": "市政府七届209次常务会议纪要（之一）.docx.md",
+      "format": "docx",
+      "size_bytes": 3992,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "67f41031b287137d0fa302a68186164c3a533fed29a5b8bfb84422261111d313",
+      "path": "验证数据集-300-md/a842ea3aa-2ed6-4910-a555-fd8d963bc708a_市政府七届209次常务会议纪要（之一）/市政府七届209次常务会议纪要（之一）.ofd.md",
+      "name": "市政府七届209次常务会议纪要（之一）.ofd.md",
+      "format": "ofd",
+      "size_bytes": 4084,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市政府七届209次常务会议纪要（之一）.docx.md\n\n（七届209次）\n\n（之一）\n\n深圳市人民政府办公厅                2026年5月11日\n\n2026年5月6日上午，市长覃伟中主持召开市政府七届209次常务会议，通报全市百个城市更新项目攻坚行动推进情况，研究部署下一步工作。纪要如下：\n\n会议指出，当前全市百个城市更新项目攻坚持续有力推进，挂点市领导带领各区各有关单位锚定工作目标，深入一线、有力协调解决一批堵点卡点问题，攻坚克难、狠抓落实，推动多个城市更新项目取得实质性进展。\n\n会议要求，市住房建设局（市城市更新局）要会同市规划和自然资源局、市交通运输局（市轨道办）、市教育局、地铁集团和各区各有关单位，以“钉钉子”精神抓紧抓实百个城市更新项目攻坚工作，实时调度掌握项目推进动态，落细落实与《住宅项目规范》相衔接的规划审批细化规则，全力保续建、促新开、抓盘活，切实形成更多实物工作量。要定期深入一线，靠前指挥调度，加强督导检查，及时协调解决痛点堵点难点问题，统筹做好学校、地铁等周边配套基础设施规划建设，全力推动攻坚工作提速增效。要坚持市场化、法治化原则，积极推进高风险项目处置，“一案一策”制定信访维稳及项目盘活处置方案，引导各方理性调整利益预期，妥善解决群众回迁安置问题，切实做好舆情、信访等应对处置，确保审慎稳妥、平稳实施。\n\n会议要求，市委金融办要会同市住房建设局（市城市更新局）和各区各有关单位，聚焦破解城市更新项目融资难问题，积极搭建平台组织重点项目融资对接，为全市城市更新工作提供有力支撑。\n\n主持：覃伟中。\n\n出席：陶永欣、陈清、代金涛、罗晃浩、王卫、卢文鹏。\n\n列席：王强、王守睿、高圣元、邝兵、黄伟，市政府副秘书长产耀东、罗育德、邢继盛、吴筠、吴坤生、朱武，市纪委监委机关金伟，市委组织部（市人才工作局）邓晓俊，市委宣传部（市政府新闻办）苏荣才，市委改革办孙华明，市委编办向晖，市直机关工委孙乡瑜，市政府办公厅邓凌、许琳、许伟明、刘国海，市发展改革委郭子平，市司法局蒋小文，市财政局赵忠良，市审计局赖武，市政府研究室韩荡。\n\n市委政法委刘铁成，市委网信办张忠亮，市委金融办时卫干，市中级法院王利萍，市教育局郑秀玉，市工业和信息化局黄强，市规划和自然资源局徐松明，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市水务局沈凌云，市商务局张非梦，市文化广电旅游体育局刘蕾，市卫生健康委吴红艳，市应急管理局郑雪松，市国资委杨军，市政务和数据局周剑明，市统计局郭驰，市城管和综合执法局张国宏，市信访局张宗武，市城市更新局赵亮，市建筑工务署李卓，市住房保障署王德响，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，深圳市税务局吴德，人民银行深圳市分行饶俊英，深圳金融监管局许晓征，深圳市消防救援局窦礼念，投控公司何建锋，深业集团王昱文，地铁集团黄力平，特区建发集团李文雄，安居集团赵宏伟，特区建工集团郑晓生，振业集团宋扬，特发集团高天亮。\n\n分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，\n\n市委办公厅，各有关单位。\n\n深圳市人民政府办公厅                    2026年5月11日印发",
+    "primary_text_sha256": "05f9bdc0f309ec0ef7e3421448b44a212207772c6dfa02751d17b55dcadf8647",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "67f41031b287137d0fa302a68186164c3a533fed29a5b8bfb84422261111d313",
+        "path": "验证数据集-300-md/a842ea3aa-2ed6-4910-a555-fd8d963bc708a_市政府七届209次常务会议纪要（之一）/市政府七届209次常务会议纪要（之一）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:228-255",
+            "source_quote": "会议要求，市住房建设局（市城市更新局）要会同市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:581-609",
+            "source_quote": "会议要求，市委金融办要会同市住房建设局（市城市更新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "67f41031b287137d0fa302a68186164c3a533fed29a5b8bfb84422261111d313",
+        "path": "验证数据集-300-md/a842ea3aa-2ed6-4910-a555-fd8d963bc708a_市政府七届209次常务会议纪要（之一）/市政府七届209次常务会议纪要（之一）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:228-255",
+            "source_quote": "会议要求，市住房建设局（市城市更新局）要会同市规划和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:581-609",
+            "source_quote": "会议要求，市委金融办要会同市住房建设局（市城市更新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市政府七届209次常务会议纪要（之一）.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

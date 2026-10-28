@@ -1,0 +1,297 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "68ad1f08e53bcaf53ac04edaa5d7b19639ad4430c34e55cfbae9dd5d9df9f88b",
+    "extraction_context_fingerprint": "4a2d77e4032dab2b5276be8760dd0ebb178e14f9044664917fc9b5154bfcd54e",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "1b24107e12e8e6a1d92059d72f4c0ecd53fb0da41ffff050ee8e5896025d9219"
+  },
+  "packet_digest": "96de313caacf828176b67dc0f4ecaa67c1d5a49f31aacd91a2a93c4e178dd151",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": null,
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "征求意见"
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-287",
+                "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-287",
+            "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:10-287",
+        "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-287",
+            "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "意见",
+          "type": null,
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "征求意见"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-287",
+            "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-287",
+                "quote": "深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:992763bde083165c:0"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "consultation_review",
+    "document_processing_mode": "consultation_review",
+    "document_scene_hints": {
+      "document_scene": "consultation_review",
+      "processing_mode": "consultation_review",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、职责分工、未来实施任务和背景材料只作为审阅依据，不生成本次办理WorkItem。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [
+          "提出意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:consultation_review"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

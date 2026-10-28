@@ -1,0 +1,331 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "0f5744de02e1c9d4422ebf81fb29b27a843abe3b67795934725bdb55ab7eb3e8",
+    "extraction_context_fingerprint": "8c243eb2a596a3eca467e92641433de2ca3f131d1ca9fc24b0a5420f40f82586",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "fb182c25b43907d3eeda854bcc99cf96106c7b57793052479d6fde4a9054d71c"
+  },
+  "packet_digest": "6445ea1330be91a8ab6c25bb22167136f20b1b48cbd4165f1367755413034344",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "反馈意见",
+            "target": "意见",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "落实相关工作要求",
+        "deliverables": [
+          {
+            "text": "函复意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-348",
+                "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [
+            "于7月13日前函复"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "逾期未复视为无不同意见"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "征求意见",
+          "函复"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-348",
+            "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-348",
+        "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-348",
+            "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "反馈意见",
+          "target": "意见",
+          "change_type": "其他",
+          "change_dimensions": [
+            "信息完整性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {
+          "text": "函复意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": "落实相关工作要求",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [
+            "于7月13日前函复"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "逾期未复视为无不同意见"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "征求意见",
+          "函复"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-348",
+            "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-348",
+                "quote": "广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "落实相关工作要求"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

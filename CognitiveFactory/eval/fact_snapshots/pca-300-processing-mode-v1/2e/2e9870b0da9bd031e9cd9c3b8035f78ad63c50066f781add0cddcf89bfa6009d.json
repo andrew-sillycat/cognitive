@@ -1,0 +1,59 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "70ea902cb8374e4f747729335878945c265456a6d2d4a967a422c0a52ecd50cb",
+    "extraction_context_fingerprint": "08e1e0b1047200fe02df643bd51c342f726c9a853203d84ee60aa7a26d318cdf",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "2e9870b0da9bd031e9cd9c3b8035f78ad63c50066f781add0cddcf89bfa6009d"
+  },
+  "packet_digest": "c725821006e54758cd7331375259be8cc4a6b266ca2a51c69718f0621547b45e",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a5f2708d2-96e8-4b84-a6dc-b8f0ff73c59aa",
+    "work_items": [],
+    "background_items": [
+      {
+        "locator": "正文:0-46",
+        "quote": "## 文件：深圳证监局、深圳证券交易所关于_ST国华股票退市维稳工作的紧急报告.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:48-79",
+        "quote": "[OFD 没有可提取的文本对象；可能是空表单或图像签章文件。]",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "review_decision",
+    "processing_mode_hints": {
+      "processing_mode": "review_decision",
+      "processing_mode_label": "审核论证（审批或提交决策）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "抽取本级当前审核、论证、审批或提交决策义务，区分申请方事项与本级应形成的审查结论。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:review_decision"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

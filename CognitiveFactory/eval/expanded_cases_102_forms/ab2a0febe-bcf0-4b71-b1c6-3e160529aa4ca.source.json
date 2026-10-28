@@ -1,0 +1,1054 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+  "source_fingerprint": "532be0533eaccd0e5d6f8e9a63350b712ed2a1ae9b172f1891dfaadac4f256c0",
+  "package_fingerprint": "8bcd38367b92c43fc083298e109157cf058b67fcbb75cabd486cb53b72574f89",
+  "document": {
+    "title": "7.13深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函",
+    "sender": "市商务局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "71d32c383f6badf1804b59cf345e41f8e4ec30a7a221fc08e096e6ac26ba325c",
+      "path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 129934,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "66fcd2442907ead0c6dee9a8bfcb8443acec3398a84bff418a65e6ed32fc3112",
+      "path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/原文/深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.docx",
+      "name": "深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.docx",
+      "format": "docx",
+      "size_bytes": 50328,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "41a005ea89ef4d1c440aaec1b0bb65634190e1d6d3bf7b67899b26d760ee2425",
+      "path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/原文/深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.pdf",
+      "name": "深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.pdf",
+      "format": "pdf",
+      "size_bytes": 440380,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d91fb082f77b0489d71e30bf09fa3086bc9a2440079353f86f3ce6bda1ee059e",
+      "path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 46590,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "2574d5a5ef3552c07c35fb83241f2882dea580c73810526b0879c596e6a7121a",
+      "path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4755,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n— 1 —\n深商务函〔2026〕1337 号\n深圳市商务局关于征求《第九届中国国际进口\n博览会深圳交易团工作方案（征求意见稿）》\n意见的函\n各区（大鹏新区、深汕特别合作区），各有关单位：\n第九届中国国际进口博览会（以下简称进博会）将于 2026\n年 11 月 5 日至 10 日在国家会展中心（上海）举办。根据商务部\n关于第九届进博会相关工作要求，结合深圳交易团往届进博会工\n作经验，为做好我市交易团筹备工作，我局起草了《第九届中国\n国际进口博览会深圳交易团工作方案（征求意见稿）》（附件 1），\n现征求各相关单位意见。\n一、请各成员单位、各交易分团结合历届进博会情况认真研\n究，我局将在汇总各单位反馈意见基础上，完善工作方案后报市\n政府审议。\n二、为加强工作联系、加快推进工作，请各交易分团报送 1\n名局级领导、1 名处级领导和1 名负责具体工作的联络员名单（见\n附件 2）。请市委宣传部、市委外事办、市发展改革委、市科技创\n新局、市工业和信息化局、市公安局、市财政局、市卫生健康委、\n市市场监督管理局、市前海管理局等成员单位反馈联络员名单\n（附件3）。\n\n## 第 2 页\n\n— 2 —\n三、相关意见及名单请于 7 月 13 日（星期一）下班前书面\n反馈我局，无意见也请书面反馈。\n此函。\n附件：1.第九届中国国际进口博览会深圳交易团工作方案（征\n求意见稿）\n2.交易分团负责人、主管领导及联络员名单\n3.交易团成员单位联络员名单\n深圳市商务局\n2026 年 7 月7 日\n（联系人：程喜春，电话：88125034、18589008192;\n邓小荣，电话：88102890、18598099802）\n\n## 第 3 页\n\n— 3 —\n附件 1\n第九届中国国际进口博览会深圳交易团\n工作方案\n（征求意见稿）\n举办中国国际进口博览会(以下简称“进博会”)是党中央推\n动新时代高水平对外开放的重大决策，是中国主动向世界开放市\n场的重大举措。进博会已连续八年成功举办，第九届进博会将于\n2026 年 11 月 5 日至 10 日在国家会展中心（上海）举办，为贯彻\n落实“越办越好”总要求,按照商务部有关工作要求，全力做好\n深圳交易团组织筹备工作，制定本工作方案。\n一、总体要求\n以习近平新时代中国特色社会主义思想为指导，全面贯彻党\n的二十大和二十届历次全会精神，认真落实中央经济工作会议部\n署，主动服务融入国家重大战略，稳步扩大高水平对外开放，聚\n力构建国际经贸合作统一战线，助力建设强大国内市场。深化历\n届进博会深圳交易团行之有效的工作机制和经验做法，巩固和完\n善长效发展机制，确保第九届进博会成功、精彩、富有成效。多\n渠道开展精准供需对接，全力稳住成交规模，有效拓展我市各项\n产品、技术和服务进口渠道；以“心诚+行程”做好招商引资对\n接，全方位推介我市国际一流营商环境，充分展现深圳作为中国\n特色社会主义先行示范区对外开放鲜明姿态和市场商机，为实现\n\n## 第 4 页\n\n— 4 —\n“十五五”良好开局贡献深圳力量。\n二、组织架构及分工\n第九届中国国际进口博览会深圳交易团（以下简称深圳交易\n团）由分管市领导任团长，市政府分管副秘书长、市商务局局长\n任副团长，下设 23 个成员单位。\n（一）秘书处（1 个）。深圳交易团秘书处设在市商务局（市\n投资促进局），由市商务局分管副局长担任秘书长。秘书处负责\n制定全市工作方案并统筹组织实施，协调各交易团各分团做好宣\n传动员、参会组织和成交统计工作，统筹市领导招商走访，举办\n采购对接等交流合作活动，开展交易团宣传策划，负责交易团各\n项工作成效总结等。\n（二）交易分团（12 个）。根据进博会组委会提出的“多方\n邀请、统一登记、分级审核、扎口管理”方式，按照属地原则和\n行业管理职责，深圳交易团设立 11 个区交易分团和1 个国资交\n易分团。各交易分团由一名局级领导担任分团长，其中，各区交\n易分团秘书处设在各区商务主管部门，市国资委交易分团秘书处\n设在相关业务处室。\n各交易分团主要负责组织重点对象，包括但不限于批发零售\n企业、进口贸易企业、平台企业、各类交易中心、各类经销代理\n商、电子信息企业、生产制造和服务企业以及终端用户、医疗、\n教育、科研、文化、旅游、体育等领域机构和企业参会等组织发\n动；着力撮合促进采购成交；积极开展招商引资工作，组织对接\n进博会重点展商和上海及周边地区重点企业、开展招商推介或营\n\n## 第 5 页\n\n— 5 —\n商环境宣传等为内容的配套活动。\n（三）职能成员单位（10 个）。市委宣传部、市委外办、市\n发展改革委、市科技创新局、市工业和信息化局、市公安局、市\n财政局、市卫生健康委、市市场监督管理局、市前海管理局等为\n交易团成员单位。\n1.组织人员参会和开展招商引资工作\n市发展改革委、市科技创新局、市工业和信息化局负责组织\n分管行业领域的重点企业代表、相关科研机构人员、专家学者参\n会采购和观摩交流新技术、行业发展新趋势等，并配合市领导招\n商走访，鼓励积极组织对接进博会重点展商和上海及周边地区重\n点企业、开展招商推介、营商环境宣传等配套活动。\n市卫生健康委负责组织卫生健康体系的医务人员、研究人员、\n专家学者等赴现场参会，观摩交流，新技术、新设备、行业发展\n新趋势等。\n市前海管理局围绕区域内招商引资工作，积极对接进博会重\n点展商和上海及周边地区重点企业，并配合市领导招商走访。\n2.协调落实相关保障职责\n市委宣传部负责协助深圳交易团对外宣传的资料审核、宣传\n渠道拓展等相关事宜。\n市委外办负责陪同市领导外事活动事宜及交易团外宣资料\n翻译审核。\n市公安局负责根据商务部具体要求配合参会人员背景审核，\n确保参会企业和人员无不良记录。\n\n## 第 6 页\n\n— 6 —\n市财政局负责按照市政府决策予以必要经费保障。\n市市场监管局负责配合企业信用记录审核。\n三、主要任务\n（一）深化宣传动员，壮大参会主体规模。持续加大线上线\n下报名宣传推介力度，支持平台企业、连锁商超等重要采购商发\n挥渠道优势，充分用好行业商协会等专业机构，全面摸排各类市\n场主体资源。坚持稳存量、拓增量，分层分类动员企业完成官网\n注册报名，引导市场主体完成进博会官方注册报名，着力培育壮\n大采购商队伍。秘书处将在进博局指导下，科学制定交易团参会\n总体目标，细化分解下达至各交易分团，定期通报目标完成情况。\n（二）严把审核关口，规范报名审核管理。各交易分团切实\n履行属地、领域工作职责，指导本辖区、本领域采购商在进博会\n官方网站（www.ciie.org）注册报名，对注册信息进行初审，会\n同市市场监管局、市公安部门做好企业信用记录审核、参会人员\n背景审核，规范审核流程标准，从源头保障参会企业及人员合规\n有序，筑牢进博会参会工作基础。\n（三）开展供需撮合，提升成交落实效果。各交易分团靠前\n开展采购摸底，重点发动和保障具有成交意向的采购商到会洽谈，\n前置化开展供需撮合，密切跟进企业交易意向，督促和支持采购\n商做好采购前的各项准备工作；服务展中供需对接，确保成交金\n额规模稳定；认真推进进博会意向成交落实和投资促进的跟踪反\n馈工作，及时报送相关数据和典型案例。\n（四）强化招商力度，推动展商变投资商。依托进博会汇聚\n\n## 第 7 页\n\n— 7 —\n全球展客商资源，高质量筹办深圳交易团采购对接暨投资促进交\n流活动，各相关单位积极牵头组织和深度参与各类经贸交流配套\n活动，持续扩大深圳营商环境宣传影响力；各相关单位主动对接\n或上门走访进博会重点展商和在上海及周边地区重点企业，精准\n推送 2026 深圳全球招商大会邀约。抢抓 APEC 会议在深举办重\n大契机，广泛邀请国内外优质企业嘉宾来深实地考察洽谈、共谋\n合作落地。\n四、工作要求\n（一）加强组织领导\n各单位要提高政治站位，深刻领会办好进博会的重大意义，\n高度重视交易团组织工作。各单位要层层落实责任，明确专人负\n责，防止责任悬空，按要求按时报送工作进展情况。各交易分团\n要严格承担初审责任，对推荐参会的企业和人员负责，确保采购\n商到会数量和质量。\n（二）加强协调协作\n各交易分团要加强横向协作，密切与深圳交易团秘书处工作\n联系，及时协调解决工作中出现的问题，围绕进博会深圳交易团\n工作三大核心目标，结合人流、物流两大要素做好人员参会及采\n购保障，确保深圳交易团参会取得明显成效。\n（三）加强经费保障\n各交易分团切实对相关活动做好经费保障工作，参会观展经\n费由各单位视实际情况承担，可结合实际制定相应的鼓励政策，\n支持企业和相关机构赴上海参会、洽谈、采购，为扩大成交做好\n\n## 第 8 页\n\n— 8 —\n经费保障。\n（四）加强宣传报道\n市委宣传部指导深圳交易团秘书处做好宣传策划和媒体服\n务工作，积极组织相关媒体，充分发挥电视、广播、报纸等传统\n媒体作用，充分利用新媒体传播优势，对展前动员、展中报道以\n及展后总结等环节，进行大力宣传报道，扩大活动影响力。\n五、其他事项\n各交易分团自收到工作方案一周内，将交易分团团长、秘书\n处主要负责人以及联络员名单报送至交易团秘书处；各职能成员\n单位将联络员名单报送至交易团秘书处。各交易分团走访和配套\n活动计划请于8 月底报送交易团秘书处。进博会期间各交易分团、\n相关单位重点展商对接和重点企业走访情况、配套活动开展等工\n作情况请于 11 月11 日前反馈秘书处，由秘书处梳理汇总形成专\n项工作报告，统一呈报市政府。\n\n## 第 9 页\n\n— 9 —\n附件 2\n交易分团负责人、主管领导及联络员名单\n单位：\n分团团长（各单位局级领导干部）\n姓名 部门及职务 手机 固定电话 传真 电子邮箱\n主管领导（处级领导干部）\n姓名 部门及职务 手机 固定电话 传真 电子邮箱\n联络员（具体工作人员）\n姓名 部门及职务 手机 固定电话 传真 电子邮箱\n注：1.可通过粤政易发送至联系人程喜春，咨询电话：88125034、18589008192。\n2.各单位联络员请联系加入粤政易工作群。\n\n## 第 10 页\n\n— 10 —\n附件 3\n成员单位联络员名单\n单位：\n联络员\n姓名 部门及职务 手机 固定电话 传真 电子邮箱\n注：1.可通过粤政易发送至联系人程喜春，咨询电话：88125034、18589008192。\n2.各成员单位联络员请联系加入粤政易工作群。",
+    "primary_text_sha256": "736122566754ce438601fdffd7d2c0c76773579833808e767897003d7a76ae6e",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/原文/深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.pdf",
+      "text_source_path": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca/原文/深圳市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函.pdf",
+      "text_source_sha256": "41a005ea89ef4d1c440aaec1b0bb65634190e1d6d3bf7b67899b26d760ee2425",
+      "primary_text_chars": 4255,
+      "selected_text_chars": 4255
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:d91fb082f77b0489d71e30bf09fa3086bc9a2440079353f86f3ce6bda1ee059e",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请各成员单位、各交易分团结合历届进博会情况认真研\n究，我局将在汇总各单位反馈意见基础上，完善工作方案后报市\n政府审议。",
+        "start": 273,
+        "end": 332,
+        "subject": "各单位",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-03",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E02",
+          "E04",
+          "E10",
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请各交易分团报送 1\n名局级领导、1 名处级领导和1 名负责具体工作的联络员名单（见\n附件 2）。",
+        "start": 350,
+        "end": 399,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请市委宣传部、市委外事办、市发展改革委、市科技创\n新局、市工业和信息化局、市公安局、市财政局、市卫生健康委、\n市市场监督管理局、市前海管理局等成员单位反馈联络员名单\n（附件3）。",
+        "start": 399,
+        "end": 488,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-06",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "请于 7 月 13 日（星期一）下班前书面\n反馈我局，无意见也请书面反馈。",
+        "start": 515,
+        "end": 552,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "市发展改革委、市科技创新局、市工业和信息化局负责组织\n分管行业领域的重点企业代表、相关科研机构人员、专家学者参\n会采购和观摩交流新技术、行业发展新趋势等，并配合市领导招\n商走访，鼓励积极组织对接进博会重点展商和上海及周边地区重\n点企业、开展招商推介、营商环境宣传等配套活动。",
+        "start": 1985,
+        "end": 2122,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "市公安局负责根据商务部具体要求配合参会人员背景审核，\n确保参会企业和人员无不良记录。",
+        "start": 2324,
+        "end": 2366,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-007",
+        "source": "main",
+        "quote": "市市场监管局负责配合企业信用记录审核。",
+        "start": 2407,
+        "end": 2426,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E16",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-008",
+        "source": "main",
+        "quote": "各单位要层层落实责任，明确专人负\n责，防止责任悬空，按要求按时报送工作进展情况。",
+        "start": 3250,
+        "end": 3290,
+        "subject": "各单位",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-03",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06",
+          "E11"
+        ],
+        "deadline_text": "按时报送",
+        "deadline_texts": [
+          "按时报送"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-009",
+        "source": "main",
+        "quote": "请于8 月底报送交易团秘书处。",
+        "start": 3786,
+        "end": 3801,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-010",
+        "source": "main",
+        "quote": "各交易分团、\n相关单位重点展商对接和重点企业走访情况、配套活动开展等工\n作情况请于 11 月11 日前反馈秘书处，由秘书处梳理汇总形成专\n项工作报告，统一呈报市政府。",
+        "start": 3806,
+        "end": 3889,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E10",
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:399-488",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "请市委宣传部、市委外事办、市发展改革委、市科技创 新局、市工业和信息化局、市公安局、市财政局、市卫生健康委、 市市场监督管理局、市前海管理局等成员单位反馈联络员名单 （附件3）。",
+          "actions": [
+            "反馈"
+          ],
+          "object": "联络员名单",
+          "actors": [
+            {
+              "source_actor": "宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市委宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市科技创\n新局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市工业和信息化局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市公安局",
+              "canonical_unit": "公安分局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市卫生健康委",
+              "canonical_unit": "卫健局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市市场监督管理局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-008",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1966-2122",
+          "source_quote": "1.组织人员参会和开展招商引资工作 市发展改革委、市科技创新局、市工业和信息化局负责组织 分管行业领域的重点企业代表、相关科研机构人员、专家学者参 会采购和观摩交流新技术、行业发展新趋势等，并配合市领导招 商走访，鼓励积极组织对接进博会重点展商和上海及周边地区重 点企业、开展招商推介、营商环境宣传等配套活动。",
+          "actions": [
+            "组织",
+            "开展"
+          ],
+          "object": "人员参会和开展招商引资工作",
+          "actors": [
+            {
+              "source_actor": "市科技创新局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市工业和信息化局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "配合",
+            "组织"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-009",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2122-2185",
+          "source_quote": "市卫生健康委负责组织卫生健康体系的医务人员、研究人员、 专家学者等赴现场参会，观摩交流，新技术、新设备、行业发展 新趋势等。",
+          "actions": [
+            "组织",
+            "研究"
+          ],
+          "object": "卫生健康体系的医务人员、研究人员、",
+          "actors": [
+            {
+              "source_actor": "市卫生健康委",
+              "canonical_unit": "卫健局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-010",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2240-2291",
+          "source_quote": "2.协调落实相关保障职责 市委宣传部负责协助深圳交易团对外宣传的资料审核、宣传 渠道拓展等相关事宜。",
+          "actions": [
+            "落实",
+            "保障"
+          ],
+          "object": "相关保障职责",
+          "actors": [
+            {
+              "source_actor": "宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市委宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-011",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2323-2366",
+          "source_quote": "市公安局负责根据商务部具体要求配合参会人员背景审核， 确保参会企业和人员无不良记录。",
+          "actors": [
+            {
+              "source_actor": "市公安局",
+              "canonical_unit": "公安分局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "配合"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-012",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2366-2406",
+          "source_quote": "## 第 6 页 — 6 — 市财政局负责按照市政府决策予以必要经费保障。",
+          "actions": [
+            "保障"
+          ],
+          "actors": [
+            {
+              "source_actor": "财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-013",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2406-2426",
+          "source_quote": "市市场监管局负责配合企业信用记录审核。",
+          "actions": [
+            "监管"
+          ],
+          "object": "局负责配合企业信用记录审核",
+          "actors": [
+            {
+              "source_actor": "市市场监管局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "配合"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "商务局",
+          "source_actor": "市商务局",
+          "source_type": "current_document_sender_counterpart",
+          "source_tier": "E2",
+          "source_locator": "sender",
+          "source_quote": "市商务局",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005",
+            "EV-006",
+            "EV-007",
+            "EV-008",
+            "EV-009",
+            "EV-010",
+            "EV-011",
+            "EV-012",
+            "EV-013"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-011"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市公安局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、负责、审核"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市公安局负责根据商务部具体要求配合参会人员背景审核，"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2324-2350",
+              "event_ids": [
+                "EV-011"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "卫健局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-009"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市卫生健康委"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "负责、组织、开展、宣传、研究"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市卫生健康委负责组织卫生健康体系的医务人员、研究人员、"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2123-2150",
+              "event_ids": [
+                "EV-009"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "宣传部",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-010",
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "宣传部",
+            "市委宣传部"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、协助、负责、落实、审核、宣传、协调、保障",
+            "反馈"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市委宣传部负责协助深圳交易团对外宣传的资料审核、宣传",
+            "请市委宣传部、市委外事办、市发展改革委、市科技创 新局、市工业和信息化局、市公安局、市财政局、市卫生健康委、 市市场监督管理局、市前海管理局等成员单位反馈联络员名单 （附件3）。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2254-2280",
+              "event_ids": [
+                "EV-010"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-003",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市监局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-013"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市市场监管局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、负责、审核、监管、宣传、保障"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "市场监管",
+              "食品药品",
+              "广告监管",
+              "知识产权",
+              "标准化",
+              "新能源汽车监管"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区市场监管",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "标准化审查",
+              "知识产权监管"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区市场监管",
+            "matched_source_action_terms": [
+              "监管"
+            ],
+            "matched_territorial_execution_actions": [
+              "食品药品监管",
+              "知识产权监管"
+            ]
+          },
+          "evidence_quotes": [
+            "市市场监管局负责配合企业信用记录审核"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2407-2425",
+              "event_ids": [
+                "EV-013"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "科工局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-008"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市工业和信息化局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、负责、组织、开展"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市发展改革委、市科技创新局、市工业和信息化局负责组织"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1985-2011",
+              "event_ids": [
+                "EV-008"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-012"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "财政局",
+            "市财政局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、负责、审核、监管、宣传、保障"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市财政局负责按照市政府决策予以必要经费保障"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2384-2405",
+              "event_ids": [
+                "EV-012"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "按时报送"
+    ],
+    "obligation_count": 10,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 7,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 6,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-661abf73b3ee2ce7436a",
+      "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d91fb082f77b0489d71e30bf09fa3086bc9a2440079353f86f3ce6bda1ee059e",
+      "quote": "转办意见：接市商务局关于征求《第九届中国国际进口博览会深圳交易团工作方案（征求意见稿）》意见的函，转请区商务局研提意见，并报送联络员名单（见附件2），于7月13日前反馈市商务局",
+      "locator": "chars:131-219",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

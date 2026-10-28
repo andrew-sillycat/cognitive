@@ -1,0 +1,113 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0d2ce804-7db3-49fb-a821-7bcbcb76ead2a",
+  "source_fingerprint": "9a1579746a2f4354aa13a8ecef0c06caf7d7146b705249a04bfd1202aeed8fc2",
+  "package_fingerprint": "9e48b89f0966c0e081523f0a9adcabb4fdacc0521508e8d4a252977b3cebe39f",
+  "document": {
+    "title": "市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "425f19d0f2ea146846f4a371347422c8ed9a881cab18c47a6d2659549f6e36d2",
+      "path": "验证数据集-300-md/a0d2ce804-7db3-49fb-a821-7bcbcb76ead2a_市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（/市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》意见的.docx.md",
+      "name": "市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》意见的.docx.md",
+      "format": "docx",
+      "size_bytes": 1106,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4a5d02b0e8e338156a7c5f5049b457e0d28a31be4c01a308571b0a251e4dd245",
+      "path": "验证数据集-300-md/a0d2ce804-7db3-49fb-a821-7bcbcb76ead2a_市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（/附件1：《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》.docx.md",
+      "name": "附件1：《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》.docx.md",
+      "format": "docx",
+      "size_bytes": 36219,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "941fe7536fb30e0ad06c9bca3707120ad3083d80b19ebdb9266729abdc1801df",
+      "path": "验证数据集-300-md/a0d2ce804-7db3-49fb-a821-7bcbcb76ead2a_市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（/附件2：《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划》编制说明.docx.md",
+      "name": "附件2：《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划》编制说明.docx.md",
+      "format": "docx",
+      "size_bytes": 52903,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "372156c2c200928dec3d16b7c06b339263abe6917dc7ad38226160ba7a1d3851",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 894,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》意见的.docx.md\n\n市交通运输局关于征求《深圳市加快建设\n\n具有全球重要影响力的物流中心“十五五”\n\n规划（征求意见稿）》意见的函\n\n各相关单位：\n\n根据全市统一部署要求，我局组织编制了《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》，现就规划文稿征求各单位意见，请各单位结合职能与工作实际情况研提意见，并结合工作实际补充有针对性和操作性、目标可量化的政策措施和重大项目。相关意见于5月8日18：00前反馈我局，逾期视为无意见，电子版可先通过粤政易发送至联系人。本规划文稿在征求意见阶段请勿外传。\n\n此函。\n\n附件：1.《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》\n\n2.《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划》编制说明\n\n（此页无正文）\n\n市交通运输局\n\n2026年4月30日\n\n（联系人：付栋，电话：15099909956）\n\n公开类型：不予公开",
+    "primary_text_sha256": "2241338da25620dd047b6c4936b1fef5644d0df98b467270f6c42d36533bcbef",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:372156c2c200928dec3d16b7c06b339263abe6917dc7ad38226160ba7a1d3851",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-0ee6bbad349c26bf29be",
+      "case_id": "a0d2ce804-7db3-49fb-a821-7bcbcb76ead2a",
+      "role": "lead",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:372156c2c200928dec3d16b7c06b339263abe6917dc7ad38226160ba7a1d3851",
+      "quote": "转办意见：接市交通运输局关于征求《深圳市加快建设具有全球重要影响力的物流中心“十五五”规划（征求意见稿）》意见的函，转请市交通运输局福田局牵头研提意见，并于5月8日18：00前反馈市交通运输局",
+      "locator": "chars:144-240",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

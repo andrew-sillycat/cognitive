@@ -1,0 +1,381 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "add1a6901-8c6a-4952-a1ba-49d18a437a8fa",
+  "source_fingerprint": "0233de65c9cbfb2846cd2a74aea7cc599c1dd9242c8a8d0b049ab551ce7b3d05",
+  "package_fingerprint": "ecbc3165c1f6efc32058a1c37d8303bd69e80e8b9048a4cd22a459d11bc98bca",
+  "document": {
+    "title": "关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函",
+    "sender": "",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "703553d2ef481db36d1d9648719a026f3e0da867dc97d7dc031010ee67eb5c95",
+      "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.docx.md",
+      "name": "关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1414,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "cb8e1de7d98fad92471760be15cc1096f8dfa4ba0478befa034e6c1b8c16747d",
+      "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/附件：2026年APEC会议新闻中心总体工作方案（征求意见稿）.wps.md",
+      "name": "附件：2026年APEC会议新闻中心总体工作方案（征求意见稿）.wps.md",
+      "format": "wps",
+      "size_bytes": 40162,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "675f3be464535ab2feb51963e46992cd63b4b1044229f53e0cf50f3766dbc304",
+      "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.ofd.md",
+      "name": "关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1451,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.docx.md\n\n关于征求《2026年APEC会议新闻中心总体\n\n工作方案（征求意见稿）》意见的函\n\n各有关单位：\n\n2026年亚太经合组织（APEC）第三十三次领导人非正式会议将于11月在我市举行，APEC中国年会议周各项活动同步开展。为高标准建设和运行2026年APEC会议新闻中心，确保新闻中心高效有序运转，为中外媒体提供优质、便捷、专业的服务，根据中央筹备工作委员会新闻和公共外交组、深圳市筹备工作领导小组办公室有关工作要求，宣传文化组牵头编制了《2026年APEC会议新闻中心总体工作方案（征求意见稿）》。\n\n为进一步完善方案相关内容，增强方案的科学性、针对性、可行性和可操作性，现函请贵单位对《2026年APEC会议新闻中心总体工作方案（征求意见稿）》研究提出意见建议。请各单位于2026年5月19日（星期一）18:00前，将加盖单位公章的书面意见反馈至我组，电子版同步发送至粤政易联系人；无修改意见的，也请书面函复说明；逾期未反馈的，视为无意见。\n\n专此函达。\n\n附件：2026年APEC会议新闻中心总体工作方案（征求意见稿）\n\n（此页无正文）\n\n市筹备办宣传文化组\n\n中共深圳市委宣传部办公室（代章）\n\n2026年5月13日\n\n（联系人：唐思，联系电话：88133817、13510169105）",
+    "primary_text_sha256": "61f68bc5debb71181aa0f9203ca5644acaed52b7c892cc3bb6f0b2e4314785fc",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "675f3be464535ab2feb51963e46992cd63b4b1044229f53e0cf50f3766dbc304",
+        "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:209-241",
+            "source_quote": "组办公室有关工作要求，宣传文化组牵头编制了《2026年APEC",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "cb8e1de7d98fad92471760be15cc1096f8dfa4ba0478befa034e6c1b8c16747d",
+        "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/附件：2026年APEC会议新闻中心总体工作方案（征求意见稿）.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:963-1005",
+            "source_quote": "三是协调领导活动与媒体报道衔接，配合做好动线规划，及时收集和解决媒体提出的各类诉求；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1200-1241",
+            "source_quote": "二是组建多语种专业团队，负责文字、图片、视频信息采集、审核与发布，并开展舆情监测；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1370-1425",
+            "source_quote": "二是协助建立医疗急救保障体系，设置医疗服务点并配备专业人员与设备药品，配合卫健委制定突发医疗事件应急处置预案；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1849-1914",
+            "source_quote": "三是落实消防安全措施，完成消防设施检查维护与火灾隐患排查整改，确保消防通道畅通与灭火器材配置到位，开展消防安全培训与应急疏散演练；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2287-2350",
+            "source_quote": "二是开展分项专业演练，包括技术设备测试、信号传输演练、翻译服务演练、应急处置演练等，针对发现的问题建立整改清单并限期完成整改；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2914-2968",
+            "source_quote": "按照市筹备办工作部署，由宣传文化组牵头承担新闻中心规划建设与运行保障工作，负责统筹协调、组织实施、整体推进。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3178-3206",
+            "source_quote": "负责统筹中心日常运行管理及各项工作的联系协调和组织实施；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3208-3234",
+            "source_quote": "负责统筹新闻中心总体工作方案及配套方案的编制及报送；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3236-3258",
+            "source_quote": "负责预算编制与经费管理、考核督办与绩效评估；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3260-3282",
+            "source_quote": "负责会议纪要、综合材料、专报材料撰写及报送；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3284-3296",
+            "source_quote": "负责会议组织与接待工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3298-3312",
+            "source_quote": "负责档案保密与信息安全管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3314-3327",
+            "source_quote": "负责人员抽调、调度及管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3329-3358",
+            "source_quote": "负责新闻中心工作人员的证件注册，协助安保部门做好背调工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3360-3380",
+            "source_quote": "负责对接市社会赞助组，落实赞助捐赠工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3382-3402",
+            "source_quote": "负责新闻中心相关法律事务与版权管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3459-3496",
+            "source_quote": "负责督办和汇总各工作组信息，重要事项内部通报及运营数据统计与分析报告撰写；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3498-3514",
+            "source_quote": "负责编制工作简报及统计运营数据；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3516-3532",
+            "source_quote": "负责新闻中心内部信息发布与共享。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3623-3648",
+            "source_quote": "1.负责媒体注册系统和新闻中心官方网站开发与管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3650-3714",
+            "source_quote": "2.负责媒体记者注册报名工作，做好媒体记者报名咨询，收集汇总记者注册报名信息，协助上级做好媒体分类管理、媒体资格审查与认证工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3716-3731",
+            "source_quote": "3.配合做好媒体证件发放工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3733-3758",
+            "source_quote": "4.负责新闻中心非媒体人员工作证件、参观证件办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3760-3784",
+            "source_quote": "5.负责“网上新闻中心”平台和信息服务系统开发；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 25,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "675f3be464535ab2feb51963e46992cd63b4b1044229f53e0cf50f3766dbc304",
+        "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:209-241",
+            "source_quote": "组办公室有关工作要求，宣传文化组牵头编制了《2026年APEC",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "cb8e1de7d98fad92471760be15cc1096f8dfa4ba0478befa034e6c1b8c16747d",
+        "path": "验证数据集-300-md/add1a6901-8c6a-4952-a1ba-49d18a437a8fa_关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函/附件：2026年APEC会议新闻中心总体工作方案（征求意见稿）.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:963-1005",
+            "source_quote": "三是协调领导活动与媒体报道衔接，配合做好动线规划，及时收集和解决媒体提出的各类诉求；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1200-1241",
+            "source_quote": "二是组建多语种专业团队，负责文字、图片、视频信息采集、审核与发布，并开展舆情监测；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1370-1425",
+            "source_quote": "二是协助建立医疗急救保障体系，设置医疗服务点并配备专业人员与设备药品，配合卫健委制定突发医疗事件应急处置预案；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1849-1914",
+            "source_quote": "三是落实消防安全措施，完成消防设施检查维护与火灾隐患排查整改，确保消防通道畅通与灭火器材配置到位，开展消防安全培训与应急疏散演练；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2287-2350",
+            "source_quote": "二是开展分项专业演练，包括技术设备测试、信号传输演练、翻译服务演练、应急处置演练等，针对发现的问题建立整改清单并限期完成整改；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2914-2968",
+            "source_quote": "按照市筹备办工作部署，由宣传文化组牵头承担新闻中心规划建设与运行保障工作，负责统筹协调、组织实施、整体推进。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3178-3206",
+            "source_quote": "负责统筹中心日常运行管理及各项工作的联系协调和组织实施；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3208-3234",
+            "source_quote": "负责统筹新闻中心总体工作方案及配套方案的编制及报送；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3236-3258",
+            "source_quote": "负责预算编制与经费管理、考核督办与绩效评估；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3260-3282",
+            "source_quote": "负责会议纪要、综合材料、专报材料撰写及报送；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3284-3296",
+            "source_quote": "负责会议组织与接待工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3298-3312",
+            "source_quote": "负责档案保密与信息安全管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3314-3327",
+            "source_quote": "负责人员抽调、调度及管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3329-3358",
+            "source_quote": "负责新闻中心工作人员的证件注册，协助安保部门做好背调工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3360-3380",
+            "source_quote": "负责对接市社会赞助组，落实赞助捐赠工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3382-3402",
+            "source_quote": "负责新闻中心相关法律事务与版权管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3459-3496",
+            "source_quote": "负责督办和汇总各工作组信息，重要事项内部通报及运营数据统计与分析报告撰写；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3498-3514",
+            "source_quote": "负责编制工作简报及统计运营数据；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3516-3532",
+            "source_quote": "负责新闻中心内部信息发布与共享。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3623-3648",
+            "source_quote": "1.负责媒体注册系统和新闻中心官方网站开发与管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3650-3714",
+            "source_quote": "2.负责媒体记者注册报名工作，做好媒体记者报名咨询，收集汇总记者注册报名信息，协助上级做好媒体分类管理、媒体资格审查与认证工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3716-3731",
+            "source_quote": "3.配合做好媒体证件发放工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3733-3758",
+            "source_quote": "4.负责新闻中心非媒体人员工作证件、参观证件办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3760-3784",
+            "source_quote": "5.负责“网上新闻中心”平台和信息服务系统开发；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "关于征求《2026年APEC会议新闻中心总体工作方案（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

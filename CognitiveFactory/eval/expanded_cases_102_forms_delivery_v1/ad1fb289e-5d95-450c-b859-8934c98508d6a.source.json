@@ -1,0 +1,590 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+  "source_fingerprint": "a7e78229ec59023c895b9a82c993650bdf08668da91424cde1a114567e8c88a9",
+  "package_fingerprint": "7d6d2244ac34c603ef033c6ca05de64d49773848da023fefc050e15f6893c452",
+  "document": {
+    "title": "深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知",
+    "sender": "市城管和综合执法局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "5353fb9f210833932d6921f63b2b905f162392f868588fd083a530f413dcfc91",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 146410,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "546d12ea6dc4c270660f178793543f478fa6f0006b00d005a84edc8d3c115299",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 55258,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "7f10c0e3aebc90b3f5501d608405775fe22d5a5a6ff9441d5cd3e60016c98f36",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.docx",
+      "name": "深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.docx",
+      "format": "docx",
+      "size_bytes": 57298,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d9e7006658186d62d85cf498bdebbdca6e3d9e2150dd2262a795ac764a5bd94b",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.ofd",
+      "name": "深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 239490,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "8f65d63f357a58fd0ac634ec398bf65dd65d01997bdd17c3ededbbfbfe0efa2b",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 60694,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "52d6e96139c8f66e7131d4bcc658cfb7148f0245961bed07df6674cc080bfaae",
+      "path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6266,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n-1-深城管通〔2026〕88号深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知各区人民政府（大鹏新区、深汕特别合作区管委会），市各相关单位：《深圳市休闲骑行道管理规定（试行）》已经市政府同意，现予印发，请遵照执行。执行过程中遇到的问题，请径向市城管和综合执法局反映。深圳市城市管理和综合执法局2026年7月8日\n\n## 第 2 页\n\n-2-深圳市休闲骑行道管理规定（试行）第一章总则第一条为规范和加强深圳市休闲骑行道的规划建设、管理运营、骑行秩序，保障骑行安全，提升骑行体验，依据《中华人民共和国道路交通安全法》《深圳经济特区道路交通安全管理条例》《深圳经济特区公园条例》《深圳市绿道管理办法》等法律、法规、规章的规定，结合本市实际，制定本规定。第二条本规定适用于本市行政区域内休闲骑行道的规划建设、管理运营、公众参与。本规定所称休闲骑行道，是指利用山海连廊、绿道、碧道等各类线性空间建设，供居民和游客骑游观光、日常休闲、健身运动、交往体验的绿色廊道，符合条件的路段可适当兼具交通功能。第三条休闲骑行道的通行管理应遵循安全优先、权责明晰、科学管理、公众参与的基本原则。第二章各方职责第四条市、区有关部门和单位履行以下职责：（一）市城管和综合执法部门为休闲骑行道统筹管理部门，负责本市休闲骑行道的统筹协调和监督指导。制定休闲骑行道规\n\n## 第 3 页\n\n-3-划、建设、管理等相关指引、标准、文件，规范全市休闲骑行道建设、管理。（二）市规划和自然资源部门负责休闲骑行道规划编制的指导工作。（三）市交通运输部门负责统筹休闲骑行道利用市政道路连接路段的建设、管理及配套交通安全设施规范设置工作。（四）市水务部门负责权属范围内休闲骑行道的统筹管理和监督指导工作。（五）市文化广电旅游体育部门负责统筹组织休闲骑行道骑游活动，牵头精品骑游路线宣传推介工作。（六）发展和改革、财政、公安、生态环境、卫生健康、应急管理等部门应当按照各自职责，做好休闲骑行道监督管理相关工作。（七）各区人民政府（新区管委会）负责协调辖区休闲骑行道建设管理工作；城管和综合执法部门为休闲骑行道管理主体责任单位，负责统筹辖区休闲骑行道监督管理工作；其他部门按照职责负责所属休闲骑行道的日常管理、服务、协调、救援、应急等工作。对归属不同部门管理的休闲骑行道，可以结合实际由相应部门管理，也可由相关部门委托一个部门实施相对集中管理。市直管部门管辖范围内的休闲骑行道，由市直管部门或市直管部门指\n\n## 第 4 页\n\n-4-定的单位负责；休闲骑行道利用市政道路的连接路段，由交通运输主管部门依据道路管理相关法律、法规、规章进行管理。第五条任何公民和组织都有爱护休闲骑行道及其配套设施的义务，对破坏休闲骑行道及其配套设施和影响休闲骑行道安全的行为有权劝阻、投诉、举报。自行车协会等社会组织可以制定自行车骑行公约、准则等，引导骑行者规范行为，开展科学骑行健身指导，组织骑行赛事、活动。第三章规划建设第六条休闲骑行道规划设计时应注重生态环境保护，充分考虑整体布局、发展条件、道路交通状况、公众活动分布和政策等因素，科学合理确定规划方案。规划设置休闲骑行道应符合国土空间规划、《深圳市休闲骑行道专项规划（2025—2035年）》等规划、用地相关要求。第七条休闲骑行道规划设置时应与邻近公园及各类线性空间做好衔接，确保骑行路线连通。局部路段确需利用市政道路、水库大坝坝顶、巡查道路、防汛道路空间进行连通的，应征得交通运输部门或水务部门同意。第八条休闲骑行道标识、标线及配套设施规划、建设应符合相关建设标准、文件，提供人性化、便利化的骑行配套服务。\n\n## 第 5 页\n\n-5-第九条休闲骑行道建设应遵循属地原则，涉及职能交叉重叠，由各区人民政府（新区管委会）与事权部门进行协调和处理。各区休闲骑行道建设单位应当定期向市城管和综合执法部门报告建设项目进展情况，并接受其监督、检查。第十条休闲骑行道建设工程的设计、施工、监理，应当符合国家和本市有关设计、施工、监理的技术标准和规范，由具备相应资质的单位承担，并按程序开展征求意见。第四章管理运营第十一条鼓励社会志愿者参与休闲骑行道监督管理工作，社会志愿者由市、区城管部门通过招募或社会组织举荐产生，参与休闲骑行道日常巡查和监督，并向休闲骑行道管理单位反馈问题及提出意见建议。第十二条因城市建设等情况需要临时借占用或封闭骑行道的，应设置临时替代路线，保障骑行道贯通，规定时间内按标准恢复原状。第十三条休闲骑行道维护及运营实行政府监管和市场化、专业化运作相结合的方式。休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障。各区休闲骑行道管理部门可以将休闲骑行道委托给产权单位维护及运营，也可以通过公开招\n\n## 第 6 页\n\n-6-标等方式确定维护及运营单位，保持骑行道及设施完好。第十四条市、区休闲骑行道管理部门应当加强对辖区休闲骑行道的监管、巡查、维护，及时处理骑行道运营中发现的路面、标识、标线及相关配套设施等问题，定期做好维护更新，确保骑行道的正常使用。第十五条休闲骑行道应当明确开放时间，并在出入口设置明显的公告牌。（一）公园、绿道、碧道及其他涉景区、水库等有明确开放时间的路段，骑行时间按管理单位规定执行。（二）利用市政道路的连接路段，骑行时间按市政道路相关法律、法规、规章执行。如遇自然灾害、恶劣天气等极端情形或活动安排等，骑行时间以辖区管理单位通知为准。第十六条市、区休闲骑行道统筹管理部门应当通过多种平台途径方便公众便捷获取骑行道活动、借占用、封闭等相关信息。第十七条利用休闲骑行道载体举办大型活动的活动组织者，应与沿途各业主、单位沟通加强配合，保障活动安全。第十八条各区休闲骑行道管理部门应与租赁自行车运营企业建立共治机制，共同履行骑行车辆管理责任，有效维护公共秩序。\n\n## 第 7 页\n\n-7-第五章骑行秩序第十九条休闲骑行道禁入车辆类型：（一）机动车。包括汽车、摩托车等。（二）电动自行车等可能影响骑行秩序的载具。休闲骑行道利用市政道路、水库大坝坝顶、巡查道路、防汛道路连接路段的禁入车辆类型，以公安交管、水务等各自领域的法律、法规、规章为准。警车、消防车、救护车、工程救险车等在执行任务时享有优先通行权，施工养护、管理运营等工作车辆及特定赛事或公众活动的使用车辆，以辖区管理单位规定为准。第二十条骑行者在日常休闲骑行时，应当遵守现场限速规定，急弯、陡坡等高风险及人流密集区域路段，骑行者应严格按照标识提示减速慢行或下车推行。第二十一条休闲骑行道出现人流高峰或其他突发特殊情形，骑行者应当遵守辖区管理单位的相应限流规定。第二十二条行人在无独立人行道路段需借用休闲骑行道时，应靠右通行，骑行者应当控制行驶速度，主动避让。第二十三条骑行者应当在休闲骑行道规定的停放点进行车辆停放，如未设置专门的停放点，应确保不影响道路通行、行洪安全和消防安全。第二十四条公众在休闲骑行道禁止以下行为：\n\n## 第 8 页\n\n-8-（一）擅自设置障碍物占用骑行道；（二）在骑行道违规停放车辆（含共享单车）；（三）酒后骑行、逆向骑行、扶身并行；（四）单手骑行、双手离把或者手中持物；（五）互相追逐或曲折竞驶；（六）牵引、攀扶车辆或者被其他车辆牵引；（七）违规搭载人员；（八）牵引宠物；（九）其他不文明、不安全骑行行为及违反法律、法规、规章的行为。第二十五条如发现影响休闲骑行道环境或者骑行秩序行为的，各区休闲骑行道管理部门应当予以劝阻，并开展宣传、教育、引导；拒不接受的，依照城管、交通、水务等各自领域的法律、法规规定处理。第六章附则第二十六条深汕特别合作区按实际情况可参照执行。第二十七条本规定由深圳市城市管理和综合执法局负责解释。第二十八条本规定自2026年8月1日起实施，有效期三年。",
+    "primary_text_sha256": "fca458b939c7b18aeab5baef046d2f1d58e2d7f78932d35c628986c1c0acbe00",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.ofd",
+      "text_source_path": "ad1fb289e-5d95-450c-b859-8934c98508d6a/原文/深圳市城市管理和综合执法局关于印发《深圳市休闲骑行道管理规定（试行）》的通知.ofd",
+      "text_source_sha256": "d9e7006658186d62d85cf498bdebbdca6e3d9e2150dd2262a795ac764a5bd94b",
+      "primary_text_chars": 3231,
+      "selected_text_chars": 3231
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:8f65d63f357a58fd0ac634ec398bf65dd65d01997bdd17c3ededbbfbfe0efa2b",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "（六）发展和改革、财政、公安、生态环境、卫生健康、应急管理等部门应当按照各自职责，做好休闲骑行道监督管理相关工作。",
+        "start": 798,
+        "end": 855,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各区人民政府（新区管委会）负责协调辖区休闲骑行道建设管理工作；城管和综合执法部门为休闲骑行道管理主体责任单位，负责统筹辖区休闲骑行道监督管理工作；其他部门按照职责负责所属休闲骑行道的日常管理、服务、协调、救援、应急等工作。",
+        "start": 858,
+        "end": 969,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各区休闲骑行道建设单位应当定期向市城管和综合执法部门报告建设项目进展情况，并接受其监督、检查。",
+        "start": 1591,
+        "end": 1638,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "第十条休闲骑行道建设工程的设计、施工、监理，应当符合国家和本市有关设计、施工、监理的技术标准和规范，由具备相应资质的单位承担，并按程序开展征求意见。",
+        "start": 1638,
+        "end": 1712,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "第十四条市、区休闲骑行道管理部门应当加强对辖区休闲骑行道的监管、巡查、维护，及时处理骑行道运营中发现的路面、标识、标线及相关配套设施等问题，定期做好维护更新，确保骑行道的正常使用。",
+        "start": 2026,
+        "end": 2116,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "第十五条休闲骑行道应当明确开放时间，并在出入口设置明显的公告牌。",
+        "start": 2116,
+        "end": 2148,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E05"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-007",
+        "source": "main",
+        "quote": "第十六条市、区休闲骑行道统筹管理部门应当通过多种平台途径方便公众便捷获取骑行道活动、借占用、封闭等相关信息。",
+        "start": 2270,
+        "end": 2324,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-008",
+        "source": "main",
+        "quote": "各区休闲骑行道管理部门应与租赁自行车运营企业建立共治机制，共同履行骑行车辆管理责任，有效维护公共秩序。",
+        "start": 2378,
+        "end": 2429,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-009",
+        "source": "main",
+        "quote": "市城市管理和综合执法局负责解释。",
+        "start": 3187,
+        "end": 3203,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-009",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1904-1945",
+          "source_quote": "休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障",
+          "actions": [
+            "保障"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "城管局",
+          "source_actor": "深圳市城市管理和综合执法局",
+          "source_type": "explicit_current_task_lead_relation",
+          "source_tier": "E1",
+          "source_locator": "chars:3176-3203",
+          "source_quote": "第二十七条本规定由深圳市城市管理和综合执法局负责解释。",
+          "role_signal": "explicit_current_task_lead",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": false,
+          "event_ids": [
+            "EV-012"
+          ],
+          "decision_semantics": "explicit current-task lead evidence"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "发改局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-009"
+          ],
+          "source_types": [
+            "explicit_city_district_function_duty_list"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_district_function_actor"
+          ],
+          "source_actors": [
+            "发展改革"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_samples": [
+            "休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障"
+          ],
+          "district_scope_signals": [
+            "市区职能部门同职责链"
+          ],
+          "district_action_signals": [
+            "按市区职责分工承担当前事项的区级执行或资源保障"
+          ],
+          "actions": [
+            "按市区职责分工承担当前事项的区级执行或资源保障"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障"
+          ],
+          "include_rules": [
+            "actor.structured_function_actor_assignment"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1904-1945",
+              "event_ids": [
+                "EV-009"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-009"
+          ],
+          "source_types": [
+            "explicit_city_district_function_duty_list"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_district_function_actor"
+          ],
+          "source_actors": [
+            "财政"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_samples": [
+            "休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障"
+          ],
+          "district_scope_signals": [
+            "市区职能部门同职责链"
+          ],
+          "district_action_signals": [
+            "按市区职责分工承担当前事项的区级执行或资源保障"
+          ],
+          "actions": [
+            "按市区职责分工承担当前事项的区级执行或资源保障"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "休闲骑行道建设和管理经费由市、区发展改革和财政部门，按照职责分工及相关规定予以保障"
+          ],
+          "include_rules": [
+            "actor.structured_function_actor_assignment"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1904-1945",
+              "event_ids": [
+                "EV-009"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 9,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-67547a212bde96972c67",
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "role": "lead",
+      "unit": "区城管局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f65d63f357a58fd0ac634ec398bf65dd65d01997bdd17c3ededbbfbfe0efa2b",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同区发改局、区财政局等相关部门，认真抓好《管理规定》的执行落实",
+      "locator": "chars:416-468",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a8c25a623414d64586f4",
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f65d63f357a58fd0ac634ec398bf65dd65d01997bdd17c3ededbbfbfe0efa2b",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同区发改局、区财政局等相关部门，认真抓好《管理规定》的执行落实",
+      "locator": "chars:416-468",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3cb642730fb79e1b7b54",
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f65d63f357a58fd0ac634ec398bf65dd65d01997bdd17c3ededbbfbfe0efa2b",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同区发改局、区财政局等相关部门，认真抓好《管理规定》的执行落实",
+      "locator": "chars:416-468",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

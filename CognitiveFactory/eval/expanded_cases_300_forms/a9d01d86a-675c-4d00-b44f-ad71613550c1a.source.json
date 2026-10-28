@@ -1,0 +1,117 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9d01d86a-675c-4d00-b44f-ad71613550c1a",
+  "source_fingerprint": "72b5cb16a4bfd5fb555adc4aed9fce9a02dcabd126adeefea3ccd32763debab1",
+  "package_fingerprint": "209a73e7055084ba3390a65f0d2e81db806a0ac04dedd3dda63e192849e069c4",
+  "document": {
+    "title": "覃伟中同志在《深圳市福田区人民政府关于落实〈研究国家人工智能学院深圳河套学院有关工作的交办事项〉有关情况的报告》上的批示",
+    "sender": "覃伟中同志在《深圳市福田区人民政府",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a9d01d86a-675c-4d00-b44f-ad71613550c1a_覃伟中同志在《深圳市福田区人民政府关于落实〈研究国家人工智能学院深圳河套学院有关/2026-05-28(1).pdf.md",
+      "name": "2026-05-28(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8312aab2587869d03557cb38b2e58e4b52118f2c369b5ad39e45261a9d8c6663",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2004,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：2026-05-28(1).pdf.md\n\n[PDF 没有可提取的文本层，可能是扫描件；需要 OCR 后再补录。]",
+    "primary_text_sha256": "87b5ad5fb6cf6cfc9e394000f319b46a50b4f18cf793350217d441782d55df64",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:8312aab2587869d03557cb38b2e58e4b52118f2c369b5ad39e45261a9d8c6663",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-448e46c8fd3434c158d2",
+      "case_id": "a9d01d86a-675c-4d00-b44f-ad71613550c1a",
+      "role": "co",
+      "unit": "区投促局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8312aab2587869d03557cb38b2e58e4b52118f2c369b5ad39e45261a9d8c6663",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局林俊驹同志具体负责，会同区投促局、区物业中心、区审计局等相关部门，认真落实市领导批示要求，依法依规推进相关资产划拨后续工作",
+      "locator": "chars:398-478",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9520f4c22108ea0fa57b",
+      "case_id": "a9d01d86a-675c-4d00-b44f-ad71613550c1a",
+      "role": "co",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8312aab2587869d03557cb38b2e58e4b52118f2c369b5ad39e45261a9d8c6663",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局林俊驹同志具体负责，会同区投促局、区物业中心、区审计局等相关部门，认真落实市领导批示要求，依法依规推进相关资产划拨后续工作",
+      "locator": "chars:398-478",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0f8e05acf0084743345b",
+      "case_id": "a9d01d86a-675c-4d00-b44f-ad71613550c1a",
+      "role": "co",
+      "unit": "区审计局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8312aab2587869d03557cb38b2e58e4b52118f2c369b5ad39e45261a9d8c6663",
+      "quote": "拟办意见：建议请志东同志牵头，区财政局林俊驹同志具体负责，会同区投促局、区物业中心、区审计局等相关部门，认真落实市领导批示要求，依法依规推进相关资产划拨后续工作",
+      "locator": "chars:398-478",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

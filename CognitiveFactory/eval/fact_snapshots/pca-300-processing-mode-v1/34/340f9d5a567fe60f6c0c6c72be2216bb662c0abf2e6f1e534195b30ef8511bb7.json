@@ -1,0 +1,615 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "3584b0481ec2d639081026f267b4e26acfe00b8bd01063b922f238fd354db0e2",
+    "extraction_context_fingerprint": "5ffb884a0b5a3e16e13213982659490ba3b1f586b737479eda339cb34f79fa92",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "340f9d5a567fe60f6c0c6c72be2216bb662c0abf2e6f1e534195b30ef8511bb7"
+  },
+  "packet_digest": "8c71c850c89de886efb828fe68a8a7998f693c060ed7e01009898813311e0de1",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a9e62079c-91c9-46f1-8750-69134bc12209a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "一是强化风险管控。结合辖区实际，认真对照信访反映的突\n出问题，分析研判本辖区消费维权的风险点和薄弱环节，对重点\n事项主动督办、靠前核查，及时将风险信息报送行业主管部门，\n持续跟进处置进展，确保风险闭环管理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "分析研判",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "督办",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "核查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "跟进",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "风险点",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "薄弱环节",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "重点事项",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "风险信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消费维权",
+            "concept_id": "event:market-21"
+          },
+          {
+            "text": "风险管控",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保风险闭环管理",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区人民政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:100-108",
+                "quote": "福田区人民政府：",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:611-637",
+            "quote": "一是强化风险管控。结合辖区实际，认真对照信访反映的突",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:638-666",
+            "quote": "出问题，分析研判本辖区消费维权的风险点和薄弱环节，对重点",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:667-695",
+            "quote": "事项主动督办、靠前核查，及时将风险信息报送行业主管部门，",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:696-714",
+            "quote": "持续跟进处置进展，确保风险闭环管理。",
+            "source_ref": "seg-029"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二是加强消费宣传。结合消费维权区域特征，分类施策、精\n准治理，针对投诉高发领域开展消费警示和理性消费宣传，提升\n消费者风险防范和理性维权意识。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "提升",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "消费警示",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "理性消费宣传",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "消费者风险防范和理性维权意识",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消费维权",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区人民政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:100-108",
+                "quote": "福田区人民政府：",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:715-741",
+            "quote": "二是加强消费宣传。结合消费维权区域特征，分类施策、精",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:742-770",
+            "quote": "准治理，针对投诉高发领域开展消费警示和理性消费宣传，提升",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:771-786",
+            "quote": "消费者风险防范和理性维权意识。",
+            "source_ref": "seg-032"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "三是凝聚共治合力。各职能部门要加强对本领域消费维权信\n访突出问题的综合治理，强化市、区两级部门上下联动，针对性\n开展约谈与专项检查；对涉及多领域的消费维权问题，加强信息\n共享，切实提升消费纠纷综合治理效能。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "综合治理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "联动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "开展",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "共享",
+            "concept_id": "action:E10"
+          }
+        ],
+        "objects": [
+          {
+            "text": "消费维权信访突出问题",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "约谈",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "专项检查",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消费维权",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "切实提升消费纠纷综合治理效能",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各职能部门",
+            "normalized_unit": "各职能部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:787-813",
+                "quote": "三是凝聚共治合力。各职能部门要加强对本领域消费维权信",
+                "source_ref": "seg-033"
+              }
+            ]
+          },
+          {
+            "text": "市、区两级部门",
+            "normalized_unit": "市、区两级部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:814-842",
+                "quote": "访突出问题的综合治理，强化市、区两级部门上下联动，针对性",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:787-813",
+            "quote": "三是凝聚共治合力。各职能部门要加强对本领域消费维权信",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:814-842",
+            "quote": "访突出问题的综合治理，强化市、区两级部门上下联动，针对性",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:843-871",
+            "quote": "开展约谈与专项检查；对涉及多领域的消费维权问题，加强信息",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:872-890",
+            "quote": "共享，切实提升消费纠纷综合治理效能。",
+            "source_ref": "seg-036"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "请于2026年6月30日前将治理情况（含本辖区消费维权治\n理重点、已经采取措施、下一步工作计划等）报市推进放心消费\n环境建设工作协调小组。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "治理情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消费维权治理",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [
+          {
+            "text": "治理情况",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "福田区人民政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:100-108",
+                "quote": "福田区人民政府：",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年6月30日前",
+            "subject": "报送治理情况",
+            "handoff": "市推进放心消费环境建设工作协调小组"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:891-919",
+            "quote": "请于2026年6月30日前将治理情况（含本辖区消费维权治",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:920-948",
+            "quote": "理重点、已经采取措施、下一步工作计划等）报市推进放心消费",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:949-960",
+            "quote": "环境建设工作协调小组。",
+            "source_ref": "seg-039"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-44",
+        "quote": "## 文件：市推进放心消费环境建设工作协调小组关于加强消费纠纷治理的提醒函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:46-54",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:56-66",
+        "quote": "深圳市市场监督管理局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:67-84",
+        "quote": "市推进放心消费环境建设工作协调小组",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:85-99",
+        "quote": "关于加强消费纠纷治理的提醒函",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:100-108",
+        "quote": "福田区人民政府：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:109-137",
+        "quote": "根据市信访局印发的《2026年第一季度关于全市信访形势分",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:138-169",
+        "quote": "析报告》及1-4月消费维权信访件清单反映，2026年1至4月，",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:170-200",
+        "quote": "我市消费维权信访件2186件。经梳理，涉及福田区信访件467",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:201-232",
+        "quote": "件，占总量21.36%，重点分布于预付式消费、婚介服务、电子产",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:233-263",
+        "quote": "品、奢侈品等领域，建议予以关注，强化相关消费纠纷的源头治理。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:264-270",
+        "quote": "一、基本情况",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:271-297",
+        "quote": "福田区信访件集中于以下四大“高客单价”领域：一是预付",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:298-330",
+        "quote": "式消费200件，占福田区总量42.83%，其中反映商家闭店、卷款",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:331-360",
+        "quote": "跑路47件，预付服务退费纠纷153件，主要反映美容院、教培",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:361-390",
+        "quote": "机构、健身房拒绝退还未消费预付款问题。二是婚介服务61件，",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:391-422",
+        "quote": "占福田区总量13.06%，主要反映婚介公司诱导高额消费、涉嫌安",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:423-451",
+        "quote": "排“婚托”、虚假承诺“包成功”问题。三是电子产品翻新46",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:452-482",
+        "quote": "件，占福田区总量9.85%，主要反映华强北商圈商家以翻新机、",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:483-512",
+        "quote": "组装机冒充原装正品销售；手机维修中恶意损坏主板、偷换配件；",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:513-541",
+        "quote": "商家以已激活或已拆封为由拒绝7天无理由退货。四是奢侈品售",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:542-573",
+        "quote": "后34件，占福田区总量7.28%，主要反映奢侈品专柜商品质量不",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:574-592",
+        "quote": "佳、疑似二次销售、品牌鉴定纠纷问题。",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:594-602",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:604-610",
+        "quote": "二、工作建议",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:967-984",
+        "quote": "市推进放心消费环境建设工作协调小组",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:985-999",
+        "quote": "（深圳市市场监督管理局代章）",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1000-1010",
+        "quote": "2026年5月25日",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1011-1041",
+        "quote": "（联系人：陈艺璠，刘奕娴；联系方式：18938052646；",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1042-1054",
+        "quote": "19928702863）",
+        "source_ref": "seg-044"
+      }
+    ],
+    "document_deadlines": [
+      "请于2026年6月30日前将治理情况（含本辖区消费维权治理重点、已经采取措施、下一步工作计划等）报市推进放心消费环境建设工作协调小组"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "协调",
+          "提醒函"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

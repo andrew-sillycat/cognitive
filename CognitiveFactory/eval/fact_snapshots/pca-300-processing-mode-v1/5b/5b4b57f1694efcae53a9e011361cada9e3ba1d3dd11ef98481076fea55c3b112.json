@@ -1,0 +1,1383 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e7f365061860b1a521a8c5ce631dbd009e0ea38852b3f0e18e2b0e6a0f863f66",
+    "extraction_context_fingerprint": "c2191f3261cc3989484ee837bce80d680f72eaa5b3d6f1eedaa8de54f3a6535b",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "5b4b57f1694efcae53a9e011361cada9e3ba1d3dd11ef98481076fea55c3b112"
+  },
+  "packet_digest": "8fc6171e902074bd3f3b3498ad3991729585290a1de27ad3c5326719a91d5e03",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aa9d6aa74-7068-4dd7-9065-a3232a26ab8aa",
+    "work_items": [
+      {
+        "work_item_id": "1",
+        "obligation_text": "一、提高项目申报质量。各区各部门结合\"两重\"建设项目\n## 第 2 页\n申报要求，组织项目单位提前做好项目谋划储备，督促指导项目\n单位在国家重大建设项目库填报相关项目信息。项目单位对项目\n申报材料真实性、合规性负责，确保项目符合投向领域、前期工\n作成熟、申报材料真实合规。各级发展改革部门和行业主管部门\n按照职责分工，做好项目审核把关，提高申报项目质量。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织项目单位提前做好项目谋划储备",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "督促指导项目单位在国家重大建设项目库填报相关项目信息",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "做好项目审核把关",
+            "concept_id": "action:E13"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目",
+            "type": "项目",
+            "concept_id": "event:housing-39"
+          },
+          {
+            "text": "项目申报材料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "提高申报项目质量",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": "各区各部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:249-275",
+                "quote": "一、提高项目申报质量。各区各部门结合\"两重\"建设项目",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:287-315",
+                "quote": "申报要求，组织项目单位提前做好项目谋划储备，督促指导项目",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "各级发展改革部门和行业主管部门",
+            "normalized_unit": "各级发展改革部门和行业主管部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-402",
+                "quote": "作成熟、申报材料真实合规。各级发展改革部门和行业主管部门",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:249-275",
+            "quote": "一、提高项目申报质量。各区各部门结合\"两重\"建设项目",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:277-285",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:287-315",
+            "quote": "申报要求，组织项目单位提前做好项目谋划储备，督促指导项目",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:316-344",
+            "quote": "单位在国家重大建设项目库填报相关项目信息。项目单位对项目",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:345-373",
+            "quote": "申报材料真实性、合规性负责，确保项目符合投向领域、前期工",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:374-402",
+            "quote": "作成熟、申报材料真实合规。各级发展改革部门和行业主管部门",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:403-428",
+            "quote": "按照职责分工，做好项目审核把关，提高申报项目质量。",
+            "source_ref": "seg-019"
+          }
+        ]
+      },
+      {
+        "work_item_id": "2",
+        "obligation_text": "二、强化监管单位职责。市发展改革部门在转发下达计划时，\n应明确项目监管单位和监管责任人，市财政部门将指标下达市本\n级资金监管单位、项目单位或区级财政部门o区政府在收到转发\n计划时，应明确区级资金监管单位，区财政部门将指标下达资金\n监管单位或同级项目单位。项目监管单位应认真尽责履职，督促\n项目单位加快推进项目建设、规范使用国债资金、及时准确报送\n项目进展情况，组织开展项目日常监督检查，对发现的问题督促\n项目单位做好整改工作。项目监管单位监管责任人应加强项目监\n管，做到开工到现场、建设到现场、竣工到现场。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "明确项目监管单位和监管责任人",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "明确区级资金监管单位",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "督促项目单位加快推进项目建设、规范使用国债资金、及时准确报送项目进展情况",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "组织开展项目日常监督检查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "对发现的问题督促项目单位做好整改工作",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目监管单位",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "监管责任人",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "区级资金监管单位",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目单位",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目建设",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "国债资金",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "项目进展情况",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "强化监管单位职责",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革部门",
+            "normalized_unit": "市发展改革部门",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:429-456",
+                "quote": "二、强化监管单位职责。市发展改革部门在转发下达计划时，",
+                "source_ref": "seg-020"
+              }
+            ]
+          },
+          {
+            "text": "市财政部门",
+            "normalized_unit": "市财政部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:457-485",
+                "quote": "应明确项目监管单位和监管责任人，市财政部门将指标下达市本",
+                "source_ref": "seg-021"
+              }
+            ]
+          },
+          {
+            "text": "区政府",
+            "normalized_unit": "区政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:486-514",
+                "quote": "级资金监管单位、项目单位或区级财政部门o区政府在收到转发",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "区财政部门",
+            "normalized_unit": "区财政部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:515-543",
+                "quote": "计划时，应明确区级资金监管单位，区财政部门将指标下达资金",
+                "source_ref": "seg-023"
+              }
+            ]
+          },
+          {
+            "text": "项目监管单位",
+            "normalized_unit": "项目监管单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:544-572",
+                "quote": "监管单位或同级项目单位。项目监管单位应认真尽责履职，督促",
+                "source_ref": "seg-024"
+              }
+            ]
+          },
+          {
+            "text": "项目监管单位监管责任人",
+            "normalized_unit": "项目监管单位监管责任人",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:631-659",
+                "quote": "项目单位做好整改工作。项目监管单位监管责任人应加强项目监",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:429-456",
+            "quote": "二、强化监管单位职责。市发展改革部门在转发下达计划时，",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:457-485",
+            "quote": "应明确项目监管单位和监管责任人，市财政部门将指标下达市本",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:486-514",
+            "quote": "级资金监管单位、项目单位或区级财政部门o区政府在收到转发",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:515-543",
+            "quote": "计划时，应明确区级资金监管单位，区财政部门将指标下达资金",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:544-572",
+            "quote": "监管单位或同级项目单位。项目监管单位应认真尽责履职，督促",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:573-601",
+            "quote": "项目单位加快推进项目建设、规范使用国债资金、及时准确报送",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:602-630",
+            "quote": "项目进展情况，组织开展项目日常监督检查，对发现的问题督促",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:631-659",
+            "quote": "项目单位做好整改工作。项目监管单位监管责任人应加强项目监",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:660-682",
+            "quote": "管，做到开工到现场、建设到现场、竣工到现场。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "3",
+        "obligation_text": "三、规范国债资金使用。国债资金必须专款专用，严禁任何\n单位侵占或者挪用o监管单位应督促项目单位依据批准的建设地\n点、内容、规模、标准和建设工期等组织实施。项目单位根据项\n目实施进度和资金需求申请拨付国债资金，监管单位认真审核把\n关，确保按照批准的项目内容安排支出，不得超范围、超标准、\n超进度使用资金，不得用于与项目无关的其他支出，并按照国库\n集中支付有关规定，直接支付到最终收款人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "督促项目单位依据批准的建设地点、内容、规模、标准和建设工期等组织实施",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "认真审核把关",
+            "concept_id": "action:E13"
+          },
+          {
+            "text": "直接支付到最终收款人",
+            "concept_id": "action:E15"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国债资金",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "项目单位",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "建设地点、内容、规模、标准和建设工期",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目内容",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "最终收款人",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "规范国债资金使用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "监管单位",
+            "normalized_unit": "监管单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:710-738",
+                "quote": "单位侵占或者挪用o监管单位应督促项目单位依据批准的建设地",
+                "source_ref": "seg-030"
+              }
+            ]
+          },
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:739-767",
+                "quote": "点、内容、规模、标准和建设工期等组织实施。项目单位根据项",
+                "source_ref": "seg-031"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "国债资金必须专款专用，严禁任何单位侵占或者挪用",
+            "资金投资"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:683-709",
+            "quote": "三、规范国债资金使用。国债资金必须专款专用，严禁任何",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:710-738",
+            "quote": "单位侵占或者挪用o监管单位应督促项目单位依据批准的建设地",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:739-767",
+            "quote": "点、内容、规模、标准和建设工期等组织实施。项目单位根据项",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:768-796",
+            "quote": "目实施进度和资金需求申请拨付国债资金，监管单位认真审核把",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:797-825",
+            "quote": "关，确保按照批准的项目内容安排支出，不得超范围、超标准、",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:826-854",
+            "quote": "超进度使用资金，不得用于与项目无关的其他支出，并按照国库",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:855-875",
+            "quote": "集中支付有关规定，直接支付到最终收款人。",
+            "source_ref": "seg-035"
+          }
+        ]
+      },
+      {
+        "work_item_id": "4",
+        "obligation_text": "四、严格资金监督管理。市、区财政部门严格落实国债资金\n## 第 3 页\n\"专户管理、专款专用\"要求，对国债资金单独建立专户管理。\n市发展改革部门与市财政部门强化联合监管，及时共享项目开工\n建设进度、资金支出进度等信息，发现问题及时核实，并督促有\n关责任单位整改落实。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格落实国债资金'专户管理、专款专用'要求",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "对国债资金单独建立专户管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化联合监管",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "及时共享项目开工建设进度、资金支出进度等信息",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "发现问题及时核实",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "督促有关责任单位整改落实",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国债资金",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "专户",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目开工建设进度、资金支出进度等信息",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "问题",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "有关责任单位",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "严格资金监督管理",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市、区财政部门",
+            "normalized_unit": "市、区财政部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:876-902",
+                "quote": "四、严格资金监督管理。市、区财政部门严格落实国债资金",
+                "source_ref": "seg-036"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革部门",
+            "normalized_unit": "市发展改革部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:947-975",
+                "quote": "市发展改革部门与市财政部门强化联合监管，及时共享项目开工",
+                "source_ref": "seg-039"
+              }
+            ]
+          },
+          {
+            "text": "市财政部门",
+            "normalized_unit": "市财政部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:947-975",
+                "quote": "市发展改革部门与市财政部门强化联合监管，及时共享项目开工",
+                "source_ref": "seg-039"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "国债资金'专户管理、专款专用'",
+            "资金投资"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:876-902",
+            "quote": "四、严格资金监督管理。市、区财政部门严格落实国债资金",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:908-916",
+            "quote": "## 第 3 页",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:918-946",
+            "quote": "\"专户管理、专款专用\"要求，对国债资金单独建立专户管理。",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:947-975",
+            "quote": "市发展改革部门与市财政部门强化联合监管，及时共享项目开工",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:976-1004",
+            "quote": "建设进度、资金支出进度等信息，发现问题及时核实，并督促有",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1005-1015",
+            "quote": "关责任单位整改落实。",
+            "source_ref": "seg-041"
+          }
+        ]
+      },
+      {
+        "work_item_id": "5",
+        "obligation_text": "五、做好项目实施调度。项目单位作为项目责任主体，应加\n强投资管理，严格履行项目建设有关程序，强化全过程工程质量\n管理。加快项目前期手续办理，确保项目合法合规开工建设。认\n真做好国家重大建设项目库信息报送，每月10日前如实准确更新\n填报项目最新进展情况、投资完成情况、配套资金到位情况、资\n金支付情况等。对项目实施过程中出现的问题，应及时向监管单",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强投资管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "严格履行项目建设有关程序",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化全过程工程质量管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快项目前期手续办理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "认真做好国家重大建设项目库信息报送",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "每月10日前如实准确更新填报项目最新进展情况、投资完成情况、配套资金到位情况、资金支付情况等",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "及时向监管单位报告",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "投资",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "项目建设有关程序",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "工程质量",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目前期手续",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "国家重大建设项目库",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "项目最新进展情况、投资完成情况、配套资金到位情况、资金支付情况等",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "做好项目实施调度",
+        "deliverables": [
+          {
+            "text": "每月10日前",
+            "artifact_type": "项目单位"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1016-1042",
+                "quote": "五、做好项目实施调度。项目单位作为项目责任主体，应加",
+                "source_ref": "seg-042"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "每月10日前",
+            "subject": "项目单位",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1016-1042",
+            "quote": "五、做好项目实施调度。项目单位作为项目责任主体，应加",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1043-1071",
+            "quote": "强投资管理，严格履行项目建设有关程序，强化全过程工程质量",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1072-1100",
+            "quote": "管理。加快项目前期手续办理，确保项目合法合规开工建设。认",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:1101-1130",
+            "quote": "真做好国家重大建设项目库信息报送，每月10日前如实准确更新",
+            "source_ref": "seg-045"
+          },
+          {
+            "locator": "正文:1131-1159",
+            "quote": "填报项目最新进展情况、投资完成情况、配套资金到位情况、资",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1160-1188",
+            "quote": "金支付情况等。对项目实施过程中出现的问题，应及时向监管单",
+            "source_ref": "seg-047"
+          }
+        ]
+      },
+      {
+        "work_item_id": "6",
+        "obligation_text": "六、加强项目绩效管理。市区财政、发展改革部门和项目监\n管单位、项目单位应按照全面实施预算绩效管理有关要求，根据\n国家部委下达的绩效目标表，对国债项目实施全过程预算绩效管\n理。预算执行中，项目单位按要求对项目资金预算执行进度和绩\n效目标实现情况开展绩效监控。预算执行终了，项目单位按规定\n对照绩效目标开展项目绩效自评。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "对国债项目实施全过程预算绩效管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "开展绩效监控",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "开展项目绩效自评",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国债项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "项目资金预算执行进度和绩效目标实现情况",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "绩效目标",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "加强项目绩效管理",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市区财政、发展改革部门和项目监管单位、项目单位",
+            "normalized_unit": "市区财政、发展改革部门和项目监管单位、项目单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1194-1220",
+                "quote": "六、加强项目绩效管理。市区财政、发展改革部门和项目监",
+                "source_ref": "seg-048"
+              }
+            ]
+          },
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1279-1307",
+                "quote": "理。预算执行中，项目单位按要求对项目资金预算执行进度和绩",
+                "source_ref": "seg-051"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1194-1220",
+            "quote": "六、加强项目绩效管理。市区财政、发展改革部门和项目监",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1221-1249",
+            "quote": "管单位、项目单位应按照全面实施预算绩效管理有关要求，根据",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1250-1278",
+            "quote": "国家部委下达的绩效目标表，对国债项目实施全过程预算绩效管",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1279-1307",
+            "quote": "理。预算执行中，项目单位按要求对项目资金预算执行进度和绩",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1308-1336",
+            "quote": "效目标实现情况开展绩效监控。预算执行终了，项目单位按规定",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1337-1352",
+            "quote": "对照绩效目标开展项目绩效自评。",
+            "source_ref": "seg-053"
+          }
+        ]
+      },
+      {
+        "work_item_id": "7",
+        "obligation_text": "七、及时办理竣工验收。项目单位原则上应在项目建设竣工\n之日起3个月内，向项目监管单位主动申请验收并提交有关验收\n资料。政府投资项目验收工作按照《深圳经济特区政府投资项目\n管理条例》相关规定执行，其他项目由监管单位按照各领域工程\n项目验收有关规定组织验收。最终验收结论应及时报送市发展改",
+        "intent": [],
+        "actions": [
+          {
+            "text": "主动申请验收并提交有关验收资料",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "组织验收",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "及时报送最终验收结论",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "验收资料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "最终验收结论",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "及时办理竣工验收",
+        "deliverables": [
+          {
+            "text": "项目建设竣工之日起3个月内",
+            "artifact_type": "项目单位"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "验收"
+        ],
+        "actors": [
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1353-1379",
+                "quote": "七、及时办理竣工验收。项目单位原则上应在项目建设竣工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "项目监管单位",
+            "normalized_unit": "项目监管单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1380-1408",
+                "quote": "之日起3个月内，向项目监管单位主动申请验收并提交有关验收",
+                "source_ref": "seg-055"
+              }
+            ]
+          },
+          {
+            "text": "监管单位",
+            "normalized_unit": "监管单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1438-1466",
+                "quote": "管理条例》相关规定执行，其他项目由监管单位按照各领域工程",
+                "source_ref": "seg-057"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革部门",
+            "normalized_unit": "市发展改革部门",
+            "relation_hint": "recipient_only",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1467-1495",
+                "quote": "项目验收有关规定组织验收。最终验收结论应及时报送市发展改",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "项目建设竣工之日起3个月内",
+            "subject": "项目单位",
+            "handoff": "项目监管单位"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1353-1379",
+            "quote": "七、及时办理竣工验收。项目单位原则上应在项目建设竣工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1380-1408",
+            "quote": "之日起3个月内，向项目监管单位主动申请验收并提交有关验收",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1409-1437",
+            "quote": "资料。政府投资项目验收工作按照《深圳经济特区政府投资项目",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1438-1466",
+            "quote": "管理条例》相关规定执行，其他项目由监管单位按照各领域工程",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1467-1495",
+            "quote": "项目验收有关规定组织验收。最终验收结论应及时报送市发展改",
+            "source_ref": "seg-058"
+          }
+        ]
+      },
+      {
+        "work_item_id": "8",
+        "obligation_text": "八、做好问题整改落实。各相关单位应积极配合国家发展改\n革委专项督导和财政部监管部门专项核查监督，项目单位在收到\n巡视巡察、审计、财政监督等反馈问题时，应第一时间报告项目\n监管单位、本级发展改革部门和财政部门，报送材料应经项目监\n管单位、监管责任人审核把关，并在规定时限内及时提供。区发\n展改革部门、财政部门应及时向市发展改革部门、财政部门报告。\n项目监管单位应督促项目单位及时做好问题整改落实。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "积极配合国家发展改革委专项督导和财政部监管部门专项核查监督",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "第一时间报告项目监管单位、本级发展改革部门和财政部门",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "及时向市发展改革部门、财政部门报告",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "督促项目单位及时做好问题整改落实",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国家发展改革委专项督导和财政部监管部门专项核查监督",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "巡视巡察、审计、财政监督等反馈问题",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "项目监管单位、本级发展改革部门和财政部门",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "报送材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "两重建设项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "做好问题整改落实",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": "各相关单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1515-1541",
+                "quote": "八、做好问题整改落实。各相关单位应积极配合国家发展改",
+                "source_ref": "seg-060"
+              }
+            ]
+          },
+          {
+            "text": "项目单位",
+            "normalized_unit": "项目单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1542-1570",
+                "quote": "革委专项督导和财政部监管部门专项核查监督，项目单位在收到",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "区发展改革部门、财政部门",
+            "normalized_unit": "区发展改革部门、财政部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1629-1657",
+                "quote": "管单位、监管责任人审核把关，并在规定时限内及时提供。区发",
+                "source_ref": "seg-064"
+              }
+            ]
+          },
+          {
+            "text": "项目监管单位",
+            "normalized_unit": "项目监管单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1688-1712",
+                "quote": "项目监管单位应督促项目单位及时做好问题整改落实。",
+                "source_ref": "seg-066"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1515-1541",
+            "quote": "八、做好问题整改落实。各相关单位应积极配合国家发展改",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1542-1570",
+            "quote": "革委专项督导和财政部监管部门专项核查监督，项目单位在收到",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1571-1599",
+            "quote": "巡视巡察、审计、财政监督等反馈问题时，应第一时间报告项目",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1600-1628",
+            "quote": "监管单位、本级发展改革部门和财政部门，报送材料应经项目监",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1629-1657",
+            "quote": "管单位、监管责任人审核把关，并在规定时限内及时提供。区发",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1658-1687",
+            "quote": "展改革部门、财政部门应及时向市发展改革部门、财政部门报告。",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1688-1712",
+            "quote": "项目监管单位应督促项目单位及时做好问题整改落实。",
+            "source_ref": "seg-066"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-50",
+        "quote": "## 文件：深圳市发展和改革委员会深圳市财政局关于进一步加强“两重”建设项目监管的通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:52-60",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:62-73",
+        "quote": "深圳市发展和改革委员A",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:78-84",
+        "quote": "深圳市财政局",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:85-98",
+        "quote": "深发改(2026J298号",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:99-118",
+        "quote": "深圳市发展和改革委员会深圳市财政局关于",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:119-137",
+        "quote": "进一步加强\"两重\"建设项目监管的通知",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:138-144",
+        "quote": "各相关单位:",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:145-171",
+        "quote": "为进一步规范我市\"两重\"建设项目管理，切实发挥超长期",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:172-200",
+        "quote": "特别国债资金效益，根据国家发展改革委、财政部有关管理要求",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:201-230",
+        "quote": "和《深圳市超长期特别国债资金支持\"两重\"\"两新\"专项工作管",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:231-248",
+        "quote": "理办法))，现就有关要求通知如下:",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:1719-1749",
+        "quote": "(联系人及电话:市发展改革委陈俊锋，13590276728;",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1750-1767",
+        "quote": "市财政局罗夏娜，83938525)",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1768-1790",
+        "quote": "抄送:财政部深圳监管局、审计署驻深圳特派办。",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1791-1817",
+        "quote": "深圳市发展和改革委员会秘书处2026年4月30日印发",
+        "source_ref": "seg-070"
+      }
+    ],
+    "document_deadlines": [
+      "每月10日前",
+      "项目建设竣工之日起3个月内"
+    ],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "整改落实"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

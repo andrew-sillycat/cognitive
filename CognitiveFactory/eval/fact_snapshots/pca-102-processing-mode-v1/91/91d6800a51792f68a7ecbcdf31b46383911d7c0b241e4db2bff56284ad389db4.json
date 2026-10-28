@@ -1,0 +1,227 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "cdb72e24b7eaed9ce571bae3ef65872af52295c262b84a751e0ab127bae7e1ca",
+    "extraction_context_fingerprint": "ac19c023407dba2fc020fb95b3c441bc0e2027bf7149017b9f30c3cb8d8c01f7",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "91d6800a51792f68a7ecbcdf31b46383911d7c0b241e4db2bff56284ad389db4"
+  },
+  "packet_digest": "12d622c7737f35acdc3659ddc4efd87f317447b60060d4f1ed127b8b66292670",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "分送各相关区政府阅，精准做好企业服务工作\n覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+        "intent": [],
+        "actions": [
+          {
+            "text": "转请",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "各有关区政府",
+            "type": "organization",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "企业服务工作",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "精准做好企业服务工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "协调转办"
+        ],
+        "actors": [
+          {
+            "text": "覃伟中",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:23525-23559",
+                "quote": "覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+                "source_ref": "seg-1160"
+              }
+            ]
+          },
+          {
+            "text": "各有关区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:23394-23414",
+                "quote": "分送各相关区政府阅，精准做好企业服务工作",
+                "source_ref": "seg-1158"
+              },
+              {
+                "locator": "正文:23525-23559",
+                "quote": "覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+                "source_ref": "seg-1160"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:23394-23414",
+            "quote": "分送各相关区政府阅，精准做好企业服务工作",
+            "source_ref": "seg-1158"
+          },
+          {
+            "locator": "正文:23525-23559",
+            "quote": "覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+            "source_ref": "seg-1160"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:14-25",
+        "quote": "反内卷雷达预警信息月报",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:90-107",
+        "quote": "一、2026年5月预警企业跟踪情況",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:131-148",
+        "quote": "三、2026年6月企业预警分析⋯…",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:173-186",
+        "quote": "（二）红灯预警企业分析⋯…",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:484-497",
+        "quote": "四、各区企业具体预警情况⋯",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:625-642",
+        "quote": "一、2026年5月预警企业跟踪情况",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:643-674",
+        "quote": "2026年5月，反内卷雷达红色预警企业共10家，主要分布在南山",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:728-745",
+        "quote": "2026年5月红色预警企业跟踪情况",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:2596-2608",
+        "quote": "二、重点企业名单更新情况",
+        "source_ref": "seg-161"
+      },
+      {
+        "locator": "正文:3009-3024",
+        "quote": "三、2026年6月企业预警分析",
+        "source_ref": "seg-181"
+      },
+      {
+        "locator": "正文:4440-4451",
+        "quote": "（二）红灯预警企业分析",
+        "source_ref": "seg-248"
+      },
+      {
+        "locator": "正文:11479-11491",
+        "quote": "四、各区企业具体预警情况",
+        "source_ref": "seg-560"
+      },
+      {
+        "locator": "正文:12303-12309",
+        "quote": "（二）南山区",
+        "source_ref": "seg-598"
+      },
+      {
+        "locator": "正文:15185-15191",
+        "quote": "（三）宝安区",
+        "source_ref": "seg-738"
+      },
+      {
+        "locator": "正文:18242-18248",
+        "quote": "（四）龙岗区",
+        "source_ref": "seg-906"
+      },
+      {
+        "locator": "正文:19319-19325",
+        "quote": "（五）龙华区",
+        "source_ref": "seg-960"
+      },
+      {
+        "locator": "正文:21386-21392",
+        "quote": "（六）坪山区",
+        "source_ref": "seg-1060"
+      },
+      {
+        "locator": "正文:21856-21862",
+        "quote": "（七）光明区",
+        "source_ref": "seg-1081"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_default_processing_mode",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

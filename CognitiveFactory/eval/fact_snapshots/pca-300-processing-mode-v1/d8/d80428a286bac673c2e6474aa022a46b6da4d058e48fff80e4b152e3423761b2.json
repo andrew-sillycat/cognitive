@@ -1,0 +1,527 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "2dd75152e45269bd39c9bbdec48533934c058a785c952c695b9e3a3a1078c75b",
+    "extraction_context_fingerprint": "3a4815d0b404f51b076874a6e80964b885e0c625f1ec94433268b02911d99e5f",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "d80428a286bac673c2e6474aa022a46b6da4d058e48fff80e4b152e3423761b2"
+  },
+  "packet_digest": "c3f52305fe6cf004ad8d03f9611944573cf1643f881d1161c7b1366a9ab7ebf0",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ab8f04375-f549-4fb7-b589-83968442b657a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "请各有关单位严格按照规定的时间、报告的内容和要求填报\n金融企业国有资产相关报表并编制有关分析报告，深入分析金融\n## 第 4 页\n企业国有资产管理情况，确保数据真实有效，于 2026 年 5 月 25\n日前将将金融企业国有资产管理情况报告及相关附表正式报送\n市国资委，并同步粤政易发送可编辑版本至市国资委工作联系",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "编制",
+            "concept_id": null
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "金融企业国有资产相关报表",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "有关分析报告",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "金融企业国有资产管理情况",
+            "concept_id": "event:government_service-26"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保数据真实有效",
+        "deliverables": [
+          {
+            "text": "金融企业国有资产管理情况报告及相关附表",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1670-1697",
+                "quote": "请各有关单位严格按照规定的时间、报告的内容和要求填报",
+                "source_ref": "seg-065"
+              }
+            ]
+          },
+          {
+            "text": "市国资委",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1782-1809",
+                "quote": "日前将将金融企业国有资产管理情况报告及相关附表正式报送",
+                "source_ref": "seg-069"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "同步粤政易发送可编辑版本至市国资委工作联系"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "2026年5月25日前",
+            "subject": "报送金融企业国有资产管理情况报告及相关附表",
+            "handoff": "报送市国资委"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1670-1697",
+            "quote": "请各有关单位严格按照规定的时间、报告的内容和要求填报",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1698-1726",
+            "quote": "金融企业国有资产相关报表并编制有关分析报告，深入分析金融",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1736-1744",
+            "quote": "## 第 4 页",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1746-1781",
+            "quote": "企业国有资产管理情况，确保数据真实有效，于 2026 年 5 月 25",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1782-1809",
+            "quote": "日前将将金融企业国有资产管理情况报告及相关附表正式报送",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1810-1837",
+            "quote": "市国资委，并同步粤政易发送可编辑版本至市国资委工作联系",
+            "source_ref": "seg-070"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：深圳市国资委关于报送2025年度金融企业国有资产管理情况报告的函.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-55",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:57-72",
+        "quote": "深国资委函〔2026〕87 号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:77-100",
+        "quote": "深圳市国资委关于报送 2025 年度金融企业",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:101-114",
+        "quote": "国有资产管理情况报告的函",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:116-144",
+        "quote": "市财政局、各区政府（新区、合作区管委会）、前海管理局、各",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:151-178",
+        "quote": "根据《中共中央关于建立国务院向全国人大常委会报告国有",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:179-210",
+        "quote": "资产管理情况制度的意见》（中发〔2017〕33 号）、《中共深",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:211-238",
+        "quote": "圳市委关于建立市政府向市人大常委会报告国有资产管理情况",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:239-270",
+        "quote": "制度的意见》（深发〔2018〕15 号，以下简称《意见》）有关",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:271-299",
+        "quote": "要求，市国资委牵头负责全市金融企业国有资产管理情况报告起",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:300-328",
+        "quote": "草工作，贵单位为协办单位。为做好相关工作，现就有关要求通",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:334-344",
+        "quote": "一、报告内容和范围",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:345-353",
+        "quote": "（一）基本要求",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:354-381",
+        "quote": "按照《意见》要求，金融企业国有资产管理情况报告需重点",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:382-412",
+        "quote": "报告内容包括：1.总体效益与总体资产负债；2.国有资本投向、",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:413-444",
+        "quote": "布局和风险控制；3.国有企业改革；4.国有资产监管；5.国有资",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:445-474",
+        "quote": "产处置和收益分配；6.境内、境外投资形成的资产，建立健全重",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:476-484",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:486-514",
+        "quote": "大投资与境外投资决策与风险控制机制；7.财政对国有企业注",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:515-545",
+        "quote": "资；8.政府投资基金设立与运营管理；9.企业高级管理人员薪酬",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:546-557",
+        "quote": "等 9 个方面的情况。",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:558-566",
+        "quote": "（二）具体要求",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:567-594",
+        "quote": "各类国有资产专项报告要紧扣《意见》要求的报告重点和党",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:595-623",
+        "quote": "中央关于国有资产管理、国有企业改革的决策部署以及省委工作",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:624-652",
+        "quote": "部署、市委工作安排，呼应市人大常委会审议和监督重点，反映",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:653-681",
+        "quote": "国有资产的规模、结构、分布、表现形式，配置、使用、处置、",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:682-711",
+        "quote": "收益等情况；说明国有资产管理情况，包括制度建设、投向布局、",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:712-740",
+        "quote": "改革进展、绩效监管、保值增值、支撑社会事业发展和生态文明",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:741-769",
+        "quote": "建设等情况；查找国有资产管理中存在的突出问题，进行原因分",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:770-798",
+        "quote": "析；提出具体可行的推进改革、改进工作的安排和建议。金融企",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:799-827",
+        "quote": "业还需要报告贯彻执行党和国家金融工作方针政策情况、绿色金",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:828-856",
+        "quote": "融、金融科技、金融风险状况等内容。金融企业国有资产报表应",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:857-880",
+        "quote": "当细化到行业，国有资产相关报表应当分企业编列。",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:881-889",
+        "quote": "（三）细化要求",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:890-917",
+        "quote": "每户国有控股金融类企业均应撰写和报送分析报告，集团企",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:918-946",
+        "quote": "业应撰写和报送合并报表的分析报告。国有金融类企业分析报告",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:947-975",
+        "quote": "应全面反映本企业的国有资产和经营管理情况，有关数据应与上",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:976-993",
+        "quote": "年度作对比分析。主要包括以下内容。",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:994-1021",
+        "quote": "一是企业的基本情况，国有金融类企业的历史沿革、股权结",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1022-1050",
+        "quote": "构和股东情况，公司治理和改制情况，企业高级管理人员薪酬情",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1051-1079",
+        "quote": "况。二是国有资产情况，企业效益与资产负债等情况，国有资本",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1088-1096",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1098-1126",
+        "quote": "布局、投向和风险控制情况，国有企业改革，国有资产处置和收",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1127-1155",
+        "quote": "益分配，境外资产情况，建立健全重大投资与境外投资决策及风",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1156-1184",
+        "quote": "险控制机制情况，财政对企业注资情况，政府投资基金设立及运",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1185-1215",
+        "quote": "营管理情况。三是业务情况，2025 年度主营业务和业务创新情",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1216-1244",
+        "quote": "况，包括但不限于服务实体经济、防控金融风险、深化金融改革",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1245-1273",
+        "quote": "相关工作进展情况，履行社会责任情况，支持中小微企业情况，",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1274-1302",
+        "quote": "推动做好科技金融、绿色金融、普惠金融、养老金融、数字金融",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1303-1331",
+        "quote": "“五篇大文章”等情况，支持农业农村发展、引领战略性新兴产",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1332-1361",
+        "quote": "业发展的情况，以及支持重大项目建设情况。四是贯彻落实政策、",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1362-1389",
+        "quote": "法规情况，贯彻落实中央和省有关国有资产管理的方针政策情",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1390-1418",
+        "quote": "况，贯彻执行党和国家金融工作方针政策情况，有关国有资产管",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1419-1447",
+        "quote": "理法律法规实施情况，完善国有资产管理体制情况，国有资产管",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1448-1476",
+        "quote": "理数据库和信息平台建设情况；有关巡视审计查出重大问题及整",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1477-1505",
+        "quote": "改情况。五是企业工作成绩、国有资产管理工作的成效、经验、",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1506-1529",
+        "quote": "存在问题及对策措施。六是下一步工作思路和建议。",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1530-1559",
+        "quote": "有关报表包括：1.地方金融类企业国有资产情况汇总表；2.",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1560-1589",
+        "quote": "地方金融类企业基本情况汇总表；3.地方金融类企业境外投资情",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1590-1621",
+        "quote": "况汇总表；4.深圳市参股金融类企业情况汇总表（详见附件 1）。",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1622-1650",
+        "quote": "深圳市国有控股、参股金融企业名单见附件 2，如有变化，",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1651-1661",
+        "quote": "请及时联系市国资委。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1662-1669",
+        "quote": "二、工作要求",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1850-1878",
+        "quote": "附件：1.深圳市 2025 年度金融企业国有资产情况表",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1879-1891",
+        "quote": "2.深圳市金融企业名单",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1892-1912",
+        "quote": "3.金融企业国有资产报告工作联络人名单",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1923-1939",
+        "quote": "2026 年 5 月 12 日",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1940-1975",
+        "quote": "（联系人：陈勇，联系电话：83883895、18002504028）",
+        "source_ref": "seg-075"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月25日前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

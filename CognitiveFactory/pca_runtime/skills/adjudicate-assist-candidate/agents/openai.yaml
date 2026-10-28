@@ -1,0 +1,5 @@
+interface:
+  display_name: "单候选隔离预审"
+  short_description: "隔离判断单个候选单位对当前事项是否承担独立义务"
+  default_prompt: "Use $adjudicate-assist-candidate to pre-screen one candidate unit."
+

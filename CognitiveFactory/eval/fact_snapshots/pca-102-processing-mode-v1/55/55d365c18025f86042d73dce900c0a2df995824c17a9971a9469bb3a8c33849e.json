@@ -1,0 +1,4074 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "16c0648e19f3c74efbeeeb587b4cd952708dab27a3ac1cb5a74662b7f0e1e68c",
+    "extraction_context_fingerprint": "fc6fa35a091a723df952fbe300cb041ccf91767a680b8144fc1443c6a0588561",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "55d365c18025f86042d73dce900c0a2df995824c17a9971a9469bb3a8c33849e"
+  },
+  "packet_digest": "92eea76ae6333d065e8f0dd4c2f1ed379d1bc27e23659117a49c84a5368029b7",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a2c72882d-2c9b-4756-8b41-95176674405fa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "认真贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市关于深化“一集群一展会（论坛）”体系加快打造高品质专业展会的工作方案（2026-2028年）》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:252-286",
+                "quote": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:252-286",
+            "quote": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然\n资源局、文化广电旅游体育局等按职责分工落实）\n（一）推动党政机关举办展会提质增效。强化党政机关举办\n展会活动的市场化、专业化、国际化功能培育，切实发挥市场在\n展览业资源配置中的决定性作用。深化产业主管部门与专业展会\n运营机构的联动，聚焦招引产业链上下游国内外知名品牌及新产\n品、新技术参展，重点邀请行业头部企业、领军人物及专业观众\n参与。加强宣传推广策划，扩大展会行业影响力与公众认知度。\n精心组织系列供需对接、产业研讨、招商推介等活动，将相关展\n会打造成为洞察行业趋势、引领产业发展的“风向标”式平台。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "推动党政机关举办展会提质增效",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "党政机关举办展会活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部、金融办，市科技创新局、规划和自然资源局、文化广电旅游体育局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1783-1811",
+                "quote": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然",
+                "source_ref": "seg-075"
+              },
+              {
+                "locator": "正文:1812-1834",
+                "quote": "资源局、文化广电旅游体育局等按职责分工落实）",
+                "source_ref": "seg-076"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1783-1811",
+            "quote": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1812-1834",
+            "quote": "资源局、文化广电旅游体育局等按职责分工落实）",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1536-1562",
+            "quote": "（一）推动党政机关举办展会提质增效。强化党政机关举办",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1563-1591",
+            "quote": "展会活动的市场化、专业化、国际化功能培育，切实发挥市场在",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1592-1620",
+            "quote": "展览业资源配置中的决定性作用。深化产业主管部门与专业展会",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1621-1649",
+            "quote": "运营机构的联动，聚焦招引产业链上下游国内外知名品牌及新产",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1667-1695",
+            "quote": "品、新技术参展，重点邀请行业头部企业、领军人物及专业观众",
+            "source_ref": "seg-071"
+          },
+          {
+            "locator": "正文:1696-1724",
+            "quote": "参与。加强宣传推广策划，扩大展会行业影响力与公众认知度。",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1725-1753",
+            "quote": "精心组织系列供需对接、产业研讨、招商推介等活动，将相关展",
+            "source_ref": "seg-073"
+          },
+          {
+            "locator": "正文:1754-1782",
+            "quote": "会打造成为洞察行业趋势、引领产业发展的“风向标”式平台。",
+            "source_ref": "seg-074"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展\n改革委（市医药和医疗器械产业办）、科技创新局、工业和信息\n化局（市新能源汽车产业办、市人工智能产业办）、规划和自然\n资源局、交通运输局、商务局、文化广电旅游体育局、市场监管\n局、海洋发展局等按职责分工落实〕\n（二）支持头部展会做强做优。聚焦科技创新和产业优势，\n坚持以产业资源赋能头部展会。持续巩固和提升中国国际光电博\n览会、中国国际塑料橡胶工业展览会、中国（深圳）国际物流与\n供应链博览会、国际低空经济和无人机展等现有头部展会的优势\n地位，强化面向全球的新品首发展示、新科技新成果交易转化、\n创新规则和创新治理共商共享功能，打造引领相关领域全球产业\n风向的国际化平台。综合运用政策引导、资源对接、国际推广等\n措施，支持现有国际知名展会向全球顶级展会跃升，支持国内头",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "支持头部展会做强做优",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "头部展会",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2065-2093",
+                "quote": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展",
+                "source_ref": "seg-085"
+              },
+              {
+                "locator": "正文:2094-2122",
+                "quote": "改革委（市医药和医疗器械产业办）、科技创新局、工业和信息",
+                "source_ref": "seg-086"
+              },
+              {
+                "locator": "正文:2123-2151",
+                "quote": "化局（市新能源汽车产业办、市人工智能产业办）、规划和自然",
+                "source_ref": "seg-087"
+              },
+              {
+                "locator": "正文:2152-2180",
+                "quote": "资源局、交通运输局、商务局、文化广电旅游体育局、市场监管",
+                "source_ref": "seg-088"
+              },
+              {
+                "locator": "正文:2181-2197",
+                "quote": "局、海洋发展局等按职责分工落实〕",
+                "source_ref": "seg-089"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2065-2093",
+            "quote": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2094-2122",
+            "quote": "改革委（市医药和医疗器械产业办）、科技创新局、工业和信息",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:2123-2151",
+            "quote": "化局（市新能源汽车产业办、市人工智能产业办）、规划和自然",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2152-2180",
+            "quote": "资源局、交通运输局、商务局、文化广电旅游体育局、市场监管",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2181-2197",
+            "quote": "局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-089"
+          },
+          {
+            "locator": "正文:1835-1861",
+            "quote": "（二）支持头部展会做强做优。聚焦科技创新和产业优势，",
+            "source_ref": "seg-077"
+          },
+          {
+            "locator": "正文:1862-1890",
+            "quote": "坚持以产业资源赋能头部展会。持续巩固和提升中国国际光电博",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:1891-1919",
+            "quote": "览会、中国国际塑料橡胶工业展览会、中国（深圳）国际物流与",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:1920-1948",
+            "quote": "供应链博览会、国际低空经济和无人机展等现有头部展会的优势",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:1949-1977",
+            "quote": "地位，强化面向全球的新品首发展示、新科技新成果交易转化、",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:1978-2006",
+            "quote": "创新规则和创新治理共商共享功能，打造引领相关领域全球产业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:2007-2035",
+            "quote": "风向的国际化平台。综合运用政策引导、资源对接、国际推广等",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2036-2064",
+            "quote": "措施，支持现有国际知名展会向全球顶级展会跃升，支持国内头",
+            "source_ref": "seg-084"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和\n医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽\n车产业办、市人工智能产业办）、规划和自然资源局、交通运输\n局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等\n按职责分工落实〕\n（三）加快培育壮大新兴领域专业展会。围绕数字能源、人\n工智能、智能机器人、高端医疗器械、低空经济、海洋产业等前\n沿与重点领域，大力推进龙头企业、产业链上下游企业、行业协\n会与国内外知名主办机构合作。赋能国际数字能源展、新能源汽\n车展、高性能医疗器械展暨创新医药展、人工智能展、机器人展、\n智能眼镜展等一批新兴展会项目，推动其快速成长，形成规模与",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加快培育壮大新兴领域专业展会",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新兴领域专业展会",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2388-2416",
+                "quote": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和",
+                "source_ref": "seg-097"
+              },
+              {
+                "locator": "正文:2417-2445",
+                "quote": "医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽",
+                "source_ref": "seg-098"
+              },
+              {
+                "locator": "正文:2446-2474",
+                "quote": "车产业办、市人工智能产业办）、规划和自然资源局、交通运输",
+                "source_ref": "seg-099"
+              },
+              {
+                "locator": "正文:2475-2503",
+                "quote": "局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+                "source_ref": "seg-100"
+              },
+              {
+                "locator": "正文:2504-2512",
+                "quote": "按职责分工落实〕",
+                "source_ref": "seg-101"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2388-2416",
+            "quote": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2417-2445",
+            "quote": "医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2446-2474",
+            "quote": "车产业办、市人工智能产业办）、规划和自然资源局、交通运输",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2475-2503",
+            "quote": "局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2504-2512",
+            "quote": "按职责分工落实〕",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2198-2224",
+            "quote": "（三）加快培育壮大新兴领域专业展会。围绕数字能源、人",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2225-2253",
+            "quote": "工智能、智能机器人、高端医疗器械、低空经济、海洋产业等前",
+            "source_ref": "seg-091"
+          },
+          {
+            "locator": "正文:2254-2282",
+            "quote": "沿与重点领域，大力推进龙头企业、产业链上下游企业、行业协",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2283-2311",
+            "quote": "会与国内外知名主办机构合作。赋能国际数字能源展、新能源汽",
+            "source_ref": "seg-093"
+          },
+          {
+            "locator": "正文:2329-2358",
+            "quote": "车展、高性能医疗器械展暨创新医药展、人工智能展、机器人展、",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2359-2387",
+            "quote": "智能眼镜展等一批新兴展会项目，推动其快速成长，形成规模与",
+            "source_ref": "seg-096"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技\n创新局、工业和信息化局（市新能源汽车产业办、市人工智能产\n业办）、规划和自然资源局、住房建设局、交通运输局、商务局、\n文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落\n（四）打造细分领域领先的品牌展会。持续做强优势传统产\n业升级、高端技术设备、精密仪器仪表、智能终端等已有一定基\n础的产业领域会展品牌。深度挖掘新能源、生物医药与生命健康\n等产业领域具有潜力的中小型会展项目，给予精准扶持。推动物\n流与供应链展、礼品展、消费电子展、跨境电商展等传统优势展\n会顺应行业数字化、全球化新趋势，加大面向共建“一带一路”\n国家、新兴市场招引境外专业观众的力度，助力本土企业通过展\n会平台对接国际订单、技术及资本，更好服务国内国际双循环。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "打造细分领域领先的品牌展会",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "细分领域领先的品牌展会",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、住房建设局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2743-2771",
+                "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+                "source_ref": "seg-110"
+              },
+              {
+                "locator": "正文:2772-2800",
+                "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+                "source_ref": "seg-111"
+              },
+              {
+                "locator": "正文:2801-2830",
+                "quote": "业办）、规划和自然资源局、住房建设局、交通运输局、商务局、",
+                "source_ref": "seg-112"
+              },
+              {
+                "locator": "正文:2831-2859",
+                "quote": "文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落",
+                "source_ref": "seg-113"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2743-2771",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2772-2800",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-111"
+          },
+          {
+            "locator": "正文:2801-2830",
+            "quote": "业办）、规划和自然资源局、住房建设局、交通运输局、商务局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2831-2859",
+            "quote": "文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2513-2539",
+            "quote": "（四）打造细分领域领先的品牌展会。持续做强优势传统产",
+            "source_ref": "seg-102"
+          },
+          {
+            "locator": "正文:2540-2568",
+            "quote": "业升级、高端技术设备、精密仪器仪表、智能终端等已有一定基",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2569-2597",
+            "quote": "础的产业领域会展品牌。深度挖掘新能源、生物医药与生命健康",
+            "source_ref": "seg-104"
+          },
+          {
+            "locator": "正文:2598-2626",
+            "quote": "等产业领域具有潜力的中小型会展项目，给予精准扶持。推动物",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2627-2655",
+            "quote": "流与供应链展、礼品展、消费电子展、跨境电商展等传统优势展",
+            "source_ref": "seg-106"
+          },
+          {
+            "locator": "正文:2656-2684",
+            "quote": "会顺应行业数字化、全球化新趋势，加大面向共建“一带一路”",
+            "source_ref": "seg-107"
+          },
+          {
+            "locator": "正文:2685-2713",
+            "quote": "国家、新兴市场招引境外专业观众的力度，助力本土企业通过展",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2714-2742",
+            "quote": "会平台对接国际订单、技术及资本，更好服务国内国际双循环。",
+            "source_ref": "seg-109"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技\n创新局、工业和信息化局（市新能源汽车产业办、市人工智能产\n业办）、规划和自然资源局、交通运输局、商务局、文化广电旅\n游体育局、市场监管局、海洋发展局等按职责分工落实〕\n（五）积极招引国内外优质展会（论坛）。瞄准国内外展览\n前列项目以及细分领域国际顶级专业展会（论坛），制定并动态\n更新重点招引展会清单。完善由产业集群牵头单位、会展主管部\n门、场馆运营方等组成的联动招引工作机制，用足用好展会引进\n激励政策，采用“双年展”、“双城展”、“品牌巡展”、“子\n母展”等模式，吸引国内外知名会展企业及其品牌项目落户深圳。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "积极招引国内外优质展会（论坛）",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国内外优质展会（论坛）",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3053-3081",
+                "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+                "source_ref": "seg-121"
+              },
+              {
+                "locator": "正文:3082-3110",
+                "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+                "source_ref": "seg-122"
+              },
+              {
+                "locator": "正文:3111-3139",
+                "quote": "业办）、规划和自然资源局、交通运输局、商务局、文化广电旅",
+                "source_ref": "seg-123"
+              },
+              {
+                "locator": "正文:3140-3165",
+                "quote": "游体育局、市场监管局、海洋发展局等按职责分工落实〕",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3053-3081",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3082-3110",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3111-3139",
+            "quote": "业办）、规划和自然资源局、交通运输局、商务局、文化广电旅",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3140-3165",
+            "quote": "游体育局、市场监管局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-124"
+          },
+          {
+            "locator": "正文:2863-2889",
+            "quote": "（五）积极招引国内外优质展会（论坛）。瞄准国内外展览",
+            "source_ref": "seg-114"
+          },
+          {
+            "locator": "正文:2890-2918",
+            "quote": "前列项目以及细分领域国际顶级专业展会（论坛），制定并动态",
+            "source_ref": "seg-115"
+          },
+          {
+            "locator": "正文:2919-2947",
+            "quote": "更新重点招引展会清单。完善由产业集群牵头单位、会展主管部",
+            "source_ref": "seg-116"
+          },
+          {
+            "locator": "正文:2965-2993",
+            "quote": "门、场馆运营方等组成的联动招引工作机制，用足用好展会引进",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2994-3022",
+            "quote": "激励政策，采用“双年展”、“双城展”、“品牌巡展”、“子",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3023-3052",
+            "quote": "母展”等模式，吸引国内外知名会展企业及其品牌项目落户深圳。",
+            "source_ref": "seg-120"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业\n和信息化局（市新能源汽车产业办、市人工智能产业办）、规划\n和自然资源局、交通运输局、商务局、文化广电旅游体育局、市\n场监管局、海洋发展局、投资促进局，各区政府（含新区、合作\n区管委会，下同）等按职责分工落实〕\n（六）强化“以展招商、以会促产”功能。积极承接国内重\n大展会溢出效应，建立展会活动招商线索发掘与对接机制，抓好\n“展前沟通联络、展中洽谈对接、展后跟踪落实”，密切跟踪参\n展的国内外龙头企业、创新机构动态，力争推动更多优势产业项\n目、优质资本和标志性创新成果在深圳落地转化。〔责任单位：",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "强化“以展招商、以会促产”功能",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“以展招商、以会促产”功能",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局、投资促进局，各区政府（含新区、合作区管委会，下同）等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3309-3337",
+                "quote": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业",
+                "source_ref": "seg-130"
+              },
+              {
+                "locator": "正文:3338-3366",
+                "quote": "和信息化局（市新能源汽车产业办、市人工智能产业办）、规划",
+                "source_ref": "seg-131"
+              },
+              {
+                "locator": "正文:3367-3395",
+                "quote": "和自然资源局、交通运输局、商务局、文化广电旅游体育局、市",
+                "source_ref": "seg-132"
+              },
+              {
+                "locator": "正文:3396-3424",
+                "quote": "场监管局、海洋发展局、投资促进局，各区政府（含新区、合作",
+                "source_ref": "seg-133"
+              },
+              {
+                "locator": "正文:3425-3442",
+                "quote": "区管委会，下同）等按职责分工落实〕",
+                "source_ref": "seg-134"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3309-3337",
+            "quote": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3338-3366",
+            "quote": "和信息化局（市新能源汽车产业办、市人工智能产业办）、规划",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3367-3395",
+            "quote": "和自然资源局、交通运输局、商务局、文化广电旅游体育局、市",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3396-3424",
+            "quote": "场监管局、海洋发展局、投资促进局，各区政府（含新区、合作",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3425-3442",
+            "quote": "区管委会，下同）等按职责分工落实〕",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3166-3192",
+            "quote": "（六）强化“以展招商、以会促产”功能。积极承接国内重",
+            "source_ref": "seg-125"
+          },
+          {
+            "locator": "正文:3193-3221",
+            "quote": "大展会溢出效应，建立展会活动招商线索发掘与对接机制，抓好",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3222-3250",
+            "quote": "“展前沟通联络、展中洽谈对接、展后跟踪落实”，密切跟踪参",
+            "source_ref": "seg-127"
+          },
+          {
+            "locator": "正文:3251-3279",
+            "quote": "展的国内外龙头企业、创新机构动态，力争推动更多优势产业项",
+            "source_ref": "seg-128"
+          },
+          {
+            "locator": "正文:3280-3308",
+            "quote": "目、优质资本和标志性创新成果在深圳落地转化。〔责任单位：",
+            "source_ref": "seg-129"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委\n（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市\n新能源汽车产业办、市人工智能产业办）、规划和自然资源局、\n交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋\n发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按\n各自职责分工落实〕\n（七）完善全方位服务体系。加大政务服务保障力度，完善\n重大展会（论坛）活动综合保障机制，在行政审批、安保、交通、\n宣传等方面提供高效便捷服务。优化国际展品通关便利化措施，\n推广关税保证保险等便利化工具。支持重要展会提升影响力，积\n极响应办展方在出席开幕式、会见重要嘉宾、公共宣传等方面的",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "完善全方位服务体系",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全方位服务体系",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3587-3615",
+                "quote": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委",
+                "source_ref": "seg-140"
+              },
+              {
+                "locator": "正文:3633-3662",
+                "quote": "（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市",
+                "source_ref": "seg-142"
+              },
+              {
+                "locator": "正文:3663-3691",
+                "quote": "新能源汽车产业办、市人工智能产业办）、规划和自然资源局、",
+                "source_ref": "seg-143"
+              },
+              {
+                "locator": "正文:3692-3720",
+                "quote": "交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋",
+                "source_ref": "seg-144"
+              },
+              {
+                "locator": "正文:3721-3749",
+                "quote": "发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按",
+                "source_ref": "seg-145"
+              },
+              {
+                "locator": "正文:3750-3759",
+                "quote": "各自职责分工落实〕",
+                "source_ref": "seg-146"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3587-3615",
+            "quote": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3633-3662",
+            "quote": "（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3663-3691",
+            "quote": "新能源汽车产业办、市人工智能产业办）、规划和自然资源局、",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3692-3720",
+            "quote": "交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3721-3749",
+            "quote": "发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3750-3759",
+            "quote": "各自职责分工落实〕",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3443-3469",
+            "quote": "（七）完善全方位服务体系。加大政务服务保障力度，完善",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3470-3499",
+            "quote": "重大展会（论坛）活动综合保障机制，在行政审批、安保、交通、",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3500-3528",
+            "quote": "宣传等方面提供高效便捷服务。优化国际展品通关便利化措施，",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3529-3557",
+            "quote": "推广关税保证保险等便利化工具。支持重要展会提升影响力，积",
+            "source_ref": "seg-138"
+          },
+          {
+            "locator": "正文:3558-3586",
+            "quote": "极响应办展方在出席开幕式、会见重要嘉宾、公共宣传等方面的",
+            "source_ref": "seg-139"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、\n科技创新局、工业和信息化局（市新能源汽车产业办、市人工智\n能产业办）、规划和自然资源局、交通运输局、商务局、文化广\n电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分\n（八）加大出海参展支持力度。建立健全中小企业通过展团\n形式赴境外参展支持政策。精选重点国际市场和行业标杆展会，\n组织企业开展组团参展、产业推介、商务考察与对接活动，支持\n企业利用国际专业展会平台开拓海外市场，促进双向投资与贸易",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加大出海参展支持力度",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "出海参展支持力度",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局，各区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3874-3903",
+                "quote": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、",
+                "source_ref": "seg-151"
+              },
+              {
+                "locator": "正文:3904-3932",
+                "quote": "科技创新局、工业和信息化局（市新能源汽车产业办、市人工智",
+                "source_ref": "seg-152"
+              },
+              {
+                "locator": "正文:3933-3961",
+                "quote": "能产业办）、规划和自然资源局、交通运输局、商务局、文化广",
+                "source_ref": "seg-153"
+              },
+              {
+                "locator": "正文:3962-3990",
+                "quote": "电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分",
+                "source_ref": "seg-154"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3874-3903",
+            "quote": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3904-3932",
+            "quote": "科技创新局、工业和信息化局（市新能源汽车产业办、市人工智",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3933-3961",
+            "quote": "能产业办）、规划和自然资源局、交通运输局、商务局、文化广",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:3962-3990",
+            "quote": "电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分",
+            "source_ref": "seg-154"
+          },
+          {
+            "locator": "正文:3760-3786",
+            "quote": "（八）加大出海参展支持力度。建立健全中小企业通过展团",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3787-3815",
+            "quote": "形式赴境外参展支持政策。精选重点国际市场和行业标杆展会，",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3816-3844",
+            "quote": "组织企业开展组团参展、产业推介、商务考察与对接活动，支持",
+            "source_ref": "seg-149"
+          },
+          {
+            "locator": "正文:3845-3873",
+            "quote": "企业利用国际专业展会平台开拓海外市场，促进双向投资与贸易",
+            "source_ref": "seg-150"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产\n业办）、科技创新局、工业和信息化局（市新能源汽车产业办、\n市人工智能产业办）、公安局、规划和自然资源局、交通运输局、\n商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道\n办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职\n责分工落实〕\n（一）加强组织领导。持续完善加快推进国际会展中心城市\n建设联席会议工作机制，各产业集群和未来产业牵头单位及宣\n传、公安、卫生健康、商务、交通运输、应急管理、轨道交通、\n前海及福田、宝安、坪山区要定期研究工作体系建设进展，协调\n解决重大展会（论坛）推进过程中的困难和问题。按照“五年规\n划、三年滚动、年度计划”原则，各产业集群和未来产业牵头单\n位要建立专门的负责机制，指定专人落实，定期报送工作进展。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强组织领导",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "组织领导",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、公安局、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道办、前海管理局，福田区政府、宝安区政府、坪山区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4203-4231",
+                "quote": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产",
+                "source_ref": "seg-163"
+              },
+              {
+                "locator": "正文:4249-4277",
+                "quote": "业办）、科技创新局、工业和信息化局（市新能源汽车产业办、",
+                "source_ref": "seg-165"
+              },
+              {
+                "locator": "正文:4278-4307",
+                "quote": "市人工智能产业办）、公安局、规划和自然资源局、交通运输局、",
+                "source_ref": "seg-166"
+              },
+              {
+                "locator": "正文:4308-4336",
+                "quote": "商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道",
+                "source_ref": "seg-167"
+              },
+              {
+                "locator": "正文:4337-4365",
+                "quote": "办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职",
+                "source_ref": "seg-168"
+              },
+              {
+                "locator": "正文:4366-4372",
+                "quote": "责分工落实〕",
+                "source_ref": "seg-169"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4203-4231",
+            "quote": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4249-4277",
+            "quote": "业办）、科技创新局、工业和信息化局（市新能源汽车产业办、",
+            "source_ref": "seg-165"
+          },
+          {
+            "locator": "正文:4278-4307",
+            "quote": "市人工智能产业办）、公安局、规划和自然资源局、交通运输局、",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4308-4336",
+            "quote": "商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道",
+            "source_ref": "seg-167"
+          },
+          {
+            "locator": "正文:4337-4365",
+            "quote": "办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职",
+            "source_ref": "seg-168"
+          },
+          {
+            "locator": "正文:4366-4372",
+            "quote": "责分工落实〕",
+            "source_ref": "seg-169"
+          },
+          {
+            "locator": "正文:4003-4029",
+            "quote": "（一）加强组织领导。持续完善加快推进国际会展中心城市",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4030-4057",
+            "quote": "建设联席会议工作机制，各产业集群和未来产业牵头单位及宣",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4058-4086",
+            "quote": "传、公安、卫生健康、商务、交通运输、应急管理、轨道交通、",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4087-4115",
+            "quote": "前海及福田、宝安、坪山区要定期研究工作体系建设进展，协调",
+            "source_ref": "seg-159"
+          },
+          {
+            "locator": "正文:4116-4144",
+            "quote": "解决重大展会（论坛）推进过程中的困难和问题。按照“五年规",
+            "source_ref": "seg-160"
+          },
+          {
+            "locator": "正文:4145-4173",
+            "quote": "划、三年滚动、年度计划”原则，各产业集群和未来产业牵头单",
+            "source_ref": "seg-161"
+          },
+          {
+            "locator": "正文:4174-4202",
+            "quote": "位要建立专门的负责机制，指定专人落实，定期报送工作进展。",
+            "source_ref": "seg-162"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革\n委（市医药和医疗器械产业办）、科技创新局、工业和信息化局\n（市新能源汽车产业办、市人工智能产业办）、财政局、规划和\n自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋\n发展局等按职责分工落实〕\n（二）完善资金保障。严格落实党政机关举办展会、会议（论\n坛）清单式管理要求，从严把握和加强预算管理，提升办展成效\n和财政资金使用效益。充分发挥财政资金的引导作用，撬动更多\n社会资本参与“一集群、一展会（论坛）”体系建设，增强展会\n与产业的协同，培育壮大展会（论坛）市场主体。加大力度支持\n企业积极利用展会平台对接资源和开拓市场，鼓励用好各产业专",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "完善资金保障",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资金保障",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、财政局、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4546-4574",
+                "quote": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革",
+                "source_ref": "seg-176"
+              },
+              {
+                "locator": "正文:4575-4603",
+                "quote": "委（市医药和医疗器械产业办）、科技创新局、工业和信息化局",
+                "source_ref": "seg-177"
+              },
+              {
+                "locator": "正文:4604-4632",
+                "quote": "（市新能源汽车产业办、市人工智能产业办）、财政局、规划和",
+                "source_ref": "seg-178"
+              },
+              {
+                "locator": "正文:4633-4661",
+                "quote": "自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋",
+                "source_ref": "seg-179"
+              },
+              {
+                "locator": "正文:4662-4674",
+                "quote": "发展局等按职责分工落实〕",
+                "source_ref": "seg-180"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4546-4574",
+            "quote": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革",
+            "source_ref": "seg-176"
+          },
+          {
+            "locator": "正文:4575-4603",
+            "quote": "委（市医药和医疗器械产业办）、科技创新局、工业和信息化局",
+            "source_ref": "seg-177"
+          },
+          {
+            "locator": "正文:4604-4632",
+            "quote": "（市新能源汽车产业办、市人工智能产业办）、财政局、规划和",
+            "source_ref": "seg-178"
+          },
+          {
+            "locator": "正文:4633-4661",
+            "quote": "自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋",
+            "source_ref": "seg-179"
+          },
+          {
+            "locator": "正文:4662-4674",
+            "quote": "发展局等按职责分工落实〕",
+            "source_ref": "seg-180"
+          },
+          {
+            "locator": "正文:4373-4400",
+            "quote": "（二）完善资金保障。严格落实党政机关举办展会、会议（论",
+            "source_ref": "seg-170"
+          },
+          {
+            "locator": "正文:4401-4429",
+            "quote": "坛）清单式管理要求，从严把握和加强预算管理，提升办展成效",
+            "source_ref": "seg-171"
+          },
+          {
+            "locator": "正文:4430-4458",
+            "quote": "和财政资金使用效益。充分发挥财政资金的引导作用，撬动更多",
+            "source_ref": "seg-172"
+          },
+          {
+            "locator": "正文:4459-4487",
+            "quote": "社会资本参与“一集群、一展会（论坛）”体系建设，增强展会",
+            "source_ref": "seg-173"
+          },
+          {
+            "locator": "正文:4488-4516",
+            "quote": "与产业的协同，培育壮大展会（论坛）市场主体。加大力度支持",
+            "source_ref": "seg-174"
+          },
+          {
+            "locator": "正文:4517-4545",
+            "quote": "企业积极利用展会平台对接资源和开拓市场，鼓励用好各产业专",
+            "source_ref": "seg-175"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工\n（三）深化宣传推广。加大对“一集群、一展会（论坛）”\n的宣传支持，将相关项目纳入全市重大活动宣传工作统一安排，\n面向国内外开展宣传推广。对重点展会（论坛），在户外广告、\n城市主干道路牌（道旗）等方面给予支持。支持各展会（论坛）\n举办方通过与专业传媒机构合作，面向本领域、本专业开展定向\n宣传、精准推广，提升展会（论坛）知名度和吸引力。（责任单",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "深化宣传推广",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "宣传推广",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市商务局、城管和综合执法局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4847-4875",
+                "quote": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工",
+                "source_ref": "seg-187"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4847-4875",
+            "quote": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工",
+            "source_ref": "seg-187"
+          },
+          {
+            "locator": "正文:4675-4701",
+            "quote": "（三）深化宣传推广。加大对“一集群、一展会（论坛）”",
+            "source_ref": "seg-181"
+          },
+          {
+            "locator": "正文:4702-4730",
+            "quote": "的宣传支持，将相关项目纳入全市重大活动宣传工作统一安排，",
+            "source_ref": "seg-182"
+          },
+          {
+            "locator": "正文:4731-4759",
+            "quote": "面向国内外开展宣传推广。对重点展会（论坛），在户外广告、",
+            "source_ref": "seg-183"
+          },
+          {
+            "locator": "正文:4760-4788",
+            "quote": "城市主干道路牌（道旗）等方面给予支持。支持各展会（论坛）",
+            "source_ref": "seg-184"
+          },
+          {
+            "locator": "正文:4789-4817",
+            "quote": "举办方通过与专业传媒机构合作，面向本领域、本专业开展定向",
+            "source_ref": "seg-185"
+          },
+          {
+            "locator": "正文:4818-4846",
+            "quote": "宣传、精准推广，提升展会（论坛）知名度和吸引力。（责任单",
+            "source_ref": "seg-186"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:16-32",
+        "quote": "深商务会展字〔2026〕27 号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:33-51",
+        "quote": "深圳市商务局关于印发《深圳市关于深化",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:52-70",
+        "quote": "“一集群一展会（论坛）”体系加快打造",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:71-83",
+        "quote": "高品质专业展会的工作方案",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:84-101",
+        "quote": "（2026-2028 年）》的通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:102-108",
+        "quote": "各有关单位：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:109-135",
+        "quote": "为贯彻落实市委市政府有关部署和《关于加快发展新质生产",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:136-164",
+        "quote": "力进一步培育壮大战略性新兴产业集群和未来产业的实施方案》",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:165-193",
+        "quote": "相关安排，持续发挥展会（论坛）对供需匹配、产业集聚、创新",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:194-222",
+        "quote": "引领和开放合作的助推作用，我局牵头制定了《深圳市关于深化",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:223-251",
+        "quote": "“一集群一展会（论坛）”体系加快打造高品质专业展会的工作",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:288-296",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:304-331",
+        "quote": "附件：1.深圳市关于深化“一集群一展会（论坛）”体系加",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:332-360",
+        "quote": "快打造高品质专业展会的工作方案（2026-2028 年）",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:361-385",
+        "quote": "2.关于深化“一集群一展会（论坛）”体系加快打造",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:386-413",
+        "quote": "高品质专业展会的工作方案（2026-2028 年）任务",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:417-443",
+        "quote": "3.2026-2028 年各产业集群年度办展目标清单",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:444-468",
+        "quote": "4.“十四五”期间“一集群、一展会（论坛）”清单",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:469-484",
+        "quote": "5.“十五五”重点头部展会清单",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:485-500",
+        "quote": "6.“十五五”重点培育展会清单",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:501-516",
+        "quote": "7.“十五五”重点引进展会清单",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:517-523",
+        "quote": "深圳市商务局",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:524-539",
+        "quote": "2026 年 7 月 15 日",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:540-560",
+        "quote": "（联系人：梁琳，电话：88102011）",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:562-570",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:583-602",
+        "quote": "深圳市关于深化“一集群一展会（论坛）”",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:603-621",
+        "quote": "体系加快打造高品质专业展会的工作方案",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:622-635",
+        "quote": "（2026-2028 年）",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:636-662",
+        "quote": "为贯彻落实党中央关于加快发展新质生产力、扎实推进高质",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:663-691",
+        "quote": "量发展的决策部署，持续发挥展会（论坛）对供需匹配、产业集",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:692-716",
+        "quote": "聚、创新引领和开放合作的助推作用，制定以下方案。",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:717-723",
+        "quote": "一、指导思想",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:724-750",
+        "quote": "坚持以习近平新时代中国特色社会主义思想为指导，全面贯",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:751-778",
+        "quote": "彻党的二十大和二十届历次全会精神以及中央经济工作会议精",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:779-807",
+        "quote": "神，深入学习贯彻习近平总书记对广东、深圳系列重要讲话和重",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:808-836",
+        "quote": "要指示精神，深入落实深圳市国民经济和社会发展第十五个五年",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:837-864",
+        "quote": "规划的建议以及关于加快发展新质生产力进一步培育壮大战略",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:865-892",
+        "quote": "性新兴产业集群和未来产业的要求，坚持会展业与产业深度融",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:893-921",
+        "quote": "合、双向赋能，以市场化、专业化、国际化为导向，分级分类培",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:922-950",
+        "quote": "育和发展高水平展会，强化对产业发展的引领功能、资源整合功",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:951-979",
+        "quote": "能与国际交往功能，坚持在会展业高质量发展方面走在前、当尖",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:980-1008",
+        "quote": "兵，为深圳加快建设具有全球重要影响力的产业科技创新中心和",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1009-1037",
+        "quote": "具有深圳特点和深圳优势的现代化产业体系提供有力支撑。基本",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1045-1053",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1061-1087",
+        "quote": "（一）坚持产展融合、双向赋能。推动展会与产业集群发展",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1088-1116",
+        "quote": "深度融合、双向赋能，以高水平展会促进产业集聚、技术创新与",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1117-1145",
+        "quote": "生态构建，以产业高质量发展提升展会能级、内涵与价值，形成",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1146-1163",
+        "quote": "“以展促产、以产兴展”的良性循环。",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1164-1190",
+        "quote": "（二）坚持分级分类、精准培育。根据展会发展阶段、能级",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1191-1219",
+        "quote": "水平及产业属性，实施差异化、精准化培育策略，构建“头部引",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1220-1243",
+        "quote": "领、品牌支撑、特色涌现、新生成长”的展会梯队。",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1244-1270",
+        "quote": "（三）坚持创新驱动、开放协同。强化展会（论坛）在供需",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1271-1299",
+        "quote": "匹配、新技术展示、新成果转化、新规则共商方面的平台功能。",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1300-1329",
+        "quote": "深化国际国内合作，推动展会平台成为链接全球创新链、产业链、",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1330-1339",
+        "quote": "价值链的关键节点。",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1340-1346",
+        "quote": "二、工作目标",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1347-1376",
+        "quote": "到 2028 年，“一集群、一展会（论坛）”体系更加成熟完",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1377-1407",
+        "quote": "善，会展业与产业集群联动更加紧密高效，年办展面积超过 800",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1408-1441",
+        "quote": "万㎡，其中办展面积 10 万㎡以上的展会超过 20 个，打造一批具",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1442-1470",
+        "quote": "有全球影响力的头部展会，培育一批成长性强的专业展会，新增",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1471-1499",
+        "quote": "一批在细分领域领先的品牌展会，深圳成为战略性新兴产业和未",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1500-1528",
+        "quote": "来产业汇聚资源、展示成果、促进交易、引领发展的重要高地。",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1529-1535",
+        "quote": "三、重点任务",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1651-1659",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:2313-2321",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2949-2957",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:3617-3625",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:3996-4002",
+        "quote": "四、保障措施",
+        "source_ref": "seg-155"
+      },
+      {
+        "locator": "正文:4233-4241",
+        "quote": "## 第 9 页",
+        "source_ref": "seg-164"
+      },
+      {
+        "locator": "正文:4877-4886",
+        "quote": "## 第 10 页",
+        "source_ref": "seg-188"
+      },
+      {
+        "locator": "正文:4888-4894",
+        "quote": "— 10 —",
+        "source_ref": "seg-189"
+      },
+      {
+        "locator": "正文:4899-4926",
+        "quote": "深圳市商务局办公室 2026 年 7 月 15 日印发",
+        "source_ref": "seg-190"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:252-286",
+            "quote": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "认真贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "object": {
+          "text": "《深圳市关于深化“一集群一展会（论坛）”体系加快打造高品质专业展会的工作方案（2026-2028年）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1536-1562",
+            "quote": "（一）推动党政机关举办展会提质增效。强化党政机关举办",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1563-1591",
+            "quote": "展会活动的市场化、专业化、国际化功能培育，切实发挥市场在",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1592-1620",
+            "quote": "展览业资源配置中的决定性作用。深化产业主管部门与专业展会",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1621-1649",
+            "quote": "运营机构的联动，聚焦招引产业链上下游国内外知名品牌及新产",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1667-1695",
+            "quote": "品、新技术参展，重点邀请行业头部企业、领军人物及专业观众",
+            "source_ref": "seg-071"
+          },
+          {
+            "locator": "正文:1696-1724",
+            "quote": "参与。加强宣传推广策划，扩大展会行业影响力与公众认知度。",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1725-1753",
+            "quote": "精心组织系列供需对接、产业研讨、招商推介等活动，将相关展",
+            "source_ref": "seg-073"
+          },
+          {
+            "locator": "正文:1754-1782",
+            "quote": "会打造成为洞察行业趋势、引领产业发展的“风向标”式平台。",
+            "source_ref": "seg-074"
+          },
+          {
+            "locator": "正文:1783-1811",
+            "quote": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1812-1834",
+            "quote": "资源局、文化广电旅游体育局等按职责分工落实）",
+            "source_ref": "seg-076"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "推动党政机关举办展会提质增效",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "党政机关举办展会活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1835-1861",
+            "quote": "（二）支持头部展会做强做优。聚焦科技创新和产业优势，",
+            "source_ref": "seg-077"
+          },
+          {
+            "locator": "正文:1862-1890",
+            "quote": "坚持以产业资源赋能头部展会。持续巩固和提升中国国际光电博",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:1891-1919",
+            "quote": "览会、中国国际塑料橡胶工业展览会、中国（深圳）国际物流与",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:1920-1948",
+            "quote": "供应链博览会、国际低空经济和无人机展等现有头部展会的优势",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:1949-1977",
+            "quote": "地位，强化面向全球的新品首发展示、新科技新成果交易转化、",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:1978-2006",
+            "quote": "创新规则和创新治理共商共享功能，打造引领相关领域全球产业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:2007-2035",
+            "quote": "风向的国际化平台。综合运用政策引导、资源对接、国际推广等",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2036-2064",
+            "quote": "措施，支持现有国际知名展会向全球顶级展会跃升，支持国内头",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:2065-2093",
+            "quote": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2094-2122",
+            "quote": "改革委（市医药和医疗器械产业办）、科技创新局、工业和信息",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:2123-2151",
+            "quote": "化局（市新能源汽车产业办、市人工智能产业办）、规划和自然",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2152-2180",
+            "quote": "资源局、交通运输局、商务局、文化广电旅游体育局、市场监管",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2181-2197",
+            "quote": "局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-089"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "支持头部展会做强做优",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "头部展会",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:2198-2224",
+            "quote": "（三）加快培育壮大新兴领域专业展会。围绕数字能源、人",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2225-2253",
+            "quote": "工智能、智能机器人、高端医疗器械、低空经济、海洋产业等前",
+            "source_ref": "seg-091"
+          },
+          {
+            "locator": "正文:2254-2282",
+            "quote": "沿与重点领域，大力推进龙头企业、产业链上下游企业、行业协",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2283-2311",
+            "quote": "会与国内外知名主办机构合作。赋能国际数字能源展、新能源汽",
+            "source_ref": "seg-093"
+          },
+          {
+            "locator": "正文:2329-2358",
+            "quote": "车展、高性能医疗器械展暨创新医药展、人工智能展、机器人展、",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2359-2387",
+            "quote": "智能眼镜展等一批新兴展会项目，推动其快速成长，形成规模与",
+            "source_ref": "seg-096"
+          },
+          {
+            "locator": "正文:2388-2416",
+            "quote": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2417-2445",
+            "quote": "医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2446-2474",
+            "quote": "车产业办、市人工智能产业办）、规划和自然资源局、交通运输",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2475-2503",
+            "quote": "局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2504-2512",
+            "quote": "按职责分工落实〕",
+            "source_ref": "seg-101"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加快培育壮大新兴领域专业展会",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "新兴领域专业展会",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:2513-2539",
+            "quote": "（四）打造细分领域领先的品牌展会。持续做强优势传统产",
+            "source_ref": "seg-102"
+          },
+          {
+            "locator": "正文:2540-2568",
+            "quote": "业升级、高端技术设备、精密仪器仪表、智能终端等已有一定基",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2569-2597",
+            "quote": "础的产业领域会展品牌。深度挖掘新能源、生物医药与生命健康",
+            "source_ref": "seg-104"
+          },
+          {
+            "locator": "正文:2598-2626",
+            "quote": "等产业领域具有潜力的中小型会展项目，给予精准扶持。推动物",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2627-2655",
+            "quote": "流与供应链展、礼品展、消费电子展、跨境电商展等传统优势展",
+            "source_ref": "seg-106"
+          },
+          {
+            "locator": "正文:2656-2684",
+            "quote": "会顺应行业数字化、全球化新趋势，加大面向共建“一带一路”",
+            "source_ref": "seg-107"
+          },
+          {
+            "locator": "正文:2685-2713",
+            "quote": "国家、新兴市场招引境外专业观众的力度，助力本土企业通过展",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2714-2742",
+            "quote": "会平台对接国际订单、技术及资本，更好服务国内国际双循环。",
+            "source_ref": "seg-109"
+          },
+          {
+            "locator": "正文:2743-2771",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2772-2800",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-111"
+          },
+          {
+            "locator": "正文:2801-2830",
+            "quote": "业办）、规划和自然资源局、住房建设局、交通运输局、商务局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2831-2859",
+            "quote": "文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落",
+            "source_ref": "seg-113"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "打造细分领域领先的品牌展会",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "细分领域领先的品牌展会",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:2863-2889",
+            "quote": "（五）积极招引国内外优质展会（论坛）。瞄准国内外展览",
+            "source_ref": "seg-114"
+          },
+          {
+            "locator": "正文:2890-2918",
+            "quote": "前列项目以及细分领域国际顶级专业展会（论坛），制定并动态",
+            "source_ref": "seg-115"
+          },
+          {
+            "locator": "正文:2919-2947",
+            "quote": "更新重点招引展会清单。完善由产业集群牵头单位、会展主管部",
+            "source_ref": "seg-116"
+          },
+          {
+            "locator": "正文:2965-2993",
+            "quote": "门、场馆运营方等组成的联动招引工作机制，用足用好展会引进",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2994-3022",
+            "quote": "激励政策，采用“双年展”、“双城展”、“品牌巡展”、“子",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3023-3052",
+            "quote": "母展”等模式，吸引国内外知名会展企业及其品牌项目落户深圳。",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:3053-3081",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3082-3110",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3111-3139",
+            "quote": "业办）、规划和自然资源局、交通运输局、商务局、文化广电旅",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3140-3165",
+            "quote": "游体育局、市场监管局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "积极招引国内外优质展会（论坛）",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "国内外优质展会（论坛）",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:3166-3192",
+            "quote": "（六）强化“以展招商、以会促产”功能。积极承接国内重",
+            "source_ref": "seg-125"
+          },
+          {
+            "locator": "正文:3193-3221",
+            "quote": "大展会溢出效应，建立展会活动招商线索发掘与对接机制，抓好",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3222-3250",
+            "quote": "“展前沟通联络、展中洽谈对接、展后跟踪落实”，密切跟踪参",
+            "source_ref": "seg-127"
+          },
+          {
+            "locator": "正文:3251-3279",
+            "quote": "展的国内外龙头企业、创新机构动态，力争推动更多优势产业项",
+            "source_ref": "seg-128"
+          },
+          {
+            "locator": "正文:3280-3308",
+            "quote": "目、优质资本和标志性创新成果在深圳落地转化。〔责任单位：",
+            "source_ref": "seg-129"
+          },
+          {
+            "locator": "正文:3309-3337",
+            "quote": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3338-3366",
+            "quote": "和信息化局（市新能源汽车产业办、市人工智能产业办）、规划",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3367-3395",
+            "quote": "和自然资源局、交通运输局、商务局、文化广电旅游体育局、市",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3396-3424",
+            "quote": "场监管局、海洋发展局、投资促进局，各区政府（含新区、合作",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3425-3442",
+            "quote": "区管委会，下同）等按职责分工落实〕",
+            "source_ref": "seg-134"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "强化“以展招商、以会促产”功能",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "“以展招商、以会促产”功能",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:3443-3469",
+            "quote": "（七）完善全方位服务体系。加大政务服务保障力度，完善",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3470-3499",
+            "quote": "重大展会（论坛）活动综合保障机制，在行政审批、安保、交通、",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3500-3528",
+            "quote": "宣传等方面提供高效便捷服务。优化国际展品通关便利化措施，",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3529-3557",
+            "quote": "推广关税保证保险等便利化工具。支持重要展会提升影响力，积",
+            "source_ref": "seg-138"
+          },
+          {
+            "locator": "正文:3558-3586",
+            "quote": "极响应办展方在出席开幕式、会见重要嘉宾、公共宣传等方面的",
+            "source_ref": "seg-139"
+          },
+          {
+            "locator": "正文:3587-3615",
+            "quote": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3633-3662",
+            "quote": "（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3663-3691",
+            "quote": "新能源汽车产业办、市人工智能产业办）、规划和自然资源局、",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3692-3720",
+            "quote": "交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3721-3749",
+            "quote": "发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3750-3759",
+            "quote": "各自职责分工落实〕",
+            "source_ref": "seg-146"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "完善全方位服务体系",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "全方位服务体系",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:3760-3786",
+            "quote": "（八）加大出海参展支持力度。建立健全中小企业通过展团",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3787-3815",
+            "quote": "形式赴境外参展支持政策。精选重点国际市场和行业标杆展会，",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3816-3844",
+            "quote": "组织企业开展组团参展、产业推介、商务考察与对接活动，支持",
+            "source_ref": "seg-149"
+          },
+          {
+            "locator": "正文:3845-3873",
+            "quote": "企业利用国际专业展会平台开拓海外市场，促进双向投资与贸易",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3874-3903",
+            "quote": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3904-3932",
+            "quote": "科技创新局、工业和信息化局（市新能源汽车产业办、市人工智",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3933-3961",
+            "quote": "能产业办）、规划和自然资源局、交通运输局、商务局、文化广",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:3962-3990",
+            "quote": "电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分",
+            "source_ref": "seg-154"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "加大出海参展支持力度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "出海参展支持力度",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:4003-4029",
+            "quote": "（一）加强组织领导。持续完善加快推进国际会展中心城市",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4030-4057",
+            "quote": "建设联席会议工作机制，各产业集群和未来产业牵头单位及宣",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4058-4086",
+            "quote": "传、公安、卫生健康、商务、交通运输、应急管理、轨道交通、",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4087-4115",
+            "quote": "前海及福田、宝安、坪山区要定期研究工作体系建设进展，协调",
+            "source_ref": "seg-159"
+          },
+          {
+            "locator": "正文:4116-4144",
+            "quote": "解决重大展会（论坛）推进过程中的困难和问题。按照“五年规",
+            "source_ref": "seg-160"
+          },
+          {
+            "locator": "正文:4145-4173",
+            "quote": "划、三年滚动、年度计划”原则，各产业集群和未来产业牵头单",
+            "source_ref": "seg-161"
+          },
+          {
+            "locator": "正文:4174-4202",
+            "quote": "位要建立专门的负责机制，指定专人落实，定期报送工作进展。",
+            "source_ref": "seg-162"
+          },
+          {
+            "locator": "正文:4203-4231",
+            "quote": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4249-4277",
+            "quote": "业办）、科技创新局、工业和信息化局（市新能源汽车产业办、",
+            "source_ref": "seg-165"
+          },
+          {
+            "locator": "正文:4278-4307",
+            "quote": "市人工智能产业办）、公安局、规划和自然资源局、交通运输局、",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4308-4336",
+            "quote": "商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道",
+            "source_ref": "seg-167"
+          },
+          {
+            "locator": "正文:4337-4365",
+            "quote": "办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职",
+            "source_ref": "seg-168"
+          },
+          {
+            "locator": "正文:4366-4372",
+            "quote": "责分工落实〕",
+            "source_ref": "seg-169"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "加强组织领导",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "组织领导",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:4373-4400",
+            "quote": "（二）完善资金保障。严格落实党政机关举办展会、会议（论",
+            "source_ref": "seg-170"
+          },
+          {
+            "locator": "正文:4401-4429",
+            "quote": "坛）清单式管理要求，从严把握和加强预算管理，提升办展成效",
+            "source_ref": "seg-171"
+          },
+          {
+            "locator": "正文:4430-4458",
+            "quote": "和财政资金使用效益。充分发挥财政资金的引导作用，撬动更多",
+            "source_ref": "seg-172"
+          },
+          {
+            "locator": "正文:4459-4487",
+            "quote": "社会资本参与“一集群、一展会（论坛）”体系建设，增强展会",
+            "source_ref": "seg-173"
+          },
+          {
+            "locator": "正文:4488-4516",
+            "quote": "与产业的协同，培育壮大展会（论坛）市场主体。加大力度支持",
+            "source_ref": "seg-174"
+          },
+          {
+            "locator": "正文:4517-4545",
+            "quote": "企业积极利用展会平台对接资源和开拓市场，鼓励用好各产业专",
+            "source_ref": "seg-175"
+          },
+          {
+            "locator": "正文:4546-4574",
+            "quote": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革",
+            "source_ref": "seg-176"
+          },
+          {
+            "locator": "正文:4575-4603",
+            "quote": "委（市医药和医疗器械产业办）、科技创新局、工业和信息化局",
+            "source_ref": "seg-177"
+          },
+          {
+            "locator": "正文:4604-4632",
+            "quote": "（市新能源汽车产业办、市人工智能产业办）、财政局、规划和",
+            "source_ref": "seg-178"
+          },
+          {
+            "locator": "正文:4633-4661",
+            "quote": "自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋",
+            "source_ref": "seg-179"
+          },
+          {
+            "locator": "正文:4662-4674",
+            "quote": "发展局等按职责分工落实〕",
+            "source_ref": "seg-180"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "完善资金保障",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "资金保障",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:4675-4701",
+            "quote": "（三）深化宣传推广。加大对“一集群、一展会（论坛）”",
+            "source_ref": "seg-181"
+          },
+          {
+            "locator": "正文:4702-4730",
+            "quote": "的宣传支持，将相关项目纳入全市重大活动宣传工作统一安排，",
+            "source_ref": "seg-182"
+          },
+          {
+            "locator": "正文:4731-4759",
+            "quote": "面向国内外开展宣传推广。对重点展会（论坛），在户外广告、",
+            "source_ref": "seg-183"
+          },
+          {
+            "locator": "正文:4760-4788",
+            "quote": "城市主干道路牌（道旗）等方面给予支持。支持各展会（论坛）",
+            "source_ref": "seg-184"
+          },
+          {
+            "locator": "正文:4789-4817",
+            "quote": "举办方通过与专业传媒机构合作，面向本领域、本专业开展定向",
+            "source_ref": "seg-185"
+          },
+          {
+            "locator": "正文:4818-4846",
+            "quote": "宣传、精准推广，提升展会（论坛）知名度和吸引力。（责任单",
+            "source_ref": "seg-186"
+          },
+          {
+            "locator": "正文:4847-4875",
+            "quote": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工",
+            "source_ref": "seg-187"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "深化宣传推广",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "宣传推广",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:252-286",
+            "quote": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:252-286",
+                "quote": "方案（2026-2028 年）》，现予印发，请结合实际认真贯彻落实。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1783-1811",
+            "quote": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1812-1834",
+            "quote": "资源局、文化广电旅游体育局等按职责分工落实）",
+            "source_ref": "seg-076"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部、金融办，市科技创新局、规划和自然资源局、文化广电旅游体育局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1783-1811",
+                "quote": "（责任单位：市委宣传部、金融办，市科技创新局、规划和自然",
+                "source_ref": "seg-075"
+              },
+              {
+                "locator": "正文:1812-1834",
+                "quote": "资源局、文化广电旅游体育局等按职责分工落实）",
+                "source_ref": "seg-076"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:2065-2093",
+            "quote": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2094-2122",
+            "quote": "改革委（市医药和医疗器械产业办）、科技创新局、工业和信息",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:2123-2151",
+            "quote": "化局（市新能源汽车产业办、市人工智能产业办）、规划和自然",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2152-2180",
+            "quote": "资源局、交通运输局、商务局、文化广电旅游体育局、市场监管",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2181-2197",
+            "quote": "局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-089"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2065-2093",
+                "quote": "部展会加快国际化进程，提升全球竞争力。〔责任单位：市发展",
+                "source_ref": "seg-085"
+              },
+              {
+                "locator": "正文:2094-2122",
+                "quote": "改革委（市医药和医疗器械产业办）、科技创新局、工业和信息",
+                "source_ref": "seg-086"
+              },
+              {
+                "locator": "正文:2123-2151",
+                "quote": "化局（市新能源汽车产业办、市人工智能产业办）、规划和自然",
+                "source_ref": "seg-087"
+              },
+              {
+                "locator": "正文:2152-2180",
+                "quote": "资源局、交通运输局、商务局、文化广电旅游体育局、市场监管",
+                "source_ref": "seg-088"
+              },
+              {
+                "locator": "正文:2181-2197",
+                "quote": "局、海洋发展局等按职责分工落实〕",
+                "source_ref": "seg-089"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:2388-2416",
+            "quote": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2417-2445",
+            "quote": "医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2446-2474",
+            "quote": "车产业办、市人工智能产业办）、规划和自然资源局、交通运输",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2475-2503",
+            "quote": "局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2504-2512",
+            "quote": "按职责分工落实〕",
+            "source_ref": "seg-101"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2388-2416",
+                "quote": "品牌效应。〔责任单位：市委宣传部，市发展改革委（市医药和",
+                "source_ref": "seg-097"
+              },
+              {
+                "locator": "正文:2417-2445",
+                "quote": "医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽",
+                "source_ref": "seg-098"
+              },
+              {
+                "locator": "正文:2446-2474",
+                "quote": "车产业办、市人工智能产业办）、规划和自然资源局、交通运输",
+                "source_ref": "seg-099"
+              },
+              {
+                "locator": "正文:2475-2503",
+                "quote": "局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+                "source_ref": "seg-100"
+              },
+              {
+                "locator": "正文:2504-2512",
+                "quote": "按职责分工落实〕",
+                "source_ref": "seg-101"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:2743-2771",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2772-2800",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-111"
+          },
+          {
+            "locator": "正文:2801-2830",
+            "quote": "业办）、规划和自然资源局、住房建设局、交通运输局、商务局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2831-2859",
+            "quote": "文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落",
+            "source_ref": "seg-113"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、住房建设局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2743-2771",
+                "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+                "source_ref": "seg-110"
+              },
+              {
+                "locator": "正文:2772-2800",
+                "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+                "source_ref": "seg-111"
+              },
+              {
+                "locator": "正文:2801-2830",
+                "quote": "业办）、规划和自然资源局、住房建设局、交通运输局、商务局、",
+                "source_ref": "seg-112"
+              },
+              {
+                "locator": "正文:2831-2859",
+                "quote": "文化广电旅游体育局、市场监管局、海洋发展局等按职责分工落",
+                "source_ref": "seg-113"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:3053-3081",
+            "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3082-3110",
+            "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3111-3139",
+            "quote": "业办）、规划和自然资源局、交通运输局、商务局、文化广电旅",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3140-3165",
+            "quote": "游体育局、市场监管局、海洋发展局等按职责分工落实〕",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3053-3081",
+                "quote": "〔责任单位：市发展改革委（市医药和医疗器械产业办）、科技",
+                "source_ref": "seg-121"
+              },
+              {
+                "locator": "正文:3082-3110",
+                "quote": "创新局、工业和信息化局（市新能源汽车产业办、市人工智能产",
+                "source_ref": "seg-122"
+              },
+              {
+                "locator": "正文:3111-3139",
+                "quote": "业办）、规划和自然资源局、交通运输局、商务局、文化广电旅",
+                "source_ref": "seg-123"
+              },
+              {
+                "locator": "正文:3140-3165",
+                "quote": "游体育局、市场监管局、海洋发展局等按职责分工落实〕",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:3309-3337",
+            "quote": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3338-3366",
+            "quote": "和信息化局（市新能源汽车产业办、市人工智能产业办）、规划",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3367-3395",
+            "quote": "和自然资源局、交通运输局、商务局、文化广电旅游体育局、市",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3396-3424",
+            "quote": "场监管局、海洋发展局、投资促进局，各区政府（含新区、合作",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3425-3442",
+            "quote": "区管委会，下同）等按职责分工落实〕",
+            "source_ref": "seg-134"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局、投资促进局，各区政府（含新区、合作区管委会，下同）等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3309-3337",
+                "quote": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业",
+                "source_ref": "seg-130"
+              },
+              {
+                "locator": "正文:3338-3366",
+                "quote": "和信息化局（市新能源汽车产业办、市人工智能产业办）、规划",
+                "source_ref": "seg-131"
+              },
+              {
+                "locator": "正文:3367-3395",
+                "quote": "和自然资源局、交通运输局、商务局、文化广电旅游体育局、市",
+                "source_ref": "seg-132"
+              },
+              {
+                "locator": "正文:3396-3424",
+                "quote": "场监管局、海洋发展局、投资促进局，各区政府（含新区、合作",
+                "source_ref": "seg-133"
+              },
+              {
+                "locator": "正文:3425-3442",
+                "quote": "区管委会，下同）等按职责分工落实〕",
+                "source_ref": "seg-134"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:3587-3615",
+            "quote": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3633-3662",
+            "quote": "（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3663-3691",
+            "quote": "新能源汽车产业办、市人工智能产业办）、规划和自然资源局、",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3692-3720",
+            "quote": "交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3721-3749",
+            "quote": "发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3750-3759",
+            "quote": "各自职责分工落实〕",
+            "source_ref": "seg-146"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3587-3615",
+                "quote": "诉求，助力展会提升规格与关注度。〔责任单位：市发展改革委",
+                "source_ref": "seg-140"
+              },
+              {
+                "locator": "正文:3633-3662",
+                "quote": "（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市",
+                "source_ref": "seg-142"
+              },
+              {
+                "locator": "正文:3663-3691",
+                "quote": "新能源汽车产业办、市人工智能产业办）、规划和自然资源局、",
+                "source_ref": "seg-143"
+              },
+              {
+                "locator": "正文:3692-3720",
+                "quote": "交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋",
+                "source_ref": "seg-144"
+              },
+              {
+                "locator": "正文:3721-3749",
+                "quote": "发展局，深圳海关，福田区政府、宝安区政府、坪山区政府等按",
+                "source_ref": "seg-145"
+              },
+              {
+                "locator": "正文:3750-3759",
+                "quote": "各自职责分工落实〕",
+                "source_ref": "seg-146"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:3874-3903",
+            "quote": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3904-3932",
+            "quote": "科技创新局、工业和信息化局（市新能源汽车产业办、市人工智",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3933-3961",
+            "quote": "能产业办）、规划和自然资源局、交通运输局、商务局、文化广",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:3962-3990",
+            "quote": "电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分",
+            "source_ref": "seg-154"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、市场监管局、海洋发展局，各区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3874-3903",
+                "quote": "合作。〔责任单位：市发展改革委（市医药和医疗器械产业办）、",
+                "source_ref": "seg-151"
+              },
+              {
+                "locator": "正文:3904-3932",
+                "quote": "科技创新局、工业和信息化局（市新能源汽车产业办、市人工智",
+                "source_ref": "seg-152"
+              },
+              {
+                "locator": "正文:3933-3961",
+                "quote": "能产业办）、规划和自然资源局、交通运输局、商务局、文化广",
+                "source_ref": "seg-153"
+              },
+              {
+                "locator": "正文:3962-3990",
+                "quote": "电旅游体育局、市场监管局、海洋发展局，各区政府等按职责分",
+                "source_ref": "seg-154"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:4203-4231",
+            "quote": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4249-4277",
+            "quote": "业办）、科技创新局、工业和信息化局（市新能源汽车产业办、",
+            "source_ref": "seg-165"
+          },
+          {
+            "locator": "正文:4278-4307",
+            "quote": "市人工智能产业办）、公安局、规划和自然资源局、交通运输局、",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4308-4336",
+            "quote": "商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道",
+            "source_ref": "seg-167"
+          },
+          {
+            "locator": "正文:4337-4365",
+            "quote": "办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职",
+            "source_ref": "seg-168"
+          },
+          {
+            "locator": "正文:4366-4372",
+            "quote": "责分工落实〕",
+            "source_ref": "seg-169"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、公安局、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道办、前海管理局，福田区政府、宝安区政府、坪山区政府等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4203-4231",
+                "quote": "〔责任单位：市委宣传部，市发展改革委（市医药和医疗器械产",
+                "source_ref": "seg-163"
+              },
+              {
+                "locator": "正文:4249-4277",
+                "quote": "业办）、科技创新局、工业和信息化局（市新能源汽车产业办、",
+                "source_ref": "seg-165"
+              },
+              {
+                "locator": "正文:4278-4307",
+                "quote": "市人工智能产业办）、公安局、规划和自然资源局、交通运输局、",
+                "source_ref": "seg-166"
+              },
+              {
+                "locator": "正文:4308-4336",
+                "quote": "商务局、文化广电旅游体育局、卫生健康委、应急管理局、轨道",
+                "source_ref": "seg-167"
+              },
+              {
+                "locator": "正文:4337-4365",
+                "quote": "办、前海管理局，福田区政府、宝安区政府、坪山区政府等按职",
+                "source_ref": "seg-168"
+              },
+              {
+                "locator": "正文:4366-4372",
+                "quote": "责分工落实〕",
+                "source_ref": "seg-169"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:4546-4574",
+            "quote": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革",
+            "source_ref": "seg-176"
+          },
+          {
+            "locator": "正文:4575-4603",
+            "quote": "委（市医药和医疗器械产业办）、科技创新局、工业和信息化局",
+            "source_ref": "seg-177"
+          },
+          {
+            "locator": "正文:4604-4632",
+            "quote": "（市新能源汽车产业办、市人工智能产业办）、财政局、规划和",
+            "source_ref": "seg-178"
+          },
+          {
+            "locator": "正文:4633-4661",
+            "quote": "自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋",
+            "source_ref": "seg-179"
+          },
+          {
+            "locator": "正文:4662-4674",
+            "quote": "发展局等按职责分工落实〕",
+            "source_ref": "seg-180"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委（市医药和医疗器械产业办）、科技创新局、工业和信息化局（市新能源汽车产业办、市人工智能产业办）、财政局、规划和自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋发展局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4546-4574",
+                "quote": "项资金对深圳企业参加展会予以支持。〔责任单位：市发展改革",
+                "source_ref": "seg-176"
+              },
+              {
+                "locator": "正文:4575-4603",
+                "quote": "委（市医药和医疗器械产业办）、科技创新局、工业和信息化局",
+                "source_ref": "seg-177"
+              },
+              {
+                "locator": "正文:4604-4632",
+                "quote": "（市新能源汽车产业办、市人工智能产业办）、财政局、规划和",
+                "source_ref": "seg-178"
+              },
+              {
+                "locator": "正文:4633-4661",
+                "quote": "自然资源局、交通运输局、商务局、文化广电旅游体育局、海洋",
+                "source_ref": "seg-179"
+              },
+              {
+                "locator": "正文:4662-4674",
+                "quote": "发展局等按职责分工落实〕",
+                "source_ref": "seg-180"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:4847-4875",
+            "quote": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工",
+            "source_ref": "seg-187"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部，市商务局、城管和综合执法局等",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4847-4875",
+                "quote": "位：，市委宣传部，市商务局、城管和综合执法局等按职责分工",
+                "source_ref": "seg-187"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:530c291d374fdcbe:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:5157e6dbe238caed:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:240e1ca08a8bf344:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:08f88fa50b3969e0:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:e7f5fff3c65e39cc:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:d2bd53460b758812:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:f97d740e8473ac19:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:10444cc9eec6ab9b:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:3e89d21389f19a32:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:f8653b484c324413:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:89bd5b4e82a4a6f6:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:4f8e8c02fbafafec:0"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 12,
+        "actor_scope_count": 12,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 12,
+        "work_item_count": 12,
+        "responsibility_matter_count": 12,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [
+          "现予印发",
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "分工",
+          "牵头",
+          "报送"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "（五）",
+          "（六）",
+          "（七）",
+          "（八）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "一、",
+          "二、",
+          "三、",
+          "四、",
+          "2.",
+          "3.",
+          "4.",
+          "5.",
+          "6.",
+          "7."
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

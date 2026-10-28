@@ -1,0 +1,85 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aac050719-3ff8-42e7-9319-94e6429d53eaa",
+  "source_fingerprint": "b81b7fbda9545a3e0980e418f6c55e4352374abdfb46bc961e415c865931b31c",
+  "package_fingerprint": "2910b3c0268781e45ad5902645cc73d42c0380ba43e8617512ddb760b6806b04",
+  "document": {
+    "title": "市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函",
+    "sender": "市委金融办",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "90c92c339f175242d61f8cb0c0148df16431b5b97dbd0f94ecd1abcf480f45c5",
+      "path": "验证数据集-300-md/aac050719-3ff8-42e7-9319-94e6429d53eaa_市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函/市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函.docx.md",
+      "name": "市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1462,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函.docx.md\n\n市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函\n\n福田区政府：\n\n根据2025年年报信息，*ST国华已触及深交所终止上市的情形，并已收到《终止上市事先告知书》。现请贵区予以关注，做好风险处置应对预案及相关风险防控工作，严防发生群体性事件，确保社会稳定。*ST国华基本情况如下：\n\n深圳国华网安科技股份有限公司（证券代码：000004，证券简称：*ST国华）成立于2011年4月，注册地址为深圳市福田区，注册资本为1.32亿元，于2016年6月在深交所主板上市。公司控股股东为深圳中农大科技投资有限公司，实际控制人为李映彤。公司主要风险为经营效益不佳，2024年公司营业收入约0.98亿元，亏损1.24亿元，被深交所实施财务类退市风险警示（*ST）；公司2025年度经审计的扣非后净利润为-1622.39万元，扣除后的营业收入为1.64 亿元，财务会计报告被出具保留意见的审计报告，财务报告内部控制被出具否定意见的审计报告，公司触及深交所《股票上市规则（2026年修订）》第 9.3.12 条第一项、第三项、第五项规定的股票终止上市情形，深交所拟决定终止*ST国华股票上市交易。\n\n此函。\n\n(此页无正文)\n\n市委金融办\n\n2026年5月7日\n\n（联系人：肖遥、李华峰，电话：18811010776、13611002671）",
+    "primary_text_sha256": "efa9ea420def6b955059f49b64f2f0c8d0a46487f9cc1cd8d3f94dc37a3e889f",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 0,
+      "section_count": 0,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": []
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市委金融办关于商请做好深圳国华网安科技股份有限公司退市维稳工作的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

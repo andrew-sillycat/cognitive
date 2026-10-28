@@ -1,0 +1,342 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "685328b15993026af19efe46fb7736e76085f305980e40ce1b819852e0644dca",
+    "extraction_context_fingerprint": "b9da1a832d2d4a5c1b7c7787d4ad191ccd42b9b753ebaad548483c7a9a986e0d",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "fa4a904c13a5ec53dddd586707b3daa772536c08e90b2bc155328a57b015ac38"
+  },
+  "packet_digest": "a4a21b1fa4c9ac6f93734220c60a80644cb1cd9a80fc139a231a8f12da095457",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a4a304976-013f-484a-bb07-829ab90ea949a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "现征求贵单位意见及建议，请于2026年5月18日（周一）\n前书面反馈，无意见也请书面反馈（可通过粤政易先行反馈）。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见及建议",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "书面反馈",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "贵单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:279-307",
+                "quote": "现征求贵单位意见及建议，请于2026年5月18日（周一）",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "书面反馈",
+          "意见及建议"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:279-307",
+            "quote": "现征求贵单位意见及建议，请于2026年5月18日（周一）",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:308-336",
+            "quote": "前书面反馈，无意见也请书面反馈（可通过粤政易先行反馈）。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-61",
+        "quote": "## 文件：市海洋发展局关于征求《深圳市海洋科技创新行动计划（2026-2030年）（征求意见稿）》意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:155-180",
+        "quote": "为切实践行习近平总书记关于海洋强国建设的系列重要论",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:181-211",
+        "quote": "述精神，全面落实省委“1310”具体部署和全省海洋经济工作会",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:212-240",
+        "quote": "议要求，加快推动我市海洋科技高水平自立自强，我局牵头编制",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:241-273",
+        "quote": "了《深圳市海洋科技创新行动计划（2026-2030年）（征求意见",
+        "source_ref": "seg-012"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:279-307",
+            "quote": "现征求贵单位意见及建议，请于2026年5月18日（周一）",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:308-336",
+            "quote": "前书面反馈，无意见也请书面反馈（可通过粤政易先行反馈）。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "意见及建议",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "书面反馈",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "书面反馈",
+          "意见及建议"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:279-307",
+            "quote": "现征求贵单位意见及建议，请于2026年5月18日（周一）",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:308-336",
+            "quote": "前书面反馈，无意见也请书面反馈（可通过粤政易先行反馈）。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actors": [
+          {
+            "text": "贵单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:279-307",
+                "quote": "现征求贵单位意见及建议，请于2026年5月18日（周一）",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "书面反馈|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

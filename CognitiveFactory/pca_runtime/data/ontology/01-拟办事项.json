@@ -1,0 +1,478 @@
+{
+  "schema_version": "futian-item-ontology/1.0",
+  "revision": "2026-08-05.1",
+  "status": "authoritative_projection",
+  "purpose": "WorkItem、事实字段和行动声明的结构语义",
+  "事实抽取字典": {
+    "schema_version": "futian-routing-fact-extraction-dictionary/1.0",
+    "revision": "2026-08-04.1",
+    "status": "authoritative_projection",
+    "purpose": "定义每个 WorkItem 必须抽取的事实；只抽取、不产生主办协办结论。",
+    "source": [
+      "runtime/data/ontology/01-拟办事项.json"
+    ],
+    "version": "runtime/1.0",
+    "extraction_policy": {
+      "unit_of_analysis": "ResponsibilityMatter/WorkItem",
+      "split_before_extract": false,
+      "compilation_order": "先识别当前办理请求和核心结果，再聚合原子事实；动作和对象数量本身不是拆项依据。",
+      "preserve_source_verbatim": true,
+      "unknown_value": "unknown",
+      "decision_boundary": "事实抽取不产生主办、协办结论。"
+    },
+    "facts": [
+      {
+        "fact_id": "FACT-CURRENT-TASK",
+        "fact_name": "当前任务性质",
+        "definition": "该分句是在提出当前办理要求，还是背景、历史、愿景或仅供知悉内容。",
+        "value_type": "single_enum",
+        "allowed_values_or_extraction_requirements": [
+          "current_required",
+          "current_conditional",
+          "informational",
+          "historical",
+          "aspirational",
+          "unknown"
+        ],
+        "required": true,
+        "source_evidence_requirement": "必须引用能够判断当前性和语气的完整原文分句。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6",
+          "runtime/data/knowledge/07-系统路由约束.json#evidence_language_gates"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-INTENT",
+        "fact_name": "办理意图",
+        "definition": "当前 WorkItem 要完成的办理目的，例如阅知、征求意见、部署落实、报送材料、审核审批、协调处置或答复诉求。办理意图是抽取契约字段，不是主办或协办结论。",
+        "value_type": "single_concept",
+        "allowed_values_or_extraction_requirements": "必须归一到 intent:* 概念；无法可靠归一时保留原文意图并标记 unknown，不得从部门名称或主题词反推角色。",
+        "required": true,
+        "source_evidence_requirement": "必须引用标题、来文请求、办理要求或责任分句中表达办理目的的原文；仅有背景主题时不得臆造意图。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#事项定义",
+          "runtime/data/knowledge/03-概念词表.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-ACTION",
+        "fact_name": "事项动作",
+        "definition": "当前要求责任主体实施的原子动作，不得只抽主题名词；没有明确责任动作时允许为空。",
+        "value_type": "multi_text_with_concept_id",
+        "allowed_values_or_extraction_requirements": "保留原文动作并尽可能归一到 intent_action_registry 的 L2 action_id；未知动作不得自造编码。",
+        "required": false,
+        "required_when": [
+          "当前任务性质为 current_required 或 current_conditional，且原文存在明确责任谓词或动宾责任表达"
+        ],
+        "conditional_requirement": {
+          "current_task_values": [
+            "current_required",
+            "current_conditional",
+            "当前有效"
+          ],
+          "action_signal_source": "当前 WorkItem obligation_text 命中的 action 概念词面",
+          "missing_with_signal": "error",
+          "missing_without_signal": "allowed"
+        },
+        "empty_value_policy": "原文没有明确责任动作时允许空数组；不得用推进、落实、开展、做好等泛词补位，不得为满足契约虚构动作。",
+        "source_evidence_requirement": "每个动作必须绑定同一分句中的原文动词或动宾短语；动作缺失时必须保留缺失状态和原文证据。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6",
+          "runtime/data/knowledge/03-概念词表.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-BUSINESS-OBJECT",
+        "fact_name": "事项对象",
+        "definition": "动作直接作用的业务对象、事项、设施、材料或人群。",
+        "value_type": "multi_text",
+        "allowed_values_or_extraction_requirements": "抽取动作的直接宾语；不得用全文主题替代局部对象。",
+        "required": true,
+        "source_evidence_requirement": "必须引用对象与动作同时出现的原文片段。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-OBJECT-CLASS",
+        "fact_name": "对象类别",
+        "definition": "事项对象在拟办决策中的行政或业务类别。",
+        "value_type": "multi_enum",
+        "allowed_values_or_extraction_requirements": [
+          "公共设施",
+          "建筑物",
+          "城市空间",
+          "基础设施",
+          "项目",
+          "资金",
+          "数据材料",
+          "政策文件",
+          "企业",
+          "学校",
+          "场所",
+          "人员",
+          "生态资源",
+          "其他",
+          "unknown"
+        ],
+        "required": false,
+        "source_evidence_requirement": "必须保留支持分类的对象原文；分类为模型判断时标记 inferred_from_object，不得伪装成原文。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#4",
+          "runtime/data/knowledge/03-概念词表.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-REQUESTED-CHANGE",
+        "fact_name": "要求发生的变化",
+        "definition": "事项要求对象在规模、功能、状态、合规性或信息完整性上发生什么变化。",
+        "value_type": "open_change_fact",
+        "output_shape": {
+          "text": "原文变化表达",
+          "target": "发生变化的对象|null",
+          "change_type": "新增|扩展|改造|修复|治理|维持|终止|其他|null",
+          "change_dimensions": [
+            "规模|功能|用途|状态|质量|合规性|信息完整性|其他"
+          ],
+          "normalization_status": "matched|unmapped"
+        },
+        "normalization": {
+          "变化类型": [
+            "新增",
+            "扩展",
+            "改造",
+            "修复",
+            "治理",
+            "维持",
+            "终止",
+            "其他"
+          ],
+          "变化维度": [
+            "规模",
+            "功能",
+            "用途",
+            "状态",
+            "质量",
+            "合规性",
+            "信息完整性",
+            "其他"
+          ]
+        },
+        "extraction_policy": "先开放抽取 text 并保留原文，再可选归一。枚举外原词仍必须保留；无法可靠归一时 change_type 留空、normalization_status 填 unmapped，不得硬套相近类型。「形成材料」属于 deliverables，不属于对象变化。",
+        "required": false,
+        "source_evidence_requirement": "text 必须保留变化表达及其修饰对象的逐字原文；target 不得超出该原文。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#3-6"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-DELIVERABLE",
+        "fact_name": "预期交付物",
+        "definition": "当前 WorkItem 必须形成、提交、审核或发布的结果。",
+        "value_type": "multi_text_with_artifact_type",
+        "allowed_values_or_extraction_requirements": "抽取报告、意见、表格、方案、清单、批复、项目材料等结果，并尽可能归一到 artifact_types。",
+        "required": false,
+        "source_evidence_requirement": "必须引用交付物及其形成或提交动作的同一局部原文。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6",
+          "runtime/data/ontology/01-拟办事项.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-MODALITY",
+        "fact_name": "强制程度",
+        "definition": "当前动作是必须、条件性还是仅建议或知悉。",
+        "value_type": "single_enum",
+        "allowed_values_or_extraction_requirements": [
+          "required",
+          "conditional",
+          "informational",
+          "aspirational",
+          "unknown"
+        ],
+        "required": true,
+        "source_evidence_requirement": "引用请、应、须、建议、可等语气词与动作所在分句。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6",
+          "runtime/data/knowledge/07-系统路由约束.json#evidence_language_gates"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-PROCESS-STAGE",
+        "fact_name": "办理程序阶段",
+        "definition": "当前任务处于谋划、申报、审批、实施、验收、运营、整改、报送或答复等哪个阶段。",
+        "value_type": "multi_enum",
+        "allowed_values_or_extraction_requirements": [
+          "谋划",
+          "申报",
+          "立项审批",
+          "投资计划",
+          "实施",
+          "监督检查",
+          "验收",
+          "运营养护",
+          "整改",
+          "材料汇总",
+          "正式报送",
+          "正式答复",
+          "unknown"
+        ],
+        "required": false,
+        "source_evidence_requirement": "引用能确定程序阶段的动作、文件名或程序名。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#3-8",
+          "runtime/data/knowledge/07-系统路由约束.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-PROCEDURE-SIGNAL",
+        "fact_name": "程序性证据",
+        "definition": "原文是否明确出现申报、立项、审批、核准、备案、投资计划、资金申请、报批、验收等程序任务。",
+        "value_type": "multi_text",
+        "allowed_values_or_extraction_requirements": "只抽取原文明示的程序名称和动作；没有时输出空数组，不得由建设词补造。",
+        "required": false,
+        "source_evidence_requirement": "每项程序必须引用原文中的程序词和当前动作。",
+        "source": [
+          "runtime/data/knowledge/06-业务路由规则.json#CJ-47",
+          "runtime/data/knowledge/04-职责知识.json#深圳市福田区发展和改革局/投资和重大项目科"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-FUNDING-INVESTMENT",
+        "fact_name": "资金与投资属性",
+        "definition": "原文是否明确政府投资、社会投资、财政资金、专项债、预算或资金申请属性。",
+        "value_type": "multi_enum_with_surface",
+        "allowed_values_or_extraction_requirements": [
+          "政府投资",
+          "社会投资",
+          "财政资金",
+          "专项债",
+          "预算资金",
+          "资金申请",
+          "未说明",
+          "unknown"
+        ],
+        "required": false,
+        "source_evidence_requirement": "必须引用原文资金或投资属性；不得仅按对象类型推断政府投资。",
+        "source": [
+          "runtime/data/knowledge/06-业务路由规则.json#government_investment_and_finance"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-ACTOR-RELATION",
+        "fact_name": "主体责任关系",
+        "definition": "原文明示的牵头、负责、会同、配合、提供、审核、属地实施、收件或仅被提及关系。",
+        "value_type": "multi_enum_with_actor",
+        "allowed_values_or_extraction_requirements": [
+          "lead_signal",
+          "co_execute_signal",
+          "provide_input_signal",
+          "review_signal",
+          "territory_signal",
+          "recipient_only",
+          "mentioned_only",
+          "unknown"
+        ],
+        "required": false,
+        "source_evidence_requirement": "主体、关系词和动作必须来自同一责任分句。多个主体在同一现时义务中被要求履行法定职责、按职责分工或分别负责时，关系归一为 joint；抬头、主送、抄送和背景名单仍为 identity_only。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#8",
+          "runtime/data/knowledge/01-组织实体.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-JURISDICTION",
+        "fact_name": "办理辖域",
+        "definition": "当前任务适用的行政范围、属地或组织范围。",
+        "value_type": "multi_text",
+        "allowed_values_or_extraction_requirements": "抽取福田区、具体街道、全市、各区、市级成员单位等范围。",
+        "required": true,
+        "source_evidence_requirement": "引用范围词、属地对象或接收角色所在原文。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6",
+          "runtime/data/knowledge/01-组织实体.json"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-DEADLINE",
+        "fact_name": "时限",
+        "definition": "当前 WorkItem 的内部反馈、办理或对外报送时限。",
+        "value_type": "multi_time_with_handoff",
+        "allowed_values_or_extraction_requirements": "逐个抽取时间并绑定主体、动作、接收方和渠道；不同交付节点不得合并。",
+        "required": false,
+        "source_evidence_requirement": "引用完整时限短语及其局部办理动作。",
+        "source": [
+          "runtime/data/knowledge/07-系统路由约束.json#deadline.bind_to_local_handoff"
+        ],
+        "version": "runtime/1.0"
+      },
+      {
+        "fact_id": "FACT-SOURCE-EVIDENCE",
+        "fact_name": "原文证据定位",
+        "definition": "支撑本 WorkItem 及其各事实的文件、页码、段落、表格行或字符范围。",
+        "value_type": "evidence_ref_array",
+        "allowed_values_or_extraction_requirements": "至少包含 source_file、quote；可用时增加 page、paragraph、sheet、row 或 char_range。",
+        "required": true,
+        "source_evidence_requirement": "证据 quote 必须逐字来自可见输入，不得改写。",
+        "source": [
+          "runtime/data/ontology/01-拟办事项.json#6-10"
+        ],
+        "version": "runtime/1.0"
+      }
+    ],
+    "source_revision": "2026-08-03.1",
+    "projection": "runtime/1.0",
+    "事项定义": {
+      "schema_version": "futian-work-item-definition/1.0",
+      "revision": "2026-08-05.1",
+      "purpose": "定义拟办责任事实的最小分析单元。WorkItem 只承载可独立分办的责任事实，不直接产生主办或协办。",
+      "版本": "2026-08-05.1",
+      "来源": "runtime/data/ontology/01-拟办事项.json",
+      "字段中文语义": {
+        "obligation_text": "责任事项",
+        "intent": "办理意图",
+        "actions": "办理动作",
+        "objects": "事项对象",
+        "scopes": "业务范围",
+        "requested_change": "要求变化",
+        "deliverables": "交付成果",
+        "actors": "原文主体",
+        "jurisdiction": "责任辖域",
+        "constraints": "约束条件",
+        "deadline": "办理时限",
+        "applicability_status": "当前适用性",
+        "evidence_refs": "原文证据"
+      },
+      "核心字段": [
+        "obligation_text",
+        "intent",
+        "actions",
+        "objects",
+        "scopes",
+        "deliverables",
+        "actors",
+        "jurisdiction",
+        "constraints",
+        "deadline",
+        "applicability_status",
+        "evidence_refs"
+      ],
+      "条件字段": [
+        "requested_change",
+        "purpose",
+        "modality",
+        "process_stage"
+      ],
+      "运行时派生字段": [
+        "document_scope",
+        "responsibility_topic_refs",
+        "inherited_scope",
+        "local_scope",
+        "matched_concepts"
+      ],
+      "合并字段": {
+        "object_class": "合并进 objects[].type",
+        "procedure_signals": "合并进 constraints",
+        "funding_investment": "合并进 objects[].type 或 constraints，只有原文明确时记录",
+        "deadline_hints": "统一为 deadline"
+      },
+      "不变式": [
+        "一个 WorkItem 必须对应一项可独立分办的办理义务",
+        "背景、目的、结果愿景和全文统一时限不得单独拆成 WorkItem",
+        "obligation_text 与 evidence_refs.quote 必须逐字来自原文",
+        "WorkItem 是证据粒度，不是最终主办或协办结论"
+      ]
+    },
+    "文档骨架与责任主题": {
+      "DocumentSkeleton": {
+        "中文名称": "文档骨架",
+        "字段": ["document_type", "processing_mode", "core_request", "evidence"],
+        "定义": "保留整份来文的文种、办理模式、核心诉求和来源证据，不产生责任单位结论。"
+      },
+      "ResponsibilityTopic": {
+        "中文名称": "责任主题",
+        "字段": ["topic_id", "text", "source", "evidence"],
+        "定义": "表示多个局部责任事实共享的业务主旨。WorkItem只保存引用，不把文档主题复制成局部事项对象。",
+        "运行时用途": "仅当职责单元显式声明适用主题且同一职责同时命中当前动作时，作为主办资格闭合证据。",
+        "禁止": [
+          "责任主题不得替代WorkItem的事项对象",
+          "责任主题不得单独产生候选角色",
+          "不得从评测答案或候选单位反推责任主题"
+        ]
+      }
+    }
+  },
+  "事项定义": {
+    "schema_version": "futian-work-item-definition/1.0",
+    "revision": "2026-08-05.1",
+    "purpose": "定义拟办责任事实的最小分析单元。WorkItem 只承载可独立分办的责任事实，不直接产生主办或协办。",
+    "版本": "2026-08-05.1",
+    "来源": "runtime/data/ontology/01-拟办事项.json",
+    "字段中文语义": {
+      "obligation_text": "责任事项",
+      "intent": "办理意图",
+      "actions": "办理动作",
+      "objects": "事项对象",
+      "scopes": "业务范围",
+      "requested_change": "要求变化",
+      "deliverables": "交付成果",
+      "actors": "原文主体",
+      "jurisdiction": "责任辖域",
+      "constraints": "约束条件",
+      "deadline": "办理时限",
+      "applicability_status": "当前适用性",
+      "evidence_refs": "原文证据"
+    },
+    "核心字段": [
+      "obligation_text",
+      "intent",
+      "actions",
+      "objects",
+      "scopes",
+      "deliverables",
+      "actors",
+      "jurisdiction",
+      "constraints",
+      "deadline",
+      "applicability_status",
+      "evidence_refs"
+    ],
+    "条件字段": [
+      "requested_change",
+      "purpose",
+      "modality",
+      "process_stage"
+    ],
+    "运行时派生字段": [
+      "document_scope",
+      "inherited_scope",
+      "local_scope",
+      "matched_concepts"
+    ],
+    "合并字段": {
+      "object_class": "合并进 objects[].type",
+      "procedure_signals": "合并进 constraints",
+      "funding_investment": "合并进 objects[].type 或 constraints，只有原文明确时记录",
+      "deadline_hints": "统一为 deadline"
+    },
+    "不变式": [
+      "一个 WorkItem 必须对应一项可独立分办的办理义务",
+      "背景、目的、结果愿景和全文统一时限不得单独拆成 WorkItem",
+      "obligation_text 与 evidence_refs.quote 必须逐字来自原文",
+      "WorkItem 是证据粒度，不是最终主办或协办结论"
+    ]
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "9cd416430f975644239dfd741d1bbf5818f8fef41dcab796fc2df033a75fdbcb",
+    "extraction_context_fingerprint": "9158cf94af1523eb19524619e2ab0b3763f60e65b0d4c8dcfa1c42bfc70c1466",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "0821cf510d0a6fb778e464fea374580e42930536da6b29b31ccd611ecc261140"
+  },
+  "packet_digest": "c12325d700a6b6ccdbc970afade2a813a0d34ab89b055b80072c7f9f78e5978f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "一、高度重视当前台风防御工作。各地各部门要深入学习贯\n彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民\n## 第 2 页\n至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹\n思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保”\n的三防责任，各司其职、各负其责，加强风险研判，针对性落实\n防风各项措施，全力保障人民群众生命财产安全。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防风各项措施",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "台风防御工作",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "全力保障人民群众生命财产安全",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:292-318",
+                "quote": "一、高度重视当前台风防御工作。各地各部门要深入学习贯",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:292-318",
+            "quote": "一、高度重视当前台风防御工作。各地各部门要深入学习贯",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:319-347",
+            "quote": "彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:353-361",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:363-391",
+            "quote": "至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:392-420",
+            "quote": "思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保”",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:421-449",
+            "quote": "的三防责任，各司其职、各负其责，加强风险研判，针对性落实",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:450-472",
+            "quote": "防风各项措施，全力保障人民群众生命财产安全。",
+            "source_ref": "seg-020"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二、强化监测预报预警。气象、海洋等预测预报单位要跟踪\n台风最新动态，实时监测风情、雨情、潮情变化，加强滚动会商\n研判，及时发布预警信息。有关地区和部门要严格落实临灾预警\n“叫应”及跟踪反馈机制，督促基层及时落实防御措施，并广泛\n发布台风预警和防御提醒，引导群众主动防灾避险。各级防指要\n加强综合会商和检查调度，及时果断启动应急响应。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "跟踪",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "监测",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "发布",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "台风最新动态",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "风情、雨情、潮情变化",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "预警信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "监测预报预警",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "气象、海洋等预测预报单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:473-499",
+                "quote": "二、强化监测预报预警。气象、海洋等预测预报单位要跟踪",
+                "source_ref": "seg-021"
+              }
+            ]
+          },
+          {
+            "text": "有关地区和部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:529-557",
+                "quote": "研判，及时发布预警信息。有关地区和部门要严格落实临灾预警",
+                "source_ref": "seg-023"
+              }
+            ]
+          },
+          {
+            "text": "各级防指",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:587-615",
+                "quote": "发布台风预警和防御提醒，引导群众主动防灾避险。各级防指要",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:473-499",
+            "quote": "二、强化监测预报预警。气象、海洋等预测预报单位要跟踪",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:500-528",
+            "quote": "台风最新动态，实时监测风情、雨情、潮情变化，加强滚动会商",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:529-557",
+            "quote": "研判，及时发布预警信息。有关地区和部门要严格落实临灾预警",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:558-586",
+            "quote": "“叫应”及跟踪反馈机制，督促基层及时落实防御措施，并广泛",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:587-615",
+            "quote": "发布台风预警和防御提醒，引导群众主动防灾避险。各级防指要",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:616-639",
+            "quote": "加强综合会商和检查调度，及时果断启动应急响应。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "三、有序组织海上防风避险。农业农村、海洋综合执法、海\n事等部门和各沿海地市要加强风险研判，实时掌握海上各类船只\n动态，提前组织渔船、商船及时避开可能受影响海域，强化无动\n力船舶、危化品船、挖沙船、运沙船、客滚船等重点船舶的安全\n管理。经综合会商决定，深圳（含）以东海域于7月9日18时\n前落实防台风“六个百分百”措施，所有海上作业渔船全部回港\n避风，所有渔排养殖和海洋牧场人员全部上岸避险，海上风电施\n工平台人员全部撤离，海钓船、潜水等休闲船艇和乡镇船艇等禁\n止出海；滨海景区、跨海航线根据情况适时关停。深圳以西海城\n密切关注台风路径变化和台风外围风力影响，严格落实海上安全\n生产各项措施，无法确保安全的坚決提前撤离。在浙江、福建附\n近海域作业渔船就近进港避风，按照当地防风指令落实防风措",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "掌握",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "海上各类船只动态",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "防台风“六个百分百”措施",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "海上安全",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "海上防风避险",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "农业农村、海洋综合执法、海事等部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:640-666",
+                "quote": "三、有序组织海上防风避险。农业农村、海洋综合执法、海",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "各沿海地市",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:667-695",
+                "quote": "事等部门和各沿海地市要加强风险研判，实时掌握海上各类船只",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "沿海地市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "7月9日18时前",
+            "subject": "深圳（含）以东海域",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:640-666",
+            "quote": "三、有序组织海上防风避险。农业农村、海洋综合执法、海",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:667-695",
+            "quote": "事等部门和各沿海地市要加强风险研判，实时掌握海上各类船只",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:696-724",
+            "quote": "动态，提前组织渔船、商船及时避开可能受影响海域，强化无动",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:725-753",
+            "quote": "力船舶、危化品船、挖沙船、运沙船、客滚船等重点船舶的安全",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:754-782",
+            "quote": "管理。经综合会商决定，深圳（含）以东海域于7月9日18时",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:783-811",
+            "quote": "前落实防台风“六个百分百”措施，所有海上作业渔船全部回港",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:812-840",
+            "quote": "避风，所有渔排养殖和海洋牧场人员全部上岸避险，海上风电施",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:841-869",
+            "quote": "工平台人员全部撤离，海钓船、潜水等休闲船艇和乡镇船艇等禁",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:870-898",
+            "quote": "止出海；滨海景区、跨海航线根据情况适时关停。深圳以西海城",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:899-927",
+            "quote": "密切关注台风路径变化和台风外围风力影响，严格落实海上安全",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:928-956",
+            "quote": "生产各项措施，无法确保安全的坚決提前撤离。在浙江、福建附",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:957-984",
+            "quote": "近海域作业渔船就近进港避风，按照当地防风指令落实防风措",
+            "source_ref": "seg-038"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "四、做好陆上安全防范。各有关地区要强化以行业部门为主\n导的专业排查，紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、\n玻璃幕墙等防风隐患，以及中小河流洪水、山洪、地质灾害、城\n乡肉涝、雷暴大风等安全风险，严格落实各项防御措施，坚决、\n提前、果断、彻底转移危险区域人员。特别要紧盯假期旅游风险\n和人员密集场所安全风险，加强滨海旅游景区、山区旅游景区、\n漂流娱乐设施、非开放的自然保护区、林场、网红打卡点和工地、\n养老院、福利院、医院及医养结合机构等重点区域安全管控，针\n对孤寡老人、留守儿童、残疾人等特殊群体要落实“一对一”转\n移避险措施。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "排查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "转移",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防风隐患",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "安全风险",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "危险区域人员",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "陆上安全防范",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各有关地区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1003-1029",
+                "quote": "四、做好陆上安全防范。各有关地区要强化以行业部门为主",
+                "source_ref": "seg-040"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "有关地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1003-1029",
+            "quote": "四、做好陆上安全防范。各有关地区要强化以行业部门为主",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1030-1058",
+            "quote": "导的专业排查，紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1059-1087",
+            "quote": "玻璃幕墙等防风隐患，以及中小河流洪水、山洪、地质灾害、城",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1088-1116",
+            "quote": "乡肉涝、雷暴大风等安全风险，严格落实各项防御措施，坚决、",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1117-1145",
+            "quote": "提前、果断、彻底转移危险区域人员。特别要紧盯假期旅游风险",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:1146-1174",
+            "quote": "和人员密集场所安全风险，加强滨海旅游景区、山区旅游景区、",
+            "source_ref": "seg-045"
+          },
+          {
+            "locator": "正文:1175-1204",
+            "quote": "漂流娱乐设施、非开放的自然保护区、林场、网红打卡点和工地、",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1205-1233",
+            "quote": "养老院、福利院、医院及医养结合机构等重点区域安全管控，针",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1234-1262",
+            "quote": "对孤寡老人、留守儿童、残疾人等特殊群体要落实“一对一”转",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1263-1269",
+            "quote": "移避险措施。",
+            "source_ref": "seg-049"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "五、强化值班值守和应急处置。各地各部门要严格落实24\n小时值班和领导带班制度，按照有关规定及时掌握和报告灾情、\n险情信息，严禁迟报、瞒报、谎报、漏报。要提前向重点区域预\n置应急力量和装备，提前检查手摇报警器、乡村大喇叭、卫星电\n话、对讲机等设备，确保正常使用，充分做好应对突发事件的准\n备。要密切关注网络舆情，及时回应社会关切，强化防灾避险宣\n传和案例警示，营造全民防灾抗灾良好氛围。重要险情灾情要第\n一时间报告省三防办、省应急管理厅（省应急管理厅值班电话：\n020-83137111，传真：020-83137222）。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "掌握",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "报告",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "24小时值班和领导带班制度",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "灾情、险情信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "值班值守和应急处置",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1270-1296",
+                "quote": "五、强化值班值守和应急处置。各地各部门要严格落实24",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1270-1296",
+            "quote": "五、强化值班值守和应急处置。各地各部门要严格落实24",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1297-1325",
+            "quote": "小时值班和领导带班制度，按照有关规定及时掌握和报告灾情、",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1326-1354",
+            "quote": "险情信息，严禁迟报、瞒报、谎报、漏报。要提前向重点区域预",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1355-1383",
+            "quote": "置应急力量和装备，提前检查手摇报警器、乡村大喇叭、卫星电",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1384-1412",
+            "quote": "话、对讲机等设备，确保正常使用，充分做好应对突发事件的准",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1413-1441",
+            "quote": "备。要密切关注网络舆情，及时回应社会关切，强化防灾避险宣",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1442-1470",
+            "quote": "传和案例警示，营造全民防灾抗灾良好氛围。重要险情灾情要第",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1471-1499",
+            "quote": "一时间报告省三防办、省应急管理厅（省应急管理厅值班电话：",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1500-1530",
+            "quote": "020-83137111，传真：020-83137222）。",
+            "source_ref": "seg-058"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:10-28",
+        "quote": "广东省防汛防旱防风总指挥部办公室文件",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:29-41",
+        "quote": "粵防办〔2026〕24号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:42-60",
+        "quote": "广东省防汛防早防风总指挥部办公室关于",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:61-76",
+        "quote": "做好台风“巴威”防御工作的通知",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:77-105",
+        "quote": "各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:106-126",
+        "quote": "旱防风防冻联合指挥部，省防总各成员单位：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:127-153",
+        "quote": "据气象部门监测预报，今年第9号台风“巴威”正在逐渐趋",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:154-183",
+        "quote": "向台湾岛东北部沿海。受其环流影响，7月10日至11日，我省",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:184-213",
+        "quote": "粤东海面、南海东北部海面风力将逐渐增大至 7-9级阵风9一",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:214-244",
+        "quote": "11级，11日梅州及粤东市县阵风6—9级，伴雷雨天气。为认真",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:245-273",
+        "quote": "落实省委、省政府工作部署，全力确保人民群众生命财产安全，",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:274-291",
+        "quote": "现就做好当前台风防御工作通知如下：",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:353-361",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:993-1001",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:1531-1538",
+        "quote": "广东省防池衍旱",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1554-1562",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1564-1574",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1575-1591",
+        "quote": "广东省防汛防旱防风总指挥部办公室",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1592-1603",
+        "quote": "2026年7月8日印发",
+        "source_ref": "seg-063"
+      }
+    ],
+    "document_deadlines": [
+      "7月9日18时前"
+    ],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

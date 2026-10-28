@@ -1,0 +1,117 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a4d01367b-1ebd-431a-bde1-b984f12c9ac9a",
+  "source_fingerprint": "b7e9d449fc6af0549f5990af0b79858ebe4d7e89534b0fa449a93d3413fb2349",
+  "package_fingerprint": "8218f8bb0a7c4e05871fc0c3f9bc6e19d6b6d9b056d994749ab8d4730aac1a81",
+  "document": {
+    "title": "市政府七届208次常务会议纪要",
+    "sender": "市政府七届208次常务会议纪要",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "74e2ea7f7cb1231a0931cb5e5c56d55b2e8bc8a164a71155ba02cebb33285242",
+      "path": "验证数据集-300-md/a4d01367b-1ebd-431a-bde1-b984f12c9ac9a_市政府七届208次常务会议纪要/市政府七届208次常务会议纪要.docx.md",
+      "name": "市政府七届208次常务会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 8243,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "77cbf6cc8d92b7100efc8cd10cacf224298dacb60d4bed6a0c41d4b6bef5fae7",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5257,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市政府七届208次常务会议纪要.docx.md\n\n（七届208次）\n\n深圳市人民政府办公厅                 2026年5月4日\n\n2026年4月27日下午，市长覃伟中主持召开市政府七届208次常务会议，通报全市临时用地超期占用专项整治工作进展情况，研究部署下一步工作；审议市商务局《“深圳之约，畅享生活”促消费活动实施细则（送审稿）》。纪要如下：\n\n一、会议通报了全市临时用地超期占用专项整治工作进展情况，研究部署下一步工作\n\n会议指出，临时用地超期占用专项整治行动开展以来，各区各有关单位坚持“一案一策”建立任务台账，逐宗找准整改落实路径，有力有序推进临时用地超期占用处置工作，专项整治取得了阶段性成效。\n\n会议要求，市规划和自然资源局要会同各区各有关单位，持续推进临时用地超期占用专项整治行动，坚持依法依规、高效协作、分类施策、“一案一策”，压实整改主体责任，明确责任单位、处置路径、时间节点，推动临时用地超期占用逐宗解决、逐宗销号，确保按计划于2026年第三季度前完成剩余整改任务。要聚焦源头治理构建长效机制，用足用好我市进一步全面深化自然资源领域改革的政策支撑，加快推进《深圳市临时用地管理办法》修订，持续完善临时用地“一网统管”系统，进一步强化临时用地审批、使用、收回全链条管理，着力破除“零成本”“低成本”占用惯性，确保临时用地和临时建筑“管得住、收得回、用得好”，努力实现“宝地宝用”，持续提高城市发展“集约度”。\n\n二、会议审议并原则通过了《“深圳之约，畅享生活”促消费活动实施细则（送审稿）》\n\n会议指出，制定实施我市《“深圳之约，畅享生活”促消费活动实施细则》，是贯彻落实国家、省关于提振消费、扩大内需决策部署的具体举措，有利于进一步激发我市消费潜力和对外吸引力，更好发挥消费拉动经济增长的基础性作用。\n\n会议议定：\n\n（一）原则同意《“深圳之约，畅享生活”促消费活动实施细则（送审稿）》，请市商务局会同市交通运输局等有关单位，按照会议审议意见作进一步修改完善后，冠“经市政府同意”，按程序以部门名义印发实施，同步报告市委。\n\n主要修改意见包括但不限于：1．在“增加投放普通小汽车指标”中，将“增加投放普通小汽车增量指标3万个”修改为“增加投放个人普通小汽车增量指标1.5万个”。2．在“五、工作要求”中，研究优化“与各区使用本级财政资金开展的其他补贴政策做好衔接”的相关内容。\n\n（二）同意活动总资金规模不超过30亿元（含省配套及市、区财政资金），新增市级财政资金从市本级财政预留资金中统筹解决，请市商务局、市财政局按照会议审议意见，按程序组织实施。\n\n（三）市商务局要会同市工业和信息化局、市文化广电旅游体育局、市交通运输局、市市场监管局、市政府新闻办、市财政局和各区各有关单位，认真做好以下工作：\n\n一是依法依规、扎实有序实施好“深圳之约，畅享生活”促消费活动，抓住用好APEC在深举办重大机遇，坚持惠民生与促消费相结合，把握活动实施重点，加强与各项提振消费政策的衔接联动，科学确定相关品类补贴比例和额度，持续扩大优质商品和服务供给，加强国际化消费环境建设，进一步提高居民消费率、繁荣消费市场。\n\n二是加强政策宣传解读和活动推广，抢抓五一、暑假、中秋等消费旺季节点，结合热门新品发布、赛事展会论坛、重点商业项目投用等契机，精心组织策划“季季有特色、全年不停歇”的一系列消费活动，开展消费新业态新模式新场景试点，持续推进批发零售和住宿餐饮业扩容提质行动，切实把“人流增量”转化为“消费增量”。\n\n三是坚持精打细算、科学测算、总量控制、均衡配置，科学制定补贴资金使用和兑付计划，加强全过程监管，强化绩效考核评估，动态优化调整政策举措，适时开展专项审计，切实避免资金“敞口”、虚假交易、骗补套补等情况，更好提升财政资金使用效益。\n\n会议要求，市文化广电旅游体育局、市商务局要会同市国资委和各区各有关单位，更好发挥重大文体设施对消费的带动作用，加快建成开放深圳自然博物馆、前海博物馆、深圳国际美术馆等，持续提升深圳科学技术馆、深圳湾文化广场等重点文化设施的运营管理水平和展陈展演供给品质，加强市体育中心、宝安体育中心、前海冰雪世界等重点体育设施与周边商业设施的统筹联动、资源整合，持续完善场馆及周边文体商业配套服务体系，打造更多商旅文体融合的新型消费空间，有效增强引流聚客与消费转化能力。市商务局要会同市财政局、市口岸办、深圳市税务局、深圳海关等单位，加强向上级有关单位沟通汇报，争取更多政策支持，拓展支付渠道，进一步优化购物、退税等综合体验，持续提升市内免税店运营效益，推动免税商品零售业务健康有序发展。\n\n主持：覃伟中。\n\n出席：陈清、张华、代金涛、罗晃浩、卢文鹏。\n\n列席：市政府副秘书长罗育德、吴晶、吴筠、吴坤生、朱武，市纪委监委机关黄泽琳，市委组织部邓晓俊，市委改革办孙华明，市委编办向晖，市直机关工委胡芸，市政府办公厅邓凌、许伟明、刘国海，市发展改革委郭子平，市司法局蒋小文，市财政局赵忠良，市审计局赖武，市政府研究室韩荡，市政府新闻办苏荣才。\n\n议题一：市教育局袁磊，市公安局官尔杰，市规划和自然资源局徐松明，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市水务局沈凌云，市文化广电旅游体育局李强强，市卫生健康委吴红艳，市应急管理局郑雪峰，市国资委杨军，市政务和数据局胡锴，市城管和综合执法局张国宏，市乡村振兴和协作交流局顾东忠，市建筑工务署李卓，市公安局交通管理局王亚飞，市文联刘文斌，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府谷更军，龙华区政府徐志斌，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局梁珂，深圳市消防救援局窦礼念，深圳供电局周骏，地铁集团黄力平，环水集团龚利民，巴士集团顾楠洲，安居集团赵宏伟，特区建工集团郑晓生，东部公交公司陈炜，深高速公司徐恩利。\n\n议题二：市委网信办张忠亮，市委金融办时卫干，市科技创新局张林，市工业和信息化局（市新能源汽车产业办、市人工智能产业办）黄强、唐上兴、苏方盛，市公安局官尔杰，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市商务局张非梦，市文化广电旅游体育局李强强，市市场监管局蔡英权，市政务和数据局胡锴，市统计局郭驰，市口岸办刘卫翔，市外办钟嘉俊，市港澳办姜力琨，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府谷更军，龙华区政府徐志斌，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局梁珂，深圳市税务局薛海波，深业集团王昱文。\n\n分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，\n\n市委办公厅，各有关单位。\n\n深圳市人民政府办公厅                     2026年5月6日印发",
+    "primary_text_sha256": "d0119669d5b3b3a7cf7fba753abcf0ad3719e68a88d7ce9487c8e3c63dc7953d",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:77cbf6cc8d92b7100efc8cd10cacf224298dacb60d4bed6a0c41d4b6bef5fae7",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b60aeb030b9e54d85cd7",
+      "case_id": "a4d01367b-1ebd-431a-bde1-b984f12c9ac9a",
+      "role": "lead",
+      "unit": "规自局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:77cbf6cc8d92b7100efc8cd10cacf224298dacb60d4bed6a0c41d4b6bef5fae7",
+      "quote": "袁英2026-05-11请规自局牵头务必落实9月底前完成临时用地整改任务冯瑞2026-05-11",
+      "locator": "chars:1740-1788",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a1526dc586245f21e3f9",
+      "case_id": "a4d01367b-1ebd-431a-bde1-b984f12c9ac9a",
+      "role": "co",
+      "unit": "区委宣传部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:77cbf6cc8d92b7100efc8cd10cacf224298dacb60d4bed6a0c41d4b6bef5fae7",
+      "quote": "周江涛2026-05-09请汉伟同志阅处，吃透政策，发挥好协会作用，广泛发动、组织好各商圈、4S店、各大巿场等用好政策，会同区委宣传部、融媒中心做好宣传，全力推动消费工作",
+      "locator": "chars:1654-1739",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f82053ac9946ed24670e",
+      "case_id": "a4d01367b-1ebd-431a-bde1-b984f12c9ac9a",
+      "role": "co",
+      "unit": "融媒中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:77cbf6cc8d92b7100efc8cd10cacf224298dacb60d4bed6a0c41d4b6bef5fae7",
+      "quote": "周江涛2026-05-09请汉伟同志阅处，吃透政策，发挥好协会作用，广泛发动、组织好各商圈、4S店、各大巿场等用好政策，会同区委宣传部、融媒中心做好宣传，全力推动消费工作",
+      "locator": "chars:1654-1739",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

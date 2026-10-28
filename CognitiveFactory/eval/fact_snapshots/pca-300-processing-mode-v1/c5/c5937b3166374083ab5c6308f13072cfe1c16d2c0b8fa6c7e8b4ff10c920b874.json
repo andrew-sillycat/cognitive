@@ -1,0 +1,733 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "65597ebeea50b4c7aff065e4e63bc8c2778560870b70ad21cc3a736bea48dc51",
+    "extraction_context_fingerprint": "70ea9b256775c28a2e221f769a374b3a46827f592d12d23cbd9705c68aaa4af2",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "c5937b3166374083ab5c6308f13072cfe1c16d2c0b8fa6c7e8b4ff10c920b874"
+  },
+  "packet_digest": "3488c294d1cfe26f71105e712d2b2c59d28c1a10027b4827791849e6771023b4",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a55ec6cb1-bc7d-44d2-abcf-b1b67d346b5aa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "（一）请各单位于5月20日（星期三）18:00前,将《活动\n征集表》、具体活动方案电子版及盖章扫描件一并发送至活动指",
+        "intent": [
+          {
+            "text": "报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《活动征集表》、具体活动方案电子版及盖章扫描件",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "《活动征集表》、具体活动方案电子版及盖章扫描件",
+            "artifact_type": "申报材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:989-1018",
+                "quote": "（一）请各单位于5月20日（星期三）18:00前,将《活动",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:989-1018",
+            "quote": "（一）请各单位于5月20日（星期三）18:00前,将《活动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1019-1047",
+            "quote": "征集表》、具体活动方案电子版及盖章扫描件一并发送至活动指",
+            "source_ref": "seg-047"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专\n项资金（渔业类）扶持操作规程》相关规定的，可依据相关文件\n要求向市海洋发展局申请扶持项目备案。",
+        "intent": [
+          {
+            "text": "申请",
+            "concept_id": "intent:L1-05"
+          }
+        ],
+        "actions": [
+          {
+            "text": "申请",
+            "concept_id": "action:E12"
+          }
+        ],
+        "objects": [
+          {
+            "text": "扶持项目备案",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "conditional",
+        "process_stage": [
+          "申报"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1117-1143",
+                "quote": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1117-1143",
+            "quote": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1144-1172",
+            "quote": "项资金（渔业类）扶持操作规程》相关规定的，可依据相关文件",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1173-1191",
+            "quote": "要求向市海洋发展局申请扶持项目备案。",
+            "source_ref": "seg-052"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-46",
+        "quote": "## 文件：市海洋发展局+市商务局关于征集2026深圳国际渔业周活动项目的通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:90-110",
+        "quote": "市海洋发展局市商务局关于征集2026深圳",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:111-123",
+        "quote": "国际渔业周活动项目的通知",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:124-130",
+        "quote": "各有关单位：",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:131-158",
+        "quote": "为贯彻国家关于建设海洋强国、农业强国和践行“大食物观”",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:159-187",
+        "quote": "的战略部署，助力我市建设全球海洋中心城市、创新型现代渔业",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:188-218",
+        "quote": "之都和国际消费中心城市，我市拟举办2026深圳国际渔业周（以",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:219-249",
+        "quote": "下简称“渔业周”）活动。“渔业周”活动将与2026深圳国际渔",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:250-278",
+        "quote": "业博览会同步开展，构建“展周联动、相互促进”发展格局，着",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:279-307",
+        "quote": "力激发城市渔业消费活力，宣介本土特色水产品牌，弘扬传统渔",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:308-336",
+        "quote": "业文化。为进一步加强市区联动、政企联动，市海洋发展局、市",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:348-376",
+        "quote": "商务局现面向全市征集“渔业周”活动项目，形成重点活动目录",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:377-396",
+        "quote": "并进行宣传推广，现将有关事项通知如下：",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:397-403",
+        "quote": "一、活动时间",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:404-427",
+        "quote": "2026年6月28日（周日）-7月4日（周六）",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:428-434",
+        "quote": "二、活动主题",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:435-461",
+        "quote": "以“鲜聚深圳，渔乐共享”为主题，聚焦渔业与消费促进，",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:462-491",
+        "quote": "融合人文、科普、休闲、娱乐、美食、运动等元素，策划开展“渔",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:492-500",
+        "quote": "业周”系列活动。",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:501-507",
+        "quote": "三、征集范围",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:508-534",
+        "quote": "为充分释放“渔业周”活动的多元价值与城市影响力，本次",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:535-563",
+        "quote": "征集面向全市各区、企事业单位、行业协会及相关机构，广泛征",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:564-592",
+        "quote": "集一批主题鲜明、形式多样、参与广泛的渔业文化宣传推广活动",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:593-623",
+        "quote": "项目。活动应围绕“渔业+”核心思路，在2026年6月28日至",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:624-653",
+        "quote": "7月4日期间举办，注重与渔博会展期形成有效联动与客流共享。",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:654-661",
+        "quote": "征集方向包括：",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:662-688",
+        "quote": "（一）渔业+消费促进类。重点征集以激发消费活力、促进",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:689-718",
+        "quote": "贸易成交为导向的商贸类活动。例如海鲜美食节、渔业优品展销、",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:719-731",
+        "quote": "渔品进商圈、渔味市集等；",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:732-758",
+        "quote": "（二）渔业+人文科普类。重点征集以传播渔业知识、弘扬",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:759-787",
+        "quote": "渔业文化为导向的活动。例如水生生物资源保护主题展览、传统",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:788-807",
+        "quote": "渔俗文化表演展示、非遗渔艺体验工坊等；",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:808-834",
+        "quote": "（三）渔业+休闲活动类。重点征集以丰富市民生活、推动",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:835-863",
+        "quote": "产业融合为导向的体验类活动。例如休闲垂钓活动、渔村微度假",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:879-896",
+        "quote": "线路、渔业主题摄影或短视频大赛等；",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:897-923",
+        "quote": "（四）渔业+跨境交流类。重点征集以促进国际对话、区域",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:924-952",
+        "quote": "合作为导向的交流类活动。例如大湾区渔业文化交流、深港澳青",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:953-981",
+        "quote": "少年渔业研学、中外渔品品鉴、“一带一路”渔业文化展等。​",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:982-988",
+        "quote": "四、报送须知",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1048-1086",
+        "quote": "定邮箱（hyhbc@pnr.sz.gov.cn）。市海洋发展局、市商务局将组",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1087-1116",
+        "quote": "织遴选优秀活动，纳入重点“渔业周”活动目录并进行宣传推广。",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1198-1206",
+        "quote": "附件：活动征集表",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1207-1213",
+        "quote": "市海洋发展局",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1214-1224",
+        "quote": "2026年4月30日",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1225-1256",
+        "quote": "（联系人，邬文、李江萍；联系电话，0755-83949065、",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1257-1269",
+        "quote": "13688811905）",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1275-1283",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1285-1295",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1296-1315",
+        "quote": "深圳市海洋发展局2026年5月7日印发",
+        "source_ref": "seg-060"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:989-1018",
+            "quote": "（一）请各单位于5月20日（星期三）18:00前,将《活动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1019-1047",
+            "quote": "征集表》、具体活动方案电子版及盖章扫描件一并发送至活动指",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "《活动征集表》、具体活动方案电子版及盖章扫描件",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "《活动征集表》、具体活动方案电子版及盖章扫描件",
+          "artifact_type": "申报材料"
+        },
+        "intent": {
+          "text": "报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1117-1143",
+            "quote": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1144-1172",
+            "quote": "项资金（渔业类）扶持操作规程》相关规定的，可依据相关文件",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1173-1191",
+            "quote": "要求向市海洋发展局申请扶持项目备案。",
+            "source_ref": "seg-052"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "申请",
+          "concept_id": "action:E12"
+        },
+        "object": {
+          "text": "扶持项目备案",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "申请",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "conditional",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:989-1018",
+            "quote": "（一）请各单位于5月20日（星期三）18:00前,将《活动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1019-1047",
+            "quote": "征集表》、具体活动方案电子版及盖章扫描件一并发送至活动指",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:989-1018",
+                "quote": "（一）请各单位于5月20日（星期三）18:00前,将《活动",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1117-1143",
+            "quote": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1144-1172",
+            "quote": "项资金（渔业类）扶持操作规程》相关规定的，可依据相关文件",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1173-1191",
+            "quote": "要求向市海洋发展局申请扶持项目备案。",
+            "source_ref": "seg-052"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1117-1143",
+                "quote": "（二）“渔业周”重点活动项目如符合《深圳市农业发展专",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "《活动征集表》、具体活动方案电子版及盖章扫描件|申报材料",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:e2218ce8fb537375:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 2,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 2,
+        "work_item_count": 2,
+        "responsibility_matter_count": 2,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

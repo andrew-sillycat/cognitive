@@ -1,0 +1,269 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a702bc093-635b-457f-87dd-7e2fc50769e0a",
+  "source_fingerprint": "20074679a1e24b570e84574efb3e60e1e0f30b7e6c20d83f33a33d45ddafda30",
+  "package_fingerprint": "cc4b04d49ed6d00426654f53c46190d10be134839eee54a9eb94c70fb9dfdad3",
+  "document": {
+    "title": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函",
+    "sender": "深圳市消防救援局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c695d9e0fa80583467cfbd698fc6a9adb6011e98519d8061608f1635a4875618",
+      "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 750,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f6492928e13c1a9a7ab092f2839d6b64415a576392f5cf470f1733b7a3201501",
+      "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+      "name": "附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 93873,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md\n\n深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函\n\n各有关单位：\n\n根据《深圳市“十五五”专项规划编制计划》要求，我局牵头编制了《深圳市消防发展“十五五”规划（征求意见稿）》（详见附件）。现征求贵单位意见，请结合自身职能职责与工作实际研提修改建议，并于5月22日（星期五）下班前将书面意见反馈至我局，电子版可通过粤政易先行发送至联系人。\n\n专此致函，望予支持为盼。\n\n附件：深圳市消防发展“十五五”规划（征求意见稿）\n\n深圳市消防救援局\n\n2026年5月18日\n\n（联系人：吴文伟，联系电话：18819011119）",
+    "primary_text_sha256": "d63c4f43cb469b83a359cfbc62746f6d174db72e4cd0f7e3f58a5f78e905f002",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f6492928e13c1a9a7ab092f2839d6b64415a576392f5cf470f1733b7a3201501",
+        "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:4905-4947",
+            "source_quote": "加强基层消防安全治理，坚持预防为主、防消结合，分级负责、属地为主，建强基层消防力量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4999-5084",
+            "source_quote": "强化属地领导、综合监管、行业管理、社会共治，推进协同履职尽责，构建党委和政府组织领导、消防牵头、部门协同、群防群治的基层消防工作格局，推进消防安全治理模式向事前预防转型。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5584-5682",
+            "source_quote": "健全由各级政府主要负责人或分管负责人牵头的消防安全协调机制，完善覆盖基层的消防安全责任体系，动态研判消防安全形势，研究部署消防工作，完善消防安全协作机制，推动火灾防控、应急救援全链条高效协同联动。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6057-6136",
+            "source_quote": "强化部门协作配合，健全执法联动、重点场所联合监管机制，统筹做好重要时间节点消防安保工作，强化消防安保社会面防控体系建设，健全协同联动、信息共享、会商研判机制。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7718-7777",
+            "source_quote": "加强基层消防工作干部队伍能力建设，依托各区党校（行政学院）等对街道和社区“两委”负责人开展培训，提升消防安全管理水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7899-7995",
+            "source_quote": "推行“街乡吹哨、部门报到”做法，完善隐患发现报送、分办移交、查处反馈等制度，建立健全重大火灾隐患和严重消防安全违法行为移送查处工作机制，推动形成隐患排查、风险识别、监测预警、及时处置闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8673-8727",
+            "source_quote": "完善“日常检查+专项督查”执法质量管控体系，及时督促整改程序疏漏、裁量不当等执法问题，严格执法过错责任追究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8831-8881",
+            "source_quote": "探索消防行政快速办理模式，针对消防监督管理中各种不合理门槛和限制，进一步优化审批制度，提升服务质量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9578-9638",
+            "source_quote": "定期通过政府官网、主流媒体等渠道向社会公开事故调查与整改报告，主动接受公众监督，增强公众对消防安全工作的信任与参与意识。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18238-18389",
+            "source_quote": "探索单位消防工作智慧场景建设，开展单位、消防责任人和管理人履职情况数据化管理，推进依赖人力的现场监管向数字化支撑的非现场监管模式转变，对社会单位重点人员在岗在位、防火巡查检查、消防车通道以及消防设施运行等实施动态实时监管，智能精准反馈消防管理隐患问题和整改要求，推送用户“定制化”消防知识宣传教育内容。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20264-20335",
+            "source_quote": "消防部门会同街道统筹调度街道消防工作人员、网格员、政府专职消防队、企业专职消防队、志愿消防队、微型消防站等基层力量，共同开展消防安全检查排查。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20598-20711",
+            "source_quote": "依据企业和个人的消防违法记录、隐患整改情况、消防安全培训成效等信息，划分信用等级，动态更新信用档案，将消防安全信用评价结果纳入全国信用信息共享平台，作为保险、信贷、用地审批、金融扶持、财政奖补等参考依据，依法依规开展失信惩戒。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21604-21779",
+            "source_quote": "围绕行政许可、建设施工、日常管理等关键环节，按照“面上普查+重点详查”原则，开展全市高层建筑消防安全排查评估，围绕行政许可、施工管控、日常管理、灭火救援、火灾事故调查处理等环节，聚焦各类消防安全难点堵点，充分发挥部门齐抓共管、社会群防群治作用，对发现的隐患问题，督促建筑管理单位落实整改，实行“一栋一档”“一栋一策”精准治理，推进高层建筑全链条治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22565-22676",
+            "source_quote": "贯彻落实《广东省开展自建房消防安全问题整治的工作指引》，聚焦防火间距不足、安全疏散通道狭窄、防火分隔不符合要求、违规住人、消防设施缺失、用火用电用气不规范等突出问题，强化风险管控，建立隐患排查整改台账、应急处置联动等制度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24597-24632",
+            "source_quote": "会同规划部门，进一步深化选址论证，精准核算用地规模，细化站点功能定位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27935-28059",
+            "source_quote": "| 制定专项举措：政府牵头，市发改、科创、商务、市场监管、应急、消防等多部门协作，出台消防产业专项发展政策，为装备、技术研发提供政策引导与支持，着力构建“定制化研发+高效化响应”的核心产业优势，提升消防装备供给、技术迭代升级、智慧服务赋能的匹配度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 16,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f6492928e13c1a9a7ab092f2839d6b64415a576392f5cf470f1733b7a3201501",
+        "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:4905-4947",
+            "source_quote": "加强基层消防安全治理，坚持预防为主、防消结合，分级负责、属地为主，建强基层消防力量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4999-5084",
+            "source_quote": "强化属地领导、综合监管、行业管理、社会共治，推进协同履职尽责，构建党委和政府组织领导、消防牵头、部门协同、群防群治的基层消防工作格局，推进消防安全治理模式向事前预防转型。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5584-5682",
+            "source_quote": "健全由各级政府主要负责人或分管负责人牵头的消防安全协调机制，完善覆盖基层的消防安全责任体系，动态研判消防安全形势，研究部署消防工作，完善消防安全协作机制，推动火灾防控、应急救援全链条高效协同联动。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6057-6136",
+            "source_quote": "强化部门协作配合，健全执法联动、重点场所联合监管机制，统筹做好重要时间节点消防安保工作，强化消防安保社会面防控体系建设，健全协同联动、信息共享、会商研判机制。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7718-7777",
+            "source_quote": "加强基层消防工作干部队伍能力建设，依托各区党校（行政学院）等对街道和社区“两委”负责人开展培训，提升消防安全管理水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7899-7995",
+            "source_quote": "推行“街乡吹哨、部门报到”做法，完善隐患发现报送、分办移交、查处反馈等制度，建立健全重大火灾隐患和严重消防安全违法行为移送查处工作机制，推动形成隐患排查、风险识别、监测预警、及时处置闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8673-8727",
+            "source_quote": "完善“日常检查+专项督查”执法质量管控体系，及时督促整改程序疏漏、裁量不当等执法问题，严格执法过错责任追究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8831-8881",
+            "source_quote": "探索消防行政快速办理模式，针对消防监督管理中各种不合理门槛和限制，进一步优化审批制度，提升服务质量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9578-9638",
+            "source_quote": "定期通过政府官网、主流媒体等渠道向社会公开事故调查与整改报告，主动接受公众监督，增强公众对消防安全工作的信任与参与意识。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18238-18389",
+            "source_quote": "探索单位消防工作智慧场景建设，开展单位、消防责任人和管理人履职情况数据化管理，推进依赖人力的现场监管向数字化支撑的非现场监管模式转变，对社会单位重点人员在岗在位、防火巡查检查、消防车通道以及消防设施运行等实施动态实时监管，智能精准反馈消防管理隐患问题和整改要求，推送用户“定制化”消防知识宣传教育内容。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20264-20335",
+            "source_quote": "消防部门会同街道统筹调度街道消防工作人员、网格员、政府专职消防队、企业专职消防队、志愿消防队、微型消防站等基层力量，共同开展消防安全检查排查。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20598-20711",
+            "source_quote": "依据企业和个人的消防违法记录、隐患整改情况、消防安全培训成效等信息，划分信用等级，动态更新信用档案，将消防安全信用评价结果纳入全国信用信息共享平台，作为保险、信贷、用地审批、金融扶持、财政奖补等参考依据，依法依规开展失信惩戒。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21604-21779",
+            "source_quote": "围绕行政许可、建设施工、日常管理等关键环节，按照“面上普查+重点详查”原则，开展全市高层建筑消防安全排查评估，围绕行政许可、施工管控、日常管理、灭火救援、火灾事故调查处理等环节，聚焦各类消防安全难点堵点，充分发挥部门齐抓共管、社会群防群治作用，对发现的隐患问题，督促建筑管理单位落实整改，实行“一栋一档”“一栋一策”精准治理，推进高层建筑全链条治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22565-22676",
+            "source_quote": "贯彻落实《广东省开展自建房消防安全问题整治的工作指引》，聚焦防火间距不足、安全疏散通道狭窄、防火分隔不符合要求、违规住人、消防设施缺失、用火用电用气不规范等突出问题，强化风险管控，建立隐患排查整改台账、应急处置联动等制度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24597-24632",
+            "source_quote": "会同规划部门，进一步深化选址论证，精准核算用地规模，细化站点功能定位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27935-28059",
+            "source_quote": "| 制定专项举措：政府牵头，市发改、科创、商务、市场监管、应急、消防等多部门协作，出台消防产业专项发展政策，为装备、技术研发提供政策引导与支持，着力构建“定制化研发+高效化响应”的核心产业优势，提升消防装备供给、技术迭代升级、智慧服务赋能的匹配度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

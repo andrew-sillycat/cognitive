@@ -1,0 +1,359 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "affc5c304-86df-4667-9ad3-0884ad40ebd4a",
+  "source_fingerprint": "0d5e2b744b8d86b35b5ca928c3bf261dcec262130b1e7e4cce7a99ac5540e990",
+  "package_fingerprint": "04562e17ac00092ebe169832c80e890088bba229f7eaca7508db0e2359bf47c8",
+  "document": {
+    "title": "深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函",
+    "sender": "深圳市乡村振兴和协作交流局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "441619a1ba173e1a74bcaa11894053106539f07bec32905d536679508a383923",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2176,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件1.财政部关于下达2026年农业产业发展资金预算的通知.pdf.md",
+      "name": "附件1.财政部关于下达2026年农业产业发展资金预算的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "159cc840b65afbf2d19d0e37cca292576375e02e0fb80e306b1ac81e0516d666",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件2.农业产业发展资金管理办法.docx.md",
+      "name": "附件2.农业产业发展资金管理办法.docx.md",
+      "format": "docx",
+      "size_bytes": 12486,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件3.关于做好农业种质资源保护和种畜禽生产性能测定的通知.pdf.md",
+      "name": "附件3.关于做好农业种质资源保护和种畜禽生产性能测定的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "d7aefbc181bdcf266143bde94feb2b925139082d99ab6ed1354e267cadf3bace",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件4.深圳市财政局关于下达2026年农业产业发展资金（种业发展项目）预算的通知.pdf.md",
+      "name": "附件4.深圳市财政局关于下达2026年农业产业发展资金（种业发展项目）预算的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2458,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "d42f370caa0c84248d2f860a21f2968354a1b286077be2003a3760611842a8f9",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件5.深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）.docx.md",
+      "name": "附件5.深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 6306,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8e80954e3fe2eb7d566a479d3cbbd875e60837478cc4d00ef4f511147b1eb93b",
+      "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件6.回函模板.docx.md",
+      "name": "附件6.回函模板.docx.md",
+      "format": "docx",
+      "size_bytes": 868,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市乡村振兴和协作交流局\n深圳市乡村振兴和协作交流局关于征求《深圳市\n中央2026年农业产业发展资金（种业发展项目）\n使用方案（征求意见稿）》意见的函\n各区政府（新区、合作区管委会），市财政局：\n根据《财政部关于下达2026年农业产业发展资金预算的通知》\n（财农〔2026〕32号）、《农业产业发展资金管理办法》（财农〔2023〕\n11号文件附件3）、《关于做好农业种质资源保护和种畜禽生产性能\n测定的通知》（农种畜函〔2023〕1号）、《深圳市财政局关于下达2026\n年农业产业发展资金（种业发展项目）预算的通知》（深财贸金〔2026〕\n31号）等文件，2026年财政部下达农业产业发展资金170万元，\n用于支持我市具备国家生猪核心育种场资质的企业完成不少于\n6000头种猪生产性能测定。\n为抓紧制定我市年度资金使用方案，及时分解下达绩效目标，\n做好资金拨付和项目组织实施等工作，我局起草了《深圳市中央\n2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》\n（附件5），现征求贵单位意见，请各区（新区、合作区）及时组织\n摸排辖区内具备国家生猪核心育种场资质的企业名单，确保无遗\n漏，并连同使用方案意见于2026年5月22日前反馈我局，回复模\n板见附件6；请市财政局一并研提意见，后续我局将根据意见修改\n\n## 第 2 页\n\n完善，并联合市财政局正式印发实施。\n此函，请予以大力支持为盼。\n附件：1.财政部关于下达2026年农业产业发展资金预算的通知\n2.农业产业发展资金管理办法\n3.关于做好农业种质资源保护和种畜禽生产性能测定的\n通知\n4.深圳市财政局关于下达2026年农业产业发展资金（种\n业发展项目）预算的通知\n5.深圳市中央2026年农业产业发展资金（种业发展项\n目）使用方案（征求意见稿）\n6.回函模板\n深圳市乡村振兴和协作交流局\n2026年5月15日\n（联系人：熊志文，电话：15323857315）\n-2-",
+    "primary_text_sha256": "c766a64e78a2f9bfbf926e7d735145c8eeeaa296417f29c688cf5aa7ecead7f1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 7,
+      "input_file_count": 1,
+      "omitted_attachment_count": 6
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "159cc840b65afbf2d19d0e37cca292576375e02e0fb80e306b1ac81e0516d666",
+        "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件2.农业产业发展资金管理办法.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:234-311",
+            "source_quote": "第三条 农业产业发展资金实施期限至2027年，到期前由财政部会同农业农村部按照有关规定开展评估，并根据法律法规、国务院有关规定及评估结果确定是否继续实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:313-379",
+            "source_quote": "第四条 农业产业发展资金由财政部会同农业农村部按照“政策目标明确、分配办法科学、支出方向协调、坚持绩效导向”的原则分配、使用和管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:381-465",
+            "source_quote": "财政部负责农业产业发展资金中期财政规划和年度预算编制，会同农业农村部制定资金分配方案，下达资金预算，组织、指导和实施全过程预算绩效管理，指导地方加强资金监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:467-572",
+            "source_quote": "农业农村部负责相关农业产业发展规划、实施方案等编制和审核，根据党中央、国务院有关决策部署，按照本办法规定的支出方向和支持内容，研究提出年度具体任务和资金测算分配建议，对相关基础数据的真实性、准确性、规范性负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:572-639",
+            "source_quote": "会同财政部下达年度工作任务，指导、推动地方做好任务实施工作，开展任务完成情况监督，按规定开展预算绩效管理、加强绩效管理结果应用等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:641-698",
+            "source_quote": "地方财政部门主要负责农业产业发展资金的预算分解下达、资金审核拨付及使用监督等工作，组织开展本地区预算绩效管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:700-811",
+            "source_quote": "地方农业农村部门主要负责农业产业发展相关规划、实施方案等编制、项目审核筛选、项目组织实施和监督等，研究提出任务和资金分解安排建议方案，做好本地区预算执行，具体开展本地区绩效目标管理、绩效运行监控、绩效评价和结果应用等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:813-861",
+            "source_quote": "地方各级财政、农业农村部门应当对上报的可能影响资金分配结果的有关数据和信息的真实性、准确性负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2667-2782",
+            "source_quote": "第十五条 省级财政部门会同农业农村部门，根据本办法和财政部、农业农村部下达的工作任务与绩效目标，结合本地区农业产业发展实际情况，制定本省年度资金使用方案，于每年6月30日前以正式文件报财政部、农业农村部备案，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3378-3438",
+            "source_quote": "预算执行结束后，省级财政、农业农村部门按要求开展绩效自评，并将绩效自评结果报送财政部、农业农村部，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3648-3742",
+            "source_quote": "财政部各地监管局根据农业产业发展资金的年度工作任务和区域绩效目标，加强资金预算执行监管，根据财政部计划安排开展监督和绩效评价，形成监管报告报送财政部，同时跟踪发现问题的整改情况并督促落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4036-4097",
+            "source_quote": "第二十二条 省级财政部门应当会同省级农业农村部门根据本办法制定实施细则，报送财政部和农业农村部备案，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4193-4218",
+            "source_quote": "第二十四条 本办法由财政部会同农业农村部负责解释。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d42f370caa0c84248d2f860a21f2968354a1b286077be2003a3760611842a8f9",
+        "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件5.深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:720-764",
+            "source_quote": "由市乡村振兴和协作交流局会同市财政局将资金下达至具有国家生猪核心育种场资质企业的**区。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1311-1331",
+            "source_quote": "本方案由市乡村振兴和协作交流局负责解释。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1883-1914",
+            "source_quote": "2.申报单位法定代表人或主要负责人身份证（验原件，留复印件）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 16,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "159cc840b65afbf2d19d0e37cca292576375e02e0fb80e306b1ac81e0516d666",
+        "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件2.农业产业发展资金管理办法.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:234-311",
+            "source_quote": "第三条 农业产业发展资金实施期限至2027年，到期前由财政部会同农业农村部按照有关规定开展评估，并根据法律法规、国务院有关规定及评估结果确定是否继续实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:313-379",
+            "source_quote": "第四条 农业产业发展资金由财政部会同农业农村部按照“政策目标明确、分配办法科学、支出方向协调、坚持绩效导向”的原则分配、使用和管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:381-465",
+            "source_quote": "财政部负责农业产业发展资金中期财政规划和年度预算编制，会同农业农村部制定资金分配方案，下达资金预算，组织、指导和实施全过程预算绩效管理，指导地方加强资金监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:467-572",
+            "source_quote": "农业农村部负责相关农业产业发展规划、实施方案等编制和审核，根据党中央、国务院有关决策部署，按照本办法规定的支出方向和支持内容，研究提出年度具体任务和资金测算分配建议，对相关基础数据的真实性、准确性、规范性负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:572-639",
+            "source_quote": "会同财政部下达年度工作任务，指导、推动地方做好任务实施工作，开展任务完成情况监督，按规定开展预算绩效管理、加强绩效管理结果应用等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:641-698",
+            "source_quote": "地方财政部门主要负责农业产业发展资金的预算分解下达、资金审核拨付及使用监督等工作，组织开展本地区预算绩效管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:700-811",
+            "source_quote": "地方农业农村部门主要负责农业产业发展相关规划、实施方案等编制、项目审核筛选、项目组织实施和监督等，研究提出任务和资金分解安排建议方案，做好本地区预算执行，具体开展本地区绩效目标管理、绩效运行监控、绩效评价和结果应用等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:813-861",
+            "source_quote": "地方各级财政、农业农村部门应当对上报的可能影响资金分配结果的有关数据和信息的真实性、准确性负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2667-2782",
+            "source_quote": "第十五条 省级财政部门会同农业农村部门，根据本办法和财政部、农业农村部下达的工作任务与绩效目标，结合本地区农业产业发展实际情况，制定本省年度资金使用方案，于每年6月30日前以正式文件报财政部、农业农村部备案，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3378-3438",
+            "source_quote": "预算执行结束后，省级财政、农业农村部门按要求开展绩效自评，并将绩效自评结果报送财政部、农业农村部，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3648-3742",
+            "source_quote": "财政部各地监管局根据农业产业发展资金的年度工作任务和区域绩效目标，加强资金预算执行监管，根据财政部计划安排开展监督和绩效评价，形成监管报告报送财政部，同时跟踪发现问题的整改情况并督促落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4036-4097",
+            "source_quote": "第二十二条 省级财政部门应当会同省级农业农村部门根据本办法制定实施细则，报送财政部和农业农村部备案，抄送财政部当地监管局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4193-4218",
+            "source_quote": "第二十四条 本办法由财政部会同农业农村部负责解释。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d42f370caa0c84248d2f860a21f2968354a1b286077be2003a3760611842a8f9",
+        "path": "验证数据集-300-md/affc5c304-86df-4667-9ad3-0884ad40ebd4a_深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发/附件5.深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:720-764",
+            "source_quote": "由市乡村振兴和协作交流局会同市财政局将资金下达至具有国家生猪核心育种场资质企业的**区。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1311-1331",
+            "source_quote": "本方案由市乡村振兴和协作交流局负责解释。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1883-1914",
+            "source_quote": "2.申报单位法定代表人或主要负责人身份证（验原件，留复印件）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函.doc.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "深圳市乡村振兴和协作交流局关于征求《深圳市中央2026年农业产业发展资金（种业发展项目）使用方案（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件1.财政部关于下达2026年农业产业发展资金预算的通知.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件3.关于做好农业种质资源保护和种畜禽生产性能测定的通知.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件4.深圳市财政局关于下达2026年农业产业发展资金（种业发展项目）预算的通知.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件6.回函模板.docx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

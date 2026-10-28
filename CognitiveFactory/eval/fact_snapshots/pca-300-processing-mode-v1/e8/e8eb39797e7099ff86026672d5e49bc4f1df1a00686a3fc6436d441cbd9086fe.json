@@ -1,0 +1,899 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "46d974dda42fa665bd4fa1a4087d6c26574e94d0641811d4bd985a7d776eedae",
+    "extraction_context_fingerprint": "b65770470f1faf45020309decfe070418dbe27e76b295460d2198ab85ffde60c",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "e8eb39797e7099ff86026672d5e49bc4f1df1a00686a3fc6436d441cbd9086fe"
+  },
+  "packet_digest": "649c27afdcd1d427c8c0da0c15597187a16d525d652ff2f014d280daa978c74b",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a9b238527-0166-47f1-b6de-ca2ab9ff7403a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "（一）从严抓好隐患闭环清零。被抽查的地市要对本次检查发\n现的 558 项一般隐患、5 处重大隐患实行清单化管理、销号式整改，\n明确整改时限、责任到人，严格跟踪问效、复查闭环。对短期内无\n法立即整改的隐患，全面落实人防物防技防临时管控措施，严防火\n灾事故发生。所有隐患务必限期整改到位、全部闭环销号。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "实行清单化管理、销号式整改",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "明确整改时限、责任到人",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "跟踪问效、复查闭环",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "558项一般隐患",
+            "type": "隐患",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "5处重大隐患",
+            "type": "隐患",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "隐患闭环清零",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "所有隐患务必限期整改到位、全部闭环销号",
+        "deliverables": [
+          {
+            "text": "整改台账",
+            "artifact_type": "清单"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "被抽查的地市",
+            "normalized_unit": "被抽查的地市",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2361-2389",
+                "quote": "（一）从严抓好隐患闭环清零。被抽查的地市要对本次检查发",
+                "source_ref": "seg-087"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "被抽查的地市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2361-2389",
+            "quote": "（一）从严抓好隐患闭环清零。被抽查的地市要对本次检查发",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2390-2424",
+            "quote": "现的 558 项一般隐患、5 处重大隐患实行清单化管理、销号式整改，",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2425-2454",
+            "quote": "明确整改时限、责任到人，严格跟踪问效、复查闭环。对短期内无",
+            "source_ref": "seg-089"
+          },
+          {
+            "locator": "正文:2455-2484",
+            "quote": "法立即整改的隐患，全面落实人防物防技防临时管控措施，严防火",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2485-2511",
+            "quote": "灾事故发生。所有隐患务必限期整改到位、全部闭环销号。",
+            "source_ref": "seg-091"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（二）聚焦重点领域精准攻坚。要紧盯幼儿园、养老机构、高\n层建筑、在建工地、经营性自建房、小型餐饮、冷库七类高风险场\n所，围绕违规住人、易燃可燃材料、防火分隔缺失、燃气使用、消\n防设施完好、疏散通道畅通等突出问题，开展专项整治攻坚，逐条\n对标整改、逐项清零隐患，坚决压降存量风险、遏制增量隐患。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展专项整治攻坚",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "逐条对标整改、逐项清零隐患",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "幼儿园",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "养老机构",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "高层建筑",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "在建工地",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "经营性自建房",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "小型餐饮",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          },
+          {
+            "text": "冷库",
+            "type": "场所",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "重点领域精准攻坚",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "坚决压降存量风险、遏制增量隐患",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各地各部门",
+            "normalized_unit": "各地各部门",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2291-2318",
+                "quote": "各地各部门要高度重视本次检查暴露的突出问题，举一反三、",
+                "source_ref": "seg-084"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2512-2540",
+            "quote": "（二）聚焦重点领域精准攻坚。要紧盯幼儿园、养老机构、高",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2541-2570",
+            "quote": "层建筑、在建工地、经营性自建房、小型餐饮、冷库七类高风险场",
+            "source_ref": "seg-093"
+          },
+          {
+            "locator": "正文:2571-2600",
+            "quote": "所，围绕违规住人、易燃可燃材料、防火分隔缺失、燃气使用、消",
+            "source_ref": "seg-094"
+          },
+          {
+            "locator": "正文:2601-2630",
+            "quote": "防设施完好、疏散通道畅通等突出问题，开展专项整治攻坚，逐条",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2631-2659",
+            "quote": "对标整改、逐项清零隐患，坚决压降存量风险、遏制增量隐患。",
+            "source_ref": "seg-096"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（三）压实行业部门监管责任。教育、民政、住建、商务、市\n场监管、消防等部门要严格落实监管职责，立即开展本行业、本领\n域消防安全整治“回头看”，补齐监管短板、堵塞管理漏洞。健全行\n业检查、信息共享、隐患移送、联合执法等工作机制，强化上下联\n动、条块协同，形成齐抓共管工作格局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格落实监管职责",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "开展本行业、本领域消防安全整治“回头看”",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "健全行业检查、信息共享、隐患移送、联合执法等工作机制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "教育",
+            "type": "部门",
+            "concept_id": null
+          },
+          {
+            "text": "民政",
+            "type": "部门",
+            "concept_id": null
+          },
+          {
+            "text": "住建",
+            "type": "部门",
+            "concept_id": null
+          },
+          {
+            "text": "商务",
+            "type": "部门",
+            "concept_id": null
+          },
+          {
+            "text": "市场监管",
+            "type": "部门",
+            "concept_id": null
+          },
+          {
+            "text": "消防",
+            "type": "部门",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "行业部门监管责任",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "补齐监管短板、堵塞管理漏洞，形成齐抓共管工作格局",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "教育、民政、住建、商务、市场监管、消防等部门",
+            "normalized_unit": "教育、民政、住建、商务、市场监管、消防等部门",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2660-2688",
+                "quote": "（三）压实行业部门监管责任。教育、民政、住建、商务、市",
+                "source_ref": "seg-097"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "本行业、本领域"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2660-2688",
+            "quote": "（三）压实行业部门监管责任。教育、民政、住建、商务、市",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2689-2718",
+            "quote": "场监管、消防等部门要严格落实监管职责，立即开展本行业、本领",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2719-2749",
+            "quote": "域消防安全整治“回头看”，补齐监管短板、堵塞管理漏洞。健全行",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2750-2779",
+            "quote": "业检查、信息共享、隐患移送、联合执法等工作机制，强化上下联",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2780-2798",
+            "quote": "动、条块协同，形成齐抓共管工作格局。",
+            "source_ref": "seg-101"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "（四）补强基层消防治理短板。各地要深入贯彻《国务院办公\n厅关于加强基层消防工作的意见》，加快推进乡镇（街道）、村（社\n区）应消一体综合救援服务站点建设，健全“街乡吹哨、部门报到”",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快推进乡镇（街道）、村（社区）应消一体综合救援服务站点建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "乡镇（街道）、村（社区）应消一体综合救援服务站点",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "基层消防治理",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "补强基层消防治理短板",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": "各地",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2799-2827",
+                "quote": "（四）补强基层消防治理短板。各地要深入贯彻《国务院办公",
+                "source_ref": "seg-102"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2799-2827",
+            "quote": "（四）补强基层消防治理短板。各地要深入贯彻《国务院办公",
+            "source_ref": "seg-102"
+          },
+          {
+            "locator": "正文:2828-2858",
+            "quote": "厅关于加强基层消防工作的意见》，加快推进乡镇（街道）、村（社",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2859-2889",
+            "quote": "区）应消一体综合救援服务站点建设，健全“街乡吹哨、部门报到”",
+            "source_ref": "seg-104"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-55",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:57-71",
+        "quote": "粤消安办〔2026〕20 号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:74-94",
+        "quote": "广东省消防安全委员会办公室关于第一季度",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:95-109",
+        "quote": "消防安全综合检查情况的通报",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:111-135",
+        "quote": "各地级以上市消防安全委员会，省消安委各成员单位：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:136-161",
+        "quote": "根据《广东省 2026 年督查检查考核备案事项》",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:162-173",
+        "quote": "（粤委办〔2026〕",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:174-208",
+        "quote": "5 号）工作安排，省消安委办于 4 月下旬至 5 月上旬组织开展全省",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:209-239",
+        "quote": "第一季度消防安全综合检查，采取随机抽查、直插一线、不打招呼、",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:240-269",
+        "quote": "直奔现场方式，随机抽取广州、汕头、韶关、河源、惠州、江门、",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:270-301",
+        "quote": "湛江 7 个地市，聚焦幼儿园、养老机构、高层建筑、在建工地、经",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:302-332",
+        "quote": "营性自建房、小型餐饮、冷库 7 类高风险场所，共抽查重点场所",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:333-368",
+        "quote": "168 家，排查梳理各类消防安全问题隐患 558 项、发现重大隐患 5",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:369-398",
+        "quote": "处，同时同步核查各地教育、民政、住建、商务、市场监管、消防",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:399-428",
+        "quote": "等行业主管部门履职尽责情况。现将检查发现有关情况通报如下：",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:429-436",
+        "quote": "一、总体情况",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:437-465",
+        "quote": "从检查情况看，被抽查地市基本能够按照国家、省消防安全工",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:466-495",
+        "quote": "作部署，紧盯重点场所、重点环节推进消防安全专项整治，显性高",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:497-505",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:507-536",
+        "quote": "风险隐患得到初步压降，各行业领域消防安全规范化管理水平稳步",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:541-569",
+        "quote": "但同时各地仍普遍存在整治不深入、监管有盲区、主体责任虚",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:570-599",
+        "quote": "化、基层治理薄弱等突出共性问题，隐患整改重形式轻实效，同类",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:600-629",
+        "quote": "隐患反复反弹，城乡消防安全深层次风险未得到根本根治，消防安",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:630-640",
+        "quote": "全防控基础仍不牢固。",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:641-653",
+        "quote": "二、检查发现的主要问题",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:654-682",
+        "quote": "（一）隐患整改质量不高，顽疾问题屡禁反弹。各地普遍存在",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:683-712",
+        "quote": "重排查、轻整改，重形式、轻实效现象，表层隐患整改多、深层次",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:713-742",
+        "quote": "根源问题治理少，老旧场所、自建房、工地、餐饮冷库等领域顽疾",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:743-773",
+        "quote": "长期存在。一是经营性自建房隐患突出。汕头多处自建楼违规住人、",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:774-803",
+        "quote": "违规使用易燃彩钢板分隔；江门、汕头、韶关、河源多地自建房私",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:804-833",
+        "quote": "自搭建木制阁楼，经营与住宿区域防火分隔缺失，疏散楼梯违规堆",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:834-863",
+        "quote": "放杂物、停放电动自行车问题普遍。二是高层建筑设施带病运行。",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:864-893",
+        "quote": "广州、韶关、江门、湛江部分高层住宅消防水泵未通电、控制柜长",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:894-923",
+        "quote": "期置于手动状态，灭火器过期失效、喷淋头被遮挡、消防水池缺失",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:924-954",
+        "quote": "液位计、排烟风机故障等问题多发。三是工地和冷库违规乱象频发。",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:955-985",
+        "quote": "广州、汕头、惠州、江门在建工地违规使用竹脚手架、可燃防护网，",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:986-1015",
+        "quote": "临时消防车道被物料占用、动火作业无审批；多地农贸市场、餐饮",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:1016-1045",
+        "quote": "冷库保温材料无正规检验检测报告，存在火灾风险。四是“三小”",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:1046-1075",
+        "quote": "及餐饮场所隐患扎堆。广州、韶关、河源、湛江小型餐饮、沿街商",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1084-1092",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1094-1123",
+        "quote": "铺普遍存在燃气软管超长超标、未安装可燃报警装置，应急照明、",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1124-1153",
+        "quote": "疏散指示缺失或故障，电气线路裸露私拉乱接、烟感探测器安装位",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1154-1163",
+        "quote": "置错误等共性问题。",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1164-1192",
+        "quote": "（二）行业监管履职不均，协同联动合力不足。教育、民政、",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1193-1222",
+        "quote": "住建、商务、市监等部门行业监管松紧不一、标准不一，存在监管",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1223-1252",
+        "quote": "缺位、整治流于形式的情况，跨部门联合管控机制不健全。民政领",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1253-1282",
+        "quote": "域：汕头、韶关、江门多地养老机构未严格落实规范要求，违规将",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1283-1312",
+        "quote": "失能老人安置在三层及以上楼层，避难间防火分隔不达标、消防设",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1313-1342",
+        "quote": "施维保缺失，广州养老院氧气瓶储存间未设置专用通风设施。教育",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1343-1372",
+        "quote": "领域：广州、汕头、河源、惠州、湛江部分幼儿园消防控制室无证",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1373-1402",
+        "quote": "值班、设施故障长期不整改，疏散宽度不足、防盗网违规设置、消",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1403-1432",
+        "quote": "防通道堵塞，专项整治部署落实不到位、隐患台账登记不全。住建",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1433-1463",
+        "quote": "领域：7 地市普遍对在建工地、自建房监管不力，未严格管控可燃",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1464-1493",
+        "quote": "材料使用、动火作业审批不严，高层住宅物业消防设施维保、通道",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1494-1523",
+        "quote": "管控履职缺位。商务及市场监管领域：对餐饮门店、批发市场、沿",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1524-1554",
+        "quote": "街商铺排查管控缺位，餐饮燃气、用电、防火分隔问题失管，广州、",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1555-1584",
+        "quote": "惠州部分市场未建立冷库台账、商户违规占道充电、配电箱周边堆",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1591-1619",
+        "quote": "（三）单位主体责任悬空，重点场所风险突出。各类社会单位",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1620-1649",
+        "quote": "消防安全主体责任落实普遍虚化，管理制度流于形式，人员密集场",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1650-1680",
+        "quote": "所风险尤为突出。一是消防控制室管理极不规范。7 地市普遍未落",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1690-1698",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1700-1731",
+        "quote": "实 24 小时双人持证上岗制度，存在单人值班、无证上岗、值班记",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1732-1762",
+        "quote": "录缺失、消防主机故障长期搁置不处理等问题，广州、汕头、韶关、",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1763-1792",
+        "quote": "惠州部分小区及场所消防联动系统长期处于手动状态。二是日常管",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1793-1822",
+        "quote": "理和实操能力缺失。多数单位未按规定开展防火巡查、消防演练和",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1823-1852",
+        "quote": "设施维保，消防安全责任人、管理人任命手续缺失，员工普遍不懂",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1853-1882",
+        "quote": "报火警、不会使用灭火器材，违规占用疏散通道、私拉乱接电气线",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1883-1914",
+        "quote": "路行为多发。三是重大隐患集中在人员密集场所。本次排查 5 处重",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1915-1944",
+        "quote": "大隐患，主要集中在湛江养老院、惠州农贸市场及幼儿园、汕头幼",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1945-1974",
+        "quote": "儿园、江门在建自建房等高人流场所，违规采用可燃材料、防火分",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1975-1999",
+        "quote": "隔失效、疏散条件不足，极易引发群死群伤火灾事故。",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:2000-2028",
+        "quote": "（四）基层治理能力薄弱，排查执法刚性不足。此次检查情况",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:2029-2058",
+        "quote": "反映出部分镇街、村社网格消防安全专业能力仍然偏弱，隐患排查",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:2059-2088",
+        "quote": "精准度不够，基层执法偏软偏弱。一是网格排查流于表面。广州、",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:2089-2120",
+        "quote": "汕头、河源、湛江基层网格员对“三小”场所、自建房烟感安装错误、",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:2121-2150",
+        "quote": "线路裸露、应急照明缺失等基础隐患失管失察，未能做到早发现、",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:2151-2180",
+        "quote": "早提醒、早整改。二是隐患问题查处整改刚性不足。汕头、韶关、",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:2181-2210",
+        "quote": "江门对违规自建、违法施工、占用消防通道等行为查处力度不够，",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:2211-2240",
+        "quote": "普遍存在查而不改、改而不牢、隐患反弹现象，后续跟踪督办和执",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2241-2260",
+        "quote": "法震慑不足，基层末端防火防线不够牢固。",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2261-2271",
+        "quote": "三、下一步工作要求",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2281-2289",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2291-2318",
+        "quote": "各地各部门要高度重视本次检查暴露的突出问题，举一反三、",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2319-2348",
+        "quote": "立行立改，压实属地、部门、单位三方责任，从严从实抓好隐患整",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2349-2360",
+        "quote": "治和消防安全各项工作。",
+        "source_ref": "seg-086"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "检查"
+        ],
+        "body_hits": [
+          "限期整改"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

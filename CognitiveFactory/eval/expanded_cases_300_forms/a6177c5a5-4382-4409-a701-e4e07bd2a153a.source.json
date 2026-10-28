@@ -1,0 +1,170 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+  "source_fingerprint": "4ebc878955ece3f98608a3d68329167ba17e221905c6badec76fc8c3246f7da0",
+  "package_fingerprint": "d0757fc994bd32a8a7989340c3191fe7e6c1b922a9a35cd661a19d99b94daed6",
+  "document": {
+    "title": "市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函",
+    "sender": "市海洋发展局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4fcbb5903a4f1e7ea2e85c71e0e31d5c12f7c51cb38850988a94a4fd1b084f07",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md",
+      "name": "市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1032,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "aa6faa914b8c41c8c92328fc663ce093556b7e279f7dbe9c586a9bc9a8786e2a",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+      "name": "附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+      "format": "docx",
+      "size_bytes": 8263,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "44504fe9067b97d65a3f5f3972d0a877539b60eee2caf3aa457df6e4179f259e",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+      "name": "附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+      "format": "docx",
+      "size_bytes": 16526,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 973,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市海洋发展局\n深海发函〔2026〕235号\n市海洋发展局关于征求《关于促进电动船舶等\n消费级海洋产业发展的工作方案（征求意见\n稿）》意见的函\n各相关单位：\n按照陶永欣常务副市长率队赴大鹏新区调研海洋经济发展\n工作要求，为捋顺各部门职责分工，加快电动船舶等消费级海洋\n产业发展，我局牵头编制了《促进电动船舶等消费级海洋产业发\n展的工作方案（征求意见稿）》（附件1），现征求贵单位意见\n建议。请予以支持为盼。\n相关意见请于5月19日（星期二）下班前反馈我局。\n此函。\n附件：1.《促进电动船舶等消费级海洋产业发展的工作方案\n（征求意见稿）》\n\n## 第 2 页\n\n2.《促进电动船舶等消费级海洋产业发展的工作方案\n（征求意见稿）》编制说明\n市海洋发展局\n2026年5月15日\n（联系人：彭佳龙，联系电话：83949432、15989895665）\n公开方式：主动公开\n—2—",
+    "primary_text_sha256": "2ab8a8d2110934103f39928ca874928adb4a1de876dd298e54b08e48d2019bc1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b72cdb516c952a4fe428",
+      "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "quote": "转办意见：接市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区文广旅体局、区应急管理局、区水安委办、市交通运输局福田局研提意见",
+      "locator": "chars:140-237",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8df7a6e0e43e9277a29a",
+      "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "quote": "转办意见：接市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区文广旅体局、区应急管理局、区水安委办、市交通运输局福田局研提意见",
+      "locator": "chars:140-237",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-83e55e33191bd43ee842",
+      "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+      "role": "co",
+      "unit": "区应急管理局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "quote": "转办意见：接市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区文广旅体局、区应急管理局、区水安委办、市交通运输局福田局研提意见",
+      "locator": "chars:140-237",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4bece16fe27238ce7eb8",
+      "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+      "role": "co",
+      "unit": "区水安委办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "quote": "转办意见：接市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区文广旅体局、区应急管理局、区水安委办、市交通运输局福田局研提意见",
+      "locator": "chars:140-237",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b774699a22fcd9180593",
+      "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:337f9f466ae194e906ce201ebeaae0fff5e04ca5bcb475510164626823d53fc8",
+      "quote": "转办意见：接市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区文广旅体局、区应急管理局、区水安委办、市交通运输局福田局研提意见",
+      "locator": "chars:140-237",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

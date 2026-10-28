@@ -1,0 +1,271 @@
+{
+  "schema_version": "pca-context-engine-eval/1.0",
+  "generated_at": "2026-09-01T19:04:47+08:00",
+  "engine": {
+    "engine_id": "pca-context-engine",
+    "capability_revision": "pca-runtime/2026-09-01.5",
+    "runtime_bundle_sha256": "7be976a9c9be2baadaf5b3696c4d255a8ec3250a971bbaaab6419c04ac9a67d0",
+    "knowledge_fingerprint": "e7c052f7cc83e5dddd1ba04d5c7b3f8fefa9045f2953b218d3ee7adc192325a7",
+    "knowledge_revisions": {
+      "权威原文库": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "组织元数据": "",
+      "组织关系": "2026-08-18.1",
+      "协调机制知识": "2026-08-19.1",
+      "概念层": "2026-08-13.2.no-domain-1",
+      "职责证据字典": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "判别规则": "2026-08-15.structure-cleanup-1",
+      "任务拆分与场景规则": "2026-08-15.structure-cleanup-1",
+      "拟文生成规则": "2026-08-05.1",
+      "权责函数索引": "7c6fd058c9ae46b1fe9ae30b434726ddd4f135d0fe1002a82fedce02c14e7d1d",
+      "责任求解规则": "2026-08-23.co-release-v1"
+    },
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b",
+    "artifact_digest": "434ead607ec6016bf6d7596d235a3c33dba870462b5237c9ca3feca6555873db"
+  },
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-300",
+    "revision": "2026-08-31.1-ed6d8c2e7eb0",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting source cases executed by the migrated PCA ContextEngine; provisional Gold remains external.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases"
+    ],
+    "splits": {
+      "selected": 1
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:59ba709958c4f6c38c64a761129d58e762323f946a9fe7aa8aa5ed6d8c2e7eb0",
+    "parent_revision": null,
+    "redaction": "source-controlled",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "pca-eval/1.0",
+    "metadata": {
+      "hidden_reference_visible_to_runtime": false,
+      "offset": 0,
+      "rows": [
+        {
+          "case_id": "ae8345a38-36bd-422f-8a00-aef9727ae15ba",
+          "source_fingerprint": "4765a32f41f6db44fc4ede9cea1fc55ce21e8ee7a760692cb9d1b5d13904b1a8",
+          "source_sha256": "eacb1a1ad46ce88c893af7882b5b339282f95a44237f47c86f14c1acf0bade2d"
+        }
+      ],
+      "source_case_count": 1,
+      "suite": "300"
+    },
+    "created_at": "2026-09-01T11:02:26.637748+00:00",
+    "manifest_digest": "sha256:c65d1bf08606aa2d8c65f42fbc521e31cb409202c18e3388f74ad16905bb75ef"
+  },
+  "shard": {
+    "suite": "300",
+    "offset": 0,
+    "limit": 20
+  },
+  "input_boundary": {
+    "source_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases",
+    "gold_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/hidden_gold",
+    "hidden_reference_visible_to_runtime": false,
+    "raw_source_embedded_in_artifact": false
+  },
+  "model": {
+    "provider": "sensenova",
+    "model": "deepseek-v4-flash",
+    "co_model": "deepseek-v4-flash"
+  },
+  "experiment": {
+    "procedure_qualifier_mode": "shadow",
+    "same_whole_artifact": true,
+    "catalog_injected_into_prompt": false,
+    "fact_snapshot_mode": "off",
+    "fact_snapshot_dir": null
+  },
+  "contract_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "contract",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "case_id": "pca-context-engine:contract",
+        "issue_count": 0,
+        "passed": true,
+        "validation_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd"
+      }
+    ],
+    "mode": "contract",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-ed6d8c2e7eb0",
+    "dataset_digest": "sha256:59ba709958c4f6c38c64a761129d58e762323f946a9fe7aa8aa5ed6d8c2e7eb0",
+    "report_digest": "52545bc30b972bdd1f9d70409e0525dfe064b0f59a6fcc55f99ff6de129194f9"
+  },
+  "evaluation_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "business_exact": false,
+        "case_id": "ae8345a38-36bd-422f-8a00-aef9727ae15ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      }
+    ],
+    "mode": "migrated_pca_runtime",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-ed6d8c2e7eb0",
+    "dataset_digest": "sha256:59ba709958c4f6c38c64a761129d58e762323f946a9fe7aa8aa5ed6d8c2e7eb0",
+    "report_digest": "3f97e592fbd314c9066b5f39509774da4102d732e6e6eee6f1bb93092caf541f"
+  },
+  "summary": {
+    "selected_cases": 1,
+    "completed_cases": 1,
+    "execution_error_cases": 0,
+    "provisional_scored_cases": 1,
+    "lead_exact_count": 0,
+    "co_exact_count": 0,
+    "business_exact_count": 0,
+    "evaluation_gate": true,
+    "procedure_qualifier_modes": [
+      "shadow"
+    ],
+    "procedure_qualified_work_items": 1,
+    "procedure_stage_injected_work_items": 0,
+    "candidate_count": 874,
+    "eligible_lead_candidate_count": 51,
+    "eligible_co_candidate_count": 15,
+    "authority_proof_count": 0,
+    "closed_authority_proof_count": 0,
+    "total_tokens": 582558,
+    "review_required_cases": 1,
+    "avg_candidate_count": 874.0,
+    "avg_closed_authority_proof_count": 0.0,
+    "avg_total_tokens": 582558.0,
+    "candidate_ranker_modes": [
+      "rrf_evidence"
+    ],
+    "candidate_ranked_count": 874,
+    "candidate_ranker_training_required": false,
+    "catalog_injected_into_prompt": false
+  },
+  "results": [
+    {
+      "case_id": "ae8345a38-36bd-422f-8a00-aef9727ae15ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 3,
+      "co_count": 0,
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 558234,
+        "completion_tokens": 24324,
+        "total_tokens": 582558
+      },
+      "latency_seconds": 141.133,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 874,
+        "eligible_lead_candidate_count": 51,
+        "eligible_co_candidate_count": 15,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 582558,
+        "candidate_ranker_mode": [
+          "rrf_evidence"
+        ],
+        "candidate_ranker_training_required": false,
+        "candidate_ranked_count": 874,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 215,
+        "handling_object_count": 214,
+        "responsibility_matter_count": 36,
+        "work_item_count": 36,
+        "routing_case_id": "ae8345a38-36bd-422f-8a00-aef9727ae15ba",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ae8345a38-36bd-422f-8a00-aef9727ae15ba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    }
+  ],
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b",
+    "eligible": true,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": true,
+      "validation": true
+    },
+    "failures": [],
+    "validation_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd",
+    "test_digest": "3f97e592fbd314c9066b5f39509774da4102d732e6e6eee6f1bb93092caf541f",
+    "simulation_digest": "",
+    "report_digest": "d2b32a31c9918e9ada2dd44fb6cbd372b6ba33fdf1cb45eb743ee24768f4804a"
+  },
+  "release": {
+    "schema_version": "contextengine-release-snapshot/1.0",
+    "snapshot_id": "release:artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b:staging",
+    "pack_id": "pca-context-engine",
+    "revision": "2026-09-01.5",
+    "context_block_ids": [
+      "block:pca:case",
+      "block:pca:glossary",
+      "block:pca:knowledge",
+      "block:pca:policy",
+      "block:pca:response",
+      "block:pca:tool",
+      "block:pca:workflow"
+    ],
+    "policy_revision": "policy:34c7e65ea0f39be8",
+    "knowledge_revision": "knowledge:pca-context-engine:2026-09-01.5",
+    "simulation_suite_id": "",
+    "status": "staging",
+    "parent_id": null,
+    "created_at": "2026-09-01T11:04:47.890244+00:00",
+    "metadata": {
+      "artifact_id": "artifact:pca-context-engine:2026-09-01.5:434ead607ec6016b",
+      "artifact_digest": "434ead607ec6016bf6d7596d235a3c33dba870462b5237c9ca3feca6555873db",
+      "verification_digest": "d2b32a31c9918e9ada2dd44fb6cbd372b6ba33fdf1cb45eb743ee24768f4804a",
+      "actor": "pca-context-engine-migration",
+      "protocol_version": "cognitive-reasoning/2.0"
+    },
+    "artifact_digest": "434ead607ec6016bf6d7596d235a3c33dba870462b5237c9ca3feca6555873db",
+    "validation_report_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd",
+    "test_report_digest": "3f97e592fbd314c9066b5f39509774da4102d732e6e6eee6f1bb93092caf541f",
+    "simulation_report_digest": "",
+    "compiler_version": "cognitive-engine-factory/0.1.0"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a4297f281-d4f0-48ee-9cdb-4d6769bac501a",
+  "source_fingerprint": "f191cb13adb8af443aab8b2653c9e42262ee52cb85989f987b47691db463a431",
+  "package_fingerprint": "ea7c1ded7e614153c649321c25e2ebf6335c7ae028aca426e5746ce0284e6eca",
+  "document": {
+    "title": "市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》 意见的函",
+    "sender": "市海洋发展局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "cdbb6d92dd2f69dbc7e83b330482880a84f632bd3c3a7b5b5fe24bd319aab631",
+      "path": "验证数据集-300-md/a4297f281-d4f0-48ee-9cdb-4d6769bac501a_市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》 意见的/市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》+意见的函.ofd.md",
+      "name": "市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》+意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1091,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "5a434871427733dfe3d0c76301b8f6ebbfe3a1b536c1202cb8feae30e9bcb4fe",
+      "path": "验证数据集-300-md/a4297f281-d4f0-48ee-9cdb-4d6769bac501a_市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》 意见的/附件1：关于推动深海科技安全健康发展的意见（征求意见稿）_20260521.docx.md",
+      "name": "附件1：关于推动深海科技安全健康发展的意见（征求意见稿）_20260521.docx.md",
+      "format": "docx",
+      "size_bytes": 82570,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "c0f22578fed7975b6c0f5af2c5d93f87e6b3ad2c7d5d85ad85a4e402a5971e63",
+      "path": "验证数据集-300-md/a4297f281-d4f0-48ee-9cdb-4d6769bac501a_市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》 意见的/附件2：《关于推动深海科技安全健康发展的意见（征求意见稿）》编制说明_20260521.docx.md",
+      "name": "附件2：《关于推动深海科技安全健康发展的意见（征求意见稿）》编制说明_20260521.docx.md",
+      "format": "docx",
+      "size_bytes": 7351,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "ca33c7de801a57875bfe763067d882aae0a8f3d22eb5f26bc8159e05acfe8d2b",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 786,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》+意见的函.ofd.md\n\n## 第 1 页\n\n深圳市海洋发展局\n深海发函〔2026〕257号\n市海洋发展局关于征求《关于推动深海科技\n安全健康发展的意见（征求意见稿）》\n意见的函\n各有关单位：\n为贯彻落实党中央、国务院有关决策部署，推动深海科技安\n全健康发展，支撑全球海洋中心城市建设实现新突破、取得新作\n为。根据2026年市委文件制定计划，我局研究起草了《关于推\n动深海科技安全健康发展的意见（征求意见稿）》，为保障文件\n编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，\n请于2026年5月29日（星期五）下午下班前书面反馈，逾期视\n为无意见。\n专此函达，请予支持为盼。\n附件：1.关于推动深海科技安全健康发展的意见（征求意见\n稿）\n\n## 第 2 页\n\n2.《关于推动深海科技安全健康发展的意见（征求意\n见稿）》编制说明\n市海洋发展局\n2026年5月22日\n（联系人：张乐恺，联系电话：83949393、15012733566）\n公开方式：不予公开\n—2—",
+    "primary_text_sha256": "a243b0b98e784a4efb3e42612fb7bcda2298d5bf5c47b8ec3ffeff76c680b508",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:ca33c7de801a57875bfe763067d882aae0a8f3d22eb5f26bc8159e05acfe8d2b",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-4d499d92102d495c9bb3",
+      "case_id": "a4297f281-d4f0-48ee-9cdb-4d6769bac501a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ca33c7de801a57875bfe763067d882aae0a8f3d22eb5f26bc8159e05acfe8d2b",
+      "quote": "转办意见：接市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》意见的函，转请区发改局会同市规自局福田局研提意见，并于5月29日前将意见反馈市海洋发展局",
+      "locator": "chars:134-220",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

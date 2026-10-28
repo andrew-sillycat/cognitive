@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"dintal.io/ontology/schema"
 )
@@ -33,6 +34,7 @@ type DryRunRequest struct {
 
 // DryRunResponse 试跑响应
 type DryRunResponse struct {
+	Trace          []DryRunStep      `json:"trace"`
 	LogicID        string            `json:"logic_id"`
 	LogicName      string            `json:"logic_name"`
 	LogicVersion   string            `json:"logic_version"`
@@ -47,6 +49,17 @@ type DryRunResponse struct {
 	ReviewFlags    []string          `json:"review_flags"`            // 复核标记
 	Confidence     float64           `json:"confidence"`              // 置信度（reasoning 时由 LLM 给出）
 	Explanation    string            `json:"explanation"`             // 命中/未命中的解释
+}
+
+// DryRunStep records only work performed by this invocation. Prompt constraints
+// are disclosed separately from deterministic postconditions.
+type DryRunStep struct {
+	Stage      string  `json:"stage"`
+	Status     string  `json:"status"`
+	DurationMS float64 `json:"duration_ms"`
+	Detail     string  `json:"detail"`
+	Prompt     string  `json:"prompt,omitempty"`
+	RawOutput  string  `json:"raw_output,omitempty"`
 }
 
 // DryRunResponse.Status 三态。二值(命中/未命中)装不下"证据不足、不可自动裁定"——
@@ -117,6 +130,7 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 	}
 
 	resp := &DryRunResponse{
+		Trace:          []DryRunStep{{Stage: "inputs", Status: "completed", Detail: "输入契约校验通过；本次只读试跑"}},
 		LogicID:        logic.ID,
 		LogicName:      logic.Name,
 		LogicVersion:   logic.Version,
@@ -147,12 +161,32 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 		if s.chat == nil {
 			resp.Explanation = "当前未配置 LLM，无法执行 reasoning 类规则的模拟。"
 			resp.markReview("no_llm_configured", "未配置 LLM，reasoning 事理无法裁定")
+			resp.Trace = append(resp.Trace, DryRunStep{Stage: "llm", Status: "unavailable", Detail: resp.ReviewReason})
+			finalizeDryRunTrace(logic, resp)
 			return resp, nil
 		}
 		s.evalReasoning(ctx, logic, req, resp)
 	}
 
+	finalizeDryRunTrace(logic, resp)
 	return resp, nil
+}
+
+func finalizeDryRunTrace(logic *schema.LogicDef, resp *DryRunResponse) {
+	// Natural-language prohibitions are in the model prompt. Do not report an
+	// enforced guard or a model-result override when no such evaluator ran.
+	detail := "三态结果归一化；自然语言约束不等于独立规则校验"
+	modelCalled := false
+	for _, step := range resp.Trace {
+		if step.Stage == "llm" && step.Prompt != "" {
+			modelCalled = true
+		}
+	}
+	if modelCalled {
+		detail = fmt.Sprintf("已声明 %d 条禁止推理；约束随 Prompt 发送，未执行独立语义校验", len(logic.Prohibitions))
+	}
+	resp.Trace = append(resp.Trace, DryRunStep{Stage: "validation", Status: resp.Status, Detail: detail})
+	resp.Trace = append(resp.Trace, DryRunStep{Stage: "output", Status: resp.Status, Detail: resp.Explanation})
 }
 
 func validateDryRunInputs(logic *schema.LogicDef, req DryRunRequest) error {
@@ -174,6 +208,10 @@ func validateDryRunInputs(logic *schema.LogicDef, req DryRunRequest) error {
 
 // evalDeterministic 确定性评估 condition predicate
 func (s *LogicDryRunService) evalDeterministic(logic *schema.LogicDef, req DryRunRequest, resp *DryRunResponse) bool {
+	started := time.Now()
+	defer func() {
+		resp.Trace = append(resp.Trace, DryRunStep{Stage: "rules", Status: resp.Status, DurationMS: float64(time.Since(started).Microseconds()) / 1000, Detail: resp.Explanation})
+	}()
 	// calculation 类：Expression 是「本体函数」的确定性计算体（对位 Palantir Ontology Function）。
 	// 有 condition 则先作为准入门；门通过（或无门）再对 Expression 求值，把结果写进 Writes。
 	if logic.LogicType == "calculation" && strings.TrimSpace(logic.Expression) != "" {
@@ -383,7 +421,14 @@ func (s *LogicDryRunService) evalReasoning(ctx context.Context, logic *schema.Lo
 	// 合并为单个 query 调用
 	fullPrompt := systemPrompt + "\n---\n" + userPrompt
 
+	started := time.Now()
 	answer, err := s.chat.Chat(ctx, fullPrompt)
+	step := DryRunStep{Stage: "llm", Status: "completed", DurationMS: float64(time.Since(started).Microseconds()) / 1000, Detail: "调用已配置模型；原始返回保留", Prompt: fullPrompt, RawOutput: answer}
+	if err != nil {
+		step.Status = "error"
+		step.Detail = err.Error()
+	}
+	resp.Trace = append(resp.Trace, step)
 	if err != nil {
 		resp.Explanation = fmt.Sprintf("LLM 调用失败: %v", err)
 		resp.markReview("llm_error", fmt.Sprintf("LLM 调用失败: %v", err))

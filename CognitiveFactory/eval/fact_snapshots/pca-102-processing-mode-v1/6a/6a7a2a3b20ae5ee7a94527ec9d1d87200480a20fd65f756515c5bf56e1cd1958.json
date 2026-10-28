@@ -1,0 +1,232 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "0233fbba0f2b6cdb2e35ee07dfc4f006eab45123a3341c162d6bac547918776b",
+    "extraction_context_fingerprint": "098923c3451d0d188edac3ae6d33c94140c5c05ff3ebe1d9b54c8172a99ab7bf",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "6a7a2a3b20ae5ee7a94527ec9d1d87200480a20fd65f756515c5bf56e1cd1958"
+  },
+  "packet_digest": "e721911acc68ba02d632377be440027bcaf265c11372710497a9331fd9f2bcc9",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+    "work_items": [
+      {
+        "work_item_id": "fallback-001",
+        "obligation_text": "各单位要在确保完成年度170亿元固投目标任务的基础上，按照“跳一跳、摸得着”原则，自我加压、争先创优，全力冲刺更高目标，为全市固投止跌回升作出更大贡献。",
+        "intent": [],
+        "actions": [],
+        "objects": [],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": null,
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": "各相关部门",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:229-305",
+                "quote": "各单位要在确保完成年度170亿元固投目标任务的基础上，按照“跳一跳、摸得着”原则，自我加压、争先创优，全力冲刺更高目标，为全市固投止跌回升作出更大贡献。"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "当前有效",
+        "source_fact_kind": "source_obligation",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:229-305",
+            "quote": "各单位要在确保完成年度170亿元固投目标任务的基础上，按照“跳一跳、摸得着”原则，自我加压、争先创优，全力冲刺更高目标，为全市固投止跌回升作出更大贡献。"
+          }
+        ]
+      },
+      {
+        "work_item_id": "fallback-002",
+        "obligation_text": "市发展改革委统筹做好资金调慢补快调度工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": null,
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": "发改局",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:700-721",
+                "quote": "市发展改革委统筹做好资金调慢补快调度工作。"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "当前有效",
+        "source_fact_kind": "source_obligation",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:700-721",
+            "quote": "市发展改革委统筹做好资金调慢补快调度工作。"
+          }
+        ]
+      },
+      {
+        "work_item_id": "fallback-003",
+        "obligation_text": "市发展改革委、市财政局做好市文化馆新馆开办费保障工作。",
+        "intent": [],
+        "actions": [],
+        "objects": [],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": null,
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": "发改局",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1286-1313",
+                "quote": "市发展改革委、市财政局做好市文化馆新馆开办费保障工作。"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": "财政局",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1286-1313",
+                "quote": "市发展改革委、市财政局做好市文化馆新馆开办费保障工作。"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "当前有效",
+        "source_fact_kind": "source_obligation",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1286-1313",
+            "quote": "市发展改革委、市财政局做好市文化馆新馆开办费保障工作。"
+          }
+        ]
+      },
+      {
+        "work_item_id": "fallback-004",
+        "obligation_text": "市文广旅体局会同各区立足我市入境客流持续攀升有利态势，推动文商旅体业态融合发展，创新消费场景，着力提升我市文旅消费客单价和消费频次，推动客流高效转化为消费增量。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": null,
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "市文广旅体局",
+            "normalized_unit": "文体局",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1428-1508",
+                "quote": "市文广旅体局会同各区立足我市入境客流持续攀升有利态势，推动文商旅体业态融合发展，创新消费场景，着力提升我市文旅消费客单价和消费频次，推动客流高效转化为消费增量。"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "当前有效",
+        "source_fact_kind": "source_obligation",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1428-1508",
+            "quote": "市文广旅体局会同各区立足我市入境客流持续攀升有利态势，推动文商旅体业态融合发展，创新消费场景，着力提升我市文旅消费客单价和消费频次，推动客流高效转化为消费增量。"
+          }
+        ]
+      }
+    ],
+    "background_items": [],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "extraction_receipt": {
+      "mode": "governed_source_facts_after_truncation",
+      "reason": "model_extraction_truncated",
+      "source_fact_count": 4,
+      "source_obligation_projection_rule": ""
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

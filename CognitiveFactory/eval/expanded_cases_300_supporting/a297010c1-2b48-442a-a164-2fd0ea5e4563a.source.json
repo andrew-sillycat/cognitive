@@ -1,0 +1,143 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a297010c1-2b48-442a-a164-2fd0ea5e4563a",
+  "source_fingerprint": "e2bdac13a3254776ee35c839f2c48ab0bb4b8802c84b25acc1c08e39e698baac",
+  "package_fingerprint": "ee26ecddb05cc7f50959faf389e20083184217b8d7f567f7bc4ea4f2a299069b",
+  "document": {
+    "title": "广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知",
+    "sender": "广东省防汛防旱防风总指挥部办公室",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "035227a6247af8608e1f8d3d46070077a93b6f18a1c9a839d4bff54ef318a716",
+      "path": "验证数据集-300-md/a297010c1-2b48-442a-a164-2fd0ea5e4563a_广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知/广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知.pdf.md",
+      "name": "广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 5550,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a5ac4eb159292574ac3e115129e24183e77b3a0f4248ecf04a5e0a05cb5caa25",
+      "path": "验证数据集-300-md/a297010c1-2b48-442a-a164-2fd0ea5e4563a_广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知/版式文件.pdf.md",
+      "name": "版式文件.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2952,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知.pdf.md\n\n## 第 1 页\n\n广东省防汛防旱防风总指挥部办公室文件\n 粤防办〔2026〕18 号\n\n\n\n\n广东省防汛防旱防风总指挥部办公室关于做好\n 近期强降雨及“龙舟水”防御工作的通知\n\n各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防\n旱防风防冻联合指挥部，省防总各成员单位：\n 据气象部门预报，未来 3 天我省降雨频繁。其中，5 月 19\n日，韶关、清远、珠三角大部和粤西市县有中到大雨局部暴雨或\n大暴雨；20 日，韶关、清远、河源、珠三角大部和粤西市县有\n大雨局部暴雨或大暴雨；21 日，我省大部有中雷阵雨局部大雨\n或暴雨。部分市县有 8 级左右的雷雨大风等强对流天气。当前我\n省即将进入“龙舟水”阶段，预测今年“龙舟水”总雨量略多于\n历史同期，降水集中期内易发生局地性暴雨洪涝灾害。为全力保\n障人民群众生命财产安全，扎实做好近期强降雨及“龙舟水”防\n御工作，现就有关事项通知如下：\n\n\n — 1 —\n\n## 第 2 页\n\n一、全面拧紧压实防汛责任链条。前期我省降雨频繁，土壤\n含水量高度饱和，江河湖库底水持续抬升，致灾风险不断累积。\n且即将进入“龙舟水”重点防汛阶段，防汛形势愈发严峻复杂。\n各地各部门要认真学习贯彻习近平总书记关于防灾减灾救灾的\n重要论述，始终坚持人民至上、生命至上，树牢底线思维、极限\n思维，坚决克服麻痹大意和侥幸松懈心理，压紧压实“党政共管、\n逐级包保”的防汛抗旱责任，将防御责任细化到监测预警、巡查\n排险、转移安置、抢险救援的全链条，落实到每一处地质灾害点、\n每一个易涝风险区域、每一段险工险段，确保责任无缝衔接。\n 二、持续强化监测预报预警和快速响应。气象、水文、水利、\n自然资源等部门要 24 小时紧盯雨情、水情、工情变化，做到实\n时监测、滚动预报和及时预警。要严格落实直达基层责任人的临\n灾预警“叫应”和反馈工作机制，特别加强夜间防范提醒，督促\n基层及早落实防御措施。各级防指要强化牵头抓总，及时果断启\n动应急响应，强化体系化作战。凡是可能发布暴雨红色预警的县\n区必须第一时间研判并启动应急响应，发布暴雨红色预警的镇街\n必须按照本县应急响应的标准落实防御措施。\n 三、从严从细抓好重点领域安全防范。各地各部门要持续深\n入开展行业部门主导的涉灾风险隐患专业排查治理，突出防御重\n点，聚焦关键领域，落细落实防汛各项措施。要严防山洪和地质\n灾害，落实群测群防机制，落实隐患点和风险区双控管理，坚决\n转移危险区域人员。要加强江河洪水防御，科学调度运用水利工\n程，落实预泄、蓄洪、分洪等各项措施，加强江河堤围、中小水\n\n\n— 2 —\n\n## 第 3 页\n\n库巡查防守，病险水库要降低水位甚至空库运行。要强化内涝处\n置，及时疏通排水管网，加强排涝泵站运行维护，重点加强地下\n停车场、地铁、商场等高风险部位监控、警示、防触电、应急排\n涝等措施。要强化重点部位和对象防汛安全，紧盯山洪沟口、狭\n窄行洪沟道、蓄滞洪区、涉水路段、漫水桥梁、下沉桥隧、软基\n路段、边坡填方路堤等重点部位和学校、养老院、医院、民宿、\n在建工地等特殊场所或人员密集场所，落实安全警示、封闭管控、\n应急处置和紧急度汛措施。恶劣天气影响期间，要针对山区公交\n车、校车、农村客运等重点车辆果断依法采取停运措施。\n 四、抢先抓早落实人员转移避险硬措施。各地要刚性落实“提\n前避让、主动避让、预防避让”，坚决执行避险转移“四个一律”\n和特殊群体临灾转移“四个一”工作机制，做到应转尽转、应转\n早转，不漏一户、不落一人。要持续深入开展“空屋行动”、“净\n山行动”、“挪床行动”，重点加强边远山村、旅游景区、在建\n工地工棚、临时种养殖窝棚、代耕农等容易疏漏场所和外来人口\n的联系对接。要用心用情做好已转移群众的生活保障和安全管\n理，有效避免险情完全消除前群众擅自返回。\n 五、时刻做好应急处突各项准备。各地各部门要严格执行汛\n期 24 小时值班和领导带班制度，按照有关规定强化指令上传下\n达和信息报送，确保应急指挥体系畅通。要结合风险研判，向风\n险较高区域前置抢险队伍、应急物资和通讯保障装备，确保突发\n险情灾情及时高效处置。要指导易“三断”镇村加强卫星电话、\n370MHz 对讲机、移动发电机等检查维护，防止出现失联情况。\n\n\n — 3 —\n\n## 第 4 页\n\n要关心爱护基层一线巡查抢险人员，配齐安全防护装备，确保自\n身安全。要坚持社会共治，持续做好网络舆情引导，强化防灾科\n普宣传和典型案例警示，营造全社会共同防灾抗灾良好氛围。如\n遇突发重大灾情险情，在第一时间开展应急处置和救援的同时，\n及 时 报 告 省 三 防 办 （ 值 班 电 话 ： 020-83137111 ， 传 真 ：\n020-83137222）。\n\n\n\n\n公开方式：不公开\n\n 广东省防汛防旱防风指挥部办公室 2026 年 5 月 18 日印发\n\n\n\n— 4 —",
+    "primary_text_sha256": "3699dc3e8ec2341b862ef56abe02b09bb46caf1bf92477fa281ce6129505ffa5",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a5ac4eb159292574ac3e115129e24183e77b3a0f4248ecf04a5e0a05cb5caa25",
+        "path": "验证数据集-300-md/a297010c1-2b48-442a-a164-2fd0ea5e4563a_广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:289-321",
+            "source_quote": "转请市三防办（市应急局）牵头，会同市三防指挥部各成员单位、各",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:501-524",
+            "source_quote": "有关情况：我厅收文即转市三防办牵头先行落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:525-557",
+            "source_quote": "拟办意见：建议请市三防办（市应急局）牵头，会同市气象局、市水",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a5ac4eb159292574ac3e115129e24183e77b3a0f4248ecf04a5e0a05cb5caa25",
+        "path": "验证数据集-300-md/a297010c1-2b48-442a-a164-2fd0ea5e4563a_广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:289-321",
+            "source_quote": "转请市三防办（市应急局）牵头，会同市三防指挥部各成员单位、各",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:501-524",
+            "source_quote": "有关情况：我厅收文即转市三防办牵头先行落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:525-557",
+            "source_quote": "拟办意见：建议请市三防办（市应急局）牵头，会同市气象局、市水",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "广东省防汛防旱防风总指挥部办公室关于做好近期强降雨及“龙舟水”防御工作的通知.pdf.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "转办处理表.pdf.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5889 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "8b963a0a27a62efb6e9dc199f419177353bdb39274519e0f3be696cef0b604c9",
+    "extraction_context_fingerprint": "f2718ce093ea43cdd60fb48d1002d2d453e2983c6f27ce7d865c32e959e3fe61",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "087d28fa2fef7c68c71ed42aec761e138be6b34c012970b30bce49311c88d72c"
+  },
+  "packet_digest": "693bb5eed58e88d6d62330260252562e0fc304cddde871f2e235fa437a660731",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "分送各相关区政府阅，精准做好企业服务工作\n覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "企业服务工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "企业服务",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "精准做好企业服务工作",
+        "deliverables": [
+          {
+            "text": "企业服务工作",
+            "artifact_type": "其他"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各相关区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:23394-23414",
+                "quote": "分送各相关区政府阅，精准做好企业服务工作",
+                "source_ref": "seg-1158"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各相关区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:23394-23414",
+            "quote": "分送各相关区政府阅，精准做好企业服务工作",
+            "source_ref": "seg-1158"
+          },
+          {
+            "locator": "正文:23525-23559",
+            "quote": "覃伟中2026-07-15此件市领导已批示，转请各有关区政府遵照落实",
+            "source_ref": "seg-1160"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:14-25",
+        "quote": "反内卷雷达预警信息月报",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:26-40",
+        "quote": "2026年6月（总第11期）",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:41-55",
+        "quote": "深工信简报2026年第11期",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:56-76",
+        "quote": "深圳市工业和信息化局（市中小企业服务局）",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:77-86",
+        "quote": "2026年7月9日",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:90-107",
+        "quote": "一、2026年5月预警企业跟踪情況",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:114-128",
+        "quote": "二、重点企业名单更新情况⋯…",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:131-148",
+        "quote": "三、2026年6月企业预警分析⋯…",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:154-170",
+        "quote": "（一）总体分析⋯•⋯••••••",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:173-186",
+        "quote": "（二）红灯预警企业分析⋯…",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:189-205",
+        "quote": "1. 深圳鲲云信息科技有限公司⋯",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:208-223",
+        "quote": "2. 星尘智能（深圳）有限公司",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:227-242",
+        "quote": "3.深圳市傲科光电子有限公司⋯",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:247-265",
+        "quote": "4.深圳瑞识科技股份有限公司•••.",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:269-285",
+        "quote": "5.深圳市驰速自动化设备有限公司",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:289-305",
+        "quote": "6. 深圳芯能半导体技术有限公司",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:309-325",
+        "quote": "7.深圳市埃芯半导体科技有限公司",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:329-346",
+        "quote": "8.深圳市泰科思特精密工业有限公司",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:352-359",
+        "quote": "批70271号",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:360-371",
+        "quote": "中2026年7月15日",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:373-381",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:383-398",
+        "quote": "9.深圳秩益科技有限责任公司.",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:403-419",
+        "quote": "10. 维屾技术（深圳）有限公司",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:423-439",
+        "quote": "11. 深圳市玄羽科技有限公司⋯",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:443-458",
+        "quote": "12. 深圳烯材科技有限公司⋯",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:462-480",
+        "quote": "13. 深圳索理德新材料科技有限公司",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:484-497",
+        "quote": "四、各区企业具体预警情况⋯",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:504-516",
+        "quote": "（一）福田区⋯••••.",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:520-527",
+        "quote": "（二）南山区⋯",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:540-546",
+        "quote": "（三）宝安区",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:550-556",
+        "quote": "（四）龙岗区",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:560-566",
+        "quote": "（五）龙华区",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:567-584",
+        "quote": "..••.…...•....•.•",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:588-595",
+        "quote": "（六）坪山区.",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:599-607",
+        "quote": "（七）光明区⋯…",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:615-623",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:625-642",
+        "quote": "一、2026年5月预警企业跟踪情况",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:643-674",
+        "quote": "2026年5月，反内卷雷达红色预警企业共10家，主要分布在南山",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:675-705",
+        "quote": "区、宝安区和龙岗区，各区已组织开展走访调研，深入了解企业经营",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:706-727",
+        "quote": "实情，精准对接企业诉求。具体跟进情况如下：",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:728-745",
+        "quote": "2026年5月红色预警企业跟踪情况",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:746-752",
+        "quote": "企业是否有外",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:771-788",
+        "quote": "（含核实人员、方式、时间、地点等）",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:789-795",
+        "quote": "迁意愿及重大",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:801-817",
+        "quote": "6月8日，区科技和工业信息化局相",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:818-834",
+        "quote": "关工作人员通过上门对接、现场沟通",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:835-851",
+        "quote": "的方式，对企业进行了核实，详细了",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:852-867",
+        "quote": "解企业经营情况、预警信息相关情",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:870-876",
+        "quote": "深圳德康威尔",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:877-883",
+        "quote": "科技有限公司",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:888-904",
+        "quote": "况。企业表示设立江苏全资子公司是",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:908-923",
+        "quote": "为了在长三角建设生产基地拓展长",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:924-940",
+        "quote": "三角业务，深圳的供应链体系发达和",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:941-956",
+        "quote": "研发环境优越，总部不会迁离罗湖",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:957-965",
+        "quote": "区，无外迁意愿。",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:966-983",
+        "quote": "6月12日，南山区主动联系企业。公",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:984-1000",
+        "quote": "司反馈无外迁意向，东鹏在成都取得",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1001-1007",
+        "quote": "东鹏饮料（集",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1008-1024",
+        "quote": "产业用地属于正常业务扩展，成都工",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1027-1033",
+        "quote": "团）股份有限",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1038-1054",
+        "quote": "厂建成后，公司在西南、西北地区的",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1058-1074",
+        "quote": "产能及仓储配送能力将显著增强。同",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1078-1094",
+        "quote": "时，公司在南山区的总部大楼正在装",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1095-1110",
+        "quote": "修中，作为扎根于南山区的上市公",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1111-1119",
+        "quote": "司，无外迁意向。",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1120-1137",
+        "quote": "6月16日，南山区主动联系企业，经",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1138-1154",
+        "quote": "了解，企业暂无外迁计划。该企业成",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1155-1172",
+        "quote": "立于2020年5月，为算力综合解决",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1173-1189",
+        "quote": "方案服务商，近几年发展增速较快，",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1190-1196",
+        "quote": "南山区正在为",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1197-1203",
+        "quote": "深圳市天思智",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1204-1223",
+        "quote": "2026 年营收预计达6亿，现租同方信",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1224-1230",
+        "quote": "企业协调对接",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1233-1239",
+        "quote": "慧科技有限公",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1244-1261",
+        "quote": "息港办公场地1100平左右，已无法",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1262-1268",
+        "quote": "市级产业空间",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:1271-1288",
+        "quote": "满足办公需求，拟扩租3000平，年",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1289-1295",
+        "quote": "万科云城，近",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:1296-1312",
+        "quote": "初宝安、罗湖、龙岗等区提出了优厚",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:1313-1319",
+        "quote": "期正在办理入",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:1320-1336",
+        "quote": "的招商条件，包含提供低价产业用房",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:1342-1358",
+        "quote": "事宜。目前，南山区正在为企业协调",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:1359-1375",
+        "quote": "对接市级产业空间万科云城，近期正",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:1376-1384",
+        "quote": "在办理入驻流程。",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:1388-1396",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:1398-1415",
+        "quote": "6月25日，南山区工业和信息化局主",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:1416-1432",
+        "quote": "要领导会见国鑫数智董事长赵士亮。",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:1433-1439",
+        "quote": "深圳市国鑫数",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:1440-1456",
+        "quote": "关于外地购地一事，企业表示公司一",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:1459-1465",
+        "quote": "智科技股份有",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:1470-1486",
+        "quote": "直采取委外加工模式生产，之前在东",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:1494-1510",
+        "quote": "莞租有厂房进行生产。随着企业规模",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:1511-1527",
+        "quote": "变大，且企业产线一直部署在东莞，",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:1528-1543",
+        "quote": "因此购地建厂应对未来产能增长需",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:1547-1562",
+        "quote": "前期，南山区已对企业完成两轮投",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:1563-1578",
+        "quote": "资，并对接提供公司所需的办公场",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:1579-1596",
+        "quote": "地。收到预警以来，南山区高度重视，",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:1597-1604",
+        "quote": "智平方（深圳）",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:1605-1621",
+        "quote": "于6月16日再次与企业沟通联系。",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:1624-1630",
+        "quote": "科技股份有限",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:1635-1650",
+        "quote": "公司为具身大模型企业，目前启动",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:1657-1676",
+        "quote": "Pre-IPO融资，计划赴港上市，已经",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:1677-1694",
+        "quote": "交表，暂无外迁计划。关于对接动态，",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:1695-1711",
+        "quote": "公司表示属于正常对接来往，并无任",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:1712-1718",
+        "quote": "何外迁意愿。",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:1719-1734",
+        "quote": "前期，南山区已对企业完成两轮投",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:1735-1753",
+        "quote": "资。6月15日，南山区收到预警通知，",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:1754-1770",
+        "quote": "再次上门走访，与企业战略与投融资",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:1771-1787",
+        "quote": "负责人沟通联系。公司表示拟于下半",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:1790-1796",
+        "quote": "深圳兔展智能",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:1797-1803",
+        "quote": "科技有限公司",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:1808-1828",
+        "quote": "年赴港上市，目前启动Pre-IPO融资，",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:1832-1848",
+        "quote": "暂无外迁计划。近期拟在山东青岛建",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:1849-1866",
+        "quote": "设应用中心，借助低成本人力支持AI",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:1867-1883",
+        "quote": "业务的客户交付工作，总部仍然扎根",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:1890-1907",
+        "quote": "6月23日，区企服中心联合新桥街道",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:1908-1914",
+        "quote": "深圳市科沃电",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:1915-1931",
+        "quote": "与企业董事长座谈，详细了解企业生",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:1934-1940",
+        "quote": "气技术有限公",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:1945-1961",
+        "quote": "产经营情况。企业因多数大客户位于",
+        "source_ref": "seg-121"
+      },
+      {
+        "locator": "正文:1964-1980",
+        "quote": "长三角，为方便服务客户，在苏州布",
+        "source_ref": "seg-122"
+      },
+      {
+        "locator": "正文:1984-2000",
+        "quote": "局生产基地，企业表示总部将继续扎",
+        "source_ref": "seg-123"
+      },
+      {
+        "locator": "正文:2001-2007",
+        "quote": "根深圳发展。",
+        "source_ref": "seg-124"
+      },
+      {
+        "locator": "正文:2011-2019",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-125"
+      },
+      {
+        "locator": "正文:2021-2037",
+        "quote": "6月9日下午，区工业和信息化局二",
+        "source_ref": "seg-126"
+      },
+      {
+        "locator": "正文:2038-2054",
+        "quote": "级调研员袁英同志带队前往公司，与",
+        "source_ref": "seg-127"
+      },
+      {
+        "locator": "正文:2055-2071",
+        "quote": "企业工厂负责人杨世杰座谈核实，万",
+        "source_ref": "seg-128"
+      },
+      {
+        "locator": "正文:2072-2078",
+        "quote": "深圳万基隆电",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:2079-2091",
+        "quote": "基隆短期内暂无外迁计划。",
+        "source_ref": "seg-130"
+      },
+      {
+        "locator": "正文:2094-2100",
+        "quote": "子科技有限公",
+        "source_ref": "seg-131"
+      },
+      {
+        "locator": "正文:2105-2121",
+        "quote": "企业表示，在江西购地设子公司主要",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:2127-2143",
+        "quote": "因现有厂房（租用面积2万平方米，",
+        "source_ref": "seg-133"
+      },
+      {
+        "locator": "正文:2144-2161",
+        "quote": "租金约26元/平方米/月）无法满足",
+        "source_ref": "seg-134"
+      },
+      {
+        "locator": "正文:2162-2178",
+        "quote": "自动化生产需求，但深圳厂区在现有",
+        "source_ref": "seg-135"
+      },
+      {
+        "locator": "正文:2179-2194",
+        "quote": "租金及经营成本允许条件下无外迁",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:2199-2216",
+        "quote": "6月12日，区工业和信息化局党组成",
+        "source_ref": "seg-137"
+      },
+      {
+        "locator": "正文:2217-2233",
+        "quote": "员、副局长、三级调研员贾胜谊赴企",
+        "source_ref": "seg-138"
+      },
+      {
+        "locator": "正文:2234-2250",
+        "quote": "业走访调研。企业采取“深圳总部运",
+        "source_ref": "seg-139"
+      },
+      {
+        "locator": "正文:2251-2267",
+        "quote": "营、异地扩产制造”模式布局产能：",
+        "source_ref": "seg-140"
+      },
+      {
+        "locator": "正文:2268-2274",
+        "quote": "深圳市明彩新",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:2275-2290",
+        "quote": "旗下子公司早年已在中山拿地建成",
+        "source_ref": "seg-142"
+      },
+      {
+        "locator": "正文:2293-2299",
+        "quote": "世纪科技有限",
+        "source_ref": "seg-143"
+      },
+      {
+        "locator": "正文:2304-2320",
+        "quote": "生产基地，本次新增地块为前期厂区",
+        "source_ref": "seg-144"
+      },
+      {
+        "locator": "正文:2327-2343",
+        "quote": "剩余边角用地，地块条件一般、实用",
+        "source_ref": "seg-145"
+      },
+      {
+        "locator": "正文:2344-2360",
+        "quote": "性有限，旗下子公司系为配合当地政",
+        "source_ref": "seg-146"
+      },
+      {
+        "locator": "正文:2361-2377",
+        "quote": "府产业用地发展规划而拿地；目前企",
+        "source_ref": "seg-147"
+      },
+      {
+        "locator": "正文:2378-2393",
+        "quote": "业在龙华通过委托加工方式维持生",
+        "source_ref": "seg-148"
+      },
+      {
+        "locator": "正文:2394-2408",
+        "quote": "产经营，并明确暂无外迁计划。",
+        "source_ref": "seg-149"
+      },
+      {
+        "locator": "正文:2409-2425",
+        "quote": "6月8日经向企业相关负责人了解核",
+        "source_ref": "seg-150"
+      },
+      {
+        "locator": "正文:2426-2444",
+        "quote": "实，公司于2022年1月26日在安徽",
+        "source_ref": "seg-151"
+      },
+      {
+        "locator": "正文:2445-2461",
+        "quote": "芜湖高新开发区签订征地投资协议，",
+        "source_ref": "seg-152"
+      },
+      {
+        "locator": "正文:2462-2477",
+        "quote": "并注册成立安徽光达顺汽车零部件",
+        "source_ref": "seg-153"
+      },
+      {
+        "locator": "正文:2481-2487",
+        "quote": "深圳光达顺科",
+        "source_ref": "seg-154"
+      },
+      {
+        "locator": "正文:2498-2514",
+        "quote": "有限公司，现公司在安徽芜湖高新开",
+        "source_ref": "seg-155"
+      },
+      {
+        "locator": "正文:2518-2533",
+        "quote": "发区因建设二期厂房扩大生产需要",
+        "source_ref": "seg-156"
+      },
+      {
+        "locator": "正文:2534-2550",
+        "quote": "购地，企业相关负责人表示本次扩大",
+        "source_ref": "seg-157"
+      },
+      {
+        "locator": "正文:2551-2566",
+        "quote": "生产不影响坪山总部的生产及研发",
+        "source_ref": "seg-158"
+      },
+      {
+        "locator": "正文:2567-2582",
+        "quote": "规模，明确表示企业无外迁意向。",
+        "source_ref": "seg-159"
+      },
+      {
+        "locator": "正文:2586-2594",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-160"
+      },
+      {
+        "locator": "正文:2596-2608",
+        "quote": "二、重点企业名单更新情况",
+        "source_ref": "seg-161"
+      },
+      {
+        "locator": "正文:2609-2642",
+        "quote": "2025年7月，反内卷雷达已将首批九大类共12,763家我市优质企",
+        "source_ref": "seg-162"
+      },
+      {
+        "locator": "正文:2643-2673",
+        "quote": "业名单纳入重点监测范围，并建立风险监测、分级预警的跟踪机制。",
+        "source_ref": "seg-163"
+      },
+      {
+        "locator": "正文:2674-2704",
+        "quote": "经过一年的动态发展，雷达已结合重点企业名单的变化进行了及时更",
+        "source_ref": "seg-164"
+      },
+      {
+        "locator": "正文:2705-2735",
+        "quote": "新，例如新认定的一批专精特新企业已及时纳入监测范围。通过更新",
+        "source_ref": "seg-165"
+      },
+      {
+        "locator": "正文:2736-2766",
+        "quote": "工业百强企业、专精特新中小企业、瞪羚企业、独角兽企业、专精特",
+        "source_ref": "seg-166"
+      },
+      {
+        "locator": "正文:2767-2797",
+        "quote": "新“小巨人”企业、制造业单项冠军企业等重点企业数据，目前重点",
+        "source_ref": "seg-167"
+      },
+      {
+        "locator": "正文:2798-2830",
+        "quote": "监测企业已达14,634家，监测覆盖面进一步扩大，具体情况如下：",
+        "source_ref": "seg-168"
+      },
+      {
+        "locator": "正文:2842-2848",
+        "quote": "工业百强企业",
+        "source_ref": "seg-169"
+      },
+      {
+        "locator": "正文:2856-2863",
+        "quote": "深圳市上市企业",
+        "source_ref": "seg-170"
+      },
+      {
+        "locator": "正文:2869-2877",
+        "quote": "专精特新中小企业",
+        "source_ref": "seg-171"
+      },
+      {
+        "locator": "正文:2878-2885",
+        "quote": "12,086家",
+        "source_ref": "seg-172"
+      },
+      {
+        "locator": "正文:2912-2926",
+        "quote": "市属国企和创投机构投资的企业",
+        "source_ref": "seg-173"
+      },
+      {
+        "locator": "正文:2933-2944",
+        "quote": "专精特新“小巨人”企业",
+        "source_ref": "seg-174"
+      },
+      {
+        "locator": "正文:2945-2951",
+        "quote": "1,326家",
+        "source_ref": "seg-175"
+      },
+      {
+        "locator": "正文:2954-2960",
+        "quote": "单项冠军企业",
+        "source_ref": "seg-176"
+      },
+      {
+        "locator": "正文:2969-2975",
+        "quote": "龙头骨干企业",
+        "source_ref": "seg-177"
+      },
+      {
+        "locator": "正文:2976-2982",
+        "quote": "1,779家",
+        "source_ref": "seg-178"
+      },
+      {
+        "locator": "正文:2989-2997",
+        "quote": "14,634 家",
+        "source_ref": "seg-179"
+      },
+      {
+        "locator": "正文:2999-3007",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-180"
+      },
+      {
+        "locator": "正文:3009-3024",
+        "quote": "三、2026年6月企业预警分析",
+        "source_ref": "seg-181"
+      },
+      {
+        "locator": "正文:3025-3032",
+        "quote": "（一）总体分析",
+        "source_ref": "seg-182"
+      },
+      {
+        "locator": "正文:3033-3063",
+        "quote": "6月，“深i企”反内卷雷达预警企业总计58家，其中，红色预警",
+        "source_ref": "seg-183"
+      },
+      {
+        "locator": "正文:3064-3096",
+        "quote": "企业13家、橙色预警企业11家、黄色预警企业34家。预警企业主要",
+        "source_ref": "seg-184"
+      },
+      {
+        "locator": "正文:3097-3132",
+        "quote": "集中在南山区（15家）、宝安区（15家）、龙华区（10家）、光明区（7",
+        "source_ref": "seg-185"
+      },
+      {
+        "locator": "正文:3133-3164",
+        "quote": "家）和龙岗区（6家）。从企业所属标签来看，预警企业最多的为四上",
+        "source_ref": "seg-186"
+      },
+      {
+        "locator": "正文:3165-3199",
+        "quote": "企业（50家）、专精特新中小企业（26家）、龙头骨干企业（23家）、",
+        "source_ref": "seg-187"
+      },
+      {
+        "locator": "正文:3200-3233",
+        "quote": "成立15年以上的企业（22家）和专精特新“小巨人”企业（22家）。",
+        "source_ref": "seg-188"
+      },
+      {
+        "locator": "正文:3234-3267",
+        "quote": "行业分布主要集中在制造业（21家）、批发和零售业（10家）、科学研",
+        "source_ref": "seg-189"
+      },
+      {
+        "locator": "正文:3268-3300",
+        "quote": "究和技术服务业（9家）、信息传输、软件和信息技术服务业（9家）。",
+        "source_ref": "seg-190"
+      },
+      {
+        "locator": "正文:3301-3331",
+        "quote": "从宏观跟踪数据来看，各地与我市重点企业的对接，普遍聚焦具备较",
+        "source_ref": "seg-191"
+      },
+      {
+        "locator": "正文:3332-3360",
+        "quote": "强核心竞争力的芯片、半导体和智能机器人等领域科技类企业。",
+        "source_ref": "seg-192"
+      },
+      {
+        "locator": "正文:3361-3389",
+        "quote": "本月预警风险来源地主要集中在广东省、山东省、江苏省。较典",
+        "source_ref": "seg-193"
+      },
+      {
+        "locator": "正文:3390-3420",
+        "quote": "型的预警事件如：武汉市国资长江产业集团对深圳鲲云信息科技有限",
+        "source_ref": "seg-194"
+      },
+      {
+        "locator": "正文:3421-3451",
+        "quote": "公司进行了投资；北京市国资国科投资对星尘智能（深圳）有限公司",
+        "source_ref": "seg-195"
+      },
+      {
+        "locator": "正文:3452-3482",
+        "quote": "进行了投资；无锡市国资无锡产业集团对深圳市傲科光电子有限公司",
+        "source_ref": "seg-196"
+      },
+      {
+        "locator": "正文:3483-3513",
+        "quote": "进行了投资；广州市国资广汽资本对深圳瑞识科技股份有限公司进行",
+        "source_ref": "seg-197"
+      },
+      {
+        "locator": "正文:3514-3544",
+        "quote": "了投资；厦门市国资厦门火炬集团对深圳市驰速自动化设备有限公司",
+        "source_ref": "seg-198"
+      },
+      {
+        "locator": "正文:3545-3576",
+        "quote": "进行了投资；四川省成都市投促局、科技局在深圳举办“投资盖碗茶”",
+        "source_ref": "seg-199"
+      },
+      {
+        "locator": "正文:3577-3607",
+        "quote": "人工智能产业对接会；山东省青岛市李沧区具身智能机器人产业深圳",
+        "source_ref": "seg-200"
+      },
+      {
+        "locator": "正文:3608-3638",
+        "quote": "招商推介会在南山区举办；深圳市晶存科技股份有限公司的全资子公",
+        "source_ref": "seg-201"
+      },
+      {
+        "locator": "正文:3639-3669",
+        "quote": "司在广东省中山市进行了购地；深圳市景旺电子股份有限公司的全资",
+        "source_ref": "seg-202"
+      },
+      {
+        "locator": "正文:3670-3686",
+        "quote": "子公司在广东省珠海市进行了购地。",
+        "source_ref": "seg-203"
+      },
+      {
+        "locator": "正文:3690-3698",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-204"
+      },
+      {
+        "locator": "正文:3700-3707",
+        "quote": "）企业预警总览",
+        "source_ref": "seg-205"
+      },
+      {
+        "locator": "正文:3708-3714",
+        "quote": "202606",
+        "source_ref": "seg-206"
+      },
+      {
+        "locator": "正文:3717-3724",
+        "quote": ">企业预警总览",
+        "source_ref": "seg-207"
+      },
+      {
+        "locator": "正文:3725-3731",
+        "quote": "202606",
+        "source_ref": "seg-208"
+      },
+      {
+        "locator": "正文:3737-3750",
+        "quote": "触发预警企业 预警企业占比",
+        "source_ref": "seg-209"
+      },
+      {
+        "locator": "正文:3756-3769",
+        "quote": "触发预警企业 预警企业占比",
+        "source_ref": "seg-210"
+      },
+      {
+        "locator": "正文:3770-3776",
+        "quote": "14634家",
+        "source_ref": "seg-211"
+      },
+      {
+        "locator": "正文:3781-3787",
+        "quote": "0.39%6",
+        "source_ref": "seg-212"
+      },
+      {
+        "locator": "正文:3788-3794",
+        "quote": "14634家",
+        "source_ref": "seg-213"
+      },
+      {
+        "locator": "正文:3858-3866",
+        "quote": "企业预警行为分析",
+        "source_ref": "seg-214"
+      },
+      {
+        "locator": "正文:3867-3875",
+        "quote": "企业预警结构分析",
+        "source_ref": "seg-215"
+      },
+      {
+        "locator": "正文:3885-3893",
+        "quote": "企业预警行为分析",
+        "source_ref": "seg-216"
+      },
+      {
+        "locator": "正文:3894-3902",
+        "quote": "企业预警结构分析",
+        "source_ref": "seg-217"
+      },
+      {
+        "locator": "正文:3903-3911",
+        "quote": "专精特新中小企业",
+        "source_ref": "seg-218"
+      },
+      {
+        "locator": "正文:3916-3922",
+        "quote": "龙头骨干企业",
+        "source_ref": "seg-219"
+      },
+      {
+        "locator": "正文:3927-3938",
+        "quote": "外地来深推介会参会企业",
+        "source_ref": "seg-220"
+      },
+      {
+        "locator": "正文:3943-3952",
+        "quote": "成立15年以上企业",
+        "source_ref": "seg-221"
+      },
+      {
+        "locator": "正文:3966-3979",
+        "quote": "医 专稍特新“小巨人”企业",
+        "source_ref": "seg-222"
+      },
+      {
+        "locator": "正文:3984-3990",
+        "quote": "外地国资注资",
+        "source_ref": "seg-223"
+      },
+      {
+        "locator": "正文:3995-4004",
+        "quote": "成立5-10年企业",
+        "source_ref": "seg-224"
+      },
+      {
+        "locator": "正文:4009-4018",
+        "quote": "制造业单项冠军企业",
+        "source_ref": "seg-225"
+      },
+      {
+        "locator": "正文:4023-4038",
+        "quote": "外地部门来深调研对接清单内企业",
+        "source_ref": "seg-226"
+      },
+      {
+        "locator": "正文:4043-4053",
+        "quote": "成立10-15年企业",
+        "source_ref": "seg-227"
+      },
+      {
+        "locator": "正文:4058-4064",
+        "quote": "股权变更行为",
+        "source_ref": "seg-228"
+      },
+      {
+        "locator": "正文:4068-4075",
+        "quote": "深圳市上市企业",
+        "source_ref": "seg-229"
+      },
+      {
+        "locator": "正文:4081-4088",
+        "quote": "对外购地/建厂",
+        "source_ref": "seg-230"
+      },
+      {
+        "locator": "正文:4092-4101",
+        "quote": "四 工H业百强企业",
+        "source_ref": "seg-231"
+      },
+      {
+        "locator": "正文:4105-4117",
+        "quote": "外地部门来深直接考察企业",
+        "source_ref": "seg-232"
+      },
+      {
+        "locator": "正文:4121-4127",
+        "quote": "選 障羚企业",
+        "source_ref": "seg-233"
+      },
+      {
+        "locator": "正文:4152-4163",
+        "quote": "图1：预警企业行为分析",
+        "source_ref": "seg-234"
+      },
+      {
+        "locator": "正文:4164-4175",
+        "quote": "图2：预警企业结构分析",
+        "source_ref": "seg-235"
+      },
+      {
+        "locator": "正文:4212-4219",
+        "quote": "广西壮族自治区",
+        "source_ref": "seg-236"
+      },
+      {
+        "locator": "正文:4242-4263",
+        "quote": "图3：预警企业风险来源地域分布（单位：家）",
+        "source_ref": "seg-237"
+      },
+      {
+        "locator": "正文:4265-4273",
+        "quote": "## 第 9 页",
+        "source_ref": "seg-238"
+      },
+      {
+        "locator": "正文:4306-4325",
+        "quote": "图4：亮灯预警企业地域分布（单位：家）",
+        "source_ref": "seg-239"
+      },
+      {
+        "locator": "正文:4326-4348",
+        "quote": "房地产业，2 居民服务、修理和其他服务业，1",
+        "source_ref": "seg-240"
+      },
+      {
+        "locator": "正文:4349-4359",
+        "quote": "租赁和商务服务业，6",
+        "source_ref": "seg-241"
+      },
+      {
+        "locator": "正文:4360-4366",
+        "quote": "制造业，21",
+        "source_ref": "seg-242"
+      },
+      {
+        "locator": "正文:4367-4384",
+        "quote": "信息传输、软件和信息技术服务业，9",
+        "source_ref": "seg-243"
+      },
+      {
+        "locator": "正文:4385-4397",
+        "quote": "科学研究和技术服务业，9",
+        "source_ref": "seg-244"
+      },
+      {
+        "locator": "正文:4398-4407",
+        "quote": "批发和零售业，10",
+        "source_ref": "seg-245"
+      },
+      {
+        "locator": "正文:4408-4425",
+        "quote": "图5：预警企业行业分布（单位：家）",
+        "source_ref": "seg-246"
+      },
+      {
+        "locator": "正文:4429-4438",
+        "quote": "## 第 10 页",
+        "source_ref": "seg-247"
+      },
+      {
+        "locator": "正文:4440-4451",
+        "quote": "（二）红灯预警企业分析",
+        "source_ref": "seg-248"
+      },
+      {
+        "locator": "正文:4452-4481",
+        "quote": "本月，反内卷雷达红色预警企业共13家，主要为制造业，科学研",
+        "source_ref": "seg-249"
+      },
+      {
+        "locator": "正文:4482-4512",
+        "quote": "究和技术服务业，信息传输、软件和信息技术服务业，企业为专精特",
+        "source_ref": "seg-250"
+      },
+      {
+        "locator": "正文:4513-4543",
+        "quote": "新中小企业或龙头骨干企业，触发红色预警的主要原因是外地国资注",
+        "source_ref": "seg-251"
+      },
+      {
+        "locator": "正文:4544-4562",
+        "quote": "资、全资子公司购地建厂等。详情如下：",
+        "source_ref": "seg-252"
+      },
+      {
+        "locator": "正文:4563-4571",
+        "quote": "本月红色预警企业",
+        "source_ref": "seg-253"
+      },
+      {
+        "locator": "正文:4587-4599",
+        "quote": "深圳鲲云信息科技有限公司",
+        "source_ref": "seg-254"
+      },
+      {
+        "locator": "正文:4606-4618",
+        "quote": "星尘智能（深圳）有限公司",
+        "source_ref": "seg-255"
+      },
+      {
+        "locator": "正文:4625-4637",
+        "quote": "深圳市傲科光电子有限公司",
+        "source_ref": "seg-256"
+      },
+      {
+        "locator": "正文:4644-4656",
+        "quote": "深圳瑞识科技股份有限公司",
+        "source_ref": "seg-257"
+      },
+      {
+        "locator": "正文:4663-4677",
+        "quote": "深圳市驰速自动化设备有限公司",
+        "source_ref": "seg-258"
+      },
+      {
+        "locator": "正文:4684-4697",
+        "quote": "深圳芯能半导体技术有限公司",
+        "source_ref": "seg-259"
+      },
+      {
+        "locator": "正文:4704-4718",
+        "quote": "深圳市埃芯半导体科技有限公司",
+        "source_ref": "seg-260"
+      },
+      {
+        "locator": "正文:4725-4740",
+        "quote": "深圳市泰科思特精密工业有限公司",
+        "source_ref": "seg-261"
+      },
+      {
+        "locator": "正文:4747-4759",
+        "quote": "深圳秩益科技有限责任公司",
+        "source_ref": "seg-262"
+      },
+      {
+        "locator": "正文:4767-4779",
+        "quote": "维屾技术（深圳）有限公司",
+        "source_ref": "seg-263"
+      },
+      {
+        "locator": "正文:4787-4798",
+        "quote": "深圳市玄羽科技有限公司",
+        "source_ref": "seg-264"
+      },
+      {
+        "locator": "正文:4806-4816",
+        "quote": "深圳烯材科技有限公司",
+        "source_ref": "seg-265"
+      },
+      {
+        "locator": "正文:4824-4838",
+        "quote": "深圳索理德新材料科技有限公司",
+        "source_ref": "seg-266"
+      },
+      {
+        "locator": "正文:4846-4855",
+        "quote": "## 第 11 页",
+        "source_ref": "seg-267"
+      },
+      {
+        "locator": "正文:4857-4871",
+        "quote": "1.深圳鲲云信息科技有限公司",
+        "source_ref": "seg-268"
+      },
+      {
+        "locator": "正文:4872-4902",
+        "quote": "该企业总部位于福田区，成立于2017年，鲲云科技是全球领先的",
+        "source_ref": "seg-269"
+      },
+      {
+        "locator": "正文:4903-4936",
+        "quote": "人工智能算力和解决方案供应商。以开创性可重构数据流 AI 芯片技术",
+        "source_ref": "seg-270"
+      },
+      {
+        "locator": "正文:4937-4967",
+        "quote": "为核心，构建算力、算法、平台三大关键服务能力，为智慧城市、智",
+        "source_ref": "seg-271"
+      },
+      {
+        "locator": "正文:4968-5001",
+        "quote": "慧能源、智能制造等领域提供好用易用的AI 算力服务和行业解决方案，",
+        "source_ref": "seg-272"
+      },
+      {
+        "locator": "正文:5002-5037",
+        "quote": "携手三大运营商、头部集成商等2000+合作伙伴落地6000+项目，赋能",
+        "source_ref": "seg-273"
+      },
+      {
+        "locator": "正文:5038-5068",
+        "quote": "千行百业的智能化改造和数字化转型。企业触发红色预警的主要原因",
+        "source_ref": "seg-274"
+      },
+      {
+        "locator": "正文:5069-5098",
+        "quote": "为长江产业集团（武汉市）国企/政府引导基金对其进行了投资。",
+        "source_ref": "seg-275"
+      },
+      {
+        "locator": "正文:5099-5113",
+        "quote": "Corerain NaSOH",
+        "source_ref": "seg-276"
+      },
+      {
+        "locator": "正文:5114-5121",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-277"
+      },
+      {
+        "locator": "正文:5148-5163",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-278"
+      },
+      {
+        "locator": "正文:5164-5171",
+        "quote": "龙头骨干企业，",
+        "source_ref": "seg-279"
+      },
+      {
+        "locator": "正文:5172-5180",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-280"
+      },
+      {
+        "locator": "正文:5186-5193",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-281"
+      },
+      {
+        "locator": "正文:5200-5223",
+        "quote": "投资方：普罗资本，清源投资，长江产业集团，山东",
+        "source_ref": "seg-282"
+      },
+      {
+        "locator": "正文:5231-5239",
+        "quote": "5-10年企业，",
+        "source_ref": "seg-283"
+      },
+      {
+        "locator": "正文:5245-5268",
+        "quote": "发展投资集团，其中，长江产业集团（武汉市）是国",
+        "source_ref": "seg-284"
+      },
+      {
+        "locator": "正文:5274-5281",
+        "quote": "专精特新“小巨",
+        "source_ref": "seg-285"
+      },
+      {
+        "locator": "正文:5287-5296",
+        "quote": "企/政府引导基金。",
+        "source_ref": "seg-286"
+      },
+      {
+        "locator": "正文:5310-5337",
+        "quote": "投资时间：2025-09-11 至2026-03-26",
+        "source_ref": "seg-287"
+      },
+      {
+        "locator": "正文:5338-5361",
+        "quote": "该企业分别在湖北省武汉市、山东省青岛市、浙江省",
+        "source_ref": "seg-288"
+      },
+      {
+        "locator": "正文:5362-5378",
+        "quote": "台州市等地投资设立了3家子公司。",
+        "source_ref": "seg-289"
+      },
+      {
+        "locator": "正文:5382-5391",
+        "quote": "## 第 12 页",
+        "source_ref": "seg-290"
+      },
+      {
+        "locator": "正文:5393-5408",
+        "quote": "2. 星尘智能（深圳）有限公司",
+        "source_ref": "seg-291"
+      },
+      {
+        "locator": "正文:5409-5447",
+        "quote": "该企业位于南山区，成立于2022年，公司首创面向 AI（Design for",
+        "source_ref": "seg-292"
+      },
+      {
+        "locator": "正文:5452-5484",
+        "quote": "DFAI）的软硬件一体化系统架构，将“AI 智能”与“最强操作”",
+        "source_ref": "seg-293"
+      },
+      {
+        "locator": "正文:5485-5515",
+        "quote": "深度耦合，在具身智能数据获取上取得关键突破，让机器人能像人一",
+        "source_ref": "seg-294"
+      },
+      {
+        "locator": "正文:5516-5546",
+        "quote": "样学习、思考和劳动，与人流畅智能交互。目前，星尘智能机器人已",
+        "source_ref": "seg-295"
+      },
+      {
+        "locator": "正文:5547-5577",
+        "quote": "在科研、商业服务、文娱演出及工业等多个领域落地应用，与中国电",
+        "source_ref": "seg-296"
+      },
+      {
+        "locator": "正文:5578-5608",
+        "quote": "信、腾讯、百度、丰田、长安、京东、央视、蚂蚁、仙工智能等多行",
+        "source_ref": "seg-297"
+      },
+      {
+        "locator": "正文:5609-5641",
+        "quote": "业的头部客户合作，推动绳驱 AI机器人在多场景加速落地。企业触发",
+        "source_ref": "seg-298"
+      },
+      {
+        "locator": "正文:5642-5673",
+        "quote": "红色预警的主要原因为国科投资（北京市）国企/政府引导基金对其进",
+        "source_ref": "seg-299"
+      },
+      {
+        "locator": "正文:5680-5687",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-300"
+      },
+      {
+        "locator": "正文:5714-5729",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-301"
+      },
+      {
+        "locator": "正文:5730-5737",
+        "quote": "融资轮次：B轮",
+        "source_ref": "seg-302"
+      },
+      {
+        "locator": "正文:5753-5765",
+        "quote": "融资金额：10亿元人民币",
+        "source_ref": "seg-303"
+      },
+      {
+        "locator": "正文:5773-5780",
+        "quote": "业，四上企业，",
+        "source_ref": "seg-304"
+      },
+      {
+        "locator": "正文:5786-5809",
+        "quote": "投资方：博华资本，扬州龙川控股，猎聘网，科德教",
+        "source_ref": "seg-305"
+      },
+      {
+        "locator": "正文:5810-5833",
+        "quote": "育，中博聚力，中科创达，国科投资，其中，国科投",
+        "source_ref": "seg-306"
+      },
+      {
+        "locator": "正文:5839-5846",
+        "quote": "成立1-5年企",
+        "source_ref": "seg-307"
+      },
+      {
+        "locator": "正文:5859-5876",
+        "quote": "资（北京市）是国企/政府引导基金。",
+        "source_ref": "seg-308"
+      },
+      {
+        "locator": "正文:5882-5909",
+        "quote": "投资时间：2025-12-03 至2026-05-13",
+        "source_ref": "seg-309"
+      },
+      {
+        "locator": "正文:5910-5933",
+        "quote": "该企业在广东省惠州市、江苏省无锡市、江苏省扬州",
+        "source_ref": "seg-310"
+      },
+      {
+        "locator": "正文:5934-5948",
+        "quote": "市投资设立了3家全资子公司。",
+        "source_ref": "seg-311"
+      },
+      {
+        "locator": "正文:5953-5962",
+        "quote": "## 第 13 页",
+        "source_ref": "seg-312"
+      },
+      {
+        "locator": "正文:5964-5978",
+        "quote": "3.深圳市傲科光电子有限公司",
+        "source_ref": "seg-313"
+      },
+      {
+        "locator": "正文:5979-6009",
+        "quote": "该企业总部位于南山区，成立于2016年，是一家专注于高速光互",
+        "source_ref": "seg-314"
+      },
+      {
+        "locator": "正文:6010-6040",
+        "quote": "连芯片设计、开发与销售的国家高新技术企业。该企业主要产品包括",
+        "source_ref": "seg-315"
+      },
+      {
+        "locator": "正文:6041-6072",
+        "quote": "驱动器芯片、跨阻放大器芯片等，应用于数据中心、5G网络等光通信",
+        "source_ref": "seg-316"
+      },
+      {
+        "locator": "正文:6073-6110",
+        "quote": "一领域。在光电集成芯片领域有所布局，其产品包括 400G/800G等芯片。",
+        "source_ref": "seg-317"
+      },
+      {
+        "locator": "正文:6111-6141",
+        "quote": "公司已进行多轮融资，投资方包括国投创业、中电华登等机构。创始",
+        "source_ref": "seg-318"
+      },
+      {
+        "locator": "正文:6142-6175",
+        "quote": "人商松泉曾担任英特尔（Intel）首席科学家。企业触发红色预警的主",
+        "source_ref": "seg-319"
+      },
+      {
+        "locator": "正文:6176-6207",
+        "quote": "要原因是无锡产业集团（江苏省无锡市）国企/政府引导基金对其进行",
+        "source_ref": "seg-320"
+      },
+      {
+        "locator": "正文:6213-6220",
+        "quote": "Aluksen",
+        "source_ref": "seg-321"
+      },
+      {
+        "locator": "正文:6221-6228",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-322"
+      },
+      {
+        "locator": "正文:6255-6270",
+        "quote": "发布时间：2026-06-19",
+        "source_ref": "seg-323"
+      },
+      {
+        "locator": "正文:6271-6281",
+        "quote": "融资金额：亿级人民币",
+        "source_ref": "seg-324"
+      },
+      {
+        "locator": "正文:6282-6288",
+        "quote": "四上企业，成",
+        "source_ref": "seg-325"
+      },
+      {
+        "locator": "正文:6303-6311",
+        "quote": "立10-15年企",
+        "source_ref": "seg-326"
+      },
+      {
+        "locator": "正文:6312-6318",
+        "quote": "信息传输、软",
+        "source_ref": "seg-327"
+      },
+      {
+        "locator": "正文:6319-6340",
+        "quote": "投资方：松禾资本，无锡产业集团，其中，无锡",
+        "source_ref": "seg-328"
+      },
+      {
+        "locator": "正文:6341-6347",
+        "quote": "件和信息技术",
+        "source_ref": "seg-329"
+      },
+      {
+        "locator": "正文:6348-6368",
+        "quote": "产业集团（无锡市）是国企/政府引导基金。",
+        "source_ref": "seg-330"
+      },
+      {
+        "locator": "正文:6374-6380",
+        "quote": "业，专精特新",
+        "source_ref": "seg-331"
+      },
+      {
+        "locator": "正文:6393-6421",
+        "quote": "投资时间：2025-12-01 至 2026-03-18",
+        "source_ref": "seg-332"
+      },
+      {
+        "locator": "正文:6422-6443",
+        "quote": "该企业在浙江省杭州市、江苏省无锡市投资设立",
+        "source_ref": "seg-333"
+      },
+      {
+        "locator": "正文:6444-6452",
+        "quote": "了2家全资子公司",
+        "source_ref": "seg-334"
+      },
+      {
+        "locator": "正文:6457-6466",
+        "quote": "## 第 14 页",
+        "source_ref": "seg-335"
+      },
+      {
+        "locator": "正文:6468-6482",
+        "quote": "4.深圳瑞识科技股份有限公司",
+        "source_ref": "seg-336"
+      },
+      {
+        "locator": "正文:6483-6513",
+        "quote": "该企业总部位于南山区，是一家成立于2018年的国家级专精特新",
+        "source_ref": "seg-337"
+      },
+      {
+        "locator": "正文:6514-6549",
+        "quote": "“小巨人”企业。该企业由美国海归博士团队创立，专注于半导体 VCSEL",
+        "source_ref": "seg-338"
+      },
+      {
+        "locator": "正文:6550-6580",
+        "quote": "光芯片及光学解决方案的研发与产业化，产品广泛应用于智能驾驶、",
+        "source_ref": "seg-339"
+      },
+      {
+        "locator": "正文:6581-6611",
+        "quote": "消费电子、机器人及医疗美容等领域。其车规级芯片已搭载于比亚迪",
+        "source_ref": "seg-340"
+      },
+      {
+        "locator": "正文:6612-6645",
+        "quote": "等车型，并在扫地机器人传感器市场占有份额。公司累计出货 VCSEL",
+        "source_ref": "seg-341"
+      },
+      {
+        "locator": "正文:6646-6676",
+        "quote": "芯片超2亿颗，已完成C轮数亿元融资，投资方包括深创投、合肥产",
+        "source_ref": "seg-342"
+      },
+      {
+        "locator": "正文:6677-6708",
+        "quote": "投等机构。企业触发红色预警的主要原因为广汽资本（广州市）国企/",
+        "source_ref": "seg-343"
+      },
+      {
+        "locator": "正文:6709-6723",
+        "quote": "政府引导基金对其进行了投资。",
+        "source_ref": "seg-344"
+      },
+      {
+        "locator": "正文:6748-6754",
+        "quote": "红色预警企业",
+        "source_ref": "seg-345"
+      },
+      {
+        "locator": "正文:6776-6783",
+        "quote": "瞪羚企业，龙头",
+        "source_ref": "seg-346"
+      },
+      {
+        "locator": "正文:6789-6796",
+        "quote": "骨干企业，四上",
+        "source_ref": "seg-347"
+      },
+      {
+        "locator": "正文:6797-6812",
+        "quote": "发布时间：2026-06-06",
+        "source_ref": "seg-348"
+      },
+      {
+        "locator": "正文:6818-6825",
+        "quote": "企业，近5年市",
+        "source_ref": "seg-349"
+      },
+      {
+        "locator": "正文:6826-6834",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-350"
+      },
+      {
+        "locator": "正文:6842-6848",
+        "quote": "属国资投资企",
+        "source_ref": "seg-351"
+      },
+      {
+        "locator": "正文:6853-6876",
+        "quote": "投资方：广汽资本，其中，广汽资本（广州市）是国",
+        "source_ref": "seg-352"
+      },
+      {
+        "locator": "正文:6882-6890",
+        "quote": "业，成立5-10",
+        "source_ref": "seg-353"
+      },
+      {
+        "locator": "正文:6891-6900",
+        "quote": "企/政府引导基金。",
+        "source_ref": "seg-354"
+      },
+      {
+        "locator": "正文:6901-6908",
+        "quote": "年企业，专精特",
+        "source_ref": "seg-355"
+      },
+      {
+        "locator": "正文:6914-6921",
+        "quote": "新“小巨人”企",
+        "source_ref": "seg-356"
+      },
+      {
+        "locator": "正文:6922-6937",
+        "quote": "投资时间：2025-07-25",
+        "source_ref": "seg-357"
+      },
+      {
+        "locator": "正文:6940-6961",
+        "quote": "该企业在陕西省西安市投资设立了一家子公司。",
+        "source_ref": "seg-358"
+      },
+      {
+        "locator": "正文:6966-6975",
+        "quote": "## 第 15 页",
+        "source_ref": "seg-359"
+      },
+      {
+        "locator": "正文:6977-6994",
+        "quote": "5. 深圳市驰速自动化设备有限公司",
+        "source_ref": "seg-360"
+      },
+      {
+        "locator": "正文:6995-7025",
+        "quote": "该企业总部位于宝安区，成立于2012年，旗下拥有“雷鸣豹”设",
+        "source_ref": "seg-361"
+      },
+      {
+        "locator": "正文:7026-7056",
+        "quote": "备品牌，深耕工业自动锁付领域十余年。该企业坐拥一万平米标准化",
+        "source_ref": "seg-362"
+      },
+      {
+        "locator": "正文:7057-7089",
+        "quote": "生产基地，330余人研发生产团队，锁付模组、送料机构等核心零部件",
+        "source_ref": "seg-363"
+      },
+      {
+        "locator": "正文:7090-7121",
+        "quote": "全部自研自产，累计持有60余项专利与多项软件著作权。主营视觉对",
+        "source_ref": "seg-364"
+      },
+      {
+        "locator": "正文:7122-7152",
+        "quote": "位锁螺丝机、多轴伺服锁付设备、流水线全自动锁付线、手持式送钉",
+        "source_ref": "seg-365"
+      },
+      {
+        "locator": "正文:7153-7187",
+        "quote": "机及大型非标紧固产线，锁付精度可达士0.02mm，适配3C电子、汽车",
+        "source_ref": "seg-366"
+      },
+      {
+        "locator": "正文:7188-7218",
+        "quote": "零部件、家电、新能源、医疗器械等行业。企业触发红色预警的主要",
+        "source_ref": "seg-367"
+      },
+      {
+        "locator": "正文:7219-7250",
+        "quote": "原因为厦门火炬集团（厦门市）国企/政府引导基金对其进行了投资。",
+        "source_ref": "seg-368"
+      },
+      {
+        "locator": "正文:7251-7258",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-369"
+      },
+      {
+        "locator": "正文:7285-7300",
+        "quote": "发布时间：2026-06-16",
+        "source_ref": "seg-370"
+      },
+      {
+        "locator": "正文:7306-7314",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-371"
+      },
+      {
+        "locator": "正文:7315-7322",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-372"
+      },
+      {
+        "locator": "正文:7323-7341",
+        "quote": "投资方：厦门火炬集团，其中，厦门火炬",
+        "source_ref": "seg-373"
+      },
+      {
+        "locator": "正文:7354-7364",
+        "quote": "10-15年企业，专",
+        "source_ref": "seg-374"
+      },
+      {
+        "locator": "正文:7369-7387",
+        "quote": "集团（厦门市）是国企/政府引导基金。",
+        "source_ref": "seg-375"
+      },
+      {
+        "locator": "正文:7402-7417",
+        "quote": "投资时间：2025-12-15",
+        "source_ref": "seg-376"
+      },
+      {
+        "locator": "正文:7418-7435",
+        "quote": "该企业在江苏省苏州市设立了一家子公",
+        "source_ref": "seg-377"
+      },
+      {
+        "locator": "正文:7443-7452",
+        "quote": "## 第 16 页",
+        "source_ref": "seg-378"
+      },
+      {
+        "locator": "正文:7454-7470",
+        "quote": "6. 深圳芯能半导体技术有限公司",
+        "source_ref": "seg-379"
+      },
+      {
+        "locator": "正文:7471-7505",
+        "quote": "该企业位于龙岗区，成立于2013年，专注 IGBT 芯片、驱动IC、",
+        "source_ref": "seg-380"
+      },
+      {
+        "locator": "正文:7506-7536",
+        "quote": "功率模块全链条自研产销。已搭建深圳、上海、苏州三大研发中心，",
+        "source_ref": "seg-381"
+      },
+      {
+        "locator": "正文:7537-7567",
+        "quote": "在合肥布局车规级功率模块封装基地，在全国多地设立销售网点，团",
+        "source_ref": "seg-382"
+      },
+      {
+        "locator": "正文:7568-7599",
+        "quote": "队150余人，研发人员占比超五成，累计持有百余项专利。该企业覆",
+        "source_ref": "seg-383"
+      },
+      {
+        "locator": "正文:7600-7640",
+        "quote": "盖600V/1200V全系列IGBT 单管、IPM、SiC器件及驱动芯片，产品适",
+        "source_ref": "seg-384"
+      },
+      {
+        "locator": "正文:7641-7672",
+        "quote": "配工控伺服、变频家电、光伏储能、新能源汽车、电力电网五大赛道，",
+        "source_ref": "seg-385"
+      },
+      {
+        "locator": "正文:7673-7705",
+        "quote": "累计出货超十亿颗，合作客户超1600家。企业触发红色预警的主要原",
+        "source_ref": "seg-386"
+      },
+      {
+        "locator": "正文:7706-7736",
+        "quote": "因为合肥产投集团（合肥市）国企/政府引导基金对其进行了投资。",
+        "source_ref": "seg-387"
+      },
+      {
+        "locator": "正文:7737-7743",
+        "quote": "红色预警企业",
+        "source_ref": "seg-388"
+      },
+      {
+        "locator": "正文:7770-7785",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-389"
+      },
+      {
+        "locator": "正文:7786-7796",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-390"
+      },
+      {
+        "locator": "正文:7802-7809",
+        "quote": "瞪羚企业，成立",
+        "source_ref": "seg-391"
+      },
+      {
+        "locator": "正文:7810-7828",
+        "quote": "投资方：合创资本，金通资本，合肥产投",
+        "source_ref": "seg-392"
+      },
+      {
+        "locator": "正文:7836-7846",
+        "quote": "10-15年企业，专",
+        "source_ref": "seg-393"
+      },
+      {
+        "locator": "正文:7847-7865",
+        "quote": "集团，远智先行，杭广熠熠，中朴资产，",
+        "source_ref": "seg-394"
+      },
+      {
+        "locator": "正文:7871-7879",
+        "quote": "精特新“小巨人”",
+        "source_ref": "seg-395"
+      },
+      {
+        "locator": "正文:7884-7902",
+        "quote": "其中，合肥产投集团（合肥市）是国企/",
+        "source_ref": "seg-396"
+      },
+      {
+        "locator": "正文:7908-7915",
+        "quote": "政府引导基金。",
+        "source_ref": "seg-397"
+      },
+      {
+        "locator": "正文:7921-7936",
+        "quote": "投资时间：2025-09-23",
+        "source_ref": "seg-398"
+      },
+      {
+        "locator": "正文:7937-7954",
+        "quote": "该企业在浙江省绍兴市设立了一家子公",
+        "source_ref": "seg-399"
+      },
+      {
+        "locator": "正文:7962-7971",
+        "quote": "## 第 17 页",
+        "source_ref": "seg-400"
+      },
+      {
+        "locator": "正文:7973-7989",
+        "quote": "7.深圳市埃芯半导体科技有限公司",
+        "source_ref": "seg-401"
+      },
+      {
+        "locator": "正文:7990-8020",
+        "quote": "该企业总部位于龙华区，成立于2020年，是一家半导体设备高科",
+        "source_ref": "seg-402"
+      },
+      {
+        "locator": "正文:8021-8051",
+        "quote": "技公司，专业从事半导体晶圆制造前道量测和检测设备的研发、制造",
+        "source_ref": "seg-403"
+      },
+      {
+        "locator": "正文:8052-8082",
+        "quote": "和销售。产品涵盖光学薄膜量测、光学关键尺寸量测、光学衍射套刻",
+        "source_ref": "seg-404"
+      },
+      {
+        "locator": "正文:8083-8116",
+        "quote": "量测、光学集成量测、X射线薄膜量测、X 射线材料性能量测、X 射线",
+        "source_ref": "seg-405"
+      },
+      {
+        "locator": "正文:8117-8147",
+        "quote": "成分及表面污染量测等系列产品及解决方案。埃芯半导体人员规模近",
+        "source_ref": "seg-406"
+      },
+      {
+        "locator": "正文:8148-8181",
+        "quote": "300人，研发人员占比约60%，其技术路线包括底层创新与关键部件研",
+        "source_ref": "seg-407"
+      },
+      {
+        "locator": "正文:8182-8213",
+        "quote": "发。企业触发红色预警的主要原因为亦庄国投（北京市）国企/政府引",
+        "source_ref": "seg-408"
+      },
+      {
+        "locator": "正文:8214-8225",
+        "quote": "导基金对其进行了投资。",
+        "source_ref": "seg-409"
+      },
+      {
+        "locator": "正文:8226-8233",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-410"
+      },
+      {
+        "locator": "正文:8260-8275",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-411"
+      },
+      {
+        "locator": "正文:8276-8284",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-412"
+      },
+      {
+        "locator": "正文:8285-8292",
+        "quote": "龙头骨干企业，",
+        "source_ref": "seg-413"
+      },
+      {
+        "locator": "正文:8293-8316",
+        "quote": "投资方：亦庄国投，中小担创投，合肥高投，华沃斯",
+        "source_ref": "seg-414"
+      },
+      {
+        "locator": "正文:8322-8329",
+        "quote": "四上企业，近5",
+        "source_ref": "seg-415"
+      },
+      {
+        "locator": "正文:8330-8353",
+        "quote": "基金，其中，亦庄国投（北京市）是国企/政府引导",
+        "source_ref": "seg-416"
+      },
+      {
+        "locator": "正文:8354-8360",
+        "quote": "年市属国资投",
+        "source_ref": "seg-417"
+      },
+      {
+        "locator": "正文:8377-8383",
+        "quote": "资企业，成立",
+        "source_ref": "seg-418"
+      },
+      {
+        "locator": "正文:8396-8404",
+        "quote": "5-10年企业，",
+        "source_ref": "seg-419"
+      },
+      {
+        "locator": "正文:8405-8433",
+        "quote": "2026-03-04，调研考察，江苏省无锡市新吴区委书记",
+        "source_ref": "seg-420"
+      },
+      {
+        "locator": "正文:8434-8441",
+        "quote": "专精特新“小巨",
+        "source_ref": "seg-421"
+      },
+      {
+        "locator": "正文:8442-8464",
+        "quote": "崔荣国，湖南省郴州市高新区党工委书记王卫东。",
+        "source_ref": "seg-422"
+      },
+      {
+        "locator": "正文:8475-8502",
+        "quote": "投资时间：2025-07-09 至2026-01-29",
+        "source_ref": "seg-423"
+      },
+      {
+        "locator": "正文:8503-8526",
+        "quote": "该企业在北京市、安徽省合肥市、湖北省武汉市、上",
+        "source_ref": "seg-424"
+      },
+      {
+        "locator": "正文:8527-8542",
+        "quote": "海市等地投资设立了4家子公司。",
+        "source_ref": "seg-425"
+      },
+      {
+        "locator": "正文:8547-8556",
+        "quote": "## 第 18 页",
+        "source_ref": "seg-426"
+      },
+      {
+        "locator": "正文:8558-8576",
+        "quote": "8. 深圳市泰科思特精密工业有限公司",
+        "source_ref": "seg-427"
+      },
+      {
+        "locator": "正文:8577-8607",
+        "quote": "该企业总部位于龙华区，成立于2018年，是一家专注于泛半导体",
+        "source_ref": "seg-428"
+      },
+      {
+        "locator": "正文:8608-8639",
+        "quote": "高端设备制造的国际化企业，目前已启动IPO进程，企业核心业务是",
+        "source_ref": "seg-429"
+      },
+      {
+        "locator": "正文:8640-8670",
+        "quote": "为泛半导体领域提供高端制造设备解决方案，产品线主要分为干法和",
+        "source_ref": "seg-430"
+      },
+      {
+        "locator": "正文:8671-8702",
+        "quote": "湿法两大类，广泛应用于IC载板、先进封装及光伏新能源等尖端制造",
+        "source_ref": "seg-431"
+      },
+      {
+        "locator": "正文:8703-8735",
+        "quote": "领域，在AI服务器PCB及IC载板设备领域具有较高市场占有率。企",
+        "source_ref": "seg-432"
+      },
+      {
+        "locator": "正文:8736-8767",
+        "quote": "业触发红色预警的主要原因为东实集团（东莞市）国企/政府引导基金",
+        "source_ref": "seg-433"
+      },
+      {
+        "locator": "正文:8768-8776",
+        "quote": "对其进行了投资。",
+        "source_ref": "seg-434"
+      },
+      {
+        "locator": "正文:8777-8783",
+        "quote": "NIOTAY",
+        "source_ref": "seg-435"
+      },
+      {
+        "locator": "正文:8784-8791",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-436"
+      },
+      {
+        "locator": "正文:8818-8833",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-437"
+      },
+      {
+        "locator": "正文:8834-8844",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-438"
+      },
+      {
+        "locator": "正文:8851-8858",
+        "quote": "成立5-10年",
+        "source_ref": "seg-439"
+      },
+      {
+        "locator": "正文:8859-8878",
+        "quote": "投资方：国能金汇，东方晨星，东实集团，",
+        "source_ref": "seg-440"
+      },
+      {
+        "locator": "正文:8887-8893",
+        "quote": "企业，专精特",
+        "source_ref": "seg-441"
+      },
+      {
+        "locator": "正文:8894-8913",
+        "quote": "中科乐融，思华致远，其中，东实集团（东",
+        "source_ref": "seg-442"
+      },
+      {
+        "locator": "正文:8920-8926",
+        "quote": "新“小巨人”",
+        "source_ref": "seg-443"
+      },
+      {
+        "locator": "正文:8931-8945",
+        "quote": "莞市）是国企/政府引导基金。",
+        "source_ref": "seg-444"
+      },
+      {
+        "locator": "正文:8954-8969",
+        "quote": "投资时间：2026-03-23",
+        "source_ref": "seg-445"
+      },
+      {
+        "locator": "正文:8970-8989",
+        "quote": "该企业在江苏省苏州市投资成立了一家子公",
+        "source_ref": "seg-446"
+      },
+      {
+        "locator": "正文:8997-9006",
+        "quote": "## 第 19 页",
+        "source_ref": "seg-447"
+      },
+      {
+        "locator": "正文:9008-9022",
+        "quote": "9.深圳秩益科技有限责任公司",
+        "source_ref": "seg-448"
+      },
+      {
+        "locator": "正文:9023-9055",
+        "quote": "该企业总部位于龙华区，成立于2021年，是一家专注于CAE 仿真",
+        "source_ref": "seg-449"
+      },
+      {
+        "locator": "正文:9056-9086",
+        "quote": "软件研发的高科技企业，主要提供工业彷真解决方案与技术服务，涵",
+        "source_ref": "seg-450"
+      },
+      {
+        "locator": "正文:9087-9117",
+        "quote": "盖软件开发、云计算及工业互联网数据服务等业务。秩益科技坚持核",
+        "source_ref": "seg-451"
+      },
+      {
+        "locator": "正文:9118-9148",
+        "quote": "心求解器自主研发，在深圳清华大学研究院设立计算流体力学工业软",
+        "source_ref": "seg-452"
+      },
+      {
+        "locator": "正文:9149-9180",
+        "quote": "件研发中心，西安交通大学苏州研究院设立CAB仿真平台研发中心。",
+        "source_ref": "seg-453"
+      },
+      {
+        "locator": "正文:9181-9211",
+        "quote": "研发团队聚合了强大的软件研发背景、工程仿真技术背景及行业工程",
+        "source_ref": "seg-454"
+      },
+      {
+        "locator": "正文:9212-9244",
+        "quote": "应用背景，其中博硕士占比70%+，国家级人才2人，省级人才1人。",
+        "source_ref": "seg-455"
+      },
+      {
+        "locator": "正文:9245-9276",
+        "quote": "企业触发红色预警的主要原因为毅达资本（南京市）国企/政府引导基",
+        "source_ref": "seg-456"
+      },
+      {
+        "locator": "正文:9277-9286",
+        "quote": "金对其进行了投资。",
+        "source_ref": "seg-457"
+      },
+      {
+        "locator": "正文:9287-9293",
+        "quote": "红色预警企业",
+        "source_ref": "seg-458"
+      },
+      {
+        "locator": "正文:9325-9333",
+        "quote": "近5年市属国资投",
+        "source_ref": "seg-459"
+      },
+      {
+        "locator": "正文:9341-9350",
+        "quote": "资企业，成立1-5",
+        "source_ref": "seg-460"
+      },
+      {
+        "locator": "正文:9351-9357",
+        "quote": "科学研究和技",
+        "source_ref": "seg-461"
+      },
+      {
+        "locator": "正文:9358-9373",
+        "quote": "发布时间：2026-06-15",
+        "source_ref": "seg-462"
+      },
+      {
+        "locator": "正文:9379-9387",
+        "quote": "年企业，专精特新",
+        "source_ref": "seg-463"
+      },
+      {
+        "locator": "正文:9393-9403",
+        "quote": "融资金额：亿级人民币",
+        "source_ref": "seg-464"
+      },
+      {
+        "locator": "正文:9407-9426",
+        "quote": "投资方：毅达资本，比丘资本，其中，毅达",
+        "source_ref": "seg-465"
+      },
+      {
+        "locator": "正文:9427-9445",
+        "quote": "资本（南京市）是国企/政府引导基金。",
+        "source_ref": "seg-466"
+      },
+      {
+        "locator": "正文:9450-9459",
+        "quote": "## 第 20 页",
+        "source_ref": "seg-467"
+      },
+      {
+        "locator": "正文:9461-9477",
+        "quote": "10. 维屾技术（深圳）有限公司",
+        "source_ref": "seg-468"
+      },
+      {
+        "locator": "正文:9478-9509",
+        "quote": "该企业总部位于龙华区，成立于2022年，公司是数据中心IDC绿",
+        "source_ref": "seg-469"
+      },
+      {
+        "locator": "正文:9510-9541",
+        "quote": "色温控、相变蒸发冷节能系统专精特新高新技术企业，专注数据中心、",
+        "source_ref": "seg-470"
+      },
+      {
+        "locator": "正文:9542-9573",
+        "quote": "算力机房、关键IT场景散热与电力基础设施，主打高节能制冷整体解",
+        "source_ref": "seg-471"
+      },
+      {
+        "locator": "正文:9574-9605",
+        "quote": "决方案，是国内少数具备全链条蒸发冷氟泵系统自研量产能力的厂商。",
+        "source_ref": "seg-472"
+      },
+      {
+        "locator": "正文:9606-9636",
+        "quote": "是国内唯一可同步提供系统整机、制冷液体输送、制冷剂气体输送三",
+        "source_ref": "seg-473"
+      },
+      {
+        "locator": "正文:9637-9667",
+        "quote": "套完整解决方案的企业，拥有大量系统级发明专利。企业触发红色预",
+        "source_ref": "seg-474"
+      },
+      {
+        "locator": "正文:9668-9699",
+        "quote": "警的主要原因为中山金控（中山市）国企/政府引导基金对其进行了投",
+        "source_ref": "seg-475"
+      },
+      {
+        "locator": "正文:9703-9709",
+        "quote": "红色預警企业",
+        "source_ref": "seg-476"
+      },
+      {
+        "locator": "正文:9736-9751",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-477"
+      },
+      {
+        "locator": "正文:9752-9762",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-478"
+      },
+      {
+        "locator": "正文:9768-9776",
+        "quote": "四上企业，近5年",
+        "source_ref": "seg-479"
+      },
+      {
+        "locator": "正文:9777-9795",
+        "quote": "投资方：中山金控，其中，中山金控（中",
+        "source_ref": "seg-480"
+      },
+      {
+        "locator": "正文:9804-9811",
+        "quote": "市属国资投资企",
+        "source_ref": "seg-481"
+      },
+      {
+        "locator": "正文:9812-9826",
+        "quote": "山市）是国企/政府引导基金。",
+        "source_ref": "seg-482"
+      },
+      {
+        "locator": "正文:9832-9841",
+        "quote": "业，成立1-5年企",
+        "source_ref": "seg-483"
+      },
+      {
+        "locator": "正文:9851-9859",
+        "quote": "业，专精特新企业",
+        "source_ref": "seg-484"
+      },
+      {
+        "locator": "正文:9860-9875",
+        "quote": "投资时间：2025-05-20",
+        "source_ref": "seg-485"
+      },
+      {
+        "locator": "正文:9876-9894",
+        "quote": "该企业在广东省中山市投资设立了一家子",
+        "source_ref": "seg-486"
+      },
+      {
+        "locator": "正文:9899-9911",
+        "quote": "持股比例：100.00%",
+        "source_ref": "seg-487"
+      },
+      {
+        "locator": "正文:9916-9925",
+        "quote": "## 第 21 页",
+        "source_ref": "seg-488"
+      },
+      {
+        "locator": "正文:9927-9941",
+        "quote": "11.深圳市玄羽科技有限公司",
+        "source_ref": "seg-489"
+      },
+      {
+        "locator": "正文:9942-9972",
+        "quote": "该企业总部位于龙华区，成立于2017年，是提供先进制造、智能",
+        "source_ref": "seg-490"
+      },
+      {
+        "locator": "正文:9973-10005",
+        "quote": "制造、工业大数据及 AI领域整体解决方案产品服务的国家高新技术企",
+        "source_ref": "seg-491"
+      },
+      {
+        "locator": "正文:10006-10038",
+        "quote": "业和专精特新企业，专注于用“数据+AI+工业控制”的融合技术赋能",
+        "source_ref": "seg-492"
+      },
+      {
+        "locator": "正文:10039-10069",
+        "quote": "制造业，为工业制造领域提供全面智能化解决方案产品服务。玄羽科",
+        "source_ref": "seg-493"
+      },
+      {
+        "locator": "正文:10070-10100",
+        "quote": "技深耕于精密加工智能化领域，是精密机加工领域数字化、智能化方",
+        "source_ref": "seg-494"
+      },
+      {
+        "locator": "正文:10101-10131",
+        "quote": "面的领先者，核心产品“小羽飞刀”实现机床数据采集与切削智能优",
+        "source_ref": "seg-495"
+      },
+      {
+        "locator": "正文:10132-10164",
+        "quote": "化，配套工业大数据平台服务 3C、汽车、航空精密加工厂，是精密机",
+        "source_ref": "seg-496"
+      },
+      {
+        "locator": "正文:10165-10195",
+        "quote": "加工数字化赛道标杆企业。企业触发红色预警的主要原因是广发乾和",
+        "source_ref": "seg-497"
+      },
+      {
+        "locator": "正文:10196-10218",
+        "quote": "（北京市）国企/政府引导基金对其进行了投资。",
+        "source_ref": "seg-498"
+      },
+      {
+        "locator": "正文:10219-10228",
+        "quote": "小羽飞 ：2代产，",
+        "source_ref": "seg-499"
+      },
+      {
+        "locator": "正文:10229-10238",
+        "quote": "小羽 刀-1代产品",
+        "source_ref": "seg-500"
+      },
+      {
+        "locator": "正文:10239-10246",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-501"
+      },
+      {
+        "locator": "正文:10247-10254",
+        "quote": "序号 企业名称",
+        "source_ref": "seg-502"
+      },
+      {
+        "locator": "正文:10273-10288",
+        "quote": "发布时间：2026-06-01",
+        "source_ref": "seg-503"
+      },
+      {
+        "locator": "正文:10289-10299",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-504"
+      },
+      {
+        "locator": "正文:10300-10307",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-505"
+      },
+      {
+        "locator": "正文:10308-10327",
+        "quote": "投资方：万联广生，广发乾和，百度风投，",
+        "source_ref": "seg-506"
+      },
+      {
+        "locator": "正文:10333-10343",
+        "quote": "5-10年企业，专精",
+        "source_ref": "seg-507"
+      },
+      {
+        "locator": "正文:10344-10362",
+        "quote": "创势资本，深担集团，温润投资，锡山金",
+        "source_ref": "seg-508"
+      },
+      {
+        "locator": "正文:10371-10379",
+        "quote": "特新“小巨人”企",
+        "source_ref": "seg-509"
+      },
+      {
+        "locator": "正文:10380-10388",
+        "quote": "信息传输、软件和",
+        "source_ref": "seg-510"
+      },
+      {
+        "locator": "正文:10389-10407",
+        "quote": "投，前海母基金，物格知至，国中资本，",
+        "source_ref": "seg-511"
+      },
+      {
+        "locator": "正文:10412-10420",
+        "quote": "业，政府采购注册",
+        "source_ref": "seg-512"
+      },
+      {
+        "locator": "正文:10421-10428",
+        "quote": "信息技术服务业",
+        "source_ref": "seg-513"
+      },
+      {
+        "locator": "正文:10429-10448",
+        "quote": "其中，广发乾和（北京市）是国企/政府引",
+        "source_ref": "seg-514"
+      },
+      {
+        "locator": "正文:10465-10480",
+        "quote": "投资时间：2026-03-23",
+        "source_ref": "seg-515"
+      },
+      {
+        "locator": "正文:10481-10499",
+        "quote": "该企业在江苏省无锡市投资设立了一家子",
+        "source_ref": "seg-516"
+      },
+      {
+        "locator": "正文:10508-10517",
+        "quote": "## 第 22 页",
+        "source_ref": "seg-517"
+      },
+      {
+        "locator": "正文:10519-10533",
+        "quote": "12. 深圳烯材科技有限公司",
+        "source_ref": "seg-518"
+      },
+      {
+        "locator": "正文:10534-10567",
+        "quote": "该企业总部位于坪山区，2017年成立，已完成Pre-A +轮千万级",
+        "source_ref": "seg-519"
+      },
+      {
+        "locator": "正文:10568-10599",
+        "quote": "融资。依托成会明院士科研团队，由杰青任文才博士担任首席科学家，",
+        "source_ref": "seg-520"
+      },
+      {
+        "locator": "正文:10600-10632",
+        "quote": "专注石墨烯等低维材料研发量产，搭建深圳、沈阳两大生产基地与500",
+        "source_ref": "seg-521"
+      },
+      {
+        "locator": "正文:10633-10664",
+        "quote": "m专业实验室，研发团队规模超百人，拥有30余项自主专利，参与石",
+        "source_ref": "seg-522"
+      },
+      {
+        "locator": "正文:10665-10695",
+        "quote": "墨烯国标编制。该企业掌握氧自由基绿色制氧化石墨烯、流体序化制",
+        "source_ref": "seg-523"
+      },
+      {
+        "locator": "正文:10696-10726",
+        "quote": "膜核心工艺，解决传统制备杂质高、薄膜导热弱痛点，形成氧化石墨",
+        "source_ref": "seg-524"
+      },
+      {
+        "locator": "正文:10727-10757",
+        "quote": "烯粉体、高导热石墨烯均热膜，电池导电剂、重防腐涂料四大量产产",
+        "source_ref": "seg-525"
+      },
+      {
+        "locator": "正文:10758-10789",
+        "quote": "品线。产品热导率优于铜铝，适配消费电子、5G、新能源锂电、航空",
+        "source_ref": "seg-526"
+      },
+      {
+        "locator": "正文:10790-10820",
+        "quote": "航天、军工等场景。企业触发红色预警的主要原因为辽宁沈阳航投基",
+        "source_ref": "seg-527"
+      },
+      {
+        "locator": "正文:10821-10845",
+        "quote": "金（沈航产投）国企/政府引导基金对其进行了投资。",
+        "source_ref": "seg-528"
+      },
+      {
+        "locator": "正文:10846-10852",
+        "quote": "红色预警企业",
+        "source_ref": "seg-529"
+      },
+      {
+        "locator": "正文:10892-10902",
+        "quote": "成立5-10年企业，",
+        "source_ref": "seg-530"
+      },
+      {
+        "locator": "正文:10903-10910",
+        "quote": "科学研究和技术",
+        "source_ref": "seg-531"
+      },
+      {
+        "locator": "正文:10911-10926",
+        "quote": "发布时间：2026-06-08",
+        "source_ref": "seg-532"
+      },
+      {
+        "locator": "正文:10930-10936",
+        "quote": "专精特新企业",
+        "source_ref": "seg-533"
+      },
+      {
+        "locator": "正文:10941-10949",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-534"
+      },
+      {
+        "locator": "正文:10950-10968",
+        "quote": "投资方：沈航产投，其中，辽宁沈阳航投",
+        "source_ref": "seg-535"
+      },
+      {
+        "locator": "正文:10969-10982",
+        "quote": "基金是国企/政府引导基金。",
+        "source_ref": "seg-536"
+      },
+      {
+        "locator": "正文:10987-10996",
+        "quote": "## 第 23 页",
+        "source_ref": "seg-537"
+      },
+      {
+        "locator": "正文:10998-11016",
+        "quote": "13. 深圳索理德新材料科技有限公司",
+        "source_ref": "seg-538"
+      },
+      {
+        "locator": "正文:11017-11048",
+        "quote": "该企业总部位于光明区，成立于2019年，由哈尔滨工业大学孵化、",
+        "source_ref": "seg-539"
+      },
+      {
+        "locator": "正文:11049-11079",
+        "quote": "国家特聘专家慈立杰教授创办。公司专注下一代锂电核心材料研发量",
+        "source_ref": "seg-540"
+      },
+      {
+        "locator": "正文:11080-11110",
+        "quote": "产，主营硅氧、多孔硅碳、纳米硅全系列硅基负极与固态电解质，独",
+        "source_ref": "seg-541"
+      },
+      {
+        "locator": "正文:11111-11141",
+        "quote": "创包覆自修复技术，攻克硅材料充放电膨胀、循环寿命短行业痛点。",
+        "source_ref": "seg-542"
+      },
+      {
+        "locator": "正文:11142-11172",
+        "quote": "该企业布局山东、永州、徐州等五大生产基地，搭建东莞研发院，研",
+        "source_ref": "seg-543"
+      },
+      {
+        "locator": "正文:11173-11206",
+        "quote": "发团队 43大，持有112项专利。硅氧材料已批量供货四十余家电芯客",
+        "source_ref": "seg-544"
+      },
+      {
+        "locator": "正文:11207-11237",
+        "quote": "户，纳米硅、固态电解质同步开展头部车企、储能企业联合测试。企",
+        "source_ref": "seg-545"
+      },
+      {
+        "locator": "正文:11238-11269",
+        "quote": "业触发红色预警的主要原因为中信建投资本（北京市）国企/政府引导",
+        "source_ref": "seg-546"
+      },
+      {
+        "locator": "正文:11270-11280",
+        "quote": "基金对其进行了投资。",
+        "source_ref": "seg-547"
+      },
+      {
+        "locator": "正文:11281-11288",
+        "quote": "•红色预警企业",
+        "source_ref": "seg-548"
+      },
+      {
+        "locator": "正文:11315-11323",
+        "quote": "四上企业，近5年",
+        "source_ref": "seg-549"
+      },
+      {
+        "locator": "正文:11331-11338",
+        "quote": "市属国资投资企",
+        "source_ref": "seg-550"
+      },
+      {
+        "locator": "正文:11339-11354",
+        "quote": "发布时间：2026-06-22",
+        "source_ref": "seg-551"
+      },
+      {
+        "locator": "正文:11363-11373",
+        "quote": "融资金额：数亿人民币",
+        "source_ref": "seg-552"
+      },
+      {
+        "locator": "正文:11379-11388",
+        "quote": "业，成立5-10年",
+        "source_ref": "seg-553"
+      },
+      {
+        "locator": "正文:11389-11396",
+        "quote": "科学研究和技术",
+        "source_ref": "seg-554"
+      },
+      {
+        "locator": "正文:11401-11419",
+        "quote": "投资方：中信建投资本，深圳资本，长江",
+        "source_ref": "seg-555"
+      },
+      {
+        "locator": "正文:11423-11431",
+        "quote": "企业，专精特新企",
+        "source_ref": "seg-556"
+      },
+      {
+        "locator": "正文:11434-11452",
+        "quote": "资本，其中，中信建投资本（北京市）是",
+        "source_ref": "seg-557"
+      },
+      {
+        "locator": "正文:11453-11463",
+        "quote": "国企/政府引导基金。",
+        "source_ref": "seg-558"
+      },
+      {
+        "locator": "正文:11468-11477",
+        "quote": "## 第 24 页",
+        "source_ref": "seg-559"
+      },
+      {
+        "locator": "正文:11479-11491",
+        "quote": "四、各区企业具体预警情况",
+        "source_ref": "seg-560"
+      },
+      {
+        "locator": "正文:11492-11498",
+        "quote": "（一）福田区",
+        "source_ref": "seg-561"
+      },
+      {
+        "locator": "正文:11499-11528",
+        "quote": "6月预警企业共3家，其中红色预警1家，橙色预警1家，黄色预",
+        "source_ref": "seg-562"
+      },
+      {
+        "locator": "正文:11529-11559",
+        "quote": "警1家；行业为租赁和商务服务业，制造业；风险来源地主要为广东",
+        "source_ref": "seg-563"
+      },
+      {
+        "locator": "正文:11560-11579",
+        "quote": "省、湖北省、上海市。具体预警名单如下：",
+        "source_ref": "seg-564"
+      },
+      {
+        "locator": "正文:11580-11593",
+        "quote": "•红色预警企业名单（1家）",
+        "source_ref": "seg-565"
+      },
+      {
+        "locator": "正文:11620-11635",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-566"
+      },
+      {
+        "locator": "正文:11642-11650",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-567"
+      },
+      {
+        "locator": "正文:11656-11663",
+        "quote": "业，四上企业，",
+        "source_ref": "seg-568"
+      },
+      {
+        "locator": "正文:11668-11691",
+        "quote": "投资方：普罗资本，清源投资，长江产业集团，山东",
+        "source_ref": "seg-569"
+      },
+      {
+        "locator": "正文:11697-11704",
+        "quote": "成立5-10年",
+        "source_ref": "seg-570"
+      },
+      {
+        "locator": "正文:11710-11733",
+        "quote": "发展投资集团，其中，长江产业集团（武汉市）是国",
+        "source_ref": "seg-571"
+      },
+      {
+        "locator": "正文:11739-11745",
+        "quote": "企业，专精特",
+        "source_ref": "seg-572"
+      },
+      {
+        "locator": "正文:11751-11760",
+        "quote": "企/政府引导基金。",
+        "source_ref": "seg-573"
+      },
+      {
+        "locator": "正文:11761-11767",
+        "quote": "新“小巨人”",
+        "source_ref": "seg-574"
+      },
+      {
+        "locator": "正文:11787-11809",
+        "quote": "2025-09-11 至2026-03-26",
+        "source_ref": "seg-575"
+      },
+      {
+        "locator": "正文:11810-11833",
+        "quote": "该企业分别在湖北省武汉市，山东省青岛市、浙江省",
+        "source_ref": "seg-576"
+      },
+      {
+        "locator": "正文:11834-11850",
+        "quote": "台州市等地投资设立了3家子公司。",
+        "source_ref": "seg-577"
+      },
+      {
+        "locator": "正文:11851-11863",
+        "quote": "橙色预警企业名单（1家）",
+        "source_ref": "seg-578"
+      },
+      {
+        "locator": "正文:11890-11905",
+        "quote": "投资企业：中山晶存技术有限公司",
+        "source_ref": "seg-579"
+      },
+      {
+        "locator": "正文:11906-11921",
+        "quote": "购地时间：2026-06-08",
+        "source_ref": "seg-580"
+      },
+      {
+        "locator": "正文:11927-11933",
+        "quote": "瞪羚企业，成",
+        "source_ref": "seg-581"
+      },
+      {
+        "locator": "正文:11934-11959",
+        "quote": "土地用途：一类工业用地，总面积1.333330公顷",
+        "source_ref": "seg-582"
+      },
+      {
+        "locator": "正文:11965-11972",
+        "quote": "立5-10年企",
+        "source_ref": "seg-583"
+      },
+      {
+        "locator": "正文:11973-11990",
+        "quote": "土地位置：广东省中山市三乡镇大步村",
+        "source_ref": "seg-584"
+      },
+      {
+        "locator": "正文:11996-12002",
+        "quote": "业，专精特新",
+        "source_ref": "seg-585"
+      },
+      {
+        "locator": "正文:12007-12024",
+        "quote": "总成交价格：1399.9965万元",
+        "source_ref": "seg-586"
+      },
+      {
+        "locator": "正文:12035-12061",
+        "quote": "2026-06-17，调研考察，广东省中山市副市长。",
+        "source_ref": "seg-587"
+      },
+      {
+        "locator": "正文:12067-12082",
+        "quote": "投资时间：2026-03-26",
+        "source_ref": "seg-588"
+      },
+      {
+        "locator": "正文:12083-12104",
+        "quote": "该企业在广东省珠海市投资设立了一家子公司。",
+        "source_ref": "seg-589"
+      },
+      {
+        "locator": "正文:12105-12117",
+        "quote": "黄色预警企业名单（1家）",
+        "source_ref": "seg-590"
+      },
+      {
+        "locator": "正文:12122-12131",
+        "quote": "## 第 25 页",
+        "source_ref": "seg-591"
+      },
+      {
+        "locator": "正文:12177-12184",
+        "quote": "业，四上企业，",
+        "source_ref": "seg-592"
+      },
+      {
+        "locator": "正文:12189-12217",
+        "quote": "2026-05-20，招商推介，上海市静安区南京西路街道",
+        "source_ref": "seg-593"
+      },
+      {
+        "locator": "正文:12218-12233",
+        "quote": "党工委副书记、办事处主任李向。",
+        "source_ref": "seg-594"
+      },
+      {
+        "locator": "正文:12239-12246",
+        "quote": "成立15年以上",
+        "source_ref": "seg-595"
+      },
+      {
+        "locator": "正文:12265-12280",
+        "quote": "成立时间：2026-03-09",
+        "source_ref": "seg-596"
+      },
+      {
+        "locator": "正文:12281-12302",
+        "quote": "该企业在浙江省杭州市投资成立了一家子公司。",
+        "source_ref": "seg-597"
+      },
+      {
+        "locator": "正文:12303-12309",
+        "quote": "（二）南山区",
+        "source_ref": "seg-598"
+      },
+      {
+        "locator": "正文:12310-12339",
+        "quote": "6月预警企业共15家，其中红色预警3家，橙色预警2家，黄色",
+        "source_ref": "seg-599"
+      },
+      {
+        "locator": "正文:12340-12371",
+        "quote": "预警10家。主要集中在制造业，批发和零售业，信息传输、软件和信",
+        "source_ref": "seg-600"
+      },
+      {
+        "locator": "正文:12372-12402",
+        "quote": "息技术服务业，科学研究和技术服务业；风险来源地排名靠前的地区",
+        "source_ref": "seg-601"
+      },
+      {
+        "locator": "正文:12403-12429",
+        "quote": "为江苏省、广东省、四川省、北京市。具体预警名单如下：",
+        "source_ref": "seg-602"
+      },
+      {
+        "locator": "正文:12430-12443",
+        "quote": "•红色预警企业名单（3家）",
+        "source_ref": "seg-603"
+      },
+      {
+        "locator": "正文:12470-12485",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-604"
+      },
+      {
+        "locator": "正文:12486-12493",
+        "quote": "融资轮次：B轮",
+        "source_ref": "seg-605"
+      },
+      {
+        "locator": "正文:12498-12515",
+        "quote": "融资金额：10.0000亿元人民币",
+        "source_ref": "seg-606"
+      },
+      {
+        "locator": "正文:12526-12546",
+        "quote": "投资方：博华资本，扬州龙川控股，猎聘网，",
+        "source_ref": "seg-607"
+      },
+      {
+        "locator": "正文:12554-12564",
+        "quote": "龙头骨干企业，四上企",
+        "source_ref": "seg-608"
+      },
+      {
+        "locator": "正文:12565-12585",
+        "quote": "科德教育，中博聚力，中科创达，国科投资，",
+        "source_ref": "seg-609"
+      },
+      {
+        "locator": "正文:12591-12601",
+        "quote": "业，成立1-5年企业",
+        "source_ref": "seg-610"
+      },
+      {
+        "locator": "正文:12610-12630",
+        "quote": "其中，国科投资（北京市）是国企/政府引导",
+        "source_ref": "seg-611"
+      },
+      {
+        "locator": "正文:12643-12669",
+        "quote": "投资时间：2025-12-03至2026-05-13",
+        "source_ref": "seg-612"
+      },
+      {
+        "locator": "正文:12670-12689",
+        "quote": "该企业在广东省惠州市、江苏省无锡市、江",
+        "source_ref": "seg-613"
+      },
+      {
+        "locator": "正文:12690-12708",
+        "quote": "苏省扬州市投资设立了3家全资子公司。",
+        "source_ref": "seg-614"
+      },
+      {
+        "locator": "正文:12714-12729",
+        "quote": "发布时间：2026-06-19",
+        "source_ref": "seg-615"
+      },
+      {
+        "locator": "正文:12730-12740",
+        "quote": "融资金额：亿级人民币",
+        "source_ref": "seg-616"
+      },
+      {
+        "locator": "正文:12745-12764",
+        "quote": "投资方：松禾资本，无锡产业集团，其中，",
+        "source_ref": "seg-617"
+      },
+      {
+        "locator": "正文:12770-12790",
+        "quote": "无锡产业集团（无锡市）是国企/政府引导基",
+        "source_ref": "seg-618"
+      },
+      {
+        "locator": "正文:12798-12810",
+        "quote": "四上企业，成立10-15",
+        "source_ref": "seg-619"
+      },
+      {
+        "locator": "正文:12821-12831",
+        "quote": "年企业，专精特新企业",
+        "source_ref": "seg-620"
+      },
+      {
+        "locator": "正文:12851-12878",
+        "quote": "投资时间：2025-12-01 至2026-03-18",
+        "source_ref": "seg-621"
+      },
+      {
+        "locator": "正文:12879-12898",
+        "quote": "该企业在浙江省杭州市、江苏省无锡市投资",
+        "source_ref": "seg-622"
+      },
+      {
+        "locator": "正文:12899-12910",
+        "quote": "设立了2家全资子公司。",
+        "source_ref": "seg-623"
+      },
+      {
+        "locator": "正文:12915-12924",
+        "quote": "## 第 26 页",
+        "source_ref": "seg-624"
+      },
+      {
+        "locator": "正文:12931-12946",
+        "quote": "发布时间：2026-06-06",
+        "source_ref": "seg-625"
+      },
+      {
+        "locator": "正文:12947-12957",
+        "quote": "瞪羚企业，龙头骨于企",
+        "source_ref": "seg-626"
+      },
+      {
+        "locator": "正文:12958-12966",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-627"
+      },
+      {
+        "locator": "正文:12972-12982",
+        "quote": "业，四上企业，近5年",
+        "source_ref": "seg-628"
+      },
+      {
+        "locator": "正文:12983-13002",
+        "quote": "投资方：广汽资本，其中，广汽资本（广州",
+        "source_ref": "seg-629"
+      },
+      {
+        "locator": "正文:13010-13020",
+        "quote": "市属国资投资企业，成",
+        "source_ref": "seg-630"
+      },
+      {
+        "locator": "正文:13025-13038",
+        "quote": "市）是国企/政府引导基金。",
+        "source_ref": "seg-631"
+      },
+      {
+        "locator": "正文:13044-13055",
+        "quote": "立5-10年企业，专精",
+        "source_ref": "seg-632"
+      },
+      {
+        "locator": "正文:13061-13070",
+        "quote": "特新“小巨人”企业",
+        "source_ref": "seg-633"
+      },
+      {
+        "locator": "正文:13071-13086",
+        "quote": "投资时间：2025-07-25",
+        "source_ref": "seg-634"
+      },
+      {
+        "locator": "正文:13087-13106",
+        "quote": "该企业在陕西省西安市投资设立了一家子公",
+        "source_ref": "seg-635"
+      },
+      {
+        "locator": "正文:13110-13122",
+        "quote": "橙色预警企业名单（2家）",
+        "source_ref": "seg-636"
+      },
+      {
+        "locator": "正文:13144-13154",
+        "quote": "龙头骨干企业，四上企",
+        "source_ref": "seg-637"
+      },
+      {
+        "locator": "正文:13155-13165",
+        "quote": "业，近5年市属国资投",
+        "source_ref": "seg-638"
+      },
+      {
+        "locator": "正文:13166-13176",
+        "quote": "资企业，成立15年以",
+        "source_ref": "seg-639"
+      },
+      {
+        "locator": "正文:13187-13197",
+        "quote": "上企业，专精特新“小",
+        "source_ref": "seg-640"
+      },
+      {
+        "locator": "正文:13198-13222",
+        "quote": "2026-06-10，招商推介，四川省成都市投促",
+        "source_ref": "seg-641"
+      },
+      {
+        "locator": "正文:13230-13240",
+        "quote": "巨人”企业，制造业单",
+        "source_ref": "seg-642"
+      },
+      {
+        "locator": "正文:13246-13256",
+        "quote": "项冠军企业，已投股改",
+        "source_ref": "seg-643"
+      },
+      {
+        "locator": "正文:13261-13281",
+        "quote": "局、科技局 在深圳举办“投资盖碗茶”人工",
+        "source_ref": "seg-644"
+      },
+      {
+        "locator": "正文:13282-13290",
+        "quote": "智能产业对接会。",
+        "source_ref": "seg-645"
+      },
+      {
+        "locator": "正文:13296-13306",
+        "quote": "未上市深圳企业，市属",
+        "source_ref": "seg-646"
+      },
+      {
+        "locator": "正文:13307-13331",
+        "quote": "2026-05-18，磋商会谈，青海省玉树藏族自",
+        "source_ref": "seg-647"
+      },
+      {
+        "locator": "正文:13332-13341",
+        "quote": "国企和创投机构投资",
+        "source_ref": "seg-648"
+      },
+      {
+        "locator": "正文:13342-13357",
+        "quote": "治州玉树州委副书记、州长龙措。",
+        "source_ref": "seg-649"
+      },
+      {
+        "locator": "正文:13367-13391",
+        "quote": "2026-05-26，招商推介，山东省淄博市投促",
+        "source_ref": "seg-650"
+      },
+      {
+        "locator": "正文:13392-13411",
+        "quote": "局局长徐强，山东省淄博市高新区主任王显",
+        "source_ref": "seg-651"
+      },
+      {
+        "locator": "正文:13417-13427",
+        "quote": "龙头骨千企业，四上企",
+        "source_ref": "seg-652"
+      },
+      {
+        "locator": "正文:13438-13448",
+        "quote": "业，近5年市属国资投",
+        "source_ref": "seg-653"
+      },
+      {
+        "locator": "正文:13449-13473",
+        "quote": "2026-05-19，招商推介，江西省九江市濂溪",
+        "source_ref": "seg-654"
+      },
+      {
+        "locator": "正文:13479-13490",
+        "quote": "资企业，成立1-5年企",
+        "source_ref": "seg-655"
+      },
+      {
+        "locator": "正文:13495-13503",
+        "quote": "区委书记赵和平。",
+        "source_ref": "seg-656"
+      },
+      {
+        "locator": "正文:13507-13515",
+        "quote": "业，专精特新企业",
+        "source_ref": "seg-657"
+      },
+      {
+        "locator": "正文:13521-13536",
+        "quote": "投资时间：2026-02-06",
+        "source_ref": "seg-658"
+      },
+      {
+        "locator": "正文:13537-13556",
+        "quote": "该企业在安徽省合肥市投资设立了一家子公",
+        "source_ref": "seg-659"
+      },
+      {
+        "locator": "正文:13564-13573",
+        "quote": "## 第 27 页",
+        "source_ref": "seg-660"
+      },
+      {
+        "locator": "正文:13575-13588",
+        "quote": "黄色预警企业名单（10家）",
+        "source_ref": "seg-661"
+      },
+      {
+        "locator": "正文:13615-13625",
+        "quote": "四上企业，成立15年",
+        "source_ref": "seg-662"
+      },
+      {
+        "locator": "正文:13642-13666",
+        "quote": "2026-05-22，招商推介，湖北省武汉市青山",
+        "source_ref": "seg-663"
+      },
+      {
+        "locator": "正文:13672-13682",
+        "quote": "以上企业，专精特新企",
+        "source_ref": "seg-664"
+      },
+      {
+        "locator": "正文:13687-13706",
+        "quote": "区副区长，武汉市新洲区副区长，武汉市江",
+        "source_ref": "seg-665"
+      },
+      {
+        "locator": "正文:13715-13721",
+        "quote": "岸区副区长。",
+        "source_ref": "seg-666"
+      },
+      {
+        "locator": "正文:13727-13737",
+        "quote": "四上企业，近5年市属",
+        "source_ref": "seg-667"
+      },
+      {
+        "locator": "正文:13750-13759",
+        "quote": "国资投资企业，成立",
+        "source_ref": "seg-668"
+      },
+      {
+        "locator": "正文:13765-13777",
+        "quote": "5-10年企业，专精特新",
+        "source_ref": "seg-669"
+      },
+      {
+        "locator": "正文:13782-13806",
+        "quote": "2026-06-11，招商推介，山东省青岛市人民",
+        "source_ref": "seg-670"
+      },
+      {
+        "locator": "正文:13810-13817",
+        "quote": "“小巨人”企业",
+        "source_ref": "seg-671"
+      },
+      {
+        "locator": "正文:13818-13826",
+        "quote": "政府副市长卡成。",
+        "source_ref": "seg-672"
+      },
+      {
+        "locator": "正文:13832-13842",
+        "quote": "龙头骨干企业，四上企",
+        "source_ref": "seg-673"
+      },
+      {
+        "locator": "正文:13859-13883",
+        "quote": "2026-05-22，招商推介，湖北省武汉市青山",
+        "source_ref": "seg-674"
+      },
+      {
+        "locator": "正文:13890-13900",
+        "quote": "业，成立15年以上企",
+        "source_ref": "seg-675"
+      },
+      {
+        "locator": "正文:13905-13924",
+        "quote": "区在深圳举办“链动大湾区智创未来”投资",
+        "source_ref": "seg-676"
+      },
+      {
+        "locator": "正文:13938-13944",
+        "quote": "合作交流会。",
+        "source_ref": "seg-677"
+      },
+      {
+        "locator": "正文:13950-13974",
+        "quote": "2026-05-20，招商推介，四川省委宣传部常",
+        "source_ref": "seg-678"
+      },
+      {
+        "locator": "正文:13980-13990",
+        "quote": "龙头骨干企业，独角兽",
+        "source_ref": "seg-679"
+      },
+      {
+        "locator": "正文:13995-14012",
+        "quote": "务副部长、省精神文明办主任代光举。",
+        "source_ref": "seg-680"
+      },
+      {
+        "locator": "正文:14020-14030",
+        "quote": "企业，四上企业，成立",
+        "source_ref": "seg-681"
+      },
+      {
+        "locator": "正文:14048-14060",
+        "quote": "5-10年企业，专精特新",
+        "source_ref": "seg-682"
+      },
+      {
+        "locator": "正文:14061-14068",
+        "quote": "“小巨人”企业",
+        "source_ref": "seg-683"
+      },
+      {
+        "locator": "正文:14073-14099",
+        "quote": "投资时间：2025-05-23至2026-04-09",
+        "source_ref": "seg-684"
+      },
+      {
+        "locator": "正文:14103-14122",
+        "quote": "该企业在广东省珠海市、广东省惠州市、北",
+        "source_ref": "seg-685"
+      },
+      {
+        "locator": "正文:14123-14142",
+        "quote": "京市、江西省九江市、浙江省杭州市等地投",
+        "source_ref": "seg-686"
+      },
+      {
+        "locator": "正文:14143-14153",
+        "quote": "资设立了5家子公司。",
+        "source_ref": "seg-687"
+      },
+      {
+        "locator": "正文:14154-14164",
+        "quote": "四上企业，省级工业设",
+        "source_ref": "seg-688"
+      },
+      {
+        "locator": "正文:14165-14175",
+        "quote": "计中心，近5年市属国",
+        "source_ref": "seg-689"
+      },
+      {
+        "locator": "正文:14176-14186",
+        "quote": "资投资企业，成立15",
+        "source_ref": "seg-690"
+      },
+      {
+        "locator": "正文:14192-14202",
+        "quote": "年以上企业，专精特新",
+        "source_ref": "seg-691"
+      },
+      {
+        "locator": "正文:14214-14224",
+        "quote": "企业，制造业单项冠军",
+        "source_ref": "seg-692"
+      },
+      {
+        "locator": "正文:14240-14250",
+        "quote": "企业，已投股改未上市",
+        "source_ref": "seg-693"
+      },
+      {
+        "locator": "正文:14255-14279",
+        "quote": "2026-06-08，招商推介，甘肃省天水市委书",
+        "source_ref": "seg-694"
+      },
+      {
+        "locator": "正文:14282-14292",
+        "quote": "深圳企业，政府采购注",
+        "source_ref": "seg-695"
+      },
+      {
+        "locator": "正文:14303-14313",
+        "quote": "册供应商企业，市属国",
+        "source_ref": "seg-696"
+      },
+      {
+        "locator": "正文:14317-14326",
+        "quote": "企和创投机构投资的",
+        "source_ref": "seg-697"
+      },
+      {
+        "locator": "正文:14337-14361",
+        "quote": "2026-05-20，招商推介，江西省景德镇市人",
+        "source_ref": "seg-698"
+      },
+      {
+        "locator": "正文:14367-14379",
+        "quote": "四上企业，成立10-15",
+        "source_ref": "seg-699"
+      },
+      {
+        "locator": "正文:14384-14403",
+        "quote": "民政府、江西省人民政府驻广东办事处联合",
+        "source_ref": "seg-700"
+      },
+      {
+        "locator": "正文:14411-14421",
+        "quote": "年企业，专精特新“小",
+        "source_ref": "seg-701"
+      },
+      {
+        "locator": "正文:14426-14448",
+        "quote": "主办2026 景德镇（粤港澳）招商恳谈会在深",
+        "source_ref": "seg-702"
+      },
+      {
+        "locator": "正文:14476-14491",
+        "quote": "投资时间：2025-05-28",
+        "source_ref": "seg-703"
+      },
+      {
+        "locator": "正文:14492-14511",
+        "quote": "该企业在广东省阳江市投资设立了一家子公",
+        "source_ref": "seg-704"
+      },
+      {
+        "locator": "正文:14519-14528",
+        "quote": "## 第 28 页",
+        "source_ref": "seg-705"
+      },
+      {
+        "locator": "正文:14535-14545",
+        "quote": "四上企业，成立15年",
+        "source_ref": "seg-706"
+      },
+      {
+        "locator": "正文:14558-14582",
+        "quote": "2026-06-10，招商推介，四川省成都市投促",
+        "source_ref": "seg-707"
+      },
+      {
+        "locator": "正文:14588-14598",
+        "quote": "以上企业，制造业单项",
+        "source_ref": "seg-708"
+      },
+      {
+        "locator": "正文:14603-14622",
+        "quote": "局、科技局在深圳举办“投资盖碗茶”人工",
+        "source_ref": "seg-709"
+      },
+      {
+        "locator": "正文:14630-14638",
+        "quote": "智能产业对接会。",
+        "source_ref": "seg-710"
+      },
+      {
+        "locator": "正文:14644-14654",
+        "quote": "龙头骨干企业，四上企",
+        "source_ref": "seg-711"
+      },
+      {
+        "locator": "正文:14655-14679",
+        "quote": "2026-06-04，磋商会谈，山西省运城经济技",
+        "source_ref": "seg-712"
+      },
+      {
+        "locator": "正文:14680-14689",
+        "quote": "业，省级工业设计中",
+        "source_ref": "seg-713"
+      },
+      {
+        "locator": "正文:14690-14709",
+        "quote": "术开发区党工委书记、管委会主任赵自成与",
+        "source_ref": "seg-714"
+      },
+      {
+        "locator": "正文:14715-14725",
+        "quote": "心，近5年市属国资投",
+        "source_ref": "seg-715"
+      },
+      {
+        "locator": "正文:14726-14745",
+        "quote": "深圳市兆华投资开发集团有限公司供应链总",
+        "source_ref": "seg-716"
+      },
+      {
+        "locator": "正文:14753-14763",
+        "quote": "资企业，成立15年以",
+        "source_ref": "seg-717"
+      },
+      {
+        "locator": "正文:14768-14787",
+        "quote": "经理张胜雷率领的深圳企业家考察团举行招",
+        "source_ref": "seg-718"
+      },
+      {
+        "locator": "正文:14793-14803",
+        "quote": "上企业，专精特新“小",
+        "source_ref": "seg-719"
+      },
+      {
+        "locator": "正文:14809-14819",
+        "quote": "巨人”企业，制造业单",
+        "source_ref": "seg-720"
+      },
+      {
+        "locator": "正文:14825-14835",
+        "quote": "项冠军企业，深圳市工",
+        "source_ref": "seg-721"
+      },
+      {
+        "locator": "正文:14836-14851",
+        "quote": "投资时间：2025-07-07",
+        "source_ref": "seg-722"
+      },
+      {
+        "locator": "正文:14852-14861",
+        "quote": "业设计中心认定企业",
+        "source_ref": "seg-723"
+      },
+      {
+        "locator": "正文:14862-14881",
+        "quote": "该企业在山东省济南市投资成立了一家子公",
+        "source_ref": "seg-724"
+      },
+      {
+        "locator": "正文:14890-14914",
+        "quote": "2026-06-10，调研考察，四川省江安县委书",
+        "source_ref": "seg-725"
+      },
+      {
+        "locator": "正文:14920-14930",
+        "quote": "龙头骨干企业，四上企",
+        "source_ref": "seg-726"
+      },
+      {
+        "locator": "正文:14936-14960",
+        "quote": "2026-05-22，调研考察，四川省阿坝州州长",
+        "source_ref": "seg-727"
+      },
+      {
+        "locator": "正文:14968-14978",
+        "quote": "业，深圳市上市企业，",
+        "source_ref": "seg-728"
+      },
+      {
+        "locator": "正文:14984-14994",
+        "quote": "成立15年以上企业，",
+        "source_ref": "seg-729"
+      },
+      {
+        "locator": "正文:15008-15017",
+        "quote": "制造业单项冠军企业",
+        "source_ref": "seg-730"
+      },
+      {
+        "locator": "正文:15023-15038",
+        "quote": "投资时间：2026-05-27",
+        "source_ref": "seg-731"
+      },
+      {
+        "locator": "正文:15039-15058",
+        "quote": "该企业在云南省昆明市投资成立了一家子公",
+        "source_ref": "seg-732"
+      },
+      {
+        "locator": "正文:15067-15077",
+        "quote": "四上企业，近5年市属",
+        "source_ref": "seg-733"
+      },
+      {
+        "locator": "正文:15078-15087",
+        "quote": "国资投资企业，成立",
+        "source_ref": "seg-734"
+      },
+      {
+        "locator": "正文:15115-15127",
+        "quote": "5-10年企业，专精特新",
+        "source_ref": "seg-735"
+      },
+      {
+        "locator": "正文:15128-15152",
+        "quote": "2026-06-12，磋商会谈，河南省许昌市委书",
+        "source_ref": "seg-736"
+      },
+      {
+        "locator": "正文:15155-15165",
+        "quote": "企业，政府采购注册供",
+        "source_ref": "seg-737"
+      },
+      {
+        "locator": "正文:15185-15191",
+        "quote": "（三）宝安区",
+        "source_ref": "seg-738"
+      },
+      {
+        "locator": "正文:15192-15221",
+        "quote": "6月预警企业共15家，其中红色预警1家，橙色预警5家，黄色",
+        "source_ref": "seg-739"
+      },
+      {
+        "locator": "正文:15222-15252",
+        "quote": "预警9家。主要集中在制造业，科学研究和技术服务业，批发和零售",
+        "source_ref": "seg-740"
+      },
+      {
+        "locator": "正文:15253-15283",
+        "quote": "业。除了风险来源地排名靠前的地区为广东省、湖南省、山东省外，",
+        "source_ref": "seg-741"
+      },
+      {
+        "locator": "正文:15284-15312",
+        "quote": "部分企业减员比例超过80%，需要关注。具体预警名单如下：",
+        "source_ref": "seg-742"
+      },
+      {
+        "locator": "正文:15317-15326",
+        "quote": "## 第 29 页",
+        "source_ref": "seg-743"
+      },
+      {
+        "locator": "正文:15328-15341",
+        "quote": "•红色预警企业名单（1家）",
+        "source_ref": "seg-744"
+      },
+      {
+        "locator": "正文:15368-15383",
+        "quote": "发布时间：2026-06-16",
+        "source_ref": "seg-745"
+      },
+      {
+        "locator": "正文:15389-15397",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-746"
+      },
+      {
+        "locator": "正文:15398-15410",
+        "quote": "四上企业，成立10-15",
+        "source_ref": "seg-747"
+      },
+      {
+        "locator": "正文:15411-15428",
+        "quote": "投资方：厦门火炬集团，其中厦门火炬",
+        "source_ref": "seg-748"
+      },
+      {
+        "locator": "正文:15441-15450",
+        "quote": "年企业，专精特新企",
+        "source_ref": "seg-749"
+      },
+      {
+        "locator": "正文:15455-15473",
+        "quote": "集团（厦门市）是国企/政府引导基金。",
+        "source_ref": "seg-750"
+      },
+      {
+        "locator": "正文:15484-15499",
+        "quote": "投资时间：2025-12-15",
+        "source_ref": "seg-751"
+      },
+      {
+        "locator": "正文:15500-15517",
+        "quote": "该企业在江苏省苏州市设立了一家子公",
+        "source_ref": "seg-752"
+      },
+      {
+        "locator": "正文:15521-15533",
+        "quote": "橙色预警企业名单（5家）",
+        "source_ref": "seg-753"
+      },
+      {
+        "locator": "正文:15565-15575",
+        "quote": "四上企业，成立15年",
+        "source_ref": "seg-754"
+      },
+      {
+        "locator": "正文:15576-15598",
+        "quote": "2026-05-27，招商推介，湖北省咸宁市",
+        "source_ref": "seg-755"
+      },
+      {
+        "locator": "正文:15611-15620",
+        "quote": "以上企业，专精特新",
+        "source_ref": "seg-756"
+      },
+      {
+        "locator": "正文:15625-15633",
+        "quote": "崇阳县县长徐望。",
+        "source_ref": "seg-757"
+      },
+      {
+        "locator": "正文:15637-15644",
+        "quote": "“小巨人”企业",
+        "source_ref": "seg-758"
+      },
+      {
+        "locator": "正文:15645-15667",
+        "quote": "2026-05-25，招商推介，广西壮族自治",
+        "source_ref": "seg-759"
+      },
+      {
+        "locator": "正文:15668-15678",
+        "quote": "区崇左市市长黄学军。",
+        "source_ref": "seg-760"
+      },
+      {
+        "locator": "正文:15679-15688",
+        "quote": "龙头骨于企业，四上",
+        "source_ref": "seg-761"
+      },
+      {
+        "locator": "正文:15694-15703",
+        "quote": "企业，深圳市上市企",
+        "source_ref": "seg-762"
+      },
+      {
+        "locator": "正文:15704-15726",
+        "quote": "2026-06-11，招商推介，山东省青岛市",
+        "source_ref": "seg-763"
+      },
+      {
+        "locator": "正文:15732-15742",
+        "quote": "业，成立15年以上企",
+        "source_ref": "seg-764"
+      },
+      {
+        "locator": "正文:15743-15753",
+        "quote": "人民政府副市长卞成。",
+        "source_ref": "seg-765"
+      },
+      {
+        "locator": "正文:15761-15770",
+        "quote": "业，制造业单项冠军",
+        "source_ref": "seg-766"
+      },
+      {
+        "locator": "正文:15771-15793",
+        "quote": "2026-03-23，调研考察，广西壮族自治",
+        "source_ref": "seg-767"
+      },
+      {
+        "locator": "正文:15799-15808",
+        "quote": "企业，政府采购注册",
+        "source_ref": "seg-768"
+      },
+      {
+        "locator": "正文:15813-15823",
+        "quote": "区柳州市委书记张壮。",
+        "source_ref": "seg-769"
+      },
+      {
+        "locator": "正文:15826-15835",
+        "quote": "供应商企业，深圳市",
+        "source_ref": "seg-770"
+      },
+      {
+        "locator": "正文:15836-15858",
+        "quote": "2026-01-21，调研考察，广东省梅州市",
+        "source_ref": "seg-771"
+      },
+      {
+        "locator": "正文:15859-15868",
+        "quote": "企业技术中心认定企",
+        "source_ref": "seg-772"
+      },
+      {
+        "locator": "正文:15869-15878",
+        "quote": "丰顺县县长凌望远。",
+        "source_ref": "seg-773"
+      },
+      {
+        "locator": "正文:15879-15901",
+        "quote": "2026-01-06，招商推介，陕西省汉中市",
+        "source_ref": "seg-774"
+      },
+      {
+        "locator": "正文:15906-15915",
+        "quote": "龙头骨干企业，四上",
+        "source_ref": "seg-775"
+      },
+      {
+        "locator": "正文:15916-15926",
+        "quote": "企业，工业百强企业，",
+        "source_ref": "seg-776"
+      },
+      {
+        "locator": "正文:15937-15947",
+        "quote": "成立15年以上企业，",
+        "source_ref": "seg-777"
+      },
+      {
+        "locator": "正文:15948-15970",
+        "quote": "2026-06-05，招商推介，江苏省苏州市",
+        "source_ref": "seg-778"
+      },
+      {
+        "locator": "正文:15978-15986",
+        "quote": "制造业单项冠军企",
+        "source_ref": "seg-779"
+      },
+      {
+        "locator": "正文:15991-16008",
+        "quote": "苏州相城在深圳举办产业生态推介会暨",
+        "source_ref": "seg-780"
+      },
+      {
+        "locator": "正文:16016-16025",
+        "quote": "业，政府采购注册供",
+        "source_ref": "seg-781"
+      },
+      {
+        "locator": "正文:16026-16039",
+        "quote": "苏州北站TOD 招商大会。",
+        "source_ref": "seg-782"
+      },
+      {
+        "locator": "正文:16040-16049",
+        "quote": "应商企业，深圳市企",
+        "source_ref": "seg-783"
+      },
+      {
+        "locator": "正文:16050-16072",
+        "quote": "2026-02-27，招商推介，山东省枣庄市",
+        "source_ref": "seg-784"
+      },
+      {
+        "locator": "正文:16073-16082",
+        "quote": "业技术中心认定企业",
+        "source_ref": "seg-785"
+      },
+      {
+        "locator": "正文:16083-16101",
+        "quote": "委书记翟军，山东省滕州市领导颜丙磊。",
+        "source_ref": "seg-786"
+      },
+      {
+        "locator": "正文:16106-16115",
+        "quote": "## 第 30 页",
+        "source_ref": "seg-787"
+      },
+      {
+        "locator": "正文:16122-16131",
+        "quote": "龙头骨千企业，四上",
+        "source_ref": "seg-788"
+      },
+      {
+        "locator": "正文:16132-16149",
+        "quote": "投资企业：景旺电子科技（珠海）有限",
+        "source_ref": "seg-789"
+      },
+      {
+        "locator": "正文:16155-16165",
+        "quote": "企业，工业百强企业，",
+        "source_ref": "seg-790"
+      },
+      {
+        "locator": "正文:16169-16178",
+        "quote": "深圳市上市企业，成",
+        "source_ref": "seg-791"
+      },
+      {
+        "locator": "正文:16179-16194",
+        "quote": "购地时间：2026-06-16",
+        "source_ref": "seg-792"
+      },
+      {
+        "locator": "正文:16207-16217",
+        "quote": "立15年以上企业，制",
+        "source_ref": "seg-793"
+      },
+      {
+        "locator": "正文:16222-16233",
+        "quote": "土地用途：二类工业用地",
+        "source_ref": "seg-794"
+      },
+      {
+        "locator": "正文:16236-16245",
+        "quote": "造业单项冠军企业，",
+        "source_ref": "seg-795"
+      },
+      {
+        "locator": "正文:16246-16260",
+        "quote": "总面积：1.445720公顷",
+        "source_ref": "seg-796"
+      },
+      {
+        "locator": "正文:16261-16270",
+        "quote": "深圳市企业技术中心",
+        "source_ref": "seg-797"
+      },
+      {
+        "locator": "正文:16271-16288",
+        "quote": "土地位置：广东省珠海经济技术开发区",
+        "source_ref": "seg-798"
+      },
+      {
+        "locator": "正文:16294-16308",
+        "quote": "榕树湾南虎片区电厂二路东北侧",
+        "source_ref": "seg-799"
+      },
+      {
+        "locator": "正文:16309-16325",
+        "quote": "总成交价格：531.1367万元",
+        "source_ref": "seg-800"
+      },
+      {
+        "locator": "正文:16331-16348",
+        "quote": "投资企业：忠信世纪电子材料（始兴）",
+        "source_ref": "seg-801"
+      },
+      {
+        "locator": "正文:16360-16370",
+        "quote": "2026-05-29",
+        "source_ref": "seg-802"
+      },
+      {
+        "locator": "正文:16376-16385",
+        "quote": "龙头骨于企业，四上",
+        "source_ref": "seg-803"
+      },
+      {
+        "locator": "正文:16386-16397",
+        "quote": "总成交价格：203万元",
+        "source_ref": "seg-804"
+      },
+      {
+        "locator": "正文:16406-16417",
+        "quote": "企业，成立10-15年",
+        "source_ref": "seg-805"
+      },
+      {
+        "locator": "正文:16418-16429",
+        "quote": "土地用途：二类工业用地",
+        "source_ref": "seg-806"
+      },
+      {
+        "locator": "正文:16435-16444",
+        "quote": "企业，专精特新“小",
+        "source_ref": "seg-807"
+      },
+      {
+        "locator": "正文:16449-16461",
+        "quote": "总面积：1.0836公顷",
+        "source_ref": "seg-808"
+      },
+      {
+        "locator": "正文:16468-16485",
+        "quote": "土地位置：广东省韶关市始兴县马市工",
+        "source_ref": "seg-809"
+      },
+      {
+        "locator": "正文:16486-16502",
+        "quote": "业园区忠信世纪电子材料东侧I地块",
+        "source_ref": "seg-810"
+      },
+      {
+        "locator": "正文:16508-16530",
+        "quote": "2026-05-19，调研考察，江西省萍乡市",
+        "source_ref": "seg-811"
+      },
+      {
+        "locator": "正文:16531-16538",
+        "quote": "委书记余正琨。",
+        "source_ref": "seg-812"
+      },
+      {
+        "locator": "正文:16539-16551",
+        "quote": "黄色预警企业名单（9家）",
+        "source_ref": "seg-813"
+      },
+      {
+        "locator": "正文:16578-16587",
+        "quote": "四上企业，工业百强",
+        "source_ref": "seg-814"
+      },
+      {
+        "locator": "正文:16600-16611",
+        "quote": "企业，成立5-10年企",
+        "source_ref": "seg-815"
+      },
+      {
+        "locator": "正文:16617-16639",
+        "quote": "2026-05-19，招商推介，江西省九江市",
+        "source_ref": "seg-816"
+      },
+      {
+        "locator": "正文:16645-16654",
+        "quote": "业，制造业单项冠军",
+        "source_ref": "seg-817"
+      },
+      {
+        "locator": "正文:16658-16668",
+        "quote": "濂溪区委书记赵和平。",
+        "source_ref": "seg-818"
+      },
+      {
+        "locator": "正文:16675-16697",
+        "quote": "2026-04-19，调研考察，甘肃省陇南市",
+        "source_ref": "seg-819"
+      },
+      {
+        "locator": "正文:16698-16707",
+        "quote": "文县县委书记武冰。",
+        "source_ref": "seg-820"
+      },
+      {
+        "locator": "正文:16708-16717",
+        "quote": "瞪羚企业，龙头骨干",
+        "source_ref": "seg-821"
+      },
+      {
+        "locator": "正文:16723-16732",
+        "quote": "企业，独角兽企业，",
+        "source_ref": "seg-822"
+      },
+      {
+        "locator": "正文:16733-16755",
+        "quote": "2026-06-08，调研考察，陕西省延安市",
+        "source_ref": "seg-823"
+      },
+      {
+        "locator": "正文:16761-16773",
+        "quote": "四上企业，成立10-15",
+        "source_ref": "seg-824"
+      },
+      {
+        "locator": "正文:16774-16791",
+        "quote": "政协副主席刘小鹏带队，延安市工信局",
+        "source_ref": "seg-825"
+      },
+      {
+        "locator": "正文:16799-16809",
+        "quote": "年企业，专精特新“小",
+        "source_ref": "seg-826"
+      },
+      {
+        "locator": "正文:16810-16827",
+        "quote": "组织招商考察组赴深圳、广州开展叩门",
+        "source_ref": "seg-827"
+      },
+      {
+        "locator": "正文:16832-16841",
+        "quote": "巨人”企业，制造业",
+        "source_ref": "seg-828"
+      },
+      {
+        "locator": "正文:16852-16861",
+        "quote": "单项冠军企业，深圳",
+        "source_ref": "seg-829"
+      },
+      {
+        "locator": "正文:16862-16884",
+        "quote": "2026-03-31，调研考察，湖南省常德市",
+        "source_ref": "seg-830"
+      },
+      {
+        "locator": "正文:16885-16894",
+        "quote": "市企业技术中心认定",
+        "source_ref": "seg-831"
+      },
+      {
+        "locator": "正文:16895-16910",
+        "quote": "澧县政协党组书记、主席高建平。",
+        "source_ref": "seg-832"
+      },
+      {
+        "locator": "正文:16914-16936",
+        "quote": "2026-03-16，调研考察，山东省聊城市",
+        "source_ref": "seg-833"
+      },
+      {
+        "locator": "正文:16941-16950",
+        "quote": "## 第 31 页",
+        "source_ref": "seg-834"
+      },
+      {
+        "locator": "正文:16952-16962",
+        "quote": "高唐县委书记孙迁国。",
+        "source_ref": "seg-835"
+      },
+      {
+        "locator": "正文:16968-16983",
+        "quote": "投资时间：2025-08-08",
+        "source_ref": "seg-836"
+      },
+      {
+        "locator": "正文:16984-17001",
+        "quote": "该企业在广东省珠海市投资成立了一家",
+        "source_ref": "seg-837"
+      },
+      {
+        "locator": "正文:17017-17034",
+        "quote": "公积金方面，近一年企业历史最高缴纳",
+        "source_ref": "seg-838"
+      },
+      {
+        "locator": "正文:17035-17046",
+        "quote": "四上企业，成立5-10",
+        "source_ref": "seg-839"
+      },
+      {
+        "locator": "正文:17052-17070",
+        "quote": "人数为10人，最新月份公积金缴纳人数",
+        "source_ref": "seg-840"
+      },
+      {
+        "locator": "正文:17084-17093",
+        "quote": "年企业，专精特新企",
+        "source_ref": "seg-841"
+      },
+      {
+        "locator": "正文:17099-17120",
+        "quote": "为2人，与去年同期相比，下降80.00%。",
+        "source_ref": "seg-842"
+      },
+      {
+        "locator": "正文:17128-17145",
+        "quote": "社保方面，近一年企业历史最高缴纳人",
+        "source_ref": "seg-843"
+      },
+      {
+        "locator": "正文:17146-17164",
+        "quote": "数为11人，最新月份社保缴纳人数为2",
+        "source_ref": "seg-844"
+      },
+      {
+        "locator": "正文:17165-17184",
+        "quote": "人，与去年同期相比，下降81.80%。",
+        "source_ref": "seg-845"
+      },
+      {
+        "locator": "正文:17185-17194",
+        "quote": "龙头骨干企业，四上",
+        "source_ref": "seg-846"
+      },
+      {
+        "locator": "正文:17200-17210",
+        "quote": "企业，上市辅导企业，",
+        "source_ref": "seg-847"
+      },
+      {
+        "locator": "正文:17216-17225",
+        "quote": "近5年市属国资投资",
+        "source_ref": "seg-848"
+      },
+      {
+        "locator": "正文:17243-17253",
+        "quote": "企业，成立15年以上",
+        "source_ref": "seg-849"
+      },
+      {
+        "locator": "正文:17259-17281",
+        "quote": "2026-05-19，招商推介，山东省寿光市",
+        "source_ref": "seg-850"
+      },
+      {
+        "locator": "正文:17287-17296",
+        "quote": "企业，专精特新“小",
+        "source_ref": "seg-851"
+      },
+      {
+        "locator": "正文:17300-17311",
+        "quote": "委副书记、市长赵天宝。",
+        "source_ref": "seg-852"
+      },
+      {
+        "locator": "正文:17314-17323",
+        "quote": "巨人”企业，制造业",
+        "source_ref": "seg-853"
+      },
+      {
+        "locator": "正文:17324-17333",
+        "quote": "单项冠军企业，已投",
+        "source_ref": "seg-854"
+      },
+      {
+        "locator": "正文:17334-17343",
+        "quote": "股改未上市深圳企业",
+        "source_ref": "seg-855"
+      },
+      {
+        "locator": "正文:17349-17360",
+        "quote": "四上企业，成立5-10",
+        "source_ref": "seg-856"
+      },
+      {
+        "locator": "正文:17368-17377",
+        "quote": "年企业，专精特新企",
+        "source_ref": "seg-857"
+      },
+      {
+        "locator": "正文:17393-17402",
+        "quote": "业，政府采购注册供",
+        "source_ref": "seg-858"
+      },
+      {
+        "locator": "正文:17408-17430",
+        "quote": "2026-05-18，磋商会谈，青海省玉树藏",
+        "source_ref": "seg-859"
+      },
+      {
+        "locator": "正文:17438-17455",
+        "quote": "族自治州玉树州委副书记、州长龙措。",
+        "source_ref": "seg-860"
+      },
+      {
+        "locator": "正文:17456-17465",
+        "quote": "龙头骨干企业，四上",
+        "source_ref": "seg-861"
+      },
+      {
+        "locator": "正文:17466-17476",
+        "quote": "企业，工业百强企业，",
+        "source_ref": "seg-862"
+      },
+      {
+        "locator": "正文:17482-17491",
+        "quote": "深圳市上市企业，国",
+        "source_ref": "seg-863"
+      },
+      {
+        "locator": "正文:17492-17514",
+        "quote": "2026-06-12，磋商会谈，河南省许昌市",
+        "source_ref": "seg-864"
+      },
+      {
+        "locator": "正文:17520-17529",
+        "quote": "家级工业设计中心，",
+        "source_ref": "seg-865"
+      },
+      {
+        "locator": "正文:17530-17537",
+        "quote": "委书记杨小菁。",
+        "source_ref": "seg-866"
+      },
+      {
+        "locator": "正文:17545-17554",
+        "quote": "省级工业设计中心，",
+        "source_ref": "seg-867"
+      },
+      {
+        "locator": "正文:17560-17582",
+        "quote": "2026-03-06，调研考察，湖南省岳阳市",
+        "source_ref": "seg-868"
+      },
+      {
+        "locator": "正文:17588-17598",
+        "quote": "成立15年以上企业，",
+        "source_ref": "seg-869"
+      },
+      {
+        "locator": "正文:17604-17614",
+        "quote": "湘阴县委书记刘世奇。",
+        "source_ref": "seg-870"
+      },
+      {
+        "locator": "正文:17619-17627",
+        "quote": "制造业单项冠军企",
+        "source_ref": "seg-871"
+      },
+      {
+        "locator": "正文:17633-17642",
+        "quote": "业，政府采购注册供",
+        "source_ref": "seg-872"
+      },
+      {
+        "locator": "正文:17643-17669",
+        "quote": "投资时间：2026-03-30至2026-04-13",
+        "source_ref": "seg-873"
+      },
+      {
+        "locator": "正文:17670-17679",
+        "quote": "应商企业，深圳市企",
+        "source_ref": "seg-874"
+      },
+      {
+        "locator": "正文:17680-17697",
+        "quote": "该企业在广东省佛山市、湖南省岳阳市",
+        "source_ref": "seg-875"
+      },
+      {
+        "locator": "正文:17698-17707",
+        "quote": "业技术中心认定企业",
+        "source_ref": "seg-876"
+      },
+      {
+        "locator": "正文:17708-17721",
+        "quote": "等地投资成立了2家子公司。",
+        "source_ref": "seg-877"
+      },
+      {
+        "locator": "正文:17722-17731",
+        "quote": "龙头骨干企业，四上",
+        "source_ref": "seg-878"
+      },
+      {
+        "locator": "正文:17737-17747",
+        "quote": "企业，成立15年以上",
+        "source_ref": "seg-879"
+      },
+      {
+        "locator": "正文:17755-17764",
+        "quote": "企业，专精特新“小",
+        "source_ref": "seg-880"
+      },
+      {
+        "locator": "正文:17775-17784",
+        "quote": "巨人”企业，制造业",
+        "source_ref": "seg-881"
+      },
+      {
+        "locator": "正文:17789-17811",
+        "quote": "2026-06-11，招商推介，江苏省南通市",
+        "source_ref": "seg-882"
+      },
+      {
+        "locator": "正文:17815-17824",
+        "quote": "单项冠军企业，已投",
+        "source_ref": "seg-883"
+      },
+      {
+        "locator": "正文:17825-17838",
+        "quote": "通州区委副书记、区长吴瑕。",
+        "source_ref": "seg-884"
+      },
+      {
+        "locator": "正文:17839-17848",
+        "quote": "股改未上市深圳企业",
+        "source_ref": "seg-885"
+      },
+      {
+        "locator": "正文:17853-17862",
+        "quote": "## 第 32 页",
+        "source_ref": "seg-886"
+      },
+      {
+        "locator": "正文:17869-17886",
+        "quote": "公积金方面，近一年企业历史最高缴纳",
+        "source_ref": "seg-887"
+      },
+      {
+        "locator": "正文:17892-17903",
+        "quote": "四上企业，成立5-10",
+        "source_ref": "seg-888"
+      },
+      {
+        "locator": "正文:17910-17928",
+        "quote": "人数为120人，最新月份公积金缴纳人",
+        "source_ref": "seg-889"
+      },
+      {
+        "locator": "正文:17936-17945",
+        "quote": "年企业，专精特新企",
+        "source_ref": "seg-890"
+      },
+      {
+        "locator": "正文:17951-17973",
+        "quote": "数为6人，与去年同期相比，下降95.00%。",
+        "source_ref": "seg-891"
+      },
+      {
+        "locator": "正文:17988-18005",
+        "quote": "社保方面，近一年企业历史最高缴纳人",
+        "source_ref": "seg-892"
+      },
+      {
+        "locator": "正文:18006-18024",
+        "quote": "数为120人，最新月份社保缴纳人数为",
+        "source_ref": "seg-893"
+      },
+      {
+        "locator": "正文:18025-18046",
+        "quote": "33人，与去年同期相比，下降72.50%。",
+        "source_ref": "seg-894"
+      },
+      {
+        "locator": "正文:18057-18066",
+        "quote": "龙头骨干企业，四上",
+        "source_ref": "seg-895"
+      },
+      {
+        "locator": "正文:18067-18084",
+        "quote": "公积金方面，近一年企业历史最高缴纳",
+        "source_ref": "seg-896"
+      },
+      {
+        "locator": "正文:18085-18095",
+        "quote": "企业，成立15年以上",
+        "source_ref": "seg-897"
+      },
+      {
+        "locator": "正文:18096-18114",
+        "quote": "人数为88人，最新月份公积金缴纳人数",
+        "source_ref": "seg-898"
+      },
+      {
+        "locator": "正文:18127-18136",
+        "quote": "企业，专精特新“小",
+        "source_ref": "seg-899"
+      },
+      {
+        "locator": "正文:18141-18162",
+        "quote": "为1人，与去年同期相比，下降99.00%。",
+        "source_ref": "seg-900"
+      },
+      {
+        "locator": "正文:18166-18175",
+        "quote": "巨人”企业，政府采",
+        "source_ref": "seg-901"
+      },
+      {
+        "locator": "正文:18176-18193",
+        "quote": "社保方面，近一年企业历史最高缴纳人",
+        "source_ref": "seg-902"
+      },
+      {
+        "locator": "正文:18194-18202",
+        "quote": "购注册供应商企业",
+        "source_ref": "seg-903"
+      },
+      {
+        "locator": "正文:18203-18222",
+        "quote": "数为69人，最新月份社保缴纳人数为22",
+        "source_ref": "seg-904"
+      },
+      {
+        "locator": "正文:18223-18241",
+        "quote": "人，与去年同期相比，下降68.1%。",
+        "source_ref": "seg-905"
+      },
+      {
+        "locator": "正文:18242-18248",
+        "quote": "（四）龙岗区",
+        "source_ref": "seg-906"
+      },
+      {
+        "locator": "正文:18249-18278",
+        "quote": "6月预警企业共6家，其中红色预警1家，黄色预警5家。主要集",
+        "source_ref": "seg-907"
+      },
+      {
+        "locator": "正文:18279-18309",
+        "quote": "中在批发和零售业，信息传输、软件和信息技术服务业，科学研究和",
+        "source_ref": "seg-908"
+      },
+      {
+        "locator": "正文:18310-18340",
+        "quote": "技术服务业，制造业；风险来源地为湖南省、江西省、江苏省。具体",
+        "source_ref": "seg-909"
+      },
+      {
+        "locator": "正文:18341-18348",
+        "quote": "预警名单如下：",
+        "source_ref": "seg-910"
+      },
+      {
+        "locator": "正文:18349-18362",
+        "quote": "•红色预警企业名单（1家）",
+        "source_ref": "seg-911"
+      },
+      {
+        "locator": "正文:18389-18404",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-912"
+      },
+      {
+        "locator": "正文:18410-18417",
+        "quote": "瞪羚企业，成立",
+        "source_ref": "seg-913"
+      },
+      {
+        "locator": "正文:18418-18428",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-914"
+      },
+      {
+        "locator": "正文:18436-18446",
+        "quote": "10-15年企业，专",
+        "source_ref": "seg-915"
+      },
+      {
+        "locator": "正文:18447-18468",
+        "quote": "投资方：合创资本，金通资本，合肥产投集团，",
+        "source_ref": "seg-916"
+      },
+      {
+        "locator": "正文:18474-18482",
+        "quote": "精特新“小巨人”",
+        "source_ref": "seg-917"
+      },
+      {
+        "locator": "正文:18487-18507",
+        "quote": "远智先行，杭广熠熠，中朴资产，其中，合肥",
+        "source_ref": "seg-918"
+      },
+      {
+        "locator": "正文:18513-18533",
+        "quote": "产投集团（合肥市）是国企/政府引导基金。",
+        "source_ref": "seg-919"
+      },
+      {
+        "locator": "正文:18539-18554",
+        "quote": "投资时间：2025-09-23",
+        "source_ref": "seg-920"
+      },
+      {
+        "locator": "正文:18555-18574",
+        "quote": "该企业在浙江省绍兴市设立了一家子公司。",
+        "source_ref": "seg-921"
+      },
+      {
+        "locator": "正文:18579-18588",
+        "quote": "## 第 33 页",
+        "source_ref": "seg-922"
+      },
+      {
+        "locator": "正文:18590-18602",
+        "quote": "黄色预警企业名单（5家）",
+        "source_ref": "seg-923"
+      },
+      {
+        "locator": "正文:18634-18641",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-924"
+      },
+      {
+        "locator": "正文:18642-18650",
+        "quote": "15年以上企业，",
+        "source_ref": "seg-925"
+      },
+      {
+        "locator": "正文:18657-18682",
+        "quote": "2026-06-05，招商推介，湖南省平江县委副书",
+        "source_ref": "seg-926"
+      },
+      {
+        "locator": "正文:18695-18702",
+        "quote": "记、县长阳建。",
+        "source_ref": "seg-927"
+      },
+      {
+        "locator": "正文:18708-18715",
+        "quote": "专精特新企业，",
+        "source_ref": "seg-928"
+      },
+      {
+        "locator": "正文:18728-18735",
+        "quote": "制造业单项冠军",
+        "source_ref": "seg-929"
+      },
+      {
+        "locator": "正文:18742-18768",
+        "quote": "投资时间：2025-11-20至2026-03-09",
+        "source_ref": "seg-930"
+      },
+      {
+        "locator": "正文:18769-18789",
+        "quote": "该企业在湖南省岳阳市、湖南省长沙市等地投",
+        "source_ref": "seg-931"
+      },
+      {
+        "locator": "正文:18790-18800",
+        "quote": "资成立了4家子公司。",
+        "source_ref": "seg-932"
+      },
+      {
+        "locator": "正文:18806-18813",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-933"
+      },
+      {
+        "locator": "正文:18819-18829",
+        "quote": "10-15年企业，专",
+        "source_ref": "seg-934"
+      },
+      {
+        "locator": "正文:18842-18867",
+        "quote": "2026-06-10，招商推介，贵州省黔东南苗族侗",
+        "source_ref": "seg-935"
+      },
+      {
+        "locator": "正文:18873-18880",
+        "quote": "精特新企业，政",
+        "source_ref": "seg-936"
+      },
+      {
+        "locator": "正文:18886-18900",
+        "quote": "族自治州剑河县委书记杨胜朝。",
+        "source_ref": "seg-937"
+      },
+      {
+        "locator": "正文:18903-18910",
+        "quote": "府采购注册供应",
+        "source_ref": "seg-938"
+      },
+      {
+        "locator": "正文:18911-18936",
+        "quote": "2026-05-08，调研考察，陕西省安康市汉滨区",
+        "source_ref": "seg-939"
+      },
+      {
+        "locator": "正文:18941-18947",
+        "quote": "区长向诗兵。",
+        "source_ref": "seg-940"
+      },
+      {
+        "locator": "正文:18953-18961",
+        "quote": "成立15年以上企",
+        "source_ref": "seg-941"
+      },
+      {
+        "locator": "正文:18979-18986",
+        "quote": "业，专精特新企",
+        "source_ref": "seg-942"
+      },
+      {
+        "locator": "正文:18992-19017",
+        "quote": "2026-06-09，招商推介，湖南省岳阳市屈原管",
+        "source_ref": "seg-943"
+      },
+      {
+        "locator": "正文:19025-19039",
+        "quote": "理区人大政协工委主任曹正乎。",
+        "source_ref": "seg-944"
+      },
+      {
+        "locator": "正文:19045-19052",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-945"
+      },
+      {
+        "locator": "正文:19060-19069",
+        "quote": "1-5年企业，专精",
+        "source_ref": "seg-946"
+      },
+      {
+        "locator": "正文:19085-19092",
+        "quote": "特新“小巨人”",
+        "source_ref": "seg-947"
+      },
+      {
+        "locator": "正文:19096-19121",
+        "quote": "2026-05-26，招商推介，山东省淄博市投促局",
+        "source_ref": "seg-948"
+      },
+      {
+        "locator": "正文:19130-19150",
+        "quote": "局长徐强，山东省淄博市高新区主任王显强。",
+        "source_ref": "seg-949"
+      },
+      {
+        "locator": "正文:19151-19158",
+        "quote": "龙头骨干企业，",
+        "source_ref": "seg-950"
+      },
+      {
+        "locator": "正文:19159-19166",
+        "quote": "四上企业，近5",
+        "source_ref": "seg-951"
+      },
+      {
+        "locator": "正文:19172-19179",
+        "quote": "年市属国资投资",
+        "source_ref": "seg-952"
+      },
+      {
+        "locator": "正文:19196-19206",
+        "quote": "企业，成立10-15",
+        "source_ref": "seg-953"
+      },
+      {
+        "locator": "正文:19212-19237",
+        "quote": "2026-06-09，调研考察，江苏省南京市委书记",
+        "source_ref": "seg-954"
+      },
+      {
+        "locator": "正文:19243-19250",
+        "quote": "年企业，专精特",
+        "source_ref": "seg-955"
+      },
+      {
+        "locator": "正文:19263-19270",
+        "quote": "新“小巨人”企",
+        "source_ref": "seg-956"
+      },
+      {
+        "locator": "正文:19274-19299",
+        "quote": "2026-03-06，调研考察，江苏省南京市市长李",
+        "source_ref": "seg-957"
+      },
+      {
+        "locator": "正文:19300-19307",
+        "quote": "业，已投股改未",
+        "source_ref": "seg-958"
+      },
+      {
+        "locator": "正文:19312-19318",
+        "quote": "上市深圳企业",
+        "source_ref": "seg-959"
+      },
+      {
+        "locator": "正文:19319-19325",
+        "quote": "（五）龙华区",
+        "source_ref": "seg-960"
+      },
+      {
+        "locator": "正文:19326-19355",
+        "quote": "6月预警企业共10家，其中红色预警5家，橙色预警2家，黄色",
+        "source_ref": "seg-961"
+      },
+      {
+        "locator": "正文:19356-19386",
+        "quote": "预警3家，主要集中在制造业，批发和零售业，科学研究和技术服务",
+        "source_ref": "seg-962"
+      },
+      {
+        "locator": "正文:19387-19417",
+        "quote": "业；风险来源地排名靠前的地区为北京市、江苏省和浙江省。具体预",
+        "source_ref": "seg-963"
+      },
+      {
+        "locator": "正文:19418-19424",
+        "quote": "警名单如下：",
+        "source_ref": "seg-964"
+      },
+      {
+        "locator": "正文:19429-19438",
+        "quote": "## 第 34 页",
+        "source_ref": "seg-965"
+      },
+      {
+        "locator": "正文:19440-19452",
+        "quote": "红色预警企业名单（5家）",
+        "source_ref": "seg-966"
+      },
+      {
+        "locator": "正文:19485-19500",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-967"
+      },
+      {
+        "locator": "正文:19507-19515",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-968"
+      },
+      {
+        "locator": "正文:19516-19542",
+        "quote": "投资方：亦庄国投，中小担创投，合肥高投，华沃斯基金，",
+        "source_ref": "seg-969"
+      },
+      {
+        "locator": "正文:19548-19554",
+        "quote": "业，近5年市",
+        "source_ref": "seg-970"
+      },
+      {
+        "locator": "正文:19555-19578",
+        "quote": "其中，亦庄国投（北京市）是国企/政府引导基金。",
+        "source_ref": "seg-971"
+      },
+      {
+        "locator": "正文:19611-19641",
+        "quote": "2026-03-04，调研考察，江苏省无锡市新吴区委书记崔菜",
+        "source_ref": "seg-972"
+      },
+      {
+        "locator": "正文:19645-19651",
+        "quote": "5-10年企",
+        "source_ref": "seg-973"
+      },
+      {
+        "locator": "正文:19652-19658",
+        "quote": "业，专精特新",
+        "source_ref": "seg-974"
+      },
+      {
+        "locator": "正文:19659-19679",
+        "quote": "国，湖南省郴州市高新区党工委书记王卫东。",
+        "source_ref": "seg-975"
+      },
+      {
+        "locator": "正文:19680-19686",
+        "quote": "“小巨人”企",
+        "source_ref": "seg-976"
+      },
+      {
+        "locator": "正文:19694-19721",
+        "quote": "投资时间：2025-07-09至 2026-01-29",
+        "source_ref": "seg-977"
+      },
+      {
+        "locator": "正文:19722-19747",
+        "quote": "该企业在北京市、安徽省合肥市、湖北省武汉市、上海市",
+        "source_ref": "seg-978"
+      },
+      {
+        "locator": "正文:19748-19761",
+        "quote": "等地投资设立了4家子公司。",
+        "source_ref": "seg-979"
+      },
+      {
+        "locator": "正文:19767-19782",
+        "quote": "发布时间：2026-05-29",
+        "source_ref": "seg-980"
+      },
+      {
+        "locator": "正文:19788-19795",
+        "quote": "成立5-10年",
+        "source_ref": "seg-981"
+      },
+      {
+        "locator": "正文:19796-19806",
+        "quote": "融资金额：金额未披路",
+        "source_ref": "seg-982"
+      },
+      {
+        "locator": "正文:19814-19820",
+        "quote": "企业，专精特",
+        "source_ref": "seg-983"
+      },
+      {
+        "locator": "正文:19824-19849",
+        "quote": "投资方：国能金汇，东方晨星，东实集团，中科乐融，思",
+        "source_ref": "seg-984"
+      },
+      {
+        "locator": "正文:19855-19861",
+        "quote": "新“小巨人”",
+        "source_ref": "seg-985"
+      },
+      {
+        "locator": "正文:19864-19891",
+        "quote": "华致远，其中，东实集团（东莞市）是国企/政府引导基金。",
+        "source_ref": "seg-986"
+      },
+      {
+        "locator": "正文:19904-19919",
+        "quote": "投资时间：2026-03-23",
+        "source_ref": "seg-987"
+      },
+      {
+        "locator": "正文:19920-19941",
+        "quote": "该企业在江苏省苏州市投资成立了一家子公司。",
+        "source_ref": "seg-988"
+      },
+      {
+        "locator": "正文:19976-19986",
+        "quote": "2026-06-15",
+        "source_ref": "seg-989"
+      },
+      {
+        "locator": "正文:19994-20001",
+        "quote": "业，成立1-5",
+        "source_ref": "seg-990"
+      },
+      {
+        "locator": "正文:20005-20015",
+        "quote": "融资金额：亿级人民币",
+        "source_ref": "seg-991"
+      },
+      {
+        "locator": "正文:20021-20027",
+        "quote": "年企业，专精",
+        "source_ref": "seg-992"
+      },
+      {
+        "locator": "正文:20031-20057",
+        "quote": "投资方：教达资本，比丘资本，其中，毅达资本（南京市）",
+        "source_ref": "seg-993"
+      },
+      {
+        "locator": "正文:20066-20077",
+        "quote": "是国企/政府引导基金。",
+        "source_ref": "seg-994"
+      },
+      {
+        "locator": "正文:20083-20089",
+        "quote": "四上企业，近",
+        "source_ref": "seg-995"
+      },
+      {
+        "locator": "正文:20090-20105",
+        "quote": "发布时间：2026-06-03",
+        "source_ref": "seg-996"
+      },
+      {
+        "locator": "正文:20106-20116",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-997"
+      },
+      {
+        "locator": "正文:20122-20128",
+        "quote": "5.年市属国",
+        "source_ref": "seg-998"
+      },
+      {
+        "locator": "正文:20136-20142",
+        "quote": "资投资企业，",
+        "source_ref": "seg-999"
+      },
+      {
+        "locator": "正文:20146-20172",
+        "quote": "投资方：中山金控，其中，中山金控（中山市）是国企/政",
+        "source_ref": "seg-1000"
+      },
+      {
+        "locator": "正文:20178-20184",
+        "quote": "成立1-5年",
+        "source_ref": "seg-1001"
+      },
+      {
+        "locator": "正文:20187-20193",
+        "quote": "府引导基金。",
+        "source_ref": "seg-1002"
+      },
+      {
+        "locator": "正文:20194-20200",
+        "quote": "企业，专精特",
+        "source_ref": "seg-1003"
+      },
+      {
+        "locator": "正文:20210-20225",
+        "quote": "投资时间：2025-05-20",
+        "source_ref": "seg-1004"
+      },
+      {
+        "locator": "正文:20226-20247",
+        "quote": "该企业在广东省中山市投资设立了一家子公司。",
+        "source_ref": "seg-1005"
+      },
+      {
+        "locator": "正文:20248-20260",
+        "quote": "持股比例：100.00%",
+        "source_ref": "seg-1006"
+      },
+      {
+        "locator": "正文:20265-20274",
+        "quote": "## 第 35 页",
+        "source_ref": "seg-1007"
+      },
+      {
+        "locator": "正文:20281-20287",
+        "quote": "四上企业，成",
+        "source_ref": "seg-1008"
+      },
+      {
+        "locator": "正文:20291-20306",
+        "quote": "发布时间：2026-06-01",
+        "source_ref": "seg-1009"
+      },
+      {
+        "locator": "正文:20307-20314",
+        "quote": "立5-10年企",
+        "source_ref": "seg-1010"
+      },
+      {
+        "locator": "正文:20318-20328",
+        "quote": "融资金额：金额未披露",
+        "source_ref": "seg-1011"
+      },
+      {
+        "locator": "正文:20334-20340",
+        "quote": "业，专精特新",
+        "source_ref": "seg-1012"
+      },
+      {
+        "locator": "正文:20344-20369",
+        "quote": "投资方：万联广生，广发乾和，百度风投，创势资本，深",
+        "source_ref": "seg-1013"
+      },
+      {
+        "locator": "正文:20377-20383",
+        "quote": "“小巨人”企",
+        "source_ref": "seg-1014"
+      },
+      {
+        "locator": "正文:20387-20412",
+        "quote": "担集团，温润投资，锡山金投，前海母基金，物格知至，",
+        "source_ref": "seg-1015"
+      },
+      {
+        "locator": "正文:20417-20423",
+        "quote": "业，政府采购",
+        "source_ref": "seg-1016"
+      },
+      {
+        "locator": "正文:20427-20453",
+        "quote": "国中资本，其中，广发乾和（北京市）是国企/政府引导基",
+        "source_ref": "seg-1017"
+      },
+      {
+        "locator": "正文:20477-20492",
+        "quote": "投资时间：2026-03-23",
+        "source_ref": "seg-1018"
+      },
+      {
+        "locator": "正文:20493-20514",
+        "quote": "该企业在江苏省无锡市投资设立了一家子公司。",
+        "source_ref": "seg-1019"
+      },
+      {
+        "locator": "正文:20515-20528",
+        "quote": "•橙色预警企业名单（2家）",
+        "source_ref": "seg-1020"
+      },
+      {
+        "locator": "正文:20555-20572",
+        "quote": "投资企业：浙江安吉芯材科技有限公司",
+        "source_ref": "seg-1021"
+      },
+      {
+        "locator": "正文:20582-20597",
+        "quote": "购地时间：2026-06-17",
+        "source_ref": "seg-1022"
+      },
+      {
+        "locator": "正文:20612-20623",
+        "quote": "土地用途：二类工业用地",
+        "source_ref": "seg-1023"
+      },
+      {
+        "locator": "正文:20639-20653",
+        "quote": "总面积：1.664700公顷",
+        "source_ref": "seg-1024"
+      },
+      {
+        "locator": "正文:20659-20666",
+        "quote": "10-15年企",
+        "source_ref": "seg-1025"
+      },
+      {
+        "locator": "正文:20667-20673",
+        "quote": "业，专精特新",
+        "source_ref": "seg-1026"
+      },
+      {
+        "locator": "正文:20677-20702",
+        "quote": "土地位置：浙江省湖州市安吉县申水路北侧、纵一路西侧",
+        "source_ref": "seg-1027"
+      },
+      {
+        "locator": "正文:20709-20720",
+        "quote": "总成交价格：833万元",
+        "source_ref": "seg-1028"
+      },
+      {
+        "locator": "正文:20726-20741",
+        "quote": "投资时间：2025-09-18",
+        "source_ref": "seg-1029"
+      },
+      {
+        "locator": "正文:20742-20763",
+        "quote": "该企业在浙江省湖州市投资设立了一家子公司。",
+        "source_ref": "seg-1030"
+      },
+      {
+        "locator": "正文:20769-20799",
+        "quote": "2026-05-19，招商推介，江西省九江市濂溪区委书记赵和",
+        "source_ref": "seg-1031"
+      },
+      {
+        "locator": "正文:20800-20806",
+        "quote": "四上企业，成",
+        "source_ref": "seg-1032"
+      },
+      {
+        "locator": "正文:20815-20822",
+        "quote": "立10-15年",
+        "source_ref": "seg-1033"
+      },
+      {
+        "locator": "正文:20823-20853",
+        "quote": "2026-04-10，调研考察，广西壮族自治区柳州市市长刘胜",
+        "source_ref": "seg-1034"
+      },
+      {
+        "locator": "正文:20854-20860",
+        "quote": "企业，专精特",
+        "source_ref": "seg-1035"
+      },
+      {
+        "locator": "正文:20879-20885",
+        "quote": "新“小巨人”",
+        "source_ref": "seg-1036"
+      },
+      {
+        "locator": "正文:20889-20919",
+        "quote": "2025-12-25，招商推介，陕西省咸阳市委书记冷劲松，陕",
+        "source_ref": "seg-1037"
+      },
+      {
+        "locator": "正文:20923-20929",
+        "quote": "企业，制造业",
+        "source_ref": "seg-1038"
+      },
+      {
+        "locator": "正文:20933-20945",
+        "quote": "西省咸阳市副市长叶新阶。",
+        "source_ref": "seg-1039"
+      },
+      {
+        "locator": "正文:20959-20985",
+        "quote": "投资时间：2025-04-15至2026-05-25",
+        "source_ref": "seg-1040"
+      },
+      {
+        "locator": "正文:20986-21011",
+        "quote": "该企业在黑龙江省哈尔滨市、江苏省扬州市、湖北省武汉",
+        "source_ref": "seg-1041"
+      },
+      {
+        "locator": "正文:21012-21033",
+        "quote": "市、浙江省宁波市等地投资成立了4家子公司。",
+        "source_ref": "seg-1042"
+      },
+      {
+        "locator": "正文:21034-21046",
+        "quote": "黄色预警企业名单（3家）",
+        "source_ref": "seg-1043"
+      },
+      {
+        "locator": "正文:21073-21079",
+        "quote": "四上企业，成",
+        "source_ref": "seg-1044"
+      },
+      {
+        "locator": "正文:21085-21091",
+        "quote": "立15年以上",
+        "source_ref": "seg-1045"
+      },
+      {
+        "locator": "正文:21103-21109",
+        "quote": "企业，专精特",
+        "source_ref": "seg-1046"
+      },
+      {
+        "locator": "正文:21123-21129",
+        "quote": "新企业，政府",
+        "source_ref": "seg-1047"
+      },
+      {
+        "locator": "正文:21133-21163",
+        "quote": "2026-05-26，招商推介，山东省淄博市投促局局长徐强。",
+        "source_ref": "seg-1048"
+      },
+      {
+        "locator": "正文:21182-21191",
+        "quote": "## 第 36 页",
+        "source_ref": "seg-1049"
+      },
+      {
+        "locator": "正文:21198-21204",
+        "quote": "四上企业，成",
+        "source_ref": "seg-1050"
+      },
+      {
+        "locator": "正文:21217-21224",
+        "quote": "立10-15年",
+        "source_ref": "seg-1051"
+      },
+      {
+        "locator": "正文:21228-21258",
+        "quote": "2026-06-13，招商推介，河南省周口市川汇区电子信息产",
+        "source_ref": "seg-1052"
+      },
+      {
+        "locator": "正文:21263-21269",
+        "quote": "企业，专精特",
+        "source_ref": "seg-1053"
+      },
+      {
+        "locator": "正文:21276-21290",
+        "quote": "业招商推介会在深圳宝安举办。",
+        "source_ref": "seg-1054"
+      },
+      {
+        "locator": "正文:21296-21302",
+        "quote": "四上企业，成",
+        "source_ref": "seg-1055"
+      },
+      {
+        "locator": "正文:21310-21317",
+        "quote": "立5-10年企",
+        "source_ref": "seg-1056"
+      },
+      {
+        "locator": "正文:21329-21335",
+        "quote": "业，专精特新",
+        "source_ref": "seg-1057"
+      },
+      {
+        "locator": "正文:21338-21368",
+        "quote": "2026-05-20，招商推介，上海市静安区南京西路街道党工",
+        "source_ref": "seg-1058"
+      },
+      {
+        "locator": "正文:21372-21385",
+        "quote": "委副书记，办事处主任李向。",
+        "source_ref": "seg-1059"
+      },
+      {
+        "locator": "正文:21386-21392",
+        "quote": "（六）坪山区",
+        "source_ref": "seg-1060"
+      },
+      {
+        "locator": "正文:21393-21422",
+        "quote": "6月预警企业2家，其中红色预警1家，黄色预警1家，行业为房",
+        "source_ref": "seg-1061"
+      },
+      {
+        "locator": "正文:21423-21453",
+        "quote": "地产业，科学研究和技术服务业；风险来源地排名靠前的地区为广东",
+        "source_ref": "seg-1062"
+      },
+      {
+        "locator": "正文:21454-21473",
+        "quote": "省、广西壮族自治区。具体预警名单如下：",
+        "source_ref": "seg-1063"
+      },
+      {
+        "locator": "正文:21474-21486",
+        "quote": "红色预警企业名单（1家）",
+        "source_ref": "seg-1064"
+      },
+      {
+        "locator": "正文:21518-21525",
+        "quote": "成立5-10年",
+        "source_ref": "seg-1065"
+      },
+      {
+        "locator": "正文:21531-21546",
+        "quote": "发布时间：2026-06-08",
+        "source_ref": "seg-1066"
+      },
+      {
+        "locator": "正文:21554-21560",
+        "quote": "企业，专精特",
+        "source_ref": "seg-1067"
+      },
+      {
+        "locator": "正文:21566-21574",
+        "quote": "融资金额：未披露",
+        "source_ref": "seg-1068"
+      },
+      {
+        "locator": "正文:21585-21608",
+        "quote": "投资方：沈航产投，其中，辽宁沈阳航投基金是国企",
+        "source_ref": "seg-1069"
+      },
+      {
+        "locator": "正文:21609-21617",
+        "quote": "/政府引导基金。",
+        "source_ref": "seg-1070"
+      },
+      {
+        "locator": "正文:21618-21630",
+        "quote": "黄色预警企业名单（1家）",
+        "source_ref": "seg-1071"
+      },
+      {
+        "locator": "正文:21664-21670",
+        "quote": "业，近5年市",
+        "source_ref": "seg-1072"
+      },
+      {
+        "locator": "正文:21709-21716",
+        "quote": "10-15年企",
+        "source_ref": "seg-1073"
+      },
+      {
+        "locator": "正文:21722-21750",
+        "quote": "2026-06-10，调研考察，广西壮族自治区党委常委、",
+        "source_ref": "seg-1074"
+      },
+      {
+        "locator": "正文:21753-21759",
+        "quote": "业，专精特新",
+        "source_ref": "seg-1075"
+      },
+      {
+        "locator": "正文:21765-21775",
+        "quote": "南宁市委书记许永锞。",
+        "source_ref": "seg-1076"
+      },
+      {
+        "locator": "正文:21776-21782",
+        "quote": "“小巨人”企",
+        "source_ref": "seg-1077"
+      },
+      {
+        "locator": "正文:21788-21816",
+        "quote": "2026-03-06，调研考察，广东省揭阳市普宁市委书记",
+        "source_ref": "seg-1078"
+      },
+      {
+        "locator": "正文:21822-21828",
+        "quote": "业，市属国企",
+        "source_ref": "seg-1079"
+      },
+      {
+        "locator": "正文:21845-21854",
+        "quote": "## 第 37 页",
+        "source_ref": "seg-1080"
+      },
+      {
+        "locator": "正文:21856-21862",
+        "quote": "（七）光明区",
+        "source_ref": "seg-1081"
+      },
+      {
+        "locator": "正文:21863-21892",
+        "quote": "6月预警企业共7家，其中红色预警1家，橙色预警1家，黄色预",
+        "source_ref": "seg-1082"
+      },
+      {
+        "locator": "正文:21893-21924",
+        "quote": "警5家。主要集中在批发和零售业，制造业，科学研究和技术服务业，",
+        "source_ref": "seg-1083"
+      },
+      {
+        "locator": "正文:21925-21955",
+        "quote": "风险来源地排名靠前的地区为广东省、北京市、湖北省。具体预警名",
+        "source_ref": "seg-1084"
+      },
+      {
+        "locator": "正文:21961-21973",
+        "quote": "红色预警企业名单（1家）",
+        "source_ref": "seg-1085"
+      },
+      {
+        "locator": "正文:22000-22007",
+        "quote": "四上企业，近5",
+        "source_ref": "seg-1086"
+      },
+      {
+        "locator": "正文:22013-22020",
+        "quote": "年市属国资投资",
+        "source_ref": "seg-1087"
+      },
+      {
+        "locator": "正文:22021-22036",
+        "quote": "发布时间：2026-06-22",
+        "source_ref": "seg-1088"
+      },
+      {
+        "locator": "正文:22044-22054",
+        "quote": "融资金额：数亿人民币",
+        "source_ref": "seg-1089"
+      },
+      {
+        "locator": "正文:22060-22070",
+        "quote": "企业，成立 5-10",
+        "source_ref": "seg-1090"
+      },
+      {
+        "locator": "正文:22071-22077",
+        "quote": "科学研究和技",
+        "source_ref": "seg-1091"
+      },
+      {
+        "locator": "正文:22083-22104",
+        "quote": "投资方：中信建投资本，深圳资本，长江资本，",
+        "source_ref": "seg-1092"
+      },
+      {
+        "locator": "正文:22108-22115",
+        "quote": "年企业，专精特",
+        "source_ref": "seg-1093"
+      },
+      {
+        "locator": "正文:22120-22141",
+        "quote": "其中，中信建投资本（北京市）是国企/政府引",
+        "source_ref": "seg-1094"
+      },
+      {
+        "locator": "正文:22147-22159",
+        "quote": "橙色预警企业名单（1家）",
+        "source_ref": "seg-1095"
+      },
+      {
+        "locator": "正文:22186-22203",
+        "quote": "投资企业：广州明睿智能机器有限公司",
+        "source_ref": "seg-1096"
+      },
+      {
+        "locator": "正文:22204-22211",
+        "quote": "龙头骨干企业，",
+        "source_ref": "seg-1097"
+      },
+      {
+        "locator": "正文:22212-22227",
+        "quote": "购地时间：2026-05-26",
+        "source_ref": "seg-1098"
+      },
+      {
+        "locator": "正文:22230-22237",
+        "quote": "四上企业，上市",
+        "source_ref": "seg-1099"
+      },
+      {
+        "locator": "正文:22238-22249",
+        "quote": "土地用途：一类工业用地",
+        "source_ref": "seg-1100"
+      },
+      {
+        "locator": "正文:22255-22262",
+        "quote": "辅导企业，成立",
+        "source_ref": "seg-1101"
+      },
+      {
+        "locator": "正文:22263-22277",
+        "quote": "总面积：1.340700公顷",
+        "source_ref": "seg-1102"
+      },
+      {
+        "locator": "正文:22285-22294",
+        "quote": "15 年以上企业，",
+        "source_ref": "seg-1103"
+      },
+      {
+        "locator": "正文:22300-22307",
+        "quote": "专精特新“小巨",
+        "source_ref": "seg-1104"
+      },
+      {
+        "locator": "正文:22312-22332",
+        "quote": "土地位置：广东省广州市南沙区万顷沙镇武警",
+        "source_ref": "seg-1105"
+      },
+      {
+        "locator": "正文:22333-22344",
+        "quote": "路西侧、利东路南侧地块",
+        "source_ref": "seg-1106"
+      },
+      {
+        "locator": "正文:22348-22355",
+        "quote": "人”企业，制造",
+        "source_ref": "seg-1107"
+      },
+      {
+        "locator": "正文:22356-22367",
+        "quote": "总成交价格：773万元",
+        "source_ref": "seg-1108"
+      },
+      {
+        "locator": "正文:22368-22374",
+        "quote": "业单项冠军企",
+        "source_ref": "seg-1109"
+      },
+      {
+        "locator": "正文:22382-22397",
+        "quote": "投资时间：2026-02-27",
+        "source_ref": "seg-1110"
+      },
+      {
+        "locator": "正文:22398-22417",
+        "quote": "该企业在广东省广州市投资设立了一家子公",
+        "source_ref": "seg-1111"
+      },
+      {
+        "locator": "正文:22425-22434",
+        "quote": "## 第 38 页",
+        "source_ref": "seg-1112"
+      },
+      {
+        "locator": "正文:22436-22448",
+        "quote": "黄色预警企业名单（5家）",
+        "source_ref": "seg-1113"
+      },
+      {
+        "locator": "正文:22480-22487",
+        "quote": "近5年市属国资",
+        "source_ref": "seg-1114"
+      },
+      {
+        "locator": "正文:22488-22513",
+        "quote": "2026-05-19，招商推荐，云南省昆明市云南滇",
+        "source_ref": "seg-1115"
+      },
+      {
+        "locator": "正文:22518-22525",
+        "quote": "投资企业，成立",
+        "source_ref": "seg-1116"
+      },
+      {
+        "locator": "正文:22526-22539",
+        "quote": "中新区党工委副书记杨东伟。",
+        "source_ref": "seg-1117"
+      },
+      {
+        "locator": "正文:22546-22555",
+        "quote": "S-10年企业，专",
+        "source_ref": "seg-1118"
+      },
+      {
+        "locator": "正文:22566-22573",
+        "quote": "精特新企业，市",
+        "source_ref": "seg-1119"
+      },
+      {
+        "locator": "正文:22574-22580",
+        "quote": "批发和零售业",
+        "source_ref": "seg-1120"
+      },
+      {
+        "locator": "正文:22581-22596",
+        "quote": "投资时间：2025-04-23",
+        "source_ref": "seg-1121"
+      },
+      {
+        "locator": "正文:22600-22607",
+        "quote": "属国企和创投机",
+        "source_ref": "seg-1122"
+      },
+      {
+        "locator": "正文:22608-22614",
+        "quote": "构投资的企业",
+        "source_ref": "seg-1123"
+      },
+      {
+        "locator": "正文:22615-22634",
+        "quote": "该企业在浙江省金华市投资成立了一家子公",
+        "source_ref": "seg-1124"
+      },
+      {
+        "locator": "正文:22646-22653",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-1125"
+      },
+      {
+        "locator": "正文:22665-22673",
+        "quote": "15年以上企业，",
+        "source_ref": "seg-1126"
+      },
+      {
+        "locator": "正文:22674-22680",
+        "quote": "批发和零售业",
+        "source_ref": "seg-1127"
+      },
+      {
+        "locator": "正文:22681-22706",
+        "quote": "2026-05-22，招商推荐，湖北省武汉市新洲区",
+        "source_ref": "seg-1128"
+      },
+      {
+        "locator": "正文:22711-22717",
+        "quote": "专精特新企业",
+        "source_ref": "seg-1129"
+      },
+      {
+        "locator": "正文:22718-22738",
+        "quote": "“校友招商、乡贤招商、产业链招商”大湾区",
+        "source_ref": "seg-1130"
+      },
+      {
+        "locator": "正文:22742-22762",
+        "quote": "（深圳）企业家恳谈会在深圳市福田区举行。",
+        "source_ref": "seg-1131"
+      },
+      {
+        "locator": "正文:22772-22797",
+        "quote": "2026-05-26，招商推荐，山东省淄博市投促局",
+        "source_ref": "seg-1132"
+      },
+      {
+        "locator": "正文:22798-22805",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-1133"
+      },
+      {
+        "locator": "正文:22806-22826",
+        "quote": "局长徐强，山东省淄博市高新区主任王显强。",
+        "source_ref": "seg-1134"
+      },
+      {
+        "locator": "正文:22837-22847",
+        "quote": "10-15年企业，专",
+        "source_ref": "seg-1135"
+      },
+      {
+        "locator": "正文:22867-22882",
+        "quote": "投资时间：2025-06-06",
+        "source_ref": "seg-1136"
+      },
+      {
+        "locator": "正文:22883-22902",
+        "quote": "该企业在广东省东莞市投资成立了一家子公",
+        "source_ref": "seg-1137"
+      },
+      {
+        "locator": "正文:22914-22921",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-1138"
+      },
+      {
+        "locator": "正文:22933-22941",
+        "quote": "15年以上企业，",
+        "source_ref": "seg-1139"
+      },
+      {
+        "locator": "正文:22946-22971",
+        "quote": "2026-05-22，招商推荐，湖北省武汉市新洲区",
+        "source_ref": "seg-1140"
+      },
+      {
+        "locator": "正文:22976-22982",
+        "quote": "专精特新企业",
+        "source_ref": "seg-1141"
+      },
+      {
+        "locator": "正文:22983-23003",
+        "quote": "“校友招商、乡贤招商、产业链招商”大湾区",
+        "source_ref": "seg-1142"
+      },
+      {
+        "locator": "正文:23007-23027",
+        "quote": "（深圳）企业家恳谈会在深圳市福田区举行。",
+        "source_ref": "seg-1143"
+      },
+      {
+        "locator": "正文:23041-23048",
+        "quote": "四上企业，成立",
+        "source_ref": "seg-1144"
+      },
+      {
+        "locator": "正文:23049-23055",
+        "quote": "信息传输、软",
+        "source_ref": "seg-1145"
+      },
+      {
+        "locator": "正文:23056-23081",
+        "quote": "2026-06-03，调研考察，河北省邯郸市冀南新",
+        "source_ref": "seg-1146"
+      },
+      {
+        "locator": "正文:23089-23098",
+        "quote": "5-10年企业，专",
+        "source_ref": "seg-1147"
+      },
+      {
+        "locator": "正文:23099-23105",
+        "quote": "件和信息技术",
+        "source_ref": "seg-1148"
+      },
+      {
+        "locator": "正文:23106-23123",
+        "quote": "区党工委副书记、管委会主任邵魁军。",
+        "source_ref": "seg-1149"
+      },
+      {
+        "locator": "正文:23138-23163",
+        "quote": "2026-01-21，调研考察，内蒙古自治区鄂尔多",
+        "source_ref": "seg-1150"
+      },
+      {
+        "locator": "正文:23166-23178",
+        "quote": "斯市工信局副局长姚兆华。",
+        "source_ref": "seg-1151"
+      },
+      {
+        "locator": "正文:23179-23207",
+        "quote": "备注说明：以上预警企业所属行业介绍来自深圳市市场监督管理",
+        "source_ref": "seg-1152"
+      },
+      {
+        "locator": "正文:23208-23218",
+        "quote": "局企业行业分类数据。",
+        "source_ref": "seg-1153"
+      },
+      {
+        "locator": "正文:23223-23232",
+        "quote": "## 第 39 页",
+        "source_ref": "seg-1154"
+      },
+      {
+        "locator": "正文:23234-23258",
+        "quote": "报：覃伟中市长、陶永欣常务副市长、卢文鹏秘书长。",
+        "source_ref": "seg-1155"
+      },
+      {
+        "locator": "正文:23265-23280",
+        "quote": "审核：杨东浩 签发：黄强、吕哲",
+        "source_ref": "seg-1156"
+      },
+      {
+        "locator": "正文:23285-23393",
+        "quote": "【补充路由证据 upstream_authority_directive | 验证数据集/af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a/原文/版式文件.ofd#directive:1】",
+        "source_ref": "seg-1157"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,437 @@
+// Package logicruntime dispatches versioned Logic assets and records actual runs.
+package logicruntime
+
+import (
+	"context"
+	"crypto/rand"
+	"dintal.io/harvest/aip/logic"
+	"encoding/json"
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+	"time"
+
+	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/harvest/foundry/valuetypes"
+	"dintal.io/ontology/schema"
+)
+
+type Runtime struct {
+	Store  *logicassets.Store
+	Code   *DockerCodeExecutor
+	Values *valuetypes.Service
+}
+type contract struct {
+	Inputs        []schema.LogicPortDef      `json:"inputs"`
+	Output        *schema.LogicPortDef       `json:"output"`
+	ValueBindings *logicassets.ValueBindings `json:"value_bindings,omitempty"`
+}
+type rule struct {
+	Fact     string `json:"fact"`
+	Operator string `json:"operator"`
+	Value    any    `json:"value"`
+}
+type editor struct {
+	MigrationIssues  []string    `json:"migrationIssues"`
+	CodeSource       string      `json:"codeSource"`
+	CodeEntry        string      `json:"codeEntry"`
+	CodeLanguage     string      `json:"codeLanguage"`
+	CodeRuntime      string      `json:"codeRuntime"`
+	BlockGraph       *blockGraph `json:"blockGraph"`
+	Expression       string      `json:"expression"`
+	RuleMode         string      `json:"ruleMode"`
+	Rules            []rule      `json:"rules"`
+	ThenValue        string      `json:"thenValue"`
+	ElseValue        string      `json:"elseValue"`
+	ComplexCondition bool        `json:"complexCondition"`
+	Evidence         []string    `json:"evidence"`
+}
+type plan struct {
+	Contract     contract
+	Editor       editor
+	Expression   string
+	Graph        *blockGraph
+	Calls        map[string]*plan
+	Dependencies []logicassets.Dependency
+	Code         *codeRequest
+	Executor     *DockerCodeExecutor
+}
+
+func invalid(format string, args ...any) error {
+	return fmt.Errorf("%w: %s", logicassets.ErrInvalid, fmt.Sprintf(format, args...))
+}
+
+func primitive(kind string) string {
+	switch strings.ToLower(kind) {
+	case "string":
+		return "string"
+	case "bool", "boolean":
+		return "boolean"
+	case "int", "integer", "long":
+		return "integer"
+	case "float", "double", "number":
+		return "number"
+	case "date":
+		return "date"
+	case "timestamp":
+		return "timestamp"
+	}
+	return ""
+}
+
+// compile refuses configurations whose semantics are not implemented. A saved
+// snapshot may contain them; it cannot be activated merely because JSON is valid.
+func compile(d logicassets.Definition) (*plan, error) {
+	if d.Implementation.Kind != "rule" && d.Implementation.Kind != "orchestration" && d.Implementation.Kind != "code" {
+		return nil, invalid("%s executor is not connected yet", d.Implementation.Kind)
+	}
+	p := &plan{}
+	if err := json.Unmarshal(d.Contract, &p.Contract); err != nil {
+		return nil, invalid("invalid contract")
+	}
+	if p.Contract.Output == nil || p.Contract.Output.Name == "" || !supportedType(p.Contract.Output.Type) {
+		return nil, invalid("a named output with a supported type is required")
+	}
+	inputs := map[string]schema.LogicPortDef{}
+	for _, port := range p.Contract.Inputs {
+		if port.Name == "" || !supportedType(port.Type) {
+			return nil, invalid("input name/type is not supported: %s", port.Name)
+		}
+		if _, exists := inputs[port.Name]; exists {
+			return nil, invalid("duplicate input: %s", port.Name)
+		}
+		inputs[port.Name] = port
+	}
+	var config struct {
+		Editor editor `json:"editor"`
+	}
+	if err := json.Unmarshal(d.Implementation.Config, &config); err != nil {
+		return nil, invalid("invalid implementation")
+	}
+	p.Editor = config.Editor
+	if len(p.Editor.MigrationIssues) > 0 {
+		return nil, invalid("migration is incomplete: %s", strings.Join(p.Editor.MigrationIssues, "; "))
+	}
+	if d.Implementation.Kind == "code" {
+		if p.Editor.CodeLanguage != "python" || len(p.Editor.CodeSource) == 0 || len(p.Editor.CodeSource) > 32000 || !entryPattern.MatchString(p.Editor.CodeEntry) || !imagePattern.MatchString(p.Editor.CodeRuntime) {
+			return nil, invalid("Python source, entry and digest-pinned runtime are required")
+		}
+		p.Code = &codeRequest{Mode: "run", Source: p.Editor.CodeSource, Entry: p.Editor.CodeEntry}
+		return p, nil
+	}
+	if d.Implementation.Kind == "orchestration" {
+		if p.Editor.BlockGraph == nil {
+			return nil, invalid("block graph required")
+		}
+		p.Graph = p.Editor.BlockGraph
+		return p, nil
+	}
+	for _, port := range p.Contract.Inputs {
+		if primitive(port.Type) == "" {
+			return nil, invalid("rule input requires a scalar type")
+		}
+	}
+	if p.Editor.ComplexCondition || len(p.Editor.Evidence) > 0 {
+		return nil, invalid("complex conditions and evidence constraints require their executor")
+	}
+	if p.Editor.RuleMode != "" && p.Editor.RuleMode != "conditions" && p.Editor.RuleMode != "expression" {
+		return nil, invalid("unknown rule mode")
+	}
+	if p.Editor.RuleMode == "expression" || p.Editor.RuleMode == "" && p.Editor.Expression != "" {
+		refs, err := logic.AnalyzeExpression(p.Editor.Expression)
+		if err != nil {
+			return nil, invalid("%v", err)
+		}
+		for _, ref := range refs {
+			if _, ok := inputs[ref]; !ok {
+				return nil, invalid("expression references undeclared input: %s", ref)
+			}
+		}
+		p.Expression = p.Editor.Expression
+		return p, nil
+	}
+	if len(p.Editor.Rules) == 0 || len(p.Editor.Rules) > 128 {
+		return nil, invalid("1–128 rules required")
+	}
+	for _, r := range p.Editor.Rules {
+		port, exists := inputs[r.Fact]
+		if !exists {
+			return nil, invalid("rule references undeclared input: %s", r.Fact)
+		}
+		switch r.Operator {
+		case "eq":
+			if _, err := comparisonValue(r.Value, port.Type); err != nil {
+				return nil, err
+			}
+		case "gt":
+			if primitive(port.Type) != "number" && primitive(port.Type) != "integer" {
+				return nil, invalid("gt requires numeric input")
+			}
+			if _, err := comparisonValue(r.Value, port.Type); err != nil {
+				return nil, err
+			}
+		case "contains", "non_empty":
+			if primitive(port.Type) != "string" {
+				return nil, invalid("%s requires string input", r.Operator)
+			}
+			if r.Operator == "contains" {
+				if _, ok := r.Value.(string); !ok {
+					return nil, invalid("contains value must be a string")
+				}
+			}
+		default:
+			return nil, invalid("unsupported operator: %s", r.Operator)
+		}
+	}
+	if primitive(p.Contract.Output.Type) != "boolean" || p.Editor.ThenValue != "" || p.Editor.ElseValue != "" {
+		for _, value := range []string{p.Editor.ThenValue, p.Editor.ElseValue} {
+			var output any
+			if json.Unmarshal([]byte(value), &output) != nil || !matches(output, p.Contract.Output.Type) {
+				return nil, invalid("both THEN and ELSE must match the output type")
+			}
+		}
+	}
+	return p, nil
+}
+
+func comparisonValue(value any, kind string) (any, error) {
+	text, ok := value.(string)
+	if ok && primitive(kind) != "string" && primitive(kind) != "date" && primitive(kind) != "timestamp" {
+		switch primitive(kind) {
+		case "boolean":
+			v, err := strconv.ParseBool(text)
+			if err == nil {
+				return v, nil
+			}
+		case "number", "integer":
+			v, err := strconv.ParseFloat(text, 64)
+			if err == nil && matches(v, kind) {
+				return v, nil
+			}
+		}
+		return nil, invalid("comparison value does not match %s", kind)
+	}
+	if !matches(value, kind) {
+		return nil, invalid("comparison value does not match %s", kind)
+	}
+	return value, nil
+}
+func matches(value any, kind string) bool {
+	if strings.HasSuffix(kind, "[]") {
+		items, ok := value.([]any)
+		if !ok || len(items) > 1000 {
+			return false
+		}
+		for _, item := range items {
+			if !matches(item, strings.TrimSuffix(kind, "[]")) {
+				return false
+			}
+		}
+		return true
+	}
+	switch primitive(kind) {
+	case "string":
+		_, ok := value.(string)
+		return ok
+	case "boolean":
+		_, ok := value.(bool)
+		return ok
+	case "date", "timestamp":
+		text, ok := value.(string)
+		if !ok {
+			return false
+		}
+		layout := "2006-01-02"
+		if primitive(kind) == "timestamp" {
+			layout = time.RFC3339Nano
+		}
+		_, err := time.Parse(layout, text)
+		return err == nil
+	case "number", "integer":
+		v, ok := value.(float64)
+		return ok && !math.IsNaN(v) && !math.IsInf(v, 0) && (primitive(kind) != "integer" || math.Trunc(v) == v && math.Abs(v) <= 9007199254740991)
+	}
+	return false
+}
+
+func (r *Runtime) Activate(ctx context.Context, space, id, version string, expected int64) (*logicassets.Active, error) {
+	v, err := r.Store.GetVersion(ctx, space, id, version)
+	if err != nil {
+		return nil, err
+	}
+	if _, err = r.prepare(ctx, space, v, map[string]bool{}); err != nil {
+		return nil, err
+	}
+	return r.Store.SetActive(ctx, space, id, version, expected)
+}
+
+func (r *Runtime) Run(ctx context.Context, space, id, actor string, inputs map[string]any) (*logicassets.Run, error) {
+	active, err := r.Store.GetActive(ctx, space, id)
+	if err != nil {
+		return nil, err
+	}
+	v, err := r.Store.GetVersion(ctx, space, id, active.Version)
+	if err != nil {
+		return nil, err
+	}
+	p, err := r.prepare(ctx, space, v, map[string]bool{})
+	if err != nil {
+		return nil, err
+	}
+	// Normalize into the JSON number model and detach caller-owned maps before execution.
+	raw, err := json.Marshal(inputs)
+	if err != nil {
+		return nil, invalid("inputs are not JSON")
+	}
+	var facts map[string]any
+	if err = json.Unmarshal(raw, &facts); err != nil {
+		return nil, invalid("inputs are not an object")
+	}
+	run := logicassets.Run{ID: rand.Text(), LogicID: id, Version: v.Version, Actor: actor, Status: "running", Inputs: facts, StartedAt: time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z"), Trace: []logicassets.RunStep{{Stage: "resolve", Status: "completed", Detail: "immutable version " + v.Version}}}
+	run.Dependencies = p.Dependencies
+	if err = r.Store.CreateRun(ctx, space, run); err != nil {
+		return nil, err
+	}
+	output, executionErr := executeTrace(ctx, p, facts, &run.Trace)
+	run.FinishedAt = time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z")
+	run.Output = output
+	run.Status = "completed"
+	if executionErr != nil {
+		run.Status = "failed"
+		run.Error = executionErr.Error()
+	}
+	stage := "rule"
+	if p.Graph != nil {
+		stage = "orchestration"
+	}
+	if p.Code != nil {
+		stage = "code"
+	}
+	if p.Expression != "" {
+		stage = "expression"
+	}
+	run.Trace = append(run.Trace, logicassets.RunStep{Stage: stage, Status: run.Status, Detail: run.Error})
+	finish, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	if err = r.Store.FinishRun(finish, space, run); err != nil {
+		return nil, err
+	}
+	return &run, nil
+}
+
+func execute(ctx context.Context, p *plan, facts map[string]any) (any, error) {
+	return executeTrace(ctx, p, facts, nil)
+}
+func executeTrace(ctx context.Context, p *plan, facts map[string]any, trace *[]logicassets.RunStep) (result any, executionErr error) {
+	defer func() {
+		if executionErr == nil && p.Contract.ValueBindings != nil && p.Contract.ValueBindings.Output != nil {
+			if err := valuetypes.ValidateValue(p.Contract.ValueBindings.Output.Definition, result); err != nil {
+				executionErr = invalid("output Value Type: %v", err)
+			}
+		}
+	}()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	ports := map[string]schema.LogicPortDef{}
+	for _, port := range p.Contract.Inputs {
+		ports[port.Name] = port
+		value, exists := facts[port.Name]
+		if !exists && !port.Required {
+			continue
+		}
+		if !exists || !matches(value, port.Type) {
+			return nil, invalid("missing or invalid input: %s", port.Name)
+		}
+		if p.Contract.ValueBindings != nil {
+			if binding, ok := p.Contract.ValueBindings.Inputs[port.Name]; ok {
+				if err := valuetypes.ValidateValue(binding.Definition, value); err != nil {
+					return nil, invalid("input %s Value Type: %v", port.Name, err)
+				}
+			}
+		}
+	}
+	for key := range facts {
+		if _, ok := ports[key]; !ok {
+			return nil, invalid("undeclared input: %s", key)
+		}
+	}
+	if p.Code != nil {
+		request := *p.Code
+		request.Inputs = facts
+		output, err := p.Executor.invoke(ctx, request)
+		if err != nil {
+			return nil, err
+		}
+		if !matches(output, p.Contract.Output.Type) {
+			return nil, invalid("code output violates contract")
+		}
+		return output, nil
+	}
+	if p.Graph != nil {
+		output, err := executeGraph(ctx, p, facts, trace)
+		if err != nil {
+			return nil, err
+		}
+		if !matches(output, p.Contract.Output.Type) {
+			return nil, invalid("graph output violates contract")
+		}
+		return output, nil
+	}
+	if p.Expression != "" {
+		output, err := logic.EvalExpression(p.Expression, facts)
+		if err != nil {
+			return nil, err
+		}
+		if !matches(output, p.Contract.Output.Type) {
+			return nil, invalid("expression output violates contract")
+		}
+		return output, nil
+	}
+	matched := true
+	for _, r := range p.Editor.Rules {
+		value, exists := facts[r.Fact]
+		if !exists {
+			return nil, invalid("rule input is missing: %s", r.Fact)
+		}
+		var ok bool
+		switch r.Operator {
+		case "eq":
+			expected, err := comparisonValue(r.Value, ports[r.Fact].Type)
+			if err != nil {
+				return nil, err
+			}
+			ok = value == expected
+		case "gt":
+			expected, err := comparisonValue(r.Value, ports[r.Fact].Type)
+			if err != nil {
+				return nil, err
+			}
+			ok = value.(float64) > expected.(float64)
+		case "contains":
+			expected, isString := r.Value.(string)
+			if !isString {
+				return nil, invalid("contains value must be a string")
+			}
+			ok = strings.Contains(value.(string), expected)
+		case "non_empty":
+			ok = strings.TrimSpace(value.(string)) != ""
+		}
+		matched = matched && ok
+	}
+	var output any = matched
+	if p.Editor.ThenValue != "" || p.Editor.ElseValue != "" {
+		text := p.Editor.ElseValue
+		if matched {
+			text = p.Editor.ThenValue
+		}
+		if err := json.Unmarshal([]byte(text), &output); err != nil {
+			return nil, err
+		}
+	}
+	if !matches(output, p.Contract.Output.Type) {
+		return nil, invalid("output violates contract")
+	}
+	return output, nil
+}

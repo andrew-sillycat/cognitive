@@ -1,0 +1,409 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+  "source_fingerprint": "5de603efd46873eb43b1b386e72f399974a727e373efea5ca6c6854283d0555c",
+  "package_fingerprint": "81fac39f40977fc6f375281ffc385017e3c44c1f305371977ca23fd6de3e95f0",
+  "document": {
+    "title": "市政府七届218次常务会议纪要",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ce1afcdd64239ccdb4a51cc8bcc83231bf1266e0164171edce84f5a05c3283bf",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 159836,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d2f4e7be1a9131a518b87c39badcd2673f1791d428165910a36fab724dd36774",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/市政府七届218次常务会议纪要.docx",
+      "name": "市政府七届218次常务会议纪要.docx",
+      "format": "docx",
+      "size_bytes": 17357,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "66b0ab28de56ed97a275aa59d05b1775188f68db740a39c6ec5370ba8b5cfed1",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/市政府七届218次常务会议纪要.ofd",
+      "name": "市政府七届218次常务会议纪要.ofd",
+      "format": "ofd",
+      "size_bytes": 108570,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "b25efceaff8e9ff50056f1c935e598d5bd9f737ffa96d5f353bf9c575778a428",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 50000,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 84380,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d8a8277f18df3e274d014966122cbb6623f286f5af4b7dfe0cedece58a861a94",
+      "path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5362,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—（七届218次）深圳市人民政府办公厅2026年7月11日2026年7月6日下午，市长覃伟中主持召开市政府七届218次常务会议，通报全市百个城市更新项目攻坚行动有关情况，研究部署下一步工作。纪要如下：会议指出，当前，百个城市更新项目攻坚不断深化，挂点市领导深入调研督导，推动各区各有关单位持续协调解决问题，推动项目处置和建设工作取得新进展新成效。同时也要看到，攻坚工作还存在固投推进不达预期、重点项目攻坚成效不足、新开工项目不足等问题，必须聚焦发力、精准施策，以钉钉子精神破解堵点卡点问题，确保取得实效。会议要求，市住房建设局（市城市更新局）要会同市规划和自然资源局、市发展改革委、市委金融办、市国资委和各区各有关单位，认真做好以下工作：!\"#$%&'()\n\n## 第 2 页\n\n—2—一是认真落实国务院印发的《城市更新“十五五”规划》（国发〔2026〕12号）要求，用足用好中央支持资金和我市城市更新政策措施，充分发挥市领导挂点协调工作机制作用，结合市发展改革委列出的项目问题清单，进一步强化问题导向、目标导向、结果导向，综合运用“清、调、供”等手段，“一项目一策”精准有力攻坚。二是坚持市场化、法治化原则，完善多主体参与、多路径实施的可持续城市有机更新模式，引导各方理性调整利益预期，加大融资协调力度，适度降低盘活成本，妥善解决群众回迁安置等民生问题，做好高风险项目信访维稳工作，确保城市更新领域风险总体可控。三是牢固树立和践行正确政绩观，大力提振干事创业精气神，勇于攻坚克难、摒弃“重易轻难”，打破思维定势、克服路径依赖，不等不靠、创造性研究破解工作中的堵点卡点问题，以硬干部、硬作风、硬措施推动滞后项目取得突破性进展，保质保量完成年度城市更新领域固投目标任务。市住房建设局（市城市更新局）要会同市发展改革委和各区各有关单位，进一步提升固投管理能力，对照项目问题清单逐项做好工作督导，持续跟踪梳理排查项目推进过程中遇到的困难堵点，推动攻坚行动提质增效。主持：覃伟中。\n\n## 第 3 页\n\n—3—出席：陶永欣、陈清、张华、郑泽晖、代金涛、王卫。请假：罗晃浩、卢文鹏。列席：王强、王守睿、邝兵、黄伟，市政府副秘书长产耀东、吴晶、邢继盛、吴筠，市纪委监委机关黄泽琳，市委组织部吴振兴，市委宣传部（市政府新闻办）苏荣才，市委改革办孙华明，市委编办王小蓉，市直机关工委李兴亮，市政府办公厅许琳、许伟明、刘国海，市发展改革委郭子平，市司法局蒋小文，市财政局赵忠良，市审计局赖武，市政府研究室韩荡。市委政法委甘桂平，市委网信办张忠亮，市委金融办时卫干，市中级法院王利萍，市教育局郑秀玉，市工业和信息化局黄强，市规划和自然资源局徐松明，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市水务局沈凌云，市商务局张非梦，市文化广电旅游体育局刘蕾，市卫生健康委吴红艳，市应急管理局杨金山，市国资委杨军，市政务和数据局周剑明，市统计局郭驰，市城管和综合执法局张国宏，市信访局张宗武，市城市更新局赵亮，市建筑工务署李卓，市住房保障署王德响，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，河套发展署钟海，深圳市税务局马敏，人民银行深圳市分行饶俊英，深圳金融监管局潘文波，深圳市消防救援局窦礼念，深圳供电局吴海涛，投控\n\n## 第 4 页\n\n—4—公司刘苏华，深业集团王昱文，地铁集团黄力平，特区建发集团吴江，安居集团赵宏伟，特区建工集团谢涛，振业集团宋扬，特发集团高天亮。分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，市委办公厅，各有关单位。深圳市人民政府办公厅2026年7月13日印发",
+    "primary_text_sha256": "97f37098dfd62b227e797fb1ea8cc2997d225a07f3c806e67958076f6eaece8a",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/市政府七届218次常务会议纪要.ofd",
+      "text_source_path": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a/原文/市政府七届218次常务会议纪要.ofd",
+      "text_source_sha256": "66b0ab28de56ed97a275aa59d05b1775188f68db740a39c6ec5370ba8b5cfed1",
+      "primary_text_chars": 1593,
+      "selected_text_chars": 1593
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各区各有关单位，认真做好以下工作：!\"#$%&'()\n\n## 第 2 页\n\n—2—一是认真落实国务院印发的《城市更新“十五五”规划》（国发〔2026〕12号）要求，用足用好中央支持资金和我市城市更新政策措施，充分发挥市领导挂点协调工作机制作用，结合市发展改革委列出的项目问题清单，进一步强化问题导向、目标导向、结果导向，综合运用“清、调、供”等手段，“一项目一策”精准有力攻坚。",
+        "start": 314,
+        "end": 503,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:314-503",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各区各有关单位，认真做好以下工作：!\"#$%&'() ## 第 2 页 —2—一是认真落实国务院印发的《城市更新“十五五”规划》（国发〔2026〕12号）要求，用足用好中央支持资金和我市城市更新政策措施，充分发挥市领导挂点协调工作机制作用，结合市发展改革委列出的项目问题清单，进一步强化问题导向、目标导向、结果导向，综合运用“清、调、供”等手段，“一项目一策”精准有力攻坚。",
+          "actions": [
+            "做好",
+            "落实"
+          ],
+          "object": "以下工作：!\"#$%&'()",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市规划和自然资源局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实、做好"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#市规划和自然资源局福田管理局"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市住房建设局（市城市更新局）要会同市规划和自然资源局、市发展改革委、市委金融办、市国资委和各区各有关单位，认真做好以下工作：!\"#$%&'()"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:264-340",
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市国资委"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市住房建设局（市城市更新局）要会同市规划和自然资源局、市发展改革委、市委金融办、市国资委和各区各有关单位，认真做好以下工作：!\"#$%&'()"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:264-340",
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-968a88424a6abee36693",
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "quote": "拟办意见：建议请冯瑞同志牵头，区住建局李新伟同志具体负责，会同市规自局福田局、区发改局、区金融服务中心等部门，认真学习贯彻国务院印发的《城市更新“十五五”规划》部署，用足用好中央支持资金和我市城市更新政策措施，创造性破解工作中的堵点卡点问题，全力推动城市更新项目攻坚行动提质增效",
+      "locator": "chars:712-851",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-99219e5427cf327e9c3f",
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "quote": "拟办意见：建议请冯瑞同志牵头，区住建局李新伟同志具体负责，会同市规自局福田局、区发改局、区金融服务中心等部门，认真学习贯彻国务院印发的《城市更新“十五五”规划》部署，用足用好中央支持资金和我市城市更新政策措施，创造性破解工作中的堵点卡点问题，全力推动城市更新项目攻坚行动提质增效",
+      "locator": "chars:712-851",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-60470fe5367dd9f61da0",
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "quote": "拟办意见：建议请冯瑞同志牵头，区住建局李新伟同志具体负责，会同市规自局福田局、区发改局、区金融服务中心等部门，认真学习贯彻国务院印发的《城市更新“十五五”规划》部署，用足用好中央支持资金和我市城市更新政策措施，创造性破解工作中的堵点卡点问题，全力推动城市更新项目攻坚行动提质增效",
+      "locator": "chars:712-851",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9aa03f90de93478238bc",
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "role": "co",
+      "unit": "区金融服务中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:97de0a58b278b066e3466c4f90d02a6c40d0907748d2055277d49a965f0a3c0b",
+      "quote": "拟办意见：建议请冯瑞同志牵头，区住建局李新伟同志具体负责，会同市规自局福田局、区发改局、区金融服务中心等部门，认真学习贯彻国务院印发的《城市更新“十五五”规划》部署，用足用好中央支持资金和我市城市更新政策措施，创造性破解工作中的堵点卡点问题，全力推动城市更新项目攻坚行动提质增效",
+      "locator": "chars:712-851",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+  "source_fingerprint": "ed2021df82daead07fbacf6290c66531865a4a5813a1d760ca30b96411ba5487",
+  "package_fingerprint": "724ef213064b2b9ea5a0a32628cd20ddf9bcab85b38af46cdebf57408ba150a5",
+  "document": {
+    "title": "深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告",
+    "sender": "市府办",
+    "weak_scene": "other",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "46756513a2b604f2552f2e27e42542840a94610c4fd638a3a11c2f09fce40494",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 146927,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a26973c020713eae469d81a307e3f8ab61b9c4c902f766c375d3b1f458606be6",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.docx",
+      "name": "深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.docx",
+      "format": "docx",
+      "size_bytes": 31404,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "16e6054618d45de488ca096f5d2956cf50346ffdd25a150a2959780cb4b2b2b9",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.ofd",
+      "name": "深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.ofd",
+      "format": "ofd",
+      "size_bytes": 196459,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "58f19bba1a94562c4fe122e08afb7a24af61fb8e44623b1e5cb0c427347a8217",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/版式文件.pdf",
+      "name": "版式文件.pdf",
+      "format": "pdf",
+      "size_bytes": 131403,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "701664ae344d5928d65cdfeb62041485e56bb4544564521f65b1433335b01d00",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 84709,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "58f19bba1a94562c4fe122e08afb7a24af61fb8e44623b1e5cb0c427347a8217",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/拟文/转办处理表.pdf",
+      "name": "转办处理表.pdf",
+      "format": "pdf",
+      "size_bytes": 131403,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "5eb1adae0117781171f97074d4852705da7e21e07c8612d1207513adf39f9754",
+      "path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5059,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深建字〔2026〕121号签发人：朱恩平深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告市政府：7月3日，省住房城乡建设厅在佛山市召开治理物业服务突出问题现场推进会。省住房城乡建设厅党组书记、厅长郭昊羽，驻厅纪检监察组张晓梅组长分别讲话，总结全省2026年治理工作开展成效，部署下半年攻坚决战任务。省纪委监委集中整治办主任、一级巡视员龚海明出席本次会议。省市场监管局、省自然资源厅、省生态环境厅和各地级以上市住房城乡建设部门、纪检监察派驻组参加会议。我局党组书记、局长朱恩平同志参深圳市住房和建设局\n\n## 第 2 页\n\n—2—会，市纪委监委派驻四组就“纪检监察+行业主管”双专班机制运行情况作了经验交流。现将会议情况报告如下。一、会议总结了上半年工作成效会议指出，2026年上半年全省整治取得了阶段性成效。今年1-6月，全省共检查住宅小区2.27万个、3.85万次，对2.26万个物业小区实现100%排查，规范公共收益25亿元。2025年以来，共3.3万台住宅老旧电梯取得国债资金支持，补助金额合计51.3亿元，获批电梯数量约占全国的10.22%，位居全国前列。今年1-6月，物业领域信访事项4884件，同比下降14.7%；其中6月份，物业领域信访事项335件，同比下降68.66%（深圳6月同比下降70.4%）。2025年以来，共对物业服务领域违法违规行为作出行政处罚279件（深圳80件），向纪检监察部门移送问题线索51件（深圳12件）。省信访局双交办省住房和城乡建设厅的物业服务信访事项1183件，已办结1064件，化解率89.9%。住房和城乡建设部交办的住建领域物业服务信访事项563件（深圳141件），已办结560件（深圳实际办结141件，但信访系统上传了办结报告的134件），化解率99.5%（深圳95%），已完成阶段性目标任务。另外，党建引领持续深化，三方联动机制有效运转，物业服务纠纷多元化解体系逐步健全，全域排查整治扎实深入，示范引领作用充分发挥，骑手友好小区建设有序推进，服务质量提升行动落地见效，长效管理机制不断完善，各项工作均取得\n\n## 第 3 页\n\n—3—明显进展。二、会议指出了当前存在问题一是信访量下降趋势仍需进一步巩固。2026年1-6月全省物业服务领域信访事项同比虽有下降，但成效仍不稳固，需要进一步夯实工作成效，避免反弹。二是集中整治成效仍需进一步夯实。主要是公共收益未全面公示，全省公示率达99.7%（深圳100%），仍有52个物业小区没有公示，主要集中在清远、梅州等地。物业服务信息未全面公示，全省物业服务信息公示率99.83%（深圳100%），横琴、肇庆等地低于全省平均水平。问题整改力度应进一步加大，2026年1-6月全省整改率89.1%（深圳97.6%），惠州、肇庆、佛山低于全省平均水平。三是部门合力有待进一步加强。物业服务领域的矛盾复杂多样，涉及面广、综合性强，跨部门、跨领域特征明显。尤其是近两年来，物业服务企业和住房城乡建设部门的责任被日益放大。四是监管机制不健全。责任落实、部门合力有待加强；物业服务行业市场准入门槛低；现行物业管理相关法律法规要求多、罚则少；市场冲击的影响逐步显现。有些房地产开发企业违规抽挪下属物业服务企业的经营资金，影响企业正常经营。五是全省各市以案开路仍不足。12个地市未破零，移送问题少。三、会议部署了下半年重点工作一是加强统筹协调，一体推进“两个治理”。将物业服务突出问题治理与民生领域信访问题集中治理贯通融合、同步推进。\n\n## 第 4 页\n\n—4—重点关注共有设施设备维护不到位、物业服务质价不符等问题，逐一制定攻坚方案，化解矛盾纠纷。严格落实省厅“六个一”工作要求：制定一份攻坚小区清单、建立一份重点信访问题台账、发布一个投诉举报小程序、出台一份信访事项办理指引、张贴一份部门责任清单和联系电话、举办一次行业自律专题会议。二是全面拉网排查，确保问题清仓见底。9月底前完成第二轮全覆盖排查，做到无死角、无遗漏。对群众反映的信访问题，举一反三排查整治同类问题。对排查发现和投诉反映的所有问题，明确整改责任人、措施和时限，实行台账化管理、项目化推进、动态化清零。三是聚焦“三个一批”，集中攻坚突出矛盾。攻坚一批物业服务质量亟待提升的小区，11月底前推动实现信访办结率上升、信访量下降的目标。督办一批重点信访件，对历年信访积案特别是“钉子案”“骨头案”落实领导包案制。优选一批好服务典型案例，发挥示范引领作用。四是紧盯资金监管，守护群众“钱袋子”。一是推广江西省南昌市“住宅专项维修资金异常使用监督模型”，利用大数据对维修资金、公共收益的申请、拨付、使用环节实施全流程监控，及时向纪检监察机关移送问题线索。二是优化维修资金使用流程，简化申请材料，缩短审核时限；紧急事项使用维修资金的，竣工后应当公开使用数额。三是通过小程序、微信公众号及小\n\n## 第 5 页\n\n—5—区显著位置公告等方式，推动维修资金、公共收益查询便利化，倒逼管理规范。五是深化协同联动，凝聚齐抓共管合力。持续加强社区物业党建联建，落实《广东省小区治理工作指引》，推动小区党组织有效覆盖。参照省住房城乡建设厅做法，建立完善本地联席会议机制，定期会商解决难题。联合城管、公安、消防救援等部门建立线索移送、联合检查、联动执法机制，高度关注“物闹”问题，发现相关线索及时查处，涉及违纪违法问题线索移送纪检监察机关处置。六是加快制度建设，提升行业管理水平。探索物业服务市场准入、运营、退出监管机制。加强信用评价结果运用，实行信用分级分类监管。大力实施物业服务质量提升行动，支持优质企业规模化、品牌化发展。积极推动地方物业管理法规政策修订，健全服务标准规范。七是以办案开路，推动信访矛盾实质性突破。各地住房城乡建设部门党组要与派驻纪检监察组同题共答、同频共振，锚定集中整治目标，严查内外勾结、套取挪用维修资金等问题，聚力查办典型案件，深挖不正之风和腐败问题。深化以案促改促治，强化协同联动、健全长效机制。在协同遇到阻力时及时报告派驻纪检监察机构、请求协调推动。会议最后强调：要压紧压实责任链条。主要负责同志要扛起第一责任，亲自部署督导。要强化督导考核问责。综合运用\n\n## 第 6 页\n\n—6—“四不两直”、明察暗访、第三方评估等方式，常态化开展督导，保持每周跟进、半月督促检查、每月总结调度的节奏。对工作推进不力、问题整改不到位的地区，省级工作组将进行约谈、通报，并视情提请纪检监察机关介入督导。要严明工作纪律规矩。坚决防止“运动式”“一刀切”、弄虚作假等行为，将集中整治与树立和践行正确政绩观学习教育紧密结合。四、我市下一步落实举措会后，我局迅速组织各区住房建设部门、专项维修金管理机构以及行业社会组织传达了本次会议精神。下一步将重点做好以下工作。一是多措并举，实现信访工作“一升一降”。落实市委平安深圳建设办印发的《深圳市物业管理领域平安稳定工作方案》，针对信访量增长的项目和已梳理出的攻坚小区名单，通过矛盾靠前化解、纠纷快调快处、信访分流引导、提升物业服务水平等方式，实现信访工作减存量、控增量，确保实质性办结，提升信访化解率。二是加强统筹，形成协同联动的工作格局。会同专项治理专班和平安稳定工作机制成员单位，围绕停车场管理和使用、物业服务价格等矛盾纠纷较为集中的领域，开展专项调研，力争办理一案、治理一片。强化市、区住房建设部门与街道办事处“三级”联动机制，形成“市统筹、区化解、街道调解”的矛盾纠纷化解工作模式。通过送课上门、政策宣贯、案例编发\n\n## 第 7 页\n\n—7—等方式，提高一线工作人员矛盾纠纷化解和日常监督管理水平。三是综合施策，推动物业服务行业高质量发展。坚持问题导向，聚焦人民群众最关心的物业服务领域突出问题，从强化党建引领物业管理、完善物业服务评价机制、加强业主共有资金管理、推进信息公开、规范业主组织建设和管理、发展智慧物业和“物业服务+”等方面着手，持续提升物业服务质量，并研究编制物业服务行业高质量发展方案，进一步擦亮城市品牌、激发市场活力，增强人民群众获得感和幸福感。特此报告。深圳市住房和建设局2026年7月8日（联系人：仇晨卉；联系电话：13609614407）\n\n## 第 8 页\n\n—8—深圳市住房和建设局办公室2026年7月8日印",
+    "primary_text_sha256": "96c14b1bd37eeac3f3fc92604a41d37f0f166672ca90229e10c630f7ab06ca4a",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.ofd",
+      "text_source_path": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a/原文/深圳市住房和建设局关于全省治理物业服务突出问题现场推进会情况的报告.ofd",
+      "text_source_sha256": "16e6054618d45de488ca096f5d2956cf50346ffdd25a150a2959780cb4b2b2b9",
+      "primary_text_chars": 3431,
+      "selected_text_chars": 3431
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:701664ae344d5928d65cdfeb62041485e56bb4544564521f65b1433335b01d00",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "二是优化维修资金使用流程，简化申请材料，缩短审核时限；紧急事项使用维修资金的，竣工后应当公开使用数额。",
+        "start": 1965,
+        "end": 2016,
+        "subject": null,
+        "intent_candidates": [
+          "L1-05"
+        ],
+        "action_candidates": [
+          "E12"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各地住房城乡建设部门党组要与派驻纪检监察组同题共答、同频共振，锚定集中整治目标，严查内外勾结、套取挪用维修资金等问题，聚力查办典型案件，深挖不正之风和腐败问题。",
+        "start": 2390,
+        "end": 2470,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请求协调推动。",
+        "start": 2514,
+        "end": 2521,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各区住房建设部门、专项维修金管理机构以及行业社会组织传达了本次会议精神。",
+        "start": 2768,
+        "end": 2804,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2768-2804",
+          "source_obligation_ids": [
+            "OBL-004"
+          ],
+          "source_quote": "各区住房建设部门、专项维修金管理机构以及行业社会组织传达了本次会议精神。",
+          "actions": [
+            "组织"
+          ],
+          "object": "传达了本次会议精神",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "source_actor": "深圳市住房和建设局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:3350-3359",
+          "source_quote": "—7—等方式，提高一线工作人员矛盾纠纷化解和日常监督管理水平。三是综合施策，推动物业服务行业高质量发展。坚持问题导向，聚焦人民群众最关心的物业服务领域突出问题，从强化党建引领物业管理、完善物业服务评价机制、加强业主共有资金管理、推进信息公开、规范业主组织建设和管理、发展智慧物业和“物业服务+”等方面着手，持续提升物业服务质量，并研究编制物业服务行业高质量发展方案，进一步擦亮城市品牌、激发市场活力，增强人民群众获得感和幸福感。特此报告。深圳市住房和建设局2026年7月8日（联系人：仇晨卉；联系电话：136096144",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-004"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-f06b9d221e03329954e1",
+      "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:701664ae344d5928d65cdfeb62041485e56bb4544564521f65b1433335b01d00",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区委政法委、区信访局以及各街道办，结合我区实际认真抓好会议精神的贯彻落实，有力有效做好物业服务领域日常监督管理、突出问题治理、矛盾纠纷化解、重点事项攻坚、制度机制建设、服务质量提升等工作，持续深化源头治理，全力维护人民群众合法权益和社会大局稳定",
+      "locator": "chars:754-898",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-dae7834352a39590cfc3",
+      "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+      "role": "co",
+      "unit": "区委政法委",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:701664ae344d5928d65cdfeb62041485e56bb4544564521f65b1433335b01d00",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区委政法委、区信访局以及各街道办，结合我区实际认真抓好会议精神的贯彻落实，有力有效做好物业服务领域日常监督管理、突出问题治理、矛盾纠纷化解、重点事项攻坚、制度机制建设、服务质量提升等工作，持续深化源头治理，全力维护人民群众合法权益和社会大局稳定",
+      "locator": "chars:754-898",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

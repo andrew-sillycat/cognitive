@@ -1,0 +1,131 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "95c74f89f6a6e25ecff0de018e60354ad8356f012b5764dceb9fcf32602033a7",
+    "extraction_context_fingerprint": "4e4058c6bb6338d870dbb52620faa3f01b5b5aac7ca35cca2afbb82222795f5c",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "9f44898966d8061f34deebd379a82a1862bcf5820f1ba0d233ebdb978e89cf0e"
+  },
+  "packet_digest": "10815f0389ea7966273705f45a428fe9fd88a03ef8347d568fac6f6223711e7d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "—1—深圳市生态环境局关于商请报送推进粤港澳大湾区美丽中国先行区建设情况的函各有关单位：为积极推动粤港澳大湾区美丽中国先行区建设，根据《深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点》，结合落实《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》（详见附件1）要求，我局对有关任务进行了梳理，现商请贵单位填报《〈深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点〉任务落实情况表》（详见附件2）。任务进展情况和数据截至2026年6月30日，相关材料请于7月15日（星期三）前通过粤政易反馈至联系人。此函。请予大力支持为盼。附件：1.广东省生态环境厅等9部门关于印发《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》的通知—1—深生态环局",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《〈深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点〉任务落实情况表》",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "任务落实情况表",
+            "artifact_type": "表格"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-383",
+                "quote": "—1—深圳市生态环境局关于商请报送推进粤港澳大湾区美丽中国先行区建设情况的函各有关单位：为积极推动粤港澳大湾区美丽中国先行区建设，根据《深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点》，结合落实《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》（详见附件1）要求，我局对有关任务进行了梳理，现商请贵单位填报《〈深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点〉任务落实情况表》（详见附件2）。任务进展情况和数据截至2026年6月30日，相关材料请于7月15日（星期三）前通过粤政易反馈至联系人。此函。请予大力支持为盼。附件：1.广东省生态环境厅等9部门关于印发《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》的通知—1—深生态环局",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "7月15日（星期三）前",
+            "subject": "各有关单位",
+            "handoff": "粤政易反馈至联系人"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-383",
+            "quote": "—1—深圳市生态环境局关于商请报送推进粤港澳大湾区美丽中国先行区建设情况的函各有关单位：为积极推动粤港澳大湾区美丽中国先行区建设，根据《深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点》，结合落实《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》（详见附件1）要求，我局对有关任务进行了梳理，现商请贵单位填报《〈深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点〉任务落实情况表》（详见附件2）。任务进展情况和数据截至2026年6月30日，相关材料请于7月15日（星期三）前通过粤政易反馈至联系人。此函。请予大力支持为盼。附件：1.广东省生态环境厅等9部门关于印发《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》的通知—1—深生态环局",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-383",
+        "quote": "—1—深圳市生态环境局关于商请报送推进粤港澳大湾区美丽中国先行区建设情况的函各有关单位：为积极推动粤港澳大湾区美丽中国先行区建设，根据《深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点》，结合落实《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》（详见附件1）要求，我局对有关任务进行了梳理，现商请贵单位填报《〈深圳推进粤港澳大湾区美丽中国先行区建设率先打造美丽中国典范2026年工作要点〉任务落实情况表》（详见附件2）。任务进展情况和数据截至2026年6月30日，相关材料请于7月15日（星期三）前通过粤政易反馈至联系人。此函。请予大力支持为盼。附件：1.广东省生态环境厅等9部门关于印发《广东省贯彻落实〈粤港澳大湾区美丽中国先行区建设行动方案〉2026年工作清单》的通知—1—深生态环局",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [
+      "7月15日（星期三）前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [
+          "请报送"
+        ],
+        "mixed_item_hits": [
+          "清单"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

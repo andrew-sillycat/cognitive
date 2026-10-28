@@ -1,0 +1,439 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a58cc1cdf-548b-45f5-991a-439c70713b82a",
+  "source_fingerprint": "7137572a3129bd00c45f7e0b35fa5012202b522ffa5755057fe7490ab090857f",
+  "package_fingerprint": "209f0a661fe22a140a4f8f20abc8114fc0cc71e92adaca676e7a5f482b96f4f4",
+  "document": {
+    "title": "市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "80c235208dd65928e99fe3a4dc3c2b2623e4f9c8df895500e0cad7e7e0dfa28f",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 149590,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b42258704a6af34a62f18d2fc70627b17b078a602b31a3cc310fc0d2ae2a20a6",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.ofd",
+      "name": "市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 123642,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "dc30e0f93c792f50262d0929221c86ebe7fba71e8aa566b49a687088f8c99776",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/附件1.广东省自然资源厅关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.pdf",
+      "name": "附件1.广东省自然资源厅关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 343195,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "df5f13422bf89e9ec781240e2a7d0317f1ef6b6d728ab437648d49f953cf91e8",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/附件2.XX区占用耕地倾倒固体废物问题排查整改情况表.docx",
+      "name": "附件2.XX区占用耕地倾倒固体废物问题排查整改情况表.docx",
+      "format": "docx",
+      "size_bytes": 13076,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "4d54b4bcb4275ffa0e5954752ca2aa0e62ffaebe2cd0d65c6cac100dcf1319c4",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/附件3.深圳市占用耕地和永久基本农田倾倒建筑垃圾问题排查整改情况表.xlsx",
+      "name": "附件3.深圳市占用耕地和永久基本农田倾倒建筑垃圾问题排查整改情况表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 33840,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "33c2e9a958b3e1c83f9980740b66f3131b15b2efcba21e64c91cde3541c9572e",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 78581,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9d09568dff553c8e11a8df7ec48757ddc5c88f0de05cf103794ce058ae942bd4",
+      "path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6161,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市规划和自然资源局文件深规划资源〔2026〕458号市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知各区政府（新区、合作区管委会）：为做好2026年度占用耕地倾倒填埋固体废物问题专项整治工作，现将《广东省自然资源厅关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知》（粤自然资耕保〔2026〕1109号，附件1，以下简称《通知》）转发给你们，请结合以下要求一并做好落实：一、对存量问题“回头看”。大鹏新区、深汕特别合作区要\n\n## 第 2 页\n\n—2—对照2024年上报专项整治台账问题清单以及“省自然资源综合感知系统-违法事件”模块勾选属于“违法倾倒和填埋垃圾问题”清单（附件3）开展“回头看”。对已完成整改的，要加强日常监测监管，确保持续耕种利用，切实巩固专项整治成果，避免违法违规问题死灰复燃；尚未完成整改的，坚持依法依规、实事求是、稳妥有序的原则，充分尊重群众意愿，分类处置，推动尽早完成整改。二、对新增问题“零容忍”。各区要切实履行耕地保护主体责任和监管责任，以最新变更调查及日常变更调查成果为基础，全面梳理线索，结合田长日常巡田，重点围绕中央环保督察指出固体废物非法倾倒填埋问题中涉及占用耕地和永久基本农田问题，以及《通知》指出的4类区域和类型，对本辖区内占用耕地倾倒填埋固体废物问题进行全面排查，发现一起、处置一起，以“零容忍”的态度从严查处。涉及群众利益问题的要做足预案，坚决避免“简单化”“一刀切”。三、全域监管“固长效”。各区要及时总结经验，深刻剖析问题根源，充分发挥基层网格田长作用，将占用耕地倾倒填埋固体废物问题纳入日常巡查重点，确保占用耕地倾倒固体废物行为发现在初始、解决在萌芽。同时，要加强法律政策宣传引导，畅通群众举报渠道，发动社会力量参与监督，引导全社会树立严格保护耕地意识，营造公众参与、多方齐抓共管的耕地保护社会氛\n\n## 第 3 页\n\n—3—围。各区要加强统筹协调，严格把关摸排和整改成果，按照对摸排发现的占用耕地倾倒固体废物问题原则上应于2026年12月底前全部整改到位的整改时限要求，于2026年8月31日前将排查问题台账（附件2）及对应矢量数据报送我局，并于2026年12月20日前将排查整改工作情况总结报送我局。特此通知。市规划和自然资源局2026年7月8日（联系人：李小六，联系电话：83670419、18925232730）\n\n## 第 4 页\n\n—4—公开方式：依申请公开深圳市规划和自然资源局办公室2026年7月9日印发",
+    "primary_text_sha256": "d86a6bd066a07104fb8cff3b16d0653e3561b300f449f20e4b936fbc241d066e",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.ofd",
+      "text_source_path": "a58cc1cdf-548b-45f5-991a-439c70713b82a/原文/市规划和自然资源局关于开展2026年度占用耕地倾倒填埋固体废物问题专项整治行动的通知.ofd",
+      "text_source_sha256": "b42258704a6af34a62f18d2fc70627b17b078a602b31a3cc310fc0d2ae2a20a6",
+      "primary_text_chars": 1075,
+      "selected_text_chars": 1075
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:33c2e9a958b3e1c83f9980740b66f3131b15b2efcba21e64c91cde3541c9572e",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请结合以下要求一并做好落实：一、对存量问题“回头看”。",
+        "start": 209,
+        "end": 236,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各区要切实履行耕地保护主体责任和监管责任，以最新变更调查及日常变更调查成果为基础，全面梳理线索，结合田长日常巡田，重点围绕中央环保督察指出固体废物非法倾倒填埋问题中涉及占用耕地和永久基本农田问题，以及《通知》指出的4类区域和类型，对本辖区内占用耕地倾倒填埋固体废物问题进行全面排查，发现一起、处置一起，以“零容忍”的态度从严查处。",
+        "start": 452,
+        "end": 617,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各区要加强统筹协调，严格把关摸排和整改成果，按照对摸排发现的占用耕地倾倒固体废物问题原则上应于2026年12月底前全部整改到位的整改时限要求，于2026年8月31日前将排查问题台账（附件2）及对应矢量数据报送我局，并于2026年12月20日前将排查整改工作情况总结报送我局。",
+        "start": 830,
+        "end": 967,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-02",
+          "L1-03",
+          "L1-04",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E11",
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": "于2026年12月底前",
+        "deadline_texts": [
+          "于2026年12月底前",
+          "于2026年8月31日前",
+          "于2026年12月20日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:452-617",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各区要切实履行耕地保护主体责任和监管责任，以最新变更调查及日常变更调查成果为基础，全面梳理线索，结合田长日常巡田，重点围绕中央环保督察指出固体废物非法倾倒填埋问题中涉及占用耕地和永久基本农田问题，以及《通知》指出的4类区域和类型，对本辖区内占用耕地倾倒填埋固体废物问题进行全面排查，发现一起、处置一起，以“零容忍”的态度从严查处。",
+          "actions": [
+            "排查",
+            "监管"
+          ],
+          "object": "责任，以最新变更调查及日常变更调查成果为基础，全面梳理线索，结合田长日常巡田，重点围绕中央环保督察指出固体废物非法倾倒填埋问题中涉及占用耕地和永久基本农田问题，以及《通知》指出的4类区域和类型，对本辖区内占用耕地倾倒填埋固体废物问题进行全面",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:659-741",
+          "source_quote": "各区要及时总结经验，深刻剖析问题根源，充分发挥基层网格田长作用，将占用耕地倾倒填埋固体废物问题纳入日常巡查重点，确保占用耕地倾倒固体废物行为发现在初始、解决在萌芽。",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:972-981",
+          "source_quote": "—3—围。各区要加强统筹协调，严格把关摸排和整改成果，按照对摸排发现的占用耕地倾倒固体废物问题原则上应于2026年12月底前全部整改到位的整改时限要求，于2026年8月31日前将排查问题台账（附件2）及对应矢量数据报送我局，并于2026年12月20日前将排查整改工作情况总结报送我局。特此通知。市规划和自然资源局2026年7月8日（联系人：李小六，联系电话：83670419、18925232730）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "territorial_grassroots_executor"
+          ],
+          "current_contribution_statuses": [
+            "candidate_only"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-TERRITORIAL-GRASSROOT-EXECUTION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按街道和基层网格属地职责执行巡查、排查、整治、处置或台账反馈"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区要切实履行耕地保护主体责任和监管责任，以最新变更调查及日常变更调查成果为基础，全面梳理线索，结合田长日常巡田，重点围绕中央环保督察指出固体废物非法倾倒填埋问题中涉及占用耕地和永久基本农田问题，以及《通知》指出的4类区域和类型，对本辖区内占用耕地倾倒填埋固体废物问题进行全面排查，发现一起、处置一起，以“零容忍”的态度从严查处。",
+            "各区要及时总结经验，深刻剖析问题根源，充分发挥基层网格田长作用，将占用耕地倾倒填埋固体废物问题纳入日常巡查重点，确保占用耕地倾倒固体废物行为发现在初始、解决在萌芽。"
+          ],
+          "include_rules": [
+            "CJ-04"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-617",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:659-741",
+              "event_ids": [
+                "EV-004"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年12月底前",
+      "于2026年8月31日前",
+      "于2026年12月20日前"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 1,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-aca27a8f715d8df5b99a",
+      "case_id": "a58cc1cdf-548b-45f5-991a-439c70713b82a",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:33c2e9a958b3e1c83f9980740b66f3131b15b2efcba21e64c91cde3541c9572e",
+      "quote": "拟办意见：建议请市规自局福田局刘维明同志牵头，会同各街道办，按要求对辖区内占用耕地倾倒填埋固体废物问题进行全面排查，确保占用耕地倾倒固体废物行为发现在初始、解决在萌芽",
+      "locator": "chars:727-810",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,1366 @@
+@prefix cognitive: <https://cognitive.ai/ontology/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cognitive:ACTION_OUTPUT_HAS_EVIDENCE a owl:ObjectProperty ;
+    rdfs:label "行动输出关联证据"@zh ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range cognitive:Evidence ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:ActionTemplate.task_type a owl:DatatypeProperty ;
+    rdfs:label "task_type"@en ;
+    rdfs:comment "适用的任务类型。"@zh ;
+    rdfs:domain cognitive:ActionTemplate ;
+    rdfs:range xsd:string .
+
+cognitive:ActionTemplate.template_id a owl:DatatypeProperty ;
+    rdfs:label "template_id"@en ;
+    rdfs:domain cognitive:ActionTemplate ;
+    rdfs:range xsd:string .
+
+cognitive:ActionTemplate.template_text a owl:DatatypeProperty ;
+    rdfs:label "template_text"@en ;
+    rdfs:comment "拟办意见模板正文。"@zh ;
+    rdfs:domain cognitive:ActionTemplate ;
+    rdfs:range xsd:string .
+
+cognitive:ActionTemplate.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:domain cognitive:ActionTemplate ;
+    rdfs:range xsd:string .
+
+cognitive:ActionTemplate.variables a owl:DatatypeProperty ;
+    rdfs:label "variables"@en ;
+    rdfs:comment "模板中的变量占位符列表。"@zh ;
+    rdfs:domain cognitive:ActionTemplate ;
+    rdfs:range rdf:List .
+
+cognitive:CheckRecord.check_date a owl:DatatypeProperty ;
+    rdfs:label "check_date"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:date .
+
+cognitive:CheckRecord.check_record_id a owl:DatatypeProperty ;
+    rdfs:label "check_record_id"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:string .
+
+cognitive:CheckRecord.checker a owl:DatatypeProperty ;
+    rdfs:label "checker"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:string .
+
+cognitive:CheckRecord.comment a owl:DatatypeProperty ;
+    rdfs:label "comment"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:string .
+
+cognitive:CheckRecord.feedback_id a owl:DatatypeProperty ;
+    rdfs:label "feedback_id"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:string .
+
+cognitive:CheckRecord.result a owl:DatatypeProperty ;
+    rdfs:label "result"@en ;
+    rdfs:domain cognitive:CheckRecord ;
+    rdfs:range xsd:string .
+
+cognitive:DEPARTMENT_HAS_PERSON a owl:ObjectProperty ;
+    rdfs:label "部门包含人员"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range cognitive:Person ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:DEPARTMENT_PRECEDES_DEPARTMENT a owl:ObjectProperty ;
+    rdfs:label "部门路由顺序"@zh ;
+    rdfs:comment "部门在拟办流转中的先后顺序，来自职责清单行号转化。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range cognitive:Department ;
+    cognitive:cardinality "one_to_one" .
+
+cognitive:DOCUMENT_MENTIONS_RESPONSIBILITY a owl:ObjectProperty ;
+    rdfs:label "来文命中职责"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range cognitive:ResponsibilityItem ;
+    cognitive:cardinality "many_to_many" .
+
+cognitive:Department.business_domains a owl:DatatypeProperty ;
+    rdfs:label "business_domains"@en ;
+    rdfs:comment "该部门承担的业务领域标签列表。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range rdf:List .
+
+cognitive:Department.department_id a owl:DatatypeProperty ;
+    rdfs:label "department_id"@en ;
+    rdfs:comment "部门唯一标识。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.department_type a owl:DatatypeProperty ;
+    rdfs:label "department_type"@en ;
+    rdfs:comment "部门类型。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.keywords a owl:DatatypeProperty ;
+    rdfs:label "keywords"@en ;
+    rdfs:comment "业务关键词列表；用于来文匹配部门。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range rdf:List .
+
+cognitive:Department.name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "部门名称。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.responsible_person a owl:DatatypeProperty ;
+    rdfs:label "responsible_person"@en ;
+    rdfs:comment "科室负责人姓名。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.route_sequence a owl:DatatypeProperty ;
+    rdfs:label "route_sequence"@en ;
+    rdfs:comment "部门在业务路由中的顺序；来自入图 pipeline，不暴露 Excel 行号。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:integer .
+
+cognitive:Department.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "部门有效状态。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.supervising_leader a owl:DatatypeProperty ;
+    rdfs:label "supervising_leader"@en ;
+    rdfs:comment "分管领导姓名。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:Department.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:comment "所属单位标识。"@zh ;
+    rdfs:domain cognitive:Department ;
+    rdfs:range xsd:string .
+
+cognitive:DraftingOpinion.applied_attribute_logic a owl:DatatypeProperty ;
+    rdfs:label "applied_attribute_logic"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range rdf:List .
+
+cognitive:DraftingOpinion.deadline a owl:DatatypeProperty ;
+    rdfs:label "deadline"@en ;
+    rdfs:comment "办理时限（yyyy-MM-dd 或 null）。"@zh ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range xsd:string .
+
+cognitive:DraftingOpinion.evidence_spans a owl:DatatypeProperty ;
+    rdfs:label "evidence_spans"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range rdf:List .
+
+cognitive:DraftingOpinion.matched_rules a owl:DatatypeProperty ;
+    rdfs:label "matched_rules"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range rdf:List .
+
+cognitive:DraftingOpinion.opinion a owl:DatatypeProperty ;
+    rdfs:label "opinion"@en ;
+    rdfs:comment "拟办意见正文。"@zh ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range xsd:string .
+
+cognitive:DraftingOpinion.opinion_id a owl:DatatypeProperty ;
+    rdfs:label "opinion_id"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range xsd:string .
+
+cognitive:DraftingOpinion.persons a owl:DatatypeProperty ;
+    rdfs:label "persons"@en ;
+    rdfs:comment "OA 流转人员字段。"@zh ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range xsd:string .
+
+cognitive:DraftingOpinion.review_flags a owl:DatatypeProperty ;
+    rdfs:label "review_flags"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range rdf:List .
+
+cognitive:DraftingOpinion.task_id a owl:DatatypeProperty ;
+    rdfs:label "task_id"@en ;
+    rdfs:domain cognitive:DraftingOpinion ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.confirmed_by a owl:DatatypeProperty ;
+    rdfs:label "confirmed_by"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.evidence_id a owl:DatatypeProperty ;
+    rdfs:label "evidence_id"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.source_path a owl:DatatypeProperty ;
+    rdfs:label "source_path"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.source_span a owl:DatatypeProperty ;
+    rdfs:label "source_span"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.source_type a owl:DatatypeProperty ;
+    rdfs:label "source_type"@en ;
+    rdfs:comment "来源类型。"@zh ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:string .
+
+cognitive:Evidence.valid_from a owl:DatatypeProperty ;
+    rdfs:label "valid_from"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:date .
+
+cognitive:Evidence.valid_to a owl:DatatypeProperty ;
+    rdfs:label "valid_to"@en ;
+    rdfs:domain cognitive:Evidence ;
+    rdfs:range xsd:date .
+
+cognitive:FEEDBACK_CHECKED_BY a owl:ObjectProperty ;
+    rdfs:label "反馈经复核"@zh ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range cognitive:CheckRecord ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:FEEDBACK_INCLUDES_IMPLEMENTATION a owl:ObjectProperty ;
+    rdfs:label "反馈包含落实"@zh ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range cognitive:Implementation ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:FEEDBACK_INCLUDES_MEASURE a owl:ObjectProperty ;
+    rdfs:label "反馈包含措施"@zh ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range cognitive:Measure ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:Feedback.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:string .
+
+cognitive:Feedback.feedback_date a owl:DatatypeProperty ;
+    rdfs:label "feedback_date"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:date .
+
+cognitive:Feedback.feedback_id a owl:DatatypeProperty ;
+    rdfs:label "feedback_id"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:string .
+
+cognitive:Feedback.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:string .
+
+cognitive:Feedback.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:string .
+
+cognitive:Feedback.unit_holder_id a owl:DatatypeProperty ;
+    rdfs:label "unit_holder_id"@en ;
+    rdfs:domain cognitive:Feedback ;
+    rdfs:range xsd:string .
+
+cognitive:FeedbackNode.feedback_node_id a owl:DatatypeProperty ;
+    rdfs:label "feedback_node_id"@en ;
+    rdfs:domain cognitive:FeedbackNode ;
+    rdfs:range xsd:string .
+
+cognitive:FeedbackNode.node_date a owl:DatatypeProperty ;
+    rdfs:label "node_date"@en ;
+    rdfs:domain cognitive:FeedbackNode ;
+    rdfs:range xsd:date .
+
+cognitive:FeedbackNode.node_type a owl:DatatypeProperty ;
+    rdfs:label "node_type"@en ;
+    rdfs:domain cognitive:FeedbackNode ;
+    rdfs:range xsd:string .
+
+cognitive:FeedbackNode.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:FeedbackNode ;
+    rdfs:range xsd:string .
+
+cognitive:Implementation.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:domain cognitive:Implementation ;
+    rdfs:range xsd:string .
+
+cognitive:Implementation.feedback_id a owl:DatatypeProperty ;
+    rdfs:label "feedback_id"@en ;
+    rdfs:domain cognitive:Implementation ;
+    rdfs:range xsd:string .
+
+cognitive:Implementation.implementation_id a owl:DatatypeProperty ;
+    rdfs:label "implementation_id"@en ;
+    rdfs:domain cognitive:Implementation ;
+    rdfs:range xsd:string .
+
+cognitive:Implementation.progress_pct a owl:DatatypeProperty ;
+    rdfs:label "progress_pct"@en ;
+    rdfs:domain cognitive:Implementation ;
+    rdfs:range xsd:integer .
+
+cognitive:Implementation.updated_at a owl:DatatypeProperty ;
+    rdfs:label "updated_at"@en ;
+    rdfs:domain cognitive:Implementation ;
+    rdfs:range xsd:dateTime .
+
+cognitive:IncomingDocument.body a owl:DatatypeProperty ;
+    rdfs:label "body"@en ;
+    rdfs:comment "来文正文或正文抽取结果；任务内容和反馈要求必须有正文证据支撑。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.document_date a owl:DatatypeProperty ;
+    rdfs:label "document_date"@en ;
+    rdfs:comment "文件日期；优先作为知识时间线解析依据，缺失时使用 received_at。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:date .
+
+cognitive:IncomingDocument.document_id a owl:DatatypeProperty ;
+    rdfs:label "document_id"@en ;
+    rdfs:comment "来文唯一标识。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.document_type a owl:DatatypeProperty ;
+    rdfs:label "document_type"@en ;
+    rdfs:comment "公文类型；影响拟办处理策略和Action模板选择。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.received_at a owl:DatatypeProperty ;
+    rdfs:label "received_at"@en ;
+    rdfs:comment "收文时间；用于选择有效知识版本和计算办理时限。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:dateTime .
+
+cognitive:IncomingDocument.secrecy_level a owl:DatatypeProperty ;
+    rdfs:label "secrecy_level"@en ;
+    rdfs:comment "密级；影响流转范围。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.sender a owl:DatatypeProperty ;
+    rdfs:label "sender"@en ;
+    rdfs:comment "原始来文单位；必须从原始文件提取，不得使用转发单位或默认单位替代。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:comment "文件标题；用于识别事项主题、任务类型和拟办意见标题引用。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:IncomingDocument.urgency a owl:DatatypeProperty ;
+    rdfs:label "urgency"@en ;
+    rdfs:comment "紧急程度；影响办理时限和路由优先级。"@zh ;
+    rdfs:domain cognitive:IncomingDocument ;
+    rdfs:range xsd:string .
+
+cognitive:Instruction.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:domain cognitive:Instruction ;
+    rdfs:range xsd:string .
+
+cognitive:Instruction.instruction_date a owl:DatatypeProperty ;
+    rdfs:label "instruction_date"@en ;
+    rdfs:domain cognitive:Instruction ;
+    rdfs:range xsd:date .
+
+cognitive:Instruction.instruction_id a owl:DatatypeProperty ;
+    rdfs:label "instruction_id"@en ;
+    rdfs:domain cognitive:Instruction ;
+    rdfs:range xsd:string .
+
+cognitive:Instruction.leader_name a owl:DatatypeProperty ;
+    rdfs:label "leader_name"@en ;
+    rdfs:domain cognitive:Instruction ;
+    rdfs:range xsd:string .
+
+cognitive:Instruction.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:Instruction ;
+    rdfs:range xsd:string .
+
+cognitive:LEADER_MANAGES_DEPARTMENT a owl:ObjectProperty ;
+    rdfs:label "领导分管部门"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range cognitive:Department ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:Measure.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:domain cognitive:Measure ;
+    rdfs:range xsd:string .
+
+cognitive:Measure.due_date a owl:DatatypeProperty ;
+    rdfs:label "due_date"@en ;
+    rdfs:domain cognitive:Measure ;
+    rdfs:range xsd:date .
+
+cognitive:Measure.feedback_id a owl:DatatypeProperty ;
+    rdfs:label "feedback_id"@en ;
+    rdfs:domain cognitive:Measure ;
+    rdfs:range xsd:string .
+
+cognitive:Measure.measure_id a owl:DatatypeProperty ;
+    rdfs:label "measure_id"@en ;
+    rdfs:domain cognitive:Measure ;
+    rdfs:range xsd:string .
+
+cognitive:Measure.responsible_person a owl:DatatypeProperty ;
+    rdfs:label "responsible_person"@en ;
+    rdfs:domain cognitive:Measure ;
+    rdfs:range xsd:string .
+
+cognitive:PERSON_PRECEDES_PERSON a owl:ObjectProperty ;
+    rdfs:label "人员路由顺序"@zh ;
+    rdfs:comment "人员在部门内的投递顺序。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range cognitive:Person ;
+    cognitive:cardinality "one_to_one" .
+
+cognitive:Person.department_id a owl:DatatypeProperty ;
+    rdfs:label "department_id"@en ;
+    rdfs:comment "所属部门标识。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:Person.name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "人员全名。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:Person.person_id a owl:DatatypeProperty ;
+    rdfs:label "person_id"@en ;
+    rdfs:comment "人员唯一标识。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:Person.roles a owl:DatatypeProperty ;
+    rdfs:label "roles"@en ;
+    rdfs:comment "人员角色列表。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range rdf:List .
+
+cognitive:Person.route_sequence a owl:DatatypeProperty ;
+    rdfs:label "route_sequence"@en ;
+    rdfs:comment "人员在部门内的业务投递顺序。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:integer .
+
+cognitive:Person.short_name a owl:DatatypeProperty ;
+    rdfs:label "short_name"@en ;
+    rdfs:comment "拟办意见呈阅中使用的简称（三字姓名取后二字，两字全名）。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:Person.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "人员当前状态。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:Person.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:comment "所属单位标识。"@zh ;
+    rdfs:domain cognitive:Person ;
+    rdfs:range xsd:string .
+
+cognitive:RESPONSIBILITY_OWNED_BY_DEPARTMENT a owl:ObjectProperty ;
+    rdfs:label "职责归属部门"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range cognitive:Department ;
+    cognitive:cardinality "many_to_one" .
+
+cognitive:RULE_REQUIRES_EVIDENCE a owl:ObjectProperty ;
+    rdfs:label "规则要求证据"@zh ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range cognitive:Evidence ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:Reminder.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:domain cognitive:Reminder ;
+    rdfs:range xsd:string .
+
+cognitive:Reminder.reminder_date a owl:DatatypeProperty ;
+    rdfs:label "reminder_date"@en ;
+    rdfs:domain cognitive:Reminder ;
+    rdfs:range xsd:date .
+
+cognitive:Reminder.reminder_id a owl:DatatypeProperty ;
+    rdfs:label "reminder_id"@en ;
+    rdfs:domain cognitive:Reminder ;
+    rdfs:range xsd:string .
+
+cognitive:Reminder.reminder_type a owl:DatatypeProperty ;
+    rdfs:label "reminder_type"@en ;
+    rdfs:domain cognitive:Reminder ;
+    rdfs:range xsd:string .
+
+cognitive:Reminder.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:Reminder ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.business_content a owl:DatatypeProperty ;
+    rdfs:label "business_content"@en ;
+    rdfs:comment "实际业务内容；只用于判断分派，不得扩展生成来文原文没有的任务内容。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.department_id a owl:DatatypeProperty ;
+    rdfs:label "department_id"@en ;
+    rdfs:comment "归属部门标识。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.keywords a owl:DatatypeProperty ;
+    rdfs:label "keywords"@en ;
+    rdfs:comment "业务关键词。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range rdf:List .
+
+cognitive:ResponsibilityItem.label a owl:DatatypeProperty ;
+    rdfs:label "label"@en ;
+    rdfs:comment "职责标签。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.responsibility_id a owl:DatatypeProperty ;
+    rdfs:label "responsibility_id"@en ;
+    rdfs:comment "职责事项唯一标识。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "职责有效状态。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:ResponsibilityItem.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:comment "所属单位标识。"@zh ;
+    rdfs:domain cognitive:ResponsibilityItem ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.applied_attribute_logic a owl:DatatypeProperty ;
+    rdfs:label "applied_attribute_logic"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.approvers a owl:DatatypeProperty ;
+    rdfs:label "approvers"@en ;
+    rdfs:comment "呈阅领导列表。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.assignees a owl:DatatypeProperty ;
+    rdfs:label "assignees"@en ;
+    rdfs:comment "承办人员列表。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.co_departments a owl:DatatypeProperty ;
+    rdfs:label "co_departments"@en ;
+    rdfs:comment "协办部门。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:decimal .
+
+cognitive:RoutingDecision.decision_id a owl:DatatypeProperty ;
+    rdfs:label "decision_id"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.drafting_opinion a owl:DatatypeProperty ;
+    rdfs:label "drafting_opinion"@en ;
+    rdfs:comment "生成的拟办意见文本。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.due_at a owl:DatatypeProperty ;
+    rdfs:label "due_at"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:date .
+
+cognitive:RoutingDecision.event_id a owl:DatatypeProperty ;
+    rdfs:label "event_id"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.evidence_spans a owl:DatatypeProperty ;
+    rdfs:label "evidence_spans"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.item_id a owl:DatatypeProperty ;
+    rdfs:label "item_id"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.matched_responsibilities a owl:DatatypeProperty ;
+    rdfs:label "matched_responsibilities"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.matched_rules a owl:DatatypeProperty ;
+    rdfs:label "matched_rules"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.primary_department a owl:DatatypeProperty ;
+    rdfs:label "primary_department"@en ;
+    rdfs:comment "主办部门。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingDecision.readers a owl:DatatypeProperty ;
+    rdfs:label "readers"@en ;
+    rdfs:comment "阅处人员列表。"@zh ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingDecision.review_flags a owl:DatatypeProperty ;
+    rdfs:label "review_flags"@en ;
+    rdfs:domain cognitive:RoutingDecision ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingPlan.departments a owl:DatatypeProperty ;
+    rdfs:label "departments"@en ;
+    rdfs:comment "命中部门链；按 PRECEDES 和 route_sequence 排序。"@zh ;
+    rdfs:domain cognitive:RoutingPlan ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingPlan.persons a owl:DatatypeProperty ;
+    rdfs:label "persons"@en ;
+    rdfs:comment "流转人员链。"@zh ;
+    rdfs:domain cognitive:RoutingPlan ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingPlan.review_flags a owl:DatatypeProperty ;
+    rdfs:label "review_flags"@en ;
+    rdfs:comment "需要人工复核的问题。"@zh ;
+    rdfs:domain cognitive:RoutingPlan ;
+    rdfs:range rdf:List .
+
+cognitive:RoutingPlan.routing_plan_id a owl:DatatypeProperty ;
+    rdfs:label "routing_plan_id"@en ;
+    rdfs:domain cognitive:RoutingPlan ;
+    rdfs:range xsd:string .
+
+cognitive:RoutingPlan.task_id a owl:DatatypeProperty ;
+    rdfs:label "task_id"@en ;
+    rdfs:domain cognitive:RoutingPlan ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.logic_def_id a owl:DatatypeProperty ;
+    rdfs:label "logic_def_id"@en ;
+    rdfs:comment "对应 LogicDef ID。"@zh ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.rule_instance_id a owl:DatatypeProperty ;
+    rdfs:label "rule_instance_id"@en ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.source_ref a owl:DatatypeProperty ;
+    rdfs:label "source_ref"@en ;
+    rdfs:comment "来源引用（提示词文件、反馈记录等）。"@zh ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:comment "适用单位。"@zh ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:Rule.version a owl:DatatypeProperty ;
+    rdfs:label "version"@en ;
+    rdfs:domain cognitive:Rule ;
+    rdfs:range xsd:string .
+
+cognitive:SPECIAL_ITEM_CONTAINS_TASK a owl:ObjectProperty ;
+    rdfs:label "专项包含任务"@zh ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range cognitive:SupervisionTask ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_ASSIGNED_TO a owl:ObjectProperty ;
+    rdfs:label "任务分配责任单位"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:UnitHolder ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_HAS_ATTACHMENT a owl:ObjectProperty ;
+    rdfs:label "任务关联附件"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:SupervisionAttachment ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_HAS_NODE a owl:ObjectProperty ;
+    rdfs:label "任务包含反馈节点"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:FeedbackNode ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_INSTRUCTED_BY a owl:ObjectProperty ;
+    rdfs:label "任务收到批示"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:Instruction ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_RECEIVES_FEEDBACK a owl:ObjectProperty ;
+    rdfs:label "任务接收反馈"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:Feedback ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_REMINDED_BY a owl:ObjectProperty ;
+    rdfs:label "任务被催办"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:Reminder ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SUPERVISION_TASK_TRANSFERS_TO_DOCUMENT a owl:ObjectProperty ;
+    rdfs:label "督办任务转为来文"@zh ;
+    rdfs:comment "督查系统转办件进入公文流转后产生的来文关联。"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range cognitive:IncomingDocument ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:SpecialItem.category a owl:DatatypeProperty ;
+    rdfs:label "category"@en ;
+    rdfs:comment "专项类别。"@zh ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:string .
+
+cognitive:SpecialItem.created_at a owl:DatatypeProperty ;
+    rdfs:label "created_at"@en ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:dateTime .
+
+cognitive:SpecialItem.due_at a owl:DatatypeProperty ;
+    rdfs:label "due_at"@en ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:date .
+
+cognitive:SpecialItem.name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "专项名称。"@zh ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:string .
+
+cognitive:SpecialItem.special_item_id a owl:DatatypeProperty ;
+    rdfs:label "special_item_id"@en ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:string .
+
+cognitive:SpecialItem.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain cognitive:SpecialItem ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.attachment_id a owl:DatatypeProperty ;
+    rdfs:label "attachment_id"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.file_name a owl:DatatypeProperty ;
+    rdfs:label "file_name"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.file_path a owl:DatatypeProperty ;
+    rdfs:label "file_path"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.file_type a owl:DatatypeProperty ;
+    rdfs:label "file_type"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.ref_id a owl:DatatypeProperty ;
+    rdfs:label "ref_id"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionAttachment.ref_type a owl:DatatypeProperty ;
+    rdfs:label "ref_type"@en ;
+    rdfs:domain cognitive:SupervisionAttachment ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionTask.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:comment "任务具体内容。"@zh ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionTask.due_date a owl:DatatypeProperty ;
+    rdfs:label "due_date"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:date .
+
+cognitive:SupervisionTask.send_date a owl:DatatypeProperty ;
+    rdfs:label "send_date"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:date .
+
+cognitive:SupervisionTask.special_item_id a owl:DatatypeProperty ;
+    rdfs:label "special_item_id"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionTask.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionTask.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:string .
+
+cognitive:SupervisionTask.task_name a owl:DatatypeProperty ;
+    rdfs:label "task_name"@en ;
+    rdfs:domain cognitive:SupervisionTask ;
+    rdfs:range xsd:string .
+
+cognitive:Task.document_id a owl:DatatypeProperty ;
+    rdfs:label "document_id"@en ;
+    rdfs:comment "来源来文标识。"@zh ;
+    rdfs:domain cognitive:Task ;
+    rdfs:range xsd:string .
+
+cognitive:Task.requires_feedback a owl:DatatypeProperty ;
+    rdfs:label "requires_feedback"@en ;
+    rdfs:comment "是否需要反馈。"@zh ;
+    rdfs:domain cognitive:Task ;
+    rdfs:range xsd:boolean .
+
+cognitive:Task.source_span a owl:DatatypeProperty ;
+    rdfs:label "source_span"@en ;
+    rdfs:comment "任务在原文中的证据片段。"@zh ;
+    rdfs:domain cognitive:Task ;
+    rdfs:range xsd:string .
+
+cognitive:Task.task_id a owl:DatatypeProperty ;
+    rdfs:label "task_id"@en ;
+    rdfs:comment "任务唯一标识。"@zh ;
+    rdfs:domain cognitive:Task ;
+    rdfs:range xsd:string .
+
+cognitive:Task.task_type a owl:DatatypeProperty ;
+    rdfs:label "task_type"@en ;
+    rdfs:comment "任务类型。"@zh ;
+    rdfs:domain cognitive:Task ;
+    rdfs:range xsd:string .
+
+cognitive:UNIT_HAS_DEPARTMENT a owl:ObjectProperty ;
+    rdfs:label "单位包含部门"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range cognitive:Department ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:Unit.aliases a owl:DatatypeProperty ;
+    rdfs:label "aliases"@en ;
+    rdfs:comment "单位别名、简称、历史叫法；用于来文识别和职责命中。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range rdf:List .
+
+cognitive:Unit.name a owl:DatatypeProperty ;
+    rdfs:label "name"@en ;
+    rdfs:comment "单位全称；用于生成拟办意见中的单位指代和匹配客户包。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range xsd:string .
+
+cognitive:Unit.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:comment "单位有效状态。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range xsd:string .
+
+cognitive:Unit.total_responsibility a owl:DatatypeProperty ;
+    rdfs:label "total_responsibility"@en ;
+    rdfs:comment "单位总体职责描述；用于全局性工作识别和业务范围判断。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range xsd:string .
+
+cognitive:Unit.unit_id a owl:DatatypeProperty ;
+    rdfs:label "unit_id"@en ;
+    rdfs:comment "单位唯一标识。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range xsd:string .
+
+cognitive:Unit.unit_type a owl:DatatypeProperty ;
+    rdfs:label "unit_type"@en ;
+    rdfs:comment "单位类型；影响路由规则和拟办模板。"@zh ;
+    rdfs:domain cognitive:Unit ;
+    rdfs:range xsd:string .
+
+cognitive:UnitHolder.contact_person a owl:DatatypeProperty ;
+    rdfs:label "contact_person"@en ;
+    rdfs:domain cognitive:UnitHolder ;
+    rdfs:range xsd:string .
+
+cognitive:UnitHolder.role a owl:DatatypeProperty ;
+    rdfs:label "role"@en ;
+    rdfs:domain cognitive:UnitHolder ;
+    rdfs:range xsd:string .
+
+cognitive:UnitHolder.supervision_task_id a owl:DatatypeProperty ;
+    rdfs:label "supervision_task_id"@en ;
+    rdfs:domain cognitive:UnitHolder ;
+    rdfs:range xsd:string .
+
+cognitive:UnitHolder.unit_holder_id a owl:DatatypeProperty ;
+    rdfs:label "unit_holder_id"@en ;
+    rdfs:domain cognitive:UnitHolder ;
+    rdfs:range xsd:string .
+
+cognitive:UnitHolder.unit_name a owl:DatatypeProperty ;
+    rdfs:label "unit_name"@en ;
+    rdfs:domain cognitive:UnitHolder ;
+    rdfs:range xsd:string .
+
+cognitive:WORK_EVENT_FROM_DOCUMENT a owl:ObjectProperty ;
+    rdfs:label "事件来自来文"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range cognitive:IncomingDocument ;
+    cognitive:cardinality "one_to_one" .
+
+cognitive:WORK_EVENT_FROM_SUPERVISION a owl:ObjectProperty ;
+    rdfs:label "事件来自督办"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range cognitive:SupervisionTask ;
+    cognitive:cardinality "one_to_one" .
+
+cognitive:WORK_EVENT_PRODUCES_ITEM a owl:ObjectProperty ;
+    rdfs:label "事件产生事项"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range cognitive:WorkItem ;
+    cognitive:cardinality "one_to_many" .
+
+cognitive:WORK_ITEM_RESOLVED_BY_DECISION a owl:ObjectProperty ;
+    rdfs:label "事项由决策解决"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range cognitive:RoutingDecision ;
+    cognitive:cardinality "one_to_one" .
+
+cognitive:WorkEvent.document_date a owl:DatatypeProperty ;
+    rdfs:label "document_date"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:date .
+
+cognitive:WorkEvent.document_type a owl:DatatypeProperty ;
+    rdfs:label "document_type"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.due_at a owl:DatatypeProperty ;
+    rdfs:label "due_at"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:date .
+
+cognitive:WorkEvent.event_id a owl:DatatypeProperty ;
+    rdfs:label "event_id"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.event_type a owl:DatatypeProperty ;
+    rdfs:label "event_type"@en ;
+    rdfs:comment "事件类型。"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.instruction_text a owl:DatatypeProperty ;
+    rdfs:label "instruction_text"@en ;
+    rdfs:comment "领导批示或转办意见文本。"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.linked_supervision_id a owl:DatatypeProperty ;
+    rdfs:label "linked_supervision_id"@en ;
+    rdfs:comment "关联的督办任务 ID。"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.received_at a owl:DatatypeProperty ;
+    rdfs:label "received_at"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:dateTime .
+
+cognitive:WorkEvent.source_document_id a owl:DatatypeProperty ;
+    rdfs:label "source_document_id"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.source_event_id a owl:DatatypeProperty ;
+    rdfs:label "source_event_id"@en ;
+    rdfs:comment "源系统事件标识。"@zh ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.source_system a owl:DatatypeProperty ;
+    rdfs:label "source_system"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.source_unit a owl:DatatypeProperty ;
+    rdfs:label "source_unit"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.title a owl:DatatypeProperty ;
+    rdfs:label "title"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkEvent.urgency a owl:DatatypeProperty ;
+    rdfs:label "urgency"@en ;
+    rdfs:domain cognitive:WorkEvent ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.action a owl:DatatypeProperty ;
+    rdfs:label "action"@en ;
+    rdfs:comment "事项动作，多值。FACT-ACTION。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.actor_relation a owl:DatatypeProperty ;
+    rdfs:label "actor_relation"@en ;
+    rdfs:comment "主体责任关系，带 actor。FACT-ACTOR-RELATION。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.business_object a owl:DatatypeProperty ;
+    rdfs:label "business_object"@en ;
+    rdfs:comment "事项对象，多值。FACT-BUSINESS-OBJECT。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.content a owl:DatatypeProperty ;
+    rdfs:label "content"@en ;
+    rdfs:comment "事项内容。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.current_task a owl:DatatypeProperty ;
+    rdfs:label "current_task"@en ;
+    rdfs:comment "当前任务性质。FACT-CURRENT-TASK。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.deadline_fact a owl:DatatypeProperty ;
+    rdfs:label "deadline_fact"@en ;
+    rdfs:comment "时限，带交接点。FACT-DEADLINE。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.deliverable a owl:DatatypeProperty ;
+    rdfs:label "deliverable"@en ;
+    rdfs:comment "预期交付物，带 artifact_type。FACT-DELIVERABLE。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.due_at a owl:DatatypeProperty ;
+    rdfs:label "due_at"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:date .
+
+cognitive:WorkItem.event_id a owl:DatatypeProperty ;
+    rdfs:label "event_id"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.funding_investment a owl:DatatypeProperty ;
+    rdfs:label "funding_investment"@en ;
+    rdfs:comment "资金与投资属性。FACT-FUNDING-INVESTMENT。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.item_id a owl:DatatypeProperty ;
+    rdfs:label "item_id"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.jurisdiction a owl:DatatypeProperty ;
+    rdfs:label "jurisdiction"@en ;
+    rdfs:comment "办理辖域。FACT-JURISDICTION。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.lead_leader a owl:DatatypeProperty ;
+    rdfs:label "lead_leader"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.modality a owl:DatatypeProperty ;
+    rdfs:label "modality"@en ;
+    rdfs:comment "强制程度。FACT-MODALITY。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.object_class a owl:DatatypeProperty ;
+    rdfs:label "object_class"@en ;
+    rdfs:comment "对象类别，多值枚举。FACT-OBJECT-CLASS。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.procedure_signal a owl:DatatypeProperty ;
+    rdfs:label "procedure_signal"@en ;
+    rdfs:comment "程序性证据。FACT-PROCEDURE-SIGNAL。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.process_stage a owl:DatatypeProperty ;
+    rdfs:label "process_stage"@en ;
+    rdfs:comment "办理程序阶段，多值枚举。FACT-PROCESS-STAGE。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.requested_change a owl:DatatypeProperty ;
+    rdfs:label "requested_change"@en ;
+    rdfs:comment "要求发生的变化。FACT-REQUESTED-CHANGE。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.requires_feedback a owl:DatatypeProperty ;
+    rdfs:label "requires_feedback"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:boolean .
+
+cognitive:WorkItem.responsibility_content a owl:DatatypeProperty ;
+    rdfs:label "responsibility_content"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.responsible_person a owl:DatatypeProperty ;
+    rdfs:label "responsible_person"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.responsible_unit a owl:DatatypeProperty ;
+    rdfs:label "responsible_unit"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.source_evidence a owl:DatatypeProperty ;
+    rdfs:label "source_evidence"@en ;
+    rdfs:comment "原文证据定位，evidence_ref 数组。FACT-SOURCE-EVIDENCE。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.source_span a owl:DatatypeProperty ;
+    rdfs:label "source_span"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.source_task_id a owl:DatatypeProperty ;
+    rdfs:label "source_task_id"@en ;
+    rdfs:comment "源系统任务标识。"@zh ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.status a owl:DatatypeProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:WorkItem.task_category a owl:DatatypeProperty ;
+    rdfs:label "task_category"@en ;
+    rdfs:domain cognitive:WorkItem ;
+    rdfs:range xsd:string .
+
+cognitive:ActionTemplate a owl:Class ;
+    rdfs:label "行动模板"@zh ;
+    dcterms:description "行动模板对象，按单位和任务类型选择输出格式。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/planning_output> ;
+    rdfs:comment "拟办意见生成时使用的输出格式模板。"@zh .
+
+cognitive:FeedbackNode a owl:Class ;
+    rdfs:label "反馈节点"@zh ;
+    dcterms:description "反馈节点对象，定义何时需要反馈。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "督办任务的反馈时间节点要求。"@zh .
+
+cognitive:RoutingPlan a owl:Class ;
+    rdfs:label "路由计划"@zh ;
+    dcterms:description "路由计划对象，聚合部门链、人员链和复核标记。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/responsibility_routing> ;
+    rdfs:comment "自动规划器生成的部门、人员、领导、抄送和复核链路。"@zh .
+
+cognitive:Task a owl:Class ;
+    rdfs:label "任务"@zh ;
+    dcterms:description "任务对象，驱动职责匹配、模板选择、deadline 判断和路由规划。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/document_understanding> ;
+    rdfs:comment "从来文中抽取出的办理、反馈、报送、阅知、征求意见或督查事项。"@zh .
+
+cognitive:Implementation a owl:Class ;
+    rdfs:label "落实进展"@zh ;
+    dcterms:description "落实进展对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "反馈中包含的落实进展描述。"@zh .
+
+cognitive:Instruction a owl:Class ;
+    rdfs:label "领导批示"@zh ;
+    dcterms:description "领导批示对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "领导对督办事项的批示意见。"@zh .
+
+cognitive:Measure a owl:Class ;
+    rdfs:label "措施清单"@zh ;
+    dcterms:description "措施对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "反馈中包含的具体落实措施。"@zh .
+
+cognitive:Reminder a owl:Class ;
+    rdfs:label "催办记录"@zh ;
+    dcterms:description "催办记录对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "对超期或即将到期任务的催办通知。"@zh .
+
+cognitive:UnitHolder a owl:Class ;
+    rdfs:label "责任单位"@zh ;
+    dcterms:description "责任单位对象，关联到 Unit 实体。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "督办任务的承担单位，负责反馈落实情况。"@zh .
+
+cognitive:CheckRecord a owl:Class ;
+    rdfs:label "复核记录"@zh ;
+    dcterms:description "复核记录对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "对反馈内容的复核审查记录。"@zh .
+
+cognitive:Rule a owl:Class ;
+    rdfs:label "规则"@zh ;
+    dcterms:description "规则实例对象，关联到 LogicDef，用于治理和审计。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/governance_evidence> ;
+    rdfs:comment "事理规则的实例化记录；追踪版本、来源和应用状态。"@zh .
+
+cognitive:SpecialItem a owl:Class ;
+    rdfs:label "督办专项"@zh ;
+    dcterms:description "督办专项对象，是督查闭环的顶层容器。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "督查编码系统中的专项督办事项，包含多个督办任务。"@zh .
+
+cognitive:SupervisionAttachment a owl:Class ;
+    rdfs:label "督办附件"@zh ;
+    dcterms:description "督办附件对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "督办专项或任务关联的附件材料。"@zh .
+
+cognitive:Unit a owl:Class ;
+    rdfs:label "单位"@zh ;
+    dcterms:description "单位对象，用于限定职责匹配、人员召回和客户包选择。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/organization_knowledge> ;
+    rdfs:comment "公文拟办的组织主体，例如区直单位、街道、中心或分局。"@zh .
+
+cognitive:ResponsibilityItem a owl:Class ;
+    rdfs:label "职责事项"@zh ;
+    dcterms:description "职责事项对象，用于从来文任务命中承办部门和人员。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/responsibility_routing> ;
+    rdfs:comment "从职责清单、机构编制文件、提示词业务范围中抽取的可匹配职责。"@zh .
+
+cognitive:DraftingOpinion a owl:Class ;
+    rdfs:label "拟办意见"@zh ;
+    dcterms:description "拟办意见对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/planning_output> ;
+    rdfs:comment "面向 OA 的自然语言拟办结果及结构化输出。"@zh .
+
+cognitive:Evidence a owl:Class ;
+    rdfs:label "证据"@zh ;
+    dcterms:description "证据对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/governance_evidence> ;
+    rdfs:comment "对象、关系、规则、Action 或输出结果的来源材料、命中片段和确认状态。"@zh .
+
+cognitive:Feedback a owl:Class ;
+    rdfs:label "反馈记录"@zh ;
+    dcterms:description "反馈记录对象。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "责任单位对督办任务的反馈内容。"@zh .
+
+cognitive:IncomingDocument a owl:Class ;
+    rdfs:label "来文"@zh ;
+    dcterms:description "来文对象，用于抽取标题、来文单位、正文、文件日期和收文时间。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/document_understanding> ;
+    rdfs:comment "上级单位、其他单位或系统转办的原始公文、通知、督查清单或征求意见材料。"@zh .
+
+cognitive:Person a owl:Class ;
+    rdfs:label "人员"@zh ;
+    dcterms:description "人员对象，参与 routing_plan、persons 字段、称谓生成和状态 logic 判断。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/organization_knowledge> ;
+    rdfs:comment "参与拟办阅处、承办、汇总、呈阅或抄送的自然人。"@zh .
+
+cognitive:Department a owl:Class ;
+    rdfs:label "部门"@zh ;
+    dcterms:description "部门对象，用于职责归属、路由链生成和人员组织。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/organization_knowledge> ;
+    rdfs:comment "单位内部科室、部室、中心或街道内设机构。"@zh .
+
+cognitive:SupervisionTask a owl:Class ;
+    rdfs:label "督办任务"@zh ;
+    dcterms:description "督办任务对象，关联责任单位、反馈节点和来文事件。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/supervision_closed_loop> ;
+    rdfs:comment "督办专项下的具体任务条目，需要责任单位反馈落实。"@zh .
+
+cognitive:RoutingDecision a owl:Class ;
+    rdfs:label "路由决策"@zh ;
+    dcterms:description "路由决策对象，记录分派结果和决策依据。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/application_event> ;
+    rdfs:comment "Agent 生成的路由和拟办决策记录。"@zh .
+
+cognitive:WorkEvent a owl:Class ;
+    rdfs:label "工作事件"@zh ;
+    dcterms:description "应用层事件抽象，连接公文流转和督查系统。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/application_event> ;
+    rdfs:comment "需要理解、分解、路由和跟踪的业务事件（如督查转办件、来文事件）。"@zh .
+
+cognitive:WorkItem a owl:Class ;
+    rdfs:label "工作事项"@zh ;
+    dcterms:description "工作事项对象，对应来文中的每一条具体任务。"@zh ;
+    dcterms:subject <https://cognitive.ai/ontology/domain/application_event> ;
+    rdfs:comment "从工作事件中分解出的具体办理事项。"@zh .
+

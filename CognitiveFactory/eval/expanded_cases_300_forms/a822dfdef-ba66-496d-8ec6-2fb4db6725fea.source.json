@@ -1,0 +1,181 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+  "source_fingerprint": "10f3df3264495432be20ec0454006e6c4b8df863bbf62615346f28f9c9db8efc",
+  "package_fingerprint": "7303d10bda9986aaec9e39700330aedcc32b4d52e317d65d8a77bf3730e58559",
+  "document": {
+    "title": "深圳市林业局关于下达2026年度薇甘菊防治任务的通知",
+    "sender": "深圳市林业局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ee801ce5381a2446a4eb021a86826c9613c3b93ccf0f25c3f85a9397574f3e43",
+      "path": "验证数据集-300-md/a822dfdef-ba66-496d-8ec6-2fb4db6725fea_深圳市林业局关于下达2026年度薇甘菊防治任务的通知/深圳市林业局关于下达2026年度薇甘菊防治任务的通知.ofd.md",
+      "name": "深圳市林业局关于下达2026年度薇甘菊防治任务的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2946,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a850c950429e2fff0f8d144b2bf2ae996dea4e4b9e28d5f1c28209601e0fa485",
+      "path": "验证数据集-300-md/a822dfdef-ba66-496d-8ec6-2fb4db6725fea_深圳市林业局关于下达2026年度薇甘菊防治任务的通知/附件1.广东省林业局关于下达2026年度主要林业有害生物防治任务的通知.pdf.md",
+      "name": "附件1.广东省林业局关于下达2026年度主要林业有害生物防治任务的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 5960,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "3904db73ac63a8a490eafdda754e24a825c84857656ec15b2fe3b94e26c2c4d4",
+      "path": "验证数据集-300-md/a822dfdef-ba66-496d-8ec6-2fb4db6725fea_深圳市林业局关于下达2026年度薇甘菊防治任务的通知/附件2.深圳市2026年薇甘菊防治任务表.pdf.md",
+      "name": "附件2.深圳市2026年薇甘菊防治任务表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 672,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a39cae946b6b6da6901431f6e45ef6eed72e9e7152fab48881d84b884ba0c28c",
+      "path": "验证数据集-300-md/a822dfdef-ba66-496d-8ec6-2fb4db6725fea_深圳市林业局关于下达2026年度薇甘菊防治任务的通知/附件3.市直单位2026年薇甘菊防治任务表.pdf.md",
+      "name": "附件3.市直单位2026年薇甘菊防治任务表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1518,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2359,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市林业局关于下达2026年度薇甘菊防治任务的通知.ofd.md\n\n## 第 1 页\n\n深圳市林业局文件\n深林〔2026〕30号\n深圳市林业局关于下达2026年度\n薇甘菊防治任务的通知\n各区政府（新区、特别合作区管委会），各有关单位:\n根据《广东省林业局关于下达2026年度主要林业有害生物\n防治任务的通知》（粤林函〔2026〕76号，附件1），结合我市薇\n甘菊实际发生情况，我局研究制定了2026年度各区各有关单位\n薇甘菊防治任务（详见附件2、3），现下达给你们，请按要求抓\n好防治任务落实。\n一、2026年总体目标任务\n2026年全市薇甘菊监测实现全覆盖，实施防治面积4万亩，\n\n## 第 2 页\n\n成灾面积控制在0.02万亩以下，实现全市薇甘菊年监测覆盖率\n95%以上，防治率60%以上，成灾率控制在3‰以下，盖度不超过\n13%的目标。\n二、加强领导，精心组织实施防控\n2026年是“十五五”规划开局之年，各区政府（新区、特\n别合作区管委会，以下简称各区政府）和各有关部门要牢固树立\n全市工作“一盘棋”理念，进一步压实防治主体责任和林长责任，\n加强薇甘菊防控工作的组织领导，按照应防尽防的原则，稳定防\n治投入，有序推进防控项目实施，10月底前全面完成集中除治，\n确保2026年薇甘菊防治取得实效。\n三、明确目标，全面完成防治任务\n各区政府、各有关部门要按照下达的2026年度薇甘菊防治\n任务和图斑，结合辖区实际，将任务图斑及图斑之外造成危害的\n薇甘菊区域纳入防控范围，抓紧谋划制定防治方案。重点把握\n9-10月关键防治期，因地制宜采取人工和化学防控相结合的方\n式开展防治。同时，加强日常监督检查，把握好防治进度和提高\n防治成效，确保高质量完成年度防治目标任务。\n四、有关要求\n（一）我局将于11月中旬组织开展年度薇甘菊防治效果评\n估工作，评估结果将进行通报。请各单位于11月15日前将年度\n防治任务完成情况报告及佐证材料报送我局。\n—2—\n\n## 第 3 页\n\n（二）我局每年根据无人机监测结果制作薇甘菊任务图斑，\n此图斑作为目标评估任务依据。各单位可直接向联系人索取电子\n版（含矢量数据），并参考编制作业设计。\n（三）请各单位指派1名负责人具体统筹薇甘菊防治工作，\n并将负责人名单和电话于5月30日前通过粤政易报送至联系人，\n建立工作联系。\n此通知。\n附件：1.广东省林业局关于下达2026年度主要林业有害生\n物防治任务的通知\n2.深圳市2026年薇甘菊防治任务表\n3.市直单位2026年薇甘菊防治任务表\n深圳市林业局\n2026年5月18日\n（联系人：蒋露，联系电话：82023197，13824363244）\n—3—\n\n## 第 4 页\n\n深圳市规划和自然资源局（市林业局）办公室2026年5月19日印发\n—4—",
+    "primary_text_sha256": "92f4aad9fca473de60d3685e0eabd0efd0718d1b845e2963c5163bcac0a07a9f",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-fae51ac2eaa9c51639f3",
+      "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "quote": "拟办意见：建议请市规自局福田局刘维明牵头，会同区城管和综合执法局、区水务局、市交通局福田局、市市场监管局福田局等部门和各街道办抓好落实，按要求报送联系人及相关材料，确保高质量完成年度防治目标任务",
+      "locator": "chars:648-745",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-891c4b154ec86a868690",
+      "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "quote": "拟办意见：建议请市规自局福田局刘维明牵头，会同区城管和综合执法局、区水务局、市交通局福田局、市市场监管局福田局等部门和各街道办抓好落实，按要求报送联系人及相关材料，确保高质量完成年度防治目标任务",
+      "locator": "chars:648-745",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5a3b18267edd04a86c6a",
+      "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "quote": "拟办意见：建议请市规自局福田局刘维明牵头，会同区城管和综合执法局、区水务局、市交通局福田局、市市场监管局福田局等部门和各街道办抓好落实，按要求报送联系人及相关材料，确保高质量完成年度防治目标任务",
+      "locator": "chars:648-745",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5c5dba84427a128a430c",
+      "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "quote": "拟办意见：建议请市规自局福田局刘维明牵头，会同区城管和综合执法局、区水务局、市交通局福田局、市市场监管局福田局等部门和各街道办抓好落实，按要求报送联系人及相关材料，确保高质量完成年度防治目标任务",
+      "locator": "chars:648-745",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f62b67624768f093bd7e",
+      "case_id": "a822dfdef-ba66-496d-8ec6-2fb4db6725fea",
+      "role": "co",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:abbca4e07a353263de9dc304fbca247514ec319a34b4fa5cbcf429f6525ccacf",
+      "quote": "拟办意见：建议请市规自局福田局刘维明牵头，会同区城管和综合执法局、区水务局、市交通局福田局、市市场监管局福田局等部门和各街道办抓好落实，按要求报送联系人及相关材料，确保高质量完成年度防治目标任务",
+      "locator": "chars:648-745",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a16330879-cd4a-4be8-94e5-c2fa1b944c73a",
+  "source_fingerprint": "86f71bcd0f0578080ba5c5aab05803255ddd478c81c9b9c88301b5b579dbc7e0",
+  "package_fingerprint": "39573ab22780dfcf99b33849a22ef39acf1de9e301bb15db2b95a437bc563a2e",
+  "document": {
+    "title": "市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "8f512b108fd4d4695caa4791d36bc24bc0aaf44c68546d1c44bfea298781b0e6",
+      "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.docx.md",
+      "name": "市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1063,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f509091fdafe82ebb636a63d39facba601fd757365039acbbb5cb3ec665b301f",
+      "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/附件：深圳市综合交通“十五五”规划重点项目库.docx.md",
+      "name": "附件：深圳市综合交通“十五五”规划重点项目库.docx.md",
+      "format": "docx",
+      "size_bytes": 105866,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e784e0d582131ac8ad7d98a3f2c9f7fb6b8b7a64670a9187b6e2048439589752",
+      "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.ofd.md",
+      "name": "市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1234,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.docx.md\n\n市交通运输局关于征求深圳市综合交通\n\n“十五五”规划重点项目库有关意见的函\n\n各有关单位：\n\n按照市政府工作部署，我局牵头组织编制了《深圳市综合交通“十五五”规划（初稿）》，经多次征求意见，现已形成深圳市综合交通“十五五”规划重点项目库（见附件）。为确保该重点项目库信息完整、准确，现请各单位认真核对重点项目库信息，如有项目信息修改或项目调增、调减的，请详细说明依据和理由。请各单位于6月3日（星期三）下班前将相关意见书面反馈我局，为提高工作效率，可将相关意见通过粤政易先行反馈。\n\n此函。\n\n附件：深圳市综合交通“十五五”规划重点项目库\n\n市交通运输局\n\n2026年5月28日\n\n（联系人：余鸿峰，联系电话：83168328）\n\n公开类型：不予公开\n\n抄送：智慧处 、建管处 、物流处 、港航处、 民航处、 路政处 、轨道规划处 、铁路拓展处、运行中心、建设中心 。",
+    "primary_text_sha256": "7498b973feb8983229ac9f8385a1f623c7dfa47efd45d3ab1e26c8c93a0b92fb",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e784e0d582131ac8ad7d98a3f2c9f7fb6b8b7a64670a9187b6e2048439589752",
+        "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:174-201",
+            "source_quote": "按照市政府工作部署，我局牵头组织编制了《深圳市综合交",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f509091fdafe82ebb636a63d39facba601fd757365039acbbb5cb3ec665b301f",
+        "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/附件：深圳市综合交通“十五五”规划重点项目库.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:25914-26033",
+            "source_quote": "8-1\t科创大道工程\t市交通运输局统筹，会同市发改委、市规自局、南山区、宝安区、光明区、龙岗区等单位\t新开工\t包括三大工程：交通提质工程，实施同发路拓宽改造、沙河西路慢行系统提升、大眼山非机动车专用隧道新建、风貌提升、龙大高速市政化改造；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e784e0d582131ac8ad7d98a3f2c9f7fb6b8b7a64670a9187b6e2048439589752",
+        "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:174-201",
+            "source_quote": "按照市政府工作部署，我局牵头组织编制了《深圳市综合交",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f509091fdafe82ebb636a63d39facba601fd757365039acbbb5cb3ec665b301f",
+        "path": "验证数据集-300-md/a16330879-cd4a-4be8-94e5-c2fa1b944c73a_市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函/附件：深圳市综合交通“十五五”规划重点项目库.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:25914-26033",
+            "source_quote": "8-1\t科创大道工程\t市交通运输局统筹，会同市发改委、市规自局、南山区、宝安区、光明区、龙岗区等单位\t新开工\t包括三大工程：交通提质工程，实施同发路拓宽改造、沙河西路慢行系统提升、大眼山非机动车专用隧道新建、风貌提升、龙大高速市政化改造；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于征求深圳市综合交通“十五五”规划重点项目库有关意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

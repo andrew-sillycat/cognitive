@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "公共本体 TBox × 领域本体 TBox：动态融合到 Journey 实例",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 760],
+    "views": [
+      {
+        "id": "tbox-fusion",
+        "label": "TBox 融合",
+        "focus": ["public_tbox", "futian_tbox", "tbox_fusion", "unified_tbox", "journey_definition"],
+        "note": "公共企业本体与福田拟办领域本体先对齐，再生成统一语义约束。"
+      },
+      {
+        "id": "runtime-context",
+        "label": "动态上下文",
+        "focus": ["journey_definition", "routing_case_abox", "responsibility_matter", "context_engine", "context_pool", "llm_reasoning"],
+        "note": "Journey 目标、主体权限和客体状态共同决定本次最小上下文。"
+      },
+      {
+        "id": "governed-loop",
+        "label": "确定性闭环",
+        "focus": ["llm_reasoning", "deterministic_guard", "pca_proposal", "routing_case_abox"],
+        "note": "模型只生成候选，守门器裁决，结果以事件回写实例。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "public_tbox",
+      "type": "cloud",
+      "label": "公共企业本体 TBox",
+      "sublabel": "概念",
+      "tag": "定义层",
+      "pos": [40, 80],
+      "size": [230, 86]
+    },
+    {
+      "id": "futian_tbox",
+      "type": "cloud",
+      "label": "福田拟办领域 TBox",
+      "sublabel": "公文、职责、事项",
+      "tag": "定义层",
+      "pos": [300, 80],
+      "size": [230, 86]
+    },
+    {
+      "id": "tbox_fusion",
+      "type": "backend",
+      "label": "本体对齐与融合",
+      "sublabel": "映射、消歧、关系合并",
+      "tag": "融合层",
+      "pos": [560, 80],
+      "size": [240, 86]
+    },
+    {
+      "id": "unified_tbox",
+      "type": "database",
+      "label": "统一语义 TBox",
+      "sublabel": "可版本化、可追溯",
+      "tag": "唯一约束",
+      "pos": [830, 80],
+      "size": [230, 86]
+    },
+    {
+      "id": "journey_definition",
+      "type": "backend",
+      "label": "Journey 定义",
+      "sublabel": "目标、主体、客体、状态图",
+      "tag": "场景约束",
+      "pos": [1100, 80],
+      "size": [250, 86]
+    },
+    {
+      "id": "routing_case_abox",
+      "type": "database",
+      "label": "RoutingCase ABox",
+      "sublabel": "一件来文的实例与事件",
+      "tag": "实例层",
+      "pos": [50, 300],
+      "size": [240, 86]
+    },
+    {
+      "id": "responsibility_matter",
+      "type": "database",
+      "label": "责任事项 / WorkItem",
+      "sublabel": "客体状态锚点",
+      "tag": "业务对象",
+      "pos": [330, 300],
+      "size": [240, 86]
+    },
+    {
+      "id": "context_engine",
+      "type": "backend",
+      "label": "Context Engine",
+      "sublabel": "按目标与状态组装",
+      "tag": "动态推理",
+      "pos": [610, 300],
+      "size": [250, 86]
+    },
+    {
+      "id": "context_pool",
+      "type": "database",
+      "label": "Journey 上下文水池",
+      "sublabel": "主体权限 + 客体状态 + 目标",
+      "tag": "最小上下文",
+      "pos": [900, 300],
+      "size": [230, 86]
+    },
+    {
+      "id": "llm_reasoning",
+      "type": "backend",
+      "label": "模型候选推理",
+      "sublabel": "只产出候选",
+      "tag": "非权威",
+      "pos": [1180, 300],
+      "size": [180, 86]
+    },
+    {
+      "id": "deterministic_guard",
+      "type": "security",
+      "label": "确定性守门器",
+      "sublabel": "证据、权限、规则、幂等",
+      "tag": "不可绕过",
+      "pos": [1180, 500],
+      "size": [180, 86]
+    },
+    {
+      "id": "pca_proposal",
+      "type": "external",
+      "label": "拟办提案 / 发布",
+      "sublabel": "通过后写入业务系统",
+      "tag": "结果",
+      "pos": [900, 500],
+      "size": [240, 86]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "TBox 定义与融合层",
+      "wraps": ["public_tbox", "futian_tbox", "tbox_fusion", "unified_tbox", "journey_definition"],
+      "pad": 16
+    },
+    {
+      "kind": "region",
+      "label": "ABox 实例与动态上下文层",
+      "wraps": ["routing_case_abox", "responsibility_matter", "context_engine", "context_pool", "llm_reasoning"],
+      "pad": 16
+    },
+    {
+      "kind": "security-group",
+      "label": "确定性治理与结果层",
+      "wraps": ["deterministic_guard", "pca_proposal"],
+      "pad": 16
+    }
+  ],
+  "connections": [
+    { "id": "public-to-fusion", "from": "public_tbox", "to": "tbox_fusion", "label": "公共概念", "variant": "emphasis", "fromSide": "top", "toSide": "top", "via": [[155, 40], [680, 40]], "labelAt": [420, 40] },
+    { "id": "futian-to-fusion", "from": "futian_tbox", "to": "tbox_fusion", "label": "领域扩展", "variant": "emphasis", "labelAt": [545, 180] },
+    { "id": "fusion-to-unified", "from": "tbox_fusion", "to": "unified_tbox", "label": "对齐 / 消歧", "variant": "emphasis", "labelAt": [815, 180] },
+    { "id": "unified-to-journey", "from": "unified_tbox", "to": "journey_definition", "label": "语义约束", "variant": "emphasis", "labelAt": [1080, 180] },
+    { "id": "journey-to-engine", "from": "journey_definition", "to": "context_engine", "label": "目标与允许路径", "fromSide": "bottom", "toSide": "top", "via": [[1225, 250], [735, 250]] },
+    { "id": "case-to-engine", "from": "routing_case_abox", "to": "context_engine", "label": "实例事件", "variant": "dashed", "fromSide": "top", "toSide": "top", "via": [[170, 270], [735, 270]], "labelAt": [450, 270] },
+    { "id": "matter-to-engine", "from": "responsibility_matter", "to": "context_engine", "label": "当前状态", "variant": "dashed", "labelAt": [590, 415] },
+    { "id": "engine-to-pool", "from": "context_engine", "to": "context_pool", "label": "筛选 8 类上下文", "variant": "emphasis", "labelAt": [880, 275] },
+    { "id": "pool-to-llm", "from": "context_pool", "to": "llm_reasoning", "label": "最小上下文", "variant": "emphasis", "labelAt": [1155, 275] },
+    { "id": "llm-to-guard", "from": "llm_reasoning", "to": "deterministic_guard", "label": "候选决策 / 动作", "fromSide": "bottom", "toSide": "top", "variant": "dashed", "labelAt": [1270, 465] },
+    { "id": "guard-to-proposal", "from": "deterministic_guard", "to": "pca_proposal", "label": "通过则发布", "fromSide": "left", "toSide": "right", "variant": "emphasis", "labelAt": [1160, 480] },
+    { "id": "proposal-to-case", "from": "pca_proposal", "to": "routing_case_abox", "label": "结果回写事件 / 状态更新", "fromSide": "bottom", "toSide": "bottom", "route": "orthogonal-v", "variant": "dashed", "via": [[1020, 700], [170, 700]] }
+  ]
+}

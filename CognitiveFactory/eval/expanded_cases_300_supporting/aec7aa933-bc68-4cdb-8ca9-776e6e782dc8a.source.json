@@ -1,0 +1,171 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a",
+  "source_fingerprint": "3dd06079f85a95429afcf0dc01b4c447d90326c96a49b212c27db6c08d27e8b5",
+  "package_fingerprint": "1444ea30c70251fd7723e9c13767a80c5969536413580c1d2aa4e1b96795402c",
+  "document": {
+    "title": "深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知",
+    "sender": "深圳市审计局",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "56f170ede2fe26c784d52b3ff6f5e824c338eeb4f25d0044c6872ae6eb2c7f7e",
+      "path": "验证数据集-300-md/aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a_深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通/深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.docx.md",
+      "name": "深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 3845,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "05ac418998067be2588154b53fd3c779c62b1edde86bc4e9cabb5002717667e8",
+      "path": "验证数据集-300-md/aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a_深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通/附件2之附1：XX区2016年至2025年产业用地产业发展监管台账.et.md",
+      "name": "附件2之附1：XX区2016年至2025年产业用地产业发展监管台账.et.md",
+      "format": "et",
+      "size_bytes": 26127,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "1a4be6df7505ea6201627cab5ddde416863ba755d9e3516b39dc12dec034e2fd",
+      "path": "验证数据集-300-md/aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a_深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通/深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.ofd.md",
+      "name": "深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3805,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.docx.md\n\n深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查\n\n准备工作的通知\n\n各区政府（大鹏新区管委会）：\n\n根据《审计法》有关规定和审计工作安排，我局将于6月中旬开展深圳市工业及其他产业用地供应监管情况专项审计调查项目。为提前熟悉产业用地供应监管有关情况，确保审计工作顺利进行，请按要求协助做好以下准备工作：\n\n一、请各区（新区）按要求填报审计对接人名单（附件1），于5月28日前通过粤政易发送至指定联系人。\n\n二、请各区（新区）根据审前调查工作资料清单（附件2）提供资料，于6月1日前通过粤政易发送至指定联系人。\n\n三、通知本级有关党政部门单位和下辖街道办事处等认真做好相关资料整理等备审工作，并在审计组开展工作时予以配合。\n\n附件：1.审计工作对接人名单表\n\n2.审前调查工作资料清单\n\n（此页无正文）\n\n深圳市审计局\n\n2026年5月27日\n\n（联系人：谢丽，      联系电话：88631384）\n\n附件1\n\nXX区（新区）审计工作对接人名单表\n\n| 单位 | 姓名 | 职务 | 办公电话 | 手机 |\n| --- | --- | --- | --- | --- |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n|  |  |  |  |  |\n\n填表说明：\n\n1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。\n\n2.请区（新区）于2026年5月28日前将对接人名单通过粤政易提供至审计组联系人（市审计局资环处—钟丽娟）\n\n附件2\n\n审前调查工作资料清单\n\n根据审前调查工作需要，请各区政府（大鹏新区管委会）提供以下资料：\n\n1.请提供2016年至2026年5月各区（新区）制定的关于产业用地出让及监管方面的政策文件及附件；\n\n2.请提供2016年至2026年5月各区（新区）关于产业用地供应管理等方面的职责分工文件；\n\n3.请提供2016年至2026年5月各区政府（新区管委会）关于产业用地的会议纪要及上会材料；\n\n4.请提供2016年至2025年产业用地产业发展监管协议及补充协议（如有附件一并提供）；\n\n5.请填报2016年至2026年5月产业用地产业发展监管台账（附件2之附1）；\n\n6.请提供2016年至2026年5月对产业用地项目开展履约核查的所有核查报告（按项目提供），根据核查报告对违约行为进行处理处罚的相关材料；\n\n7.请提供2016年至2026年5月产业用地受让方转让股权的备案申请及审批材料、出租申请及备案材料；未按规定转让股权及出租的处理处罚材料；\n\n8.请提供2016年至2026年5月退地产业用地的遴选方案、产业准入审查意见、投资强度/产出效率/税收承诺等备案文件、区委区政府相关会议纪要、上会材料及附件、退地协议或决定书，如涉及征缴土地闲置费的，同步提供缴交的相关材料。\n\n9.请提供截至2026年5月产业用地停工项目清单（含宗地号、用地单位、项目名称、停工开始时间，停工时长、停工原因等要素）。\n\n上述各项资料电子版请注明提供人（经办人）姓名、联系电话，并于6月1日上午10点提供至审计组粤政易（市审计局资环处-谢丽），如有内部或涉密材料，请提前与审计组联系。",
+    "primary_text_sha256": "5fb1a3b6c60495d830aebfb958a484b11dbffef0b09b8175f6c767ebb2148181",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "1a4be6df7505ea6201627cab5ddde416863ba755d9e3516b39dc12dec034e2fd",
+        "path": "验证数据集-300-md/aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a_深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通/深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:313-341",
+            "source_quote": "好相关资料整理等备审工作，并在审计组开展工作时予以配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:487-519",
+            "source_quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:618-651",
+            "source_quote": "广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:651-663",
+            "source_quote": "等单位各报送1名对接人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1047-1076",
+            "source_quote": "查的所有核查报告（按项目提供），根据核查报告对违约行为进",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 5,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "1a4be6df7505ea6201627cab5ddde416863ba755d9e3516b39dc12dec034e2fd",
+        "path": "验证数据集-300-md/aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a_深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通/深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:313-341",
+            "source_quote": "好相关资料整理等备审工作，并在审计组开展工作时予以配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:487-519",
+            "source_quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:618-651",
+            "source_quote": "广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:651-663",
+            "source_quote": "等单位各报送1名对接人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1047-1076",
+            "source_quote": "查的所有核查报告（按项目提供），根据核查报告对违约行为进",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件2之附1：XX区2016年至2025年产业用地产业发展监管台账.et.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

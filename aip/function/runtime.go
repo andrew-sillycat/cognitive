@@ -57,9 +57,20 @@ func (r *Runtime) Run(ctx context.Context, req RunRequest) (*RunResponse, error)
 	if fn == nil {
 		return nil, fmt.Errorf("function %q not found", req.FunctionID)
 	}
+	return Evaluate(ctx, *fn, req.Inputs)
+}
+
+// Evaluate runs an explicit immutable definition without looking up live data.
+func Evaluate(ctx context.Context, fn schema.FunctionSpec, inputs map[string]any) (*RunResponse, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if fn.Mode != "" && fn.Mode != "calculation" {
+		return nil, fmt.Errorf("function %q requires an ontology query runner", fn.ID)
+	}
 	for _, input := range fn.Inputs {
 		if input.Required {
-			if _, ok := req.Inputs[input.Name]; !ok {
+			if _, ok := inputs[input.Name]; !ok {
 				return nil, fmt.Errorf("function %q missing required input %q", fn.ID, input.Name)
 			}
 		}
@@ -68,7 +79,7 @@ func (r *Runtime) Run(ctx context.Context, req RunRequest) (*RunResponse, error)
 	if !strings.HasPrefix(ref, "expr://") {
 		return nil, fmt.Errorf("function %q implementation %q is not registered", fn.ID, fn.ImplementationRef)
 	}
-	value, err := logic.EvalExpression(strings.TrimPrefix(ref, "expr://"), req.Inputs)
+	value, err := logic.EvalExpression(strings.TrimPrefix(ref, "expr://"), inputs)
 	if err != nil {
 		return nil, fmt.Errorf("function %q: %w", fn.ID, err)
 	}

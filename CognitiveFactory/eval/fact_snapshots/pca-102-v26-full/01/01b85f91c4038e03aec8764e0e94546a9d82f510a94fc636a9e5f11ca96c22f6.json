@@ -1,0 +1,111 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "daaee778d4899f3d8de507571e65864cbb0520c19ad16b4f62c119586a5096df",
+    "extraction_context_fingerprint": "c0b5cdde59a76a4635f3b3e36d2acc8dcf13cb535c953bb05d042b175fc2c579",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "01b85f91c4038e03aec8764e0e94546a9d82f510a94fc636a9e5f11ca96c22f6"
+  },
+  "packet_digest": "dcf5adba5ebd8a5dabfa69c0841d5edf3eb33844273f26fc6fb5c0250d6f5091",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "关于商请办理深圳国际量子研究院场地续租手续的函福田区人民政府：经河套发展署2026年第十四次署务会议审议（附件1）并报第8次区署联席会议，同意深圳国际量子研究院续租长富金茂大厦23层,租赁面积总计2060.1平方米（以实际测绘面积为准），租赁期5年，租期自2025年12月15日至2030年12月14日止，按照租金参考价格或者评估价格的30%予以租赁；由项目入驻单位自行租赁押金、缴纳物业、水电等费用（附件2）。现商请福田区政府物业管理中心按程序加快办理租赁合同等续租相关手续。特此函达，望予配合。附件：1.2026年第十四次河套发展署署务会会议纪要2.企业入驻确认表河套发展署2026年7月6日（联系人：聂玲莉，联系方式：18665839701）公开方式：不予公开。河套深港科技创新合作区深圳园区发展署",
+        "intent": [],
+        "actions": [
+          {
+            "text": "办理",
+            "concept_id": "action:E12"
+          }
+        ],
+        "objects": [
+          {
+            "text": "续租手续",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "租赁合同",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "场地续租",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "加快办理租赁合同等续租相关手续",
+        "deliverables": [
+          {
+            "text": "租赁合同",
+            "artifact_type": "政策文件"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "actors": [
+          {
+            "text": "福田区政府物业管理中心",
+            "normalized_unit": "福田区政府物业管理中心",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-362",
+                "quote": "关于商请办理深圳国际量子研究院场地续租手续的函福田区人民政府：经河套发展署2026年第十四次署务会议审议（附件1）并报第8次区署联席会议，同意深圳国际量子研究院续租长富金茂大厦23层,租赁面积总计2060.1平方米（以实际测绘面积为准），租赁期5年，租期自2025年12月15日至2030年12月14日止，按照租金参考价格或者评估价格的30%予以租赁；由项目入驻单位自行租赁押金、缴纳物业、水电等费用（附件2）。现商请福田区政府物业管理中心按程序加快办理租赁合同等续租相关手续。特此函达，望予配合。附件：1.2026年第十四次河套发展署署务会会议纪要2.企业入驻确认表河套发展署2026年7月6日（联系人：聂玲莉，联系方式：18665839701）公开方式：不予公开。河套深港科技创新合作区深圳园区发展署",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [
+            "按程序"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-362",
+            "quote": "关于商请办理深圳国际量子研究院场地续租手续的函福田区人民政府：经河套发展署2026年第十四次署务会议审议（附件1）并报第8次区署联席会议，同意深圳国际量子研究院续租长富金茂大厦23层,租赁面积总计2060.1平方米（以实际测绘面积为准），租赁期5年，租期自2025年12月15日至2030年12月14日止，按照租金参考价格或者评估价格的30%予以租赁；由项目入驻单位自行租赁押金、缴纳物业、水电等费用（附件2）。现商请福田区政府物业管理中心按程序加快办理租赁合同等续租相关手续。特此函达，望予配合。附件：1.2026年第十四次河套发展署署务会会议纪要2.企业入驻确认表河套发展署2026年7月6日（联系人：聂玲莉，联系方式：18665839701）公开方式：不予公开。河套深港科技创新合作区深圳园区发展署",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,825 @@
+{
+  "schema_version": "current-document-form-input-manifest/1.0",
+  "source_root": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms",
+  "document_root": "/Users/andredw/workspace/CognitiveSolution/福田拟办/dataset/验证数据集-102",
+  "output_root": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2",
+  "hidden_reference_read": false,
+  "rows": [
+    {
+      "case_id": "6f2af993-6e15-4fdb-a011-9fd456f19354",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/6f2af993-6e15-4fdb-a011-9fd456f19354.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/6f2af993-6e15-4fdb-a011-9fd456f19354.source.json",
+      "candidate_count": 0,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a0640a4ed-5d6a-43e5-9c5c-f451553f6451a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a0640a4ed-5d6a-43e5-9c5c-f451553f6451a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a0640a4ed-5d6a-43e5-9c5c-f451553f6451a.source.json",
+      "candidate_count": 7,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a0bedb97d-03dc-4de1-ad12-783d379cdc97a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a0bedb97d-03dc-4de1-ad12-783d379cdc97a.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a0f7a67e9-5ac9-4999-91a5-91e70df2d77da.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a0f7a67e9-5ac9-4999-91a5-91e70df2d77da.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a11182a43-92ec-4cc8-a81f-128c85d7a653a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a11182a43-92ec-4cc8-a81f-128c85d7a653a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a11182a43-92ec-4cc8-a81f-128c85d7a653a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a12978f72-7c13-4085-8a00-1e5e7a0a754fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a12978f72-7c13-4085-8a00-1e5e7a0a754fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a12978f72-7c13-4085-8a00-1e5e7a0a754fa.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a1465412c-3395-450c-9c66-9673ed6df154a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a1465412c-3395-450c-9c66-9673ed6df154a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a1465412c-3395-450c-9c66-9673ed6df154a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a.source.json",
+      "candidate_count": 8,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a17acd8f8-47cf-4401-b905-f187bca43090a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a17acd8f8-47cf-4401-b905-f187bca43090a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a17acd8f8-47cf-4401-b905-f187bca43090a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a18d317d7-0400-40fe-bbbc-65af8acfe592a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a18d317d7-0400-40fe-bbbc-65af8acfe592a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a190291da-481f-4225-ae9d-8f65b61335eea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a190291da-481f-4225-ae9d-8f65b61335eea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a190291da-481f-4225-ae9d-8f65b61335eea.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a1b1eb0fa-7e9b-4722-86c7-e03f00960292a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a1b1eb0fa-7e9b-4722-86c7-e03f00960292a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a1b1eb0fa-7e9b-4722-86c7-e03f00960292a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a1d293eb3-937b-4f6d-8afd-33e918416c73a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a1d293eb3-937b-4f6d-8afd-33e918416c73a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a1e147d54-8337-403f-9ee2-4b1950b0f93ea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a1e147d54-8337-403f-9ee2-4b1950b0f93ea.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a20783588-b23d-49c9-84d2-34a28c9f0d59a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a20783588-b23d-49c9-84d2-34a28c9f0d59a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a20783588-b23d-49c9-84d2-34a28c9f0d59a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a22100eb1-16cd-4faa-9010-69073b627f29a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a22100eb1-16cd-4faa-9010-69073b627f29a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a22100eb1-16cd-4faa-9010-69073b627f29a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a25e5ce69-6b15-4cba-a1c0-75baa765ee10a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a25e5ce69-6b15-4cba-a1c0-75baa765ee10a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a2c72882d-2c9b-4756-8b41-95176674405fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a2c72882d-2c9b-4756-8b41-95176674405fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a2c72882d-2c9b-4756-8b41-95176674405fa.source.json",
+      "candidate_count": 9,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a32348cf2-1e0e-4fe9-965c-c156db731ef3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a32348cf2-1e0e-4fe9-965c-c156db731ef3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a32348cf2-1e0e-4fe9-965c-c156db731ef3a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a35b32175-0315-474c-9c74-ce1bca91c529a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a35b32175-0315-474c-9c74-ce1bca91c529a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a35b32175-0315-474c-9c74-ce1bca91c529a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a35f7cffe-fb83-4b6f-9923-09cc42b7271ba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a35f7cffe-fb83-4b6f-9923-09cc42b7271ba.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a3ad388c0-e88d-412b-8d43-69a25b59631ca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a3ad388c0-e88d-412b-8d43-69a25b59631ca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a3ad388c0-e88d-412b-8d43-69a25b59631ca.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a40557db2-3ee8-419f-a493-5a55e25e7e8aa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a40557db2-3ee8-419f-a493-5a55e25e7e8aa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a40557db2-3ee8-419f-a493-5a55e25e7e8aa.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a42046688-f4fb-4991-8bbf-49a484006654a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a42046688-f4fb-4991-8bbf-49a484006654a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a42046688-f4fb-4991-8bbf-49a484006654a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a4546b3c6-f40e-4a37-b98b-aef44286e269a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a4546b3c6-f40e-4a37-b98b-aef44286e269a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a45720ec4-d4ae-4c02-9855-971b37bbe871a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a45720ec4-d4ae-4c02-9855-971b37bbe871a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a45720ec4-d4ae-4c02-9855-971b37bbe871a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a45f726cb-d4e3-4d00-a096-e74285984923a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a45f726cb-d4e3-4d00-a096-e74285984923a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a4b6346ed-01e5-44b8-aded-c733e235fa2fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a4b6346ed-01e5-44b8-aded-c733e235fa2fa.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a506101ad-eb58-4cf6-b176-4962278f5f5ea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a506101ad-eb58-4cf6-b176-4962278f5f5ea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a506101ad-eb58-4cf6-b176-4962278f5f5ea.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a51ed2250-3310-42ff-b0a4-f17eeed47844a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a51ed2250-3310-42ff-b0a4-f17eeed47844a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a55666725-a8f4-40e9-b999-0e2efeaebdc1a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a55666725-a8f4-40e9-b999-0e2efeaebdc1a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a58cc1cdf-548b-45f5-991a-439c70713b82a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a58cc1cdf-548b-45f5-991a-439c70713b82a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a58cc1cdf-548b-45f5-991a-439c70713b82a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a6219238a-f016-4b02-983e-b4f5fd0ead82a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a6219238a-f016-4b02-983e-b4f5fd0ead82a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a6219238a-f016-4b02-983e-b4f5fd0ead82a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a6a4aa99e-8757-43d9-b975-3140b19b546ea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a6a4aa99e-8757-43d9-b975-3140b19b546ea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a6a4aa99e-8757-43d9-b975-3140b19b546ea.source.json",
+      "candidate_count": 0,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a6e09a3d2-acac-40e6-8c29-2e1825992870a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a6e09a3d2-acac-40e6-8c29-2e1825992870a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a6e09a3d2-acac-40e6-8c29-2e1825992870a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a7543a56d-da56-4fd5-8e83-14daa758768da",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a7543a56d-da56-4fd5-8e83-14daa758768da.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a7543a56d-da56-4fd5-8e83-14daa758768da.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a87b43b53-9ee4-4813-8dce-d0b73a3f8909a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a87b43b53-9ee4-4813-8dce-d0b73a3f8909a.source.json",
+      "candidate_count": 15,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8856deef-9737-418d-aaa8-4634cf74be38a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8856deef-9737-418d-aaa8-4634cf74be38a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a88853213-df27-40af-aa45-b0df558f07eca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a88853213-df27-40af-aa45-b0df558f07eca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a88853213-df27-40af-aa45-b0df558f07eca.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a89f74a79-aa10-47c2-94d2-af0688ee57a9a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a89f74a79-aa10-47c2-94d2-af0688ee57a9a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a89f74a79-aa10-47c2-94d2-af0688ee57a9a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8cbaa27f-5d0a-4931-a664-b795873a4e4fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8cbaa27f-5d0a-4931-a664-b795873a4e4fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8cbaa27f-5d0a-4931-a664-b795873a4e4fa.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8dbed9f1-3549-468f-88db-270f0b765f9ca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8dbed9f1-3549-468f-88db-270f0b765f9ca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8dbed9f1-3549-468f-88db-270f0b765f9ca.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8f5b41f1-66e1-4990-8134-2af48dfe290da.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8f5b41f1-66e1-4990-8134-2af48dfe290da.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a90b48f74-3c8a-4bc5-8805-57a7310731cca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a90b48f74-3c8a-4bc5-8805-57a7310731cca.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a926f71c2-bf82-4e11-83a5-c4d720b5b350a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a926f71c2-bf82-4e11-83a5-c4d720b5b350a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a92d56294-a7e3-43b5-9f92-d30b01ab85baa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a92d56294-a7e3-43b5-9f92-d30b01ab85baa.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a93850623-db31-4e41-a0c9-e2d024fabd14a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a93850623-db31-4e41-a0c9-e2d024fabd14a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a9a297329-38dd-409f-b32b-41cbe8ce80e0a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a9a297329-38dd-409f-b32b-41cbe8ce80e0a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/a9d8436af-a26e-4d64-9274-cba6bc75a4a3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/a9d8436af-a26e-4d64-9274-cba6bc75a4a3a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aa1440a84-247d-4310-a6c2-570d0368bbdca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aa1440a84-247d-4310-a6c2-570d0368bbdca.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aa2bfd50e-a130-4d32-b68b-f928f23f582ea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aa2bfd50e-a130-4d32-b68b-f928f23f582ea.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aa746dde1-f3c4-42e8-833e-93bdd777d823a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aa746dde1-f3c4-42e8-833e-93bdd777d823a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aa81d55b7-a09e-4909-bf31-2964a373bedea.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aa81d55b7-a09e-4909-bf31-2964a373bedea.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aaa33ef70-09e9-4767-a9a1-68b30747bf4ba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aaa33ef70-09e9-4767-a9a1-68b30747bf4ba.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aabe1e61e-eaa6-47a5-bd18-a64386311ef3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aabe1e61e-eaa6-47a5-bd18-a64386311ef3a.source.json",
+      "candidate_count": 10,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aac3a9b1d-8879-4ef1-9386-853e67ba72a3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aac3a9b1d-8879-4ef1-9386-853e67ba72a3a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aafe1adb1-b4f4-477a-b558-1c2281e6f155a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aafe1adb1-b4f4-477a-b558-1c2281e6f155a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ab39d0ae5-c512-473f-b786-efc6ba4b595ca.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ab39d0ae5-c512-473f-b786-efc6ba4b595ca.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ab63ab880-d46e-40b1-8f55-21eaf0805977a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ab63ab880-d46e-40b1-8f55-21eaf0805977a.source.json",
+      "candidate_count": 0,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/abfb2b884-a33d-4040-b185-59b114112450a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/abfb2b884-a33d-4040-b185-59b114112450a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ac468cb46-a32e-47b4-bdb1-b73592225365a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ac468cb46-a32e-47b4-bdb1-b73592225365a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ac8950171-c235-4952-abbd-d16b8b005813a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ac8950171-c235-4952-abbd-d16b8b005813a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/acd7546ba-b574-4f00-88d3-89eb159e1b2ba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/acd7546ba-b574-4f00-88d3-89eb159e1b2ba.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/acfacd75d-77f9-45a8-8da6-9be0e94ce163a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/acfacd75d-77f9-45a8-8da6-9be0e94ce163a.source.json",
+      "candidate_count": 7,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad02c15cb-9751-4162-ab8a-ab22199582cba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad02c15cb-9751-4162-ab8a-ab22199582cba.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad1fb289e-5d95-450c-b859-8934c98508d6a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad1fb289e-5d95-450c-b859-8934c98508d6a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa.source.json",
+      "candidate_count": 16,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad49e116d-b841-4882-930a-a8daf68b6aa4a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad49e116d-b841-4882-930a-a8daf68b6aa4a.source.json",
+      "candidate_count": 12,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad54303c5-8028-4dee-a5e4-552add6f9fc2a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad54303c5-8028-4dee-a5e4-552add6f9fc2a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad9344ab3-ca7f-44ee-9369-11b067d11715a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad9344ab3-ca7f-44ee-9369-11b067d11715a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a.source.json",
+      "candidate_count": 7,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ae02a902f-9612-4b2c-b6e1-60c74a2dc627a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ae02a902f-9612-4b2c-b6e1-60c74a2dc627a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ae347a503-295e-4523-9b9f-fb066906d075a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ae347a503-295e-4523-9b9f-fb066906d075a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ae4554457-6076-4ee3-b7e0-7061e619f4d6a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ae4554457-6076-4ee3-b7e0-7061e619f4d6a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/ae9dadb62-4caa-4311-b65a-7289ad07259ba.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/ae9dadb62-4caa-4311-b65a-7289ad07259ba.source.json",
+      "candidate_count": 6,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aeb557abd-05b4-4a32-bf1f-7977e210aa57a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aeb557abd-05b4-4a32-bf1f-7977e210aa57a.source.json",
+      "candidate_count": 4,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a.source.json",
+      "candidate_count": 10,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/af1af0713-8aec-4b3f-8e28-6622deda89a1a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/af1af0713-8aec-4b3f-8e28-6622deda89a1a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/af2e10c87-40ac-4313-a0c3-7972b66d3ac3a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/af2e10c87-40ac-4313-a0c3-7972b66d3ac3a.source.json",
+      "candidate_count": 1,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/af6824d19-4513-448b-afc2-1fe643618d82a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/af6824d19-4513-448b-afc2-1fe643618d82a.source.json",
+      "candidate_count": 11,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/af8649a7e-a747-44b8-8d22-99f7c7cb3589a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/af8649a7e-a747-44b8-8d22-99f7c7cb3589a.source.json",
+      "candidate_count": 5,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/afab0eef3-e58e-4754-b2b0-dc592251ac50a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/afab0eef3-e58e-4754-b2b0-dc592251ac50a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/afc4791d3-1a9c-47f3-903c-fafac67fc112a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/afc4791d3-1a9c-47f3-903c-fafac67fc112a.source.json",
+      "candidate_count": 3,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/afe7c05a2-9169-475f-a3b0-264d6a73e438a.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/afe7c05a2-9169-475f-a3b0-264d6a73e438a.source.json",
+      "candidate_count": 2,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    },
+    {
+      "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+      "source_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms/d06fcc69-e8b8-4c29-affd-a4c1ca551106.source.json",
+      "output_path": "/Users/andredw/workspace/CognitiveFactory/eval/expanded_cases_102_forms_delivery_v2/d06fcc69-e8b8-4c29-affd-a4c1ca551106.source.json",
+      "candidate_count": 0,
+      "hidden_reference_read": false,
+      "derived_input_view": "current_document_assignment_candidates"
+    }
+  ]
+}

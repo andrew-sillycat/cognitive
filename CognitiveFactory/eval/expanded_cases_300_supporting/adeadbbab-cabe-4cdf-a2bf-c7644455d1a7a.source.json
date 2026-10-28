@@ -1,0 +1,607 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a",
+  "source_fingerprint": "5b05400d329cf525e058bd36789c030c5eb04769be682a922af3f8421ab539e2",
+  "package_fingerprint": "93b0b3179b1b7134264738ba68a1a3aa152a6bf0bb06e84027d7d5e37db29de3",
+  "document": {
+    "title": "深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告",
+    "sender": "深圳市人民政府",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 6,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a4c406e3d55acc7210678a8bf61e41bbf3572d020f24d327f1e9f3061d0e1af1",
+      "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.docx.md",
+      "name": "深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.docx.md",
+      "format": "docx",
+      "size_bytes": 12267,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "273a8728bb7eeb6f52db45226c4937e9f182b190c37393245fa887b10a9c6e11",
+      "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.docx.md",
+      "name": "深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.docx.md",
+      "format": "docx",
+      "size_bytes": 14885,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "2d9ad23ef330a0451d1c0dcdbd42a0aec7cb8b7f87347ddf909f75aa9b61ef5a",
+      "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.ofd.md",
+      "name": "深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.ofd.md",
+      "format": "ofd",
+      "size_bytes": 12540,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "16ff659a06867e7476a03d0987413a4a083475902b1f31a661b435260cb47f26",
+      "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.ofd.md",
+      "name": "深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.ofd.md",
+      "format": "ofd",
+      "size_bytes": 15355,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "36faefdc740e7b3958bf0790657af5f7ff266298b6291b8e5e934145912d6412",
+      "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3014,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.docx.md\n\n深府函〔2026〕131号\n\n深圳市人民政府关于《深圳经济特区\n\n消防条例》执法检查意见建议\n\n研究处理情况的报告\n\n市人大常委会：\n\n市七届人大常委会第四十一次会议听取和审议了《深圳市人民代表大会常务委员会执法检查组关于检查〈深圳经济特区消防条例〉实施情况的报告》（以下简称《报告》），就进一步推进《深圳经济特区消防条例》（以下简称《条例》）全面有效实施提出了意见建议。市政府高度重视，组织市消防救援局会同市应急管理局、市住房建设局等单位，认真研究办理。现将办理落实情况报告如下：\n\n一、落实《报告》意见建议的情况\n\n（一）科学谋划消防发展规划\n\n一是认真编制消防“十五五”规划。立足城市安全发展，科学研究设定目标指标，将高层建筑消防安全专项治理与救援能力提升、消防装备本地化研发制造等重大工程项目纳入消防“十五\n\n五”规划内容，近期市政府将研究消防“十五五”规划。统筹布局消防站、模拟实战训练基地及科普教育基地，加速消防应急救援训练基地、战勤保障中心等项目落地。二是健全消防法规制度。结合《国务院办公厅关于加强基层消防工作的意见》等要求，启动《深圳市消防安全责任制实施办法》编制工作。将《深圳市高层建筑消防安全管理规定》《深圳市居住出租房消防安全管理规定》等政府规章列入市政府2026年立法计划，逐步厘清专门领域消防安全管理责任。结合《中华人民共和国消防法》修订契机，深化立法调研，就“提高违法成本、实施小型工程审验豁免”等关键诉求，积极向立法机关建言献策。三是强化消防科技支撑。消防、应急、工信等多部门联合相关科研院所、无人机企业开展避难层向无人机供水试验，成功实现系留无人机在276米高空自动接驳出水技术的初步验证。推动运用物联网、智能烟感等设备，实现对重点场所、关键部位的实时动态监测，提升非现场监管能力。\n\n（二）构建齐抓共管治理格局\n\n一是完善安全责任体系。印发《关于调整市消防安全委员会组成人员的通知》，明确市消安委主任由市政府主要负责同志担任，成员单位覆盖各行业主管部门，推动形成“政府主导、部门齐抓共管”的消防工作格局；印发《关于街道履行消防安全职责的指导意见》，细化基层街道消防工作职责，明确“区—街道—社区”三级责任链条。二是加强数据信息共享。重点打通应急与消防之间的信息链路，通过城市安全风险综合监测预警平台和市联合指挥调度系统，实现消防队站、救援车辆、物资储备等20余项关键要素互联共享。指导各区因地制宜打造特色应用，如坪山区绘制全域“应急资源一张图”，通过汇聚水务水压、交通路况、工地等多维数据，全面提升指挥决策科学化水平。三是厘清监管执法边界。推动落实《消防救援所建设管理规定》，明确重点单位由区消防救援局主责监管，一般单位由消防救援所具体负责，城中村、“三小”场所等“八类场所”由街道办统筹管理，形成全链条监管闭环。建立全市统一的监管单位台账，分级制定检查计划，从源头上避免重复检查；通过常态化联合服务指导与专项培训，统一基层执法与巡查标准，确保执法无偏差。四是深化部门协同整治。市消安委组织召开多次跨部门联席会议，针对高层建筑、人员密集场所、医疗机构、幼儿园、养老服务机构、实验室等消防问题开展专项整治，排查检查高等院校、中小学校469所（实验室2386个）、科研机构28家，整改隐患886项。\n\n（三）提升基层委托执法效能\n\n一是充实基层执法力量。推动任务重、监管对象多的街道优先保障执法力量。如福田区自开展委托执法以来已增加200余名巡查员。开展委托执法专题培训，提升执法规范水平。二是优化委托执法清单。推动各区在市级提供的统一模板基础上，结合辖区重点区域（如城中村、社区工业园、老旧商圈）治理需求，按程序申请增补委托事项，确保执法事项覆盖全面。例如，坪山区结合辖区城中村历史遗留违法建筑多的特点，申请增补相关消防检查事项，纳入委托清单，增强针对性和灵活性，消除监管盲区。\n\n（四）壮大社会协同共治力量\n\n一是引导火灾保险投保。市消安委办充分发挥统筹作用，通过召开重点单位管理能力提升培训会、超高层建筑消防安全管理交流培训会等重要会议，宣贯火灾高危单位投保火灾公众责任险的法律规定，促进责任落实，推动投保工作由虚转实，参保率提升至约56%。南山区对超高层建筑、大型商业综合体等重点对象精准动员，强化条款解读与风险警示，推动参保率提升至75.76%。二是规范行业治理。市消防救援局印发《公众聚集场所投入使用、营业前消防安全检查便民利企七项措施》，从简化申报材料、分类指导连锁企业、优化核查程序等方面优化承诺制办理流程。从严规范技术服务机构执业行为。组织322家机构宣贯法规、标准，督促924名消防设施操作员完成实名认证，核查44家涉及“挂证”问题的机构，其中4家已立案处罚，倒逼机构落实主体责任，切实提升服务质量。三是加快消防鉴定站点建设。2025年7月获省消防总队批复建设消防鉴定站，计划采取“过渡站点+永久站点”分步实施模式。2026年4月，过渡站点建设项目可行性研究报告已经预审通过，预计7月启动建设，10月底建设完成后，通过国家消防救援局验收后即投入使用，年均鉴定能力可达2.5万人次。永久站点预计2029年建成并投入使用，项目建成后，年均鉴定能力可达3万人次。四是提升协同作战能力。市消防救援局与蓝天、公益等社会救援组织建立常态化联席会商与警情协同机制，重点针对山岳、水域等复杂灾情实现联动处置。将社会救援力量纳入年度执勤岗位练兵及救援预案，建立社会消防力量资源库，常态化开展实战拉动演练。\n\n（五）织密新质领域防控网络\n\n一是完善新业态技术标准。发布全国首个《电动汽车超级充电站（堆）消防安全管理规范》，从选址布局到监测预警全链条细化要求；加速推进《用户侧电化学储能系统安装、运行维护管理规范》编制，预计2026年10月出台，提前化解源头风险。联合市文体旅游部门出台《剧本娱乐经营场所消防安全指南（试行）》，明确密室逃脱、剧本杀等场所硬性配置指标；编制《酒店行业综合合规手册》及《深圳市演艺新空间扶持管理措施（试行）》，实现从审批到运营的全周期合规指引。二是强化新兴领域专业力量。联合深圳大学等高校开设“新能源火灾防控”专项课程；依托大亚湾特勤站组建专业救援队，编制处置流程大纲，深入企业驻训，提升指战员专业素养。针对锂电池等复杂场景风险，增配防爆灭火机器人、大流量泡沫炮等装备，补齐特殊介质处置短板。联合企业在前端设置应急处置点，配套初期处置器材；常态化开展超高层、大型综合体及危化品泄漏无预案实战拉动演练。三是治理重点领域消防安全。市安委办、市消安委办共同牵头出台系统治理方案，明确57项措施，推动全市1553栋超高层建筑实现“一站一队”、消防监管服务联络卡、消防安全管理人、灭火救援预案“4个100%”覆盖，排查并整改隐患2.45万处，开展“三分钟自救”演练562次。推进26个新建消防站针对性配置举高消防车、侦察机器人等特种装备。深化电动自行车专项治理，严格落实安全监管“十严禁”及停放场所设置指引，严管“进楼入户”，累计清理违规车辆1.2万辆。全面推进城中村、老旧小区技防改造，全市累计安装独立烟感10万个、配备灭火器10万具。\n\n（六）筑牢全民消防安全防线\n\n一是拓宽法规政策宣传渠道。应急、消防等部门坚持“线上+线下”，依托微信、微博、抖音等媒体矩阵高频次发布《条例》解读及警示案例，累计阅读量突破2000万次。开设《区长说消防》特别节目，周江涛、左金平等10名区负责同志就不同消防主题进行宣讲，已制作节目10期，全平台播放量370万次，短视频平台互动量累计达10万余次。二是提升全民防灾能力。发布原创消防儿童动画30余部，开展消防“五进”巡回宣讲740场。常态化开放消防站及科普基地800余场次，提供VR逃生等沉浸体验，惠及2万余人次。将消防技能纳入“应急响应第一人”培训，面向企业、物业、网格员等群体，强化“查隐患、会处置、能疏散”实战能力。同步规范培训市场，联合人力资源和社会保障部门宣贯《消防安全培训服务规范》地方标准，全流程提升培训质量。三是重点人群精准宣教。将消防宣传纳入市委组织部“三课一阵地”，9部门联动开展行业实战轮训6000余人次；举办全国性行业课程覆盖10万余人次。发动网格员、志愿者深入城中村及“三小”场所，聚焦电动车、燃气等风险开展排查宣传，压实房东等责任。针对性开展老年人专场培训32场、重点单位实景演练150场，覆盖老年人5000余人、企业员工8000余人。\n\n二、下一步工作计划\n\n进一步对照执法检查报告提出的意见建议，持续健全消防安全责任体系，深化消防工作统筹协调，聚力社会协同共治力量，坚决筑牢消防安全防线。\n\n一是强化属地统筹。坚持党政同责、一岗双责，进一步深化市、区消安委统筹协调职能，固化“街道吹哨、部门报到”联动机制。加快修订出台《深圳市消防安全责任制实施办法》，配套完善街道履职清单与考评细则。严格执行重大火灾隐患挂牌督办及提级调查制度，确保属地责任压实，构建“党委和政府统一领导、消防牵头、部门协同、群防群治”的基层消防治理格局。\n\n二是深化数智融合。全面推进“智慧消防”融入数字政府与韧性城市建设。依托物联网、人工智能技术，扩大对高层建筑、老旧小区、电动自行车停放点的全时段监测预警覆盖面。推行非现场监管，运用人工智能和大数据等技术，依法依规对单位和居民小区畅通消防车通道、消防控制室值班、消防设施维护保养等情况实行全时段监测，提升风险隐患早期识别与精准治理能力。\n\n三是聚焦重点领域。持续深化对超高层建筑、电动自行车、城中村及老旧小区的全链条系统治理。高标准推进小型消防站等公共消防设施升级改造，优化特种攻坚车辆装备配备结构。强化消防救援队伍及重点单位“明白人”实操实训，切实提升应对“全灾种、大应急”的专业救援与实战打赢能力。\n\n四是创新社会共治。创新“体验式”宣教载体，打造具有深圳特色的亲民消防宣传品牌。纵深推进消防宣传“五进”工作，严格落实重点人群实操实训计划。健全火灾高危单位火灾公众责任保险制度，规范技术服务机构执业行为，广泛发动志愿者与多元社会力量参与，加快构建“人人有责、人人尽责、人人享有”的消防安全治理体系。\n\n专此报告。\n\n深圳市人民政府\n\n2026年5月18日\n\n（联系人：吴坦臻，联系电话：19866925255）\n\n公开方式：依申请公开",
+    "primary_text_sha256": "4623bbbb60b37e1ef65317e1705285eaa5a782039135f4730de80ab66a63ddb5",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "2d9ad23ef330a0451d1c0dcdbd42a0aec7cb8b7f87347ddf909f75aa9b61ef5a",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:195-216",
+            "source_quote": "市政府高度重视，组织市消防救援局会同市应",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:216-238",
+            "source_quote": "急管理局、市住房建设局等单位，认真研究办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:834-863",
+            "source_quote": "组成人员的通知》，明确市消安委主任由市政府主要负责同志担",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1400-1432",
+            "source_quote": "469所（实验室2386个）、科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1944-1971",
+            "source_quote": "类指导连锁企业、优化核查程序等方面优化承ǿ制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2004-2034",
+            "source_quote": "督促924名消防设施操作员完成实名认证，核查44家涉及“挂",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2917-2949",
+            "source_quote": "灭火救援预案“4个100%”覆盖，排查并整改隐患2.45万处，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3204-3234",
+            "source_quote": "防》特别节目，周江涛、左金平等10名区负责同志就不同消防主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3886-3913",
+            "source_quote": "导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "273a8728bb7eeb6f52db45226c4937e9f182b190c37393245fa887b10a9c6e11",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:51-90",
+            "source_quote": "深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:201-359",
+            "source_quote": "我局根据各区政府及各相关职能部门的情况拟写了办理落实情况报告，并于4月16日征求了市人大常委会社会建设工委意见，5月8日收到最后一次反馈意见，修改完善后形成了《深圳市人民政府关于“深圳市人民代表大会常务委员会执法检查组关于检查〈深圳经济特区消防条例〉实施情况的报告”办理落实情况的报告（代拟稿）》，现呈报市政府审定。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:486-497",
+            "source_quote": "实施情况的报告》办理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:596-674",
+            "source_quote": "市政府对此高度重视，组织市消防救援局牵头，会同市应急管理局、市住房建设局等相关职能部门，对照《报告》指出的问题及建议认真研究落实，有力推进相关问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:674-688",
+            "source_quote": "现将办理落实情况报告如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:688-703",
+            "source_quote": "一、总体办理落实情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:703-789",
+            "source_quote": "市政府坚持以人民为中心的发展思想，将此次整改作为提升城市消防安全治理能力的重要契机，细化《报告》五大类16项问题及33条建议为任务清单，通过系统性举措全面落实消防安全工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1985-2072",
+            "source_quote": "推动落实《消防救援所建设管理规定》，明确重点单位由区消防救援局主责监管，一般单位由消防救援所具体负责，城中村、“三小”场所等“八类场所”由街道办统筹管理，形成全链条监管闭环。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2154-2287",
+            "source_quote": "市消安委组织召开多次跨部门联席会议，组织消防、应急、住建、卫健、教育、民政等19个部门针对高层建筑、人员密集场所、医疗机构、幼儿园、养老服务机构、实验室等消防问题开展专项整治，排查检查高等院校、中小学校469所（实验室2386个）、科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2729-2804",
+            "source_quote": "市消防救援局印发《公众聚集场所投入使用、营业前消防安全检查便民利企七项措施》，从简化申报材料、分类指导连锁企业、优化核查程序等方面优化承诺制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2819-2902",
+            "source_quote": "组织322家机构宣贯法规、标准，督促924名消防设施操作员完成实名认证，核查44家涉及“挂证”问题的机构，其中4家已立案处罚，倒逼机构落实主体责任，切实提升服务质量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3637-3724",
+            "source_quote": "市安委办、消安委办共同牵头出台系统治理方案，明确57项措施，推动全市1553栋超高层建筑实现“4个100%”覆盖，排查并整改隐患2.45万处，开展“三分钟自救”演练562次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4527-4596",
+            "source_quote": "严格执行重大火灾隐患挂牌督办及提级调查制度，确保属地责任压实，构建“党委和政府统一领导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "16ff659a06867e7476a03d0987413a4a083475902b1f31a661b435260cb47f26",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:60-78",
+            "source_quote": "执法检查问题办理落实情况报告的请示",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:199-228",
+            "source_quote": "府及各相关职能部门的情况拟写了办理落实情况报告，并于4月",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:316-346",
+            "source_quote": "消防条例〉实施情况的报告”办理落实情况的报告（代拟稿）》，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:429-452",
+            "source_quote": "实施情况的报告》办理落实情况的报告（代拟稿）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:565-576",
+            "source_quote": "实施情况的报告》办理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:683-712",
+            "source_quote": "度重视，组织市消防救援局牵头，会同市应急管理局、市住房建",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:741-757",
+            "source_quote": "落实，有力推进相关问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:757-771",
+            "source_quote": "现将办理落实情况报告如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:771-782",
+            "source_quote": "一、总体办理落实情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-809",
+            "source_quote": "市政府坚持以人民为中心的发展思想，将此次整改作为提升",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2181-2211",
+            "source_quote": "救援局主责监管，一般单位由消防救援所具体负责，城中村、“三",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2447-2464",
+            "source_quote": "科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2977-3004",
+            "source_quote": "类指导连锁企业、优化核查程序等方面优化承诺制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3037-3067",
+            "source_quote": "督促924名消防设施操作员完成实名认证，核查44家涉及“挂",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3881-3895",
+            "source_quote": "市安委办、消安委办共同牵头",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3926-3959",
+            "source_quote": "筑实现“4个100%”覆盖，排查并整改隐患2.45万处，开展“三",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4873-4900",
+            "source_quote": "导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "36faefdc740e7b3958bf0790657af5f7ff266298b6291b8e5e934145912d6412",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:317-348",
+            "source_quote": "该局针对《检查报告》提出的意见建议，牵头起草了《深圳市人民政",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:348-383",
+            "source_quote": "府关于〈检查报告〉办理落实情况的报告》（以下简称《报告》），《报告》",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:625-656",
+            "source_quote": "二、请市消防局牵头，会同市消安委各成员单位和各区政府（大鹏管",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 42,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "2d9ad23ef330a0451d1c0dcdbd42a0aec7cb8b7f87347ddf909f75aa9b61ef5a",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:195-216",
+            "source_quote": "市政府高度重视，组织市消防救援局会同市应",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:216-238",
+            "source_quote": "急管理局、市住房建设局等单位，认真研究办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:834-863",
+            "source_quote": "组成人员的通知》，明确市消安委主任由市政府主要负责同志担",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1400-1432",
+            "source_quote": "469所（实验室2386个）、科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1944-1971",
+            "source_quote": "类指导连锁企业、优化核查程序等方面优化承ǿ制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2004-2034",
+            "source_quote": "督促924名消防设施操作员完成实名认证，核查44家涉及“挂",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2917-2949",
+            "source_quote": "灭火救援预案“4个100%”覆盖，排查并整改隐患2.45万处，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3204-3234",
+            "source_quote": "防》特别节目，周江涛、左金平等10名区负责同志就不同消防主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3886-3913",
+            "source_quote": "导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "273a8728bb7eeb6f52db45226c4937e9f182b190c37393245fa887b10a9c6e11",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:51-90",
+            "source_quote": "深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:201-359",
+            "source_quote": "我局根据各区政府及各相关职能部门的情况拟写了办理落实情况报告，并于4月16日征求了市人大常委会社会建设工委意见，5月8日收到最后一次反馈意见，修改完善后形成了《深圳市人民政府关于“深圳市人民代表大会常务委员会执法检查组关于检查〈深圳经济特区消防条例〉实施情况的报告”办理落实情况的报告（代拟稿）》，现呈报市政府审定。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:486-497",
+            "source_quote": "实施情况的报告》办理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:596-674",
+            "source_quote": "市政府对此高度重视，组织市消防救援局牵头，会同市应急管理局、市住房建设局等相关职能部门，对照《报告》指出的问题及建议认真研究落实，有力推进相关问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:674-688",
+            "source_quote": "现将办理落实情况报告如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:688-703",
+            "source_quote": "一、总体办理落实情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:703-789",
+            "source_quote": "市政府坚持以人民为中心的发展思想，将此次整改作为提升城市消防安全治理能力的重要契机，细化《报告》五大类16项问题及33条建议为任务清单，通过系统性举措全面落实消防安全工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1985-2072",
+            "source_quote": "推动落实《消防救援所建设管理规定》，明确重点单位由区消防救援局主责监管，一般单位由消防救援所具体负责，城中村、“三小”场所等“八类场所”由街道办统筹管理，形成全链条监管闭环。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2154-2287",
+            "source_quote": "市消安委组织召开多次跨部门联席会议，组织消防、应急、住建、卫健、教育、民政等19个部门针对高层建筑、人员密集场所、医疗机构、幼儿园、养老服务机构、实验室等消防问题开展专项整治，排查检查高等院校、中小学校469所（实验室2386个）、科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2729-2804",
+            "source_quote": "市消防救援局印发《公众聚集场所投入使用、营业前消防安全检查便民利企七项措施》，从简化申报材料、分类指导连锁企业、优化核查程序等方面优化承诺制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2819-2902",
+            "source_quote": "组织322家机构宣贯法规、标准，督促924名消防设施操作员完成实名认证，核查44家涉及“挂证”问题的机构，其中4家已立案处罚，倒逼机构落实主体责任，切实提升服务质量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3637-3724",
+            "source_quote": "市安委办、消安委办共同牵头出台系统治理方案，明确57项措施，推动全市1553栋超高层建筑实现“4个100%”覆盖，排查并整改隐患2.45万处，开展“三分钟自救”演练562次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4527-4596",
+            "source_quote": "严格执行重大火灾隐患挂牌督办及提级调查制度，确保属地责任压实，构建“党委和政府统一领导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "16ff659a06867e7476a03d0987413a4a083475902b1f31a661b435260cb47f26",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/深圳市消防救援局关于提请向市人大常委会提交执法检查问题办理落实情况报告的请示.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:60-78",
+            "source_quote": "执法检查问题办理落实情况报告的请示",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:199-228",
+            "source_quote": "府及各相关职能部门的情况拟写了办理落实情况报告，并于4月",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:316-346",
+            "source_quote": "消防条例〉实施情况的报告”办理落实情况的报告（代拟稿）》，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:429-452",
+            "source_quote": "实施情况的报告》办理落实情况的报告（代拟稿）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:565-576",
+            "source_quote": "实施情况的报告》办理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:683-712",
+            "source_quote": "度重视，组织市消防救援局牵头，会同市应急管理局、市住房建",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:741-757",
+            "source_quote": "落实，有力推进相关问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:757-771",
+            "source_quote": "现将办理落实情况报告如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:771-782",
+            "source_quote": "一、总体办理落实情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-809",
+            "source_quote": "市政府坚持以人民为中心的发展思想，将此次整改作为提升",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2181-2211",
+            "source_quote": "救援局主责监管，一般单位由消防救援所具体负责，城中村、“三",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2447-2464",
+            "source_quote": "科研机构28家，整改隐患886项。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2977-3004",
+            "source_quote": "类指导连锁企业、优化核查程序等方面优化承诺制办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3037-3067",
+            "source_quote": "督促924名消防设施操作员完成实名认证，核查44家涉及“挂",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3881-3895",
+            "source_quote": "市安委办、消安委办共同牵头",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3926-3959",
+            "source_quote": "筑实现“4个100%”覆盖，排查并整改隐患2.45万处，开展“三",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4873-4900",
+            "source_quote": "导、消防牵头、部门协同、群防群治”的基层消防治理格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "36faefdc740e7b3958bf0790657af5f7ff266298b6291b8e5e934145912d6412",
+        "path": "验证数据集-300-md/adeadbbab-cabe-4cdf-a2bf-c7644455d1a7a_深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:317-348",
+            "source_quote": "该局针对《检查报告》提出的意见建议，牵头起草了《深圳市人民政",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:348-383",
+            "source_quote": "府关于〈检查报告〉办理落实情况的报告》（以下简称《报告》），《报告》",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:625-656",
+            "source_quote": "二、请市消防局牵头，会同市消安委各成员单位和各区政府（大鹏管",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市人民政府关于《深圳经济特区消防条例》执法检查意见建议研究处理情况的报告.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+  "source_fingerprint": "fe7331ad6c80fbdc8783ce61b4dce5c9fae0b95802f8646377fbb1c64a9f4342",
+  "package_fingerprint": "45bcce26af8f57f8e63da028fdd41b1d26fc1671ff93b5373d4da8ebf4bbe646",
+  "document": {
+    "title": "河套发展署关于征求《福田区 河套发展署 深圳先进院战略合作协议（征求意见稿）》意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "8a9efcb881c28e88fe5385f9bca08e1b288ddac3ae4acac84b3a44a78467d1ff",
+      "path": "验证数据集-300-md/abe6cab38-06b3-4db9-9a72-38756688507ba_河套发展署关于征求《福田区 河套发展署 深圳先进院战略合作协议（征求意见稿）》意/河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函.docx.md",
+      "name": "河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1185,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4a1621c404273182f7751b7e67216725317cebbb2f96928a4a7bc861331e8f6f",
+      "path": "验证数据集-300-md/abe6cab38-06b3-4db9-9a72-38756688507ba_河套发展署关于征求《福田区 河套发展署 深圳先进院战略合作协议（征求意见稿）》意/附件.福田区河套发展署中科院先进院战略合作协议.docx.md",
+      "name": "附件.福田区河套发展署中科院先进院战略合作协议.docx.md",
+      "format": "docx",
+      "size_bytes": 10737,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1100,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函.docx.md\n\n河套发展署关于征求《福田区人民政府 河套\n\n深港科技创新合作区深圳园区发展署 中国\n\n科学院深圳先进技术研究院战略合作协议\n\n（征求意见稿）》意见的函\n\n福田区人民政府：\n\n为深入贯彻落实国家科技自立自强战略及深圳市、福田区重大部署，高标准建设中国科学院河套深港协同国际创新基地，打造深港跨境协同创新标杆，我署已与中国科学院深圳先进技术研究院就三方战略合作事宜充分沟通并达成初步共识，共同研究起草了《福田区人民政府 河套深港科技创新合作区深圳园区发展署 中国科学院深圳先进技术研究院战略合作协议（征求意见稿）》。\n\n现征求贵区意见，相关意见请于2026年5月22日（星期五）下班前书面反馈至我署，无意见亦请复函确认。\n\n专此函达，盼复。\n\n附件：福田区人民政府河套深港科技创新合作区深圳园区发展署中国科学院深圳先进技术研究院战略合作协议（征求意见稿）\n\n（本页无正文）\n\n河套发展署\n\n2026年5月17日\n\n（联系人：刘涛；联系电话：15210875917）",
+    "primary_text_sha256": "d9c2d9c9f02a9a40b35f2bc657e34eece30e2b172b41773064df9ddc43dec4cd",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 9,
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-97d286997bc6ff498dba",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f81f7aab516ecce2eccb",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区投资促进局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-34c50bbd6c5a3a1f00d0",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2b1ed8a5d1cac31ba005",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8fb63726906123dc4508",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ef08dc8797cd46948360",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0798db16060af82358db",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-def7ead385186be78955",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-91b2cad198a094a6bf2c",
+      "case_id": "abe6cab38-06b3-4db9-9a72-38756688507ba",
+      "role": "co",
+      "unit": "区人才工作局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:11857e028e7ac2cce4dbd1773baea86b60d50bca85f1dceed7285517898c4ffb",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署深圳先进院战略合作协议（征求意见稿）》意见的函，转请区科工信局牵头，会同区投资促进局、区财政局、区教育局、区卫健局、区住建局、区政数局、区物业中心、区人才工作局研提意见",
+      "locator": "chars:134-242",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

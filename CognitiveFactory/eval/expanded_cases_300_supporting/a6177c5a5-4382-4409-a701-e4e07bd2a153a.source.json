@@ -1,0 +1,451 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6177c5a5-4382-4409-a701-e4e07bd2a153a",
+  "source_fingerprint": "4ebc878955ece3f98608a3d68329167ba17e221905c6badec76fc8c3246f7da0",
+  "package_fingerprint": "d0757fc994bd32a8a7989340c3191fe7e6c1b922a9a35cd661a19d99b94daed6",
+  "document": {
+    "title": "市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函",
+    "sender": "市海洋发展局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4fcbb5903a4f1e7ea2e85c71e0e31d5c12f7c51cb38850988a94a4fd1b084f07",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md",
+      "name": "市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1032,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "aa6faa914b8c41c8c92328fc663ce093556b7e279f7dbe9c586a9bc9a8786e2a",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+      "name": "附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+      "format": "docx",
+      "size_bytes": 8263,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "44504fe9067b97d65a3f5f3972d0a877539b60eee2caf3aa457df6e4179f259e",
+      "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+      "name": "附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+      "format": "docx",
+      "size_bytes": 16526,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市海洋发展局\n深海发函〔2026〕235号\n市海洋发展局关于征求《关于促进电动船舶等\n消费级海洋产业发展的工作方案（征求意见\n稿）》意见的函\n各相关单位：\n按照陶永欣常务副市长率队赴大鹏新区调研海洋经济发展\n工作要求，为捋顺各部门职责分工，加快电动船舶等消费级海洋\n产业发展，我局牵头编制了《促进电动船舶等消费级海洋产业发\n展的工作方案（征求意见稿）》（附件1），现征求贵单位意见\n建议。请予以支持为盼。\n相关意见请于5月19日（星期二）下班前反馈我局。\n此函。\n附件：1.《促进电动船舶等消费级海洋产业发展的工作方案\n（征求意见稿）》\n\n## 第 2 页\n\n2.《促进电动船舶等消费级海洋产业发展的工作方案\n（征求意见稿）》编制说明\n市海洋发展局\n2026年5月15日\n（联系人：彭佳龙，联系电话：83949432、15989895665）\n公开方式：主动公开\n—2—",
+    "primary_text_sha256": "2ab8a8d2110934103f39928ca874928adb4a1de876dd298e54b08e48d2019bc1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "aa6faa914b8c41c8c92328fc663ce093556b7e279f7dbe9c586a9bc9a8786e2a",
+        "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:601-650",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市前海管理局、大鹏新区管委会，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:738-794",
+            "source_quote": "明确管理部门分工，增量休闲船舶由海事局负责登记，海洋局负责经营备案，存量的休闲渔船和休闲旅游船舶按现行机制管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:854-909",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市前海管理局、大鹏新区管委会，完成时限：2027年6月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1032-1082",
+            "source_quote": "（责任单位：市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1229-1293",
+            "source_quote": "（责任单位：市交通运输局、市海洋发展局、南山区政府、盐田区政府、福田区政府、大鹏新区管委会、市前海管理局，完成时限：持续推进）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1389-1459",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1674-1749",
+            "source_quote": "（责任单位：市安委办、深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1854-1881",
+            "source_quote": "（责任单位：深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2036-2071",
+            "source_quote": "（责任单位：市委金融办、深圳金融监管局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2279-2336",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、深圳边检总站、市公安局、市政务服务数据管理局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2490-2550",
+            "source_quote": "（责任单位：大鹏新区管委会、市前海管理局、市海洋发展局、市文化广电旅游体育局、深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "44504fe9067b97d65a3f5f3972d0a877539b60eee2caf3aa457df6e4179f259e",
+        "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:167-339",
+            "source_quote": "2026年3月11日，陶永欣常务副市长率队赴大鹏新区调研海洋经济发展工作，要求市海洋发展局会同市交通运输局、前海管理局、大鹏新区管委会、深圳海事局等单位，加强统筹协调，以深圳综合改革试点为抓手，充分利用特区立法权优势，系统梳理并优化完善我市海洋经济相关政策，破除政策堵点，体制障碍，捋顺职责分工，推进机制，促进电动船舶等消费级海洋产业加快发展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:339-440",
+            "source_quote": "2026年4月15日，陶永欣常务副市长听取市海洋发展局、大鹏新区管委会主要负责人汇报促进电动船舶等消费级海洋产业加快发展情况，提出市海洋发展局牵头进一步明确部门职责、系统梳理相关政策、理清产业发展路径。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:977-1017",
+            "source_quote": "会上，市领导指示我局牵头进一步明确部门职责、系统梳理相关政策、理清产业发展路径。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1754-1803",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市前海管理局、大鹏新区管委会，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2119-2169",
+            "source_quote": "路径三：制定地方标准及管理办法，明确海事部门按照地方标准进行检验、登记，行业部门负责备案及经营管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2258-2314",
+            "source_quote": "明确管理部门分工，增量休闲船舶由海事局负责登记，海洋局负责经营备案，存量的休闲渔船和休闲旅游船舶按现行机制管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2374-2429",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市前海管理局、大鹏新区管委会，完成时限：2027年6月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2430-2546",
+            "source_quote": "【基本情况】一是2014年印发的《深圳市海上休闲船舶运营安全管理办法》明确由渔业部门与渔政部门、交通部门与海事部门分别负责休闲渔船、休闲旅游船舶的管理，但现行办法管理范围有限，未考虑新兴休闲船舶的应用需求，难以支撑增量休闲船舶落地。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2546-2582",
+            "source_quote": "海事局正在牵头修订管理办法，目前已列入2026年立法计划预备类规章项目。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2582-2648",
+            "source_quote": "二是厦门等地已率先探索，厦门5米以下小型船舶直接向文旅部门备案，并办理经营许可，允许在指定的活动水域（如五缘湾等内湾）开展经营活动。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2772-2822",
+            "source_quote": "（责任单位：市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3056-3120",
+            "source_quote": "（责任单位：市交通运输局、市海洋发展局、南山区政府、盐田区政府、福田区政府、大鹏新区管委会、市前海管理局，完成时限：持续推进）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3347-3417",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3610-3650",
+            "source_quote": "三是《深圳市海上休闲船舶运营安全管理办法》提出由海事局牵头划定海上休闲活动水域。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3866-3941",
+            "source_quote": "（责任单位：市安委办、深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3942-4039",
+            "source_quote": "【基本情况】一是2024年印发《深圳市全面加强涉海安全管理工作方案》，明确由市委编办、市安委办指导，深圳海事局会同市海洋发展局，在市安全管理委员会的统一领导下，优化设立深圳市水上安全管理委员会。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4039-4100",
+            "source_quote": "市水安委会负责组织协调和指导全市水上安全管理工作，具体运作和日常事务管理由市水安委会办公室统筹负责，办公室设在深圳海事局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4375-4402",
+            "source_quote": "（责任单位：深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4698-4733",
+            "source_quote": "（责任单位：市委金融办、深圳金融监管局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5072-5129",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、深圳边检总站、市公安局、市政务服务数据管理局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5429-5489",
+            "source_quote": "（责任单位：大鹏新区管委会、市前海管理局、市海洋发展局、市文化广电旅游体育局、深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 32,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "aa6faa914b8c41c8c92328fc663ce093556b7e279f7dbe9c586a9bc9a8786e2a",
+        "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件1：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》2026515.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:601-650",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市前海管理局、大鹏新区管委会，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:738-794",
+            "source_quote": "明确管理部门分工，增量休闲船舶由海事局负责登记，海洋局负责经营备案，存量的休闲渔船和休闲旅游船舶按现行机制管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:854-909",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市前海管理局、大鹏新区管委会，完成时限：2027年6月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1032-1082",
+            "source_quote": "（责任单位：市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1229-1293",
+            "source_quote": "（责任单位：市交通运输局、市海洋发展局、南山区政府、盐田区政府、福田区政府、大鹏新区管委会、市前海管理局，完成时限：持续推进）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1389-1459",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1674-1749",
+            "source_quote": "（责任单位：市安委办、深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1854-1881",
+            "source_quote": "（责任单位：深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2036-2071",
+            "source_quote": "（责任单位：市委金融办、深圳金融监管局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2279-2336",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、深圳边检总站、市公安局、市政务服务数据管理局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2490-2550",
+            "source_quote": "（责任单位：大鹏新区管委会、市前海管理局、市海洋发展局、市文化广电旅游体育局、深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "44504fe9067b97d65a3f5f3972d0a877539b60eee2caf3aa457df6e4179f259e",
+        "path": "验证数据集-300-md/a6177c5a5-4382-4409-a701-e4e07bd2a153a_市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿/附件2：《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》_编制说明20260515.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:167-339",
+            "source_quote": "2026年3月11日，陶永欣常务副市长率队赴大鹏新区调研海洋经济发展工作，要求市海洋发展局会同市交通运输局、前海管理局、大鹏新区管委会、深圳海事局等单位，加强统筹协调，以深圳综合改革试点为抓手，充分利用特区立法权优势，系统梳理并优化完善我市海洋经济相关政策，破除政策堵点，体制障碍，捋顺职责分工，推进机制，促进电动船舶等消费级海洋产业加快发展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:339-440",
+            "source_quote": "2026年4月15日，陶永欣常务副市长听取市海洋发展局、大鹏新区管委会主要负责人汇报促进电动船舶等消费级海洋产业加快发展情况，提出市海洋发展局牵头进一步明确部门职责、系统梳理相关政策、理清产业发展路径。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:977-1017",
+            "source_quote": "会上，市领导指示我局牵头进一步明确部门职责、系统梳理相关政策、理清产业发展路径。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1754-1803",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市前海管理局、大鹏新区管委会，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2119-2169",
+            "source_quote": "路径三：制定地方标准及管理办法，明确海事部门按照地方标准进行检验、登记，行业部门负责备案及经营管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2258-2314",
+            "source_quote": "明确管理部门分工，增量休闲船舶由海事局负责登记，海洋局负责经营备案，存量的休闲渔船和休闲旅游船舶按现行机制管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2374-2429",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市前海管理局、大鹏新区管委会，完成时限：2027年6月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2430-2546",
+            "source_quote": "【基本情况】一是2014年印发的《深圳市海上休闲船舶运营安全管理办法》明确由渔业部门与渔政部门、交通部门与海事部门分别负责休闲渔船、休闲旅游船舶的管理，但现行办法管理范围有限，未考虑新兴休闲船舶的应用需求，难以支撑增量休闲船舶落地。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2546-2582",
+            "source_quote": "海事局正在牵头修订管理办法，目前已列入2026年立法计划预备类规章项目。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2582-2648",
+            "source_quote": "二是厦门等地已率先探索，厦门5米以下小型船舶直接向文旅部门备案，并办理经营许可，允许在指定的活动水域（如五缘湾等内湾）开展经营活动。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2772-2822",
+            "source_quote": "（责任单位：市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3056-3120",
+            "source_quote": "（责任单位：市交通运输局、市海洋发展局、南山区政府、盐田区政府、福田区政府、大鹏新区管委会、市前海管理局，完成时限：持续推进）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3347-3417",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3610-3650",
+            "source_quote": "三是《深圳市海上休闲船舶运营安全管理办法》提出由海事局牵头划定海上休闲活动水域。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3866-3941",
+            "source_quote": "（责任单位：市安委办、深圳海事局、市海洋发展局、市交通运输局、市文化广电旅游体育局、各区政府/新区管委会、市前海管理局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3942-4039",
+            "source_quote": "【基本情况】一是2024年印发《深圳市全面加强涉海安全管理工作方案》，明确由市委编办、市安委办指导，深圳海事局会同市海洋发展局，在市安全管理委员会的统一领导下，优化设立深圳市水上安全管理委员会。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4039-4100",
+            "source_quote": "市水安委会负责组织协调和指导全市水上安全管理工作，具体运作和日常事务管理由市水安委会办公室统筹负责，办公室设在深圳海事局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4375-4402",
+            "source_quote": "（责任单位：深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4698-4733",
+            "source_quote": "（责任单位：市委金融办、深圳金融监管局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5072-5129",
+            "source_quote": "（责任单位：深圳海事局、市海洋发展局、深圳边检总站、市公安局、市政务服务数据管理局，完成时限：2027年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5429-5489",
+            "source_quote": "（责任单位：大鹏新区管委会、市前海管理局、市海洋发展局、市文化广电旅游体育局、深圳海事局，完成时限：2026年12月）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市海洋发展局关于征求《关于促进电动船舶等消费级海洋产业发展的工作方案（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

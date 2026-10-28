@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="title desc">
+  <title id="title">鹈鹕骑自行车</title>
+  <desc id="desc">一只戴着蓝色小帽的白色鹈鹕，骑着珊瑚红自行车，在阳光下快乐前行。</desc>
+  <rect width="1000" height="800" rx="48" fill="#fff8e8"/>
+  <circle cx="807" cy="153" r="62" fill="#ffd778"/>
+  <g fill="none" stroke="#e7d9bb" stroke-width="7" stroke-linecap="round">
+    <path d="M131 227h95m-130 38h69m571 84h100"/>
+  </g>
+  <ellipse cx="500" cy="693" rx="349" ry="22" fill="#e8dfc9"/>
+  <!-- Bicycle wheels and spokes -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#fffdf5" stroke="#293b46" stroke-width="13">
+      <circle cx="277" cy="568" r="119"/><circle cx="732" cy="568" r="119"/>
+    </g>
+    <g fill="none" stroke="#a9bec0" stroke-width="3">
+      <circle cx="277" cy="568" r="101"/><circle cx="732" cy="568" r="101"/>
+      <path d="M277 467v202m-101-101h202m-173-72 144 144m-144 0 144-144M732 467v202m-101-101h202m-173-72 144 144m-144 0 144-144"/>
+    </g>
+    <g fill="none" stroke="#e76e59" stroke-width="15">
+      <path d="m277 568 112-181 103 181H277l164-145h226L492 568m175-145 65 145m-343-181 52 36"/>
+    </g>
+    <path d="m667 423-26-81 57-28" fill="none" stroke="#293b46" stroke-width="12"/>
+    <path d="m698 314 28-5" fill="none" stroke="#396d78" stroke-width="15"/>
+    <path d="m389 387-10-38" stroke="#293b46" stroke-width="10"/>
+    <path d="M346 348h77" stroke="#293b46" stroke-width="20"/>
+    <circle cx="492" cy="568" r="24" fill="#fff8e8" stroke="#293b46" stroke-width="8"/>
+    <path d="m492 568 40 30m-12 4h36" stroke="#293b46" stroke-width="8"/>
+    <circle cx="277" cy="568" r="10" fill="#293b46"/><circle cx="732" cy="568" r="10" fill="#293b46"/>
+    <!-- Feet and bent legs -->
+    <path d="m450 365 45 68-36 65" fill="none" stroke="#e4a448" stroke-width="18"/>
+    <path d="m456 489-29 22 56 4-9-21" fill="#f4b952" stroke="#293b46" stroke-width="5"/>
+    <path d="m477 370 69 96-13 118" fill="none" stroke="#f4b952" stroke-width="20"/>
+    <path d="m534 576-15 23 60 1-28-26" fill="#ffc761" stroke="#293b46" stroke-width="5"/>
+    <!-- Tail and body -->
+    <path d="m366 306-65-33 28 65-36-1 73 43" fill="#e6eff0" stroke="#293b46" stroke-width="6"/>
+    <path d="M359 286c34-52 116-64 164-19 29 28 27 79-5 104-31 28-99 34-143 2-29-21-39-53-16-87Z" fill="#fffefd" stroke="#293b46" stroke-width="6"/>
+    <!-- Curving neck -->
+    <path d="M475 292c-17-50-17-82 8-119 15-22 43-28 63-10 17 16 15 40-1 60-18 25-7 50 7 74" fill="#fffefd" stroke="#293b46" stroke-width="6"/>
+    <!-- Far wing reaching the handlebar -->
+    <path d="M491 293c50 4 102 24 147 47l61-27" fill="none" stroke="#293b46" stroke-width="24"/>
+    <path d="M491 293c50 4 102 24 147 47l61-27" fill="none" stroke="#e2ebed" stroke-width="15"/>
+    <!-- Near wing -->
+    <path d="M378 294c33-20 79-14 108 18-23 45-61 55-98 22" fill="#e6eff0" stroke="#293b46" stroke-width="6"/>
+    <path d="m400 312 43 20m-52-3 30 13" fill="none" stroke="#b7ced2" stroke-width="5"/>
+    <!-- Head -->
+    <path d="M477 181c-10-32 2-67 34-78 34-11 68 6 76 37 6 28-7 56-38 64-30 7-57-2-72-23Z" fill="#fffefd" stroke="#293b46" stroke-width="6"/>
+    <!-- Pelican's characteristic enormous bill and pouch -->
+    <path d="M567 157 799 178c-26 14-61 28-94 37-55 16-100 20-126-10-11-13-14-30-12-48Z" fill="#ffc963" stroke="#293b46" stroke-width="6"/>
+    <path d="m573 158 226 20-222 8" fill="#f3ab48" stroke="#293b46" stroke-width="5"/>
+    <path d="M589 197c26 21 69 13 102 4" fill="none" stroke="#ffe3a0" stroke-width="8"/>
+    <circle cx="548" cy="142" r="7" fill="#293b46"/>
+    <circle cx="550" cy="140" r="2" fill="white"/>
+    <path d="M535 123c7-4 14-3 20 0" fill="none" stroke="#293b46" stroke-width="4"/>
+    <ellipse cx="538" cy="170" rx="12" ry="7" fill="#f4b0a1"/>
+    <!-- Small jaunty cap -->
+    <path d="M483 113c-4-29 16-50 43-46 22 3 36 22 32 40" fill="#4c8d9f" stroke="#293b46" stroke-width="6"/>
+    <path d="M475 112c27-10 58-11 93-4" fill="none" stroke="#293b46" stroke-width="8"/>
+    <path d="m525 67 1-8" stroke="#293b46" stroke-width="6"/>
+    <!-- Fluttering scarf -->
+    <path d="m486 222 54 8-5 22-57-11Z" fill="#e76e59" stroke="#293b46" stroke-width="5"/>
+    <path d="M488 235c-40 8-71-7-101-24l9 26-23 9c39 24 79 28 116 3" fill="#e76e59" stroke="#293b46" stroke-width="5"/>
+    <path d="M173 377h66m-88 25h45" fill="none" stroke="#b8cdd0" stroke-width="7"/>
+    <path d="m823 662 9-27 10 27m-667 3-9-21-9 21" fill="none" stroke="#91aa85" stroke-width="6"/>
+  </g>
+</svg>

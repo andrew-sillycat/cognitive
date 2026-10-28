@@ -1,0 +1,198 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+  "source_fingerprint": "0a5002e973ce28e41d91fa5ded51dc072dae87532e5f3de2d5f6d189b1b83a3b",
+  "package_fingerprint": "685ed898e96f84f178d9602cf399304570ade3739d880b6122ca877b3cabfc8e",
+  "document": {
+    "title": "深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函",
+    "sender": "深圳市人力资源和社会保障局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "3eb2d156d5b1fc2bf5fa0d731afce3c4a7bd14efddf2c89604fe8841898eb704",
+      "path": "验证数据集-300-md/a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa_深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创/深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表.docx.md",
+      "name": "深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表.docx.md",
+      "format": "docx",
+      "size_bytes": 1603,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6d99dffae60e3e4f80bacf82dce06c45b967b43d22ab2f8a0e40c9f177c576e3",
+      "path": "验证数据集-300-md/a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa_深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创/附件1：2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表（征求意见表）.doc.md",
+      "name": "附件1：2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表（征求意见表）.doc.md",
+      "format": "doc",
+      "size_bytes": 21735,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "5bf8ab6067a354b19cf938e3291d3e6f3cc2218d58d6f5e7cdd32db78ad5b754",
+      "path": "验证数据集-300-md/a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa_深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创/附件2：关于印发《2026年广东省高校毕业生就业创业十大行动方案》的通知.pdf.md",
+      "name": "附件2：关于印发《2026年广东省高校毕业生就业创业十大行动方案》的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 21974,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1191,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表.docx.md\n\n深就劳办函〔2026〕9号\n\n深圳市人力资源和社会保障局关于征求\n\n《2026年“风华圳茂”深圳市高校毕业生\n\n就业创业十大行动方案分工表》\n\n意见的函\n\n各区人民政府（大鹏新区、深汕特别合作区管委会），各有关单位：\n\n2026年3月30日，省就业促进和劳动保护工作领导小组印发了《2026年广东省高校毕业生就业创业十大行动方案》（粤就劳发〔2026〕1号，以下简称《方案》）。我局结合深圳实际，经商对口职能部门，对部分工作举措表述进行了调整，对部分指标进行了量化。为进一步明确责任分工，贯彻落实好高校毕业生就业创业工作，我局根据《方案》相关职责分工，起草了《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》（附件1，以下简称《分工表》）。现征求贵单位意见，并请填写第一季度工作完成情况，于2026年5月13日（星期三）下班前书面反馈我局（同时请\n\n将可编辑的电子版通过粤政易发送至联系人）。《分工表》拟报市政府同意后，以市就业促进和劳动保护联席会议名义印发实施。\n\n专此致函。\n\n附件：1.2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表（征求意见稿）\n\n2.关于印发《2026年广东省高校毕业生就业创业十大行动方案》的通知（粤就劳发〔2026〕1号）\n\n深圳市人力资源和社会保障局\n\n2026年5月6日\n\n（联系人：丁颖，电话：88121612、13823398028）",
+    "primary_text_sha256": "d4994ffea8ba8a1ebef7bca9487bacb95b60b64b8ca1f6ca5a333b761b8d1ffe",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 7,
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-fdb4bc5367ee84be2288",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "lead",
+      "unit": "区人力资源局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7f349ca862f517abd944",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区委组织部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b385d4255e9004e09857",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区台港澳局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-169f64b6ceafd98c3928",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2bc41373247cae9451ff",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a5c3691f217aedef381a",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-919d85ba949b9bbccf92",
+      "case_id": "a7a7f780e-55e0-474d-ab59-f45e38bb1c7aa",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:efdac0540356dd1f89807b058fffdc302ada384f952bb8caaa25b60686d2b26b",
+      "quote": "转办意见：接市人力资源和社会保障局关于征求《2026年“风华圳茂”深圳市高校毕业生就业创业十大行动方案分工表》意见的函，转请区人力资源局牵头，会同区委组织部、区台港澳局、区科工信局、区国资局、区教育局、区卫健局研提意见，并请填写第一季度工作完成情况",
+      "locator": "chars:154-278",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

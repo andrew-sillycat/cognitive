@@ -1,0 +1,349 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a68eaacb1-ca5f-43e6-9fe5-fda5a7d50e6da",
+  "source_fingerprint": "921a5d811c4b68392e28a6df7e83d951e6f1d2eec24f10bcec29c9d791651702",
+  "package_fingerprint": "11e90d8e1a2b3ca43bdeae17f752bfaee8761cb66c52a4f198d5d4686381a2df",
+  "document": {
+    "title": "市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函",
+    "sender": "市口岸办",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "66d6ba168dc815ad5baa91e2fca243ae6f09604f5488cae9cb9c38fbb42c4942",
+      "path": "验证数据集-300-md/a68eaacb1-ca5f-43e6-9fe5-fda5a7d50e6da_市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿/2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）.docx.md",
+      "name": "2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 17738,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "2c03b1a730e86710762b1a92d16a714a7d8a6dc26f4112f955135e7e13c07812",
+      "path": "验证数据集-300-md/a68eaacb1-ca5f-43e6-9fe5-fda5a7d50e6da_市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿/市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函.docx.md",
+      "name": "市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1114,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函.docx.md\n\n市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》\n\n意见的函\n\n各有关单位：\n\n为深入学习贯彻习近平总书记关于安全生产的重要论述和重要指示批示精神，认真贯彻落实省委、省政府工作部署和市委、市政府工作安排，根据《深圳市安全生产治本攻坚三年行动2026年重点任务清单》《深圳市“除患护安2026”城市安全风险隐患排查整治专项行动方案》部署要求，市口岸办结合口岸实际，研究制定了《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》，现征求各相关单位意见。\n\n有关意见请于5月26日下班前书面反馈至市口岸办（电子版可先行发至联系人粤政易：占林贵），逾期未反馈视为无意见。\n\n此函。\n\n附件：2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）\n\n（此页无正文）\n\n市口岸办\n\n2026年5月20日\n\n（联系人：占林贵、李书杰，联系方式：83399985、13410520020）",
+    "primary_text_sha256": "2f2b39642dc39f081da4126aa133169a5f4246101bcd10cc76cdf29b5293734b",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "66d6ba168dc815ad5baa91e2fca243ae6f09604f5488cae9cb9c38fbb42c4942",
+        "path": "验证数据集-300-md/a68eaacb1-ca5f-43e6-9fe5-fda5a7d50e6da_市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿/2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:654-730",
+            "source_quote": "3.立查立改，闭环管理：对排查发现的隐患即查即改、限期整改，建立排查、登记、整改、销号、复查全流程闭环机制，坚决杜绝隐患拖延整改、整改不到位、反弹回潮。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:732-811",
+            "source_quote": "4.协同联动，齐抓共管：强化口岸办、海关、边检、应急、公安、交通、口岸所在区及各运营企业协同配合，建立信息共享、联合检查、应急联动机制，形成安全治理强大合力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:813-877",
+            "source_quote": "5.防治结合，长效长治：既抓好当下隐患整治，又健全长效管控机制，注重标本兼治，推动口岸安全生产从“被动整改”向“主动防控”转变。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:888-935",
+            "source_quote": "1.通过全年专项行动，实现深圳口岸隐患排查全覆盖、重大隐患动态清零、一般隐患100%闭环整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1073-1154",
+            "source_quote": "成立2026年深圳口岸安全生产“扫雷除患”工作领导小组，统筹推进专项行动各项工作，对接市安委会各类专项行动专班，协调解决跨单位、跨领域重大隐患整改及工作推进难题。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1174-1236",
+            "source_quote": "副组长：市口岸办分管安全生产工作副主任，深圳海关、深圳边检总站、市交通运输局、市公安局、福田区、罗湖区、南山区分管负责同志",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1237-1314",
+            "source_quote": "成  员：市口岸办、深圳海关、深圳边检总站、市交通运输局、市公安局、福田区、罗湖区、南山区具体负责同志，特发口岸公司、深业运营、口岸商管公司主要负责同志",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1315-1400",
+            "source_quote": "领导小组下设办公室，办公室设在市口岸办口岸一处，办公室主任由市口岸办口岸一处处长担任，负责专项工作的日常调度、组织协调、督导检查、信息汇总、台账管理及工作总结上报等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1400-1458",
+            "source_quote": "各成员单位需明确1名专职联络员，于2026年5月20日前报送至领导小组办公室，负责日常工作对接、信息报送及任务传达。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1831-1902",
+            "source_quote": "3.严格动火作业审批管理，所有动火作业必须办理审批手续，作业现场配备专职监护人员和消防器材，作业完毕全面清理现场火种，杜绝无证动火、违规作业。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2303-2390",
+            "source_quote": "1.对口岸垂直电梯、自动扶梯、X光查验机、起重机械、升降平台、叉车等特种设备开展全面排查，核查设备注册登记、定期检验、日常维保记录，杜绝超期未检、带病运行、操作人员无证上岗。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2727-2796",
+            "source_quote": "1.严查口岸内改扩建、维修、装修等施工项目，核查施工单位资质、施工方案、安全防护措施，严禁无申报施工、无资质施工、超范围施工、无方案施工。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3732-3807",
+            "source_quote": "2.针对主要负责人、分管安全负责人、安全生产管理人员、特种作业人员、危险作业人员等重点人员，精准开展安全生产教育培训，切实提升隐患排查治理能力和水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4140-4227",
+            "source_quote": "1.各单位开展拉网式、地毯式全面排查，按照“谁排查、谁签字、谁负责”原则，逐区域、逐设施、逐岗位登记隐患，建立《深圳口岸安全生产“扫雷除患”隐患排查整改台账》，落实闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4245-4289",
+            "source_quote": "重大隐患立即暂停相关区域作业，挂牌督办，24小时内上报领导小组办公室，制定专项整改方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4291-4340",
+            "source_quote": "3.各单位每月25日前将隐患台账及工作进展报送至领导小组办公室，办公室定期梳理汇总，通报排查情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4371-4423",
+            "source_quote": "1.聚焦重大隐患、反复性隐患、整改难度大的隐患，各单位组织开展集中攻坚，破解整改难题，确保隐患按期清零。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4425-4480",
+            "source_quote": "2.采取“四不两直”、明察暗访、交叉检查等方式开展专项督导，限期督办整改，对整改不力、敷衍塞责的单位通报批评。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4562-4607",
+            "source_quote": "1.各单位开展隐患整改“回头看”，复查已整改隐患，跟踪未完成整改的隐患，确保全部闭环销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4706-4774",
+            "source_quote": "按照安全生产“三管三必须”原则，各单位是工作区域和职责领域内的安全责任主体，主要负责人为安全生产第一责任人，亲自部署、亲自督办专项工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4774-4811",
+            "source_quote": "分管负责人牵头落实，将任务分解到岗位、责任落实到人，确保各项部署落地见效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4824-4856",
+            "source_quote": "建立领导小组会商机制，定期通报工作进展，协调解决跨单位整改难题；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4856-4888",
+            "source_quote": "各单位密切配合、信息共享，联合开展检查、演练，形成齐抓共管格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4901-4946",
+            "source_quote": "各口岸驻场单位及运营企业足额保障安全生产经费，用于设施维修、隐患整改、应急物资、安全培训；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "66d6ba168dc815ad5baa91e2fca243ae6f09604f5488cae9cb9c38fbb42c4942",
+        "path": "验证数据集-300-md/a68eaacb1-ca5f-43e6-9fe5-fda5a7d50e6da_市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿/2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:654-730",
+            "source_quote": "3.立查立改，闭环管理：对排查发现的隐患即查即改、限期整改，建立排查、登记、整改、销号、复查全流程闭环机制，坚决杜绝隐患拖延整改、整改不到位、反弹回潮。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:732-811",
+            "source_quote": "4.协同联动，齐抓共管：强化口岸办、海关、边检、应急、公安、交通、口岸所在区及各运营企业协同配合，建立信息共享、联合检查、应急联动机制，形成安全治理强大合力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:813-877",
+            "source_quote": "5.防治结合，长效长治：既抓好当下隐患整治，又健全长效管控机制，注重标本兼治，推动口岸安全生产从“被动整改”向“主动防控”转变。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:888-935",
+            "source_quote": "1.通过全年专项行动，实现深圳口岸隐患排查全覆盖、重大隐患动态清零、一般隐患100%闭环整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1073-1154",
+            "source_quote": "成立2026年深圳口岸安全生产“扫雷除患”工作领导小组，统筹推进专项行动各项工作，对接市安委会各类专项行动专班，协调解决跨单位、跨领域重大隐患整改及工作推进难题。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1174-1236",
+            "source_quote": "副组长：市口岸办分管安全生产工作副主任，深圳海关、深圳边检总站、市交通运输局、市公安局、福田区、罗湖区、南山区分管负责同志",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1237-1314",
+            "source_quote": "成  员：市口岸办、深圳海关、深圳边检总站、市交通运输局、市公安局、福田区、罗湖区、南山区具体负责同志，特发口岸公司、深业运营、口岸商管公司主要负责同志",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1315-1400",
+            "source_quote": "领导小组下设办公室，办公室设在市口岸办口岸一处，办公室主任由市口岸办口岸一处处长担任，负责专项工作的日常调度、组织协调、督导检查、信息汇总、台账管理及工作总结上报等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1400-1458",
+            "source_quote": "各成员单位需明确1名专职联络员，于2026年5月20日前报送至领导小组办公室，负责日常工作对接、信息报送及任务传达。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1831-1902",
+            "source_quote": "3.严格动火作业审批管理，所有动火作业必须办理审批手续，作业现场配备专职监护人员和消防器材，作业完毕全面清理现场火种，杜绝无证动火、违规作业。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2303-2390",
+            "source_quote": "1.对口岸垂直电梯、自动扶梯、X光查验机、起重机械、升降平台、叉车等特种设备开展全面排查，核查设备注册登记、定期检验、日常维保记录，杜绝超期未检、带病运行、操作人员无证上岗。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2727-2796",
+            "source_quote": "1.严查口岸内改扩建、维修、装修等施工项目，核查施工单位资质、施工方案、安全防护措施，严禁无申报施工、无资质施工、超范围施工、无方案施工。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3732-3807",
+            "source_quote": "2.针对主要负责人、分管安全负责人、安全生产管理人员、特种作业人员、危险作业人员等重点人员，精准开展安全生产教育培训，切实提升隐患排查治理能力和水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4140-4227",
+            "source_quote": "1.各单位开展拉网式、地毯式全面排查，按照“谁排查、谁签字、谁负责”原则，逐区域、逐设施、逐岗位登记隐患，建立《深圳口岸安全生产“扫雷除患”隐患排查整改台账》，落实闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4245-4289",
+            "source_quote": "重大隐患立即暂停相关区域作业，挂牌督办，24小时内上报领导小组办公室，制定专项整改方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4291-4340",
+            "source_quote": "3.各单位每月25日前将隐患台账及工作进展报送至领导小组办公室，办公室定期梳理汇总，通报排查情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4371-4423",
+            "source_quote": "1.聚焦重大隐患、反复性隐患、整改难度大的隐患，各单位组织开展集中攻坚，破解整改难题，确保隐患按期清零。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4425-4480",
+            "source_quote": "2.采取“四不两直”、明察暗访、交叉检查等方式开展专项督导，限期督办整改，对整改不力、敷衍塞责的单位通报批评。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4562-4607",
+            "source_quote": "1.各单位开展隐患整改“回头看”，复查已整改隐患，跟踪未完成整改的隐患，确保全部闭环销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4706-4774",
+            "source_quote": "按照安全生产“三管三必须”原则，各单位是工作区域和职责领域内的安全责任主体，主要负责人为安全生产第一责任人，亲自部署、亲自督办专项工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4774-4811",
+            "source_quote": "分管负责人牵头落实，将任务分解到岗位、责任落实到人，确保各项部署落地见效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4824-4856",
+            "source_quote": "建立领导小组会商机制，定期通报工作进展，协调解决跨单位整改难题；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4856-4888",
+            "source_quote": "各单位密切配合、信息共享，联合开展检查、演练，形成齐抓共管格局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4901-4946",
+            "source_quote": "各口岸驻场单位及运营企业足额保障安全生产经费，用于设施维修、隐患整改、应急物资、安全培训；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市口岸办关于征求《2026年深圳口岸安全生产“扫雷除患”专项工作方案（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

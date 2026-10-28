@@ -1,0 +1,1337 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "98badd2b3d93e08bb831790c2439c6b9abbf85b4ba09d8c4b3db189b5d0e5bab",
+    "extraction_context_fingerprint": "9a2577dd39e2fb7d29b46dedf76e8d5bedccddfc2ba8ea567038f2910236b13e",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7a3af3b5451e12282b8becc52551b138a61670dc42782352bef47e7feb020066",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "f006fcf1d0e78480ca01cfdbdefff8615e4ee2a5024f7ba86ca54ce77a3cc496"
+  },
+  "packet_digest": "95e2070f0c4fcfaa02f0bf0249033779a622f29d91c0325ea60d36ce21122176",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+        "intent": [
+          {
+            "text": "整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "对照反馈意见，抓好问题隐患跟踪整改",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "反馈意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "问题隐患跟踪整改",
+            "target": "问题隐患",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+        "intent": [
+          {
+            "text": "整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "严格落实闭环管理",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "闭环管理",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "纵深推进安全生产治本攻坚三年行动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全生产治本攻坚三年行动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "持续开展隐患排查治理",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "隐患排查治理",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "落实落细各项针对性安全防范措施",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "各项针对性安全防范措施",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整\n改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产\n治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对\n性安全防范措施，全面提升我省安全生产整体水平。请各地区、\n各企业在本通知印发后1个月内将整改情况书面报送省安委办。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "将整改情况书面报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "整改情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "整改情况书面材料",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:295-323",
+            "quote": "各企业在本通知印发后1个月内将整改情况书面报送省安委办。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-23",
+        "quote": "广东省安全生产委员会办公室",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:24-37",
+        "quote": "粤安办函〔2026〕85号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:38-55",
+        "quote": "广东省安全生产委员会办公室关于印发",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:56-74",
+        "quote": "《广东省2025年度安全生产考核巡查",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:75-86",
+        "quote": "情况的反馈意见》的通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:87-115",
+        "quote": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省属有关",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:120-148",
+        "quote": "按照2025年度省安全生产考核巡查有关工作安排，现将《关",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:149-178",
+        "quote": "于广东省2025年度安全生产考核巡查情况的反馈意见》印发你",
+        "source_ref": "seg-009"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "对照反馈意见，抓好问题隐患跟踪整改",
+          "concept_id": "action:E18"
+        },
+        "object": {
+          "text": "反馈意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "问题隐患跟踪整改",
+          "target": "问题隐患",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "严格落实闭环管理",
+          "concept_id": "action:E18"
+        },
+        "object": {
+          "text": "闭环管理",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "纵深推进安全生产治本攻坚三年行动",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "安全生产治本攻坚三年行动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "持续开展隐患排查治理",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "隐患排查治理",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "落实落细各项针对性安全防范措施",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "各项针对性安全防范措施",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:295-323",
+            "quote": "各企业在本通知印发后1个月内将整改情况书面报送省安委办。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "将整改情况书面报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "整改情况",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "整改情况书面材料",
+          "artifact_type": "报告"
+        },
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:179-207",
+            "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:208-236",
+            "quote": "改，严格落实闭环管理。同时，要举一反三，纵深推进安全生产",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:237-265",
+            "quote": "治本攻坚三年行动，持续开展隐患排查治理，落实落细各项针对",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:266-294",
+            "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各企业",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:179-207",
+                "quote": "们。各地区、各企业要认真对照反馈意见，抓好问题隐患跟踪整",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:266-294",
+                "quote": "性安全防范措施，全面提升我省安全生产整体水平。请各地区、",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:9e84e030f90f28f1:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:872cda7d07280c73:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:13e06a5b36aa27f9:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:141e5c8adc92b014:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:35c81cc1a50cc144:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "整改情况书面材料|报告",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 6,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 6,
+        "work_item_count": 6,
+        "responsibility_matter_count": 6,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "consultation_review",
+    "document_processing_mode": "consultation_review",
+    "document_scene_hints": {
+      "document_scene": "consultation_review",
+      "processing_mode": "consultation_review",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、职责分工、未来实施任务和背景材料只作为审阅依据，不生成本次办理WorkItem。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "反馈意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:consultation_review"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

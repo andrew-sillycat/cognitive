@@ -1,0 +1,1193 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+  "source_fingerprint": "7e8fdfd6056f06522acb85b3d0f7ec7dec2cb0752ba3787ed5b9a8f387d54e81",
+  "package_fingerprint": "07c88232ff48dac4bd9f4fe37df8358bc7dbfd97d46b76c0a358a1cd3e2884d0",
+  "document": {
+    "title": "关于研究电动自行车治理工作的交办事项",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "2dbdbea46900c21ce1c986881b9255579da29d7bd2a07680f9855f8dba15b90c",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "96ce2c8339c300a4b8a34da85ce15c5f54d53c1087a446d16df87309896b4c01",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/关于研究电动自行车治理工作的交办事项.docx",
+      "name": "关于研究电动自行车治理工作的交办事项.docx",
+      "format": "docx",
+      "size_bytes": 22842,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c60bbb80cef6d6b2fdff26fb5ae93b668bfd6a1d60a4775c0f8a3c4ffd71d666",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/关于研究电动自行车治理工作的交办事项.ofd",
+      "name": "关于研究电动自行车治理工作的交办事项.ofd",
+      "format": "ofd",
+      "size_bytes": 98281,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "8d766f14873a025f8ebd6bffda5b8c6363fb18ca831c4cf1065d54dc6d3a5f7b",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 140816,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "ce1cc21b86c9b21a4da862be51eeb8f3cdce02cc476070d62d04cade04efbd53",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 50117,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b0e206bd30124ad4da985bf80bb5678dcf9f71a605d4f799149eba8c849f26b0",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 72589,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "4374e86e6e184c772747e2ba781e78a5576b4efcdd60a371615d884ae293534a",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/附件1：电动自行车治理有关工作情况汇报.pdf",
+      "name": "附件1：电动自行车治理有关工作情况汇报.pdf",
+      "format": "pdf",
+      "size_bytes": 8293405,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "68516006a01d1563ee4791d6c69bc8534ebf7e2ec6b4bfb899bf8e95bf356f7e",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/附件2：参会人员名单模板.pdf",
+      "name": "附件2：参会人员名单模板.pdf",
+      "format": "pdf",
+      "size_bytes": 82359,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/拟文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 80439,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b0e206bd30124ad4da985bf80bb5678dcf9f71a605d4f799149eba8c849f26b0",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/拟文/转办处理表.ofd",
+      "name": "转办处理表.ofd",
+      "format": "ofd",
+      "size_bytes": 72589,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "91c23d1a425b61bb11519edccbdf06f37770c775271b5f9c775ba3a744e4e0cd",
+      "path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4190,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "source-authority-cover:b0e206bd30124ad4da985bf80bb5678dcf9f71a605d4f799149eba8c849f26b0",
+      "path": "验证数据集/a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 0,
+      "source_role": "source_authority_cover",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "read_route_bearing_spans",
+      "purpose": "recover approved upstream instruction",
+      "read_mode": "directive_sentences_only",
+      "forward": true
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n1关于研究电动自行车治理工作的交办事项2026年6月25日，受伟中市长、金涛副市长委托，产耀东副秘书长召开专题会议，研究部署电动自行车治理有关工作，市交通局、市城管局、市公安交管局、市市监局等单位和各区政府负责同志参加会议。交办如下：一、关于互联网租赁电动车治理工作（一）明确政策导向。坚持“抑总量、减存量、优秩序、保安全”原则，聚焦“行、停、充”等关键环节开展电动自行车全链条治理。市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头。（二）加强执法监管。市公安交管局抓实抓细电动自行车治理，特别是互联网租赁电动车的查验、事故溯源追责等工作，从严查处投放、骑行无牌车等违法违规行为，督促企业压减存量问题车辆；市市监局聚焦产品质量、市场经营规范、消费者权益保护等职能，盯紧行业乱象开展专项执法，从严查处企业乱投放互联网租赁电动车等违法违规行为。（三）细化管控举措。市交通局、市公安交管局、市城管局\n\n## 第 2 页\n\n2等单位按照市里工作部署要求，进一步加大力度，采取更多有效举措开展电动自行车治理，确保全市交通秩序井然、规范有序、安全顺畅。市教育局和各高校加强政策宣传，严禁在我市高校投放互联网租赁电动车，正确引导学生绿色出行。（四）加快技术运用。市交通局、市市监局、市公安交管局等单位强化技术手段在电动自行车治理中的运用，特别是加强与微信、支付宝等平台运营企业沟通对接，研究制定电动自行车和互联网租赁电动车二维码源头管控举措，通过技术手段阻断车辆扫码解锁、上路骑行。二、相关重点事项（一）规范“僵尸车”治理。市交通局加快研究明确“僵尸车”认定标准以及分类处理流程，完善排查、公示、清拖管理举措，尽快研究确定回收电动自行车全流程处置机制。各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。（二）压实平台监管责任。市市监局切实认真研究建立外卖、快递平台交通违章诚信体系，根据违章情况对平台企业实施诚信惩戒；督促企业优化平台智能派单算法，科学设置配送时长与订单分配规则，严格管控骑手大范围跨区域接单配送行为。以上交办事项，请各相关单位抓好落实。市政府办公厅2026年7月5日（联系人：魏程瑞，电话：18033061032）",
+    "primary_text_sha256": "ef8180a690b28b3e7a8691e6544fe4db23db69743ed087f0410c8e68bb189ce1",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/关于研究电动自行车治理工作的交办事项.ofd",
+      "text_source_path": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/关于研究电动自行车治理工作的交办事项.ofd",
+      "text_source_sha256": "c60bbb80cef6d6b2fdff26fb5ae93b668bfd6a1d60a4775c0f8a3c4ffd71d666",
+      "primary_text_chars": 1052,
+      "selected_text_chars": 1052
+    },
+    "authority_covers": [
+      {
+        "file_id": "source-authority-cover:b0e206bd30124ad4da985bf80bb5678dcf9f71a605d4f799149eba8c849f26b0",
+        "sha256": "b0e206bd30124ad4da985bf80bb5678dcf9f71a605d4f799149eba8c849f26b0",
+        "path": "验证数据集/a1e147d54-8337-403f-9ee2-4b1950b0f93ea/原文/版式文件.ofd",
+        "source_role": "source_authority_cover",
+        "directive_sentences": [
+          "覃伟中2026-07-05各相关单位：此件市领导已批示，请遵照落实"
+        ],
+        "directive_text_sha256": "f27f7a582a4fed0985a54817be5b5916962c8285d5111253ea4e76ba75e852b3",
+        "provenance": {
+          "origin": "raw_bundle_original_directory",
+          "answer_side": false,
+          "selection_reason": "approved upstream routing instruction"
+        }
+      }
+    ],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 6,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头。",
+        "start": 202,
+        "end": 330,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "市里工作部署要求，进一步加大力度，采取更多有效举措开展电动自行车治理，确保全市交通秩序井然、规范有序、安全顺畅。",
+        "start": 527,
+        "end": 583,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "市交通局加快研究明确“僵尸车”认定标准以及分类处理流程，完善排查、公示、清拖管理举措，尽快研究确定回收电动自行车全流程处置机制。",
+        "start": 768,
+        "end": 832,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。",
+        "start": 832,
+        "end": 887,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "请各相关单位抓好落实。",
+        "start": 1002,
+        "end": 1013,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:832-887",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。",
+          "actions": [
+            "做好"
+          ],
+          "object": "场地消防、治安防盗等日常管控措施",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:202-330",
+          "source_quote": "市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头。",
+          "actions": [
+            "明确"
+          ],
+          "object": "告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头",
+          "actors": [
+            {
+              "source_actor": "市交通局",
+              "canonical_unit": "市交通局福田",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市城管局",
+              "canonical_unit": "城管局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市公安交管局",
+              "canonical_unit": "交警大队",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:340-483",
+          "source_quote": "市公安交管局抓实抓细电动自行车治理，特别是互联网租赁电动车的查验、事故溯源追责等工作，从严查处投放、骑行无牌车等违法违规行为，督促企业压减存量问题车辆；市市监局聚焦产品质量、市场经营规范、消费者权益保护等职能，盯紧行业乱象开展专项执法，从严查处企业乱投放互联网租赁电动车等违法违规行为。",
+          "actions": [
+            "开展"
+          ],
+          "object": "专项执法，从严查处企业乱投放互联网租赁电动车等违法违规行为",
+          "actors": [
+            {
+              "source_actor": "市监局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市公安交管局",
+              "canonical_unit": "交警大队",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-007",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:899-995",
+          "source_quote": "市市监局切实认真研究建立外卖、快递平台交通违章诚信体系，根据违章情况对平台企业实施诚信惩戒；督促企业优化平台智能派单算法，科学设置配送时长与订单分配规则，严格管控骑手大范围跨区域接单配送行为。",
+          "actions": [
+            "研究"
+          ],
+          "object": "建立外卖、快递平台交通违章诚信体系，根据违章情况对平台企业实施诚信惩戒",
+          "actors": [
+            {
+              "source_actor": "市监局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "local"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市交通局福田",
+          "source_actor": "市交通局",
+          "source_type": "explicit_current_task_lead_relation",
+          "source_tier": "E1",
+          "source_locator": "chars:202-330",
+          "source_quote": "市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头。",
+          "role_signal": "explicit_current_task_lead",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": false,
+          "event_ids": [
+            "EV-004"
+          ],
+          "decision_semantics": "explicit current-task lead evidence"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "交警大队",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-004",
+            "EV-005"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市公安局交通管理局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor",
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、开展",
+            "执法、查处、督促、监管"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#福田交警大队"
+          ],
+          "organization_governance": {
+            "domains": [
+              "交通管理"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "福田辖区道路交通执行",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "交通秩序整治",
+              "机动车查验执法",
+              "运输路线与通行时段管理",
+              "违法车辆查处"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区道路交通执行",
+            "matched_source_action_terms": [
+              "执法",
+              "查处"
+            ],
+            "matched_territorial_execution_actions": [
+              "机动车查验执法",
+              "违法车辆查处"
+            ]
+          },
+          "evidence_quotes": [
+            "市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头",
+            "市公安交管局抓实抓细电动自行车治理，特别是互联网租赁电动车的查验、事故溯源追责等工作，从严查处投放、骑行无牌车等违法违规行为，督促企业压减存量问题车辆"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:202-329",
+              "event_ids": [
+                "EV-004"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:340-415",
+              "event_ids": [
+                "EV-005"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "construction_management_contributor"
+          ],
+          "current_contribution_statuses": [
+            "recommended_current_capability_contributor"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-E-BIKE-PARKING-SITE-CONSTRUCTION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "拟办数据/departments.json#福田区住房和建设局/建筑业管理科"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "核查电动自行车停放、保管或充电场地的工程建设合规并提供建设管理意见"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/departments.json#福田区住房和建设局/建筑业管理科"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。"
+          ],
+          "include_rules": [
+            "CJ-09"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:832-887",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "territorial_site_executor"
+          ],
+          "current_contribution_statuses": [
+            "recommended_current_capability_contributor"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-E-BIKE-PARKING-TERRITORIAL-EXECUTION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按街道属地职责承接场地落点协调、日常巡查和治理落实"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#CO-13-属地街道纳入规则汇总"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。"
+          ],
+          "include_rules": [
+            "CJ-10"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:832-887",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-004"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市城管局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、开展"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市交通局会同市城管局、市公安交管局等单位，按照国家有关文件要求，禁止在我市城市道路等公共空间投放运营互联网租赁电动车，集中约谈我市相关企业，明确告知我市政策导向和管控要求，督促企业立即停止新增投放车辆，加快回收已投放车辆，坚决遏制互联网租赁电动车扩张势头"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:202-329",
+              "event_ids": [
+                "EV-004"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市监局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-005",
+            "EV-007"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市监局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "开展、执法、查处、督促",
+            "实施、督促、监管、研究"
+          ],
+          "organization_governance": {
+            "domains": [
+              "市场监管",
+              "食品药品",
+              "广告监管",
+              "知识产权",
+              "标准化",
+              "新能源汽车监管"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区市场监管",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "标准化审查",
+              "知识产权监管"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区市场监管",
+            "matched_source_action_terms": [
+              "执法",
+              "监管"
+            ],
+            "matched_territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "知识产权监管"
+            ]
+          },
+          "evidence_quotes": [
+            "市市监局聚焦产品质量、市场经营规范、消费者权益保护等职能，盯紧行业乱象开展专项执法，从严查处企业乱投放互联网租赁电动车等违法违规行为",
+            "市市监局切实认真研究建立外卖、快递平台交通违章诚信体系，根据违章情况对平台企业实施诚信惩戒"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:416-482",
+              "event_ids": [
+                "EV-005"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:899-944",
+              "event_ids": [
+                "EV-007"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "消防大队",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "territorial_fire_control_executor"
+          ],
+          "current_contribution_statuses": [
+            "recommended_current_capability_contributor"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-E-BIKE-SITE-FIRE-CONTROL"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按辖区消防职责执行电动自行车停放场地消防风险检查、隐患整治或现场安全保障"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "organization_governance": {
+            "domains": [
+              "消防"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "福田辖区消防安全执行",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "消防隐患排查",
+              "消防执法",
+              "火灾风险整治",
+              "现场安全保障"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各区政府统筹盘活辖区内闲置地块，拓展增设电动自行车临时停放、保管场地，并做好场地消防、治安防盗等日常管控措施。"
+          ],
+          "include_rules": [
+            "CJ-11"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:832-887",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [
+          {
+            "candidate_unit": "交警大队",
+            "target_role": "co",
+            "constraint_id": "CO-AUTHORITY-ACTION-01",
+            "event_ids": [
+              "EV-004",
+              "EV-005"
+            ],
+            "authority_scope": "福田辖区道路交通执行",
+            "matched_source_action_terms": [
+              "执法",
+              "查处"
+            ],
+            "matched_territorial_execution_actions": [
+              "机动车查验执法",
+              "违法车辆查处"
+            ],
+            "decision_semantics": "deterministic co: approved counterpart, current event and territorial authority action all match"
+          }
+        ],
+        "recommended_include_co_units": [
+          {
+            "candidate_unit": "住建局",
+            "target_role": "co",
+            "decision_effect": "recommended_include_co",
+            "event_ids": [
+              "EV-001"
+            ],
+            "relation_types": [],
+            "capability_ids": [
+              "CAP-E-BIKE-PARKING-SITE-CONSTRUCTION"
+            ],
+            "knowledge_rule_ids": [
+              "CJ-09"
+            ],
+            "accepted_aliases": [],
+            "reason_codes": [
+              "CAPABILITY-CURRENT-EVENT",
+              "CAPABILITY-ALL-RULE-GATES-MATCHED"
+            ],
+            "recommendation_reasons": [
+              "approved capability rule matched every current-event gate"
+            ],
+            "allowed_drop_reason_codes": [
+              "lead_role_conflict",
+              "parallel_agenda_not_selected",
+              "non_current_event",
+              "no_independent_action",
+              "territory_not_applicable",
+              "closed_matrix_excluded"
+            ]
+          },
+          {
+            "candidate_unit": "各街道办",
+            "target_role": "co",
+            "decision_effect": "recommended_include_co",
+            "event_ids": [
+              "EV-001"
+            ],
+            "relation_types": [],
+            "capability_ids": [
+              "CAP-E-BIKE-PARKING-TERRITORIAL-EXECUTION"
+            ],
+            "knowledge_rule_ids": [
+              "CJ-10"
+            ],
+            "accepted_aliases": [],
+            "reason_codes": [
+              "CAPABILITY-CURRENT-EVENT",
+              "CAPABILITY-ALL-RULE-GATES-MATCHED"
+            ],
+            "recommendation_reasons": [
+              "approved capability rule matched every current-event gate"
+            ],
+            "allowed_drop_reason_codes": [
+              "lead_role_conflict",
+              "parallel_agenda_not_selected",
+              "non_current_event",
+              "no_independent_action",
+              "territory_not_applicable",
+              "closed_matrix_excluded"
+            ]
+          },
+          {
+            "candidate_unit": "消防大队",
+            "target_role": "co",
+            "decision_effect": "recommended_include_co",
+            "event_ids": [
+              "EV-001"
+            ],
+            "relation_types": [],
+            "capability_ids": [
+              "CAP-E-BIKE-SITE-FIRE-CONTROL"
+            ],
+            "knowledge_rule_ids": [
+              "CJ-11"
+            ],
+            "accepted_aliases": [],
+            "reason_codes": [
+              "CAPABILITY-CURRENT-EVENT",
+              "CAPABILITY-ALL-RULE-GATES-MATCHED"
+            ],
+            "recommendation_reasons": [
+              "approved capability rule matched every current-event gate"
+            ],
+            "allowed_drop_reason_codes": [
+              "lead_role_conflict",
+              "parallel_agenda_not_selected",
+              "non_current_event",
+              "no_independent_action",
+              "territory_not_applicable",
+              "closed_matrix_excluded"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 5,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 4,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 6,
+    "source_authority_cover_count": 1,
+    "source_authority_directive_count": 1
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-24bf939d902d714dc88e",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "lead",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-feaafcdd6ef23a5c038d",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "co",
+      "unit": "福田交警大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e81b67ae64ba8fd67c37",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-cdee8369549c487d6fe3",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "co",
+      "unit": "市市监局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6687594e152e16772d3d",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-37d49502155105fa9c31",
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "role": "co",
+      "unit": "福田消防救援大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:47851ac4a40528077860ee403f1fe6b882f63bbf96920ba1f789975647635dc5",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同福田交警大队、区城管和综合执法局、市市监局福田局、区住建局、福田消防救援大队等部门和各街道办，认真落实会议要求和有关部署，持续抓实抓细我区电动自行车常态化、长效化治理",
+      "locator": "chars:712-819",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

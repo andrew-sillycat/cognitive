@@ -1,0 +1,582 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+  "source_fingerprint": "5bf413df09bdf3393dc1bde0050a04f1d3061996173968ebc5ed18087d278478",
+  "package_fingerprint": "bd9a2f943190bcf0c4aef22b476618136c0644e5ece519702d7edaf112e28e83",
+  "document": {
+    "title": "7.10关于商请提供深圳市酒店项目有关材料的函",
+    "sender": "市文化广电旅游体育局",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "505216ab18e7f0a328c5eea6c0c5f53319df83db1c64d7f74a1be39f6e12d816",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/关于商请提供深圳市酒店项目有关材料的函.docx",
+      "name": "关于商请提供深圳市酒店项目有关材料的函.docx",
+      "format": "docx",
+      "size_bytes": 21691,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "2f0c25da4bffad45882d24d731a074655f5e76761d6126e0505c8281e8e952af",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/关于商请提供深圳市酒店项目有关材料的函.ofd",
+      "name": "关于商请提供深圳市酒店项目有关材料的函.ofd",
+      "format": "ofd",
+      "size_bytes": 89203,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "c769129cb82cdc7699d53c06bb9d9de4b075133158c28be6bdf1bc3d7382dcb7",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 123665,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "fa36b8ca61bd485eb2a37f1ed7563e427658056f7d305a700b3f33c7cbf03bf3",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/附件：深圳市高端酒店项目建设及招引情况（表头）.xls",
+      "name": "附件：深圳市高端酒店项目建设及招引情况（表头）.xls",
+      "format": "xls",
+      "size_bytes": 33792,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 49478,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "224ba1637caa92aca802525b2b9426ca0d85594585e716a2ef8ec8550f42eba6",
+      "path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4454,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请予以支持为盼。此函。附件：深圳市高端酒店项目建设及招引情况深圳市文化广电旅游体育局2026年7月6日（联系人：俞欣，何小芳，电话：17677608606、13682389213）",
+    "primary_text_sha256": "4b62659d9e26a2fb2f9a4e63b4fe5a061e136e07ee73780f555b37c264b45e7a",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/关于商请提供深圳市酒店项目有关材料的函.ofd",
+      "text_source_path": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a/原文/关于商请提供深圳市酒店项目有关材料的函.ofd",
+      "text_source_sha256": "2f0c25da4bffad45882d24d731a074655f5e76761d6126e0505c8281e8e952af",
+      "primary_text_chars": 359,
+      "selected_text_chars": 359
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。",
+        "start": 13,
+        "end": 136,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E06",
+          "E09",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。",
+        "start": 224,
+        "end": 269,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于7月10日（星期五）",
+        "deadline_texts": [
+          "于7月10日（星期五）"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请予以支持为盼。",
+        "start": 269,
+        "end": 277,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:224-269",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。",
+          "actions": [
+            "反馈"
+          ],
+          "object": "我局(可先行通过粤政易反馈电子版)",
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:199-268",
+          "source_quote": "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)",
+          "actions": [
+            "反馈"
+          ],
+          "object": "我局(可先行通过粤政易反馈电子版)",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "文体局",
+          "source_actor": "市文化广电旅游体育局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:301-311",
+          "source_quote": "1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "source_types": [
+            "explicit_district_transfer_function_list"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_district_function_actor"
+          ],
+          "source_actors": [
+            "住建"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_samples": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "district_scope_signals": [
+            "市区职能部门同职责链"
+          ],
+          "district_action_signals": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "actions": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "include_rules": [
+            "actor.structured_function_actor_assignment"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:199-268",
+              "event_ids": [
+                "EV-002",
+                "EV-004"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "发改局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "source_types": [
+            "explicit_district_transfer_function_list"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_district_function_actor"
+          ],
+          "source_actors": [
+            "发改"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_samples": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "district_scope_signals": [
+            "市区职能部门同职责链"
+          ],
+          "district_action_signals": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "actions": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "include_rules": [
+            "actor.structured_function_actor_assignment"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:199-268",
+              "event_ids": [
+                "EV-002",
+                "EV-004"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002",
+            "EV-004"
+          ],
+          "source_types": [
+            "explicit_district_transfer_function_list"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_district_function_actor"
+          ],
+          "source_actors": [
+            "规划"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_samples": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "district_scope_signals": [
+            "市区职能部门同职责链"
+          ],
+          "district_action_signals": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "actions": [
+            "接收区级转办并按本部门职责梳理、报送"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)"
+          ],
+          "include_rules": [
+            "actor.structured_function_actor_assignment"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:199-268",
+              "event_ids": [
+                "EV-002",
+                "EV-004"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于7月10日（星期五）"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 3,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-830bd7dbe60a8c1746b0",
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "role": "lead",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "quote": "转办意见：接市文化广电旅游体育局《关于商请提供深圳市酒店项目有关材料的函》，转请区文广旅体局牵头，会同区发改局、区国资局、区住建局、市规自局福田局更新我市高端酒店项目建设及招引台账（见附件，前期台账请区文广旅体局联系市局获取），并于7月10日中午12:00前以书面形式反馈市文化广电旅游体育局",
+      "locator": "chars:112-258",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-10ce8e95ade1adcd398f",
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "quote": "转办意见：接市文化广电旅游体育局《关于商请提供深圳市酒店项目有关材料的函》，转请区文广旅体局牵头，会同区发改局、区国资局、区住建局、市规自局福田局更新我市高端酒店项目建设及招引台账（见附件，前期台账请区文广旅体局联系市局获取），并于7月10日中午12:00前以书面形式反馈市文化广电旅游体育局",
+      "locator": "chars:112-258",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7da8f61f5af5f384c4ca",
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "role": "co",
+      "unit": "区国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "quote": "转办意见：接市文化广电旅游体育局《关于商请提供深圳市酒店项目有关材料的函》，转请区文广旅体局牵头，会同区发改局、区国资局、区住建局、市规自局福田局更新我市高端酒店项目建设及招引台账（见附件，前期台账请区文广旅体局联系市局获取），并于7月10日中午12:00前以书面形式反馈市文化广电旅游体育局",
+      "locator": "chars:112-258",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-782d8e33b03c71b7b010",
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "quote": "转办意见：接市文化广电旅游体育局《关于商请提供深圳市酒店项目有关材料的函》，转请区文广旅体局牵头，会同区发改局、区国资局、区住建局、市规自局福田局更新我市高端酒店项目建设及招引台账（见附件，前期台账请区文广旅体局联系市局获取），并于7月10日中午12:00前以书面形式反馈市文化广电旅游体育局",
+      "locator": "chars:112-258",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-fedef58e12f721d60eb3",
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6d6f836582e1059b80cbaa9794a588eabb055e864f644d82d2d7907c78904a64",
+      "quote": "转办意见：接市文化广电旅游体育局《关于商请提供深圳市酒店项目有关材料的函》，转请区文广旅体局牵头，会同区发改局、区国资局、区住建局、市规自局福田局更新我市高端酒店项目建设及招引台账（见附件，前期台账请区文广旅体局联系市局获取），并于7月10日中午12:00前以书面形式反馈市文化广电旅游体育局",
+      "locator": "chars:112-258",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "更新我市高端酒店项目建设及招引台账（见附件"
+    }
+  ]
+}

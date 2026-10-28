@@ -1,0 +1,81 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6f08db8c-fff8-4379-8126-057143952b47a",
+  "source_fingerprint": "e29bd36de75080215f3a3ec356c6a9491bb84cfaa41fd4dd281a4c1481ddf6a8",
+  "package_fingerprint": "e290356a662b3703e57a7b86c9047b89b39753da1c2f7e47f6c9d55297b84f71",
+  "document": {
+    "title": "深圳市发展和改革委员会 深圳市财政局关于进一步加强地方政府专项债券项目监管的通知",
+    "sender": "深圳市发展和改革委员会 深圳市财政局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "5f9faeec2ca781627abac319db53161a45ba034716bc50569c8e903ffd05f0ba",
+      "path": "验证数据集-300-md/a6f08db8c-fff8-4379-8126-057143952b47a_深圳市发展和改革委员会 深圳市财政局关于进一步加强地方政府专项债券项目监管的通知/深圳市发展和改革委员会深圳市财政局关于进一步加强地方政府专项债券项目监管的通知.ofd.md",
+      "name": "深圳市发展和改革委员会深圳市财政局关于进一步加强地方政府专项债券项目监管的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5251,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会深圳市财政局关于进一步加强地方政府专项债券项目监管的通知.ofd.md\n\n## 第 1 页\n\n深圳市发展和改革委员A\n瓦文件\n深圳市财政局\n深发改(2026J297号\n深圳市发展和改革委员会深圳市财政局关于\n进一步加强地方政府专项债券项目监管的通知\n各相关单位:\n为进一步规范我市专项债券项目管理，切实发挥专项债券资\n金效益，根据国家发展改革委、财政部有关管理要求和《深圳市\n地方政府专项债券项目\"自审自发\"试点实施方案))，现就有关要\n求通知如下:\n一、严格落实\"负面清单\"管理制度。严格执行专项债券投\n1li\n\n## 第 2 页\n\n向领域\"负面清单\"规定，除国务院另有规定外，严禁将专项债\n券资金(含补充财力专项债券等)用于完全无收益项目、楼堂馆\n所、形象工程、房地产开发(保障性住房、土地储备除外)、主题\n公园、仿古城(镇、村、街)等商业设施及一般竞争性产业项目\n等禁止类领域。专项债券不得用于经常性支出，严禁用于发放工\n资、养老金、单位运行经费及债务利息支付等。\n二、严格落实项目前期工作要求。各项目单位要切实推进项\n目前期工作，深化项目可行性研究论证，充分论证项目建设的必\n要性、实施的紧迫性、建设方案与投资规模的合理性。新开工项\n目必须已完成可研审批或核准、备案手续，应于当年及时开工建\n设并尽早形成实物工作量。续发项目要有效提升项目成熟度，完\n备概算、用地、环评、施工许可等前期手续。自然资源、生态环\n境、住房建设等要素保障部门加快项目前期手续办理，支持项目\n尽快具备开工条件，确保项目合法合规落地。\n三、严格做好项目审核把关。各区政府(大鹏新区管委会、\n深汕合作区管委会、前海管理局，下同)、市行业主管部门要严格\n做好本辖区、本领域项目的申报审核把关工作。市发展改革部门\n落实好投向领域符合性、资本金比例合规性、前期手续完备性等\n方面复核工作，市财政部门落实好融资平衡方案、可发行专项债\n券额度、专项债券可用作资本金额度等方面复核工作。\n四、严格规范债券资金使用。专项债券资金必须专款专用，\n严格按照发行信息公开文件约定的项目用途使用债券资金，严禁\n4门\n\n## 第 3 页\n\n擅自随意调整专项债券用途，严禁任何单位侵占或者挪用，严禁\n先挪用、后调整等行为。项目单位要依据批准的建设地点、内容、\n规模、标准和建设工期等组织实施，按照项目进度和专项债券管\n理要求及时拨付资金。确因特殊情况需要调整的，应当严格履行\n规定程序。\n五、严格专项债券形成资产管理。项目建成后，项目单位应\n及时办理竣工财务决算和资产登记入账，纳入国有资产管理体系，\n并加强运营管理，确保项目收益及时足额上缴国库用于还本付息。\n专项债券本金和利息全部偿还前，如需处置专项债券形成资产或\n者转让其经营权，应按照法律法规和资产管理规章制度，履行相\n关审批程序，未经批准不得擅自处置。\n六、加强专项债券项目日常监管。各区政府、市行业主管部\n门要切实履行属地和行业领域的项目监管职责，加强专项债券资\n金使用和项目实施情况监控，定期梳理摸排违规行为及时上报。\n市发展改革部门通过全国投资项目在线审批监管平台(国家重大\n建设项目库)定期开展监测调度与分析，对未按时开工、建设进\n度滞后、资金支付率低、缩减投资规模、超期未完工等问题项目\n进行预警，督促有关责任单位整改落实。市财政部门对专项债券\n资金加强穿透式监管，动态掌握资金使用、项目运营、专项收入、\n资产等方面情况，对发现的擅自调整资金用途和处置资产、未按\n时还本付息等问题及时通报，并督促有关责任单位整改落实。\n七、及时办理竣工验收。项目单位原则上应在项目建设竣工\n-\n3一\n\n## 第 4 页\n\n之日起3个月内，主动申请验收并提交有关验收资料。政府投资\n项目验收工作按照《深圳经济特区政府投资项目管理条例》相关\n规定执行，其他项目由主管单位按照各领域工程项目验收有关规\n定组织验收。最终验收结论应及时报送市发展改革部门。\n八、做好问题整改落实。各相关单位应积极配合国家发展改\n革委专项督导和财政部监管部门专项核查监督，项目单位在收到\n巡视巡察、审计、财政监督等反馈专项债券项目相关问题时，应\n第一时间报告项目主管单位、本级发展改革部门和财政部门，报\n送材料应经项目主管单位审核把关，并在规定时限内及时提供。\n区发展改革部门、财政部门应及时向市发展改革部门、财政部门\n深团人\n/飞~...\n(联系人及电话:市发展改革委陈俊锋，13590276728;\n市财政局黄鹏，83939610)\n抄送:财政部深圳监管局、审计署驻深圳特派办。\n深圳市发展和改革委员会秘书处2026年4月30日印发\n-4一",
+    "primary_text_sha256": "7ac75eaf6eaa83577e2660216e653e8879ba39a8c14e56847f9240a96058bdbc",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 0,
+      "section_count": 0,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": []
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会深圳市财政局关于进一步加强地方政府专项债券项目监管的通知.ofd.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

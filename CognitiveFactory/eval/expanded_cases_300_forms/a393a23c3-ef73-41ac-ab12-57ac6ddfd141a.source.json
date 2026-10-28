@@ -1,0 +1,156 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+  "source_fingerprint": "ea4c6ac6db6297ad82a73e73a710e79551bf950f4ff945c05c7ee66318c50343",
+  "package_fingerprint": "2eaf3eb746db1b2861a67152121373984f9cfa94b44bac2e71a4494cbeff1067",
+  "document": {
+    "title": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "942cb29b1d9a4765dc78fe4ab69ac7d16b2640fa7c99e49603029d68d7593966",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1802,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "912545811dcda7c10eaefbab3c73c7124c8d46fe4cef985e471060821f2f79fa",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+      "name": "附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 31078,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "d915c2e43af00e76825a1ac91a33979bc2b4e070d0e28610b001706a1dadcfec",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+      "name": "附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 12490,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1015,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md\n\n深圳市发展和改革委员会关于再次征求 《深圳都市圈营商环境一体化建设          工作方案（征求意见稿）》意见的函\n\n深圳市各有关单位，东莞市、惠州市发展和改革局：\n\n为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见附件1）。拟提请深圳、东莞、惠州三市市政府审定后，以三市发展改革委（局）文件形式印发实施。现征求贵单位意见，请贵单位针对重点任务研究修改完善意见，并在附件2填写该事项市内牵头单位联系人和联系方式以便后续沟通对接，有关意见及联系人请于5月25日（星期一）前书面反馈我委。\n\n专此致函，请大力支持为盼！\n\n附件：1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）\n\n2.深圳都市圈营商环境一体化建设重点任务联系人表\n\n深圳市发展和改革委员会\n\n2026年5月15日\n\n（联系人：郑家文，0755-88127163，18998912535）\n\n20262140",
+    "primary_text_sha256": "bc7325005d08423fe1e2c220dfee1d8acde131eac330a8f26ba9f31759ecd3a9",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "source_ref": "form:sha256:0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c7d2ef486d2ba0772379",
+      "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "quote": "转办意见：接市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区政数局、区企服中心、市市场监管局福田局研提意见，并报送人员信息",
+      "locator": "chars:145-241",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-de5f8bc23b272c218d62",
+      "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "quote": "转办意见：接市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区政数局、区企服中心、市市场监管局福田局研提意见，并报送人员信息",
+      "locator": "chars:145-241",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-c883ffde6820286dccbd",
+      "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+      "role": "co",
+      "unit": "区企服中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "quote": "转办意见：接市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区政数局、区企服中心、市市场监管局福田局研提意见，并报送人员信息",
+      "locator": "chars:145-241",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2637be9525d9ca20a97c",
+      "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+      "role": "co",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0254b649143bded2f71752aed4dfa252976cbf81b9706527facc673826533135",
+      "quote": "转办意见：接市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函，转请区发改局牵头，会同区政数局、区企服中心、市市场监管局福田局研提意见，并报送人员信息",
+      "locator": "chars:145-241",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

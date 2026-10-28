@@ -1,0 +1,139 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae88b7e75-d953-40b6-ade9-d3f111c4d348a",
+  "source_fingerprint": "d38956348396e90f20b45efd0d515cc879bd52412b3e45a46b60742b262ec2d9",
+  "package_fingerprint": "261e16cc8caff03a586c18e26481d66a480b87c4f30416c4613529a0b2bfb3ff",
+  "document": {
+    "title": "市政府七届210次常务会议纪要",
+    "sender": "市政府七届210次常务会议纪要",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "baa01220a815010068a508796263236b9d7f8eeec6525e40c1b0a57c597e1b1f",
+      "path": "验证数据集-300-md/ae88b7e75-d953-40b6-ade9-d3f111c4d348a_市政府七届210次常务会议纪要/市政府七届210次常务会议纪要.docx.md",
+      "name": "市政府七届210次常务会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 7249,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d60b004e4c34be78761e649ac594eae786dab7283aeba7ff8c635916fc579fd6",
+      "path": "验证数据集-300-md/ae88b7e75-d953-40b6-ade9-d3f111c4d348a_市政府七届210次常务会议纪要/市政府七届210次常务会议纪要.ofd.md",
+      "name": "市政府七届210次常务会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 7416,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市政府七届210次常务会议纪要.docx.md\n\n（七届210次）\n\n深圳市人民政府办公厅                2026年5月16日\n\n2026年5月12日下午，市长覃伟中主持召开市政府七届210次常务会议，审议市司法局《深圳市人民政府2026年度立法工作计划（草案）》，市发展改革委、市财政局《深圳市2026年第二批地方政府专项债项目储备清单（送审稿）》和《深圳市本级2026年第二批地方政府专项债项目投资计划（送审稿）》。纪要如下：\n\n一、会议审议并原则通过了《深圳市人民政府2026年度立法工作计划（草案）》\n\n会议议定：\n\n（一）原则同意《深圳市人民政府2026年度立法工作计划（草案）》。请市司法局按照会议审议意见，按程序以市政府名义印发实施。\n\n（二）市司法局要会同各有关单位，深入学习贯彻习近平法治思想，坚持党对立法工作的全面领导，牢牢把握立法工作政治方向，认真落实国务院、省政府年度立法工作计划有关要求，紧紧围绕我市“十五五”规划和市委市政府中心工作，坚持科学立法、民主立法、依法立法，扎实有序推进全年政府立法工作，科学合理安排立法项目，加强重点领域、新兴领域、涉外领域立法，提高立法的针对性、适用性、可操作性，促进立法决策与改革决策有效衔接，以高质量立法服务保障高质量发展。要压实各项立法计划牵头单位主体责任，强化部门协调联动，把握立法工作时序节奏，扎实做好前期调研论证，加强政治审核把关和社会稳定风险评估，严格遵守决策程序和请示报告制度，确保各项工作稳妥审慎、平稳有序推进。要增强立法工作的前瞻性和主动性，扎实开展立法调研，加快开展互联网租赁电动自行车行业监管等领域立法研究工作。\n\n二、会议审议并原则通过了《深圳市2026年第二批地方政府专项债项目储备清单（送审稿）》和《深圳市本级2026年第二批地方政府专项债项目投资计划（送审稿）》\n\n会议议定：\n\n（一）原则同意《深圳市2026年第二批地方政府专项债项目储备清单（送审稿）》和《深圳市本级2026年第二批地方政府专项债项目投资计划（送审稿）》。请市发展改革委、市财政局根据会议审议意见，按程序组织实施，并向国家发展改革委、财政部备案本批专项债券项目储备清单。\n\n（二）市发展改革委、市财政局要会同各区各有关单位，认真做好以下工作：\n\n一是坚持依法依规、厉行节约、科学测算、精打细算，严格落实中央关于“过紧日子”各项要求，牢固树立“大财政、大预算、大资产”和“精明财政、精准财政”理念，用好用足地方政府专项债券项目“自审自发”试点政策，科学有序推进专项债券发行使用工作，聚焦重点领域、重要方向、重大项目，精准发挥地方政府专项债券强基础、补短板、惠民生、扩投资的重要作用，为我市实现全年经济社会发展目标提供支撑。\n\n二是严格落实地方政府专项债券管理制度和各项工作机制，加强财会监督和审计监督，强化专项债券“借、用、管、还”全流程管理，按照专项债券投向领域“负面清单”管理要求，强化项目储备质量把关，确保专项债券资金规范高效使用、偿债资金来源合规，牢牢守住风险底线。\n\n三是科学衔接专项债投资计划与政府投资计划，紧盯债券资金支出进度，分级分类做好要素保障，推动项目建设提速增效，确保债券发行与项目建设进度相匹配、尽快形成实物工作量，切实提高债券资金使用效益。\n\n主持：覃伟中。\n\n出席：陶永欣、陈清、张华、郑泽晖、代金涛、罗晃浩、卢文鹏。\n\n列席：市政府副秘书长产耀东、罗育德、吴晶、邢继盛、吴筠、吴坤生、朱武，市纪委监委机关沈涤，市委组织部邓晓俊，市委宣传部（市政府新闻办）苏荣才，市委改革办孙华明，市委网信办张忠亮、市委编办丘志，市直机关工委胡芸，市政府办公厅邓凌、许琳、许伟明、刘国海，市发展改革委莫鹏，市司法局蒋小文，市财政局赵忠良，市审计局赖武，市政府研究室韩荡。\n\n议题一：市委社会工作部绳万青，市委政法委刘铁成，市发展改革委（市医药和医疗器械产业办）刘楚文，市教育局关苏，市科技创新局邵钢，市工业和信息化局林毅，市公安局官尔杰，市民政局黄哲，市人力资源保障局吴军军，市规划和自然资源局朱伟华，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市水务局沈凌云，市商务局张非梦，市文化广电旅游体育局刘蕾，市卫生健康委李创，市退役军人局商澎涛，市应急管理局郑雪峰，市国资委杨军，市市场监管局蔡英权，市政务和数据局周剑明，市统计局胡锦敏，市医保局单友亮，市地方金融管理局时卫干，市城管和综合执法局张国宏，市口岸办刘卫翔，市乡村振兴和协作交流局顾东忠，市信访局张宗武，市海洋发展局陈华平，市投资促进局刘振强，市外办曹赛先，市港澳办姜力琨，市中小企业服务局吕哲，市城市更新局赵亮，市机关事务管理局吴晶（重），市建筑工务署李卓，市气象局兰红平，市公安局交通管理局王继军，团市委胡火明，深圳国际仲裁院刘晓春，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府练聪，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府赵嘉，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局梁珂，河套发展署钟海，深圳海关潘楚雄，深圳海事局郭秀斌，深圳金融监管局许晓征，深圳市消防救援局窦礼念，南方科技大学刘立，环水集团龚利民，燃气集团王文杰。\n\n议题二：市教育局关苏，市科技创新局邵钢，市生态环境局李水生，市住房建设局朱恩平，市交通运输局韩立清，市水务局沈凌云，市文化广电旅游体育局刘蕾，市卫生健康委李创，市国资委杨军，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府练聪，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府赵嘉，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局梁珂，深圳大学王永成，南方科技大学刘立，深业集团王昱文，地铁集团黄力平，机场集团林小龙，环水集团龚利民，安居集团赵宏伟，科学城公司冯斌，原水公司吴穹。\n\n分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，\n\n市委办公厅，各有关单位。\n\n深圳市人民政府办公厅                    2026年5月18日印发",
+    "primary_text_sha256": "5e42718365dd8668c58329ad901e269cbc79abeeb8fa5a9158208bae5285b6a7",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d60b004e4c34be78761e649ac594eae786dab7283aeba7ff8c635916fc579fd6",
+        "path": "验证数据集-300-md/ae88b7e75-d953-40b6-ade9-d3f111c4d348a_市政府七届210次常务会议纪要/市政府七届210次常务会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:330-357",
+            "source_quote": "（二）市司法局要会同各有关单位，深入学习贯彻习近平法",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:561-590",
+            "source_quote": "法计划牵头单位主体责任，强化部门协调联动，把握立法工作时",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:951-978",
+            "source_quote": "（二）市发展改革委、市财政局要会同各区各有关单位，认",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d60b004e4c34be78761e649ac594eae786dab7283aeba7ff8c635916fc579fd6",
+        "path": "验证数据集-300-md/ae88b7e75-d953-40b6-ade9-d3f111c4d348a_市政府七届210次常务会议纪要/市政府七届210次常务会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:330-357",
+            "source_quote": "（二）市司法局要会同各有关单位，深入学习贯彻习近平法",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:561-590",
+            "source_quote": "法计划牵头单位主体责任，强化部门协调联动，把握立法工作时",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:951-978",
+            "source_quote": "（二）市发展改革委、市财政局要会同各区各有关单位，认",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市政府七届210次常务会议纪要.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": "pca-context-engine-eval/1.0",
+  "generated_at": "2026-09-01T09:43:04+08:00",
+  "engine": {
+    "engine_id": "pca-context-engine",
+    "capability_revision": "pca-runtime/2026-09-01.2",
+    "runtime_bundle_sha256": "c77e00b78ac4e137e3034ebcb1e92abbcc549639182cc723ee9f2861cb9f2457",
+    "knowledge_fingerprint": "e7c052f7cc83e5dddd1ba04d5c7b3f8fefa9045f2953b218d3ee7adc192325a7",
+    "knowledge_revisions": {
+      "权威原文库": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "组织元数据": "",
+      "组织关系": "2026-08-18.1",
+      "协调机制知识": "2026-08-19.1",
+      "概念层": "2026-08-13.2.no-domain-1",
+      "职责证据字典": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "判别规则": "2026-08-15.structure-cleanup-1",
+      "任务拆分与场景规则": "2026-08-15.structure-cleanup-1",
+      "拟文生成规则": "2026-08-05.1",
+      "权责函数索引": "7c6fd058c9ae46b1fe9ae30b434726ddd4f135d0fe1002a82fedce02c14e7d1d",
+      "责任求解规则": "2026-08-23.co-release-v1"
+    },
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252"
+  },
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-300",
+    "revision": "2026-08-31.1-3724d4975d0b",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting source cases executed by the migrated PCA ContextEngine; provisional Gold remains external.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases"
+    ],
+    "splits": {
+      "selected": 1
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:dd97645d3b5d4bab059d78ff6f18537388222be78569cc7298e13724d4975d0b",
+    "parent_revision": null,
+    "redaction": "source-controlled",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "pca-eval/1.0",
+    "metadata": {
+      "hidden_reference_visible_to_runtime": false,
+      "offset": 0,
+      "rows": [
+        {
+          "case_id": "a21d31ad1-bca4-49bc-ad66-af6b01ec8d18a",
+          "source_fingerprint": "ea29943bc06936d5796a0aa85ce28780a2926e2a5ab826a345c07e74d1ff02cf",
+          "source_sha256": "4fe29149fde1615cac4258cbc39c5c612ffcc7386aa48e15f3cf22c3342bc6a9"
+        }
+      ],
+      "source_case_count": 1,
+      "suite": "300"
+    },
+    "created_at": "2026-09-01T01:40:20.053957+00:00",
+    "manifest_digest": "sha256:8c2db264ca599a52ac8d7c613f436c9ace5b6622a3a5326851f579159840f9c3"
+  },
+  "shard": {
+    "suite": "300",
+    "offset": 0,
+    "limit": 1
+  },
+  "input_boundary": {
+    "source_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases",
+    "gold_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/hidden_gold",
+    "hidden_reference_visible_to_runtime": false,
+    "raw_source_embedded_in_artifact": false
+  },
+  "model": {
+    "provider": "sensenova",
+    "model": "deepseek-v4-flash",
+    "co_model": "deepseek-v4-flash"
+  },
+  "contract_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "contract",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "case_id": "pca-context-engine:contract",
+        "issue_count": 0,
+        "passed": true,
+        "validation_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e"
+      }
+    ],
+    "mode": "contract",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-3724d4975d0b",
+    "dataset_digest": "sha256:dd97645d3b5d4bab059d78ff6f18537388222be78569cc7298e13724d4975d0b",
+    "report_digest": "47dafccce96145a5c4af99d9730e4cdf621fe572c316704fbaf08d87dc2acc62"
+  },
+  "evaluation_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "business_exact": false,
+        "case_id": "a21d31ad1-bca4-49bc-ad66-af6b01ec8d18a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      }
+    ],
+    "mode": "migrated_pca_runtime",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-3724d4975d0b",
+    "dataset_digest": "sha256:dd97645d3b5d4bab059d78ff6f18537388222be78569cc7298e13724d4975d0b",
+    "report_digest": "329eb7b1c8048f6266ea4333447ad4be43ff800dfc3b85f447ad3fadae6355a3"
+  },
+  "summary": {
+    "selected_cases": 1,
+    "completed_cases": 1,
+    "execution_error_cases": 0,
+    "provisional_scored_cases": 1,
+    "lead_exact_count": 0,
+    "co_exact_count": 0,
+    "business_exact_count": 0,
+    "evaluation_gate": true
+  },
+  "results": [
+    {
+      "case_id": "a21d31ad1-bca4-49bc-ad66-af6b01ec8d18a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 22,
+      "usage": {
+        "calls": 18,
+        "prompt_tokens": 559324,
+        "completion_tokens": 24542,
+        "total_tokens": 583866
+      },
+      "latency_seconds": 164.64,
+      "validation_violation_count": 15,
+      "standard_model": {
+        "entity_mention_count": 100,
+        "handling_object_count": 100,
+        "responsibility_matter_count": 20,
+        "work_item_count": 20,
+        "routing_case_id": "a21d31ad1-bca4-49bc-ad66-af6b01ec8d18a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a21d31ad1-bca4-49bc-ad66-af6b01ec8d18a",
+        "route_id": "route:read-circulate"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    }
+  ],
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "eligible": true,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": true,
+      "validation": true
+    },
+    "failures": [],
+    "validation_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e",
+    "test_digest": "329eb7b1c8048f6266ea4333447ad4be43ff800dfc3b85f447ad3fadae6355a3",
+    "simulation_digest": "",
+    "report_digest": "67e94d62153316e24f17c35b5f381f0b30cbdbfe43290e5856ea62a1f0602736"
+  },
+  "release": {
+    "schema_version": "contextengine-release-snapshot/1.0",
+    "snapshot_id": "release:artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9:staging",
+    "pack_id": "pca-context-engine",
+    "revision": "2026-09-01.2",
+    "context_block_ids": [
+      "block:pca:case",
+      "block:pca:glossary",
+      "block:pca:knowledge",
+      "block:pca:policy",
+      "block:pca:response",
+      "block:pca:tool",
+      "block:pca:workflow"
+    ],
+    "policy_revision": "policy:34c7e65ea0f39be8",
+    "knowledge_revision": "knowledge:pca-context-engine:2026-09-01.2",
+    "simulation_suite_id": "",
+    "status": "staging",
+    "parent_id": null,
+    "created_at": "2026-09-01T01:43:04.815553+00:00",
+    "metadata": {
+      "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+      "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252",
+      "verification_digest": "67e94d62153316e24f17c35b5f381f0b30cbdbfe43290e5856ea62a1f0602736",
+      "actor": "pca-context-engine-migration",
+      "protocol_version": "cognitive-reasoning/2.0"
+    },
+    "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252",
+    "validation_report_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e",
+    "test_report_digest": "329eb7b1c8048f6266ea4333447ad4be43ff800dfc3b85f447ad3fadae6355a3",
+    "simulation_report_digest": "",
+    "compiler_version": "cognitive-engine-factory/0.1.0"
+  }
+}

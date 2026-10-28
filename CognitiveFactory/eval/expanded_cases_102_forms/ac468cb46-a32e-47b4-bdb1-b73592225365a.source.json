@@ -1,0 +1,277 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+  "source_fingerprint": "a32e8797061d735fa44177cff222f750b36cb3d223760ecc6aee1dc746c5642e",
+  "package_fingerprint": "aceca4860ce5ee3f0c4ba401036a082a30b9ab882f0e375a2f1e2b13f2c0bc14",
+  "document": {
+    "title": "7.15深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函",
+    "sender": "市发展和改革委员会",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "997c9f5e2e2d203b34676049afca6905d420452def6756155d00648d95904a65",
+      "path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 129409,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "23c628a753de216c55254db2f0a2c6b013572092159f5fb05b38f24f3f433495",
+      "path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/原文/深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.docx",
+      "name": "深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.docx",
+      "format": "docx",
+      "size_bytes": 281096,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d33509323845d09b5022d1e307b0d6834d0d600714d9ea26ad8101ef3ad9add0",
+      "path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/原文/深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.ofd",
+      "name": "深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.ofd",
+      "format": "ofd",
+      "size_bytes": 997371,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "78a547f28157a4b6ae507b329777432e204e8183907d6a9f21fb8a76312c984a",
+      "path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 46692,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3202fbcc8e619d849f8217ab695869faad83df7beaf64c0757ffffcb22049596",
+      "path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4161,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函各有关单位：根据市府办转办要求，请各有关单位按照省政府督查室《督查通知》要求提供本单位落实情况。具体事项如下：一、各单位领导研究部署、调度的落实情况，附形成的会议纪要、文件资料。二、采取的具体措施，请逐一列举。三、取得的成效。成效要有具体的数据体现，有案例的请详细说明。四、推进工作中存在的问题、困难和意见建议。上述情况请于7月15日（星期三）下班前书面反馈我委。专此致函。附件：督查通知深圳市发展和改革委员会2026年7月6日（联系人及电话：奚波，88128470）20262950!\"#$%&'()*+\n\n## 第 2 页\n\n2附件",
+    "primary_text_sha256": "9a81a59affbc6a5951fa336e3d4629501ea8df576db767ddd72cf0a7984b6b66",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/原文/深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.ofd",
+      "text_source_path": "ac468cb46-a32e-47b4-bdb1-b73592225365a/原文/深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函.ofd",
+      "text_source_sha256": "d33509323845d09b5022d1e307b0d6834d0d600714d9ea26ad8101ef3ad9add0",
+      "primary_text_chars": 405,
+      "selected_text_chars": 405
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:78a547f28157a4b6ae507b329777432e204e8183907d6a9f21fb8a76312c984a",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请提供金融支持大规模设备更新有关情况的函各有关单位：根据市府办转办要求，请各有关单位按照省政府督查室《督查通知》要求提供本单位落实情况。",
+        "start": 23,
+        "end": 91,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-04",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E09",
+          "E16",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各单位领导研究部署、调度的落实情况，附形成的会议纪要、文件资料。",
+        "start": 100,
+        "end": 132,
+        "subject": "各单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请于7月15日（星期三）下班前书面反馈我委。",
+        "start": 203,
+        "end": 225,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于7月15日（星期三）",
+        "deadline_texts": [
+          "于7月15日（星期三）"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "发改局",
+          "source_actor": "市发展和改革委员会",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:239-248",
+          "source_quote": "深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函各有关单位：根据市府办转办要求，请各有关单位按照省政府督查室《督查通知》要求提供本单位落实情况。具体事项如下：一、各单位领导研究部署、调度的落实情况，附形成的会议纪要、文件资料。二、采取的具体措施，请逐一列举。三、取得的成效。成效要有具体的数据体现，有案例的请详细说明。四、推进工作中存在的问题、困难和意见建议。上述情况请于7月15日（星期三）下班前书面反馈我委。专此致函。附件：督查通知深圳市发展和改革委员会2026年7月6日（联系人及电话：奚波，88",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于7月15日（星期三）"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-d66cfc68203649b3f75d",
+      "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+      "role": "lead",
+      "unit": "区金融中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:78a547f28157a4b6ae507b329777432e204e8183907d6a9f21fb8a76312c984a",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于请提供金融支持大规模设备更新有关情况的函》，转请区金融中心牵头按来文要求报送我区情况，并于7月15日前反馈市发展和改革委员会",
+      "locator": "chars:125-216",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

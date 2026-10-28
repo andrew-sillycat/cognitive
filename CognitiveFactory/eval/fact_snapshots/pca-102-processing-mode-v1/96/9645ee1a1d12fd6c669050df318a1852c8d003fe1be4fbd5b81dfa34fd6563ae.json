@@ -1,0 +1,141 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "41e721198ce57307edd9d54110e6bbbcf04328eeb55841f1766791ae55ba1c64",
+    "extraction_context_fingerprint": "8d65c195bcc2a02b6b06155f5a9f9c12a443f11b05d8786df205f8a88650b317",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "9645ee1a1d12fd6c669050df318a1852c8d003fe1be4fbd5b81dfa34fd6563ae"
+  },
+  "packet_digest": "38d6aff48ec37b9369bf2a88ea4a1449f4af21adb554f194d5856ec552fb56e2",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "深圳市交通运输局市交通运输局关于支付福田站1-4站台屏蔽门改造项目资金的提醒函福田区政府：2025年12月，我局与你区、广铁集团、广深港客运公司共同签署《福田站1-4站合屏蔽门改造项目合作协议》，协议约定由广铁集团完成福田站1-4站台屏蔽门改造，你区按工程进度向广深港客运公司支付改造费用。目前，福田站1-4站台改造工程已于2026年1月26日建成投用，但相应补助资金尚未支付。为巩固路地合作关系、依约履行双方权责，请你区尽快明确资金支付主办部门，主动对接广深港客运公司，及时向广深港客运公司支付改造项目资金。此函。附件：1.福田站1-4站合屏蔽门改造项目合作协议2.关于申请支付《福田站1-4站台屏蔽门改造项目合作协议》第1、2期补助款的函（广深港客专计函〔2026〕7号）禁止外传禁上互联网",
+        "intent": [],
+        "actions": [
+          {
+            "text": "明确",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "对接",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "支付",
+            "concept_id": "action:E15"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资金支付主办部门",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "广深港客运公司",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "改造项目资金",
+            "type": "资金",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "为巩固路地合作关系、依约履行双方权责",
+        "deliverables": [
+          {
+            "text": "资金支付",
+            "artifact_type": "其他"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": "福田区政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-357",
+                "quote": "深圳市交通运输局市交通运输局关于支付福田站1-4站台屏蔽门改造项目资金的提醒函福田区政府：2025年12月，我局与你区、广铁集团、广深港客运公司共同签署《福田站1-4站合屏蔽门改造项目合作协议》，协议约定由广铁集团完成福田站1-4站台屏蔽门改造，你区按工程进度向广深港客运公司支付改造费用。目前，福田站1-4站台改造工程已于2026年1月26日建成投用，但相应补助资金尚未支付。为巩固路地合作关系、依约履行双方权责，请你区尽快明确资金支付主办部门，主动对接广深港客运公司，及时向广深港客运公司支付改造项目资金。此函。附件：1.福田站1-4站合屏蔽门改造项目合作协议2.关于申请支付《福田站1-4站台屏蔽门改造项目合作协议》第1、2期补助款的函（广深港客专计函〔2026〕7号）禁止外传禁上互联网",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "财政资金"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-357",
+            "quote": "深圳市交通运输局市交通运输局关于支付福田站1-4站台屏蔽门改造项目资金的提醒函福田区政府：2025年12月，我局与你区、广铁集团、广深港客运公司共同签署《福田站1-4站合屏蔽门改造项目合作协议》，协议约定由广铁集团完成福田站1-4站台屏蔽门改造，你区按工程进度向广深港客运公司支付改造费用。目前，福田站1-4站台改造工程已于2026年1月26日建成投用，但相应补助资金尚未支付。为巩固路地合作关系、依约履行双方权责，请你区尽快明确资金支付主办部门，主动对接广深港客运公司，及时向广深港客运公司支付改造项目资金。此函。附件：1.福田站1-4站合屏蔽门改造项目合作协议2.关于申请支付《福田站1-4站台屏蔽门改造项目合作协议》第1、2期补助款的函（广深港客专计函〔2026〕7号）禁止外传禁上互联网",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-357",
+        "quote": "深圳市交通运输局市交通运输局关于支付福田站1-4站台屏蔽门改造项目资金的提醒函福田区政府：2025年12月，我局与你区、广铁集团、广深港客运公司共同签署《福田站1-4站合屏蔽门改造项目合作协议》，协议约定由广铁集团完成福田站1-4站台屏蔽门改造，你区按工程进度向广深港客运公司支付改造费用。目前，福田站1-4站台改造工程已于2026年1月26日建成投用，但相应补助资金尚未支付。为巩固路地合作关系、依约履行双方权责，请你区尽快明确资金支付主办部门，主动对接广深港客运公司，及时向广深港客运公司支付改造项目资金。此函。附件：1.福田站1-4站合屏蔽门改造项目合作协议2.关于申请支付《福田站1-4站台屏蔽门改造项目合作协议》第1、2期补助款的函（广深港客专计函〔2026〕7号）禁止外传禁上互联网",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "提醒函"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

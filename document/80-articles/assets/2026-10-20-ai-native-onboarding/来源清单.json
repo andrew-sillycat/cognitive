@@ -1,0 +1,264 @@
+{
+  "captured_on": "2026-10-20",
+  "files": [
+    {
+      "repository": "app",
+      "path": "knowledge-base/ontology/01-本体-开户对象模型.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/ontology/01-本体-开户对象模型.json",
+      "sha256": "2ac0ff88ffe4f4c9377fdc1baa9a40d50683da43cb81dca286049e1548c6a236",
+      "bytes": 144135
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/flows/05-MVP卡片策略.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/flows/05-MVP卡片策略.json",
+      "sha256": "efd81ed5d3ff36decd724dcc789e1cd29f8ac1d7b34fc5da15098bfdac3a93fb",
+      "bytes": 19323
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/skills/onboarding-intent-router/references/intent-contract.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/skills/onboarding-intent-router/references/intent-contract.json",
+      "sha256": "3187a7f2885b2f58dd623cf133247b121a5980b83966429e0b6fcc006b98e101",
+      "bytes": 15234
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/skills/onboarding-intent-router/references/catalog.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/skills/onboarding-intent-router/references/catalog.json",
+      "sha256": "a6026e704bb2859ef4e58286ea2ac8a5a8ac605dadd8378af38c9d0dc2b8905e",
+      "bytes": 7698
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/flows/01-标准流程.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/flows/01-标准流程.json",
+      "sha256": "87332cb5c462b2097aeabb77a75d435ec2ba0dcdb78b14455629d061ebf665bc",
+      "bytes": 8114
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/flows/02-分支规则.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/flows/02-分支规则.json",
+      "sha256": "15da27c665ee3d4ac3b0937fdb3c81604afa78ffeaa2aef86529cc1d8339af4b",
+      "bytes": 3008
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/domain-pack/tbox.yaml",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/domain-pack/tbox.yaml",
+      "sha256": "1c88d12b1f02db2f562dd4c87281ddc22514c35b4ba8f8ee41d12a67f9721939",
+      "bytes": 597
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/domain-pack/journeys/cust-onbd.yaml",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/domain-pack/journeys/cust-onbd.yaml",
+      "sha256": "f7b1237168db520f1c2f135afed0445ef35d1918f871e493f77039025ec68e67",
+      "bytes": 2740
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/domain-pack/mappings.yaml",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/domain-pack/mappings.yaml",
+      "sha256": "85919d2a5a48e2bb8af8d996b5f79d8a5d7b3b1a39c39c413276f4049468f380",
+      "bytes": 6936
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/config/material-parts.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/config/material-parts.json",
+      "sha256": "1cbf587260df91ca3a9b33f7011f3e500a48b0954b8ebd0b410fff76e2ad3433",
+      "bytes": 871
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/scripts/materials/basic_account.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/scripts/materials/basic_account.json",
+      "sha256": "6af6d30a48b6936d6d137e14a44d03406283b4ee544f7d2fa9579297d1bbd78d",
+      "bytes": 749
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/scripts/materials/general_account.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/scripts/materials/general_account.json",
+      "sha256": "98ba3b0dd13702d15e912322ea20dff4427be6e378ced109d2af4bfb71f79778",
+      "bytes": 966
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/scripts/materials/temporary_account.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/scripts/materials/temporary_account.json",
+      "sha256": "1746b858b7c2c12cad56006a09b7e4c3265290bdb841932861871aed011a9842",
+      "bytes": 1097
+    },
+    {
+      "repository": "app",
+      "path": "knowledge-base/scripts/materials/special_account.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/knowledge-base/scripts/materials/special_account.json",
+      "sha256": "ec3fa889870ec55b6304c4f6e21e00c9b3c53546aff0040cb5ec2bf0ae8f2f16",
+      "bytes": 1086
+    },
+    {
+      "repository": "app",
+      "path": "server/services/intent_recognizer.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/intent_recognizer.py",
+      "sha256": "164c864c5a19e2d6af323ad1029d19a7bd8c215f63357ef4ad3d422ee7353212",
+      "bytes": 21939
+    },
+    {
+      "repository": "app",
+      "path": "server/services/enterprise_search_service.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/enterprise_search_service.py",
+      "sha256": "4819a4911586d66d421313093350eaf697f68d6b725e41ca7db37c26789fe689",
+      "bytes": 28324
+    },
+    {
+      "repository": "app",
+      "path": "server/services/document_parser.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/document_parser.py",
+      "sha256": "ded15f32f7537b38a7959d276ff7fbe6a0c6ebb3c96a01877388aafa57936e03",
+      "bytes": 4800
+    },
+    {
+      "repository": "app",
+      "path": "server/services/document_candidates.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/document_candidates.py",
+      "sha256": "91ad0ee8b8ffb647311d166981a7e23a5af97a275596fc4edfd1dc40fcfcdd7a",
+      "bytes": 4865
+    },
+    {
+      "repository": "app",
+      "path": "server/services/document_validation.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/document_validation.py",
+      "sha256": "7218cceb2831790b77dc7c7e4a38973c4a11c62cc1aa6d41931b165a44b4df70",
+      "bytes": 24806
+    },
+    {
+      "repository": "app",
+      "path": "server/services/material_requirements.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/material_requirements.py",
+      "sha256": "9bf1cdd9fd0e7b89329a0741213df0c0b5e10ac467e7de30216a722d2ea7cbb9",
+      "bytes": 7448
+    },
+    {
+      "repository": "app",
+      "path": "server/services/onboarding_orchestrator.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/onboarding_orchestrator.py",
+      "sha256": "798637dbafd73baefab00e2686f407d676b4dd72e8e42b7d1029e1aed54982e1",
+      "bytes": 18970
+    },
+    {
+      "repository": "app",
+      "path": "server/services/formkit_service.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/formkit_service.py",
+      "sha256": "135361ce490f16d8fa4fb12db5d3a5a43a68c0ca6386c14f5ba461e91e92067f",
+      "bytes": 26236
+    },
+    {
+      "repository": "app",
+      "path": "server/services/formkit_payload.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/formkit_payload.py",
+      "sha256": "41f876a6f8499695d58c41200682caf4791b8807142c80e5a739949c0119d0ac",
+      "bytes": 43252
+    },
+    {
+      "repository": "app",
+      "path": "server/services/company_replacement.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/services/company_replacement.py",
+      "sha256": "d8addf69e9cd7927be9a4aa08b75883ac1a8c83e53a0099dc52332aaeb48ed97",
+      "bytes": 16435
+    },
+    {
+      "repository": "app",
+      "path": "server/routes/conversation.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/routes/conversation.py",
+      "sha256": "b7841f2dd25476948fc2ddfd973efbd6c1802aae1f41c98cc24e893557bee73d",
+      "bytes": 98371
+    },
+    {
+      "repository": "app",
+      "path": "server/routes/card.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/routes/card.py",
+      "sha256": "c2b3090b03bc07f91b6523c805149d0ab39aa6eb1494f312a3d15b5e743c4aac",
+      "bytes": 9964
+    },
+    {
+      "repository": "app",
+      "path": "server/routes/documents.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-master/src/cust-onbd-master/server/routes/documents.py",
+      "sha256": "866de659d40d04fe6eaf1372ca6b16909fc5ae80fc3624476e8d97e96d456db4",
+      "bytes": 26495
+    },
+    {
+      "repository": "context",
+      "path": "tools.json",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/tools.json",
+      "sha256": "457c42e23be1ba82ac52c42b69b23a910c13efa543738372bccadb3084b6aff0",
+      "bytes": 48594
+    },
+    {
+      "repository": "context",
+      "path": "core/journey_context.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/journey_context.py",
+      "sha256": "67d6d41a5a842484623e5aac57c8babae739aab7c03437445c7e9dd49aeb0982",
+      "bytes": 17328
+    },
+    {
+      "repository": "context",
+      "path": "core/journey_service.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/journey_service.py",
+      "sha256": "47e097573a4ed756204a49fc5be101c958207f0e5d3da8e5852905befaa65cdf",
+      "bytes": 41945
+    },
+    {
+      "repository": "context",
+      "path": "core/ontology.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/ontology.py",
+      "sha256": "eb65ce2299832191fc460caab0537f4664f041c197bfdf5de634cf04ed3a90b4",
+      "bytes": 1187
+    },
+    {
+      "repository": "context",
+      "path": "core/document_state.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/document_state.py",
+      "sha256": "76db4c062fbfe9defba7d4e1467f9e28a08ce50fe684976e8bc041cec95956ff",
+      "bytes": 19341
+    },
+    {
+      "repository": "context",
+      "path": "core/company_replacement.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/company_replacement.py",
+      "sha256": "3756ab97dc3c1814c992496b52b95dc1f3a041f16bf6fd3957d42dce419d6b7c",
+      "bytes": 9657
+    },
+    {
+      "repository": "context",
+      "path": "core/application_restart.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/application_restart.py",
+      "sha256": "e127202a9f02b746f3ec69b0126ee16d2955e69a8831c09db2909bdb9edbad56",
+      "bytes": 5441
+    },
+    {
+      "repository": "context",
+      "path": "core/platform_operations.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/platform_operations.py",
+      "sha256": "803151c8e057b1bc3e0a1b6192123009bab55ed2f678459abdf89225b48f7cc7",
+      "bytes": 10051
+    },
+    {
+      "repository": "context",
+      "path": "core/document_validation.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/document_validation.py",
+      "sha256": "7218cceb2831790b77dc7c7e4a38973c4a11c62cc1aa6d41931b165a44b4df70",
+      "bytes": 24806
+    },
+    {
+      "repository": "context",
+      "path": "core/material_requirements.py",
+      "absolute_path": "/Users/andredw/workspace/dintal/dintal-tools/src/mcp-tools/dintal-addon-cust-onbd-context/core/material_requirements.py",
+      "sha256": "9bf1cdd9fd0e7b89329a0741213df0c0b5e10ac467e7de30216a722d2ea7cbb9",
+      "bytes": 7448
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+  "source_fingerprint": "5736abc9068bdcc0a04c156c74bf95ebd00effd70e28aa0417cf4c82d8e724dd",
+  "package_fingerprint": "0faf052acd71f146084b6393625d082b23d5472f5a7a2144a5c4fc3a4131521f",
+  "document": {
+    "title": "7.17深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函",
+    "sender": "市发展和改革委员会",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "fa11192dde661eeb131092b2755a853f2983cfe788c3209fa4fcf39a56cd7404",
+      "path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 130519,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "30dc9aa2026bdd131c400a5cbac10b4a3d0f83c46047ca9e58b6abd0a5495764",
+      "path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/原文/深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.docx",
+      "name": "深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.docx",
+      "format": "docx",
+      "size_bytes": 26451,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "2c2472e96474f2a611e5ee36677d13c38ad8532596b2ad7b8b4c145c3aec0174",
+      "path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/原文/深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.ofd",
+      "name": "深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.ofd",
+      "format": "ofd",
+      "size_bytes": 180664,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 54879,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b3f968c4712a118521a4784849c9e3712161f3304c745981706843af5bd84cc2",
+      "path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6880,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函各有关单位：为全面总结宣传我市绿色低碳发展成效，加快推动经济社会发展全面绿色转型，我委计划编制《深圳市绿色低碳发展白皮书（2026）》（以下简称《白皮书》），拟于2026年深圳国家低碳城论坛期间正式发布。为确保《白皮书》数据翔实准确、充分展现各领域绿色转型整体成效与工作亮点，现商请各相关部门协助提供相关领域可公开宣传数据及政策成效等资料（包括但不限于）（详见附件1）。请各部门紧扣绿色低碳发展方向，系统梳理“十四五”期间工作情况，重点聚焦政策落地、特色创新举措及行业领域突破性成果等，注重提炼核心指标数据，全面客观反映本领域绿色低碳发展工作实绩与特色优势。请各区围绕所列方向（包括但不限于）（详见附件2），推荐具有示范引领作用的典型案例，请将推荐案例汇总至1个Word文档中（文档命名为：XX区-绿色低碳白皮书典型案!\"#$%&'()*+\n\n## 第 2 页\n\n2例），文档内各案例标题格式为“项目名称-实施单位-领域方向”，每个案例需配3张高清实景图片，并直接插入在对应案例文字的下方。案例内容统一采用“项目概况—核心举措—量化成效—示范价值”结构，重点说明项目在降碳、减污、扩绿等方面具体成效，篇幅800字左右。请各单位于7月17日（星期五）18:00前，将资料及案例电子版反馈至我委。专此致函。附件：1.各部门资料需求清单2.各区典型案例推荐方向深圳市发展和改革委员会2026年7月8日（联系人：曹冲，电话：88127969）20262967\n\n## 第 3 页\n\n3附件1各相关部门资料需求清单一、市委金融办“十四五”时期，深圳市绿色金融政策发布及实施情况；绿色信贷、绿色债券、碳金融、绿色保险等绿色金融产品供给与服务工作成效；ESG金融产品及服务成效。二、市工业和信息化局截至2025年底，国家级及市级绿色工厂、绿色工业园区、绿色供应链管理企业保有量数据。“十四五”时期，工业领域节能降碳工作成效及亮点（含相关政策文件发布实施情况、实施节能技改、能效“领跑者”、开展能源审计、能源诊断等情况）。三、市规划和自然资源局“十四五”期间，深圳森林、绿地、公园建设、森林碳汇、蓝碳交易、生态保护修复等领域政策文件发布实施情况，工作成效及亮点。四、市生态环境局截至2025年底，碳普惠相关数据（参与人次、累计减排量等）；气候投融资项目库规模及相关数据。“十四五”时期，绿色低碳领域相关政策发布实施情况；近零碳排放试点工作成效（含不同类型项目数量、年减碳量等）、绿色生活创建行动工作成效（自然学校、环境教育基地创建等）；固体废物回收利用情况以及相关数据。\n\n## 第 4 页\n\n4五、市住房建设局截至2025年底，建筑废弃物资源化利用相关情况。“十四五”时期，绿色低碳领域相关政策发布实施情况；建筑领域节能降碳工作成效（如建筑电碳协同监管平台应用、高星级绿色建筑与装配式建筑规模化发展、BIM与CIM技术应用、超低能耗及近零能耗建筑等）。“十四五”时期，建筑废弃物回收与再利用政策发布实施情况及相关工作成效。六、市交通运输局截至2025年底，水水中转比例、绿色出行分担率数据。“十四五”时期，交通领域节能降碳与资源循环利用工作成效及亮点（含相关政策文件发布情况，机场、港口等交通枢纽绿色低碳化改造，交通工具及非道路移动机械清洁低碳化推广，优化多式联运体系等情况）。七、市商务局截至2025年底，深圳二手商品及细分领域交易规模数据，各类再生资源回收利用情况。“十四五”时期，绿色低碳相关政策发布实施情况；绿色消费工作成效（如废弃电器电子产品回收与利用等）、绿色商场建设成效；绿色低碳产业出海、产品出口及国际交流合作等成效。八、市市场监管局“十四五”时期，碳足迹、绿色产品等绿色低碳领域标准及认证工作成效。九、市城管和综合执法局截至2025年底，生活垃圾回收利用情况。“十四五”时期，生活垃圾焚烧工作成效及垃圾填埋场生态修复工作成\n\n## 第 5 页\n\n5效。生活垃圾回收工作成效（如住宅区集中分类投放点配置、垃圾收运车辆配置、“深i回收”智能回收体系建设等情况）。十、市水务局“十四五”时期，水资源节约集约利用、污水处理低碳治理、河湖、流域生态修复、碧道建设、流域生态产品价值实现、海绵城市建设、水务基础设施绿色低碳升级等情况。十一、市机关事务管理局“十四五”时期，深入推行公共机构合同能源管理工作成效（含释放公共领域节能改造市场需求、激发节能服务产业活力等情况）、公共机构节能降碳工作成效（节约型公共机构、节水型单位、公共机构能效领跑者等）。十二、人民银行深圳市分行“十四五”时期，深圳市绿色信贷、绿色债券、碳金融、绿色保险等绿色金融产品供给与服务工作成效；ESG金融产品及服务成效。十三、深圳证券交易所“十四五”或2025年深圳A股上市公司ESG披露率、ESG相关文件发布及实施情况。十四、深圳供电局“十四五”时期，电网相关领域绿色化、低碳化发展工作成效及亮点。\n\n## 第 6 页\n\n6附件2各区典型案例推荐方向一、工业节能降碳如工业园区综合能效提升与近零碳改造、企业碳管理等。二、建筑节能降碳如建筑领域虚拟电厂聚合调控、高星级绿色建筑BIM/CIM全流程应用、模块化建筑、近零碳、近零能耗建筑等。三、交通运输节能降碳如超充、光储超充一体化、绿色港口与岸电改造、零碳航站楼与机场低碳化改造、交通设施智能化绿色化升级等。四、能源领域节能降碳如海上风电规模化开发、数字电网等。五、数字基础设施节能降碳如绿色数据中心、5G基站等节能降碳改造等。六、公共机构节能降碳如公共机构节能降碳、合同能源管理等。七、循环经济如动力电池梯次利用基地、建筑废弃物再生项目、全链条无废园区、快递包装绿色减量与循环共用、餐厨垃圾资源\n\n## 第 7 页\n\n7化处置与高值化利用、废旧电子产品回收拆解与贵金属再生、生活垃圾焚烧发电协同处置等。八、绿色服务如林业碳汇挂牌拍卖交易、合同能源管理、龙头企业全链条ESG管理与披露服务、绿色信贷支持低碳产业创新融资、气候投融资项目库落地与精准对接服务、ESG创新试点等。九、绿色空间如生态修复、全域水环境综合治理、零碳公园、美丽海湾保护、生物多样性保护廊道与栖息地建设等。十、绿色生活消费如碳普惠、二手闲置物品流转平台、社区智能垃圾分类回收体系、无废商圈、外卖包装全链路绿色行动等。十一、绿色开放合作如新能源、新能源汽车、节能环保等绿色低碳产品、技术、标准出海，展会论坛等交流活动等。",
+    "primary_text_sha256": "8c9f4f7d73a431534da844d2ce22faa1dcc5895b57ee1c5bd96b775b4a5d4c77",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/原文/深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.ofd",
+      "text_source_path": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a/原文/深圳市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函.ofd",
+      "text_source_sha256": "2c2472e96474f2a611e5ee36677d13c38ad8532596b2ad7b8b4c145c3aec0174",
+      "primary_text_chars": 2798,
+      "selected_text_chars": 2798
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 10,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函各有关单位：为全面总结宣传我市绿色低碳发展成效，加快推动经济社会发展全面绿色转型，我委计划编制《深圳市绿色低碳发展白皮书（2026）》（以下简称《白皮书》），拟于2026年深圳国家低碳城论坛期间正式发布。",
+        "start": 23,
+        "end": 155,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-02",
+          "L1-03",
+          "L1-04",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E11",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "现商请各相关部门协助提供相关领域可公开宣传数据及政策成效等资料（包括但不限于）（详见附件1）。",
+        "start": 191,
+        "end": 238,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:23-155",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函各有关单位：为全面总结宣传我市绿色低碳发展成效，加快推动经济社会发展全面绿色转型，我委计划编制《深圳市绿色低碳发展白皮书（2026）》（以下简称《白皮书》），拟于2026年深圳国家低碳城论坛期间正式发布。",
+          "actions": [
+            "编制",
+            "报送"
+          ],
+          "object": "《深圳市绿色低碳发展白皮书（2026）》撰写素材的函各有关单位：为全面总结宣传我市绿色低碳发展成效，加快推动经济社会发展全面绿色转型，我委计划编制《深圳市绿色低碳发展白皮书（2026）》（以下简称《白皮书》），拟于2026年深圳国家低碳城论",
+          "collective_scope_terms": [
+            "各有关单位"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:191-238",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "现商请各相关部门协助提供相关领域可公开宣传数据及政策成效等资料（包括但不限于）（详见附件1）。",
+          "collective_scope_terms": [
+            "各相关部门"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:332-592",
+          "source_quote": "请各区围绕所列方向（包括但不限于）（详见附件2），推荐具有示范引领作用的典型案例，请将推荐案例汇总至1个Word文档中（文档命名为：XX区-绿色低碳白皮书典型案!\"#$%&'()*+ ## 第 2 页 2例），文档内各案例标题格式为“项目名称-实施单位-领域方向”，每个案例需配3张高清实景图片，并直接插入在对应案例文字的下方。",
+          "actions": [
+            "汇总"
+          ],
+          "object": "至1个Word文档中（文档命名为：XX区-绿色低碳白皮书典型案",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "发改局",
+          "source_actor": "市发展和改革委员会",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:726-735",
+          "source_quote": "2例），文档内各案例标题格式为“项目名称-实施单位-领域方向”，每个案例需配3张高清实景图片，并直接插入在对应案例文字的下方。案例内容统一采用“项目概况—核心举措—量化成效—示范价值”结构，重点说明项目在降碳、减污、扩绿等方面具体成效，篇幅800字左右。请各单位于7月17日（星期五）18:00前，将资料及案例电子版反馈至我委。专此致函。附件：1.各部门资料需求清单2.各区典型案例推荐方向深圳市发展和改革委员会2026年7月8日（联系人：曹冲，电话：88127969）20262967",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 2,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 3,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-ee4deb144cf699c992f8",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e82826e723da70d1787e",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6a6f20ce53f82100616e",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ad5ebd9d62cc5ce25bef",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b3ecd5999994a6221aec",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-929024ac63f7b63ed316",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-07e25e738958edfe3d09",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区建筑工务署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-223911c2492b8822be1b",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "区机关事务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9bb8eb992a5e5228e405",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "市生态环境局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7de560b0e4a58492a937",
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:82841d2b95ed722342dec9051ea6099bbfa36e5fcafeb50e6c06f1ee06cdb5e0",
+      "quote": "转办意见：接市发展和改革委员会关于商请报送《深圳市绿色低碳发展白皮书（2026）》撰写素材的函，转请区发改局牵头，会同区科工信局、区住建局、区水务局、区城管和综合执法局、区商务局、区建筑工务署、区机关事务局、市生态环境局福田局、市交通运输局福田局根据来文要求围绕所列方向（包括但不限于附件2），推荐具有示范引领作用的典型案例",
+      "locator": "chars:135-297",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

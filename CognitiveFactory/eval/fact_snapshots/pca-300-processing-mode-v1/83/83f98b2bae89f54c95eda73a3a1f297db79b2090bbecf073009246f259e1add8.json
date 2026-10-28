@@ -1,0 +1,1460 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b3d41522dd3f3516f091ad3b8a3dfe77f13b475f209161af0112813729cfe7de",
+    "extraction_context_fingerprint": "c5460647bd0a44b7b5d7a99da469b6fb77c87ff98e09b3e731ed02e32e3794b2",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "83f98b2bae89f54c95eda73a3a1f297db79b2090bbecf073009246f259e1add8"
+  },
+  "packet_digest": "05be3afe290d49db279c0286d82eabc2f11bebc98285571e2f3f73231c7bff31",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aeb8d5211-6c94-481f-b141-4d87876d0d94a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "一、健全重点时段会商研判与监测预警联动\n各区（含新区、合作区）地质灾害、危险边坡和地面坍塌防\n治牵头部门（以下简称各区牵头部门）、市规划和自然资源局各\n区管理局（以下简称各管理局）、各区教育局要在常态化信息共\n享基础上，聚焦“五一”“端午”“龙舟水”、台风季、高考、\n中考、暑假等关键时段加密专项会商，重点针对考点学校、寄宿\n制学校、临山临水学校、地下管网复杂学校等区域开展精准风险\n研判，细化分场景防控策略。各管理局要优化涉校预警推送路径，\n确保预警信息第一时间直达教育部门和学校，同步提供风险提示\n与防御建议。各区教育局要健全分级响应机制，接到预警后立即\n指导学校规范采取调整教学、临时停课、封闭危险区域、组织避\n险转移等措施，确保响应及时、处置规范、应转尽转、不漏一人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加密专项会商",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "优化涉校预警推送路径",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "健全分级响应机制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "关键时段",
+            "type": "时间",
+            "concept_id": null
+          },
+          {
+            "text": "考点学校、寄宿制学校、临山临水学校、地下管网复杂学校等区域",
+            "type": "区域",
+            "concept_id": null
+          },
+          {
+            "text": "预警信息",
+            "type": "信息",
+            "concept_id": null
+          },
+          {
+            "text": "风险提示与防御建议",
+            "type": "信息",
+            "concept_id": null
+          },
+          {
+            "text": "分级响应机制",
+            "type": "机制",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保响应及时、处置规范、应转尽转、不漏一人",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区牵头部门",
+            "normalized_unit": "各区牵头部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:467-493",
+                "quote": "各区（含新区、合作区）地质灾害、危险边坡和地面坍塌防",
+                "source_ref": "seg-021"
+              },
+              {
+                "locator": "正文:494-522",
+                "quote": "治牵头部门（以下简称各区牵头部门）、市规划和自然资源局各",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "各管理局",
+            "normalized_unit": "市规划和自然资源局各区管理局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:494-522",
+                "quote": "治牵头部门（以下简称各区牵头部门）、市规划和自然资源局各",
+                "source_ref": "seg-022"
+              },
+              {
+                "locator": "正文:523-551",
+                "quote": "区管理局（以下简称各管理局）、各区教育局要在常态化信息共",
+                "source_ref": "seg-023"
+              }
+            ]
+          },
+          {
+            "text": "各区教育局",
+            "normalized_unit": "各区教育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-551",
+                "quote": "区管理局（以下简称各管理局）、各区教育局要在常态化信息共",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:447-466",
+            "quote": "一、健全重点时段会商研判与监测预警联动",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:467-493",
+            "quote": "各区（含新区、合作区）地质灾害、危险边坡和地面坍塌防",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:494-522",
+            "quote": "治牵头部门（以下简称各区牵头部门）、市规划和自然资源局各",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:523-551",
+            "quote": "区管理局（以下简称各管理局）、各区教育局要在常态化信息共",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:552-580",
+            "quote": "享基础上，聚焦“五一”“端午”“龙舟水”、台风季、高考、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:581-609",
+            "quote": "中考、暑假等关键时段加密专项会商，重点针对考点学校、寄宿",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:610-638",
+            "quote": "制学校、临山临水学校、地下管网复杂学校等区域开展精准风险",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:639-668",
+            "quote": "研判，细化分场景防控策略。各管理局要优化涉校预警推送路径，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:669-697",
+            "quote": "确保预警信息第一时间直达教育部门和学校，同步提供风险提示",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:698-726",
+            "quote": "与防御建议。各区教育局要健全分级响应机制，接到预警后立即",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:727-755",
+            "quote": "指导学校规范采取调整教学、临时停课、封闭危险区域、组织避",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:756-785",
+            "quote": "险转移等措施，确保响应及时、处置规范、应转尽转、不漏一人。",
+            "source_ref": "seg-031"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二、强化关键节点隐患排查整治闭环管理\n各区要组织辖区学校（含市属学校）在汛前、“五一”假期\n前、端午假期前、“龙舟水”期间、高考中考前、台风来临前等\n重要节点，对校园及周边地质灾害、危险边坡和地面坍塌风险隐\n患开展全覆盖排查，重点核查校舍周边、高陡边坡、挡墙、操场、\n管网密集区、临崖临水路段、学生集中活动区域等关键部位，建\n立动态管理台账。各区牵头部门、各管理局应主动向区教育局推\n送可能影响校园安全的相关隐患清单，提供核查识别、风险定级\n技术支撑，指导实施分类整治。区教育局要督促学校落实日常巡\n## 第 3 页\n查、监测管护与整改销号责任，对已完成治理的点位开展跟踪复\n核，形成排查、建档、整治、管护、复核的全流程闭环管理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展全覆盖排查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "建立动态管理台账",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "推送可能影响校园安全的相关隐患清单",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "提供核查识别、风险定级技术支撑",
+            "concept_id": "action:E13"
+          },
+          {
+            "text": "指导实施分类整治",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "督促学校落实日常巡查、监测管护与整改销号责任",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "开展跟踪复核",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "校园及周边地质灾害、危险边坡和地面坍塌风险隐患",
+            "type": "风险隐患",
+            "concept_id": null
+          },
+          {
+            "text": "校舍周边、高陡边坡、挡墙、操场、管网密集区、临崖临水路段、学生集中活动区域等关键部位",
+            "type": "部位",
+            "concept_id": null
+          },
+          {
+            "text": "动态管理台账",
+            "type": "台账",
+            "concept_id": null
+          },
+          {
+            "text": "隐患清单",
+            "type": "清单",
+            "concept_id": null
+          },
+          {
+            "text": "日常巡查、监测管护与整改销号责任",
+            "type": "责任",
+            "concept_id": null
+          },
+          {
+            "text": "已完成治理的点位",
+            "type": "点位",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "形成排查、建档、整治、管护、复核的全流程闭环管理",
+        "deliverables": [
+          {
+            "text": "动态管理台账",
+            "artifact_type": "台账"
+          },
+          {
+            "text": "隐患清单",
+            "artifact_type": "清单"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:805-831",
+                "quote": "各区要组织辖区学校（含市属学校）在汛前、“五一”假期",
+                "source_ref": "seg-033"
+              }
+            ]
+          },
+          {
+            "text": "各区牵头部门",
+            "normalized_unit": "各区牵头部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:949-977",
+                "quote": "立动态管理台账。各区牵头部门、各管理局应主动向区教育局推",
+                "source_ref": "seg-038"
+              }
+            ]
+          },
+          {
+            "text": "各管理局",
+            "normalized_unit": "市规划和自然资源局各区管理局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:949-977",
+                "quote": "立动态管理台账。各区牵头部门、各管理局应主动向区教育局推",
+                "source_ref": "seg-038"
+              }
+            ]
+          },
+          {
+            "text": "区教育局",
+            "normalized_unit": "区教育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1007-1035",
+                "quote": "技术支撑，指导实施分类整治。区教育局要督促学校落实日常巡",
+                "source_ref": "seg-040"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:786-804",
+            "quote": "二、强化关键节点隐患排查整治闭环管理",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:805-831",
+            "quote": "各区要组织辖区学校（含市属学校）在汛前、“五一”假期",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:832-860",
+            "quote": "前、端午假期前、“龙舟水”期间、高考中考前、台风来临前等",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:861-889",
+            "quote": "重要节点，对校园及周边地质灾害、危险边坡和地面坍塌风险隐",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:890-919",
+            "quote": "患开展全覆盖排查，重点核查校舍周边、高陡边坡、挡墙、操场、",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:920-948",
+            "quote": "管网密集区、临崖临水路段、学生集中活动区域等关键部位，建",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:949-977",
+            "quote": "立动态管理台账。各区牵头部门、各管理局应主动向区教育局推",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:978-1006",
+            "quote": "送可能影响校园安全的相关隐患清单，提供核查识别、风险定级",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:1007-1035",
+            "quote": "技术支撑，指导实施分类整治。区教育局要督促学校落实日常巡",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1041-1049",
+            "quote": "## 第 3 页",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1051-1079",
+            "quote": "查、监测管护与整改销号责任，对已完成治理的点位开展跟踪复",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1080-1107",
+            "quote": "核，形成排查、建档、整治、管护、复核的全流程闭环管理。",
+            "source_ref": "seg-043"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "三、规范宣传培训与防灾演练计划管理\n各区牵头部门、各管理局、各区教育局每年要结合“5·12”\n防灾减灾日等重要时间节点，联合制定本辖区校园地质灾害、危\n险边坡和地面坍塌防治宣传、培训、演练专项计划，明确目标任\n务、实施内容、覆盖范围和完成时限，于每年汛前报送市规划和\n自然资源局、市教育局备案。区教育局要将地质灾害、危险边坡\n和地面坍塌防治知识融入日常安全教育、教职工培训和校园文化\n活动，提升师生识险避险、自救互救能力。各区牵头部门、各管\n理局要组织专家入校指导，提供科普资料、培训课件与技术支持，\n指导学校优化演练方案。受相关风险威胁的学校要按计划开展实\n战化避险演练，科学设置疏散路线与避险场所，强化组织保障，\n严防次生安全事故，提升演练实效性。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "联合制定本辖区校园地质灾害、危险边坡和地面坍塌防治宣传、培训、演练专项计划",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "报送市规划和自然资源局、市教育局备案",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "融入日常安全教育、教职工培训和校园文化活动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "组织专家入校指导",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "提供科普资料、培训课件与技术支持",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "指导学校优化演练方案",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "开展实战化避险演练",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "专项计划",
+            "type": "计划",
+            "concept_id": null
+          },
+          {
+            "text": "地质灾害、危险边坡和地面坍塌防治知识",
+            "type": "知识",
+            "concept_id": null
+          },
+          {
+            "text": "科普资料、培训课件与技术支持",
+            "type": "资料",
+            "concept_id": null
+          },
+          {
+            "text": "演练方案",
+            "type": "方案",
+            "concept_id": null
+          },
+          {
+            "text": "疏散路线与避险场所",
+            "type": "场所",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "提升师生识险避险、自救互救能力",
+        "deliverables": [
+          {
+            "text": "专项计划",
+            "artifact_type": "计划"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区牵头部门",
+            "normalized_unit": "各区牵头部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1126-1154",
+                "quote": "各区牵头部门、各管理局、各区教育局每年要结合“5·12”",
+                "source_ref": "seg-045"
+              }
+            ]
+          },
+          {
+            "text": "各管理局",
+            "normalized_unit": "市规划和自然资源局各区管理局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1126-1154",
+                "quote": "各区牵头部门、各管理局、各区教育局每年要结合“5·12”",
+                "source_ref": "seg-045"
+              }
+            ]
+          },
+          {
+            "text": "各区教育局",
+            "normalized_unit": "各区教育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1126-1154",
+                "quote": "各区牵头部门、各管理局、各区教育局每年要结合“5·12”",
+                "source_ref": "seg-045"
+              }
+            ]
+          },
+          {
+            "text": "区教育局",
+            "normalized_unit": "区教育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1242-1270",
+                "quote": "自然资源局、市教育局备案。区教育局要将地质灾害、危险边坡",
+                "source_ref": "seg-049"
+              }
+            ]
+          },
+          {
+            "text": "受相关风险威胁的学校",
+            "normalized_unit": "受相关风险威胁的学校",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1359-1387",
+                "quote": "指导学校优化演练方案。受相关风险威胁的学校要按计划开展实",
+                "source_ref": "seg-053"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "于每年汛前报送",
+            "subject": "专项计划",
+            "handoff": "市规划和自然资源局、市教育局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1108-1125",
+            "quote": "三、规范宣传培训与防灾演练计划管理",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:1126-1154",
+            "quote": "各区牵头部门、各管理局、各区教育局每年要结合“5·12”",
+            "source_ref": "seg-045"
+          },
+          {
+            "locator": "正文:1155-1183",
+            "quote": "防灾减灾日等重要时间节点，联合制定本辖区校园地质灾害、危",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1184-1212",
+            "quote": "险边坡和地面坍塌防治宣传、培训、演练专项计划，明确目标任",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1213-1241",
+            "quote": "务、实施内容、覆盖范围和完成时限，于每年汛前报送市规划和",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1242-1270",
+            "quote": "自然资源局、市教育局备案。区教育局要将地质灾害、危险边坡",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1271-1299",
+            "quote": "和地面坍塌防治知识融入日常安全教育、教职工培训和校园文化",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1300-1328",
+            "quote": "活动，提升师生识险避险、自救互救能力。各区牵头部门、各管",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1329-1358",
+            "quote": "理局要组织专家入校指导，提供科普资料、培训课件与技术支持，",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1359-1387",
+            "quote": "指导学校优化演练方案。受相关风险威胁的学校要按计划开展实",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1388-1416",
+            "quote": "战化避险演练，科学设置疏散路线与避险场所，强化组织保障，",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1417-1434",
+            "quote": "严防次生安全事故，提升演练实效性。",
+            "source_ref": "seg-055"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "四、严格校园规划建设源头管控与过程监管\n各区要严格落实校园规划建设地质灾害风险防控要求，新\n建、改扩建学校必须依法开展地质灾害危险性评估，各有关单位\n在规划选址、用地审批、项目建设等环节从严把关，严禁在地质\n灾害高风险区、隐患点威胁范围内选址建校。对已建成并投入使\n用、位于高风险区域的校园，优先纳入地质灾害综合治理或避险\n搬迁计划，分类推进风险化解。各区教育局要严格执行校园建设\n## 第 4 页\n安全标准，强化全过程安全管理；各管理局要强化评估成果监管\n与技术审查，从源头防范地质灾害安全风险。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实校园规划建设地质灾害风险防控要求",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "开展地质灾害危险性评估",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "从严把关",
+            "concept_id": "action:E13"
+          },
+          {
+            "text": "优先纳入地质灾害综合治理或避险搬迁计划",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "分类推进风险化解",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "执行校园建设安全标准",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化全过程安全管理",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化评估成果监管与技术审查",
+            "concept_id": "action:E13"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新建、改扩建学校",
+            "type": "学校",
+            "concept_id": null
+          },
+          {
+            "text": "规划选址、用地审批、项目建设等环节",
+            "type": "环节",
+            "concept_id": null
+          },
+          {
+            "text": "已建成并投入使用、位于高风险区域的校园",
+            "type": "校园",
+            "concept_id": null
+          },
+          {
+            "text": "地质灾害综合治理或避险搬迁计划",
+            "type": "计划",
+            "concept_id": null
+          },
+          {
+            "text": "校园建设安全标准",
+            "type": "标准",
+            "concept_id": null
+          },
+          {
+            "text": "评估成果",
+            "type": "成果",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "从源头防范地质灾害安全风险",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1455-1480",
+                "quote": "各区要严格落实校园规划建设地质灾害风险防控要求，新",
+                "source_ref": "seg-057"
+              }
+            ]
+          },
+          {
+            "text": "各有关单位",
+            "normalized_unit": "各有关单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1481-1509",
+                "quote": "建、改扩建学校必须依法开展地质灾害危险性评估，各有关单位",
+                "source_ref": "seg-058"
+              }
+            ]
+          },
+          {
+            "text": "各区教育局",
+            "normalized_unit": "各区教育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1597-1625",
+                "quote": "搬迁计划，分类推进风险化解。各区教育局要严格执行校园建设",
+                "source_ref": "seg-062"
+              }
+            ]
+          },
+          {
+            "text": "各管理局",
+            "normalized_unit": "市规划和自然资源局各区管理局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1641-1669",
+                "quote": "安全标准，强化全过程安全管理；各管理局要强化评估成果监管",
+                "source_ref": "seg-064"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1435-1454",
+            "quote": "四、严格校园规划建设源头管控与过程监管",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1455-1480",
+            "quote": "各区要严格落实校园规划建设地质灾害风险防控要求，新",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1481-1509",
+            "quote": "建、改扩建学校必须依法开展地质灾害危险性评估，各有关单位",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1510-1538",
+            "quote": "在规划选址、用地审批、项目建设等环节从严把关，严禁在地质",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1539-1567",
+            "quote": "灾害高风险区、隐患点威胁范围内选址建校。对已建成并投入使",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1568-1596",
+            "quote": "用、位于高风险区域的校园，优先纳入地质灾害综合治理或避险",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1597-1625",
+            "quote": "搬迁计划，分类推进风险化解。各区教育局要严格执行校园建设",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1631-1639",
+            "quote": "## 第 4 页",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1641-1669",
+            "quote": "安全标准，强化全过程安全管理；各管理局要强化评估成果监管",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1670-1690",
+            "quote": "与技术审查，从源头防范地质灾害安全风险。",
+            "source_ref": "seg-065"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "五、加强暑期家校协同与出行安全引导\n每年暑假前，各学校要通过致家长一封信、家长会、班级微\n信群、校园公众号、电子屏等多种渠道，面向全体学生及家长开\n展地质灾害、危险边坡和地面坍塌防范安全专题提示。提醒家长\n密切关注出行目的地气象预警、地质灾害预警及城市安全相关信\n息，合理安排出行计划；引导学生及家长暑期出游自觉远离山区、\n沟谷、陡坡、临崖、临水等地质灾害易发区域，注意观察道路沉\n降、塌陷等迹象，不在危险区域逗留、野游、露营；遇强降雨、\n大风等恶劣天气，应立即停止户外活动，迅速撤离至安全地带，\n共同筑牢家校协同安全防线。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展地质灾害、危险边坡和地面坍塌防范安全专题提示",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "提醒家长密切关注出行目的地气象预警、地质灾害预警及城市安全相关信息",
+            "concept_id": "action:E19"
+          },
+          {
+            "text": "引导学生及家长暑期出游自觉远离山区、沟谷、陡坡、临崖、临水等地质灾害易发区域",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全体学生及家长",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "出行目的地气象预警、地质灾害预警及城市安全相关信息",
+            "type": "信息",
+            "concept_id": null
+          },
+          {
+            "text": "山区、沟谷、陡坡、临崖、临水等地质灾害易发区域",
+            "type": "区域",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "共同筑牢家校协同安全防线",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各学校",
+            "normalized_unit": "各学校",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1709-1735",
+                "quote": "每年暑假前，各学校要通过致家长一封信、家长会、班级微",
+                "source_ref": "seg-067"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "每年暑假前",
+            "subject": "专题提示",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1691-1708",
+            "quote": "五、加强暑期家校协同与出行安全引导",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1709-1735",
+            "quote": "每年暑假前，各学校要通过致家长一封信、家长会、班级微",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1736-1764",
+            "quote": "信群、校园公众号、电子屏等多种渠道，面向全体学生及家长开",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1765-1793",
+            "quote": "展地质灾害、危险边坡和地面坍塌防范安全专题提示。提醒家长",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1794-1822",
+            "quote": "密切关注出行目的地气象预警、地质灾害预警及城市安全相关信",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1823-1852",
+            "quote": "息，合理安排出行计划；引导学生及家长暑期出游自觉远离山区、",
+            "source_ref": "seg-071"
+          },
+          {
+            "locator": "正文:1853-1881",
+            "quote": "沟谷、陡坡、临崖、临水等地质灾害易发区域，注意观察道路沉",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1882-1910",
+            "quote": "降、塌陷等迹象，不在危险区域逗留、野游、露营；遇强降雨、",
+            "source_ref": "seg-073"
+          },
+          {
+            "locator": "正文:1911-1939",
+            "quote": "大风等恶劣天气，应立即停止户外活动，迅速撤离至安全地带，",
+            "source_ref": "seg-074"
+          },
+          {
+            "locator": "正文:1940-1953",
+            "quote": "共同筑牢家校协同安全防线。",
+            "source_ref": "seg-075"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "（一）加强组织领导。各区要切实履行属地主体责任，坚持\n人民至上、生命至上，统筹推进校园地质灾害、危险边坡和地面\n坍塌防范工作，健全部门协同、上下联动、权责清晰的推进机制，\n细化工作举措，强化督促检查，确保各项任务落地见效。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹推进校园地质灾害、危险边坡和地面坍塌防范工作",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "健全部门协同、上下联动、权责清晰的推进机制",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "细化工作举措",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "强化督促检查",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范工作",
+            "type": "工作",
+            "concept_id": null
+          },
+          {
+            "text": "推进机制",
+            "type": "机制",
+            "concept_id": null
+          },
+          {
+            "text": "工作举措",
+            "type": "举措",
+            "concept_id": null
+          },
+          {
+            "text": "督促检查",
+            "type": "检查",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保各项任务落地见效",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1961-1987",
+                "quote": "（一）加强组织领导。各区要切实履行属地主体责任，坚持",
+                "source_ref": "seg-077"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1961-1987",
+            "quote": "（一）加强组织领导。各区要切实履行属地主体责任，坚持",
+            "source_ref": "seg-077"
+          },
+          {
+            "locator": "正文:1988-2016",
+            "quote": "人民至上、生命至上，统筹推进校园地质灾害、危险边坡和地面",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:2017-2046",
+            "quote": "坍塌防范工作，健全部门协同、上下联动、权责清晰的推进机制，",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2047-2072",
+            "quote": "细化工作举措，强化督促检查，确保各项任务落地见效。",
+            "source_ref": "seg-080"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-007",
+        "obligation_text": "（二）加强资金保障。各区要统筹安排财政资金，保障校园\n地质灾害、危险边坡和地面坍塌风险隐患排查、治理、监测预警、\n宣传培训、应急演练等工作经费，规范资金使用管理，提高资金\n使用效益，为防范应对工作提供坚实支撑。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹安排财政资金",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "保障校园地质灾害、危险边坡和地面坍塌风险隐患排查、治理、监测预警、宣传培训、应急演练等工作经费",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "规范资金使用管理",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "财政资金",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "工作经费",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "资金使用管理",
+            "type": "管理",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为防范应对工作提供坚实支撑",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2073-2099",
+                "quote": "（二）加强资金保障。各区要统筹安排财政资金，保障校园",
+                "source_ref": "seg-081"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "财政资金"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2073-2099",
+            "quote": "（二）加强资金保障。各区要统筹安排财政资金，保障校园",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:2100-2129",
+            "quote": "地质灾害、危险边坡和地面坍塌风险隐患排查、治理、监测预警、",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:2130-2158",
+            "quote": "宣传培训、应急演练等工作经费，规范资金使用管理，提高资金",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2159-2178",
+            "quote": "使用效益，为防范应对工作提供坚实支撑。",
+            "source_ref": "seg-084"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-008",
+        "obligation_text": "（三）加强经验总结。各区要及时梳理工作中的有效做法、\n典型案例和经验成效，按要求报送工作情况。市规划和自然资源\n局、市教育局适时总结推广优秀经验，推动全市校园地质灾害、\n危险边坡和地面坍塌防治工作整体提升。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理工作中的有效做法、典型案例和经验成效",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "报送工作情况",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "有效做法、典型案例和经验成效",
+            "type": "经验",
+            "concept_id": null
+          },
+          {
+            "text": "工作情况",
+            "type": "情况",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "校园地质灾害、危险边坡和地面坍塌防范应对",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "推动全市校园地质灾害、危险边坡和地面坍塌防治工作整体提升",
+        "deliverables": [
+          {
+            "text": "工作情况",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2194-2220",
+                "quote": "（三）加强经验总结。各区要及时梳理工作中的有效做法、",
+                "source_ref": "seg-086"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2194-2220",
+            "quote": "（三）加强经验总结。各区要及时梳理工作中的有效做法、",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:2221-2249",
+            "quote": "典型案例和经验成效，按要求报送工作情况。市规划和自然资源",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2250-2278",
+            "quote": "局、市教育局适时总结推广优秀经验，推动全市校园地质灾害、",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2279-2297",
+            "quote": "危险边坡和地面坍塌防治工作整体提升。",
+            "source_ref": "seg-089"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-64",
+        "quote": "## 文件：市规划和自然资源局+市教育局关于进一步深化校园地质灾害、危险边坡和地面坍塌防范应对协调联动工作机制的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:76-87",
+        "quote": "深圳市规划和自然资源局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:88-94",
+        "quote": "深圳市教育局",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:95-112",
+        "quote": "深规划资源函〔2026〕1393号",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:113-131",
+        "quote": "市规划和自然资源局市教育局关于进一步",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:132-150",
+        "quote": "深化校园地质灾害、危险边坡和地面坍塌",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:151-165",
+        "quote": "防范应对协调联动工作机制的函",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:166-173",
+        "quote": "各区人民政府：",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:174-199",
+        "quote": "为深入贯彻落实习近平总书记关于防灾减灾救灾重要论述",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:200-227",
+        "quote": "精神，全面落实《广东省自然资源厅广东省教育厅关于加强校",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:228-256",
+        "quote": "园地质灾害防范应对部门协调联动工作机制的通知》（粤自然资",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:257-288",
+        "quote": "函〔2026〕139号，详见附件）要求及市委、市政府相关工作部",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:289-317",
+        "quote": "署，进一步健全我市自然资源、教育部门及相关单位的协调联动",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:318-346",
+        "quote": "体系，压紧压实属地管理、行业领域监管和学校主体责任，全面",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:347-375",
+        "quote": "提升重点时段、重点区域地质灾害、危险边坡和地面坍塌综合防",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:376-404",
+        "quote": "范能力，全力保障广大师生生命财产安全，现就进一步深化我市",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:405-432",
+        "quote": "校园相关灾害风险防范应对协调联动工作机制有关事项要求如",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:437-445",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:2302-2327",
+        "quote": "附件：广东省自然资源厅广东省教育厅关于加强校园地质",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2328-2351",
+        "quote": "灾害防范应对部门协调联动工作机制的通知（粤自然",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2352-2365",
+        "quote": "资函〔2026〕139号)",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2366-2375",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2376-2386",
+        "quote": "2026年5月11日",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2387-2417",
+        "quote": "（联系人及电话：市规划和自然资源局黄倩倩，83536274；",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2418-2447",
+        "quote": "徐昇，83555942；市教育局卢燕婷，88125711）",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2453-2461",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:2463-2473",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2474-2487",
+        "quote": "抄送：各管理局、评估中心。",
+        "source_ref": "seg-099"
+      }
+    ],
+    "document_deadlines": [
+      "于每年汛前报送市规划和自然资源局、市教育局备案",
+      "每年暑假前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "协调"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

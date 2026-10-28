@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/andredw/workspace/cognitive/artifacts/five-layer-architecture/architecture.json",
+  "output": "/Users/andredw/workspace/cognitive/artifacts/five-layer-architecture/architecture.html",
+  "specification": {
+    "sha256": "bf67a09106292acf8dccd85b42cb892e2db43da80d5824d128274d2eb4bcb614",
+    "bytes": 3846
+  },
+  "artifact": {
+    "sha256": "008129281f4501e2fc76822b12ac07477e08d724476c4efe634c5ef83760c2a2",
+    "bytes": 709213
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

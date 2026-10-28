@@ -1,0 +1,248 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "2eb73b6e4337b9bcb9c27b72e80a98b2e8fee4f8a88078dca2b823b6dd35f34e",
+    "extraction_context_fingerprint": "6c72743f8beaa5c612bfe13be4f5a4dc833709fbac2dac58ffd7ad9f80d9db85",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "ad7098713bc9241c5ececbb36d24c4e2ee9eedba126430f6b564022efc4c62b7"
+  },
+  "packet_digest": "5b92ec02fd87fa497c8adceb4ebeb738926ef3df692ef9ffd0287750307d2eb6",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aac7b87a7-e3a0-49ec-a0ca-3b8030367cf6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "各有关单位，各区政府（新区管委会）：\n为高标准筹备好APEC林业部长级会议，根据《2026年APEC\n林业部长级会议深圳指挥部工作方案》及5月9日下午APEC林\n业部长级会议深圳指挥部第一次工作会议要求，现请指挥部各成\n员单位填写表格，提供分管领导、处室领导、经办人的姓名、职\n务、联系方式等相关信息，表格请于5月13日前通过粤政易报\n送至联系人处。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填写表格",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "表格",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "分管领导、处室领导、经办人的姓名、职务、联系方式等相关信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "提供APEC林业部长级会议联系人信息",
+        "deliverables": [
+          {
+            "text": "联系人信息表",
+            "artifact_type": "表格"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "指挥部各成员单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:200-228",
+                "quote": "业部长级会议深圳指挥部第一次工作会议要求，现请指挥部各成",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "各区政府（新区管委会）",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-137",
+                "quote": "各有关单位，各区政府（新区管委会）：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "指挥部各成员单位及各区政府（新区管委会）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易报送"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5月13日前",
+            "subject": "表格",
+            "handoff": "报送至联系人处"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:119-137",
+            "quote": "各有关单位，各区政府（新区管委会）：",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:138-169",
+            "quote": "为高标准筹备好APEC林业部长级会议，根据《2026年APEC",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:170-199",
+            "quote": "林业部长级会议深圳指挥部工作方案》及5月9日下午APEC林",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:200-228",
+            "quote": "业部长级会议深圳指挥部第一次工作会议要求，现请指挥部各成",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:229-257",
+            "quote": "员单位填写表格，提供分管领导、处室领导、经办人的姓名、职",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:258-286",
+            "quote": "务、联系方式等相关信息，表格请于5月13日前通过粤政易报",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:287-294",
+            "quote": "送至联系人处。",
+            "source_ref": "seg-013"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-44",
+        "quote": "## 文件：市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:56-67",
+        "quote": "深圳市规划和自然资源局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:68-85",
+        "quote": "深规划资源函〔2026〕1383号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:86-107",
+        "quote": "市规划和自然资源局关于商请提供APEC林业",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:108-118",
+        "quote": "部长级会议联系人的函",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:138-169",
+        "quote": "为高标准筹备好APEC林业部长级会议，根据《2026年APEC",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:170-199",
+        "quote": "林业部长级会议深圳指挥部工作方案》及5月9日下午APEC林",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:295-309",
+        "quote": "专此函商，恳请大力支持为盼。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:310-319",
+        "quote": "附件：联系人信息表",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:320-329",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:330-340",
+        "quote": "2026年5月11日",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:342-350",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:352-376",
+        "quote": "（联系人及电话：李无边，15361571140）",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:377-387",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-020"
+      }
+    ],
+    "document_deadlines": [
+      "表格请于5月13日前通过粤政易报送至联系人处"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

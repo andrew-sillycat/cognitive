@@ -1,0 +1,428 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+  "source_fingerprint": "2ba0235775aa1c05e5a9742596c8bd1cb55c60392b359debd9d9b343c8095568",
+  "package_fingerprint": "c5759245bcb312d598b102993a14f2985d5cd0dbc7ab55420b55de92132e3375",
+  "document": {
+    "title": "市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "6f76dc636772366f97e365ca807a44ecaf6232ae1331168e359ed7bd00c047eb",
+      "path": "a8856deef-9737-418d-aaa8-4634cf74be38a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 163985,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "43e29eef74293efb981feacf543f96a53d06d85a12300d5dc670fb735825de02",
+      "path": "a8856deef-9737-418d-aaa8-4634cf74be38a/原文/市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知.ofd",
+      "name": "市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 139554,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "ec3337d4588de86e00a384d0939e9ba12f6730be67d3e55b13c5ec319d26d01c",
+      "path": "a8856deef-9737-418d-aaa8-4634cf74be38a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 54714,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d6489cf2b8ee90c53bf161ce636c3061e351eaf772eec562198665777178ab79",
+      "path": "a8856deef-9737-418d-aaa8-4634cf74be38a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 56277,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "17e9ad82873a512bb7563291b86b52ad27b3cbdca6fa229ca5efbc0522fd3e54",
+      "path": "a8856deef-9737-418d-aaa8-4634cf74be38a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4723,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市规划和自然资源局文件深规划资源〔2026〕476号市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知各区人民政府（新区、合作区管委会）：为深入贯彻落实习近平总书记关于安全生产工作的重要指示精神，牢固树立和践行安全发展理念，坚持人民至上，生命至上，严格遵循“安全第一、预防为主、综合治理”方针，全面落实“三管三必须”要求，深刻汲取各地近期典型事故教训，全力防范因违法建筑和违法用地导致的安全隐患，结合自然资源领域安全生产治本攻坚三年行动、《广东省自然资源厅关于印发2026年安全生产工作要点和任务清单的通知》（粤自然资函〔2026〕\n\n## 第 2 页\n\n—2—198号）等有关工作要求，现就进一步做好规划土地执法领域安全工作通知如下：一、提高站位，坚决落实安全生产主体责任各区（含新区、合作区，下同）要深入学习践行习近平总书记“要以‘时时放心不下’的责任感抓好安全生产，把制度完善起来，把责任落实下去”的指示要求，严格落实“党政同责、一岗双责、齐抓共管、失职追责”和“三管三必须”的工作要求，全力完成治本攻坚三年行动收官任务。要强化统筹领导，坚持“一把手”负总责，分管同志具体抓，严格落实行业安全生产主体责任制，严肃查处各类规划土地违法行为，确保安全生产与查处违法建筑和违法用地工作同部署、同推进、同落实。二、铁腕执法，突出重点查处违法行为各区要突出工作重点，持续保持规划土地执法工作高压态势，强化源头管控，全力防范因违法建筑和违法用地导致的安全隐患。一是对违法新建、顶风抢建、违规改建的要“一冒头就打、一动土就拆”，依法采取“迳行拆除”措施，将违建消除在萌芽状态。二是对部、省、市下发的违法建筑和违法用地线索进行认真核查，严格依法处理，坚决查处整改到位。三是对已作出行政处罚决定未执行到位的违建（基坑）要实施“四清两断”整改措施，坚决消除安全隐患。四是对高速公路沿线、铁路沿线、危险边坡、山脚下、废弃采石场、余泥渣土受纳场、垃圾填埋场、危\n\n## 第 3 页\n\n—3—险化学品等高危行业建设项目等重点区域周边的违法建筑和违法用地，发现一处，依法从严从快拆除查处一处。五是紧盯重大活动、节假日及汛期等关键时段的巡查防控，对存在严重安全隐患的违法建筑要及时采取空楼、转移住户等安全措施，确保人员安全。六是强化执法工作安全保障。定期开展各类执法人员安全生产宣传培训，不断提升安全生产风险防范意识，在各类执法活动中及时做好安全生产风险应对预案，从源头上杜绝执法过程中发生的安全生产事故。七是遵循“谁拥有谁负责、谁使用谁负责”的原则，加大普法宣传和警示教育力度，充分衔接基层社会治理工作，进一步压实违法当事人的安全生产管理主体责任。因责任不落实、隐患不整改引发安全生产事故的，依法从严追究其民事、行政、刑事责任。三、加强协同，多措并举消除安全隐患各区要进一步强化规划土地执法与其他板块工作在安全生产领域的协同推进，对辖区开展的各类安全隐患排查整治专项行动中发现的违法建设行为，依照专项整治行动要求妥善处理，同步开展执法查处。对存在有案不查、大案小查、查处不彻底、相关行政处罚决定未落实到位、未依法移交移送、违法状态长期未消除等问题的，要切实加强督促指导和行政执法监督，加快推动查处整改到位，及时消除已发现的安全隐患。请各区高度重视，加强组织领导，认真履职尽责，持续做好\n\n## 第 4 页\n\n—4—规划土地执法有关安全管理工作。年度相关工作开展情况请于2026年12月20日前以区政府（新区、合作区管委会）名义书面报送至我局。特此通知。市规划和自然资源局2026年7月15日（联系人：孙玉龙；联系电话：13480823706）公开方式：依申请公开深圳市规划和自然资源局办公室2026年7月15日印发",
+    "primary_text_sha256": "e3807333cc6352b3a4d84acad2c36d82e8800e623752564009716e34f87934ff",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a8856deef-9737-418d-aaa8-4634cf74be38a/原文/市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知.ofd",
+      "text_source_path": "a8856deef-9737-418d-aaa8-4634cf74be38a/原文/市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知.ofd",
+      "text_source_sha256": "43e29eef74293efb981feacf543f96a53d06d85a12300d5dc670fb735825de02",
+      "primary_text_chars": 1564,
+      "selected_text_chars": 1564
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:d6489cf2b8ee90c53bf161ce636c3061e351eaf772eec562198665777178ab79",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各区要突出工作重点，持续保持规划土地执法工作高压态势，强化源头管控，全力防范因违法建筑和违法用地导致的安全隐患。",
+        "start": 589,
+        "end": 645,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各区要进一步强化规划土地执法与其他板块工作在安全生产领域的协同推进，对辖区开展的各类安全隐患排查整治专项行动中发现的违法建设行为，依照专项整治行动要求妥善处理，同步开展执法查处。",
+        "start": 1188,
+        "end": 1277,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请于2026年12月20日前以区政府（新区、合作区管委会）名义书面报送至我局。",
+        "start": 1439,
+        "end": 1478,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年12月20日前",
+        "deadline_texts": [
+          "于2026年12月20日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:589-645",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各区要突出工作重点，持续保持规划土地执法工作高压态势，强化源头管控，全力防范因违法建筑和违法用地导致的安全隐患。",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1188-1277",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各区要进一步强化规划土地执法与其他板块工作在安全生产领域的协同推进，对辖区开展的各类安全隐患排查整治专项行动中发现的违法建设行为，依照专项整治行动要求妥善处理，同步开展执法查处。",
+          "actions": [
+            "推进",
+            "排查",
+            "开展"
+          ],
+          "object": "对辖区开展的各类安全隐患排查整治专项行动中发现的违法建设行为，依照专项整治行动要求妥善处理，同步开展执法查处",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1439-1478",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "请于2026年12月20日前以区政府（新区、合作区管委会）名义书面报送至我局。",
+          "actions": [
+            "报送"
+          ],
+          "object": "至我局",
+          "deadline_texts": [
+            "2026年12月20日"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-482",
+          "source_quote": "## 第 1 页 深圳市规划和自然资源局文件深规划资源〔2026〕476号市规划和自然资源局关于进一步做好规划土地执法领域安全工作的通知各区人民政府（新区、合作区管委会）：为深入贯彻落实习近平总书记关于安全生产工作的重要指示精神，牢固树立和践行安全发展理念，坚持人民至上，生命至上，严格遵循“安全第一、预防为主、综合治理”方针，全面落实“三管三必须”要求，深刻汲取各地近期典型事故教训，全力防范因违法建筑和违法用地导致的安全隐患，结合自然资源领域安全生产治本攻坚三年行动、《广东省自然资源厅关于印发2026年安全生产工作要点和任务清单的通知》（粤自然资函〔2026〕 ## 第 2 页 —2—198号）等有关工作要求，现就进一步做好规划土地",
+          "actions": [
+            "做好",
+            "落实",
+            "完善"
+          ],
+          "object": "规划土地执法领域安全工作的通知各区人民政府（新区、合作区管委会）：为深入贯彻落实习近平总书记关于安全生产工作的重要指示精神，牢固树立和践行安全发展理念，坚持人民至上，生命至上，严格遵循“安全第一、预防为主、综合治理”方针，全面落实“三管三必",
+          "actors": [
+            {
+              "source_actor": "深圳市规划和自然资源局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市规划和自然资源局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各区（含新区、合作区，下同）"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1373-1429",
+          "source_quote": "请各区高度重视，加强组织领导，认真履职尽责，持续做好 ## 第 4 页 —4—规划土地执法有关安全管理工作。",
+          "actions": [
+            "做好",
+            "组织"
+          ],
+          "object": "领导，认真履职尽责，持续做好",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:1483-1492",
+          "source_quote": "—4—规划土地执法有关安全管理工作。年度相关工作开展情况请于2026年12月20日前以区政府（新区、合作区管委会）名义书面报送至我局。特此通知。市规划和自然资源局2026年7月15日（联系人：孙玉龙；联系电话：13480823706）公开方式：依申请公开深圳市规划和自然资源局办公室2026年7月15日印发",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-004",
+            "EV-005"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年12月20日前",
+      "2026年12月20日"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 5,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-97126c624b0eac23920b",
+      "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+      "role": "lead",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d6489cf2b8ee90c53bf161ce636c3061e351eaf772eec562198665777178ab79",
+      "quote": "拟办意见：建议请区城管和综合执法局杨曙光同志牵头，会同市规自局福田局，按照来文要求抓好落实，切实做好我区规划土地执法有关安全管理工作，并按要求报送年度工作情况",
+      "locator": "chars:230-309",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d17cf640d8e6dae4e3e5",
+      "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d6489cf2b8ee90c53bf161ce636c3061e351eaf772eec562198665777178ab79",
+      "quote": "拟办意见：建议请区城管和综合执法局杨曙光同志牵头，会同市规自局福田局，按照来文要求抓好落实，切实做好我区规划土地执法有关安全管理工作，并按要求报送年度工作情况",
+      "locator": "chars:230-309",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "92fb9ea8e71a3f80b5227b3353b227cdd26e2e9f0a413e5563526a74fe804466",
+    "extraction_context_fingerprint": "6bc02f72318fb63d3fb82b31ea5be41702895e52784c4c72b132114aea546211",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "b0d757c7e54d3b9dee344ca5fd0242cb538e870e7c168dc63cfc7c02d5976b6d"
+  },
+  "packet_digest": "5236bdc254d92304da902d68340fb0341806c518863177bccbd1e46f4e23d5de",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "10件，请上述各区加快认领，并分派到具体承办部门开始复查",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快认领",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "分派到具体承办部门",
+            "concept_id": "action:E05"
+          }
+        ],
+        "objects": [
+          {
+            "text": "信访件",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "信访事项排查起底",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "完成认领并分派到具体承办部门开始复查",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "宝安区",
+            "normalized_unit": "宝安区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:381-410",
+                "quote": "一、信访件待认领进展：宝安区8222件，龙岗区5502件，",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "龙岗区",
+            "normalized_unit": "龙岗区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:381-410",
+                "quote": "一、信访件待认领进展：宝安区8222件，龙岗区5502件，",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "龙华区",
+            "normalized_unit": "龙华区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:411-445",
+                "quote": "龙华区3171件，光明区2355件，南山区2018件，罗湖区1603",
+                "source_ref": "seg-018"
+              }
+            ]
+          },
+          {
+            "text": "光明区",
+            "normalized_unit": "光明区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:411-445",
+                "quote": "龙华区3171件，光明区2355件，南山区2018件，罗湖区1603",
+                "source_ref": "seg-018"
+              }
+            ]
+          },
+          {
+            "text": "南山区",
+            "normalized_unit": "南山区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:411-445",
+                "quote": "龙华区3171件，光明区2355件，南山区2018件，罗湖区1603",
+                "source_ref": "seg-018"
+              }
+            ]
+          },
+          {
+            "text": "罗湖区",
+            "normalized_unit": "罗湖区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:411-445",
+                "quote": "龙华区3171件，光明区2355件，南山区2018件，罗湖区1603",
+                "source_ref": "seg-018"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:446-477",
+                "quote": "件，福田区1512件，坪山区407件，盐田区137件，大鹏新区",
+                "source_ref": "seg-019"
+              }
+            ]
+          },
+          {
+            "text": "坪山区",
+            "normalized_unit": "坪山区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:446-477",
+                "quote": "件，福田区1512件，坪山区407件，盐田区137件，大鹏新区",
+                "source_ref": "seg-019"
+              }
+            ]
+          },
+          {
+            "text": "盐田区",
+            "normalized_unit": "盐田区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:446-477",
+                "quote": "件，福田区1512件，坪山区407件，盐田区137件，大鹏新区",
+                "source_ref": "seg-019"
+              }
+            ]
+          },
+          {
+            "text": "大鹏新区",
+            "normalized_unit": "大鹏新区管委会",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:446-477",
+                "quote": "件，福田区1512件，坪山区407件，盐田区137件，大鹏新区",
+                "source_ref": "seg-019"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区政府（新区管委会、合作区管委会）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:478-506",
+            "quote": "10件，请上述各区加快认领，并分派到具体承办部门开始复查",
+            "source_ref": "seg-020"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信\n访复核，并尽快在住建部系统中完成填报。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快信访复核",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "尽快在住建部系统中完成填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "信访件",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "信访事项排查起底",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "完成信访复核并填报",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "龙岗区",
+            "normalized_unit": "龙岗区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:633-665",
+                "quote": "罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "罗湖区",
+            "normalized_unit": "罗湖区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:633-665",
+                "quote": "罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "龙华区",
+            "normalized_unit": "龙华区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:633-665",
+                "quote": "罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区政府（新区管委会、合作区管委会）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:633-665",
+            "quote": "罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:666-685",
+            "quote": "访复核，并尽快在住建部系统中完成填报。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "请各区政府高度重视，压实责任，增强信访力量，务必于6\n月1日前完成认领及复核填报工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "压实责任",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "增强信访力量",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "完成认领及复核填报工作",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "信访件",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "信访事项排查起底",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "完成认领及复核填报工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "各区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:686-712",
+                "quote": "请各区政府高度重视，压实责任，增强信访力量，务必于6",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区政府（新区管委会、合作区管委会）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "6月1日前",
+            "subject": "完成认领及复核填报工作",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:686-712",
+            "quote": "请各区政府高度重视，压实责任，增强信访力量，务必于6",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:713-729",
+            "quote": "月1日前完成认领及复核填报工作。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "三、住建部选取部分案件定为重点案件，要求本周内核实\n是否属于住建领域、填报案件办结率。请各区核实填写附件表\n格，6月1日（星期一）下午下班前通过粤政易报送至我局联系",
+        "intent": [],
+        "actions": [
+          {
+            "text": "核实",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "填写附件表格",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送至我局",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重点案件",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "附件表格",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "信访事项排查起底",
+            "concept_id": "event:government_service-25"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "核实是否属于住建领域、填报案件办结率",
+        "deliverables": [
+          {
+            "text": "附件表格",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区政府",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:756-783",
+                "quote": "是否属于住建领域、填报案件办结率。请各区核实填写附件表",
+                "source_ref": "seg-030"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区政府（新区管委会、合作区管委会）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "6月1日（星期一）下午下班前",
+            "subject": "通过粤政易报送至我局",
+            "handoff": "深圳市住房和建设局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:730-755",
+            "quote": "三、住建部选取部分案件定为重点案件，要求本周内核实",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:756-783",
+            "quote": "是否属于住建领域、填报案件办结率。请各区核实填写附件表",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:784-812",
+            "quote": "格，6月1日（星期一）下午下班前通过粤政易报送至我局联系",
+            "source_ref": "seg-031"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-57",
+        "quote": "## 文件：（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项的提醒函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:59-67",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:69-78",
+        "quote": "深圳市住房和建设局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:79-94",
+        "quote": "深圳市住房和建设局关于住建领域",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:95-108",
+        "quote": "信访事项排查起底（第三批）",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:109-117",
+        "quote": "办理工作的提醒函",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:118-137",
+        "quote": "各区政府（新区管委会、合作区管委会）：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:138-163",
+        "quote": "住建领域信访事项排查起底办理工作是住建部为落实集中",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:164-191",
+        "quote": "化解信访问题专项行动暨民生领域信访问题集中治理工作做出",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:192-220",
+        "quote": "的专门部署。根据住建部、省住建厅有关要求，我局于4月13",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:221-248",
+        "quote": "日下发了第一批、第二批工作台账。在各区政府高位推动及辖",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:249-276",
+        "quote": "区住建、水务、城管、各街道办等相关部门的通力协作下，顺",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:277-304",
+        "quote": "利完成了台账复查复核等任务。现住建部已开发了独立的国家",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:305-332",
+        "quote": "级系统，并通过系统向各省市下发了第三批台账。目前，我市",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:333-360",
+        "quote": "进展较为缓慢，落后于全省大部分城市，根据省住建厅的督办",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:361-380",
+        "quote": "要求，现将相关工作进展及要求通报如下：",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:381-410",
+        "quote": "一、信访件待认领进展：宝安区8222件，龙岗区5502件，",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:411-445",
+        "quote": "龙华区3171件，光明区2355件，南山区2018件，罗湖区1603",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:446-477",
+        "quote": "件，福田区1512件，坪山区407件，盐田区137件，大鹏新区",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:514-522",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:524-551",
+        "quote": "二、已认领的信访件填报进展：深汕特别合作区100%，坪",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:552-592",
+        "quote": "山区76.58%，盐田区56.20%，光明区24.03%，大鹏新区23.08%，",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:593-632",
+        "quote": "福田区17.97%，宝安区16.19%，南山区13.89%，龙华区4.01%，",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:819-828",
+        "quote": "深圳市住房和建设局",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:829-839",
+        "quote": "2026年5月27日",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:840-863",
+        "quote": "（联系人及电话：李伟健15768897689）",
+        "source_ref": "seg-034"
+      }
+    ],
+    "document_deadlines": [
+      "6月1日前",
+      "6月1日（星期一）下午下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "formal_response",
+    "processing_mode_hints": {
+      "processing_mode": "formal_response",
+      "processing_mode_label": "建议诉求答复（办理并正式回复）",
+      "extraction_scope": "抽取建议、提案、诉求或信访事项中的调查、办理、答复与提交义务，明确答复对象和可验收交付物。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "信访"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:formal_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

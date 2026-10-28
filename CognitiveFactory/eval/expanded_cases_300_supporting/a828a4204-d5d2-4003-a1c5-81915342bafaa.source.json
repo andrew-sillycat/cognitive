@@ -1,0 +1,205 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a828a4204-d5d2-4003-a1c5-81915342bafaa",
+  "source_fingerprint": "c8d68a69dc502592e35afd196bdd30bce508c42e406cede0f174a6169567d43d",
+  "package_fingerprint": "27bf1ced08ac2b1b8ba275ea29038d122c19c26f9119162a8eb49dc3f71012dd",
+  "document": {
+    "title": "深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告",
+    "sender": "深圳市住房和建设局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e9005abf632dcbe3ca8a57d3f0adaf2fca760e6256ca50982f20310916aa9cc3",
+      "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.docx.md",
+      "name": "深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.docx.md",
+      "format": "docx",
+      "size_bytes": 10985,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0d12ec598273083d63697b4f712e7dc4003d677877cf21bf585048f912788936",
+      "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.ofd.md",
+      "name": "深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.ofd.md",
+      "format": "ofd",
+      "size_bytes": 11242,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8ab1a328882bc7bc02a545f13d0d83721022ac3f71cb820c2bd912652777355b",
+      "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3128,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.docx.md\n\n深建字〔2026〕87号                 签发人：朱恩平\n\n深圳市住房和建设局关于2026年全省城市\n\n更新工作推进会有关情况的报告\n\n市政府：\n\n2026年4月28日，广东省城市更新工作推进会在揭阳市召开，省政府分管领导李运副省长视频出席会议并作工作部署讲话。省住房城乡建设厅主要负责同志及分管负责同志，省发展改革委、财政厅、自然资源厅、广东金融监管局、国家开发银行广东省分行、中国农业发展银行广东省分行负责同志参加会议，我市市政府副秘书长、一级巡视员产耀东同志和城市更新局主要负责同志参加了本次会议。现将有关情况报告如下。\n\n一、会议主要内容\n\n会前，组织与会人员现地调研揭阳市惠来县蓬莱小区、体育公园、榕城北部水质净化厂、玉浦片区、揭阳古城等城市更新项目。会上，广州市、佛山市、揭阳市、梅州市蕉岭县分别介绍推进城市更新工作的特色做法；省发展改革委、财政厅、自然资源厅、广东金融监管局介绍城市更新工作支持措施；省住房城乡建设厅通报全省城市更新工作情况。\n\n会议明确，城市更新是党中央、国务院着眼于城市发展新阶段作出的重大战略部署，是事关民生福祉、城市转型、安全发展的综合性系统工程。各地各部门要深入学习贯彻习近平总书记关于城市工作的重要论述精神，贯彻落实党的二十大和二十届历次全会关于实施城市更新行动的决策部署，认真落实中央及省委城市工作会议精神，按照省委、省政府工作要求，从政治高度、战略维度、民生角度深刻认识城市更新的重要性和紧迫性，切实把思想和行动统一到党中央决策部署上来，以高度自觉、务实举措推动城市更新走深走实。\n\n会议指出，城市更新大有可为，要确立科学指导，牢牢把握城市更新工作的正确方向。要做到“四个坚持”与算好“四本账”，一是坚持以人为本，把“人心账”算明白，要切实解决民生痛点和老百姓的安居需求；二是坚持运营前置，把“资金账”算清楚，要会算账、用好钱、引“活水”，要精准谋划项目，引入社会力量；三是坚持建管并重，把“长效账”做扎实，让空间“活”起来，让居民“动”起来，提升运营能力和治理能力；四是坚持活化利用，把“文化账”传下去，让历史遗存“活”起来，留存城市记忆。\n\n会议强调，要聚焦重点任务，坚决打好城市更新攻坚战、持久战。一是紧盯城市命脉，筑牢地下管网安全屏障。紧抓有利契机，将地下管网作为城市更新的“良心”工程。坚持系统思维，创新实施“五个同步”建设模式：即道路与管网同步建设，燃气、供水、排水同步改造，主管网与入户管同步衔接，物联感知设备与管网建设同步安装，施工组织与交通疏导同步推进，最大限度减少施工扰民，全面提升城市生命线的韧性与智慧化管理水平。二是紧扣急难愁盼，绘就宜居安居幸福底色。推进老旧小区内外兼修改造，用好专项资金，聚焦节能、适老、电梯及停车等痛点，深化自主更新、原拆原建试点，发现问题要立行立改，建立长效管理机制。城中村改造要分类施策，推广“整治提升+局部拆除”、跨村统筹及房票安置等创新模式，通过“以购代建”消化存量安置房，并结合需求合理配建保障性住房，实现村民快速安置与新市民住有所居双赢。完整社区（未来社区）建设要示范引领，聚焦“一老一小”及全龄友好需求，统筹补齐设施短板，借鉴先进做法，结合城市体检滚动推进试点建设，打造高品质的社区生活圈。三是激活沉睡资产，重塑老城老厂时代地标。坚持用改革的办法破解空间瓶颈，将低效存量转化为高质量发展的增量。老旧厂区要“腾笼换鸟”，通过提供利用效率，深挖土地潜力，实现亩均效益增长；老旧街区要以文促商，在更新中坚守文化根脉，拒绝千篇一律的商业化，留住城市的烟火气与乡愁记忆；老旧商圈和楼宇要提质增效，通过业态升级、场景再造及功能混合利用，重塑楼宇经济与城市空间价值，注入新的发展动能。\n\n会议要求，要强化支撑保障，确保城市更新各项任务落地见效。一要强化组织领导。各级党委和政府要把城市更新摆在突出位置，市、区两级主要领导要挂帅“出征”，完善“市级统筹、部门联动、分级落实”推进机制。二要强化部门协同。要大力推广“多规合一”和“并联审批”，自然资源、住建等部门建立联动机制，对城市更新项目开辟“绿色通道”，实行容缺受理、并联审批。相关部门要各司其职、密切配合，形成工作合力。三要强化政策供给。要多方面建立及用好“工具箱”，持续在用地、规划、财税、金融、项目审批等方面探索新路径、新模式。四要强化多元参与。探索政府引导、市场运作、公众参与的可持续实施模式，真正实现共建共治共享。五要强化安全底线。确保施工安全、结构安全、文保安全、廉政安全。\n\n二、我市落实举措\n\n深入推进城市更新行动，既事关城市安全稳定、市民福祉、形象品质，更是扩内需、稳投资、促转型的重大举措。我局将提高政治站位，以过硬作风、有力举措，攻坚克难、全力以赴推进城市更新行动。2026年是APEC在深圳举办之年，我们将牢记嘱托，不忘初心，按照党中央、国务院决策部署和省委省政府工作部署，稳步有序推进城市更新行动，形成可复制、可推广的经验做法，努力为全省城市更新提质增效作出深圳贡献。\n\n（一）持续深化城市更新政策机制创新\n\n一是完善“一委一办一平台”城市更新统筹协调机制，市住房建设局发挥牵头作用，强化市区联动、部门协作，推动城市更新从分散管理向全域统筹转变。二是深化城市体检与更新联动机制。建立“问题发现—更新解决—效果评估—持续提升”的工作闭环。按需推进专项体检和片区体检，2026年计划覆盖20个街道。三是完善“专项规划-片区策划-项目实施方案”三级实施体系，指导我市城市更新统筹实施，实现战略传导与分级管控、加强公共利益保障与空间统筹、促进项目可操作性与资金平衡。四是科学编制城市更新专项规划。落实国家、省城市更新专项规划要求，依据国土空间规划和城市体检结果，明确更新目标、系统谋划城市更新重点任务、划定27个重点更新片区并制定指引、建立更新储备项目库，提出实施保障。五是加快出台城市更新行动三年实施方案和年度计划并指导实施。统筹推进重点任务，促进城市品质提升，推动形成“多元主体共建、共治、共享”的城市更新可持续发展模式，建设若干城市更新样本工程。六是扩大多元化投融资模式，积极争取中央预算内投资、超长期特别国债、政策性银行专项借款等利好政策，全力申请2026年度中央财政支持实施城市更新行动，发挥带动放大效应。七是用足用好上级利好政策，完善用地、规划、建设、财政等政策保障，健全城市更新技术标准体系，简化优化适用于存量更新改造的建设工程审批管理程序，推广应用城市更新新技术、新工艺、新材料。\n\n（二）聚焦城市更新重点任务打造样板项目\n\n一是推动城市基础设施提质增效。加快燃气、供水、排水、污水等地下管线管网建设改造，因地制宜推进地下综合管廊建设改造。建立健全统筹协调工作机制，有序推进地下管线（管廊）工程与地面道路工程同步实施，一次性敷设到位。2026年全市推进更新老旧市政供水管网38公里以上、修复改造老旧排水管网36公里以上，城市污水收集率稳定在85%以上。\n\n二是扎实推进老旧小区整治改造。积极开展老旧小区综合整治，坚持“留改拆”并举，以保留改造提升为主，结合财政能力与居民意愿，将存在安全隐患和基础设施短板的小区纳入改造计划，科学编制方案，稳步组织实施。2026年全市启动50个城镇老旧小区改造项目。\n\n三是积极探索旧住宅区自主更新路径。结合实际需求，按照国家、省、市技术规范，推进罗湖区红岗花园自主更新试点。以建设“四好”为目标，遵循民生优先原则，探索形成可持续的旧住宅区自主更新政策路径。\n\n四是稳妥有序推进城中村改造。按照拆除新建、整治提升、拆整结合等方式“一村一策”积极稳步推进城中村改造。重点推进群众改造意愿强烈、资金可平衡、补偿方案成熟的项目。2026年全市新增启动19个城中村改造项目，含拆除新建类1个、整治提升类17个、拆整结合类1个。\n\n五是推进完整社区（未来社区）建设。有序推进完整社区建设，统筹推进养老、托育、停车、充电、休闲等设施建设，打造全龄友好、智慧共享、绿色低碳的社区生活圈。2026年全市完成3个完整社区试点建设，推进50个安全韧性社区创建，持续推进全国示范性老年友好型社区创建。\n\n六是推进老旧街区、老旧厂区改造提升。通过局部空间重构、功能转换、业态升级等方式，改造提升旧商业街区、厂区。推进老旧街区整治改造，焕发老旧街区活力；鼓励20大先进制造业园区、工业区块线内老旧厂区通过综合整治提升空间品质，优化产业结构，推动产业转型升级。2026年全市推动老旧街区改造项目2个，推动老旧厂区改造项目9个。\n\n七是推动存量房屋功能转换和混合利用。支持既有非居住建筑物通过实施用途转换的方式盘活存量空间，因地制宜推动商业办公用房改建医疗卫生机构、酒店、教育配套设施、托育机构、养老机构、文体设施、会展空间等。2026年全市推进“商改保”8万平方米，推进前海宝中蓝湾商务中心、南山蛇口片区湾厦中心转化改造为“国际医疗服务综合体”等项目建设。\n\n专此报告。\n\n（此页无正文）\n\n深圳市住房和建设局\n\n2026年4月29日\n\n（联系人：罗瑜，联系电话：83785102、13590385840）\n\n公开方式：不公开\n\n深圳市住房和建设局办公室                2026年4月30日印",
+    "primary_text_sha256": "1aea902361c10cff7a8f29e51389ae2b2db2aa40beb8a4a93b4ae1e2f9aa1ad7",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0d12ec598273083d63697b4f712e7dc4003d677877cf21bf585048f912788936",
+        "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:140-166",
+            "source_quote": "省住房城乡建设厅主要负责同志及分管负责同志，省发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:194-222",
+            "source_quote": "行广东省分行、中国农业发展银行广东省分行负责同志参加会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:250-265",
+            "source_quote": "局主要负责同志参加了本次会议。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1808-1829",
+            "source_quote": "相关部门要各司其职、密切配合，形成工作合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2235-2263",
+            "source_quote": "住房建设局发挥牵头作用，强化市区联动、部门协作，推动城",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8ab1a328882bc7bc02a545f13d0d83721022ac3f71cb820c2bd912652777355b",
+        "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:655-686",
+            "source_quote": "拟办意见：此件呈市领导阅示，建议请市住建局（市城更局）会同市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1127-1152",
+            "source_quote": "各有关单位：此件市领导已批示，现转去，请遵照办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 7,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0d12ec598273083d63697b4f712e7dc4003d677877cf21bf585048f912788936",
+        "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:140-166",
+            "source_quote": "省住房城乡建设厅主要负责同志及分管负责同志，省发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:194-222",
+            "source_quote": "行广东省分行、中国农业发展银行广东省分行负责同志参加会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:250-265",
+            "source_quote": "局主要负责同志参加了本次会议。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1808-1829",
+            "source_quote": "相关部门要各司其职、密切配合，形成工作合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2235-2263",
+            "source_quote": "住房建设局发挥牵头作用，强化市区联动、部门协作，推动城",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8ab1a328882bc7bc02a545f13d0d83721022ac3f71cb820c2bd912652777355b",
+        "path": "验证数据集-300-md/a828a4204-d5d2-4003-a1c5-81915342bafaa_深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:655-686",
+            "source_quote": "拟办意见：此件呈市领导阅示，建议请市住建局（市城更局）会同市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1127-1152",
+            "source_quote": "各有关单位：此件市领导已批示，现转去，请遵照办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市住房和建设局关于2026年全省城市更新工作推进会有关情况的报告.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

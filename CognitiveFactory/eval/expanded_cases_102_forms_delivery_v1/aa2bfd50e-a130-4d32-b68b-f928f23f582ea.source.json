@@ -1,0 +1,313 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+  "source_fingerprint": "8cba03bf9884cfecb978705e13b0e4f55ca18ccea43cdedafb805b605d2f847f",
+  "package_fingerprint": "b0049f50211a9098b6856ce1fe3245518b55af7c12edeef7e0d5f20a78c50156",
+  "document": {
+    "title": "关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要（第二十八批次）",
+    "sender": "市住建局",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "bfb4489ae8de17048fa6f2005ddc67fb2cb608909fe4c4dba92cff80e66fa73a",
+      "path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/原文/关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要（第二十八批次）.ofd",
+      "name": "关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要（第二十八批次）.ofd",
+      "format": "ofd",
+      "size_bytes": 139618,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "86d5dbc5b31dd91c776454fd8547015384f4af28358678476eb1636ab4c5f8db",
+      "path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 184065,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9eeea2e1e822dce872590c10ac676e0a0eae9f4452a92aad6bb04f61f4946b5c",
+      "path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 56776,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "4da5e56ff9f3b8c7cb9b1732e6824121b2812615b178bd01b4d2290c88e36fb4",
+      "path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 76392,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3d69ee224372aee2a456d2eaf14970a49ee947dfcc4ebf3a98d12da13873c669",
+      "path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6282,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—深圳市住房和建设局工作会议纪要深建会纪〔2026〕14号深圳市住房和建设局办公室2026年7月3日关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要2026年7月1日上午，市住房建设局党组成员、副局长周小建同志主持召开关于研究城市轨道交通、城际铁路及管廊工程有关事宜的专题会议。会议对36个工程的质量安全提前介入监督申请进行审议，纪要如下：会议原则同意深圳市城市轨道交通22号线22101标施工总承包工程土建三工区、深圳平湖南至盐田港铁路改造工程轨道工程等34个项目的提前介入质量安全监督申请，具体项目清单详见附件。\n\n## 第 2 页\n\n—2—会议指出：（一）关于深圳市轨道交通22号线22101标施工总承包工程土建二工区国交中心站-香梅北站盾构区间右线盾构机于香蜜湖水库下停机保压问题，请地铁集团尽快组织编制停机保压方案并组织专家论证，相关情况及时向市轨道办报告；同时地铁集团需加强与福田区水务局沟通，尽快完善涉水施工审批手续，本次申请续期经审议不予通过。（二）深圳市城市轨道交通15号线15101标施工总承包工程土建七工区洪浪北站近期发生一起起重机械故障伤害事故，事故原因正在调查中，本次洪浪北站主体结构工程续期申请经审议不予通过，宝安公园站主体结构续期申请审议通过。（三）深圳市城市轨道交通15号线15101标施工总承包工程土建八工区流塘站-西乡公园站区间主体结构、12-15号线联络线区间主体结构已取得工规、用规，要求一周内申报办理施工许可证，本次续期申请经审议不予通过。会议要求：一是请地铁集团分管副总经理牵头统筹前期报建工作，主动对接各区政府，加快推进相关报建手续办理进程；针对地铁19号线土地整备问题，要加大统筹协调力度，专题研究解决土地整备堵点难点问题。二是请地铁集团持续提升在建工地文明施工管控水平，严格对标《深圳市建筑工地文明施工标准化提升技术指引》，逐项落地各项标准化管控要求。三是请市轨道办加大力度协调相关部门，对不涉及征拆、审批条件稳定的项目加快审批流程，尽快完善工规、用规手续，及时办\n\n## 第 3 页\n\n—3—理施工许可证。四是请福田区、盐田区、南山区、宝安区、前海管理局、龙华区、龙岗区、坪山区、大鹏新区规自局支持并加快办理辖区内地铁及城际铁路相关项目的用地批准及规划手续。附件：第二十八批次审议通过项目清单参会人员：市住建局法规处李建斌，质安处张冬茵，城建处彭旭季，燃气处徐文录，市政站彭海真、黄晓峰，市水务局杨哲，市轨道办许晟、李诗维，福田区规自局王云超，盐田区规自局熊捷，盐田区交通局游黄阳，南山区规自局林文杰，南山区土整局蒋金洳，南山区发改局柯程鹏，前海管理局孙艺恬，宝安区规自局董智敏，龙华区规自局叶嘉禄，龙岗区规自局张翼，坪山区规自局陈子辉，大鹏新区规自局石晶，深铁建设朱滨顺、戴继、吴燕、孟庆旻，深铁投贾磊、郭振方。\n\n## 第 4 页\n\n—4—分送：各有关单位。深圳市住房和建设局办公室2026年7月3日印发\n\n## 第 5 页\n\n—5—附件：第二十八批次审议通过项目清单序号项目所在区工程名称报建内容1福田区深圳市轨道交通22号线22101标施工总承包工程土建三工区梅丰站（原北环中学站）-凯丰站区间、凯丰站-民乐站区间、梅丰站（原北环中学站）、凯丰站、凯~民区间风井主体结构2福田区深圳市城市轨道交通22号线停车场工区停车场、牵出线主体结构3福田区深圳市轨道交通22号线22101标施工总承包工程土建一工区停车场出入线区间、上沙站小里程折返线区间主体结构施工4盐田区深圳平湖南至盐田港铁路改造工程轨道工程中港区站铺轨、道岔、道床等全部轨道工程。5南山区深圳市城市轨道交通20号线二期工程20111标施工总承包土建二工区高新园站主体结构6南山区深圳市城市轨道交通27号线一期工程施工总承包27101标土建十工区边坡支护工程、基坑围护结构出入线部、运用库围护结构（A1号-A86号；B1号-B118号;C53号-C142号）、给排水管线改迁及恢复工程（不含河道迁改）、中低压燃气管线改迁及恢复工程（不含燃气管道碰口及废除燃气管道处置）7南山区深圳市城市轨道交通27号线一期工程施工总承包27101标土建十工区基坑围护结构咽喉区部分、咽喉区桩基础及抗浮锚杆工程、运用库桩基础工程8南山区深圳市城市轨道交通15号线15101标施工总承包工程车辆段工区工程车辆段主体结构9南山区深圳市城市轨道交通15号线15101标施工总承包工程土建三工区东滨路站～名海站(原创业路站)盾构区间、名海站(原创业路站)主体结构10南山区深圳市城市轨道交通20号线二期工程20111标施工总承包土建一工区白石洲站主体结构（20号线车站主体结构）11南山区深圳市城市轨道交通27号线一期工程施工总承包27101标土建二工区丽水站主体结构\n\n## 第 6 页\n\n—6—12前海合作区深圳市轨道交通15号线15101标施工总承包工程土建二工区月亮湾公园站主体结构工程13前海合作区深圳市城市轨道交通15号线15101标施工总承包工程土建十工区铲湾站（原铲湾中站）附属结构1号风亭及A出入口、2号风亭及B出入口围护结构及主体结构工程14宝安区深圳市城市轨道交通15号线15101标施工总承包工程土建七工区宝安公园站主体结构工程15龙华区深圳市轨道交通22号线22101标施工总承包工程土建四工区民乐站、民新站（原横岭站）、民乐站-民新站（原横岭站）区间明挖段主体结构、民乐站-民新站（原横岭站）区间主体结构16龙华区深圳市城市轨道交通22号线一期工程22101标九工区鹭湖北站-松元厦站区间、松元厦站、松元厦站-桂花站区间、桂花站主体结构工程17龙华区深圳市轨道交通22号线22101标施工总承包工程土建十工区黎光站、桂花站~库坑站、库坑站~黎光站主体结构施工18龙华区深圳市城市轨道交通25号线一期工程25101标施工总承包工程土建三工区龙华站-景龙站区间主体结构工程、龙华站主体工程19龙华区深圳市城市轨道交通25号线一期工程25101标施工总承包工程土建四工区华富站主体工程、龙华公园站-龙华站区间主体工程20龙华区深圳市城市轨道交通27号线一期工程施工总承包27101标土建八工区27号线油福站（25号线）主体结构21龙岗区深圳市城市轨道交通27号线一期工程施工总承包27101标土建九工区岗头西站主体结构杨美北站附属2号风亭组围护结构22龙岗区深圳机场至大亚湾城际深圳机场至坪山段工程2标（五和-聚龙）土建一工区工程五和站西区W15-W34轴主体结构、桥下西侧外挂附属、桥下东侧外挂附属、主体暗挖段。23龙岗区，坪山区深惠城际大鹏支线安装装修一工区龙城站站台门，坪山站和燕子湖站的动力照明、通风空调、给排水、消防、站台门等常规设备安装及装修工程24坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建二工区汤坑站主体结构工程\n\n## 第 7 页\n\n—7—25坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建六工区聚龙站主体结构（1-14轴）工程26坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建三工区宝山站主体结构工程27坪山区深圳市轨道交通19号线19101标施工总承包沙湖停车场综合工区沙湖停车场路基工程、咽喉区桩基、盖板运用库及咽喉区主体结构、出入线明挖主体结构、沙湖停车场出入线给排水管线改迁工程(不含河道迁改)28坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建四工区文化中心站主体结构29坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建五工区燕子岭站（车站）主体结构工程30坪山区深圳市轨道交通14号线共建管廊工程14GL-102标东纵路管廊围护结构工程、主体结构工程31坪山区深圳市城市轨道交通19号线一期工程施工总承包19101标土建四工区新和站主体结构32大鹏新区深惠城际大鹏支线土建六工区大鹏站A号出入口及2号风亭组新、排风亭、B号、C号出入口及3号疏散口。33龙岗区坪山区大鹏新区深惠城际大鹏支线工程施工总承包轨道工区全线合同内的轨道铺设工程（含正线区间、车站、动走线、存车场）34南山区宝安区深圳市城市轨道交通20号线二期工程20111标施工总承包土建三工区中山公园西站~深南北环立交以东区间主体结构工程（左线ZDK22+336.200-ZDK22+621.200右线：YDK22+336.200-YDK22+546.200）",
+    "primary_text_sha256": "649ad4b6a9388f1bd2d15f602bfdf8a82134d5c4b2622a4dfd586098309899bc",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/原文/关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要（第二十八批次）.ofd",
+      "text_source_path": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea/原文/关于研究城市轨道交通、城际铁路及管廊工程建设事宜的会议纪要（第二十八批次）.ofd",
+      "text_source_sha256": "bfb4489ae8de17048fa6f2005ddc67fb2cb608909fe4c4dba92cff80e66fa73a",
+      "primary_text_chars": 3500,
+      "selected_text_chars": 3500
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "explicit_routing_directive_count": 1,
+      "explicit_routing_directives": [
+        "建议请市规自局福田局刘维明同志负责，支持并加快办理"
+      ],
+      "source_ref": "form:sha256:4da5e56ff9f3b8c7cb9b1732e6824121b2812615b178bd01b4d2290c88e36fb4",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请地铁集团尽快组织编制停机保压方案并组织专家论证，相关情况及时向市轨道办报告；同时地铁集团需加强与福田区水务局沟通，尽快完善涉水施工审批手续，本次申请续期经审议不予通过。",
+        "start": 362,
+        "end": 447,
+        "subject": null,
+        "intent_candidates": [
+          "L1-05",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E08",
+          "E12",
+          "E19"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请地铁集团分管副总经理牵头统筹前期报建工作，主动对接各区政府，加快推进相关报建手续办理进程；针对地铁19号线土地整备问题，要加大统筹协调力度，专题研究解决土地整备堵点难点问题。",
+        "start": 665,
+        "end": 753,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请市轨道办加大力度协调相关部门，对不涉及征拆、审批条件稳定的项目加快审批流程，尽快完善工规、用规手续，及时办\n\n## 第 3 页\n\n—3—理施工许可证。",
+        "start": 820,
+        "end": 896,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "请福田区、盐田区、南山区、宝安区、前海管理局、龙华区、龙岗区、坪山区、大鹏新区规自局支持并加快办理辖区内地铁及城际铁路相关项目的用地批准及规划手续。",
+        "start": 898,
+        "end": 972,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-05",
+          "L1-06",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E14",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-34c0998a473e2b104691",
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "role": "lead",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4da5e56ff9f3b8c7cb9b1732e6824121b2812615b178bd01b4d2290c88e36fb4",
+      "quote": "拟办意见：一是建议请区水务局刘慕军同志牵头，会同区重点片区建设发展中心，主动对接地铁集团，配合完善22号线22101标施工总承包工程涉水施工审批手续",
+      "locator": "chars:765-839",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-dcb058fb538195773952",
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4da5e56ff9f3b8c7cb9b1732e6824121b2812615b178bd01b4d2290c88e36fb4",
+      "quote": "二是建议请市规自局福田局刘维明同志负责，支持并加快办理辖区内地铁及城际铁路相关项目的用地批准及规划手续",
+      "locator": "chars:840-891",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f393139e7dcdd0b73e53",
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "role": "co",
+      "unit": "区重点片区建设发展中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4da5e56ff9f3b8c7cb9b1732e6824121b2812615b178bd01b4d2290c88e36fb4",
+      "quote": "拟办意见：一是建议请区水务局刘慕军同志牵头，会同区重点片区建设发展中心，主动对接地铁集团，配合完善22号线22101标施工总承包工程涉水施工审批手续",
+      "locator": "chars:765-839",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

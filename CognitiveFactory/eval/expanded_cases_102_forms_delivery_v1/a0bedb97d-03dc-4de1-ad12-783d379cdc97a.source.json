@@ -1,0 +1,1776 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+  "source_fingerprint": "7fd4900df84a9743f6cec3352f3029566bc7d7c9defb56c62fd43e721b06e0f8",
+  "package_fingerprint": "1c7161ac88f215afb3b2eb65424f041888ba1826131aba3b635f2f3b3e5621eb",
+  "document": {
+    "title": "7.10深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函",
+    "sender": "市城市管理和综合执法局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a765c89a71f83020340e687e8877f57120aeae341b6f2cbdf66d4441abfc3897",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 10244,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "752a3c45619af0ada64a72397077720794f91095d2757974fb4f96a1f81e66ff",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 130525,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "68257e08edb6013599cd03ed428bde44dbe3d9b67cb0797e29029afaeb04f246",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函.ofd",
+      "name": "深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 173291,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx",
+      "name": "附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx",
+      "format": "docx",
+      "size_bytes": 30664,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "a14dad0c0d64c227004972796dcb3c277c76b7e3ac1642ef9200ad6a633e39d0",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件2：深圳市商场和门店外摆经营活动规范（起草说明）.docx",
+      "name": "附件2：深圳市商场和门店外摆经营活动规范（起草说明）.docx",
+      "format": "docx",
+      "size_bytes": 26659,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "bbe804cf2ed5f18f3c78d43248e4264b328e7f0a1c00b418d78f7fc9133d2563",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件3：深圳市商业网点规划(2025-2035).pdf",
+      "name": "附件3：深圳市商业网点规划(2025-2035).pdf",
+      "format": "pdf",
+      "size_bytes": 1625218,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d235edaf9de306ee2c219f0d4b7ecdd2d97844ca7ed37f5c146784adb6e86a11",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/备注.md",
+      "name": "备注.md",
+      "format": "md",
+      "size_bytes": 7596,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "ea92c5d83e5a0ff8217393268855a1409da598c6ade2196ecedd3309ad15eb0e",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/异常.md",
+      "name": "异常.md",
+      "format": "md",
+      "size_bytes": 4398,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 50007,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "468a3812767d0196c4314007957dced63831e8ae5f95cd9cc71d188e28dd6d34",
+      "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 3744,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，附件1）及起草说明（附件2）。现请贵单位结合自身职能和辖区实际，认真研提修改意见，并于2026年7月13日（星期一）下班前将意见建议书面反馈我局（无意见亦请书面反馈）。我局将充分吸纳各方意见建议，对《规范》作进一步修改完善。\n\n## 第 2 页\n\n-2-附件：1.《深圳市商场和门店外摆经营活动规范（征求意见稿）》2.《深圳市商场和门店外摆经营活动规范（征求意见稿）》起草说明3.深圳市商业网点规划(2025-2035)深圳市城市管理和综合执法局2026年7月6日（联系人：魏忠亚；联系电话：83915890）",
+    "primary_text_sha256": "a9717d86ab6fa97fab9cd192f9e0cf712c15702dac34d8bd25d592d87d089d06",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函.ofd",
+      "text_source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函.ofd",
+      "text_source_sha256": "68257e08edb6013599cd03ed428bde44dbe3d9b67cb0797e29029afaeb04f246",
+      "primary_text_chars": 623,
+      "selected_text_chars": 623
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 6,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "## 第 1 页\n\n-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。",
+        "start": 0,
+        "end": 262,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-04",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E09",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "现请贵单位结合自身职能和辖区实际，认真研提修改意见，并于2026年7月13日（星期一）下班前将意见建议书面反馈我局（无意见亦请书面反馈）。",
+        "start": 383,
+        "end": 452,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年7月13日（星期一）",
+        "deadline_texts": [
+          "于2026年7月13日（星期一）"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786",
+        "source_quote": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。",
+        "task_content": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。",
+        "responsibility_actors": [
+          "各区（新区）城管和综合执法部门",
+          "街道办事处"
+        ],
+        "action_terms": [
+          "划定",
+          "执法"
+        ],
+        "territory_terms": [
+          "各区",
+          "辖区",
+          "街道"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_joint_action",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      },
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+        "source_quote": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+        "task_content": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+        "responsibility_actors": [
+          "所在辖区的区（新区）城管和综合执法部门",
+          "街道办事处"
+        ],
+        "action_terms": [
+          "日常巡查",
+          "公示",
+          "巡查",
+          "监管",
+          "管理",
+          "评估"
+        ],
+        "territory_terms": [
+          "辖区",
+          "街道"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_joint_action",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      },
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2213-2281",
+        "source_quote": "第十五条  【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。",
+        "task_content": "第十五条  【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。",
+        "responsibility_actors": [
+          "商场外摆经营者"
+        ],
+        "action_terms": [
+          "管理"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      },
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+        "source_quote": "第十八条  【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。",
+        "task_content": "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。",
+        "responsibility_actors": [
+          "各区（新区）城管和综合执法部门",
+          "商务局",
+          "市场监管局",
+          "公安分局",
+          "生态环境局",
+          "应急管理局等部门"
+        ],
+        "action_terms": [
+          "指导",
+          "检查"
+        ],
+        "territory_terms": [
+          "各区"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      },
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2531-2597",
+        "source_quote": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。",
+        "task_content": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。",
+        "responsibility_actors": [
+          "街道办事处及相关部门"
+        ],
+        "action_terms": [
+          "巡查",
+          "执法",
+          "监管",
+          "维护"
+        ],
+        "territory_terms": [
+          "街道"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      },
+      {
+        "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2690-2774",
+        "source_quote": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。",
+        "task_content": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。",
+        "responsibility_actors": [
+          "各区（新区）城管和综合执法部门"
+        ],
+        "action_terms": [
+          "管理",
+          "组织",
+          "评估"
+        ],
+        "territory_terms": [
+          "各区"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "source_path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx"
+      }
+    ],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+        "path": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a/原文/附件1：深圳市商场和门店外摆经营活动规范（征求意见稿）.docx",
+        "purpose": "route_bearing_sections",
+        "parser": "route-bearing-text/docx+sections/1.0",
+        "source_format": ".docx",
+        "sections_discovered": 6,
+        "route_bearing_sections": [
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786",
+            "source_quote": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。",
+            "task_content": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。",
+            "responsibility_actors": [
+              "各区（新区）城管和综合执法部门",
+              "街道办事处"
+            ],
+            "action_terms": [
+              "划定",
+              "执法"
+            ],
+            "territory_terms": [
+              "各区",
+              "辖区",
+              "街道"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_joint_action",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+            "source_quote": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+            "task_content": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+            "responsibility_actors": [
+              "所在辖区的区（新区）城管和综合执法部门",
+              "街道办事处"
+            ],
+            "action_terms": [
+              "日常巡查",
+              "公示",
+              "巡查",
+              "监管",
+              "管理",
+              "评估"
+            ],
+            "territory_terms": [
+              "辖区",
+              "街道"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_joint_action",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2213-2281",
+            "source_quote": "第十五条  【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。",
+            "task_content": "第十五条  【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。",
+            "responsibility_actors": [
+              "商场外摆经营者"
+            ],
+            "action_terms": [
+              "管理"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+            "source_quote": "第十八条  【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。",
+            "task_content": "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。",
+            "responsibility_actors": [
+              "各区（新区）城管和综合执法部门",
+              "商务局",
+              "市场监管局",
+              "公安分局",
+              "生态环境局",
+              "应急管理局等部门"
+            ],
+            "action_terms": [
+              "指导",
+              "检查"
+            ],
+            "territory_terms": [
+              "各区"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2531-2597",
+            "source_quote": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。",
+            "task_content": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。",
+            "responsibility_actors": [
+              "街道办事处及相关部门"
+            ],
+            "action_terms": [
+              "巡查",
+              "执法",
+              "监管",
+              "维护"
+            ],
+            "territory_terms": [
+              "街道"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2690-2774",
+            "source_quote": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。",
+            "task_content": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。",
+            "responsibility_actors": [
+              "各区（新区）城管和综合执法部门"
+            ],
+            "action_terms": [
+              "管理",
+              "组织",
+              "评估"
+            ],
+            "territory_terms": [
+              "各区"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          }
+        ],
+        "selection_contract": {
+          "evidence_semantics": "仅表示原文明示的主体-动作关系，不直接决定主办或协办",
+          "candidate_set_policy": "open_evidence；不得冒充正式分工表闭集",
+          "full_text_policy": "原文全文不进入模型，仅注入结构化路由承载片段"
+        },
+        "allowed_for_model": true
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-262",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "## 第 1 页 -1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。",
+          "actors": [
+            {
+              "source_actor": "司法局",
+              "canonical_unit": "司法局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "深圳市城市管理和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市城市管理和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市公安局",
+              "canonical_unit": "公安分局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "deadline_texts": [
+            "2023年9月"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:383-452",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "现请贵单位结合自身职能和辖区实际，认真研提修改意见，并于2026年7月13日（星期一）下班前将意见建议书面反馈我局（无意见亦请书面反馈）。",
+          "actions": [
+            "反馈"
+          ],
+          "object": "我局（无意见亦请书面反馈）",
+          "territory_terms": [
+            "辖区"
+          ],
+          "deadline_texts": [
+            "2026年7月13日"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "城管局",
+          "source_actor": "市城市管理和综合执法局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:578-591",
+          "source_quote": "-2-附件：1.《深圳市商场和门店外摆经营活动规范（征求意见稿）》2.《深圳市商场和门店外摆经营活动规范（征求意见稿）》起草说明3.深圳市商业网点规划(2025-2035)深圳市城市管理和综合执法局2026年7月6日（联系人：魏忠亚；联系电话：83915890）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "公安分局"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_normative_duty"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_local"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "capability_matches": [
+            "公安"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "occurrence_count": 1,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "explicit_district_execution_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "district_scope_signals": [
+            "各区"
+          ],
+          "district_action_signals": [
+            "指导",
+            "检查"
+          ],
+          "actions": [
+            "指导、检查"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "街道办事处"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_joint_action"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_district_function"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786"
+          ],
+          "task_samples": [
+            "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+            "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。"
+          ],
+          "occurrence_count": 2,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786"
+          ],
+          "explicit_district_execution_task_samples": [
+            "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+            "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。"
+          ],
+          "district_scope_signals": [
+            "辖区",
+            "街道",
+            "各区"
+          ],
+          "district_action_signals": [
+            "日常巡查",
+            "公示",
+            "巡查",
+            "监管",
+            "管理",
+            "评估"
+          ],
+          "actions": [
+            "日常巡查、公示、巡查、监管、管理、评估",
+            "划定、执法"
+          ],
+          "organization_governance": {
+            "domains": [
+              "街道属地管理",
+              "基层治理",
+              "社区治理",
+              "属地排查",
+              "属地落实"
+            ],
+            "has_territorial_data": false
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+            "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "商务局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "商务局"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_normative_duty"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_local"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "capability_matches": [
+            "商务"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "occurrence_count": 1,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "explicit_district_execution_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "district_scope_signals": [
+            "各区"
+          ],
+          "district_action_signals": [
+            "指导",
+            "检查"
+          ],
+          "actions": [
+            "指导、检查"
+          ],
+          "organization_governance": {
+            "domains": [
+              "商务",
+              "消费促进",
+              "服务业",
+              "消费贷款",
+              "免税店"
+            ],
+            "has_territorial_data": false
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市生态局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "生态环境"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_normative_duty"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_district_function"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "capability_matches": [
+            "生态环境"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "occurrence_count": 1,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "explicit_district_execution_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "district_scope_signals": [
+            "各区"
+          ],
+          "district_action_signals": [
+            "指导",
+            "检查"
+          ],
+          "actions": [
+            "指导、检查"
+          ],
+          "organization_governance": {
+            "domains": [
+              "生态环境"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区生态环境监管",
+            "has_territorial_data": true,
+            "territorial_execution_actions": [
+              "污染源排查",
+              "环境执法",
+              "隐患整治",
+              "辖区环境数据报送"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市监局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "市场监管局"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_normative_duty"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_district_function"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "capability_matches": [
+            "市场监管"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "occurrence_count": 1,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "explicit_district_execution_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "district_scope_signals": [
+            "各区"
+          ],
+          "district_action_signals": [
+            "指导",
+            "检查"
+          ],
+          "actions": [
+            "指导、检查"
+          ],
+          "organization_governance": {
+            "domains": [
+              "市场监管",
+              "食品药品",
+              "广告监管",
+              "知识产权",
+              "标准化",
+              "新能源汽车监管"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区市场监管",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "标准化审查",
+              "知识产权监管"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "应急局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "route_bearing_section"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "route_bearing_responsibility_actor"
+          ],
+          "source_actors": [
+            "应急"
+          ],
+          "actor_assignment_semantics": [
+            "explicit_normative_duty"
+          ],
+          "evidence_grades": [
+            "E1_EXPLICIT_DUTY"
+          ],
+          "document_regimes": [
+            "normative_operating_rule"
+          ],
+          "assignment_scopes": [
+            "direct_normative_duty"
+          ],
+          "current_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "consultation_contribution_statuses": [
+            "confirmed_current_opinion_contributor"
+          ],
+          "contribution_types": [
+            "statutory_text_review"
+          ],
+          "source_actor_levels": [
+            "direct_district_function"
+          ],
+          "territory_fits": [
+            "direct"
+          ],
+          "capability_matches": [
+            "应急管理"
+          ],
+          "contribution_reason_codes": [
+            "CONTRIB-DIRECT-NORMATIVE-DUTY",
+            "CONTRIB-DIRECT-DISTRICT-ACTOR"
+          ],
+          "task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "occurrence_count": 1,
+          "frequency_by_file": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "count": 1
+            }
+          ],
+          "max_occurrence_in_single_source": 1,
+          "source_file_count": 1,
+          "explicit_district_execution_task_count": 1,
+          "explicit_district_execution_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "explicit_district_execution_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "current_territory_joint_responsibility_task_count": 1,
+          "current_territory_joint_responsibility_task_numbers": [
+            "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531"
+          ],
+          "current_territory_joint_responsibility_task_samples": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "district_scope_signals": [
+            "各区"
+          ],
+          "district_action_signals": [
+            "指导",
+            "检查"
+          ],
+          "actions": [
+            "指导、检查"
+          ],
+          "organization_governance": {
+            "domains": [
+              "应急管理",
+              "安全生产",
+              "防灾减灾",
+              "消防",
+              "危化品监管"
+            ],
+            "has_territorial_data": false
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+          ],
+          "include_rules": [
+            "file.route_bearing_section_open_evidence"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+              "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:685-786",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "各区（新区）城管和综合执法部门",
+            "街道办事处"
+          ],
+          "action_terms": [
+            "划定",
+            "执法"
+          ],
+          "territory_terms": [
+            "各区",
+            "辖区",
+            "街道"
+          ],
+          "actor_assignment_semantics": "explicit_joint_action",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。",
+          "source_quote": "外摆经营区域的划定由各区（新区）城管和综合执法部门会同街道办事处，结合辖区商业布局、基础设施、夜间经济活跃度、公众诉求，科学划定本辖区内的外摆经营活动具体区域，并形成清单报市城管和综合执法部门统一发布。"
+        },
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:1707-1812",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "所在辖区的区（新区）城管和综合执法部门",
+            "街道办事处"
+          ],
+          "action_terms": [
+            "日常巡查",
+            "公示",
+            "巡查",
+            "监管",
+            "管理",
+            "评估"
+          ],
+          "territory_terms": [
+            "辖区",
+            "街道"
+          ],
+          "actor_assignment_semantics": "explicit_joint_action",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。",
+          "source_quote": "所在辖区的区（新区）城管和综合执法部门会同街道办事处依据商场提交的外摆经营方案进行综合评估，广泛征求相关部门及社会公众意见，并向社会进行公示公告，切实加强外摆规范设置的前置管理，并由街道办事处纳入日常巡查监管。"
+        },
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2213-2281",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "商场外摆经营者"
+          ],
+          "action_terms": [
+            "管理"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "第十五条 【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。",
+          "source_quote": "第十五条 【商场外摆经营者责任】商场外摆经营者须服从商场责任主体的统一管理，在外摆经营区域、经营业态、营业时间内合法、合规、文明经营。"
+        },
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2444-2531",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "各区（新区）城管和综合执法部门",
+            "商务局",
+            "市场监管局",
+            "公安分局",
+            "生态环境局",
+            "应急管理局等部门"
+          ],
+          "action_terms": [
+            "指导",
+            "检查"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。",
+          "source_quote": "第十八条 【日常监管】各区（新区）城管和综合执法部门、商务局、市场监管局、公安分局、生态环境局、应急管理局等部门应当切实履行法定职责，加强对外摆经营活动的检查、指导和监督。"
+        },
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2531-2597",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "街道办事处及相关部门"
+          ],
+          "action_terms": [
+            "巡查",
+            "执法",
+            "监管",
+            "维护"
+          ],
+          "territory_terms": [
+            "街道"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。",
+          "source_quote": "街道办事处及相关部门应加强对外摆经营活动的巡查和日常监管，强化联合执法和管执联动，及时制止违法行为，积极化解矛盾，维护社会和谐稳定。"
+        },
+        {
+          "source_file_id": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23",
+          "source_locator": "4ddea70e29524769f467d3f73b64bf1c0e22b644dc7029a7a4ebd07f24f69f23#chars:2690-2774",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "各区（新区）城管和综合执法部门"
+          ],
+          "action_terms": [
+            "管理",
+            "组织",
+            "评估"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。",
+          "source_quote": "第二十条 【动态调整】各区（新区）城管和综合执法部门应定期组织对外摆经营区域设置情况进行评估，根据评估结果,适时对外摆的区域、时段、管理要求等进行科学、灵活的优化调整。"
+        }
+      ],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [
+          {
+            "candidate_unit": "公安分局",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [
+              "公安"
+            ],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          },
+          {
+            "candidate_unit": "各街道办",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          },
+          {
+            "candidate_unit": "商务局",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [
+              "商务"
+            ],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          },
+          {
+            "candidate_unit": "市生态局福田",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [
+              "生态环境"
+            ],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          },
+          {
+            "candidate_unit": "市监局福田",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [
+              "市场监管"
+            ],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          },
+          {
+            "candidate_unit": "应急局",
+            "target_role": "co",
+            "constraint_id": "CO-CONSULTATION-CONTRIBUTION-01",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "contribution_types": [
+              "statutory_text_review"
+            ],
+            "capability_matches": [
+              "应急管理"
+            ],
+            "reason_codes": [
+              "CONTRIB-DIRECT-NORMATIVE-DUTY",
+              "CONTRIB-DIRECT-DISTRICT-ACTOR"
+            ],
+            "decision_semantics": "deterministic co: current consultation contribution is confirmed by source structure and governed unit metadata"
+          }
+        ],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月13日（星期一）",
+      "2023年9月",
+      "2026年7月13日"
+    ],
+    "obligation_count": 2,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 6,
+    "attachment_evidence_packet_count": 1,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 6,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-983023c23a0ccfe38640",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "lead",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a0525d78273fd0211ea1",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-bdb4e1b030b7fa466e19",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "co",
+      "unit": "区应急管理局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-98d29a7ad46948917594",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "co",
+      "unit": "福田公安分局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-491627f7e86b1256d6d9",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "co",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-de57c8189f809d7b47b5",
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "role": "co",
+      "unit": "市生态环境局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:99363c761ed062532cf6137227baf4e8bbdb87e5bf7881f3d9117ee3d3cf0268",
+      "quote": "转办意见：接市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函，转请区城管和综合执法局牵头，会同区商务局、区应急管理局、福田公安分局、市市场监管局福田局、市生态环境局福田局、各街道办研提意见",
+      "locator": "chars:140-254",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+  "source_fingerprint": "8484986e6f9bf77c8ca4679a3660b2df938778efbb58779a495a2ed2a7dc34f2",
+  "package_fingerprint": "ed57a1dda584ff0685295c03ee3dc0bfc94aa788009f4c712544624f25c8fe7d",
+  "document": {
+    "title": "广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函",
+    "sender": "市府办",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ee34ea9d73f07d18aa085c15d3c87ba0f7908d2b25aeae050148a154456dc965",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 127490,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "397072a5d49eeed5ae12e09423d51ce6298ef9024761bb8a0443e3eb2c786c73",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/原文/广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.ofd",
+      "name": "广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 52274,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "891285a82228bd4226b63a1a4ccd82dbf3a928c8e61bde63e563ab497b747425",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/原文/广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.pdf",
+      "name": "广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.pdf",
+      "format": "pdf",
+      "size_bytes": 205675,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "53c33630c59846a420677568dad7145d9fbc084d1926d25697b86c34f8add95d",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 45907,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "0cddc0079c4cc0d49756bfbdd63ae20a85611eb74ebba66646408880b0c61c3e",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/拟文/转办处理表.ofd",
+      "name": "转办处理表.ofd",
+      "format": "ofd",
+      "size_bytes": 66368,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "0e605dbbcff8057376e96c5fd52f25459baa4282e2da2a71a1bd1973fe94d120",
+      "path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5397,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n广东省商务厅粤商务促函〔2026〕176号广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函各地级以上市人民政府，省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委：根据省委、省政府工作部署，2026粤港澳大湾区全球招商大会（以下简称“招商大会”）将于11月3日举办，由广东省人民政府、香港特别行政区政府、澳门特别行政区政府联合主办，广东省商务厅、香港投资推广署、澳门招商投资促进局联合承办。落实相关工作要求，我厅草拟了《2026粤港澳大湾区全球招商大会工作方案（征求意见稿）》，现征求你单位意见，请于7月13日前函复我厅（逾期未复视为无不同意见）。感谢对我厅工作的大力支持！附件：2026粤港澳大湾区全球招商大会工作方案（征求意见稿）\n\n## 第 2 页\n\n-2-（此页无正文）广东省商务厅2026年7月6日（联系人：曹攀，电话：020-38819895、16676762338）\n\n## 第 3 页\n\n-3-附件2026粤港澳大湾区全球招商大会工作方案（征求意见稿）根据省委、省政府工作部署，我省将继续携手港澳举办2026粤港澳大湾区全球招商大会（以下简称“招商大会”），全面检阅全省招商引资工作成果。为做好招商大会各项筹备工作，结合实际，特制定本方案。一、总体思路以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党的二十大及历次全会精神，深入学习贯彻习近平总书记对广东系列重要讲话和重要指示精神，认真落实省委“1310”具体部署，紧扣“一点两地”战略定位，立足粤港澳携手共进“十五五”，把握APEC“中国年”机遇，纵深推进粤港澳大湾区建设和高水平对外开放，打好外贸、外资、外包、外经、外智“五外联动”组合拳，统筹推进招商引资和招才引智，推动制造业与服务业协同发展，让全球更多资本、项目、产业、人才汇聚到粤港澳大湾区，加快建设具有国际竞争力的现代化产业体系，在服务和推动广东高质量发展中实现更大作为。二、组织原则（一）坚持开放合作，打造投资高地。立足国际化视野，对标国际一流水准办好招商大会。全年通过组织海内外经贸合作交\n\n## 第 4 页\n\n-4-流会及路演，举办招商推介会、专题对接活动等多种方式，提升粤港澳大湾区全球投资高地形象，让粤港澳大湾区成为企业投资的首选地、优选地。（二）坚持创新驱动，建强产业集群。瞄准20个战略性产业集群、5个未来产业集群，发挥深圳-香港-广州创新集群作用，推动科技创新发展，让粤港澳大湾区成为新技术、新产品、新场景的试验场和孵化地。通过以链引商、以“侨”招商、招才引智、以投促引等多种方式，力争一批高质量合作项目落地见效，推动产业成链成群发展。（三）坚持区域协同，讲好湾区故事。持续深化粤港澳合作，推进横琴、前海、南沙、河套4个重大合作平台建设，集中亮相一批粤港澳合作成果。以APEC在深圳举办为契机，全面展现粤港澳大湾区的软实力，用心讲好“湾区故事”，坚定传递“湾区声音”。三、活动概况（一）名称：2026粤港澳大湾区全球招商大会（二）主题：投资大湾区共创美好未来（三）组织架构主办单位：广东省人民政府、香港特别行政区政府、澳门特别行政区政府承办单位：广东省商务厅、香港投资推广署、澳门招商投资促进局（四）主场活动安排\n\n## 第 5 页\n\n-5-1.时间：2026年11月3日（星期二）2.地点：广州白云国际会议中心国际会堂3.参加人员拟邀请商务部领导，粤港澳三地领导，各地级以上市和广东省直、中直驻粤有关单位负责同志，世界500强、中国500强、行业龙头、独角兽企业、“隐形冠军”企业、金融机构、科研机构、专业服务机构等代表，国际组织、外国驻华商协会代表，媒体代表。4.主要流程①14:30-16:15跨国公司座谈会拟请省政府主要领导主持，初步议程如下（跨国公司高层参会规模约30人，中英同声传译）：I.跨国公司代表发言；II.省政府主要领导讲话。②16:30-17:45主题大会初步议程如下（规模约400人，中英、中日、中韩同声传译）：第一环节：回顾展望（5分钟）播放粤港澳大湾区全球招商大会5周年专题片。第二环节：致辞推介（40分钟）拟请分管商务工作的省领导主持。I.省委主要领导致辞；II.商务部主要领导致辞；III.香港特别行政区行政长官作主题推介；\n\n## 第 6 页\n\n-6-IV.澳门特别行政区行政长官作主题推介；V.省政府主要领导作主题推介。第三环节：投资分享（10分钟）跨国公司高管代表发言。第四环节：形象展示（约15分钟）I.播放招商案例纪录片；II.发布粤港澳大湾区全球招商大会十大标杆项目；III.宣介粤港澳大湾区卓越投资伙伴、湾区挚友和投资明星地市。第五环节：项目签约（约5分钟）遴选组织一批合作项目进行现场签约。主题大会后，组织举办“相约GBA”交流晚宴，与重点企业嘉宾开展餐叙交流。（五）配套活动主题大会前后，招商大会将举办十大配套活动：1.粤港澳大湾区全球招商大会5周年成果展2.粤港澳大湾区投资政策宣讲会3.广东省AI产业招商地图发布会4.商贸服务产业合作对接会5.面向APEC经济体成员专场经贸合作对接会6.资本赋能-中法企业“走进广东”合作交流会7.中国（广东）-美国清洁技术产业对接会8.氢能产业专题招商推介会\n\n## 第 7 页\n\n-7-9.低空经济与商业航天场景招商对接会10.广东外资企业百强榜单发布会四、项目组织广东省各有关单位在巩固往届招商大会项目成果的基础上，围绕我省20个战略性产业集群及5个未来产业集群，瞄准世界500强、中国500强、行业龙头企业、独角兽企业、“隐形冠军”企业，组织发动一批投资规模大、产业带动强的项目签约，招引一批新质生产力项目、总部型项目和研发中心。今年的项目不能与往年招商大会重复。省商务厅负责统筹协调项目组织工作（含对接港澳报送项目），梳理汇总签约项目，并组织主题大会现场签约。省直相关部门根据“管产业管招商”的工作要求，按照各自职能分工，指导地市收集梳理本领域项目，并由地市统一报送。各地市积极开展签约项目摸查工作，并于10月中旬前完成签约项目报送工作。活动结束后，省商务厅牵头建立台账督查督办，明确各地市和相关部门责任分工，并建立投资项目时序进度通报机制，以高质量项目落地来检验工作落实的效果。省政府适时对各地招商引资项目落地情况进行调度检查。五、工作分工参照往年招商大会做法，省层面成立招商大会筹备工作领导小组，拟请分管商务工作的省领导担任组长，由省政府协助分管商务工作的副秘书长和省商务厅主要负责同志担任副组长，成员由省委外办、港澳办，省发展改革委（省大湾区办）、科技厅、\n\n## 第 8 页\n\n-8-工业和信息化厅、公安厅、人力资源社会保障厅、自然资源厅、生态环境厅、卫生健康委，广州市政府等相关单位负责同志组成。领导小组办公室设在省商务厅，牵头抓总落实招商大会各项筹备工作。主要分工如下：（一）省商务厅：负责制定招商大会总体方案。负责牵头抓总主场活动各项筹备工作。会同各市、省直有关部门、各行业商协会统筹开展海内外路演及产业招商活动组织工作。对接商务部邀请部领导出席活动并致辞。（二）省委外办：负责各场省领导会见外宾的礼宾和翻译工作。（三）省委港澳办：负责邀请港澳行政长官现场出席活动，并做好相关接待安排。（四）省发展改革委（省大湾区办）、科技厅、工业和信息化厅、人力资源社会保障厅、自然资源厅、生态环境厅：负责提供最新政策及宣传资料，配合做好本领域招商政策推介、产业招商活动等工作。（五）省公安厅：负责指导活动属地公安部门开展安全保卫、交通疏导和嘉宾背景审查等工作。（六）省卫生健康委：负责指导活动属地卫生健康部门制订卫生防疫工作方案，并督促其落实卫生防疫责任。（七）广州市政府：负责落实安全保卫和医疗卫生等属地保障工作。报送签约项目并做好后续跟踪落实工作。配合做好粤港澳大湾区投资政策宣讲会和跨国公司投资考察等系列招商引资\n\n## 第 9 页\n\n-9-活动，并提供本地招商引资成果素材。（八）各地级以上市政府（广州市除外）：负责报送签约项目并做好后续跟踪落实工作。配合做好粤港澳大湾区投资政策宣讲会和跨国公司投资考察等系列招商引资活动，并提供本地招商引资成果素材。香港、澳门承办单位职责另列。六、工作要求（一）加强组织领导。全省各地、各有关部门要高度重视，落实招商引资“一把手”工程，明确牵头负责人，指定一位业务骨干担任联络员，全程参与招商大会筹备工作；高标准落实分工任务，提前开展工作谋划，配合做好客商邀请、政策宣讲、产业对接、展览展示等相关工作。（二）务求活动实效。全省各地、各有关部门要全面梳理项目资源，坚持招引落地并重，配合做好项目遴选报送、签约仪式组织工作，加强项目履约跟踪服务。相关地市做好实地考察活动组织工作。（三）强化经费保障。省商务厅负责主场活动及相关配套活动费用，拟从省商务厅招商引资专项经费列支。各地、各相关部门牵头承办的招商活动、海内外路演、产业招商、投资考察等活动经费由各牵头单位自行负责。（四）落实安全责任。全省各地、各有关部门要按各自职责落实安全生产主体责任，制订工作方案和应急预案，安排专人组织落实，确保大会安全平稳有序举办。",
+    "primary_text_sha256": "b434fb22e663d733ec4bb1f3a16d440a34797a32671a0dd0d7540d908056a349",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/原文/广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.ofd",
+      "text_source_path": "a51ed2250-3310-42ff-b0a4-f17eeed47844a/原文/广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函.ofd",
+      "text_source_sha256": "397072a5d49eeed5ae12e09423d51ce6298ef9024761bb8a0443e3eb2c786c73",
+      "primary_text_chars": 3814,
+      "selected_text_chars": 3814
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:53c33630c59846a420677568dad7145d9fbc084d1926d25697b86c34f8add95d",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请于7月13日前函复我厅（逾期未复视为无不同意见）。",
+        "start": 309,
+        "end": 335,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于7月13日前",
+        "deadline_texts": [
+          "于7月13日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各市、省直有关部门、各行业商协会统筹开展海内外路演及产业招商活动组织工作。",
+        "start": 2917,
+        "end": 2954,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各地、各有关部门要全面梳理项目资源，坚持招引落地并重，配合做好项目遴选报送、签约仪式组织工作，加强项目履约跟踪服务。",
+        "start": 3572,
+        "end": 3630,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-03",
+          "L1-06",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E11",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各地、各有关部门要按各自职责落实安全生产主体责任，制订工作方案和应急预案，安排专人组织落实，确保大会安全平稳有序举办。",
+        "start": 3755,
+        "end": 3814,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E04",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于7月13日前"
+    ],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-6d80b3ad1122df90f318",
+      "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+      "role": "lead",
+      "unit": "区投资促进局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:53c33630c59846a420677568dad7145d9fbc084d1926d25697b86c34f8add95d",
+      "quote": "转办意见：接市府办《广东省商务厅关于征求2026粤港澳大湾区全球招商大会工作方案意见的函》，转请区投资促进局研提意见，并及时将意见反馈市投资促进局",
+      "locator": "chars:116-189",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

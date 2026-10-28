@@ -1,0 +1,1029 @@
+{
+  "schema_version": "futian-organization-relations/1.0",
+  "revision": "2026-08-18.1",
+  "status": "authoritative_projection",
+  "purpose": "组织之间的对口、隶属、成员和属地业务关系事实",
+  "组织关系": {
+    "schema_version": "futian-runtime-organization-relations/1.0",
+    "revision": "2026-08-18.1",
+    "status": "authoritative_projection",
+    "source": "runtime/data/knowledge/02-组织关系.json",
+    "records": [
+      {
+        "relation_id": "CP-INDUSTRY-INFORMATION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市工业和信息化局",
+        "from_aliases": [
+          "市工业和信息化局",
+          "市工信局",
+          "市科技创新局",
+          "深圳市科技创新局",
+          "深圳市工业和信息化局"
+        ],
+        "to_org": "科工局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于当前适用事件明确调用工业和信息化、工业企业、中小企业培育、中小企业服务、软件信息服务或科技创新职责时的区级对口候选；仅在落款、目录或历史背景中出现不得直接决定角色。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-INDUSTRY-INFORMATION-01",
+        "note": "市工业和信息化主管业务由区科技和工业信息化局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-ENTERPRISE-SERVICE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市中小企业服务局",
+        "from_aliases": [
+          "市中小企业服务局",
+          "深圳市中小企业服务局"
+        ],
+        "to_org": "企服中心",
+        "mapping_type": "functional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前适用事件明确调用中小企业服务、企业培育扶持或安商稳商职责时形成办理候选；仅在落款或背景中出现不得纳入。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-ENTERPRISE-SERVICE-01",
+        "note": "市级中小企业服务职能在区级由区投资推广和企业服务中心承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-EDUCATION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市教育局",
+        "from_aliases": [
+          "市教育局",
+          "深圳市教育局"
+        ],
+        "to_org": "教育局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于教育主管机关身份和当前教育业务的区级对口识别；学校、项目建设单位或背景材料中的教育局署名不得脱离当前任务直接决定角色。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-EDUCATION-01",
+        "note": "市教育局的区级教育主管业务由区教育局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-GOVERNMENT-AFFAIRS-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市机关事务管理局",
+        "from_aliases": [
+          "市机关事务管理局",
+          "深圳市机关事务管理局"
+        ],
+        "to_org": "机关事务局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于机关事务、公务用车、办公用房和区直机关后勤保障等当前业务的区级对口识别；一般发文署名本身不直接决定主协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-GOVERNMENT-AFFAIRS-01",
+        "note": "市机关事务管理职责由区机关事务管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-CIVILIZATION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市文明办",
+        "from_aliases": [
+          "市文明办",
+          "市精神文明建设办公室",
+          "深圳市文明办",
+          "深圳市精神文明建设办公室"
+        ],
+        "to_org": "宣传部",
+        "mapping_type": "functional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市文明办作为当前精神文明建设、文明创建或评比表彰业务发文主体，且当前WorkItem明确要求区级反馈、推荐、组织实施或材料报送时形成区委宣传部候选；领导小组成员名单、历史背景或一般宣传表述不得直接定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-CIVILIZATION-01",
+        "note": "区精神文明建设工作办公室设于区委宣传部，承接市文明办相关区级业务",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-PROPAGANDA-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市委宣传部",
+        "from_aliases": [
+          "市委宣传部",
+          "中共深圳市委宣传部",
+          "深圳市委宣传部"
+        ],
+        "to_org": "宣传部",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市级宣传、文化建设、意识形态、新闻宣传或展会宣传推广等当前事项明确要求区级落实、反馈或协同执行时形成区委宣传部候选；仅在发文署名、背景、参会或责任单位名单之外的泛化宣传表述中不得定责。",
+        "evidence_ref": "https://www.szft.gov.cn/xxgk/zwgk/jgzn/jgzn/",
+        "note": "市委宣传部的区级宣传职责由区委宣传部对口承接；对口关系只生成当前事项候选，不直接确权。",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-FINANCE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市财政局",
+        "from_aliases": [
+          "市财政局"
+        ],
+        "to_org": "财政局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市财政局发文且当前事项属于区级财政管理、预算绩效、资金监管、政府采购、国资管理或材料汇总反馈时形成对口候选；仅抄送或背景出现不得定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-FINANCE-01",
+        "note": "市财政局财政业务事项由区财政局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-JUSTICE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市司法局",
+        "from_aliases": [
+          "市司法局",
+          "深圳市司法局"
+        ],
+        "to_org": "司法局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem明确调用法治政府、行政执法协调、合法性审查、复议应诉或相关材料报送职责时形成区级对口候选；背景或名单提及不得直接定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-JUSTICE-01",
+        "note": "市司法行政业务由区司法局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-CIVIL-AFFAIRS-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市民政局",
+        "from_aliases": [
+          "市民政局",
+          "深圳市民政局"
+        ],
+        "to_org": "民政局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem明确涉及民政、社会救助、养老托育、社会组织或相关材料报送职责时形成区级对口候选；仅因综合政策提及民生不得定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-CIVIL-AFFAIRS-01",
+        "note": "市民政业务由区民政局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-HUMAN-RESOURCES-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市人力资源和社会保障局",
+        "from_aliases": [
+          "市人力资源保障局",
+          "市人力资源社会保障局",
+          "市人力资源和社会保障局",
+          "深圳市人力资源和社会保障局"
+        ],
+        "to_org": "人力局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem明确涉及就业、人力资源、劳动保障、人才服务或相关材料报送职责时形成区级对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-HUMAN-RESOURCES-01",
+        "note": "市人力资源和社会保障业务由区人力资源局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-DIGITAL-GOVERNMENT-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市政务服务和数据管理局",
+        "from_aliases": [
+          "市政务和数据局",
+          "市政务服务和数据管理局",
+          "市政数局",
+          "深圳市政务服务和数据管理局"
+        ],
+        "to_org": "政数局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem明确涉及政务服务、数据共享、数字政府、信息化平台或相关材料报送职责时形成区级对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-DIGITAL-GOVERNMENT-01",
+        "note": "市政务数据业务由区政务服务和数据管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-LOCAL-FINANCE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市地方金融管理局",
+        "from_aliases": [
+          "市地方金融管理局",
+          "市地方金融监督管理局",
+          "深圳市地方金融管理局"
+        ],
+        "to_org": "金融中心",
+        "mapping_type": "functional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem明确涉及金融业发展、地方金融风险、企业融资服务、绿色金融或相关材料报送职责时形成区级功能对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-LOCAL-FINANCE-01",
+        "note": "市地方金融管理职责在区级由区金融发展服务中心功能承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-ECOLOGY-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市生态环境局",
+        "from_aliases": [
+          "市生态环境局",
+          "深圳市生态环境局"
+        ],
+        "to_org": "市生态局福田",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市生态环境局作为当前业务发文主体，且WorkItem明确涉及生态环境制度、污染防治、环境安全、环保督察整改或相关材料报送时形成对口候选；仅落款或背景提及不得定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-ECOLOGY-01",
+        "note": "市生态环境业务在福田辖区由市生态环境局福田管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-HOUSING-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市住房和建设局",
+        "from_aliases": [
+          "市住建局",
+          "市住房和建设局",
+          "市住房建设局",
+          "深圳市住房和建设局"
+        ],
+        "to_org": "住建局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市住建局作为当前来文业务发文主体，且当前事项属于住房保障、工程建设、城市更新、城中村改造或相关项目监管时形成对口候选；联合发文的其他单位仍需按当前WorkItem独立职责判断协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-HOUSING-01",
+        "note": "市住建局住建、城市更新和城中村改造业务由区住建局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-TRANSPORT-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市交通运输局",
+        "from_aliases": [
+          "市交通局",
+          "市交通运输局",
+          "深圳市交通运输局"
+        ],
+        "to_org": "市交通局福田",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市交通运输局作为当前业务发文主体，且WorkItem涉及交通规划治理、道路设施、运输行业、停车或交通材料报送时形成对口候选；公安交管执法仍须独立判断交警责任。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-TRANSPORT-01",
+        "note": "市交通运输业务在福田辖区由市交通运输局福田管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-WATER-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市水务局",
+        "from_aliases": [
+          "市水务局",
+          "深圳市水务局"
+        ],
+        "to_org": "水务局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市水务局作为当前业务发文主体，且WorkItem涉及水资源、水环境、排水管网、水质净化厂、河湖治理或相关材料报送时形成区级对口候选；仅在责任表背景名单或市级平行任务中出现不得直接定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-WATER-01",
+        "note": "市水务业务在福田辖区由区水务局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-COMMERCE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市商务局",
+        "from_aliases": [
+          "市商务局",
+          "深圳市商务局"
+        ],
+        "to_org": "商务局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市商务局作为当前业务发文主体，且WorkItem明确涉及内外贸、商贸流通、消费促进、会展、电子商务或相关材料反馈时形成对口候选；仅商务主题相似不得定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-COMMERCE-01",
+        "note": "市商务主管业务由区商务局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-INVESTMENT-PROMOTION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市投资促进局",
+        "from_aliases": [
+          "市投资促进局",
+          "深圳市投资促进局"
+        ],
+        "to_org": "投促局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于识别当前来文的发文或落款机关对口身份，或正文明确要求投资促进部门办理的当前任务；不得把会议背景中出现的机构自动判为主办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-INVESTMENT-PROMOTION-01",
+        "note": "市投资促进局的区级投资促进、招商引资业务由区投资促进局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-CULTURE-SPORTS-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市文化广电旅游体育局",
+        "from_aliases": [
+          "市文化广电旅游体育局",
+          "市文广旅体局",
+          "市文体局",
+          "深圳市文化广电旅游体育局"
+        ],
+        "to_org": "文体局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市文化广电旅游体育局作为当前业务发文主体，且WorkItem涉及文化、广电、旅游、体育、赛事、住宿业协同或相关材料反馈时形成对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-CULTURE-SPORTS-01",
+        "note": "市文化广电旅游体育业务由区文化广电旅游体育局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-HEALTH-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市卫生健康委",
+        "from_aliases": [
+          "市卫健委",
+          "市卫生健康委",
+          "市卫生健康委员会",
+          "深圳市卫生健康委员会"
+        ],
+        "to_org": "卫健局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市卫生健康主管部门作为当前业务发文主体，且WorkItem涉及卫生健康、医疗服务、公共卫生、医疗设施或相关材料反馈时形成对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-HEALTH-01",
+        "note": "市卫生健康业务由区卫生健康局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-EMERGENCY-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市应急管理局",
+        "from_aliases": [
+          "市安委办",
+          "市应急局",
+          "市应急管理局",
+          "深圳市应急管理局"
+        ],
+        "to_org": "应急局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市应急管理局作为当前业务发文主体，且WorkItem涉及应急管理、安全生产、防灾减灾、三防、风险隐患排查整治或相关材料报送时形成对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-EMERGENCY-01",
+        "note": "市应急管理业务由区应急管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-AUDIT-BOUNDED-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市审计局",
+        "from_aliases": [
+          "市审计局"
+        ],
+        "to_org": "审计局",
+        "mapping_type": "bounded_capability_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅当当前任务明确要求区级审计、形成审计报告或实施预算执行、经济责任、政府投资、财务收支审计时激活；市审计局仅出现在市级会同名单，且任务实质为市容整治、项目实施或一般协调时，不得自动下沉为区审计局协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-AUDIT-BOUNDED-01",
+        "note": "市区审计机构对口不等于每项市级会同任务都向区级下沉",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-MARKET-REGULATION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市市场监督管理局",
+        "from_aliases": [
+          "市市场监督管理局",
+          "市市场监管局",
+          "市市监局",
+          "深圳市市场监督管理局"
+        ],
+        "to_org": "市监局福田",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市市场监督管理局作为当前业务发文主体，且WorkItem涉及市场监管、食品药品、特种设备、产品质量、知识产权、信用监管或相关材料报送时形成对口候选。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-MARKET-REGULATION-01",
+        "note": "市市场监管业务在福田辖区由市市场监督管理局福田监管局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-PETITION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市信访局",
+        "from_aliases": [
+          "市信联办",
+          "市信访局",
+          "市信访工作联席会议办公室",
+          "深圳市信访局",
+          "深圳市信访工作联席会议办公室"
+        ],
+        "to_org": "信访局",
+        "mapping_type": "administrative_and_mechanism_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于当前信访事项办理、信访答复规范或信访联席会议任务的区级承接识别；行政复议、行政诉讼等背景内容不得据此改派司法局。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-PETITION-01",
+        "note": "市信访局及市信访工作联席会议办公室的区级信访业务由区信访局承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-PLANNING-NATURAL-RESOURCES-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市规划和自然资源局",
+        "from_aliases": [
+          "市规划和自然资源局",
+          "市规自局",
+          "深圳市规划和自然资源局",
+          "规自局"
+        ],
+        "to_org": "市规局福田",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "用于明确规划自然资源业务或文件名显式转办指令中的区级对口识别；一般规划主题不得单独决定角色。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-PLANNING-NATURAL-RESOURCES-01",
+        "note": "市规划和自然资源局的福田辖区业务由福田管理局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-MARINE-DEVELOPMENT-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市海洋发展局",
+        "from_aliases": [
+          "市海洋发展局",
+          "市海洋局",
+          "海洋局",
+          "深圳市海洋发展局"
+        ],
+        "to_org": "发改局",
+        "mapping_type": "functional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "用于海洋经济发展、海洋产业政策标准和规划计划、海洋经济运行监测以及海洋产业专项资金等事项的区级承接识别；海域使用、用海审批、海岸线、海岛修复和海洋资源执法仍由规划自然资源职责链判断。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-MARINE-DEVELOPMENT-01",
+        "note": "福田区发展和改革局主要职责第十六项明确统筹辖区海洋经济发展工作",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-URBAN-MANAGEMENT-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市城市管理和综合执法局",
+        "from_aliases": [
+          "市城市管理和综合执法局",
+          "市城管局",
+          "市城管和综合执法局",
+          "深圳市城市管理和综合执法局"
+        ],
+        "to_org": "城管局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于城市管理和综合执法主管机关身份及当前城市管理任务的区级对口识别；责任表中的共同参与不能单独把城管局同时判为主办和协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-URBAN-MANAGEMENT-01",
+        "note": "市城市管理和综合执法局的区级主管业务由区城管和综合执法局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-PUBLIC-SECURITY-TRAFFIC-ACTION-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市公安局",
+        "from_aliases": [
+          "市公安局"
+        ],
+        "to_org": "交警大队",
+        "mapping_type": "action_scoped_vertical_execution_counterpart",
+        "activation": {
+          "same_work_item_any_terms": [
+            "道路交通组织",
+            "交通组织",
+            "交通秩序",
+            "道路通行",
+            "停车秩序",
+            "车辆查处",
+            "机动车查验"
+          ]
+        },
+        "fallback_to_org": "公安分局",
+        "knowledge_status": "approved",
+        "boundary": "仅当原文主体为市公安局且同一WorkItem明确承担道路交通组织、交通秩序、道路通行、停车秩序或车辆查处动作时，将区级执行候选下沉为交警大队；治安、安保、稳控和一般公安事项仍归公安分局。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-PUBLIC-SECURITY-TRAFFIC-ACTION-01",
+        "note": "市公安局的综合称谓必须结合当前动作消歧，交通管理执行职责由福田交警大队承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-TRAFFIC-POLICE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市公安局交通管理局",
+        "from_aliases": [
+          "公安交管部门",
+          "市公安交管局",
+          "市公安交管部门",
+          "市公安局交通管理局",
+          "深圳市公安局交通管理局"
+        ],
+        "to_org": "交警大队",
+        "mapping_type": "vertical_execution_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前任务明确要求道路交通秩序整治、运输路线与通行时段管理、机动车查验执法或违法车辆查处等福田辖区执行动作时形成候选；仅出现在主送、抄送、参会或背景名单中不得纳入。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-TRAFFIC-POLICE-01",
+        "note": "机动车登记、注销、交通秩序与交管数据由福田交警大队对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-DEVELOPMENT-REFORM-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市发展和改革委员会",
+        "from_aliases": [
+          "市发展和改革委员会",
+          "市发展改革委",
+          "市发改委",
+          "深圳市发展和改革委员会"
+        ],
+        "to_org": "发改局",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在市发展改革委发文且当前事项属于区级研究、汇总、填报、反馈或发展改革职责范围时形成主办候选；仅被抄送、参会或主题相关不得定责。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-DEVELOPMENT-REFORM-01",
+        "note": "市发展改革委业务事项由区发展改革局对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-SOCIAL-CREDIT-MECHANISM-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市社会信用体系建设统筹联席会议办公室",
+        "from_aliases": [
+          "市信用办",
+          "市社会信用体系建设统筹联席会议办公室",
+          "深圳市社会信用体系建设统筹联席会议办公室"
+        ],
+        "to_org": "发改局",
+        "mapping_type": "functional_mechanism_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前事项属于社会信用体系建设、公共信用信息目录、信用信息归集或信用监管时形成区级承接候选；市场监管局代章或背景提及不得改变该职能承接关系。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-SOCIAL-CREDIT-MECHANISM-01",
+        "note": "区发展改革局登记职责包含社会信用体系建设和公共信用信息",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-SASAC-FINANCE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市国资委",
+        "from_aliases": [
+          "市国资委"
+        ],
+        "to_org": "财政局",
+        "mapping_type": "bounded_capability_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅当当前任务涉及区属企业国有资产监管、产权交易、国企改革、国有资本经营或国有资产保值增值时激活；市国资委仅出现在城市更新、项目建设等市级会同名单且没有国资动作时，不得自动转成区财政局协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-SASAC-FINANCE-01",
+        "note": "区级国资职责归财政局，但映射必须受当前国资事项约束",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-CYBERSPACE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市委网信办",
+        "from_aliases": [
+          "中共深圳市委网络安全和信息化委员会办公室",
+          "市委网信办"
+        ],
+        "to_org": "区委网信办",
+        "mapping_type": "administrative_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前任务或正式责任表明确要求网信部门执行网络治理、数据安全或网络监管职责时形成候选；仅出现网络、数据主题不得纳入。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-CYBERSPACE-01",
+        "note": "市委网信办当前执行事项由区委网信办对口承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-COURT-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市中级人民法院",
+        "from_aliases": [
+          "市中级人民法院",
+          "深圳市中级人民法院"
+        ],
+        "to_org": "区法院",
+        "mapping_type": "jurisdictional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前任务或正式责任表明确赋予法院审判、产权保护、纠纷裁判或材料反馈职责时形成候选；一般法治或司法主题不得纳入。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-COURT-01",
+        "note": "市中级人民法院明确交办的辖区司法执行事项由区法院承接",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-FIRE-RESCUE-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市消防救援局",
+        "from_aliases": [
+          "市消防救援局",
+          "消防救援局",
+          "深圳市消防救援局"
+        ],
+        "to_org": "消防大队",
+        "mapping_type": "territorial_vertical_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "只用于市级消防救援机关与福田辖区消防执行单位的身份归一；是否成为主办或协办仍须由当前 WorkItem 中的消防检查、隐患整改、现场保障或明确材料反馈义务裁决。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-FIRE-RESCUE-01",
+        "note": "市消防救援局明确点名的福田辖区执行事项，身份候选归一为区消防大队",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "CP-CONSTRUCTION-WORKS-01",
+        "relation_type": "CITY_DISTRICT_COUNTERPART",
+        "from_org": "市建筑工务署",
+        "from_aliases": [
+          "市建筑工务署",
+          "深圳市建筑工务署"
+        ],
+        "to_org": "工务署",
+        "mapping_type": "functional_counterpart",
+        "knowledge_status": "approved",
+        "boundary": "仅用于当前 WorkItem 明确赋予建筑工务机构政府投资项目建设、工程实施、验收整改或项目材料反馈职责时的区级身份候选；仅在发文机关、历史背景、项目清单或市级项目建设单位说明中出现，不得直接纳入主办或协办。",
+        "evidence_ref": "runtime/data/knowledge/02-组织关系.json#CP-CONSTRUCTION-WORKS-01",
+        "note": "市建筑工务署在市区共同责任链中的区级建设实施职责，由区建筑工务署对口承接；身份映射不等于最终角色。",
+        "from_level": "市级",
+        "to_level": "区级"
+      },
+      {
+        "relation_id": "SUP-GUANGDONG-SHENZHEN-01",
+        "relation_type": "DIRECT_SUPERVISOR",
+        "from_org": "广东省人民政府",
+        "from_org_id": "authority:广东省人民政府",
+        "to_org": "深圳市人民政府",
+        "to_org_id": "authority:深圳市人民政府",
+        "from_level": "省级",
+        "to_level": "市级",
+        "mapping_type": "administrative_supervision",
+        "knowledge_status": "approved",
+        "boundary": "仅表达行政主体的相邻层级关系，不生成具体公文办理角色。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "行政层级骨架"
+      },
+      {
+        "relation_id": "SUP-SHENZHEN-FUTIAN-01",
+        "relation_type": "DIRECT_SUPERVISOR",
+        "from_org": "深圳市人民政府",
+        "from_org_id": "authority:深圳市人民政府",
+        "to_org": "福田区人民政府",
+        "to_org_id": "authority:福田区人民政府",
+        "from_level": "市级",
+        "to_level": "区级",
+        "mapping_type": "administrative_supervision",
+        "knowledge_status": "approved",
+        "boundary": "仅表达行政主体的相邻层级关系，不生成具体公文办理角色。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "行政层级骨架"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-福田街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "福田街道",
+        "to_org_id": "org:福田街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-南园街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "南园街道",
+        "to_org_id": "org:南园街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-园岭街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "园岭街道",
+        "to_org_id": "org:园岭街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-华富街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "华富街道",
+        "to_org_id": "org:华富街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-莲花街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "莲花街道",
+        "to_org_id": "org:莲花街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-沙头街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "沙头街道",
+        "to_org_id": "org:沙头街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-香蜜湖街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "香蜜湖街道",
+        "to_org_id": "org:香蜜湖街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-梅林街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "梅林街道",
+        "to_org_id": "org:梅林街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-华强北街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "华强北街道",
+        "to_org_id": "org:华强北街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "MEM-STREETS-V2026-08-福保街道",
+        "relation_type": "HAS_MEMBER",
+        "from_org": "各街道办",
+        "from_org_id": "org:各街道办",
+        "to_org": "福保街道",
+        "to_org_id": "org:福保街道",
+        "from_level": "街道级",
+        "to_level": "街道级",
+        "membership_version": "2026-08-07",
+        "mapping_type": "collection_membership",
+        "knowledge_status": "approved",
+        "boundary": "只用于集合展开，不表示成员对当前事项已经确认协办。",
+        "evidence_ref": "runtime/data/knowledge/01-组织实体.json#集合映射/各街道办"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-福田街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "福田街道",
+        "to_org_id": "org:福田街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "jurisdiction_points": [
+          {
+            "point_id": "geo:廊桥国际小区",
+            "name": "廊桥国际小区",
+            "aliases": [
+              "廊桥国际小区",
+              "廊桥国际"
+            ],
+            "knowledge_status": "approved",
+            "evidence_ref": "https://www.szft.gov.cn/bmxx/qftjdbsc/zwxxgk/jgzn/sqggz/content/post_10710552.html",
+            "evidence_quote": "福田街道口岸社区工作站地址为福田区福田街道同庆路廊桥国际二楼裙楼2-23。"
+          }
+        ],
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-南园街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "南园街道",
+        "to_org_id": "org:南园街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-园岭街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "园岭街道",
+        "to_org_id": "org:园岭街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "jurisdiction_points": [
+          {
+            "point_id": "geo:八卦岭片区",
+            "name": "八卦岭片区",
+            "aliases": [
+              "八卦岭片区",
+              "八卦岭6-1区",
+              "八卦岭"
+            ],
+            "knowledge_status": "approved",
+            "evidence_ref": "https://www.szft.gov.cn/szsftqrmzfwzgkml/szsftqrmzfwzgkml/qt/tzgg/content/post_10731317.html",
+            "evidence_quote": "福田区园岭街道八卦岭6-1区城市更新单元位于八卦岭八卦一路、八卦二路和八卦路围合区域。"
+          }
+        ],
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-华富街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "华富街道",
+        "to_org_id": "org:华富街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-莲花街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "莲花街道",
+        "to_org_id": "org:莲花街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-沙头街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "沙头街道",
+        "to_org_id": "org:沙头街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-香蜜湖街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "香蜜湖街道",
+        "to_org_id": "org:香蜜湖街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-梅林街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "梅林街道",
+        "to_org_id": "org:梅林街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-华强北街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "华强北街道",
+        "to_org_id": "org:华强北街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      },
+      {
+        "relation_id": "JUR-FUTIAN-福保街道",
+        "relation_type": "TERRITORIAL_JURISDICTION",
+        "from_org": "福田区人民政府",
+        "from_org_id": "authority:福田区人民政府",
+        "to_org": "福保街道",
+        "to_org_id": "org:福保街道",
+        "from_level": "区级",
+        "to_level": "街道级",
+        "mapping_type": "territorial_jurisdiction",
+        "knowledge_status": "approved",
+        "boundary": "仅在当前WorkItem存在属地现场、基层、社区或辖区落地义务时生成该街道候选。",
+        "evidence_ref": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系",
+        "note": "福田区辖街道行政属地关系"
+      }
+    ]
+  }
+}

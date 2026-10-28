@@ -1,0 +1,160 @@
+/* Shared by the original HTML and Vue. Scope excludes instance and runtime pages. */
+.ontology-modeling {
+  --ontology-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ontology-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --ontology-title: 22px;
+  --ontology-ink: #263248;
+  --ontology-muted: #64748b;
+  --ontology-line: #e4e9f0;
+  --canvas: #f5f7fa;
+  --paper: #f5f7fa;
+  --sand: #f5f7fa;
+  --ink: var(--ontology-ink);
+  --muted: var(--ontology-muted);
+  --faint: #94a3b8;
+  --line: var(--ontology-line);
+  --primary: #2563eb;
+  --graph: #2563eb;
+  --brand: #2563eb;
+  --brand-2: #475569;
+  --soft: #f8fafc;
+  --primary-soft: #eff6ff;
+  --fs-page-title: var(--ontology-title);
+  --fs-body: 13px;
+  --fs-meta: 12px;
+  --fw-bold: 650;
+  font: 400 13px/1.6 var(--ontology-font);
+  color: var(--ontology-ink);
+  background: var(--canvas);
+  background-image: none;
+}
+/* Legacy sheets use !important for headings and navigation; these narrow resets
+   replace those declarations without changing editor or workflow structure. */
+.ontology-modeling :is(h1,h2,h3,h4,button,input,select,textarea,.fx-workbench) { font-family: var(--ontology-font); }
+.ontology-modeling h1 {
+  margin: 0;
+  color: var(--ontology-ink) !important;
+  font: 650 var(--ontology-title)/1.35 var(--ontology-font) !important;
+  letter-spacing: -.025em;
+}
+.ontology-modeling :is(h2,.detail-title,.ad-head h2,.stage-title) { font-family: var(--ontology-font); font-size: 16px; font-weight: 600; color: var(--ontology-ink); }
+.ontology-modeling :is(h3,.card-title,.panel-title,.block-title) { font-family: var(--ontology-font); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.ontology-modeling :is(code,pre,kbd,.mono,.fx-code,.fx-signature,.api-name,.entity-api) { font-family: var(--ontology-mono); font-variant-numeric: tabular-nums; }
+.ontology-modeling :is(.dn-definition-crumb,.definition-path) { font-size: 12px !important; color: #94a3b8; font-weight: 400; }
+.ontology-modeling :is(.dn-definition-crumb a,.definition-path a) { color: var(--ontology-muted) !important; font-weight: 500 !important; }
+.ontology-modeling :is(.dn-definition-crumb a,.definition-path a):hover { color: #2563eb !important; }
+.ontology-modeling :is(.page-head,.object-catalog-head,.workspace-intro,.standard-page-head,.fx-heading) { min-height: 42px; margin-bottom: 12px; align-items: center; }
+.ontology-modeling .workspace-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.ontology-modeling .workspace-intro { padding-bottom: 10px; border-bottom: 0; }
+.ontology-modeling :is(.hero,.hero-card) { padding: 18px 20px; border: 1px solid var(--ontology-line); border-radius: 8px; background: #fff; box-shadow: none; }
+.ontology-modeling :is(.panel,.panel-card) { border-color: var(--ontology-line); border-radius: 8px; background: #fff; box-shadow: none; }
+.ontology-modeling :is(.hero-badge,.eyebrow,.stage-kicker) { font-size: 11px; font-weight: 500; color: var(--ontology-muted); }
+.ontology-modeling :is(.page-desc,.page-subtitle,.lead) { color: var(--ontology-muted); font-size: 12px; line-height: 1.7; }
+.ontology-modeling .catalog-summary { display: flex; align-items: center; gap: 5px; color: var(--ontology-muted); font-size: 12px; margin: 0 0 10px; }
+.ontology-modeling .catalog-summary b { font: 500 12px var(--ontology-mono); color: var(--ontology-ink); }
+.ontology-modeling :is(.btn,.primary-btn,.secondary-btn,.fx-button,.plain-button,.ad-btn,.oc-button,.filter-action) {
+  min-height: 34px; padding: 7px 12px; border: 1px solid var(--ontology-line);
+  border-radius: 6px; background: #fff; color: var(--ontology-muted);
+  font: 500 12px/1.5 var(--ontology-font); box-shadow: none; cursor: pointer;
+}
+.ontology-modeling :is(.btn.primary,.primary-btn,.fx-button.primary,.plain-button.primary,.ad-btn.primary,.filter-action.primary) { background: #2563eb; background-image: none; border-color: #2563eb; color: #fff; }
+.ontology-modeling :is(.btn,.primary-btn,.secondary-btn,.fx-button,.plain-button,.ad-btn,.oc-button):hover:not(:disabled) { border-color: #93b4ed; }
+.ontology-modeling :is(.btn.primary,.primary-btn,.fx-button.primary,.plain-button.primary,.ad-btn.primary):hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.ontology-modeling :is(.btn,.primary-btn,.fx-button,.plain-button):disabled { cursor: not-allowed; opacity: .5; }
+.ontology-modeling :is(.filter-search,.filter-select,.std-toolbar input,.std-toolbar select,.fx-toolbar input,.fx-toolbar select,.filters input,.filters select) {
+  min-height: 34px; border: 1px solid var(--ontology-line); border-radius: 6px;
+  background: #fff; color: var(--ontology-ink); font: 400 12px/1.5 var(--ontology-font);
+}
+.ontology-modeling :is(.filter-row,.std-toolbar,.fx-toolbar,.toolbar) { gap: 8px; }
+.ontology-modeling :is(.filter-search,.filters input) { min-width: 0; }
+.ontology-modeling :is(.field label,.field>span,label.field) { font-size: 12px; font-weight: 500; }
+.ontology-modeling :is(.index-table,.term-table,.std-table,.fx-directory table,.oc-panel table,.definition-table) { background: #fff; font-size: 12px; }
+.ontology-modeling :is(.index-table,.term-table,.std-table,.fx-directory table,.oc-panel table,.definition-table) th {
+  height: 38px; padding: 9px 14px !important; border-bottom: 1px solid #eef2f6 !important;
+  background: #f8fafc !important; color: #7b8ba1 !important; font-size: 11px !important; font-weight: 500 !important;
+}
+.ontology-modeling :is(.index-table,.term-table,.std-table,.fx-directory table,.oc-panel table,.definition-table) td { padding: 10px 14px !important; border-bottom-color: #eef2f6 !important; font-size: 12px; }
+.ontology-modeling :is(.t-name,.term-name,.std-name,.fx-directory td strong) { color: var(--ontology-ink); font-size: 13px; font-weight: 600; }
+.ontology-modeling :is(.fx-tabs,.oc-tabs) { font-family: var(--ontology-font); }
+.ontology-modeling :is(.fx-tabs button,.oc-tab) { font-size: 12px; font-weight: 500; }
+.ontology-modeling :is(.detail-head,.ad-head) { background: #fff; border-color: var(--ontology-line); }
+.ontology-modeling :is(.detail-title,.ad-head h2) { font: 600 18px/1.4 var(--ontology-font); }
+.ontology-modeling :is(.logic-row,.group-head,.catalog-head,.block,.ad-section,.ad-grid>div) { border-color: var(--ontology-line); }
+.ontology-modeling .catalog-head { color: #7b8ba1; background: #f8fafc; font-size: 11px; font-weight: 500; }
+.ontology-modeling :is(.group-head,.group-row) { background: #f8fafc; color: var(--ontology-muted); font-size: 12px; font-weight: 500; }
+.ontology-modeling .logic-row:hover { background: #f8fafc; }
+.ontology-modeling .logic-row.selected { background: #eff6ff; }
+.ontology-modeling :is(.logic-title,.logic-name,.row-title) { font-size: 13px; font-weight: 600; color: var(--ontology-ink); }
+.ontology-modeling :is(.metric b,.score b) { font-family: var(--ontology-font); font-weight: 600; }
+.ontology-modeling :is(.code-list code,.candidate-empty) { background: #f8fafc; }
+.ontology-modeling :is(.ad-dialog,.action-dialog,.otg-dialog,.std-dialog,.fx-panel) { border-radius: 8px; border-color: var(--ontology-line); }
+.ontology-modeling :is(.dn-help>summary,.dn-help>summary *) { font-size: 11px; }
+.ontology-modeling .dn-help>p { white-space: normal; font-size: 12px; font-weight: 400; }
+.ontology-modeling .ux-fixture-banner { padding: 5px 9px; margin: 0 0 10px; border: 0; border-radius: 5px; background: #edf2f8; color: #7b8ba1; font: 400 11px/1.5 var(--ontology-font); }
+.ontology-modeling .ux-fixture-banner button { margin-left: auto; padding: 0 3px; border: 0; background: none; color: #64748b; font-size: 16px; cursor: pointer; }
+.ontology-modeling .fx-workbench { font-size: 13px; color: var(--ontology-ink); }
+.ontology-modeling .fx-heading>div>small { color: #94a3b8; font-size: 12px; letter-spacing: 0; font-weight: 400; }
+.ontology-modeling .fx-heading>div>h1 { margin-top: 4px; }
+.ontology-modeling .fx-heading h1>span { color: #94a3b8; font: 400 12px var(--ontology-mono); }
+/* Navigation, including the formal Vue shell. */
+.ontology-modeling #dintal-cognitive-nav { font-family: var(--ontology-font) !important; }
+.ontology-modeling #dintal-cognitive-nav .dn-sub-link { font-size: 12px !important; }
+.ontology-modeling .cognitive-nav { font-family: var(--ontology-font); scrollbar-color: #dce3ec transparent; }
+.ontology-modeling .nav-group+.nav-group { border-color: #eef2f6; }
+.ontology-modeling .nav-group-label { color: #94a3b8; font-size: 11px; font-weight: 500; }
+.ontology-modeling .nav-domain-link { color: #536176; background: transparent; border-radius: 6px; }
+.ontology-modeling .nav-domain-link.active { color: #2563eb; background: #f4f7ff; box-shadow: none; }
+.ontology-modeling .nav-domain-label { font-size: 12px; font-weight: 550; }
+.ontology-modeling .nav-subnav { border: 0; margin-left: 26px; padding-left: 0; }
+.ontology-modeling .nav-subnav-link { position: relative; font-size: 12px; font-weight: 400; color: #64748b; background: transparent; border-radius: 6px; }
+.ontology-modeling .nav-subnav-link.active { background: #eff5ff; color: #2563eb; font-weight: 550; }
+.ontology-modeling .nav-subnav-link.active:before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 0 2px 2px 0; background: #2563eb; }
+.ontology-modeling .nav-subnav-link:hover { background: #f3f6fb; color: #2563eb; }
+.ontology-modeling .entity-workbench-page { background: #f5f7fa; }
+@media(max-width:760px) {
+  .ontology-modeling { --ontology-title: 20px; }
+  .ontology-modeling :is(.page-head,.workspace-intro,.fx-heading) { gap: 10px; flex-wrap: wrap; }
+  .ontology-modeling .hero { padding: 16px; }
+  .ontology-modeling .ux-fixture-banner { flex-wrap: wrap; }
+  .ontology-modeling .ux-fixture-banner code { display: none; }
+}
+/* Same title token wins over the Vue shell's earlier 16px density preset. */
+.cognitive-center-layout.ontology-modeling { --fs-page-title: var(--ontology-title); --paper: #f5f7fa; }
+.ontology-modeling :is(.field,.ad-field,.form-grid,.grid) { min-width: 0; }
+.ontology-modeling :is(input,textarea,select) { min-width: 0; max-width: 100%; }
+.ontology-modeling .pill.gray { background: #f1f5f9; }
+.ontology-modeling .logic-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.ontology-modeling .logic-row>div:first-child { min-width: 0; }
+.ontology-modeling .logic-sub>span { margin-right: 6px; }
+.ontology-modeling #logicLayout.detail-open { grid-template-columns: minmax(280px,.85fr) minmax(0,1.15fr); }
+.ontology-modeling #logicLayout :is(.panel,.detail-workspace,.detail-body,.two-col>*) { min-width: 0; }
+.ontology-modeling #logicLayout .detail-top { flex-wrap: wrap; }
+.ontology-modeling .action-dialog { margin: auto; max-height: 90dvh; overflow-y: auto; }
+.ontology-modeling .ad-field label { font-size: 12px; font-weight: 500; color: var(--ontology-muted); }
+.ontology-modeling .ad-field :is(input,textarea,select) { font-size: 12px; background: #fff; border-radius: 6px; }
+.ontology-modeling .ad-field input[type="checkbox"] { width: 14px; height: 14px; flex: none; accent-color: #2563eb; }
+.ontology-modeling .ad-field label>span { display: flex; gap: 7px; align-items: center; }
+.ontology-modeling .ad-foot { position: sticky; bottom: 0; background: #fff; }
+@media(max-width:1100px) {
+  .ontology-modeling #logicLayout.detail-open { grid-template-columns: minmax(0,1fr); }
+  .ontology-modeling #logicLayout .detail { position: static; border-left: 0; padding-left: 0; }
+}
+.ontology-modeling .hero .eyebrow { display: none; }
+.ontology-modeling .hero h1 { display: inline-block; vertical-align: middle; }
+.ontology-modeling .hero .dn-help { display: inline-block; margin-left: 8px; vertical-align: middle; }
+.ontology-modeling .hero .hero-badge { position: static; float: right; margin-left: 12px; border-color: #dce3ec; color: #64748b; background: #f8fafc; font: 400 11px/1.5 var(--ontology-font); }
+.ontology-modeling[data-modeling-page="create-entity"] { --green: #2563eb; --soft: #eff6ff; }
+.ontology-modeling :is(.tag,.state,.fx-pill,.fx-mode,.pill,.oc-status,.state-chip) { font-size: 11px !important; font-weight: 500 !important; border-radius: 4px !important; }
+.ontology-modeling :is(.revision-pill,.title-count,.relation-result-count) { font-family: var(--ontology-mono); font-size: 11px; font-weight: 400; }
+.ontology-modeling .nav-domain-icon { background: transparent; color: #7c899d; }
+.ontology-modeling .nav-group.asset .nav-domain-link.active { color: #2563eb; border-color: transparent; }
+.ontology-modeling .nav-group.asset .nav-domain-link.active:after { background: #2563eb; }
+.ontology-modeling .nav-group.asset .nav-domain-link.active .nav-domain-icon { background: transparent; color: #2563eb; }
+.ontology-modeling .nav-system { border-color: #eef2f6; }
+@media(max-width:760px) {
+  .ontology-modeling .autonomy-item { grid-template-columns: 20px minmax(0,1fr); }
+  .ontology-modeling .autonomy-result { grid-column: 2; justify-self: start; white-space: normal; }
+}
+
+.ontology-modeling .n-button { font-family: var(--ontology-font); font-size: 12px; font-weight: 500; border-radius: 6px; min-height: 34px; }
+.ontology-modeling :is(.n-input input,.n-input textarea,.n-base-selection) { font: 400 12px/1.5 var(--ontology-font); }

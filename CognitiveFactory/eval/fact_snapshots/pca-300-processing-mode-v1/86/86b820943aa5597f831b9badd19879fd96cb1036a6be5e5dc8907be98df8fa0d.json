@@ -1,0 +1,310 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "6687078232a727a58ae619c716de9dd484861bd5f374919c2a0cac9ba51f6cbf",
+    "extraction_context_fingerprint": "8f8c37226ac40825ccc0fe62e261708bdebfb53039167597cb9532976ac159f6",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "86b820943aa5597f831b9badd19879fd96cb1036a6be5e5dc8907be98df8fa0d"
+  },
+  "packet_digest": "adb32d73bfe6f9665d7ab436114eac20ebb7cfe41c7100d8208673f1386d6b2c",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a8603fcc7-54e8-4a7f-baa6-e4e2ffd2a545a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:112-225",
+                "quote": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:112-225",
+            "quote": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-56",
+        "quote": "## 文件：市交通运输局关于征求《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:58-96",
+        "quote": "市交通运输局关于征求《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:104-110",
+        "quote": "各有关单位：",
+        "source_ref": "seg-003"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:112-225",
+            "quote": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:112-225",
+            "quote": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:112-225",
+                "quote": "为落实市政府关于停车资源错峰共享相关工作部署，扎实推进民生实事任务，我局研究起草了《深圳市停车资源错峰共享推广实施工作方案（征求意见稿）》（见附件）。现征求各单位意见，请于5月26日前将意见书面反馈我局，如无意见也请书面反馈。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

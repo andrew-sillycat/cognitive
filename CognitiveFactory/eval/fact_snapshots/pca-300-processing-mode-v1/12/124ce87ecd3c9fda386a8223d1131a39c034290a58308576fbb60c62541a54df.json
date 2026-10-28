@@ -1,0 +1,572 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "247a9ba4043956ec7af94a0b2db52637c0d570beb4c35f42be1bd6df04552d5f",
+    "extraction_context_fingerprint": "70828e7d1309e06965cf3275b45f51bbe491d5131c315109a3834763df5cb983",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "124ce87ecd3c9fda386a8223d1131a39c034290a58308576fbb60c62541a54df"
+  },
+  "packet_digest": "fc2adb762714e4760528ef49a0de6e6ce6452ec6524e9e268f717100e47d9bad",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a7574bfcf-a9fe-430c-9460-dbc3503a9055a",
+    "work_items": [
+      {
+        "work_item_id": "1",
+        "obligation_text": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "吃透",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "领会",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《通知》和《负面清单》文件内容",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "规范财政补贴",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保各业务主管部门深刻领会会议精神",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "各业务主管部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1457-1578",
+                "quote": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1457-1578",
+            "quote": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。",
+            "source_ref": "seg-021"
+          }
+        ]
+      },
+      {
+        "work_item_id": "2",
+        "obligation_text": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。\n由分管市领导出席、市财政局牵头组织，市发展改革、工信、商务、市场监管、海关、税务等部门配合，召开全市规范财政补贴专题会议。全面传达建立地方财政补贴负面清单管理机制全国动员部署视频会议精神，统筹部署我市贯彻落实举措。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织召开",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全市规范财政补贴专题会议",
+            "type": "会议",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "规范财政补贴",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "全面传达会议精神，统筹部署我市贯彻落实举措",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1457-1578",
+                "quote": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。",
+                "source_ref": "seg-021"
+              },
+              {
+                "locator": "正文:1599-1706",
+                "quote": "由分管市领导出席、市财政局牵头组织，市发展改革、工信、商务、市场监管、海关、税务等部门配合，召开全市规范财政补贴专题会议。全面传达建立地方财政补贴负面清单管理机制全国动员部署视频会议精神，统筹部署我市贯彻落实举措。",
+                "source_ref": "seg-023"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革、工信、商务、市场监管、海关、税务等部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1599-1706",
+                "quote": "由分管市领导出席、市财政局牵头组织，市发展改革、工信、商务、市场监管、海关、税务等部门配合，召开全市规范财政补贴专题会议。全面传达建立地方财政补贴负面清单管理机制全国动员部署视频会议精神，统筹部署我市贯彻落实举措。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1457-1578",
+            "quote": "会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:1599-1706",
+            "quote": "由分管市领导出席、市财政局牵头组织，市发展改革、工信、商务、市场监管、海关、税务等部门配合，召开全市规范财政补贴专题会议。全面传达建立地方财政补贴负面清单管理机制全国动员部署视频会议精神，统筹部署我市贯彻落实举措。",
+            "source_ref": "seg-023"
+          }
+        ]
+      },
+      {
+        "work_item_id": "3",
+        "obligation_text": "市财政局做好统筹协调，各业务主管部门、各区严格按照“谁制定、谁清理、谁主管、谁规范”的原则要求，对照《负面清单》所列5大类15项违规情形，对现行有效的财政补贴政策开展全面梳理自查和规范工作，分类规范违规补贴存量。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理自查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "规范",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "现行有效的财政补贴政策",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "违规补贴存量",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "分类规范违规补贴存量",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1725-1831",
+                "quote": "市财政局做好统筹协调，各业务主管部门、各区严格按照“谁制定、谁清理、谁主管、谁规范”的原则要求，对照《负面清单》所列5大类15项违规情形，对现行有效的财政补贴政策开展全面梳理自查和规范工作，分类规范违规补贴存量。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "各业务主管部门、各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1725-1831",
+                "quote": "市财政局做好统筹协调，各业务主管部门、各区严格按照“谁制定、谁清理、谁主管、谁规范”的原则要求，对照《负面清单》所列5大类15项违规情形，对现行有效的财政补贴政策开展全面梳理自查和规范工作，分类规范违规补贴存量。",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1725-1831",
+            "quote": "市财政局做好统筹协调，各业务主管部门、各区严格按照“谁制定、谁清理、谁主管、谁规范”的原则要求，对照《负面清单》所列5大类15项违规情形，对现行有效的财政补贴政策开展全面梳理自查和规范工作，分类规范违规补贴存量。",
+            "source_ref": "seg-025"
+          }
+        ]
+      },
+      {
+        "work_item_id": "4",
+        "obligation_text": "市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "审查",
+            "concept_id": "action:E13"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新增财政补贴政策",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "违规补贴增量",
+            "concept_id": "event:market-21"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "坚决杜绝违规补贴增量",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "立项审批"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1848-2015",
+                "quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "市司法局、市发展改革委、市商务局、市市场监管局等部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1848-2015",
+                "quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。",
+                "source_ref": "seg-027"
+              }
+            ]
+          },
+          {
+            "text": "各业务主管部门、各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1848-2015",
+                "quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [
+            "合法性审查",
+            "宏观政策取向一致性评估",
+            "贸易政策合规评估",
+            "公平竞争审查",
+            "财政承受能力评估",
+            "绩效评价"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1848-2015",
+            "quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。",
+            "source_ref": "seg-027"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-53",
+        "quote": "## 文件：深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:55-97",
+        "quote": "深财产〔2026〕9号                        签发人：赵忠良",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:99-119",
+        "quote": "深圳市财政局关于建立地方财政补贴负面清单",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:121-140",
+        "quote": "管理机制全国动员部署视频会议情况的报告",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:148-297",
+        "quote": "为纵深推进全国统一大市场建设，着力整治地方招商引资乱象，建立健全规范的财政补贴政策体系，4月23日下午，财政部会同国家发展改革委、工业和信息化部、商务部、海关总署、税务总局、市场监管总局等7部门，召开了建立地方财政补贴负面清单管理机制全国动员部署视频会议。财政部党组书记、部长蓝佛安出席会议并讲话。",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:299-368",
+        "quote": "市委常委、常务副市长陶永欣同志在我市主会场参会。市财政、发展改革、工信、商务、市场监管、海关、税务等部门按要求参会，现就有关情况报告如下。",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:370-378",
+        "quote": "一、会议主要精神",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:380-603",
+        "quote": "会议围绕贯彻落实《国务院办公厅关于建立地方财政补贴负面清单管理机制的通知》（国办发〔2026〕12号，以下简称《通知》）、《财政部 国家发展改革委 工业和信息化部 商务部 海关总署 税务总局 市场监管总局关于印发〈地方财政补贴负面清单（2026年版）〉的通知》（财综〔2026〕16号，以下简称《负面清单》）作出具体部署。安排国家发展改革委、工业和信息化部、商务部、海关总署、税务总局、市场监管总局等6部门表态发言。会上，蓝佛安部长做了工作部署。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:605-676",
+        "quote": "蓝佛安部长从战略高度出发，系统阐述了建立地方财政补贴负面清单管理机制的重要意义，全面解读了核心要义与重点任务，并对下一步组织保障提出明确要求。",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:678-700",
+        "quote": "（一）深刻认识建立负面清单管理机制的重大意义",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:702-790",
+        "quote": "一是纵深推进全国统一大市场建设、提升资源配置效率的关键举措。二是规范地方政府经济行为、加快转变发展方式的必然要求。三是主动对接国际高标准经贸规则、推动高水平对外开放的重要抓手。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:792-813",
+        "quote": "（二）准确把握机制建设的核心要义与重点任务",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:815-847",
+        "quote": "坚持“积极稳慎”工作原则，统筹力度与节奏，确保改革平稳有序推进。",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:849-979",
+        "quote": "一是坚决杜绝违规增量，筑牢源头防线。自《通知》印发之日起，所有列入《负面清单》的财政补贴，地方各级政府一律不得再行批准设立，从源头上遏制新增违规行为。对《负面清单》之外确需设立的补贴，必须依法依规履行合法性审查、公平竞争审查、财政承受能力评估、绩效评价等程序。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:981-1115",
+        "quote": "二是分类规范违规存量，确保平稳有序。对法律法规明确禁止的违规补贴，自《通知》印发之日起，依法依规稳妥处置并停止执行。对合同或文件约定的其他违规补贴，可结合实际情况设置合理过渡期，到期后停止执行。在过渡期内，地方政府应兑未兑的补贴，到期后仍须继续兑付，防止引发社会矛盾。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:1117-1304",
+        "quote": "三是建立健全长效机制，夯实规范基础。财政部已部署依托预算管理一体化系统，建立全国统一的财政补贴数据统计机制。各级财政部门须按时上报2025、2026年度补贴数据，自2027年预算编制起实现补贴项目全流程、嵌入式管理，做到实时生成、可溯可查。各级财政部门要在预算系统中增设监测模块，常态化开展预警分析。各业务主管部门要加强本领域数据核查，推动信息共享，及时发现并处置违规线索。",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:1306-1322",
+        "quote": "（三）加强组织领导，凝聚攻坚合力",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1324-1376",
+        "quote": "一是各地要建立由地方政府负责同志牵头、财政部门统筹协调、相关部门分工负责的工作机制，确保政策落地无死角。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1378-1443",
+        "quote": "二是要构建多层次、全链条监督体系，财政部门将政策落实情况纳入财会监督重点，各业务主管部门加强常态化监管，审计部门加大监督检查力度。",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1445-1455",
+        "quote": "二、我市贯彻落实措施",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1580-1597",
+        "quote": "（一）召开全市规范财政补贴专题会议",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:1708-1723",
+        "quote": "（二）分类规范违规补贴存量政策",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:1833-1846",
+        "quote": "（三）坚决杜绝违规补贴增量",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:2017-2033",
+        "quote": "以上情况，我局已另文同步报市委。",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:2042-2069",
+        "quote": "附件：1.国务院办公厅关于建立地方财政补贴负面清单管理",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:2071-2090",
+        "quote": "机制的通知（国办发〔2026〕12号）",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:2092-2117",
+        "quote": "2.财政部 国家发展改革委 工业和信息化部 商务部",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:2119-2141",
+        "quote": "海关总署 税务总局 市场监管总局关于印发《地",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:2143-2167",
+        "quote": "方财政补贴负面清单（2026年版）》的通知（财综",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:2169-2179",
+        "quote": "〔2026〕16号）",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:2181-2228",
+        "quote": "3.财政部党组书记、部长蓝佛安在建立地方财政补 贴负面清单管理机制全国动员部署视频会议上的讲话",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:2230-2236",
+        "quote": "深圳市财政局",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:2238-2248",
+        "quote": "2026年4月29日",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:2250-2283",
+        "quote": "（联系人：罗军涛，电话：83938686、13603054836）",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:2285-2296",
+        "quote": "信息公开选项：不予公开",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:2298-2324",
+        "quote": "| 深圳市财政局办公室 2026年4月29日印发 |",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:2325-2332",
+        "quote": "| --- |",
+        "source_ref": "seg-041"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "review_decision",
+    "processing_mode_hints": {
+      "processing_mode": "review_decision",
+      "processing_mode_label": "审核论证（审批或提交决策）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "抽取本级当前审核、论证、审批或提交决策义务，区分申请方事项与本级应形成的审查结论。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:review_decision"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

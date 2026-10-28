@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6343d68b-38c5-40b1-a564-d837288fda82a",
+  "source_fingerprint": "ade564168f5d6f8cc40deec6cdfe782de19c5d614f4d40da3d7032927f754d46",
+  "package_fingerprint": "a8d163f75db093350be7feda08440cb12deaf1e6f9bc0ef1246a1968545430c4",
+  "document": {
+    "title": "深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知",
+    "sender": "深圳市生态环境局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "76c986bf2d42b1fd3078008f8311efc96244874b84587c4c976445f4b7caf908",
+      "path": "验证数据集-300-md/a6343d68b-38c5-40b1-a564-d837288fda82a_深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知/深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知.docx.md",
+      "name": "深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 679,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "243a83a74069ad54a5ccbf4d0af164c95790ebafdf294bbcfb28bed4d7c43c3c",
+      "path": "验证数据集-300-md/a6343d68b-38c5-40b1-a564-d837288fda82a_深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知/深圳的生物多样性保护（2026）.pdf.md",
+      "name": "深圳的生物多样性保护（2026）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 56518,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "06ee59f6f6a4f056eb37d4256cfc6aa3dd08ea70dc2ab55cbb9bbe429f8da9f4",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 998,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市生态环境局关于印发《深圳的生物多样性保护（2026）》的通知.docx.md\n\n|  |  |\n| --- | --- |\n|  |  |\n|  |  |\n| 深环〔2026〕108号 | 深环〔2026〕108号 |\n\n深圳市生态环境局关于印发《深圳的生物\n多样性保护（2026）》的通知\n\n各区人民政府，市各有关单位：\n\n为加强生态环境保护，总结和提高我市生物多样性保护水平，我局组织编制了《深圳的生物多样性保护（2026）》白皮书，经市政府同意，现予印发。请结合实际工作研究推进。\n\n深圳市生态环境局\n\n2026年5月21日\n\n（联系人：林振团，电话：23911906、13332901676）\n\n公开方式：依申请公开\n\n| 深圳市生态环境局办公室 | 2026年5月22日印发 |\n| --- | --- |",
+    "primary_text_sha256": "fc2d128fd8e283dd56b4256b28526eedb585b0c91c0b87b5e36b9cd14f717233",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:06ee59f6f6a4f056eb37d4256cfc6aa3dd08ea70dc2ab55cbb9bbe429f8da9f4",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-a741a71ac0ce5eb02457",
+      "case_id": "a6343d68b-38c5-40b1-a564-d837288fda82a",
+      "role": "lead",
+      "unit": "市生态局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:06ee59f6f6a4f056eb37d4256cfc6aa3dd08ea70dc2ab55cbb9bbe429f8da9f4",
+      "quote": "拟办意见：建议请市生态局福田局王伟同志牵头，会同各相关部门、各街道办阅研，结合我区实际抓好白皮书相关工作组织实施",
+      "locator": "chars:210-266",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "66e85884530b500090c08e0c1b43095622ad429c3b2fe0051d0fa3e683a8131c",
+    "extraction_context_fingerprint": "17bcea5926caedccf04a2832b8dcfaad9aec1b9bf9acc7c1593a4e031a8a0419",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "0f02a3ab11ee7b566f92777d910100ead819793984ae951d264ea5276a2dc4ed"
+  },
+  "packet_digest": "3c52b37185ddfe9eb684b2733a6572a339d69531f5dcd45c0b925b93fac447ea",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a190291da-481f-4225-ae9d-8f65b61335eea",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "各区要严格按照《财政部 住房城乡建设部关于印发<中央\n财政城镇保障性安居工程补助资金管理办法＞的通知》（附件1）、\n## 第 2 页\n各区要责成城中村改造主管部门及项目实施单位，严格按\n照规定用途使用，不得从补助资金中提取工作经费或者管理经\n费；财政部门对补助资金实行专项管理、分账核算、严格按照\n规定用途使用，严禁将补助资金用于平衡预算、偿还债务本息\n等支出。确保资金合规使用、安全使用、高效使用。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格按照规定用途使用",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "中央补助资金",
+            "type": "资金",
+            "concept_id": "object:funding"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "城中村改造",
+            "concept_id": "event:housing-08"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保资金合规使用、安全使用、高效使用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府（新区、合作区管委会）",
+            "normalized_unit": "unit:district",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:85-103",
+                "quote": "各区人民政府（新区、合作区管委会）：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "城中村改造主管部门",
+            "normalized_unit": "unit:department",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:249-274",
+                "quote": "各区要责成城中村改造主管部门及项目实施单位，严格按",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "项目实施单位",
+            "normalized_unit": "unit:entity",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:249-274",
+                "quote": "各区要责成城中村改造主管部门及项目实施单位，严格按",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "财政部门",
+            "normalized_unit": "unit:department",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:303-330",
+                "quote": "费；财政部门对补助资金实行专项管理、分账核算、严格按照",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [
+            "专项管理",
+            "分账核算"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [
+            "中央财政城镇保障性安居工程补助资金"
+          ],
+          "other": [
+            "不得从补助资金中提取工作经费或者管理经费",
+            "严禁将补助资金用于平衡预算、偿还债务本息等支出"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:180-206",
+            "quote": "各区要严格按照《财政部 住房城乡建设部关于印发<中央",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:207-237",
+            "quote": "财政城镇保障性安居工程补助资金管理办法＞的通知》（附件1）、",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:239-247",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:249-274",
+            "quote": "各区要责成城中村改造主管部门及项目实施单位，严格按",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:275-302",
+            "quote": "照规定用途使用，不得从补助资金中提取工作经费或者管理经",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:303-330",
+            "quote": "费；财政部门对补助资金实行专项管理、分账核算、严格按照",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:331-358",
+            "quote": "规定用途使用，严禁将补助资金用于平衡预算、偿还债务本息",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:359-382",
+            "quote": "等支出。确保资金合规使用、安全使用、高效使用。",
+            "source_ref": "seg-018"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "各区要对获得补助资金的项目实施全过程监管，监督、检\n查辖区补助资金使用情况，健全项目与资金联动管控机制。要\n责成城中村改造主管部门跟踪项目全周期建设进度，依规申请\n资金支付；财政部门动态监控序时支出进度，严格审核支出用\n途，对违规支出事项不予拨付，对未达序时进度、执行偏慢的\n及时预警提醒，推动补助资金早支出、项目早效。若年内确\n实无法完成支出，及时按程序通过“调慢补快”解决。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "实施全过程监管",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "监督、检查辖区补助资金使用情况",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "健全项目与资金联动管控机制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "补助资金",
+            "type": "资金",
+            "concept_id": "object:funding"
+          },
+          {
+            "text": "项目",
+            "type": "项目",
+            "concept_id": "object:project"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "城中村改造",
+            "concept_id": "event:housing-08"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "推动补助资金早支出、项目早见效",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "unit:district",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:399-424",
+                "quote": "各区要对获得补助资金的项目实施全过程监管，监督、检",
+                "source_ref": "seg-020"
+              }
+            ]
+          },
+          {
+            "text": "城中村改造主管部门",
+            "normalized_unit": "unit:department",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:453-480",
+                "quote": "责成城中村改造主管部门跟踪项目全周期建设进度，依规申请",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "财政部门",
+            "normalized_unit": "unit:department",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:481-508",
+                "quote": "资金支付；财政部门动态监控序时支出进度，严格审核支出用",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [
+            "全过程监管",
+            "动态监控"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [
+            "补助资金"
+          ],
+          "other": [
+            "对违规支出事项不予拨付",
+            "对未达序时进度、执行偏慢的及时预警提醒",
+            "若年内确实无法完成支出，及时按程序通过“调慢补快”解决"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:399-424",
+            "quote": "各区要对获得补助资金的项目实施全过程监管，监督、检",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:425-452",
+            "quote": "查辖区补助资金使用情况，健全项目与资金联动管控机制。要",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:453-480",
+            "quote": "责成城中村改造主管部门跟踪项目全周期建设进度，依规申请",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:481-508",
+            "quote": "资金支付；财政部门动态监控序时支出进度，严格审核支出用",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:509-536",
+            "quote": "途，对违规支出事项不予拨付，对未达序时进度、执行偏慢的",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:537-563",
+            "quote": "及时预警提醒，推动补助资金早支出、项目早效。若年内确",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:564-588",
+            "quote": "实无法完成支出，及时按程序通过“调慢补快”解决。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "各区要强化绩效目标管理，对照中央补助资金绩效考核目\n标，做好全过程绩效运行监控，动态跟踪资金使用、改造任务\n推进情况。要组织规范开展绩效自评，收集佐证材料，客观真",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化绩效目标管理",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "做好全过程绩效运行监控",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "组织规范开展绩效自评",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "收集佐证材料",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绩效目标",
+            "type": "数据材料",
+            "concept_id": "object:data"
+          },
+          {
+            "text": "资金使用",
+            "type": "资金",
+            "concept_id": "object:funding"
+          },
+          {
+            "text": "改造任务",
+            "type": "项目",
+            "concept_id": "object:project"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "城中村改造",
+            "concept_id": "event:housing-08"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "客观真实反映绩效情况",
+        "deliverables": [
+          {
+            "text": "绩效自评报告",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "unit:district",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:605-630",
+                "quote": "各区要强化绩效目标管理，对照中央补助资金绩效考核目",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [
+            "全过程绩效运行监控"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [
+            "中央补助资金"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:605-630",
+            "quote": "各区要强化绩效目标管理，对照中央补助资金绩效考核目",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:631-658",
+            "quote": "标，做好全过程绩效运行监控，动态跟踪资金使用、改造任务",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:659-686",
+            "quote": "推进情况。要组织规范开展绩效自评，收集佐证材料，客观真",
+            "source_ref": "seg-030"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:10-16",
+        "quote": "深圳巾财域同",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:17-29",
+        "quote": "深建文〔2026〕88号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:30-48",
+        "quote": "深圳市住房和建设局 深圳市财政局关于",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:49-65",
+        "quote": "加强城中村改造中央财政城镇保障性",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:66-80",
+        "quote": "安居工程补助资金管理有关事项",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:85-103",
+        "quote": "各区人民政府（新区、合作区管委会）：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:104-129",
+        "quote": "为进一步加强城中村改造过程中中央财政城镇保障性安居",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:130-157",
+        "quote": "工程补助资金（以下简称中央补助资金）管理，现就有关事项",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:164-179",
+        "quote": "一、加强资金管理，严格规范用途",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:239-247",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:383-398",
+        "quote": "二、坚持闭环管控，提升监督质效",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:589-604",
+        "quote": "三、夯实资金效益，做好绩效评价",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:692-700",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:702-729",
+        "quote": "更新等部门依职责做好落实。市住房和建设局、市财政局将适",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:732-759",
+        "quote": "时开展督查，对资金使用不规范、支出进度滞后、资金长期闲",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:760-780",
+        "quote": "置、绩效目标落实不力的辖区予以通报督办。",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:781-809",
+        "quote": "附件：1. 财政部 住房城乡建设部关于印发《中央财政城镇",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:810-829",
+        "quote": "保障性安居工程补助资金管理办法》的通知",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:830-854",
+        "quote": "2.深圳市住房和建设局 深圳市财政局关于印发《深",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:855-877",
+        "quote": "圳市中央财政城镇保障性安居工程补助资金实施办",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:891-900",
+        "quote": "深扒夤住麽和建改扁",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:901-907",
+        "quote": "桑圳声斑酸膏",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:908-916",
+        "quote": "202年1月含日",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:917-945",
+        "quote": "（联系人：市住房建设局 张景飞，电话：83785232；",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:946-967",
+        "quote": "市财政局 刘岳洋，电话：83938521）",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:973-981",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:983-995",
+        "quote": "深圳市住房和建设局办公室",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:996-1007",
+        "quote": "2026年7月3日印发",
+        "source_ref": "seg-046"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

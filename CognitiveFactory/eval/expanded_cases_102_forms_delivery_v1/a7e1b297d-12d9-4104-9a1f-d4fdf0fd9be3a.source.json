@@ -1,0 +1,769 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+  "source_fingerprint": "a0df2ec8be14f8e196a7a3bd2f28f34ffa76c917dbf6e04f289ea93eb1379d57",
+  "package_fingerprint": "eceae26fa7536de9d00904e08b8e9d8616e13e518dd7ea2ddab1f1d74ca2c848",
+  "document": {
+    "title": "深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知",
+    "sender": "市府办",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ad9041e3903cc35199b6ef95d6ef568a2c02f4f3e41b890806029bd7d1a61b24",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 150239,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9de553ac33888ec145411bc10216ba57b35fee59a241e3d791f3ffe4be056186",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.docx",
+      "name": "深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.docx",
+      "format": "docx",
+      "size_bytes": 22892,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "29ad8683c1b66670fb823b66c6783a5ec5dff99b37ac8d9f7a40cb5ed7233e3e",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.ofd",
+      "name": "深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 195465,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d82c461e9c5196ef741601876a2ffef834e0d558f1058c2c8827d6b7a2758f14",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市消防救援局关于提请印发《深圳市“三合一”场所消防安全综合治理工作方案》的请示.docx",
+      "name": "深圳市消防救援局关于提请印发《深圳市“三合一”场所消防安全综合治理工作方案》的请示.docx",
+      "format": "docx",
+      "size_bytes": 381484,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "437a84c8aa7b6e089e4cb90bb504b7cc23511bc6dcfdc7c109301328043bef92",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市消防救援局关于提请印发《深圳市“三合一”场所消防安全综合治理工作方案》的请示.ofd",
+      "name": "深圳市消防救援局关于提请印发《深圳市“三合一”场所消防安全综合治理工作方案》的请示.ofd",
+      "format": "ofd",
+      "size_bytes": 92763,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "91008e4a4729de08508b5be06c3468a8769113a4e7c9a5a99c06e17a19145887",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/附件1：深圳市“三合一”场所消防安全综合治理工作方案（代拟稿）.doc",
+      "name": "附件1：深圳市“三合一”场所消防安全综合治理工作方案（代拟稿）.doc",
+      "format": "doc",
+      "size_bytes": 46080,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "db2fe306649761507ec22f852d8fa97e3776caa83013fecf3f7c2a493ba0fad1",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/附件2：《深圳市“三合一”场所消防安全综合治理工作方案（征求意见稿）》意见汇总表.docx",
+      "name": "附件2：《深圳市“三合一”场所消防安全综合治理工作方案（征求意见稿）》意见汇总表.docx",
+      "format": "docx",
+      "size_bytes": 35496,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "2d87e95e9d761e96436e1b0e05475c4587aa7208bc563612a844f2686965bacf",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 79228,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "286609d811096322933c0e0fd0100089dc3fbd8f596cbb989948636fa3c111af",
+      "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6086,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深府办函〔2026〕29号深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知各区人民政府，市政府直属各单位：《深圳市“三合一”场所消防安全综合治理工作方案》已经市政府同意，现印发给你们，请认真组织实施。实施中遇到的问题，请径向市消防救援局反映。市政府办公厅2026年7月17日\n\n## 第 2 页\n\n—2—深圳市“三合一”场所消防安全综合治理工作方案为深刻汲取汕头潮南“12·9”重大火灾事故教训，进一步强化“三合一”场所（住宿与生产储存经营等一种或几种用途混合设置在同一连通空间内的合用场所）消防安全管理，全面整治非法合用、违规住人等违法行为以及火灾风险突出等隐患问题，防范化解重大消防安全风险，切实保障人民群众生命财产安全，根据《广东省“三合一”场所消防安全综合治理工作方案》（粤办函〔2026〕233号，以下简称《省工作方案》）要求，我市在全市范围内开展“三合一”场所消防安全综合治理工作。现制定本工作方案。一、治理目标通过实施“三合一”场所消防安全综合治理工作，全面整治非法合用、违规住人等突出消防安全隐患，不断提升“三合一”场所本质消防安全水平，健全完善长效管理机制，提高火情快速处置效能，强化消防科技赋能，提升公众消防安全常识和逃生自救能力，坚决遏制“三合一”场所火灾亡人事故发生，推动火灾防范治理模式向事前预防转型。二、治理对象针对“三合一”场所开展整治，重点是以下情形：\n\n## 第 3 页\n\n—3—（一）“下店上宅”“前店后宅”、小作坊、小仓库等经营性自建房；（二）除第一项情形以外，在厂房、仓库内设置员工宿舍的；（三）在商场市场、公共建筑商业部分、商住楼、临街商业用房等经营性场所内违规留宿人员；（四）在住宅楼内生产储存经营，从业人员住宿在同一场所内。三、治理措施（一）严格开展排查整治。各区要压实属地管理责任，组织街道、社区等基层力量开展隐患排查整治，逐栋建档立案，全面治理消防安全隐患。各部门和单位要落实“三管三必须”要求，在各自职责范围内依法督促本行业、本系统基层单位落实消防安全责任制，开展针对性风险隐患排查治理，加强共性问题研究，强化行业约束和惩戒。（二）规范隐患整治标准。各区、各行业主管部门要严格对照《省工作方案》要求，督促治理对象严格落实防火分隔、疏散通道、消防设施配置等整治标准，逐项抓好隐患整改。要严格落实省有关文件明确的刚性处置要求，对排查发现的消防隐患执行“四个一律”处置措施，依法推动隐患清零。（三）强化执法震慑力度。各区要坚持“严执法、重实效”，对治理对象消防违法违规行为依法从快从严查处，始终保持整治高压态势。各部门和单位要压紧压实单位场所消防安全主体责\n\n## 第 4 页\n\n—4—任，对排查发现的消防安全隐患问题，能当场整改的隐患督促及时清零；对逾期不改、存在重大火灾隐患等违法违规情形，依法依规采取处罚措施。针对涉及跨部门监管、整改难度大、督促整改无效的突出隐患，各区要开展联合执法、协同治理。（四）提升应急处置能力。各区要严格执行省有关文件规定，加强重点场所、重点时段安保防控工作，督促单位场所压实值班值守、日常防火巡查等制度，落实在岗在位要求，确保隐患事故早发现、早处置。要强化基层应急力量建设，发挥政府和企业专职消防队、微型站等力量，健全联勤联训联战联调机制，通过模拟真实火情、实战化操作，提升应急响应速度、装备操作水平和初期火灾处置能力。（五）提高宣传培训质量。各区、各部门和单位要坚持排查与宣传同步推进，常态化开展消防警示教育、逃生技能培训。以街道为单元，按照“分层次、分类别、分人群”原则，组织场所业主、工作人员、住宿人员开展消防安全培训与应急疏散演练，重点普及消防常识、灭火器操作、火场逃生等实操技能。要制播典型事故教训警示片，提升民众消防安全意识。要依托媒体平台，每月曝光典型违法案例、突出火灾隐患，强化舆论监督。（六）提升科技赋能质效。各区要推广技防改造、保险防控、科技赋能等创新举措，加大技防物防措施力度，推广安装联网式报警装置等早期火灾报警装置和灭火装置，做到火灾“早发现、早核实、早预警、早处置”。要在区域性、集中成片的城中村、\n\n## 第 5 页\n\n—5—工业园等场所，按照“分级分类、因地制宜、分步推进”原则，推广建设区域联合值守中心，整合微型消防站等力量开展日常巡查和值班值守，将各类报警、喷淋设施等接入联合值守平台，实现片区消防信号统一接入、火情集中监控、远程实时巡查、初期联动处置，全面提升区域性消防安全公共服务保障水平。四、治理安排（一）部署阶段（即日起至2026年7月26日）。各区要压紧压实属地消防安全责任，广泛开展动员宣传，结合实际制定细化任务推进表，进一步明确重点任务、责任分工、工作措施、完成时限等内容。各部门和单位要严格遵循“三管三必须”原则，对照《省工作方案》要求，针对本行业特点研究制定“三合一”场所严管严控措施，形成工作任务推进表。（二）排查整治阶段（2026年7月27日至11月底）。各区、各部门和单位要组织发动各级力量，聚焦治理内容和治理对象，分片区开展底数摸查和隐患排查，填写《“三合一”场所消防安全隐患排查整治统计表》（详见附件），于8月底前报市消安委办，按照《省工作方案》部署，将隐患问题及时录入省“一表通”系统。针对排查出来的隐患问题，按照“边排查、边整改”原则，分级分类分领域开展隐患整改销号工作，依法督促相关单位和个人整改隐患问题。对于经督促不落实整改主体责任的单位和个人，各区要依法组织开展联合执法，依法实施管控措施。涉及重大火灾隐患的，由属地政府按程序实施挂牌督办。在10月至11\n\n## 第 6 页\n\n—6—月底，聚焦前期排查未整改到位的隐患、挂牌督办重大隐患、反复反弹问题及高风险单位场所，开展攻坚清零行动，分类建立攻坚清零清单，精准推进限期整改、闭环销号。（三）验收提升阶段（2026年12月至2027年1月底）。按照省“三合一”场所综合治理验收方案和标准，以区为单位开展交叉互查，市级开展抽查。综合治理工作验收合格的区域转入常态化监管治理，防止问题反弹。验收不合格的，继续延长期限开展整治。五、治理要求（一）加强组织领导。市消安委办（市消防救援局）要统筹推进全市“三合一”场所消防综合治理工作，开展进度会商、形势研判，及时协调解决重点难点问题。各区、各部门和单位要深刻认识此项治理工作的重要性和紧迫性，压实责任链条。各区要严格落实属地管理责任，细化工作任务、逐项推进落实；各部门和单位要按照《国务院办公厅关于加强基层消防工作的意见》（国办发〔2026〕6号）要求，严格落实行业监管职责，加强统筹指导，围绕治理对象开展本行业领域隐患排查整治工作，确保治理工作取得实效。（二）强化调度督导。市、区两级消安委办（消防救援局）要强化统筹调度，定期印发专项通报，跟进重点工作任务推进，通过通报、约谈、警示、提醒等手段推动工作落实。要开展“四不两直”暗访督察，对排查敷衍、瞒报漏报、虚假整改及管控缺\n\n## 第 7 页\n\n—7—位引发隐患反弹、火灾事故的，依法依规严肃追责。（三）建立工作机制。各区、各部门和单位要建立健全火灾隐患动态监测、排查整改、移交处置、核查验收闭环的长效管理工作机制，做实网格日常巡查与常态化复核抽查。（四）加强信息报送。各区、各部门和单位要及时总结治理过程中的做法经验及存在的突出问题，为科学决策和持续改进“三合一”场所消防安全综合治理工作提供有力支撑。各区、各部门和单位工作任务推进表和联络员名单要在本方案印发10个工作日内报市消安委办（市消防救援局）汇总，每月20日将综合整治工作开展情况报市消安委办（市消防救援局）汇总（联系人：肖浩；联系电话：13823132024；电子邮箱：xaw@shenzhen.gov.cn）。附件：“三合一”场所消防安全隐患排查整治统计表\n\n## 第 8 页\n\n—8—附件“三合一”场所消防安全隐患排查整治统计表XX区/XX市级部门“三合一”场所底数（个）排查“三合一”场所数（个）排查隐患数（个）隐患整改数（个）违规住人场所（个）备注市级部门填写本级开展检查情况\n\n## 第 9 页\n\n公开方式：不予公开",
+    "primary_text_sha256": "6ef5e4e71bd8b49838f07375668fbd18675eb69f6a09526016f0934c6178564a",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.ofd",
+      "text_source_path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市人民政府办公厅关于印发《深圳市“三合一”场所消防安全综合治理工作方案》的通知.ofd",
+      "text_source_sha256": "29ad8683c1b66670fb823b66c6783a5ec5dff99b37ac8d9f7a40cb5ed7233e3e",
+      "primary_text_chars": 3372,
+      "selected_text_chars": 3372
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:2d87e95e9d761e96436e1b0e05475c4587aa7208bc563612a844f2686965bacf",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "现印发给你们，请认真组织实施。",
+        "start": 112,
+        "end": 127,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各区要压实属地管理责任，组织街道、社区等基层力量开展隐患排查整治，逐栋建档立案，全面治理消防安全隐患。",
+        "start": 780,
+        "end": 831,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各部门和单位要落实“三管三必须”要求，在各自职责范围内依法督促本行业、本系统基层单位落实消防安全责任制，开展针对性风险隐患排查治理，加强共性问题研究，强化行业约束和惩戒。",
+        "start": 831,
+        "end": 916,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E17",
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各区、各行业主管部门要严格对照《省工作方案》要求，督促治理对象严格落实防火分隔、疏散通道、消防设施配置等整治标准，逐项抓好隐患整改。",
+        "start": 928,
+        "end": 994,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E04",
+          "E06",
+          "E16",
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "各区要坚持“严执法、重实效”，对治理对象消防违法违规行为依法从快从严查处，始终保持整治高压态势。",
+        "start": 1058,
+        "end": 1106,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "各部门和单位要压紧压实单位场所消防安全主体责\n\n## 第 4 页\n\n—4—任，对排查发现的消防安全隐患问题，能当场整改的隐患督促及时清零；对逾期不改、存在重大火灾隐患等违法违规情形，依法依规采取处罚措施。",
+        "start": 1106,
+        "end": 1208,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E16",
+          "E17",
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-007",
+        "source": "main",
+        "quote": "各区要开展联合执法、协同治理。",
+        "start": 1236,
+        "end": 1251,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-008",
+        "source": "main",
+        "quote": "各区要严格执行省有关文件规定，加强重点场所、重点时段安保防控工作，督促单位场所压实值班值守、日常防火巡查等制度，落实在岗在位要求，确保隐患事故早发现、早处置。",
+        "start": 1263,
+        "end": 1342,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-009",
+        "source": "main",
+        "quote": "各区、各部门和单位要坚持排查与宣传同步推进，常态化开展消防警示教育、逃生技能培训。",
+        "start": 1439,
+        "end": 1480,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-010",
+        "source": "main",
+        "quote": "各区要推广技防改造、保险防控、科技赋能等创新举措，加大技防物防措施力度，推广安装联网式报警装置等早期火灾报警装置和灭火装置，做到火灾“早发现、早核实、早预警、早处置”。",
+        "start": 1631,
+        "end": 1715,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-011",
+        "source": "main",
+        "quote": "各区要压紧压实属地消防安全责任，广泛开展动员宣传，结合实际制定细化任务推进表，进一步明确重点任务、责任分工、工作措施、完成时限等内容。",
+        "start": 1912,
+        "end": 1979,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E04",
+          "E05",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-012",
+        "source": "main",
+        "quote": "各部门和单位要严格遵循“三管三必须”原则，对照《省工作方案》要求，针对本行业特点研究制定“三合一”场所严管严控措施，形成工作任务推进表。",
+        "start": 1979,
+        "end": 2047,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E04",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-013",
+        "source": "main",
+        "quote": "各区、各部门和单位要组织发动各级力量，聚焦治理内容和治理对象，分片区开展底数摸查和隐患排查，填写《“三合一”场所消防安全隐患排查整治统计表》（详见附件），于8月底前报市消安委办，按照《省工作方案》部署，将隐患问题及时录入省“一表通”系统。",
+        "start": 2074,
+        "end": 2193,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E04",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": "于8月底前",
+        "deadline_texts": [
+          "于8月底前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-014",
+        "source": "main",
+        "quote": "各区要依法组织开展联合执法，依法实施管控措施。",
+        "start": 2276,
+        "end": 2299,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-015",
+        "source": "main",
+        "quote": "各区要严格落实属地管理责任，细化工作任务、逐项推进落实；各部门和单位要按照《国务院办公厅关于加强基层消防工作的意见》（国办发〔2026〕6号）要求，严格落实行业监管职责，加强统筹指导，围绕治理对象开展本行业领域隐患排查整治工作，确保治理工作取得实效。",
+        "start": 2653,
+        "end": 2778,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-016",
+        "source": "main",
+        "quote": "各区、各部门和单位要建立健全火灾隐患动态监测、排查整改、移交处置、核查验收闭环的长效管理工作机制，做实网格日常巡查与常态化复核抽查。",
+        "start": 2936,
+        "end": 3002,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-06",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E16",
+          "E17",
+          "E18",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-017",
+        "source": "main",
+        "quote": "各区、各部门和单位要及时总结治理过程中的做法经验及存在的突出问题，为科学决策和持续改进“三合一”场所消防安全综合治理工作提供有力支撑。",
+        "start": 3012,
+        "end": 3079,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E09",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-018",
+        "source": "main",
+        "quote": "各区、各部门和单位工作任务推进表和联络员名单要在本方案印发10个工作日内报市消安委办（市消防救援局）汇总，每月20日将综合整治工作开展情况报市消安委办（市消防救援局）汇总（联系人：肖浩；联系电话：13823132024；电子邮箱：xaw@shenzhen.gov.cn）。",
+        "start": 3079,
+        "end": 3215,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-02",
+          "L1-04",
+          "L1-06",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E10",
+          "E18"
+        ],
+        "deadline_text": "本方案印发10个工作日内",
+        "deadline_texts": [
+          "本方案印发10个工作日内",
+          "每月20日"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "437a84c8aa7b6e089e4cb90bb504b7cc23511bc6dcfdc7c109301328043bef92",
+        "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/深圳市消防救援局关于提请印发《深圳市“三合一”场所消防安全综合治理工作方案》的请示.ofd",
+        "purpose": "routing_evidence",
+        "parser": "not_implemented",
+        "allowed_for_model": false,
+        "review_reason": "READ_FOR_ROUTING attachment parser missing for .ofd"
+      },
+      {
+        "file_id": "91008e4a4729de08508b5be06c3468a8769113a4e7c9a5a99c06e17a19145887",
+        "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/附件1：深圳市“三合一”场所消防安全综合治理工作方案（代拟稿）.doc",
+        "purpose": "routing_evidence_probe",
+        "parser": "route-bearing-text/doc+sections/1.0",
+        "source_format": ".doc",
+        "sections_discovered": 0,
+        "allowed_for_model": false,
+        "review_reason": "未发现明确责任单位组或规范性主体-动作条款；不得将全文作为路由证据"
+      },
+      {
+        "file_id": "db2fe306649761507ec22f852d8fa97e3776caa83013fecf3f7c2a493ba0fad1",
+        "path": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a/原文/附件2：《深圳市“三合一”场所消防安全综合治理工作方案（征求意见稿）》意见汇总表.docx",
+        "purpose": "routing_evidence_probe",
+        "parser": "route-bearing-text/docx+sections/1.0",
+        "source_format": ".docx",
+        "sections_discovered": 0,
+        "allowed_for_model": false,
+        "review_reason": "未发现明确责任单位组或规范性主体-动作条款；不得将全文作为路由证据"
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于8月底前",
+      "本方案印发10个工作日内",
+      "每月20日"
+    ],
+    "obligation_count": 18,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 3,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-18293d88581d420a56c1",
+      "case_id": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+      "role": "lead",
+      "unit": "区消安委办（福田消防救援局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:2d87e95e9d761e96436e1b0e05475c4587aa7208bc563612a844f2686965bacf",
+      "quote": "拟办意见：建议请区消安委办（福田消防救援局）陈德强同志牵头，会同各成员单位及各街道办，认真抓好《工作方案》执行落实",
+      "locator": "chars:812-869",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "futian-knowledge-governance-contract/1.0",
+  "revision": "2026-08-20.1",
+  "purpose": "定义FDE可以维护的五类业务对象。该契约不保存业务实例、案例答案、数值门槛或召回参数。",
+  "治理对象": {
+    "organization": {
+      "label": "组织",
+      "description": "维护可路由机构的标准名称、别名、层级和来源。",
+      "target": "knowledge/01-组织实体.json",
+      "id_field": "organization_id",
+      "fields": [
+        {"name": "organization_id", "label": "组织编号", "required": true, "example": "org:示例局"},
+        {"name": "short_name", "label": "单位简称", "required": true},
+        {"name": "full_name", "label": "单位全称", "required": true},
+        {"name": "aliases", "label": "常见称呼", "type": "list"},
+        {"name": "organization_type", "label": "组织类型", "required": true},
+        {"name": "administrative_level", "label": "行政层级", "required": true},
+        {"name": "district", "label": "所属行政区", "required": true, "default": "福田区"},
+        {"name": "source_locator", "label": "来源位置", "required": true}
+      ]
+    },
+    "authority_source": {
+      "label": "职责来源",
+      "description": "保存政府官网、三定文件、法规或正式机制文件的不可改写原文。",
+      "target": "knowledge/04-职责知识.json",
+      "id_field": "source_id",
+      "fields": [
+        {"name": "source_id", "label": "来源编号", "required": true, "example": "FT-OFFICIAL-001"},
+        {"name": "unit_short_name", "label": "所属单位", "required": true},
+        {"name": "unit_full_name", "label": "单位全称"},
+        {"name": "source_type", "label": "来源类型", "required": true},
+        {"name": "source_text", "label": "职责原文", "required": true, "type": "long_text"},
+        {"name": "source_locator", "label": "原文位置或网址", "required": true},
+        {"name": "section", "label": "科室或条款"}
+      ]
+    },
+    "responsibility_unit": {
+      "label": "权责单元",
+      "description": "从已登记原文中提炼对象、权限、阶段和适用边界，不保存案例答案。",
+      "target": "knowledge/04-职责知识.json",
+      "id_field": "responsibility_id",
+      "fields": [
+        {"name": "responsibility_id", "label": "权责编号", "required": true, "example": "resp:示例"},
+        {"name": "source_id", "label": "关联职责来源", "required": true},
+        {"name": "objects", "label": "管理对象", "required": true, "type": "list"},
+        {"name": "permissions", "label": "权限性质", "required": true, "type": "list"},
+        {"name": "stages", "label": "办理阶段", "type": "list"},
+        {"name": "role_capabilities", "label": "可承担角色", "type": "list"},
+        {"name": "conditions", "label": "适用条件", "required": true, "type": "list"},
+        {"name": "exclusions", "label": "不适用边界", "required": true, "type": "list"},
+        {"name": "governance_basis", "label": "提炼说明", "required": true, "type": "long_text"}
+      ]
+    },
+    "mechanism": {
+      "label": "协调机制",
+      "description": "维护协调机构的挂靠、成员、授权、投影条件和有效期。",
+      "target": "knowledge/05-协调机制知识.json",
+      "id_field": "mechanism_id",
+      "fields": [
+        {"name": "mechanism_id", "label": "机制编号", "required": true, "example": "mech:示例"},
+        {"name": "name", "label": "机制名称", "required": true},
+        {"name": "mechanism_type", "label": "机制类型", "required": true},
+        {"name": "aliases", "label": "常见称呼", "type": "list"},
+        {"name": "host_unit", "label": "挂靠单位"},
+        {"name": "members", "label": "成员单位", "type": "list"},
+        {"name": "objects", "label": "覆盖对象", "required": true, "type": "list"},
+        {"name": "mandates", "label": "授权范围", "required": true, "type": "list"},
+        {"name": "projection_hosts", "label": "发文投影候选", "type": "list"},
+        {"name": "projection_conditions", "label": "投影条件", "type": "list"},
+        {"name": "valid_from", "label": "生效日期"},
+        {"name": "valid_to", "label": "失效日期"},
+        {"name": "source_locators", "label": "成立依据", "required": true, "type": "list"}
+      ]
+    },
+    "business_exception": {
+      "label": "业务例外",
+      "description": "只维护可复用的触发证据、独立义务和排除边界，不维护分数与召回路径。",
+      "target": "knowledge/06-业务路由规则.json",
+      "id_field": "rule_id",
+      "fields": [
+        {"name": "rule_id", "label": "例外编号", "required": true, "example": "BIZ-EXAMPLE-001"},
+        {"name": "name", "label": "业务名称", "required": true},
+        {"name": "rule_group_id", "label": "所属规则组", "required": true},
+        {"name": "trigger_terms", "label": "触发证据", "required": true, "type": "list"},
+        {"name": "required_evidence", "label": "必须同时看到", "required": true, "type": "list"},
+        {"name": "independent_action", "label": "独立义务", "required": true, "type": "long_text"},
+        {"name": "candidate_unit", "label": "相关单位", "required": true},
+        {"name": "target_role", "label": "角色候选", "required": true, "options": ["lead", "co", "review"]},
+        {"name": "boundary", "label": "适用边界", "required": true, "type": "long_text"},
+        {"name": "exclusions", "label": "排除情形", "required": true, "type": "list"},
+        {"name": "source_locator", "label": "业务依据", "required": true}
+      ]
+    }
+  },
+  "角色权限": {
+    "业务用户": ["查看", "反馈"],
+    "FDE": ["新增草案", "修改草案", "影响预览", "提交审核"],
+    "业务专家": ["审核通过", "驳回"],
+    "系统管理员": ["编译发布包", "运行全量回归", "受控发布", "回滚"]
+  },
+  "发布流程": ["录入来源", "形成草案", "影响预览", "专家审核", "编译发布包", "全量回归", "受控发布"],
+  "禁止业务配置": ["证据等级", "数值门槛", "候选分数", "召回路径", "向量阈值", "GraphRAG参数", "案例编号", "隐藏答案"]
+}

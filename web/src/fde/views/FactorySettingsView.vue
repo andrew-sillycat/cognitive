@@ -12,12 +12,14 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { useRouter, type RouteLocationRaw } from 'vue-router'
+import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { getFactoryRepositoryStatus, type FactoryRepositoryStatus } from '../api/factoryWorkspace.api'
 import { ServiceStateEnum } from '../types'
 const router = useRouter()
+const route = useRoute()
 const repositoryStatus = ref<FactoryRepositoryStatus | null>(null)
 const settings = computed<Array<{ key: string; icon: string; title: string; description: string; state: string; stateTone: string; route: RouteLocationRaw }>>(() => [
+  { key: 'groups', icon: '组', title: '分组管理', description: '统一组织 Terminology、Value Types、Object Types 等定义。', state: 'Groups', stateTone: 'good', route: { name: 'CognitiveGroups', query: route.query } },
   { key: 'permission', icon: '盾', title: '用户与权限', description: '角色、项目范围、资产编辑权限和高风险行动审批。', state: '正常', stateTone: 'good', route: { name: 'CognitivePermissionGovernance' } },
   { key: 'resource', icon: '链', title: '工具与数据连接', description: '管理 API、MCP、文件库和数据源的绑定与访问范围。', state: '18 个已登记', stateTone: 'good', route: { name: 'CognitiveResourceCatalog' } },
   { key: 'model', icon: '模', title: '模型与运行包', description: '查看模型提供商、运行包版本和发布环境。', state: '已绑定', stateTone: 'good', route: { name: 'CognitiveModelPackLoading' } },

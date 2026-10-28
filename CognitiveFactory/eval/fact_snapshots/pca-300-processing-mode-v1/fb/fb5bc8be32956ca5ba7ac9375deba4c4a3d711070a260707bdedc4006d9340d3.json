@@ -1,0 +1,295 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "07fa35394f9add106843ef9b14dcdc6cc03ebc0831fbb95f9dc98d730b0dfbdc",
+    "extraction_context_fingerprint": "0df5293d345e848fe08c20d7e4194396fcd12f1b5e50ded21d8e19809200ce53",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "fb5bc8be32956ca5ba7ac9375deba4c4a3d711070a260707bdedc4006d9340d3"
+  },
+  "packet_digest": "9c953ae2dd3912e201751c34944b2cc135599ed7a657af2f535a20d89197b70f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a686a6574-92c6-476b-a4e1-60ac9a27bb1aa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作，请各区、各有关单位认真梳理报送有关材料，具体如下：\n一是请各区、各有关单位梳理总结本辖区、本领域推进市域协调均衡一体化发展“十四五”时期进展成效、存在的主要问题，并研究提出“十五五”时期工作思路及有关建议（附件1）。材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理总结",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "研究提出",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "推进市域协调均衡一体化发展“十四五”时期进展成效",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "存在的主要问题",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "“十五五”时期工作思路及有关建议",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "市域协调均衡一体化发展",
+            "concept_id": "event:government_service-28"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作",
+        "deliverables": [
+          {
+            "text": "材料",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:106-188",
+                "quote": "为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作，请各区、各有关单位认真梳理报送有关材料，具体如下：",
+                "source_ref": "seg-005"
+              },
+              {
+                "locator": "正文:190-329",
+                "quote": "一是请各区、各有关单位梳理总结本辖区、本领域推进市域协调均衡一体化发展“十四五”时期进展成效、存在的主要问题，并研究提出“十五五”时期工作思路及有关建议（附件1）。材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分。",
+                "source_ref": "seg-006"
+              }
+            ]
+          },
+          {
+            "text": "各有关单位",
+            "normalized_unit": "各有关单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:106-188",
+                "quote": "为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作，请各区、各有关单位认真梳理报送有关材料，具体如下：",
+                "source_ref": "seg-005"
+              },
+              {
+                "locator": "正文:190-329",
+                "quote": "一是请各区、各有关单位梳理总结本辖区、本领域推进市域协调均衡一体化发展“十四五”时期进展成效、存在的主要问题，并研究提出“十五五”时期工作思路及有关建议（附件1）。材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（新区、合作区）、各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:106-188",
+            "quote": "为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作，请各区、各有关单位认真梳理报送有关材料，具体如下：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:190-329",
+            "quote": "一是请各区、各有关单位梳理总结本辖区、本领域推进市域协调均衡一体化发展“十四五”时期进展成效、存在的主要问题，并研究提出“十五五”时期工作思路及有关建议（附件1）。材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分。",
+            "source_ref": "seg-006"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二是请各有关单位根据分工填写指标“十四五”完成情况（附件2）。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填写",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "指标“十四五”完成情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "市域协调均衡一体化发展",
+            "concept_id": "event:government_service-28"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [
+          {
+            "text": "附件2",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": "各有关单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:331-362",
+                "quote": "二是请各有关单位根据分工填写指标“十四五”完成情况（附件2）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:331-362",
+            "quote": "二是请各有关单位根据分工填写指标“十四五”完成情况（附件2）。",
+            "source_ref": "seg-007"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-48",
+        "quote": "## 文件：深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:50-67",
+        "quote": "深圳市发展和改革委员会关于商请报送",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:68-85",
+        "quote": "市域协调均衡一体化发展有关材料的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:87-104",
+        "quote": "各区（新区、合作区）、各有关单位：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:364-402",
+        "quote": "请各单位高度重视，有关材料请于2026年5月20日（星期三）前书面反馈我委。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:411-450",
+        "quote": "附件：1.市域协调均衡一体化发展“十四五”工作总结和“十五五”工作思路（模板）",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:452-473",
+        "quote": "2.市域协调均衡一体化发展有关指标完成情况",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:475-486",
+        "quote": "深圳市发展和改革委员会",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:488-498",
+        "quote": "2026年5月14日",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:500-533",
+        "quote": "（联系人及电话：彭钰茹，88127060、19928818963）",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:535-543",
+        "quote": "20262106",
+        "source_ref": "seg-014"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月20日（星期三）前书面反馈我委"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [
+          "请报送"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a017e9346-1bb6-48a8-8b4c-c4fb8b3b9bf9a",
+  "source_fingerprint": "b12aeedae387a0a108bf94f176ced62734215734edb9be02331473030dd43951",
+  "package_fingerprint": "c693cd6f364500eb5087233cf43f8a7c557c6800c37cfc484d20147dabddecba",
+  "document": {
+    "title": "深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函",
+    "sender": "深圳市商务局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "1db8790b8a53c9a30c76a5194a43c06f2ed6ba4581b4ebb069e75f28a4c969b3",
+      "path": "验证数据集-300-md/a017e9346-1bb6-48a8-8b4c-c4fb8b3b9bf9a_深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函/深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函.docx.md",
+      "name": "深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1172,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0efa854153700a4ae98b2048d0fa8f15366eeffb49dee6a333f1d50b6fab1ae3",
+      "path": "验证数据集-300-md/a017e9346-1bb6-48a8-8b4c-c4fb8b3b9bf9a_深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函/附件1：深圳贯彻落实2026年跨境贸易便利化专项行动规定动作清单（征求意见稿）.xls.md",
+      "name": "附件1：深圳贯彻落实2026年跨境贸易便利化专项行动规定动作清单（征求意见稿）.xls.md",
+      "format": "xls",
+      "size_bytes": 69621,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "d3ede311e685132d3dd8c3920b973b285f48da191e1e29e3dfa62df95a9b4d31",
+      "path": "验证数据集-300-md/a017e9346-1bb6-48a8-8b4c-c4fb8b3b9bf9a_深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函/附件2：深圳贯彻落实2026年跨境贸易便利化专项行动自选动作清单（征求意见稿）.xls.md",
+      "name": "附件2：深圳贯彻落实2026年跨境贸易便利化专项行动自选动作清单（征求意见稿）.xls.md",
+      "format": "xls",
+      "size_bytes": 8394,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "ad164f12ea9edf1832e5e04dd4db1c50f882be818beb66ac4994357b611edf70",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 725,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函.docx.md\n\n深商务函〔2026〕963号\n\n深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函\n\n各有关单位：\n\n为落实2026年跨境贸易便利化专项行动部署会精神以及省、市有关工作部署要求，经前期会同各单位研究，结合《广东省口岸办 海关总署广东分署关于印发2026年跨境贸易便利化专项行动工作措施的通知》以及海关总署支持粤港澳大湾区建设若干措施要求，我局牵头梳理形成《贯彻落实2026年跨境贸易便利化专项行动规定动作清单》及《贯彻落实2026年跨境贸易便利化专项行动自选动作清单》。现请各单位研提意见并补充经办人信息，于5月21日（星期三）前书面反馈我局。逾期未回复，视为无不同意见。\n\n专此函达，请予以大力支持为盼。\n\n附件：1.贯彻落实2026年跨境贸易便利化专项行动规定动 作清单（征求意见稿）\n\n2.贯彻落实2026年跨境贸易便利化专项行动自选动作清单（征求意见稿）\n\n深圳市商务局\n\n2026年5月18日\n\n（联系人：孙振君、邓维；电话：88107031、88107011）",
+    "primary_text_sha256": "43becd176e847ece48fcc3afb82523be85daebe62a43f20296444537e16c9fc5",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:ad164f12ea9edf1832e5e04dd4db1c50f882be818beb66ac4994357b611edf70",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-615f80c3ed867c413595",
+      "case_id": "a017e9346-1bb6-48a8-8b4c-c4fb8b3b9bf9a",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ad164f12ea9edf1832e5e04dd4db1c50f882be818beb66ac4994357b611edf70",
+      "quote": "转办意见：接市商务局《深圳市商务局关于征求2026年跨境贸易便利化专项行动工作措施相关意见的函》，转请区商务局研提意见，并于5月21日前将意见反馈市商务局",
+      "locator": "chars:128-205",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

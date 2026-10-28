@@ -1,6 +1,6 @@
 # Cognitive 仓库最终目录方案：Claude Code 评审稿
 
-**状态：第一阶段目录平移已执行；本稿作为 Claude Code 后续分域拆包基线。**  
+**状态：第一阶段目录平移和第二阶段主要垂直迁移已执行；本稿作为 Claude Code 后续收敛兼容层的基线。**
 **基线仓库：** `/Users/andredw/workspace/cognitive`  
 **本稿覆盖此前使用 `backend`、`cognitive-app`、`web-pc` 的目标目录描述。**
 
@@ -8,7 +8,7 @@
 
 - `backend/` 已移除；Go 模块已上移到仓库根，入口为 `cmd/cognitive/`。
 - `cognitive-app/` 已移除；前端唯一入口为 `web/`，共享包为 `packages/`。
-- `platform/`、`foundry/`、`aip/` 已接收第一批跨域包；原 `cognitive/` 仍是待继续按职责拆分的兼容包。
+- `platform/`、`foundry/`、`aip/`、`fde/` 已接收主要垂直包；原 `cognitive/` 仍是待继续收缩的兼容包。
 - 当前已进一步迁移：`platform/transport/`、`platform/errors/`、`aip/recommend/`、`aip/cluster/`、`aip/mcp` 的通用协议、`foundry/oag/`、`foundry/glossary/`；它们不再从 `cognitive/` 提供领域实现。
 - 资产槽位覆盖和上传绑定已迁移到 `foundry/assets/`；`cognitive/asset_compat.go` 仅保留旧装配别名。
 - 模型注册、能力绑定和健康探测已迁移到 `platform/modelcatalog/`；它不属于本体或 AIP 执行域。
@@ -26,6 +26,9 @@
 - 项目验证、数据集案例评测和 What-if 只读检查已并入 `fde/factory/validation.go`；根包只保留旧调用方别名。
 - 草稿发布、语义投影和产物登记已并入 `fde/factory/release.go`；根包仅保留兼容包装，HTTP 通过最小发布契约接收两者。
 - 对象/关系写入准入网关已迁移到 `foundry/gateway/`；入图管线通过公开的读校验接口使用它，不再依赖旧包私有字段。
+- Pipeline 契约、文档解析、抽取运行时和入图编排已拆到 `foundry/pipeline/`；事实入账、知识演化和 IngestService 已拆到 `foundry/factingestion/`，两者通过契约单向依赖。
+- 元数据治理、来源分类、字段治理建议已拆到 `foundry/governance/`；`cognitive/governance_compat.go` 只保留旧符号别名。
+- drafting 族已退役；`cmd/cognitive/` 和 `platform/transport/` 当前直接装配 Foundry、AIP、FDE 公开包，领域源码不再导入兼容包。
 - 这次只完成物理边界和构建边界迁移，未把所有业务文件强行塞进错误的领域目录。
 
 ## 1. 最终命名决定
@@ -152,6 +155,7 @@ cognitive/
 | `foundry/businessmap/` | Foundry 业务版图、对象/关系/Logic/Action 只读投影 | 已迁移 |
 | `foundry/entityworkbench/` | Foundry 对象工作台、字段覆盖、来源映射与对象提案投影 | 已迁移 |
 | `foundry/analysis/` | Foundry 场景、质量、就绪度和本体健康投影及评分 | 已迁移 |
+| `foundry/governance/` | Foundry 元数据治理、来源分类、字段建议与治理日报投影 | 已迁移 |
 | `foundry/pipeline/` | Foundry 数据与语义管线、不可变 Row/Blob 制品存储 | 已迁移 |
 | `foundry/supplyruntime/` | Foundry 数据接入运行工作区契约 | 已迁移 |
 | `aip/engine/`, `aip/reasoning/` | AIP 判断与推理 | 已迁移 |

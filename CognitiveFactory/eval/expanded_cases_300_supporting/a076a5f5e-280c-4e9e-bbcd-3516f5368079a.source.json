@@ -1,0 +1,155 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a076a5f5e-280c-4e9e-bbcd-3516f5368079a",
+  "source_fingerprint": "8b4197f5b15a1f8cbf06ffceaadffd3cbed4853974468111a278051bc294947e",
+  "package_fingerprint": "9a74bcdada087e5d0697116dba9f083f9613722f9c6b1bfb82ee92e0de7c8eb7",
+  "document": {
+    "title": "深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意见稿）》意见的函",
+    "sender": "深圳市水务局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "827d397531250660d368d347d73ecd99971577f37d765d223536433de55b1ca7",
+      "path": "验证数据集-300-md/a076a5f5e-280c-4e9e-bbcd-3516f5368079a_深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意/深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 737,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d0f73f33efdc5f36a64882df25ba481d8d3a9f6d01261ed3187805ebd61156f7",
+      "path": "验证数据集-300-md/a076a5f5e-280c-4e9e-bbcd-3516f5368079a_深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意/附件：深圳市城市供水水源规划（2020-2035年）征求意见稿.pdf.md",
+      "name": "附件：深圳市城市供水水源规划（2020-2035年）征求意见稿.pdf.md",
+      "format": "pdf",
+      "size_bytes": 118572,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市水务局关于征求《深圳市城市供水水源\n规划（2020-2035年）修编（征求\n意见稿）》意见的函\n各有关单位：\n为衔接落实《深圳市国土空间总体规划（2021-2035年）》、\n“20+8”产业集群发展战略，顺应全市水库功能调整、供水水厂\n整合等新格局，我局组织编制了《深圳市城市供水水源规划\n（2020-2035年）修编（征求意见稿）》。现征求各单位意见，\n请于5月29日（星期五）18:00前将书面意见反馈我局。\n此函。\n附件：深圳市城市供水水源规划（2020-2035年）修编（征\n求意见稿）\n深圳市水务局\n2026年5月25日\n（联系人：张昴，联系电话：15818678680）",
+    "primary_text_sha256": "7745a4ef353bf199757f0d79ecd5b36cd0d30dbaeb1eb8210d240dddebbb15e6",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d0f73f33efdc5f36a64882df25ba481d8d3a9f6d01261ed3187805ebd61156f7",
+        "path": "验证数据集-300-md/a076a5f5e-280c-4e9e-bbcd-3516f5368079a_深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意/附件：深圳市城市供水水源规划（2020-2035年）征求意见稿.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2173-2216",
+            "source_quote": "第二十六条 工程用地核查 ......................... 25",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19767-19783",
+            "source_quote": "稿 第二十六条 工程用地核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19822-19851",
+            "source_quote": "选址选线方案进行用地核查，涉及用地面积约 5.9 公顷。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21482-21509",
+            "source_quote": "量设施标准化、智能化升级，会同相关部门或单位对监测",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:31543-31567",
+            "source_quote": "案，明确责任部门和责任人，保障规划的落地实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 5,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d0f73f33efdc5f36a64882df25ba481d8d3a9f6d01261ed3187805ebd61156f7",
+        "path": "验证数据集-300-md/a076a5f5e-280c-4e9e-bbcd-3516f5368079a_深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意/附件：深圳市城市供水水源规划（2020-2035年）征求意见稿.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2173-2216",
+            "source_quote": "第二十六条 工程用地核查 ......................... 25",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19767-19783",
+            "source_quote": "稿 第二十六条 工程用地核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19822-19851",
+            "source_quote": "选址选线方案进行用地核查，涉及用地面积约 5.9 公顷。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21482-21509",
+            "source_quote": "量设施标准化、智能化升级，会同相关部门或单位对监测",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:31543-31567",
+            "source_quote": "案，明确责任部门和责任人，保障规划的落地实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市水务局关于征求《深圳市城市供水水源规划（2020-2035年）修编（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

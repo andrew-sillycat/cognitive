@@ -1,0 +1,62 @@
+{
+  "schema_version": "pca-function-manifest/2.0",
+  "revision": "2026-09-01.2",
+  "status": "candidate",
+  "functions": [
+    {
+      "id": "pca.extract_facts",
+      "name": "事实与动作抽取",
+      "kind": "candidate_generation",
+      "purpose": "从事项原文提取对象、动作、时间、主体和证据片段",
+      "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+      "input_schema": "ActionClaimInput/1.0",
+      "output_schema": "ActionClaimSet/1.0",
+      "deterministic": false,
+      "side_effect": false
+    },
+    {
+      "id": "pca.compile_matter",
+      "name": "责任事项归一",
+      "kind": "logic",
+      "purpose": "把 ActionClaim 组合成边界明确的 ResponsibilityMatter 和 WorkItem",
+      "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+      "input_schema": "ActionClaimSet/1.0",
+      "output_schema": "ResponsibilityMatterSet/1.0",
+      "deterministic": true,
+      "side_effect": false
+    },
+    {
+      "id": "pca.prove_responsibility",
+      "name": "责任证明",
+      "kind": "logic",
+      "purpose": "基于职责、权责函数、当前有效性和 Evidence 形成可审计证明",
+      "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+      "input_schema": "ResponsibilityMatterSet/1.0",
+      "output_schema": "ResponsibilityProofSet/1.0",
+      "deterministic": true,
+      "side_effect": false
+    },
+    {
+      "id": "pca.adjudicate_roles",
+      "name": "主办协办裁决",
+      "kind": "decision",
+      "purpose": "按 WorkItem 独立裁决主办、协办或复核，不从组织名录直接推断",
+      "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+      "input_schema": "ResponsibilityProofSet/1.0",
+      "output_schema": "RoleDecisionSet/1.0",
+      "deterministic": true,
+      "side_effect": false
+    },
+    {
+      "id": "pca.propose_route",
+      "name": "路由动作提案",
+      "kind": "proposal",
+      "purpose": "将已证明的角色结论转换为绑定 RoutingCase、证据和版本的 PCAProposal",
+      "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+      "input_schema": "RoleDecisionSet/1.0",
+      "output_schema": "PCAProposal/2.0",
+      "deterministic": true,
+      "side_effect": false
+    }
+  ]
+}

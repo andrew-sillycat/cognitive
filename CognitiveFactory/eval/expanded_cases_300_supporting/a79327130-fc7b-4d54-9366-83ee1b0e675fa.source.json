@@ -1,0 +1,509 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+  "source_fingerprint": "73a7bb0266753478d35ab227f008ff0e9b0e6e6cc7759315677c92b55cef667c",
+  "package_fingerprint": "0d65681fa7954a4ebc4b35caeb5ed211a1e8c5a66e836629e2a89449893a8377",
+  "document": {
+    "title": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知",
+    "sender": "深圳市生态环境局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "8251c5a0d381b9daa460695cfc9b70c809b1359e858191cd8a5b48234a57df1e",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md",
+      "name": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 3084,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4003d176445ec81ea44c6f78fe9cfa0fbbd60f4e432c8b7779df35522ac57b07",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1-1：关于印发《工业园区水污染问题排查整治工作指南（试行）》.pdf.md",
+      "name": "附件1-1：关于印发《工业园区水污染问题排查整治工作指南（试行）》.pdf.md",
+      "format": "pdf",
+      "size_bytes": 41,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "36f306b5a1a48f7fcb275d1c6b4d340717f972998b33e392428ed7dbda5de099",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+      "name": "附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 17607,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6588688a14b94a42101b5ca92b8239662bc2e5161aded8e6efe5f66795cf921c",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件2：深圳市省级及以上工业园区清单.docx.md",
+      "name": "附件2：深圳市省级及以上工业园区清单.docx.md",
+      "format": "docx",
+      "size_bytes": 671,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "df7de2f992b96df1a6c1cb010763362d496ff9e0b44cd8b779ba8ef45fe2ca1e",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件3：各相关单位的负责人和联络人名单.docx.md",
+      "name": "附件3：各相关单位的负责人和联络人名单.docx.md",
+      "format": "docx",
+      "size_bytes": 285,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f0b3d2af0a3a425075e86478098569c0ad4f97e7d6f1422486e2e92b4db891f0",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+      "name": "附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+      "format": "wps",
+      "size_bytes": 1108,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6f27ab53b287801f0d863da1ca232c31cef406eaeee85d268bc503bfe0978764",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.ofd.md",
+      "name": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3183,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md\n\n深圳市生态环境局关于加快推进工业园区\n\n水污染问题排查整治工作的通知\n\n各有关单位：\n\n根据《广东省生态环境厅关于印发〈广东省工业园区水污染问题排查整治工作方案〉的通知》（粤环函〔2026〕57号）（见附件1）有关要求，为加快推进我市工业园区水污染问题排查整治，防范工业园区水环境风险，现将有关事项通知如下：\n\n一、工作任务\n\n（一）组织园区自查。2026年7月底前，各区督促指导辖区内省级及以上工业园区（见附件2）的园区管理机构，严格按照省方案要求开展自查，收集园区基础资料，填报园区相关情况。自查材料由各区统一收集后报至市生态环境局。省级以下工业园区（集聚区）由各区结合实际参照施行，并纳入日常环境监管。\n\n（二）开展排查核实。2026年9月底前，市生态环境局统筹，各区组织相关单位对辖区内省级及以上工业园区上报的自查结果开展排查核实，重点核实“一张图”“一张表”的完整性、合理性及问题描述的准确性。各区核实后将结果报市生态环境局汇总，由市生态环境局统一编制全市工作报告，报送省生态环境厅。\n\n（三）问题整治与销号。各区督促指导园区对照问题清单制定“一园一策”整治方案，明确整改目标、责任主体、责任人及时限要求，完善园区管理。整治完成后，按“园区申请、区级初审、市级复核”的流程申请销号，即园区提交销号申请材料后由各区组织初核，通过后报市生态环境局，由市生态环境局组织开展现场复核验收，对完成整改的予以销号，未完成整改的限期整改。\n\n二、相关要求\n\n（一）加强组织领导。各区要高度重视，加强与发改、工信、水务等部门的协调联动，及时解决突出问题。园区管理机构是排查整治的责任主体，各区应督促其从严从实抓好整改，确保落实到位。\n\n（二）加强帮扶指导。市生态环境局将根据整改工作需要，适时组织技术单位和专家团队，为各区水污染问题排查、整治过程提供技术咨询，并指导开展整改销号等工作。\n\n（三）加强信息报送。各区要明确工业园区水污染排查整治工作的负责人和联络人，及时收集、整理、报送整改进展情况。请于2026年5月20日前将各相关单位的负责人和联络员名单（见附件3）以及省级以上工业园区水污染问题排查整治联络信息表（见附件4）通过粤政易报送至市生态环境局。\n\n附件：1.广东省生态环境厅关于印发《广东省工业园区水\n\n污染问题排查整治工作方案》的通知\n\n2.深圳市省级及以上工业园区清单\n\n3.各相关单位的负责人和联络人名单\n\n4.省级以上工业园区水污染问题排查整治联络\n\n信息表\n\n深圳市生态环境局\n\n2026年5月18日\n\n（联系人：梁儒，联系电话：23911758、15013821816）",
+    "primary_text_sha256": "064c1bf698a2a7a9abf771bf23fa12aafa3ec7a3d66777422cd00e82e0c0c910",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 6,
+      "input_file_count": 1,
+      "omitted_attachment_count": 5
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6f27ab53b287801f0d863da1ca232c31cef406eaeee85d268bc503bfe0978764",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:456-484",
+            "source_quote": "局汇总，由市生态环境局统一编制全市工作报告，报送省生态",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:515-543",
+            "source_quote": "制定“一园一策”整治方案，明确整改目标、责任主体、责任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:571-599",
+            "source_quote": "区级初审、市级复核”的流程申请销号，即园区提交销号申请",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:627-655",
+            "source_quote": "境局组织开展现场复核验收，对完成整改的予以销号，未完成",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:725-753",
+            "source_quote": "构是排查整治的责任主体，各区应督促其从严从实抓好整改，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:771-788",
+            "source_quote": "市生态环境局将根据整改工作需要，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:816-838",
+            "source_quote": "过程提供技术咨询，并指导开展整改销号等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:866-894",
+            "source_quote": "工作的负责人和联络人，及时收集、整理、报送整改进展情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:895-927",
+            "source_quote": "请于2026年5月20日前将各相关单位的负责人和联络员名单（见",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:956-977",
+            "source_quote": "（见附件4）通过粤政易报送至市生态环境局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1054-1072",
+            "source_quote": "3.各相关单位的负责人和联络人名单",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "36f306b5a1a48f7fcb275d1c6b4d340717f972998b33e392428ed7dbda5de099",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1737-1756",
+            "source_quote": "“一张表”进行审核，并报送全市排查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1861-1871",
+            "source_quote": "时整改的限期完成：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1918-1941",
+            "source_quote": "旧破损管网修复改造，全面整改雨污混接、错接点。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2199-2217",
+            "source_quote": "要求，整改未批先建、批建不符等问题。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2647-2676",
+            "source_quote": "组织现场复核，经复核问题整改到位的在省信息平台进行确认，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2676-2695",
+            "source_quote": "问题整改尚未完成的要求园区进一步整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2731-2757",
+            "source_quote": "1．构建“园区自查-地市排查-省级核查”监管模式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2761-2789",
+            "source_quote": "环境厅在园区自查和地市排查的基础上，开展现场质量核查，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3043-3060",
+            "source_quote": "地级以上市生态环境局负责统筹推进",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3136-3165",
+            "source_quote": "园区水污染问题排查整治的责任主体，要从严从实抓好问题整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3224-3249",
+            "source_quote": "2026 年 4 月 30 日前报送省生态环境厅。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3336-3351",
+            "source_quote": "积极向生态环境部报送典型案例。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3439-3468",
+            "source_quote": "求通过省信息平台及时报送有关材料，每年年底前向省生态环境",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3468-3480",
+            "source_quote": "厅报送年度工作总结报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6526-6551",
+            "source_quote": "**企业**废水管在** 进行管网错接整改，新",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "df7de2f992b96df1a6c1cb010763362d496ff9e0b44cd8b779ba8ef45fe2ca1e",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件3：各相关单位的负责人和联络人名单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5-21",
+            "source_quote": "各相关单位的负责人和联络人名单",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22-76",
+            "source_quote": "| 序号 | 区（单位） | 负责人（职务） | 联系电话 | 联络人（职务） | 联系电话 | 备注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f0b3d2af0a3a425075e86478098569c0ad4f97e7d6f1422486e2e92b4db891f0",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:27-188",
+            "source_quote": "| 序号 | 县<br>（市、区） | 园区编码 | 园区名称 | 分园名称（如有） | 园区级别<br>（国家级/省级） | 地市生态环境局<br>分管领导、业务处室主要负责人、联络员职务及电话 | 属地生态环境分局分管领导、联络员职务及电话 | 园区管理机构分管领导职务及电话 | 园区联络员职务及电话 | 备注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 29,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6f27ab53b287801f0d863da1ca232c31cef406eaeee85d268bc503bfe0978764",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:456-484",
+            "source_quote": "局汇总，由市生态环境局统一编制全市工作报告，报送省生态",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:515-543",
+            "source_quote": "制定“一园一策”整治方案，明确整改目标、责任主体、责任",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:571-599",
+            "source_quote": "区级初审、市级复核”的流程申请销号，即园区提交销号申请",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:627-655",
+            "source_quote": "境局组织开展现场复核验收，对完成整改的予以销号，未完成",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:725-753",
+            "source_quote": "构是排查整治的责任主体，各区应督促其从严从实抓好整改，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:771-788",
+            "source_quote": "市生态环境局将根据整改工作需要，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:816-838",
+            "source_quote": "过程提供技术咨询，并指导开展整改销号等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:866-894",
+            "source_quote": "工作的负责人和联络人，及时收集、整理、报送整改进展情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:895-927",
+            "source_quote": "请于2026年5月20日前将各相关单位的负责人和联络员名单（见",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:956-977",
+            "source_quote": "（见附件4）通过粤政易报送至市生态环境局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1054-1072",
+            "source_quote": "3.各相关单位的负责人和联络人名单",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "36f306b5a1a48f7fcb275d1c6b4d340717f972998b33e392428ed7dbda5de099",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1737-1756",
+            "source_quote": "“一张表”进行审核，并报送全市排查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1861-1871",
+            "source_quote": "时整改的限期完成：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1918-1941",
+            "source_quote": "旧破损管网修复改造，全面整改雨污混接、错接点。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2199-2217",
+            "source_quote": "要求，整改未批先建、批建不符等问题。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2647-2676",
+            "source_quote": "组织现场复核，经复核问题整改到位的在省信息平台进行确认，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2676-2695",
+            "source_quote": "问题整改尚未完成的要求园区进一步整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2731-2757",
+            "source_quote": "1．构建“园区自查-地市排查-省级核查”监管模式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2761-2789",
+            "source_quote": "环境厅在园区自查和地市排查的基础上，开展现场质量核查，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3043-3060",
+            "source_quote": "地级以上市生态环境局负责统筹推进",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3136-3165",
+            "source_quote": "园区水污染问题排查整治的责任主体，要从严从实抓好问题整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3224-3249",
+            "source_quote": "2026 年 4 月 30 日前报送省生态环境厅。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3336-3351",
+            "source_quote": "积极向生态环境部报送典型案例。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3439-3468",
+            "source_quote": "求通过省信息平台及时报送有关材料，每年年底前向省生态环境",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3468-3480",
+            "source_quote": "厅报送年度工作总结报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6526-6551",
+            "source_quote": "**企业**废水管在** 进行管网错接整改，新",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "df7de2f992b96df1a6c1cb010763362d496ff9e0b44cd8b779ba8ef45fe2ca1e",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件3：各相关单位的负责人和联络人名单.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5-21",
+            "source_quote": "各相关单位的负责人和联络人名单",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22-76",
+            "source_quote": "| 序号 | 区（单位） | 负责人（职务） | 联系电话 | 联络人（职务） | 联系电话 | 备注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f0b3d2af0a3a425075e86478098569c0ad4f97e7d6f1422486e2e92b4db891f0",
+        "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:27-188",
+            "source_quote": "| 序号 | 县<br>（市、区） | 园区编码 | 园区名称 | 分园名称（如有） | 园区级别<br>（国家级/省级） | 地市生态环境局<br>分管领导、业务处室主要负责人、联络员职务及电话 | 属地生态环境分局分管领导、联络员职务及电话 | 园区管理机构分管领导职务及电话 | 园区联络员职务及电话 | 备注 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件1-1：关于印发《工业园区水污染问题排查整治工作指南（试行）》.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2：深圳市省级及以上工业园区清单.docx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

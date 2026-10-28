@@ -23,13 +23,13 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"gopkg.in/yaml.v3"
 
-	"dintal.io/harvest/aip/action"
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/graph"
 	"dintal.io/harvest/aip/intent"
 	"dintal.io/harvest/aip/km"
 	aiplogic "dintal.io/harvest/aip/logic"
+	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/aip/mcp"
 	"dintal.io/harvest/aip/observability/agentops"
 	"dintal.io/harvest/aip/reasoning"
@@ -48,16 +48,20 @@ import (
 	"dintal.io/harvest/foundry/entityworkbench"
 	"dintal.io/harvest/foundry/evidence"
 	"dintal.io/harvest/foundry/factingestion"
+	"dintal.io/harvest/foundry/functions"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/governance"
+	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/harvestschedule"
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/platform/authn"
 	platformcapability "dintal.io/harvest/platform/capability"
@@ -117,6 +121,7 @@ func main() {
 	sqliteDSN := flag.String("sqlite-dsn", envOr(envSQLiteDSN, defaultSQLiteDSN), "SQLite DSN when --store=sqlite, env "+envSQLiteDSN)
 	operatorPacks := flag.String("operator-packs", envOr(envOperatorPacks, "operator_packs"), "Path to declarative pipeline operator packs, env "+envOperatorPacks)
 	pipelineArtifacts := flag.String("pipeline-artifacts", envOr(envPipelineArtifacts, "pipeline_artifacts"), "Path to immutable pipeline row artifacts, env "+envPipelineArtifacts)
+	logicCodeImage := flag.String("logic-code-image", envOr("HARVEST_LOGIC_CODE_IMAGE", ""), "Optional digest-pinned Docker image for Python Logic execution")
 	documentExtractorMode := flag.String("document-extractor", envOr(envDocumentExtractor, "auto"), "Document extraction runtime: auto|disabled|command|chat, env "+envDocumentExtractor)
 	documentExtractorCommand := flag.String("document-extractor-command", envOr(envDocumentExtractorCommand, ""), "Schema-bound candidate extractor command; empty auto-detects local provider, env "+envDocumentExtractorCommand)
 	documentParserCommand := flag.String("document-parser-command", envOr(envDocumentParserCommand, ""), "MinerU-compatible document parser command; empty auto-detects local provider, env "+envDocumentParserCommand)
@@ -418,26 +423,6 @@ func main() {
 		governanceProjection.WithChat(chatClient) // recommend-biz 接框架 LLM；nil 时返回空建议
 	}
 
-	// 能力编排：3 类 executor（det/validate 零 LLM；llm 走框架 chatClient，不 import LLM SDK）。
-	orchExecutors := map[string]action.BlockExecutor{
-		schema.ActionEvalDeterministic: action.NewDeterministicExecutor(),
-		schema.ActionEvalValidate:      action.NewValidateExecutor(),
-	}
-	if chatClient != nil {
-		orchExecutors[schema.ActionEvalLLM] = action.NewLLMExecutor(chatClient, snap)
-	}
-	orchEngine := action.NewOrchestrationEngine(snap, orchExecutors)
-	var orchProposals action.ProposalStore
-	if proposalStore != nil {
-		orchProposals = orchestrationProposalAdapter{store: proposalStore}
-	}
-	orchestrationService := action.NewOrchestrationService(
-		snap, orchEngine,
-		action.NewMemOrchestrationDraftStore(),
-		action.NewMemOrchestrationRunStore(),
-		orchProposals,
-	)
-
 	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
 	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
 	ingestTasks, err := factingestion.NewSQLIngestTaskStore(ctx, db, storage.kind())
@@ -504,6 +489,29 @@ func main() {
 			sourceTermStore = glossary.NewMemSourceTermStore()
 		} else {
 			sourceTermStore = st
+		}
+	}
+	groupService, err := groups.NewService(ctx, db)
+	if err != nil {
+		log.Fatalf("Groups repository: %v", err)
+	}
+	valueTypeService, err := valuetypes.NewService(ctx, db)
+	if err != nil {
+		log.Fatalf("Value Types repository: %v", err)
+	}
+	functionService, err := functions.NewService(ctx, db, valueTypeService, snap)
+	if err != nil {
+		log.Fatalf("Functions repository: %v", err)
+	}
+	logicAssetStore, err := logicassets.NewStore(ctx, db)
+	if err != nil {
+		log.Fatalf("Logic asset repository: %v", err)
+	}
+	logicRuntime := &logicruntime.Runtime{Store: logicAssetStore, Values: valueTypeService}
+	if *logicCodeImage != "" {
+		logicRuntime.Code, err = logicruntime.NewDockerCodeExecutor(*logicCodeImage)
+		if err != nil {
+			log.Fatalf("Logic code executor: %v", err)
 		}
 	}
 	sourceGlossaryService := glossary.NewSourceGlossaryService(snap, sourceTermStore, glossary.NewMemSynonymStore(), glossary.NewMemDictionaryStore())
@@ -755,7 +763,6 @@ func main() {
 		BusinessMap:        businessMap,
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
-		Orchestration:      orchestrationService,
 		Ingest:             ingestService,
 		ModelPack:          modelPackService,
 		FactoryRelease:     factoryReleaseService,
@@ -786,6 +793,11 @@ func main() {
 		DatasetRepo:        datasetRepo,
 		BusinessResource:   businessResourceService,
 		SourceGlossary:     sourceGlossaryService,
+		Groups:             groupService,
+		ValueTypes:         valueTypeService,
+		Functions:          functionService,
+		LogicAssets:        logicAssetStore,
+		LogicRuntime:       logicRuntime,
 		Asset:              assetService,
 		CapEngine:          capEngine,
 		CapRuntime:         capRuntime,

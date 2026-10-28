@@ -1,0 +1,27 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "59ef44eb1cf765aebe841a60eedc21fc73ebff3671d04a6d49895d62f398aab1",
+    "extraction_context_fingerprint": "f768b045704ed2c1f666a2530f0a2bb352315fcb4c33bfa225535e42a9dc69a1",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "7ed9923bd4c77488942673f791a1fc4607336babac64040e5b1e833980669d65"
+  },
+  "packet_digest": "6be1949da2875788f710fd5d3142154a30088f9f30b267d7000498111c1e1755",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a326e207a-a12a-425e-9be8-c035a7e03d11a",
+    "work_items": [],
+    "background_items": [],
+    "document_deadlines": [],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

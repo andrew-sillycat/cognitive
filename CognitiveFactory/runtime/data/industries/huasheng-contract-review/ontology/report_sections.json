@@ -1,0 +1,588 @@
+{
+  "schema_version": "cognitivefactory-report-section/1.0",
+  "revision": "2026-10-02.1",
+  "status": "candidate",
+  "source": {
+    "document": "/Users/andredw/workspace/工程项目/华胜天成/华胜天成-定制数智员工产品服务合同-评审.docx",
+    "section": "附件一：《固定经营分析内容框架》"
+  },
+  "count": 17,
+  "sections": [
+    {
+      "id": "enterprise_overview",
+      "module": "operating_performance",
+      "name": "集团整体指标概览",
+      "mode": "required",
+      "scope": [
+        "Enterprise"
+      ],
+      "metrics": [
+        "contract_amount",
+        "revenue",
+        "net_profit",
+        "responsible_person",
+        "yoy_growth_rate",
+        "budget_achievement_rate",
+        "top_new_contract_amount",
+        "project_gross_margin"
+      ],
+      "methods": [
+        "period_comparison",
+        "budget_achievement",
+        "ranking"
+      ],
+      "outputs": [
+        "traffic_light",
+        "summary",
+        "warning",
+        "improvement_suggestion"
+      ],
+      "expansion_triggers": [
+        "budget_miss",
+        "new_contract_margin_low"
+      ]
+    },
+    {
+      "id": "bg_achievement",
+      "module": "operating_performance",
+      "name": "BG维度达成汇总",
+      "mode": "required",
+      "scope": [
+        "BusinessGroup"
+      ],
+      "metrics": [
+        "contract_amount",
+        "revenue",
+        "net_profit",
+        "responsible_person",
+        "yoy_growth_rate",
+        "budget_achievement_rate"
+      ],
+      "methods": [
+        "period_comparison",
+        "budget_achievement",
+        "ranking"
+      ],
+      "outputs": [
+        "traffic_light",
+        "bg_ranking",
+        "highlight_bg",
+        "risk_bg",
+        "summary",
+        "warning",
+        "improvement_suggestion"
+      ],
+      "expansion_triggers": [
+        "bg_budget_miss",
+        "bg_profit_drop"
+      ]
+    },
+    {
+      "id": "bu_achievement",
+      "module": "operating_performance",
+      "name": "BU维度达成汇总",
+      "mode": "required",
+      "scope": [
+        "BusinessUnit"
+      ],
+      "metrics": [
+        "contract_amount",
+        "revenue",
+        "net_profit",
+        "responsible_person",
+        "headcount",
+        "contract_amount_per_employee",
+        "profit_per_employee",
+        "budget_achievement_rate"
+      ],
+      "methods": [
+        "business_type_segmentation",
+        "period_comparison",
+        "budget_achievement",
+        "ranking",
+        "benchmark_comparison"
+      ],
+      "outputs": [
+        "classification_summary",
+        "traffic_light",
+        "ranking",
+        "summary",
+        "warning",
+        "improvement_suggestion"
+      ],
+      "expansion_triggers": [
+        "low_per_capita_contract",
+        "low_per_capita_profit"
+      ]
+    },
+    {
+      "id": "key_project_customer",
+      "module": "operating_performance",
+      "name": "重点项目与客户分析",
+      "mode": "required",
+      "scope": [
+        "Project",
+        "Customer",
+        "Contract"
+      ],
+      "metrics": [
+        "contract_amount",
+        "collected_amount",
+        "outstanding_amount",
+        "advance_funding_amount",
+        "capital_occupancy",
+        "project_gross_margin",
+        "aging_days",
+        "milestone_status"
+      ],
+      "methods": [
+        "anomaly_detection",
+        "ranking",
+        "drilldown"
+      ],
+      "outputs": [
+        "evaluation_summary",
+        "warning"
+      ],
+      "expansion_triggers": [
+        "high_advance_ratio",
+        "long_aging",
+        "project_overdue"
+      ]
+    },
+    {
+      "id": "forecast_enterprise",
+      "module": "forecast",
+      "name": "预测—集团概况",
+      "mode": "required",
+      "scope": [
+        "Enterprise"
+      ],
+      "metrics": [
+        "forecast_contract_amount",
+        "forecast_revenue",
+        "forecast_net_profit",
+        "budget_achievement_rate"
+      ],
+      "methods": [
+        "forecast_vs_budget",
+        "budget_achievement"
+      ],
+      "outputs": [
+        "traffic_light",
+        "summary",
+        "warning",
+        "improvement_suggestion"
+      ],
+      "expansion_triggers": [
+        "forecast_budget_miss"
+      ]
+    },
+    {
+      "id": "forecast_bg_bu",
+      "module": "forecast",
+      "name": "预测—各BG/BU",
+      "mode": "required",
+      "scope": [
+        "BusinessGroup",
+        "BusinessUnit"
+      ],
+      "metrics": [
+        "forecast_contract_amount",
+        "forecast_revenue",
+        "forecast_net_profit",
+        "budget_achievement_rate"
+      ],
+      "methods": [
+        "forecast_vs_budget",
+        "ranking"
+      ],
+      "outputs": [
+        "traffic_light",
+        "summary",
+        "warning",
+        "improvement_suggestion"
+      ],
+      "expansion_triggers": [
+        "bg_bu_forecast_miss"
+      ]
+    },
+    {
+      "id": "bg_performance",
+      "module": "operating_performance",
+      "name": "各BG业绩部分",
+      "mode": "required",
+      "scope": [
+        "BusinessGroup"
+      ],
+      "metrics": [
+        "contract_amount",
+        "revenue",
+        "net_profit",
+        "responsible_person",
+        "headcount",
+        "contract_amount_per_employee",
+        "profit_per_employee",
+        "forecast_contract_amount",
+        "forecast_revenue",
+        "forecast_net_profit"
+      ],
+      "methods": [
+        "period_comparison",
+        "forecast_vs_budget",
+        "risk_classification"
+      ],
+      "outputs": [
+        "metric_interpretation",
+        "risk_level",
+        "warning",
+        "improvement_measure"
+      ],
+      "expansion_triggers": [
+        "bg_risk_high"
+      ]
+    },
+    {
+      "id": "overall_summary",
+      "module": "operating_performance",
+      "name": "整体总结及改进建议",
+      "mode": "required",
+      "scope": [
+        "Enterprise"
+      ],
+      "metrics": [
+        "contract_amount",
+        "revenue",
+        "net_profit",
+        "budget_achievement_rate"
+      ],
+      "methods": [
+        "cross_section_synthesis",
+        "risk_opportunity_analysis"
+      ],
+      "outputs": [
+        "operating_summary",
+        "risk",
+        "opportunity",
+        "warning",
+        "next_actions"
+      ],
+      "expansion_triggers": [
+        "material_issue"
+      ]
+    },
+    {
+      "id": "enterprise_cash_flow",
+      "module": "cash_flow",
+      "name": "集团现金流分析",
+      "mode": "configured",
+      "scope": [
+        "Enterprise"
+      ],
+      "metrics": [
+        "operating_cash_flow",
+        "financing_cash_flow",
+        "investing_cash_flow",
+        "net_cash_flow",
+        "cash_inflow",
+        "cash_outflow",
+        "cumulative_net_cash_flow"
+      ],
+      "methods": [
+        "structure_analysis",
+        "period_comparison",
+        "trend_analysis"
+      ],
+      "outputs": [
+        "cash_flow_narrative",
+        "liquidity_warning",
+        "funding_explanation"
+      ],
+      "expansion_triggers": [
+        "negative_operating_cash_flow",
+        "financing_dependency"
+      ]
+    },
+    {
+      "id": "bg_cash_flow",
+      "module": "cash_flow",
+      "name": "各BG现金流分析",
+      "mode": "configured",
+      "scope": [
+        "BusinessGroup"
+      ],
+      "metrics": [
+        "cash_inflow",
+        "cash_outflow",
+        "net_cash_flow",
+        "opening_cash_balance",
+        "cumulative_net_cash_flow"
+      ],
+      "methods": [
+        "comparison",
+        "positive_negative_ranking",
+        "cumulative_analysis"
+      ],
+      "outputs": [
+        "bg_cash_flow_ranking",
+        "pressure_bg",
+        "cash_flow_summary"
+      ],
+      "expansion_triggers": [
+        "bg_negative_cash_flow"
+      ]
+    },
+    {
+      "id": "advance_project_monitor",
+      "module": "cash_flow",
+      "name": "垫资项目管理",
+      "mode": "configured",
+      "scope": [
+        "Project",
+        "BusinessGroup"
+      ],
+      "metrics": [
+        "advance_funding_amount",
+        "capital_occupancy",
+        "advance_funding_rank"
+      ],
+      "methods": [
+        "top_n_ranking",
+        "bg_attribution"
+      ],
+      "outputs": [
+        "top_5_projects",
+        "bg_concentration",
+        "funding_warning"
+      ],
+      "expansion_triggers": [
+        "top_advance_project"
+      ]
+    },
+    {
+      "id": "total_expense",
+      "module": "expense",
+      "name": "总费用",
+      "mode": "configured",
+      "scope": [
+        "Enterprise",
+        "OrganizationUnit",
+        "AccountingUnit",
+        "Project"
+      ],
+      "metrics": [
+        "expense_total",
+        "expense_yoy_change",
+        "expense_mom_change",
+        "expense_budget_rate"
+      ],
+      "methods": [
+        "visualization",
+        "cross_section_comparison",
+        "trend_analysis",
+        "drilldown",
+        "traffic_light"
+      ],
+      "outputs": [
+        "expense_summary",
+        "warning",
+        "suggestion"
+      ],
+      "expansion_triggers": [
+        "expense_spike",
+        "budget_overrun"
+      ]
+    },
+    {
+      "id": "salary_analysis",
+      "module": "expense",
+      "name": "薪酬分析",
+      "mode": "configured",
+      "scope": [
+        "Enterprise",
+        "OrganizationUnit"
+      ],
+      "metrics": [
+        "salary_total",
+        "salary_volatility",
+        "wage_share",
+        "benefit_share",
+        "performance_share",
+        "compensation_share",
+        "salary_yoy_change",
+        "salary_mom_change"
+      ],
+      "methods": [
+        "structure_analysis",
+        "cross_section_comparison",
+        "trend_analysis",
+        "driver_analysis"
+      ],
+      "outputs": [
+        "labor_cost_change",
+        "driver_departments",
+        "control_suggestions"
+      ],
+      "expansion_triggers": [
+        "salary_spike",
+        "salary_structure_change"
+      ]
+    },
+    {
+      "id": "daily_reimbursement",
+      "module": "expense",
+      "name": "日常报销",
+      "mode": "configured",
+      "scope": [
+        "Employee",
+        "OrganizationUnit"
+      ],
+      "metrics": [
+        "reimbursement_total",
+        "reimbursement_budget_rate",
+        "expense_category_amount",
+        "expense_category_share",
+        "department_expense_share",
+        "frequent_reimbursement_count",
+        "travel_frequency",
+        "travel_amount"
+      ],
+      "methods": [
+        "structure_analysis",
+        "budget_achievement",
+        "anomaly_detection",
+        "drilldown"
+      ],
+      "outputs": [
+        "reimbursement_summary",
+        "high_expense_departments",
+        "abnormal_people",
+        "control_suggestions"
+      ],
+      "expansion_triggers": [
+        "high_frequency_reimbursement",
+        "large_expense",
+        "travel_spike"
+      ]
+    },
+    {
+      "id": "corporate_expense",
+      "module": "expense",
+      "name": "公司级费用",
+      "mode": "configured",
+      "scope": [
+        "Enterprise",
+        "Supplier",
+        "OrganizationUnit"
+      ],
+      "metrics": [
+        "corporate_expense_total",
+        "allocated_business_cost",
+        "corporate_expense_category_share",
+        "corporate_budget_rate",
+        "corporate_yoy_change",
+        "corporate_mom_change",
+        "external_vendor_annual_amount",
+        "supplier_payment_rank",
+        "supplier_price_increase_rate",
+        "fixed_expense_share",
+        "nonfixed_expense_share",
+        "legal_case_count",
+        "per_case_legal_cost"
+      ],
+      "methods": [
+        "structure_analysis",
+        "supplier_concentration",
+        "trend_analysis",
+        "cause_classification",
+        "drilldown"
+      ],
+      "outputs": [
+        "expense_summary",
+        "supplier_dependency",
+        "cost_reduction_suggestions"
+      ],
+      "expansion_triggers": [
+        "single_supplier_concentration",
+        "supplier_price_increase",
+        "large_legal_expense"
+      ]
+    },
+    {
+      "id": "building_operations",
+      "module": "expense",
+      "name": "大楼运营",
+      "mode": "configured",
+      "scope": [
+        "Building",
+        "Tenant"
+      ],
+      "metrics": [
+        "building_operating_expense",
+        "rental_revenue",
+        "building_expense_share",
+        "building_budget_rate",
+        "rental_gross_margin",
+        "tenant_concentration",
+        "rent_unit_price",
+        "rent_area",
+        "rent_free_period",
+        "maintenance_expense",
+        "energy_waste_signal",
+        "maintenance_frequency"
+      ],
+      "methods": [
+        "revenue_decomposition",
+        "cost_structure",
+        "tenant_concentration",
+        "trend_analysis",
+        "cause_classification"
+      ],
+      "outputs": [
+        "building_profit_summary",
+        "energy_warning",
+        "maintenance_warning",
+        "optimization_suggestions"
+      ],
+      "expansion_triggers": [
+        "tenant_concentration_high",
+        "energy_waste",
+        "maintenance_frequency_high"
+      ]
+    },
+    {
+      "id": "backoffice_profit",
+      "module": "expense",
+      "name": "后台损益",
+      "mode": "configured",
+      "scope": [
+        "OrganizationUnit"
+      ],
+      "metrics": [
+        "backoffice_revenue",
+        "backoffice_expense",
+        "backoffice_profit",
+        "headcount",
+        "approval_volume",
+        "backoffice_labor_cost_share",
+        "it_outsourcing_cost",
+        "audit_legal_service_cost"
+      ],
+      "methods": [
+        "profit_analysis",
+        "efficiency_analysis",
+        "cost_structure",
+        "trend_analysis"
+      ],
+      "outputs": [
+        "backoffice_pnl_summary",
+        "efficiency_analysis",
+        "risk_points"
+      ],
+      "expansion_triggers": [
+        "backoffice_loss",
+        "labor_cost_concentration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a673c0458-116a-423f-8c16-06e2bf564649a",
+  "source_fingerprint": "1c888946de906a6aee3d593d398e5695e3642b39542259ca2a2b6323963f7354",
+  "package_fingerprint": "0c4ba4c72b3edc16a0a6b9fe2adbe82265a1e543a8cb38ac715608cbd3f6b4e1",
+  "document": {
+    "title": "市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知",
+    "sender": "市交通运输局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0847ee6f794a26c240e11428ab4585293c88619d5a0ed2ffe7c9c3def1bb08e7",
+      "path": "验证数据集-300-md/a673c0458-116a-423f-8c16-06e2bf564649a_市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知/市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.docx.md",
+      "name": "市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 11035,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0740363e936a3d6e6fcca35bd7d1ccf8ef3e050f691c61a72abdf4937eb7e191",
+      "path": "验证数据集-300-md/a673c0458-116a-423f-8c16-06e2bf564649a_市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知/市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.ofd.md",
+      "name": "市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 11340,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.docx.md\n\n深交〔2026〕146号\n\n市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知\n\n各有关单位：\n\n为强化我市互联网租赁自行车管理，规范互联网租赁自行车企业经营行为，提升行业服务水平与品质，维护良好的城市公共秩序与形象，结合工作实际，我局牵头制定了《2026年深圳市互联网租赁自行车管理工作方案》，现予印发，请认真组织实施。\n\n特此通知。\n\n市交通运输局\n\n2026年5月19日\n\n（联系人：陈付庆，联系电话：83165120）\n\n2026年深圳市互联网租赁自行车管理\n\n工作方案\n\n为强化我市互联网租赁自行车管理，规范互联网租赁自行车企业经营行为，提升行业服务水平与品质，维护良好的城市公共秩序与形象，结合我市实际，特制定本工作方案。\n\n一、工作目标\n\n结合《深圳经济特区互联网租赁自行车管理若干规定》（以下简称《若干规定》）、《深圳市互联网租赁自行车经营服务协议》（以下简称《协议》）、《深圳市互联网租赁自行车企业运营服务考核方案》（以下简称《考核方案》）等有关文件规定与要求，以提升互联网租赁自行车治理水平为核心，以运营服务考核工作为抓手，按照市级统筹、辖区管理、协同共治、规范有序的原则，强化我市互联网租赁自行车管理，着力解决互联网租赁自行车在实际运营服务过程中存在的突出问题，实现互联网租赁自行车投放均衡、停放有序、保障有力、服务优质的工作目标。\n\n二、工作任务\n\n（一）车辆投放管理\n\n措施1.稳妥推进总量评估。市交通运输部门会同市城管、公安交管、水务等部门及各区人民政府（含新区管委会，下同），结合互联网租赁自行车发展定位、市民交通出行需求、城市公共资源利用及设施承载能力等因素，稳妥推进总量评估工作，合理确定全市及各区互联网租赁自行车总量规模，引导运营企业有序投放。（牵头单位：市交通运输局；责任单位：市城管和综合执法局、市公安交管局、市水务局、各区人民政府）\n\n措施2.加强车辆投放管理。市交通运输部门督促运营企业按《协议》要求落实车辆投放、置换与回收工作，并及时报备车辆编码信息。市交通运输部门会同各区人民政府每周对运营企业投放行为开展巡查工作，每月车辆抽查规模不少于3000辆，发现违规投放车辆的，严格按照《若干规定》的有关规定予以处罚。（责任单位：市交通运输局）\n\n措施3.引导车辆均衡投放。市交通运输部门每周跟踪各区域车辆分布情况，并督促运营企业加强跨区域车辆调度管理，确保运营企业实际投放车辆规模不超过各区总量控制规模，并引导运营企业做好各街道车辆均衡投放，避免车辆投放“冷热不均”。（责任单位：市交通运输局、各区人民政府）\n\n（二）车辆停放管理\n\n措施4.督促运营企业加强车辆调度。市交通运输部门督促运营企业优化完善车辆调度系统，严格落实车辆高精度定位要求，精确设置线上电子围栏并动态更新，引导使用者定点停放。按照“政府约束经营者、经营者约束使用人”的监管模式，对未按规定定点停放的，督促运营企业及时调度车辆，对于已收取调度费的应立即组织调度车辆。（责任单位：市交通运输局、各区人民政府）\n\n措施5.加强热点区域管理。各区人民政府按季度开展热点区域全覆盖巡查工作，及时通报高峰时期未按要求安排现场运维人员的运营企业，并加强“热点区域车辆管理”指标考核工作，对于热点区域高峰期未安排现场工作人员的，严格进行扣分。（责任单位：各区人民政府）\n\n措施6.加强重点区域管理。为更好服务保障我市重大外交活动，各区人民政府按照我市交通秩序治理、市容环境品质提升等相关工作要求，定期对枢纽、口岸、场馆、酒店等重点区域（详见附件）开展巡查工作，确保重点区域车辆规范停放，并结合“清障行动”，清理长期占道的废弃车辆。（责任单位：各区人民政府）\n\n措施7.推行“103060”管理。针对市民举报、媒体曝光、日常巡查发现的车辆停放秩序问题，相关单位应依职责监督运营企业及时处置，其中热点区域应在10分钟内响应，30分钟内处置完毕；其他区域应在30分钟内响应，60分钟内处置完毕，并应同步加强“车辆日常秩序管理”指标考核工作，对于未按要求及时响应或处置的，严格进行扣分。（责任单位：市交通运输局、市城管和综合执法局、市公安交管局、市水务局、各区人民政府）\n\n措施8.强化违规停放执法监管。对于未按规定停放且未及时清理的，由市交通运输、城管、公安交管、水务等部门根据《若干规定》有关规定，依法责令运营企业限期清理，并按照未及时清理车辆每辆二百元的标准处以罚款。（责任单位：市交通运输局、市城管和综合执法局、市公安交管局、市水务局、各区人民政府）\n\n（三）运维服务保障\n\n措施9.加强运维人员管理。市交通运输部门通过电话抽查、现场抽查等方式，督促运营企业按照35人/万辆的要求配备相应数量专职运维人员，引导企业结合各区车辆投放情况合理安排运维力量，完善运维人员花名册，定期报市交通运输部门和各区人民政府备案。（责任单位：市交通运输局）\n\n措施10.加强车辆安全监管。市交通运输部门督促运营企业定期做好车辆安全检查工作，按季度提供产品质量检测合格报告，保障车辆安全，并按《协议》要求为用户购买人身意外伤害保险及第三方责任保险。各区人民政府结合日常巡查工作，督促运营企业将故障车辆及时返厂维修。（责任单位：市交通运输局、各区人民政府）\n\n措施11.强化车辆数据监管。市交通运输部门督促运营企业按照《考核方案》要求，完整、准确、真实地将数据接入深圳市互联网租赁自行车综合监管平台。市交通运输部门每周针对车辆数据传输情况开展现场抽查工作，每月车辆抽查规模不少于3000辆。（责任单位：市交通运输局）\n\n（四）运营服务考核\n\n措施12.严格落实考核工作。市交通运输部门统筹开展互联网租赁自行车企业运营服务考核工作。市城管、公安交管、水务等部门及各区人民政府应充分发挥考核指挥棒作用，督促运营企业加强车辆停放秩序与车辆运维调度管理，不断提升运营服务水平。（牵头单位：市交通运输局；责任单位：市城管和综合执法局、市公安交管局、市水务局、各区人民政府）\n\n（五）文明宣传引导\n\n措施13.多渠道加强宣传教育。通过运营企业平台推送、公益广告、主题教育、志愿者活动等多种方式，加强对互联网租赁自行车使用规范以及“文明骑行、规范停放”的宣传教育，并营造政府、运营企业、社会组织和公众共管共治良好氛围。（牵头单位:市交通运输局；责任单位:市公安交管局、市城管和综合执法局、市水务局、各区人民政府）\n\n三、工作要求\n\n（一）加强协同共治\n\n各单位须牢固树立大局意识，强化沟通协作、密切协同配合，切实形成工作合力。要细化工作分工，健全组织领导，加强横向联动，全力推动各项工作落地落实，并按要求向牵头单位报送联系人及联系方式。牵头单位要切实履行统筹协调、督促指导职责，确保各项任务按期保质完成。\n\n（二）强化监督检查\n\n各单位要综合采取明查与暗访、日常检查与阶段性督查、专项整治与全面监管相结合的方式，常态化开展行业监督检查。对检查发现的问题，及时通报、会商研判、闭环整改，确保各类问题早发现、早处置、早清零，切实提升监管实效。\n\n（三）总结推广经验\n\n各单位要及时梳理工作成效、典型案例与经验启示，提炼务实管用的工作举措。市交通运输局定期总结可复制、可推广的治理模式与管理经验，强化成果运用与示范推广，为全市互联网租赁自行车行业政策完善、标准优化、考核提质提供坚实支撑。\n\n附件：重点区域清单\n\n附件\n\n重点区域清单\n\n参考《深圳市市容环境品质提升规划方案》，根据实际情况将进行动态调整，具体包括：\n\n一、重点片区：香蜜湖片区、福田中心区、深港科创合作区、西丽湖国际科教城片区、深超总、前海桂湾、前湾、大铲湾、宝安中心区、空港会展片区、罗湖商业中心区、大剧院片区、深圳湾片区、重点酒店周边、高新企业总部周边（华为、比亚迪等）、文旅景点周边（深圳改革开放展览馆、深圳湾文化广场、龙岗大运中心场馆等）、教研机构周边〔北理莫斯科大学、香港中文大学（深圳）等〕、光明重点片区〔光明大街地铁站、星河CoCo City、虹桥公园片区、李松蓢青少年足球训练基地片区、科学公园片区(深圳科学技术馆)、云谷片区、凤凰城地铁站、长圳地铁站、高科创新中心片区、大仟里商圈等〕。\n\n二、交通干道：深南大道-宝安大道、深中通道-机荷高速、南光高速、京港澳高速、广深沿江高速、深岑高速、沈海高速、龙大高速、东部过境高速、惠深沿海高速、水官高速、龙翔大道、北环大道、南坪快速、滨海大道-滨河大道、红荔西路、福龙路-香蜜湖路、春园路、沁园路、丽水路、西丽湖路、沙河西路-望海路、留仙大道、梦海大道、前海大道、海秀路、机场南路、梅观路、五和大道、贝尔路、张衡路、致远中路、民塘路、玉龙路、腾龙路、民繁路、南坪东大道、江岭路、比亚迪路、沙新路、石江路、光辉大道、光明大道、观光路、光侨路。\n\n三、交通枢纽：宝安国际机场、深圳北站、福田站、深圳站、深圳东站、深圳坪山站、太子湾邮轮母港。\n\n四、口岸：深圳湾口岸、福田口岸、皇岗口岸、罗湖口岸、文锦渡口岸、莲塘口岸、沙头角口岸。\n\n公开类型：不予公开\n\n| 抄送：执法支队、各辖区管理局、道交中心，汉海信息技术（上海）有限公司、广州骑安科技有限公司、上海哈啰普惠科技有限公司。 |\n| --- |\n| 深圳市交通运输局办公室 2026年5月21日印发 |",
+    "primary_text_sha256": "8d4a4c5d8ef81afacea45c541ec95ab0d0bad6b7f720d9563dd7b8de871600e1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0740363e936a3d6e6fcca35bd7d1ccf8ef3e050f691c61a72abdf4937eb7e191",
+        "path": "验证数据集-300-md/a673c0458-116a-423f-8c16-06e2bf564649a_市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知/市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:136-166",
+            "source_quote": "秩序与形象，结合工作实际，我局牵头制定了《2026年深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:658-672",
+            "source_quote": "市交通运输部门会同市城管、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:807-820",
+            "source_quote": "（牵头单位：市交通运输局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:820-833",
+            "source_quote": "责任单位：市城管和综合执",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:918-941",
+            "source_quote": "市交通运输部门会同各区人民政府每周对运营企业",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1001-1015",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1130-1151",
+            "source_quote": "（责任单位：市交通运输局、各区人民政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1316-1332",
+            "source_quote": "（责任单位：市交通运输局、各区",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1613-1627",
+            "source_quote": "（责任单位：各区人民政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1791-1805",
+            "source_quote": "（责任单位：市交通运输局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1938-1950",
+            "source_quote": "（责任单位：市交通运输",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2130-2144",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2274-2288",
+            "source_quote": "（责任单位：市交通运输局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2415-2429",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2556-2569",
+            "source_quote": "（牵头单位：市交通运输局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2569-2583",
+            "source_quote": "责任单位：市城管和综合执法",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2755-2775",
+            "source_quote": "责任单位:市公安交管局、市城管和综合执",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2808-2836",
+            "source_quote": "各单位须牢固树立大局意识，强化沟通协作、密切协同配合，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2865-2894",
+            "source_quote": "联动，全力推动各项工作落地落实，并按要求向牵头单位报送联",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2902-2924",
+            "source_quote": "牵头单位要切实履行统筹协调、督促指导职责，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3004-3033",
+            "source_quote": "检查发现的问题，及时通报、会商研判、闭环整改，确保各类问",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 21,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0740363e936a3d6e6fcca35bd7d1ccf8ef3e050f691c61a72abdf4937eb7e191",
+        "path": "验证数据集-300-md/a673c0458-116a-423f-8c16-06e2bf564649a_市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知/市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:136-166",
+            "source_quote": "秩序与形象，结合工作实际，我局牵头制定了《2026年深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:658-672",
+            "source_quote": "市交通运输部门会同市城管、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:807-820",
+            "source_quote": "（牵头单位：市交通运输局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:820-833",
+            "source_quote": "责任单位：市城管和综合执",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:918-941",
+            "source_quote": "市交通运输部门会同各区人民政府每周对运营企业",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1001-1015",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1130-1151",
+            "source_quote": "（责任单位：市交通运输局、各区人民政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1316-1332",
+            "source_quote": "（责任单位：市交通运输局、各区",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1613-1627",
+            "source_quote": "（责任单位：各区人民政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1791-1805",
+            "source_quote": "（责任单位：市交通运输局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1938-1950",
+            "source_quote": "（责任单位：市交通运输",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2130-2144",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2274-2288",
+            "source_quote": "（责任单位：市交通运输局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2415-2429",
+            "source_quote": "（责任单位：市交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2556-2569",
+            "source_quote": "（牵头单位：市交通运输局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2569-2583",
+            "source_quote": "责任单位：市城管和综合执法",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2755-2775",
+            "source_quote": "责任单位:市公安交管局、市城管和综合执",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2808-2836",
+            "source_quote": "各单位须牢固树立大局意识，强化沟通协作、密切协同配合，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2865-2894",
+            "source_quote": "联动，全力推动各项工作落地落实，并按要求向牵头单位报送联",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2902-2924",
+            "source_quote": "牵头单位要切实履行统筹协调、督促指导职责，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3004-3033",
+            "source_quote": "检查发现的问题，及时通报、会商研判、闭环整改，确保各类问",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于印发《2026年深圳市互联网租赁自行车管理工作方案》的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

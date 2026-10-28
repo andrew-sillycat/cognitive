@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1c986e40-9af6-4271-b834-bde1d0628783a",
+  "source_fingerprint": "c34d7073d589d99a02514d9e9328938d80b777287ac864495dd66a3f413faa62",
+  "package_fingerprint": "cc15ab5d98d4d513c4abb141c2411ccd838c47b9618982220ee2163f2b9d5c26",
+  "document": {
+    "title": "河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "07814ea599a88e2143a1b8a4406be22fd4924d6a07bfdb16a87b6d27f70342f3",
+      "path": "验证数据集-300-md/a1c986e40-9af6-4271-b834-bde1d0628783a_河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函/河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函.docx.md",
+      "name": "河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1030,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "362b26567479b39456f852710b11e7af105d3b003efeee7b0e6f08d063357fea",
+      "path": "验证数据集-300-md/a1c986e40-9af6-4271-b834-bde1d0628783a_河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函/附件：关于河套深港科技创新合作区西面跨河连接桥进展情况的汇报（征求意见稿）.pdf.md",
+      "name": "附件：关于河套深港科技创新合作区西面跨河连接桥进展情况的汇报（征求意见稿）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2761,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a6f08e67c37c9907d0a266b1e4a24dbbcdad2d8e5d9eae63b1377506b083c101",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 871,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函.docx.md\n\n河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函\n\n各有关单位：\n\n在贵单位的指导和支持下，河套深港科技创新合作区西面跨河连接桥（以下简称河套西桥）各项建设工作正在有序推进中，计划2026年6月正式动工。\n\n近期，常务副市长、河套办主任陶永欣主持召开深圳市建设河套深港科技创新合作区领导小组办公室2026年第一次会议，我署会同市交通运输局经认真研究，形成关于桥梁建设工作进展、需加快完成事项的汇报材料，现征求贵单位意见。\n\n请贵单位就汇报内容研提意见，于5月28日（星期四）下午下班前书面反馈（可通过粤政易或短信先行向联系人反馈）。\n\n专此致函。\n\n附件：关于河套深港科技创新合作区西面跨河连接桥进展情况的汇报（征求意见稿）\n\n河套发展署\n\n2026年5月25日\n\n（联系人：张鑫乾，联系电话：15846604459）",
+    "primary_text_sha256": "7a8477dde1ed71d5cea37cdff6f467e83ea4c71b865ba5b22ff30c147281ec37",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:a6f08e67c37c9907d0a266b1e4a24dbbcdad2d8e5d9eae63b1377506b083c101",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-193d5fd8e2402a768cd4",
+      "case_id": "a1c986e40-9af6-4271-b834-bde1d0628783a",
+      "role": "lead",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a6f08e67c37c9907d0a266b1e4a24dbbcdad2d8e5d9eae63b1377506b083c101",
+      "quote": "转办意见：接河套发展署《河套发展署关于征求河套深港科技创新合作区西面跨河连接桥进展情况的汇报材料意见的函》，转请市交通运输局福田局研提意见，并于5月27日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:133-248",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

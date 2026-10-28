@@ -1,0 +1,3037 @@
+{
+  "schema_version": "pca-context-engine-sharded-eval/1.0",
+  "generated_at": "2026-09-01T02:04:41+08:00",
+  "suite": "102",
+  "summary": {
+    "selected_cases": 102,
+    "reported_cases": 102,
+    "completed_cases": 102,
+    "execution_error_cases": 0,
+    "provisional_scored_cases": 81,
+    "lead_exact_count": 65,
+    "co_exact_count": 26,
+    "business_exact_count": 24,
+    "evaluation_gate": true,
+    "retry_overwrite_cases": 0
+  },
+  "errors": [],
+  "shards": [
+    {
+      "path": "eval/reports/shards/102/shard-000.json",
+      "summary": {
+        "selected_cases": 26,
+        "completed_cases": 26,
+        "execution_error_cases": 0,
+        "provisional_scored_cases": 22,
+        "lead_exact_count": 18,
+        "co_exact_count": 10,
+        "business_exact_count": 9,
+        "evaluation_gate": true
+      },
+      "dataset": "pca-eventrouting-source-102"
+    },
+    {
+      "path": "eval/reports/shards/102/shard-026.json",
+      "summary": {
+        "selected_cases": 26,
+        "completed_cases": 26,
+        "execution_error_cases": 0,
+        "provisional_scored_cases": 21,
+        "lead_exact_count": 17,
+        "co_exact_count": 7,
+        "business_exact_count": 7,
+        "evaluation_gate": true
+      },
+      "dataset": "pca-eventrouting-source-102"
+    },
+    {
+      "path": "eval/reports/shards/102/shard-052.json",
+      "summary": {
+        "selected_cases": 25,
+        "completed_cases": 25,
+        "execution_error_cases": 0,
+        "provisional_scored_cases": 18,
+        "lead_exact_count": 14,
+        "co_exact_count": 7,
+        "business_exact_count": 6,
+        "evaluation_gate": true
+      },
+      "dataset": "pca-eventrouting-source-102"
+    },
+    {
+      "path": "eval/reports/shards/102/shard-077.json",
+      "summary": {
+        "selected_cases": 25,
+        "completed_cases": 25,
+        "execution_error_cases": 0,
+        "provisional_scored_cases": 20,
+        "lead_exact_count": 16,
+        "co_exact_count": 2,
+        "business_exact_count": 2,
+        "evaluation_gate": true
+      },
+      "dataset": "pca-eventrouting-source-102"
+    }
+  ],
+  "results": [
+    {
+      "case_id": "6f2af993-6e15-4fdb-a011-9fd456f19354",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 4,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 73773,
+        "completion_tokens": 3851,
+        "total_tokens": 77624
+      },
+      "latency_seconds": 26.659,
+      "validation_violation_count": 5,
+      "standard_model": {
+        "business_object_count": 9,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:6f2af993-6e15-4fdb-a011-9fd456f19354",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 10195,
+        "completion_tokens": 1609,
+        "total_tokens": 11804
+      },
+      "latency_seconds": 7.614,
+      "validation_violation_count": 9,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a0640a4ed-5d6a-43e5-9c5c-f451553f6451a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 44249,
+        "completion_tokens": 1149,
+        "total_tokens": 45398
+      },
+      "latency_seconds": 9.206,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a0640a4ed-5d6a-43e5-9c5c-f451553f6451a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 6,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 33065,
+        "completion_tokens": 1292,
+        "total_tokens": 34357
+      },
+      "latency_seconds": 8.15,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7054,
+        "completion_tokens": 321,
+        "total_tokens": 7375
+      },
+      "latency_seconds": 2.487,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a11182a43-92ec-4cc8-a81f-128c85d7a653a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 27203,
+        "completion_tokens": 1095,
+        "total_tokens": 28298
+      },
+      "latency_seconds": 8.641,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a11182a43-92ec-4cc8-a81f-128c85d7a653a",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a12978f72-7c13-4085-8a00-1e5e7a0a754fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 50279,
+        "completion_tokens": 1441,
+        "total_tokens": 51720
+      },
+      "latency_seconds": 11.937,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a12978f72-7c13-4085-8a00-1e5e7a0a754fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a1465412c-3395-450c-9c66-9673ed6df154a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 56497,
+        "completion_tokens": 2137,
+        "total_tokens": 58634
+      },
+      "latency_seconds": 15.455,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 8,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a1465412c-3395-450c-9c66-9673ed6df154a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 32548,
+        "completion_tokens": 3548,
+        "total_tokens": 36096
+      },
+      "latency_seconds": 16.919,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 5,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a17acd8f8-47cf-4401-b905-f187bca43090a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 65526,
+        "completion_tokens": 10393,
+        "total_tokens": 75919
+      },
+      "latency_seconds": 48.692,
+      "validation_violation_count": 9,
+      "standard_model": {
+        "business_object_count": 0,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:a17acd8f8-47cf-4401-b905-f187bca43090a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 0,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 31874,
+        "completion_tokens": 888,
+        "total_tokens": 32762
+      },
+      "latency_seconds": 7.912,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a190291da-481f-4225-ae9d-8f65b61335eea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 1,
+      "usage": {
+        "calls": 6,
+        "prompt_tokens": 57682,
+        "completion_tokens": 2663,
+        "total_tokens": 60345
+      },
+      "latency_seconds": 21.007,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a190291da-481f-4225-ae9d-8f65b61335eea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": true,
+      "business_exact": false
+    },
+    {
+      "case_id": "a1b1eb0fa-7e9b-4722-86c7-e03f00960292a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 134887,
+        "completion_tokens": 12087,
+        "total_tokens": 146974
+      },
+      "latency_seconds": 65.821,
+      "validation_violation_count": 8,
+      "standard_model": {
+        "business_object_count": 21,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:a1b1eb0fa-7e9b-4722-86c7-e03f00960292a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 78594,
+        "completion_tokens": 3501,
+        "total_tokens": 82095
+      },
+      "latency_seconds": 25.618,
+      "validation_violation_count": 4,
+      "standard_model": {
+        "business_object_count": 9,
+        "work_item_count": 10,
+        "journey_instance_id": "journey:a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 27816,
+        "completion_tokens": 617,
+        "total_tokens": 28433
+      },
+      "latency_seconds": 5.113,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 4,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 172679,
+        "completion_tokens": 9669,
+        "total_tokens": 182348
+      },
+      "latency_seconds": 52.107,
+      "validation_violation_count": 14,
+      "standard_model": {
+        "business_object_count": 21,
+        "work_item_count": 10,
+        "journey_instance_id": "journey:a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a20783588-b23d-49c9-84d2-34a28c9f0d59a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 20995,
+        "completion_tokens": 761,
+        "total_tokens": 21756
+      },
+      "latency_seconds": 5.592,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a20783588-b23d-49c9-84d2-34a28c9f0d59a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a22100eb1-16cd-4faa-9010-69073b627f29a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 32451,
+        "completion_tokens": 920,
+        "total_tokens": 33371
+      },
+      "latency_seconds": 8.034,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a22100eb1-16cd-4faa-9010-69073b627f29a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8075,
+        "completion_tokens": 825,
+        "total_tokens": 8900
+      },
+      "latency_seconds": 4.528,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a2c72882d-2c9b-4756-8b41-95176674405fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 6,
+        "prompt_tokens": 140734,
+        "completion_tokens": 3843,
+        "total_tokens": 144577
+      },
+      "latency_seconds": 27.861,
+      "validation_violation_count": 11,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 10,
+        "journey_instance_id": "journey:a2c72882d-2c9b-4756-8b41-95176674405fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a32348cf2-1e0e-4fe9-965c-c156db731ef3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 4,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 58392,
+        "completion_tokens": 1981,
+        "total_tokens": 60373
+      },
+      "latency_seconds": 11.218,
+      "validation_violation_count": 9,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a32348cf2-1e0e-4fe9-965c-c156db731ef3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a35b32175-0315-474c-9c74-ce1bca91c529a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8288,
+        "completion_tokens": 350,
+        "total_tokens": 8638
+      },
+      "latency_seconds": 2.112,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a35b32175-0315-474c-9c74-ce1bca91c529a",
+        "journey_status": "completed",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 335519,
+        "completion_tokens": 8373,
+        "total_tokens": 343892
+      },
+      "latency_seconds": 60.346,
+      "validation_violation_count": 4,
+      "standard_model": {
+        "business_object_count": 16,
+        "work_item_count": 16,
+        "journey_instance_id": "journey:a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a3ad388c0-e88d-412b-8d43-69a25b59631ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 4,
+      "usage": {
+        "calls": 16,
+        "prompt_tokens": 348582,
+        "completion_tokens": 8621,
+        "total_tokens": 357203
+      },
+      "latency_seconds": 58.23,
+      "validation_violation_count": 33,
+      "standard_model": {
+        "business_object_count": 10,
+        "work_item_count": 29,
+        "journey_instance_id": "journey:a3ad388c0-e88d-412b-8d43-69a25b59631ca",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 9078,
+        "completion_tokens": 349,
+        "total_tokens": 9427
+      },
+      "latency_seconds": 2.31,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a",
+        "journey_status": "completed",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a40557db2-3ee8-419f-a493-5a55e25e7e8aa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 6,
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 206432,
+        "completion_tokens": 9666,
+        "total_tokens": 216098
+      },
+      "latency_seconds": 62.949,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 23,
+        "work_item_count": 11,
+        "journey_instance_id": "journey:a40557db2-3ee8-419f-a493-5a55e25e7e8aa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a42046688-f4fb-4991-8bbf-49a484006654a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 24288,
+        "completion_tokens": 1010,
+        "total_tokens": 25298
+      },
+      "latency_seconds": 6.42,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a42046688-f4fb-4991-8bbf-49a484006654a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 50185,
+        "completion_tokens": 1965,
+        "total_tokens": 52150
+      },
+      "latency_seconds": 12.588,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a45720ec4-d4ae-4c02-9855-971b37bbe871a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7660,
+        "completion_tokens": 349,
+        "total_tokens": 8009
+      },
+      "latency_seconds": 2.364,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a45720ec4-d4ae-4c02-9855-971b37bbe871a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 23565,
+        "completion_tokens": 24319,
+        "total_tokens": 47884
+      },
+      "latency_seconds": 93.557,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 0,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a45f726cb-d4e3-4d00-a096-e74285984923a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 4,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 75466,
+        "completion_tokens": 2699,
+        "total_tokens": 78165
+      },
+      "latency_seconds": 18.28,
+      "validation_violation_count": 11,
+      "standard_model": {
+        "business_object_count": 11,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 31989,
+        "completion_tokens": 2734,
+        "total_tokens": 34723
+      },
+      "latency_seconds": 15.016,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a506101ad-eb58-4cf6-b176-4962278f5f5ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 13628,
+        "completion_tokens": 1028,
+        "total_tokens": 14656
+      },
+      "latency_seconds": 7.256,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a506101ad-eb58-4cf6-b176-4962278f5f5ea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 20751,
+        "completion_tokens": 678,
+        "total_tokens": 21429
+      },
+      "latency_seconds": 6.796,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+        "journey_status": "completed",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 53260,
+        "completion_tokens": 3198,
+        "total_tokens": 56458
+      },
+      "latency_seconds": 20.629,
+      "validation_violation_count": 24,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 36740,
+        "completion_tokens": 706,
+        "total_tokens": 37446
+      },
+      "latency_seconds": 7.047,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 5,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+        "journey_status": "completed",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a58cc1cdf-548b-45f5-991a-439c70713b82a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7647,
+        "completion_tokens": 508,
+        "total_tokens": 8155
+      },
+      "latency_seconds": 4.002,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a58cc1cdf-548b-45f5-991a-439c70713b82a",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a6219238a-f016-4b02-983e-b4f5fd0ead82a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 41640,
+        "completion_tokens": 1539,
+        "total_tokens": 43179
+      },
+      "latency_seconds": 12.823,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a6219238a-f016-4b02-983e-b4f5fd0ead82a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 7,
+      "usage": {
+        "calls": 14,
+        "prompt_tokens": 445404,
+        "completion_tokens": 12502,
+        "total_tokens": 457906
+      },
+      "latency_seconds": 90.44,
+      "validation_violation_count": 9,
+      "standard_model": {
+        "business_object_count": 67,
+        "work_item_count": 22,
+        "journey_instance_id": "journey:a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a6a4aa99e-8757-43d9-b975-3140b19b546ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6839,
+        "completion_tokens": 273,
+        "total_tokens": 7112
+      },
+      "latency_seconds": 2.213,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 0,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a6a4aa99e-8757-43d9-b975-3140b19b546ea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a6e09a3d2-acac-40e6-8c29-2e1825992870a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 533286,
+        "completion_tokens": 1203,
+        "total_tokens": 534489
+      },
+      "latency_seconds": 21.96,
+      "validation_violation_count": 3,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a6e09a3d2-acac-40e6-8c29-2e1825992870a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a7543a56d-da56-4fd5-8e83-14daa758768da",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 22110,
+        "completion_tokens": 492,
+        "total_tokens": 22602
+      },
+      "latency_seconds": 4.29,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a7543a56d-da56-4fd5-8e83-14daa758768da",
+        "journey_status": "completed",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 43281,
+        "completion_tokens": 4606,
+        "total_tokens": 47887
+      },
+      "latency_seconds": 24.26,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 10,
+      "co_count": 4,
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 397847,
+        "completion_tokens": 30764,
+        "total_tokens": 428611
+      },
+      "latency_seconds": 148.692,
+      "validation_violation_count": 33,
+      "standard_model": {
+        "business_object_count": 0,
+        "work_item_count": 16,
+        "journey_instance_id": "journey:a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 147678,
+        "completion_tokens": 5763,
+        "total_tokens": 153441
+      },
+      "latency_seconds": 37.653,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 14,
+        "work_item_count": 9,
+        "journey_instance_id": "journey:a8856deef-9737-418d-aaa8-4634cf74be38a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a88853213-df27-40af-aa45-b0df558f07eca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7868,
+        "completion_tokens": 1441,
+        "total_tokens": 9309
+      },
+      "latency_seconds": 6.891,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:a88853213-df27-40af-aa45-b0df558f07eca",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 6,
+        "prompt_tokens": 102506,
+        "completion_tokens": 4484,
+        "total_tokens": 106990
+      },
+      "latency_seconds": 31.625,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 56,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a89f74a79-aa10-47c2-94d2-af0688ee57a9a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 60074,
+        "completion_tokens": 4610,
+        "total_tokens": 64684
+      },
+      "latency_seconds": 27.081,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 15,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:a89f74a79-aa10-47c2-94d2-af0688ee57a9a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7606,
+        "completion_tokens": 1149,
+        "total_tokens": 8755
+      },
+      "latency_seconds": 7.096,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a8cbaa27f-5d0a-4931-a664-b795873a4e4fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 6,
+        "prompt_tokens": 90857,
+        "completion_tokens": 7353,
+        "total_tokens": 98210
+      },
+      "latency_seconds": 38.549,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 20,
+        "work_item_count": 17,
+        "journey_instance_id": "journey:a8cbaa27f-5d0a-4931-a664-b795873a4e4fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a8dbed9f1-3549-468f-88db-270f0b765f9ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 36909,
+        "completion_tokens": 877,
+        "total_tokens": 37786
+      },
+      "latency_seconds": 6.252,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a8dbed9f1-3549-468f-88db-270f0b765f9ca",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 117996,
+        "completion_tokens": 6919,
+        "total_tokens": 124915
+      },
+      "latency_seconds": 41.2,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 15,
+        "work_item_count": 14,
+        "journey_instance_id": "journey:a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 5,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 558561,
+        "completion_tokens": 6164,
+        "total_tokens": 564725
+      },
+      "latency_seconds": 58.275,
+      "validation_violation_count": 11,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 9,
+        "journey_instance_id": "journey:a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 30144,
+        "completion_tokens": 1906,
+        "total_tokens": 32050
+      },
+      "latency_seconds": 11.722,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+        "journey_status": "completed",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8154,
+        "completion_tokens": 828,
+        "total_tokens": 8982
+      },
+      "latency_seconds": 4.842,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 15873,
+        "completion_tokens": 1796,
+        "total_tokens": 17669
+      },
+      "latency_seconds": 10.616,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 23086,
+        "completion_tokens": 491,
+        "total_tokens": 23577
+      },
+      "latency_seconds": 4.122,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a93850623-db31-4e41-a0c9-e2d024fabd14a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6670,
+        "completion_tokens": 307,
+        "total_tokens": 6977
+      },
+      "latency_seconds": 2.692,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 78911,
+        "completion_tokens": 1773,
+        "total_tokens": 80684
+      },
+      "latency_seconds": 12.755,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7662,
+        "completion_tokens": 335,
+        "total_tokens": 7997
+      },
+      "latency_seconds": 2.305,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:aa1440a84-247d-4310-a6c2-570d0368bbdca",
+        "journey_status": "completed",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 80953,
+        "completion_tokens": 5073,
+        "total_tokens": 86026
+      },
+      "latency_seconds": 29.12,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 17,
+        "work_item_count": 9,
+        "journey_instance_id": "journey:aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6959,
+        "completion_tokens": 302,
+        "total_tokens": 7261
+      },
+      "latency_seconds": 2.378,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 11349,
+        "completion_tokens": 1257,
+        "total_tokens": 12606
+      },
+      "latency_seconds": 7.553,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:aa81d55b7-a09e-4909-bf31-2964a373bedea",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 31870,
+        "completion_tokens": 1424,
+        "total_tokens": 33294
+      },
+      "latency_seconds": 9.516,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 5,
+        "work_item_count": 5,
+        "journey_instance_id": "journey:aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 3,
+      "co_count": 8,
+      "usage": {
+        "calls": 14,
+        "prompt_tokens": 247362,
+        "completion_tokens": 10548,
+        "total_tokens": 257910
+      },
+      "latency_seconds": 71.355,
+      "validation_violation_count": 29,
+      "standard_model": {
+        "business_object_count": 26,
+        "work_item_count": 11,
+        "journey_instance_id": "journey:aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8808,
+        "completion_tokens": 819,
+        "total_tokens": 9627
+      },
+      "latency_seconds": 4.297,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": true,
+      "business_exact": false
+    },
+    {
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 107218,
+        "completion_tokens": 8139,
+        "total_tokens": 115357
+      },
+      "latency_seconds": 43.161,
+      "validation_violation_count": 17,
+      "standard_model": {
+        "business_object_count": 29,
+        "work_item_count": 6,
+        "journey_instance_id": "journey:aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 26368,
+        "completion_tokens": 1602,
+        "total_tokens": 27970
+      },
+      "latency_seconds": 9.319,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 32549,
+        "completion_tokens": 847,
+        "total_tokens": 33396
+      },
+      "latency_seconds": 7.745,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 38894,
+        "completion_tokens": 610,
+        "total_tokens": 39504
+      },
+      "latency_seconds": 7.248,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 9652,
+        "completion_tokens": 327,
+        "total_tokens": 9979
+      },
+      "latency_seconds": 2.395,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 130068,
+        "completion_tokens": 4664,
+        "total_tokens": 134732
+      },
+      "latency_seconds": 34.684,
+      "validation_violation_count": 3,
+      "standard_model": {
+        "business_object_count": 27,
+        "work_item_count": 10,
+        "journey_instance_id": "journey:ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6633,
+        "completion_tokens": 407,
+        "total_tokens": 7040
+      },
+      "latency_seconds": 3.068,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+        "journey_status": "completed",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 9147,
+        "completion_tokens": 1313,
+        "total_tokens": 10460
+      },
+      "latency_seconds": 7.058,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 11,
+        "work_item_count": 5,
+        "journey_instance_id": "journey:abfb2b884-a33d-4040-b185-59b114112450a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 40500,
+        "completion_tokens": 622,
+        "total_tokens": 41122
+      },
+      "latency_seconds": 7.049,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ac468cb46-a32e-47b4-bdb1-b73592225365a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 91156,
+        "completion_tokens": 8681,
+        "total_tokens": 99837
+      },
+      "latency_seconds": 44.364,
+      "validation_violation_count": 5,
+      "standard_model": {
+        "business_object_count": 20,
+        "work_item_count": 13,
+        "journey_instance_id": "journey:ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 306960,
+        "completion_tokens": 10615,
+        "total_tokens": 317575
+      },
+      "latency_seconds": 62.333,
+      "validation_violation_count": 4,
+      "standard_model": {
+        "business_object_count": 16,
+        "work_item_count": 16,
+        "journey_instance_id": "journey:ac8950171-c235-4952-abbd-d16b8b005813a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 47514,
+        "completion_tokens": 965,
+        "total_tokens": 48479
+      },
+      "latency_seconds": 10.536,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8403,
+        "completion_tokens": 2900,
+        "total_tokens": 11303
+      },
+      "latency_seconds": 13.74,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 14,
+        "work_item_count": 7,
+        "journey_instance_id": "journey:acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 24430,
+        "completion_tokens": 841,
+        "total_tokens": 25271
+      },
+      "latency_seconds": 7.512,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ad02c15cb-9751-4162-ab8a-ab22199582cba",
+        "journey_status": "completed",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 11554,
+        "completion_tokens": 389,
+        "total_tokens": 11943
+      },
+      "latency_seconds": 3.295,
+      "validation_violation_count": 4,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ad1fb289e-5d95-450c-b859-8934c98508d6a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 53924,
+        "completion_tokens": 1614,
+        "total_tokens": 55538
+      },
+      "latency_seconds": 10.613,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 37186,
+        "completion_tokens": 882,
+        "total_tokens": 38068
+      },
+      "latency_seconds": 6.776,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 49104,
+        "completion_tokens": 1213,
+        "total_tokens": 50317
+      },
+      "latency_seconds": 8.925,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 50951,
+        "completion_tokens": 1771,
+        "total_tokens": 52722
+      },
+      "latency_seconds": 11.038,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 7,
+        "work_item_count": 5,
+        "journey_instance_id": "journey:ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 88165,
+        "completion_tokens": 1568,
+        "total_tokens": 89733
+      },
+      "latency_seconds": 15.199,
+      "validation_violation_count": 5,
+      "standard_model": {
+        "business_object_count": 6,
+        "work_item_count": 2,
+        "journey_instance_id": "journey:ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 58808,
+        "completion_tokens": 1965,
+        "total_tokens": 60773
+      },
+      "latency_seconds": 15.018,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 3,
+        "work_item_count": 3,
+        "journey_instance_id": "journey:ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 44068,
+        "completion_tokens": 1668,
+        "total_tokens": 45736
+      },
+      "latency_seconds": 10.365,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 4,
+        "work_item_count": 4,
+        "journey_instance_id": "journey:ae347a503-295e-4523-9b9f-fb066906d075a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 71705,
+        "completion_tokens": 2171,
+        "total_tokens": 73876
+      },
+      "latency_seconds": 16.17,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 7,
+        "work_item_count": 5,
+        "journey_instance_id": "journey:ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 24056,
+        "completion_tokens": 543,
+        "total_tokens": 24599
+      },
+      "latency_seconds": 5.327,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+        "journey_status": "completed",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 40558,
+        "completion_tokens": 641,
+        "total_tokens": 41199
+      },
+      "latency_seconds": 7.854,
+      "validation_violation_count": 2,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 234174,
+        "completion_tokens": 7677,
+        "total_tokens": 241851
+      },
+      "latency_seconds": 49.126,
+      "validation_violation_count": 28,
+      "standard_model": {
+        "business_object_count": 13,
+        "work_item_count": 10,
+        "journey_instance_id": "journey:aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 208753,
+        "completion_tokens": 6004,
+        "total_tokens": 214757
+      },
+      "latency_seconds": 42.242,
+      "validation_violation_count": 3,
+      "standard_model": {
+        "business_object_count": 39,
+        "work_item_count": 19,
+        "journey_instance_id": "journey:aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 9332,
+        "completion_tokens": 514,
+        "total_tokens": 9846
+      },
+      "latency_seconds": 4.826,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 5,
+      "usage": {
+        "calls": 14,
+        "prompt_tokens": 265171,
+        "completion_tokens": 14280,
+        "total_tokens": 279451
+      },
+      "latency_seconds": 90.321,
+      "validation_violation_count": 53,
+      "standard_model": {
+        "business_object_count": 21,
+        "work_item_count": 19,
+        "journey_instance_id": "journey:af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 50193,
+        "completion_tokens": 644,
+        "total_tokens": 50837
+      },
+      "latency_seconds": 8.171,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 7,
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 163169,
+        "completion_tokens": 12386,
+        "total_tokens": 175555
+      },
+      "latency_seconds": 71.52,
+      "validation_violation_count": 25,
+      "standard_model": {
+        "business_object_count": 15,
+        "work_item_count": 17,
+        "journey_instance_id": "journey:af6824d19-4513-448b-afc2-1fe643618d82a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 39278,
+        "completion_tokens": 641,
+        "total_tokens": 39919
+      },
+      "latency_seconds": 4.862,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7642,
+        "completion_tokens": 300,
+        "total_tokens": 7942
+      },
+      "latency_seconds": 2.195,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 1,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 1,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 39417,
+        "completion_tokens": 1017,
+        "total_tokens": 40434
+      },
+      "latency_seconds": 9.926,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 19645,
+        "completion_tokens": 807,
+        "total_tokens": 20452
+      },
+      "latency_seconds": 6.56,
+      "validation_violation_count": 0,
+      "standard_model": {
+        "business_object_count": 2,
+        "work_item_count": 1,
+        "journey_instance_id": "journey:afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 157369,
+        "completion_tokens": 7115,
+        "total_tokens": 164484
+      },
+      "latency_seconds": 45.209,
+      "validation_violation_count": 1,
+      "standard_model": {
+        "business_object_count": 44,
+        "work_item_count": 14,
+        "journey_instance_id": "journey:d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+        "journey_status": "review",
+        "route_id": "route:review-required"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    }
+  ],
+  "release": {
+    "eligible": true,
+    "requires_factory_verify": true
+  }
+}

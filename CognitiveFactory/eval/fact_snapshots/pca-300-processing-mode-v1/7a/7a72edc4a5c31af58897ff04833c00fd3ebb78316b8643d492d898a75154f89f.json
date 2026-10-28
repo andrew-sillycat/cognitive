@@ -1,0 +1,493 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "6a4b6ce2b602237960fb7924f724f993a385f3fc81f4ffbc9f393a911925552e",
+    "extraction_context_fingerprint": "a93605a677113a2872b87db8c8e27aa5e71c51657d95edd6b59174d209c2436e",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "7a72edc4a5c31af58897ff04833c00fd3ebb78316b8643d492d898a75154f89f"
+  },
+  "packet_digest": "4596fa08cdfc428b873af1b79ce0e71835f2d62e3f175f92f64bd5e4d8d786bc",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a0e9ecd0b-7dc1-4aab-8447-a242753b0016a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "市中级法院、市司法局，福田区、龙华区：\n近期，市委将召开全市法治建设工作会议，市委主要领导将\n研究推进法治先行示范城市建设有关工作。根据会议安排，市中\n级法院、市司法局、福田区、龙华区主要领导要在大会上作现场\n交流发言。请你单位围绕本领域本辖区五年来推进法治建设情\n况，抓紧研究准备现场发言材料。\n材料起草及报送要求如下：请市中级法院围绕推进司法审判\n工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围\n绕做好依法治区工作起草材料，内容包括五年来主要工作成就、\n体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，\n只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）\n上午12:00前将材料报送我办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "研究准备",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "起草",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "现场发言材料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "法治建设",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "围绕本领域本辖区五年来推进法治建设情况，抓紧研究准备现场发言材料",
+        "deliverables": [
+          {
+            "text": "现场发言材料",
+            "artifact_type": "材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市中级法院",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:86-105",
+                "quote": "市中级法院、市司法局，福田区、龙华区：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:106-132",
+                "quote": "近期，市委将召开全市法治建设工作会议，市委主要领导将",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:133-161",
+                "quote": "研究推进法治先行示范城市建设有关工作。根据会议安排，市中",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:162-190",
+                "quote": "级法院、市司法局、福田区、龙华区主要领导要在大会上作现场",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:191-218",
+                "quote": "交流发言。请你单位围绕本领域本辖区五年来推进法治建设情",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:219-234",
+                "quote": "况，抓紧研究准备现场发言材料。",
+                "source_ref": "seg-011"
+              },
+              {
+                "locator": "正文:235-261",
+                "quote": "材料起草及报送要求如下：请市中级法院围绕推进司法审判",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:262-290",
+                "quote": "工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围",
+                "source_ref": "seg-013"
+              },
+              {
+                "locator": "正文:291-319",
+                "quote": "绕做好依法治区工作起草材料，内容包括五年来主要工作成就、",
+                "source_ref": "seg-014"
+              },
+              {
+                "locator": "正文:320-348",
+                "quote": "体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，",
+                "source_ref": "seg-015"
+              },
+              {
+                "locator": "正文:349-379",
+                "quote": "只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）",
+                "source_ref": "seg-016"
+              },
+              {
+                "locator": "正文:380-396",
+                "quote": "上午12:00前将材料报送我办。",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "市司法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:86-105",
+                "quote": "市中级法院、市司法局，福田区、龙华区：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:106-132",
+                "quote": "近期，市委将召开全市法治建设工作会议，市委主要领导将",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:133-161",
+                "quote": "研究推进法治先行示范城市建设有关工作。根据会议安排，市中",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:162-190",
+                "quote": "级法院、市司法局、福田区、龙华区主要领导要在大会上作现场",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:191-218",
+                "quote": "交流发言。请你单位围绕本领域本辖区五年来推进法治建设情",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:219-234",
+                "quote": "况，抓紧研究准备现场发言材料。",
+                "source_ref": "seg-011"
+              },
+              {
+                "locator": "正文:235-261",
+                "quote": "材料起草及报送要求如下：请市中级法院围绕推进司法审判",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:262-290",
+                "quote": "工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围",
+                "source_ref": "seg-013"
+              },
+              {
+                "locator": "正文:291-319",
+                "quote": "绕做好依法治区工作起草材料，内容包括五年来主要工作成就、",
+                "source_ref": "seg-014"
+              },
+              {
+                "locator": "正文:320-348",
+                "quote": "体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，",
+                "source_ref": "seg-015"
+              },
+              {
+                "locator": "正文:349-379",
+                "quote": "只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）",
+                "source_ref": "seg-016"
+              },
+              {
+                "locator": "正文:380-396",
+                "quote": "上午12:00前将材料报送我办。",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:86-105",
+                "quote": "市中级法院、市司法局，福田区、龙华区：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:106-132",
+                "quote": "近期，市委将召开全市法治建设工作会议，市委主要领导将",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:133-161",
+                "quote": "研究推进法治先行示范城市建设有关工作。根据会议安排，市中",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:162-190",
+                "quote": "级法院、市司法局、福田区、龙华区主要领导要在大会上作现场",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:191-218",
+                "quote": "交流发言。请你单位围绕本领域本辖区五年来推进法治建设情",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:219-234",
+                "quote": "况，抓紧研究准备现场发言材料。",
+                "source_ref": "seg-011"
+              },
+              {
+                "locator": "正文:235-261",
+                "quote": "材料起草及报送要求如下：请市中级法院围绕推进司法审判",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:262-290",
+                "quote": "工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围",
+                "source_ref": "seg-013"
+              },
+              {
+                "locator": "正文:291-319",
+                "quote": "绕做好依法治区工作起草材料，内容包括五年来主要工作成就、",
+                "source_ref": "seg-014"
+              },
+              {
+                "locator": "正文:320-348",
+                "quote": "体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，",
+                "source_ref": "seg-015"
+              },
+              {
+                "locator": "正文:349-379",
+                "quote": "只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）",
+                "source_ref": "seg-016"
+              },
+              {
+                "locator": "正文:380-396",
+                "quote": "上午12:00前将材料报送我办。",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "龙华区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:86-105",
+                "quote": "市中级法院、市司法局，福田区、龙华区：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:106-132",
+                "quote": "近期，市委将召开全市法治建设工作会议，市委主要领导将",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:133-161",
+                "quote": "研究推进法治先行示范城市建设有关工作。根据会议安排，市中",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:162-190",
+                "quote": "级法院、市司法局、福田区、龙华区主要领导要在大会上作现场",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:191-218",
+                "quote": "交流发言。请你单位围绕本领域本辖区五年来推进法治建设情",
+                "source_ref": "seg-010"
+              },
+              {
+                "locator": "正文:219-234",
+                "quote": "况，抓紧研究准备现场发言材料。",
+                "source_ref": "seg-011"
+              },
+              {
+                "locator": "正文:235-261",
+                "quote": "材料起草及报送要求如下：请市中级法院围绕推进司法审判",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:262-290",
+                "quote": "工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围",
+                "source_ref": "seg-013"
+              },
+              {
+                "locator": "正文:291-319",
+                "quote": "绕做好依法治区工作起草材料，内容包括五年来主要工作成就、",
+                "source_ref": "seg-014"
+              },
+              {
+                "locator": "正文:320-348",
+                "quote": "体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，",
+                "source_ref": "seg-015"
+              },
+              {
+                "locator": "正文:349-379",
+                "quote": "只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）",
+                "source_ref": "seg-016"
+              },
+              {
+                "locator": "正文:380-396",
+                "quote": "上午12:00前将材料报送我办。",
+                "source_ref": "seg-017"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "篇幅不超过1500字"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5月27日（星期三）上午12:00前",
+            "subject": "现场发言材料",
+            "handoff": "报送我办"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:86-105",
+            "quote": "市中级法院、市司法局，福田区、龙华区：",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:106-132",
+            "quote": "近期，市委将召开全市法治建设工作会议，市委主要领导将",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:133-161",
+            "quote": "研究推进法治先行示范城市建设有关工作。根据会议安排，市中",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:162-190",
+            "quote": "级法院、市司法局、福田区、龙华区主要领导要在大会上作现场",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:191-218",
+            "quote": "交流发言。请你单位围绕本领域本辖区五年来推进法治建设情",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:219-234",
+            "quote": "况，抓紧研究准备现场发言材料。",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:235-261",
+            "quote": "材料起草及报送要求如下：请市中级法院围绕推进司法审判",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:262-290",
+            "quote": "工作，市司法局围绕推进法治政府建设工作，福田区、龙华区围",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:291-319",
+            "quote": "绕做好依法治区工作起草材料，内容包括五年来主要工作成就、",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:320-348",
+            "quote": "体会和认识、下一步重点工作安排。减少穿衣戴帽，直奔主题，",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:349-379",
+            "quote": "只讲干货，篇幅不超过1500字。请务必于5月27日（星期三）",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:380-396",
+            "quote": "上午12:00前将材料报送我办。",
+            "source_ref": "seg-017"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-33",
+        "quote": "## 文件：关于报送全市法治建设工作会议发言材料的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:35-43",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:45-63",
+        "quote": "中共深圳市委全面依法治市委员会办公室",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:64-78",
+        "quote": "关于报送全市法治建设工作会议",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:79-85",
+        "quote": "发言材料的函",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:397-404",
+        "quote": "市委依法治市办",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:405-415",
+        "quote": "2026年5月25日",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:416-449",
+        "quote": "（联系人：吴雪婷，电话：82019987、13692163558）",
+        "source_ref": "seg-020"
+      }
+    ],
+    "document_deadlines": [
+      "请务必于5月27日（星期三）上午12:00前将材料报送我办"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

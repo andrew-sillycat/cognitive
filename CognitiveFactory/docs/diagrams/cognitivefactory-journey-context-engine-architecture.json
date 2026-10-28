@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CognitiveFactory Journey Context Engine 总体架构",
+    "locale": "zh-CN",
+    "output": "cognitivefactory-journey-context-engine-architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "overall-loop",
+        "label": "整体闭环",
+        "focus": ["semantic-ocean", "factory", "runtime-package", "journey-router", "long-task", "context-engine", "harness", "action-guard", "action-gateway", "business-systems", "event-store", "triage"],
+        "note": "从企业语义生产到 Journey 运行、动作执行和结果回写。"
+      },
+      {
+        "id": "control-plane",
+        "label": "控制面",
+        "focus": ["semantic-ocean", "factory", "runtime-package"],
+        "note": "企业本体、知识和规则如何被编译成不可变运行包。"
+      },
+      {
+        "id": "runtime-plane",
+        "label": "运行时",
+        "focus": ["journey-router", "long-task", "context-engine", "harness"],
+        "note": "事件如何定位目标、创建实例并组装当前上下文。"
+      },
+      {
+        "id": "safety-receipt",
+        "label": "安全与回执",
+        "focus": ["harness", "action-guard", "action-gateway", "business-systems", "event-store", "long-task"],
+        "note": "动作如何经过守门、执行、回执和长期恢复。"
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [40, 40],
+    "cols": 12,
+    "gapX": 40,
+    "gapY": 36,
+    "cellW": 110,
+    "cellH": 100
+  },
+  "components": [
+    {
+      "id": "semantic-ocean",
+      "type": "cloud",
+      "label": "企业语义海洋",
+      "tag": "定义源",
+      "pos": [50, 70],
+      "size": [300, 120]
+    },
+    {
+      "id": "factory",
+      "type": "backend",
+      "label": "CognitiveFactory",
+      "tag": "控制面",
+      "pos": [430, 70],
+      "size": [300, 120]
+    },
+    {
+      "id": "runtime-package",
+      "type": "database",
+      "label": "不可变运行包",
+      "tag": "交付制品",
+      "pos": [810, 70],
+      "size": [300, 120]
+    },
+    {
+      "id": "journey-router",
+      "type": "backend",
+      "label": "事件与意图路由",
+      "tag": "进入判断",
+      "pos": [50, 300],
+      "size": [300, 120]
+    },
+    {
+      "id": "long-task",
+      "type": "backend",
+      "label": "长责任协调器",
+      "tag": "长期推进",
+      "pos": [430, 300],
+      "size": [300, 120]
+    },
+    {
+      "id": "context-engine",
+      "type": "backend",
+      "label": "Context Engine",
+      "tag": "上下文投影",
+      "pos": [810, 300],
+      "size": [300, 120]
+    },
+    {
+      "id": "harness",
+      "type": "backend",
+      "label": "Harness 推理底座",
+      "tag": "一次推理",
+      "pos": [1190, 300],
+      "size": [300, 120]
+    },
+    {
+      "id": "triage",
+      "type": "security",
+      "label": "未匹配分流",
+      "tag": "安全降级",
+      "pos": [50, 500],
+      "size": [300, 120]
+    },
+    {
+      "id": "event-store",
+      "type": "database",
+      "label": "事件、回执与轨迹库",
+      "tag": "可回放",
+      "pos": [430, 500],
+      "size": [300, 120]
+    },
+    {
+      "id": "action-guard",
+      "type": "security",
+      "label": "Action Guard",
+      "tag": "确定性门禁",
+      "pos": [1190, 500],
+      "size": [300, 120]
+    },
+    {
+      "id": "action-gateway",
+      "type": "backend",
+      "label": "动作网关",
+      "tag": "执行边界",
+      "pos": [1190, 700],
+      "size": [300, 100]
+    },
+    {
+      "id": "business-systems",
+      "type": "external",
+      "label": "企业业务系统",
+      "tag": "权威事实",
+      "pos": [810, 700],
+      "size": [300, 100]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "控制面：企业语义生产与发布",
+      "wraps": ["semantic-ocean", "factory", "runtime-package"],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "运行时：Journey、上下文与执行治理",
+      "wraps": ["journey-router", "long-task", "context-engine", "harness", "triage", "event-store", "action-guard", "action-gateway"],
+      "pad": 28
+    }
+  ],
+  "connections": [
+    {
+      "id": "ocean-to-factory",
+      "from": "semantic-ocean",
+      "to": "factory",
+      "label": "定义与治理",
+      "variant": "emphasis"
+    },
+    {
+      "id": "factory-to-package",
+      "from": "factory",
+      "to": "runtime-package",
+      "label": "编译 / 验证 / 发布",
+      "variant": "emphasis",
+      "labelDy": 84
+    },
+    {
+      "id": "package-to-router",
+      "from": "runtime-package",
+      "to": "journey-router",
+      "label": "装载版本",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "router-to-long-task",
+      "from": "journey-router",
+      "to": "long-task",
+      "label": "创建 / 恢复实例",
+      "variant": "emphasis"
+    },
+    {
+      "id": "router-to-triage",
+      "from": "journey-router",
+      "to": "triage",
+      "label": "无匹配 / 冲突",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24,
+      "labelDx": 100
+    },
+    {
+      "id": "triage-to-factory",
+      "from": "triage",
+      "to": "factory",
+      "label": "未知目标数据集",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "bottom",
+      "via": [[20, 560], [20, 220], [580, 220]],
+      "labelAt": [300, 220]
+    },
+    {
+      "id": "long-task-to-context",
+      "from": "long-task",
+      "to": "context-engine",
+      "label": "实例 + 客体状态",
+      "variant": "emphasis"
+    },
+    {
+      "id": "context-to-harness",
+      "from": "context-engine",
+      "to": "harness",
+      "label": "最小上下文水池",
+      "variant": "emphasis"
+    },
+    {
+      "id": "harness-to-guard",
+      "from": "harness",
+      "to": "action-guard",
+      "label": "ActionProposal",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "guard-to-gateway",
+      "from": "action-guard",
+      "to": "action-gateway",
+      "label": "放行令牌 / 审批结果",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "gateway-to-business",
+      "from": "action-gateway",
+      "to": "business-systems",
+      "label": "受控外部调用",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "business-to-events",
+      "from": "business-systems",
+      "to": "event-store",
+      "label": "状态事件 / 执行回执",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "events-to-long-task",
+      "from": "event-store",
+      "to": "long-task",
+      "label": "唤醒 / 恢复",
+      "fromSide": "top",
+      "toSide": "right",
+      "via": [[580, 450], [760, 450], [760, 360]]
+    },
+    {
+      "id": "guard-to-events",
+      "from": "action-guard",
+      "to": "event-store",
+      "label": "GuardTrace",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "event-store-to-router",
+      "from": "event-store",
+      "to": "journey-router",
+      "label": "业务事件 / 新消息",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "bottom",
+      "via": [[380, 560], [380, 460], [200, 460]],
+      "labelAt": [380, 460]
+    }
+  ]
+}

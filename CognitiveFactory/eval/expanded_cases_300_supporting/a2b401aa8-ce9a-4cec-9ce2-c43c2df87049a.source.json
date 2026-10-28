@@ -1,0 +1,135 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a",
+  "source_fingerprint": "14eb65c65e1e191c73b877706776653039673270407b662b1e64e45d7193f47b",
+  "package_fingerprint": "fd3a4adff21b7fc23df305d89c6c45bb51f17d7a2f5c5f467dbce73d2ddbab25",
+  "document": {
+    "title": "河套发展署关于巡察整改专题民主生活会会前征求意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a8f47e5f34970b50227dfbf6ea25d051be21e1101b7fcf4db40d24b923e555fc",
+      "path": "验证数据集-300-md/a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a_河套发展署关于巡察整改专题民主生活会会前征求意见的函/河套发展署关于巡察整改专题民主生活会会前征求意见的函.docx.md",
+      "name": "河套发展署关于巡察整改专题民主生活会会前征求意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 608,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "074d611a57f46a9749b92e527e7b7d083439f1d5c73ab95d60cf3cf2d6f67c32",
+      "path": "验证数据集-300-md/a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a_河套发展署关于巡察整改专题民主生活会会前征求意见的函/河套发展署关于巡察整改专题民主生活会会前征求意见的函.ofd.md",
+      "name": "河套发展署关于巡察整改专题民主生活会会前征求意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 674,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于巡察整改专题民主生活会会前征求意见的函.docx.md\n\n河套发展署关于巡察整改专题民主生活会会前征求意见的函\n\n各有关单位：\n\n为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改专题民主生活会，现重点围绕“政治建设和思想建设、履职尽责和担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，征求贵单位对河套发展署领导班子及班子成员的意见。\n\n如有意见，请于2026年5月15日（星期五）前反馈我署。\n\n特此函达。\n\n河套发展署\n\n2026年5月11日\n\n（联系人：许丽君，联系电话：18822874954）",
+    "primary_text_sha256": "a44b388be88b66880309d7b1c43021d644b26959c4e34e177f245a1d5e6788b3",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "074d611a57f46a9749b92e527e7b7d083439f1d5c73ab95d60cf3cf2d6f67c32",
+        "path": "验证数据集-300-md/a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a_河套发展署关于巡察整改专题民主生活会会前征求意见的函/河套发展署关于巡察整改专题民主生活会会前征求意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:29-50",
+            "source_quote": "河套发展署关于巡察整改专题民主生活会会前",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:64-91",
+            "source_quote": "为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121-152",
+            "source_quote": "担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "074d611a57f46a9749b92e527e7b7d083439f1d5c73ab95d60cf3cf2d6f67c32",
+        "path": "验证数据集-300-md/a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a_河套发展署关于巡察整改专题民主生活会会前征求意见的函/河套发展署关于巡察整改专题民主生活会会前征求意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:29-50",
+            "source_quote": "河套发展署关于巡察整改专题民主生活会会前",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:64-91",
+            "source_quote": "为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121-152",
+            "source_quote": "担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "河套发展署关于巡察整改专题民主生活会会前征求意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

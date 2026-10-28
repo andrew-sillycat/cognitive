@@ -1,0 +1,179 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+  "source_fingerprint": "993f20e6a3e921fa825a2fe41145e57c77a670aeedd591027bf72ba2242b7fc4",
+  "package_fingerprint": "81432ec9616da911f1c3b0b9f4a2fbed0afe2ce82770c24b016bf84ea4b8704f",
+  "document": {
+    "title": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函",
+    "sender": "深圳市民政局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "def8547292f008a98ba6d1f1e299804683b106c16653427b3920ea09575a128a",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+      "name": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 36211,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "39ba56500c1f0d7176e37298eb3d3151a7d9f1c4da4c0b8108b9ccc3cfd7ed56",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md",
+      "name": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md",
+      "format": "docx",
+      "size_bytes": 1461,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0a49cbdb8f835ff74529dd4763c71dbb352688d92abbbfa97eaf4b53a418a49f",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+      "name": "附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 18950,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "476511f537608c015bcd974556c0e31d9c08a568572886a908f5f3ca004e1543",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+      "name": "附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+      "format": "docx",
+      "size_bytes": 9220,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "83c006d019e46e99126dd75f7c34dc76c7c50c1ca9af36349a82ed69751e317f",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+      "name": "附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+      "format": "docx",
+      "size_bytes": 5701,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1010,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md\n\n深圳市民政局关于征求《深圳市社区养老服务\n\n设施“四同步”办法（修订征求\n\n意见稿）》\n\n的函\n\n市规划和自然资源局、市住房建设局，各区人民政府大鹏新区管委会：\n\n为积极应对人口老龄化，贯彻落实《中共中央 国务院关于深化养老服务改革发展的意见》《深圳经济特区养老服务条例》等法规和文件要求，结合我市实际，我局对《深圳市社区养老服务设施“四同步”暂行办法》进行修订，形成了《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》。\n\n鉴于《深圳市社区养老服务设施“四同步”暂行办法》（深民规〔2023〕7号）将于2026年11月30日到期，为确保政策顺利衔接和有效实施，现向各单位征求意见。请结合工作实际研提意见，于2026年5月25日（星期一）1800前将有关意见书面反馈我局，无意见也请书面反馈。\n\n此函，请予以支持为盼。\n\n附件：1.深圳市社区养老服务设施“四同步”办法（修订\n\n征求意见稿）\n\n2.《深圳市社区养老服务设施“四同步”办法（修\n\n订征求意见稿）》修改内容对照表\n\n3.《深圳市社区养老服务设施“四同步”办法（修\n\n订征求意见稿）》起草说明\n\n深圳市民政局\n\n2026年5月日\n\n（联系人：张胡斌，联系电话：25834035、18651397656）\n\n公开方式：不予公开",
+    "primary_text_sha256": "957bc6549255cd59846960deecbb35195cdaa0a2e355b6e6858e29b8139736f6",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 5,
+      "input_file_count": 1,
+      "omitted_attachment_count": 4
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "source_ref": "form:sha256:653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-26ac49c0d6b726d7d13e",
+      "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+      "role": "lead",
+      "unit": "区民政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "quote": "转办意见：接市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函，转请区民政局牵头，会同区住建局、区物业中心、市规自局福田局、各街道办研提意见",
+      "locator": "chars:133-217",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d9ef3317e0964349958d",
+      "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "quote": "转办意见：接市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函，转请区民政局牵头，会同区住建局、区物业中心、市规自局福田局、各街道办研提意见",
+      "locator": "chars:133-217",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3d8ce320c45ec74a4020",
+      "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+      "role": "co",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "quote": "转办意见：接市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函，转请区民政局牵头，会同区住建局、区物业中心、市规自局福田局、各街道办研提意见",
+      "locator": "chars:133-217",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-be690bfc131ee5eaa1b8",
+      "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:653e2fbcf69330d0a236466748ae8f8263fe37eaaef9da14008e2142554b870d",
+      "quote": "转办意见：接市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函，转请区民政局牵头，会同区住建局、区物业中心、市规自局福田局、各街道办研提意见",
+      "locator": "chars:133-217",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

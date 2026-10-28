@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "拟办 ContextEngine：从来文到办理闭环",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1340, 700],
+    "views": [
+      {
+        "id": "ai-proposal",
+        "label": "AI 拟办体验",
+        "focus": ["receive", "matter", "context", "reason", "proposal"],
+        "note": "AI 读懂来文、拆出责任事项和 WorkItem，并给出带证据的主协办建议。"
+      },
+      {
+        "id": "human-decision",
+        "label": "人工确认链",
+        "focus": ["proposal", "review", "approve", "assign"],
+        "note": "拟办人可修正，批办领导确认；最终分派以权威事件和 OA 回执为准。"
+      },
+      {
+        "id": "closed-loop",
+        "label": "办理与闭环",
+        "focus": ["assign", "execute", "supervise", "outcome", "archive"],
+        "note": "主办牵头、协办完成独立 WorkItem，督办并行跟踪，回执验证后归档。"
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "source", "label": "来文 / 督办 / 收文系统" },
+    { "id": "engine", "label": "ContextEngine + AI" },
+    { "id": "decision", "label": "办公室 / 批办领导" },
+    { "id": "delivery", "label": "主办 / 协办单位" }
+  ],
+  "phases": [
+    { "id": "intake", "label": "接收与理解", "fromCol": 0, "toCol": 1 },
+    { "id": "decision_phase", "label": "拟办与定责", "fromCol": 2, "toCol": 4, "variant": "emphasis" },
+    { "id": "delivery_phase", "label": "分派、办理与闭环", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "ai_scope", "label": "AI 只做建议与解释", "lane": "engine", "fromCol": 1, "toCol": 3, "variant": "emphasis" },
+    { "id": "human_gate", "label": "人工确认门", "lane": "decision", "fromCol": 3, "toCol": 4, "variant": "security" },
+    { "id": "parallel_supervision", "label": "分派后并行启动", "lane": "source", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["receive", "matter", "context", "reason", "proposal", "review", "approve", "assign", "execute", "outcome", "archive"],
+  "nodes": [
+    { "id": "receive", "lane": "source", "col": 0, "type": "external", "label": "来文接收", "sublabel": "原文 + 来源标识", "tag": "事件" },
+    { "id": "matter", "lane": "engine", "col": 1, "width": 60, "type": "backend", "label": "责任事项", "sublabel": "WorkItem", "tag": "AI" },
+    { "id": "context", "lane": "engine", "col": 2, "width": 60, "type": "database", "label": "装配上下文", "sublabel": "状态 + 证据", "tag": "回放" },
+    { "id": "reason", "lane": "engine", "col": 3, "width": 60, "type": "backend", "label": "证据门禁", "sublabel": "Proof", "tag": "确定性" },
+    { "id": "proposal", "lane": "decision", "col": 3, "width": 60, "type": "messagebus", "label": "拟办建议", "sublabel": "PCAProposal", "tag": "AI" },
+    { "id": "review", "lane": "decision", "col": 4, "width": 60, "type": "frontend", "label": "拟办复核", "sublabel": "修正有据", "tag": "人工" },
+    { "id": "approve", "lane": "decision", "col": 4, "width": 60, "type": "security", "label": "领导批办", "sublabel": "最终确认", "tag": "权威" },
+    { "id": "outcome", "lane": "decision", "col": 5, "width": 68, "type": "database", "label": "回执核验", "sublabel": "结果 + 证据", "tag": "验证" },
+    { "id": "assign", "lane": "delivery", "col": 4, "width": 60, "type": "backend", "label": "主协办", "sublabel": "分派回执", "tag": "OA" },
+    { "id": "execute", "lane": "delivery", "col": 5, "width": 68, "type": "external", "label": "主办办理", "sublabel": "协办交付", "tag": "执行" },
+    { "id": "supervise", "lane": "source", "col": 4, "width": 60, "type": "security", "label": "督办跟踪", "sublabel": "提醒 / 升级", "tag": "并行" },
+    { "id": "archive", "lane": "source", "col": 5, "width": 68, "type": "cloud", "label": "归档闭环", "sublabel": "Journey 终态", "tag": "终态" }
+  ],
+  "edges": [
+    { "from": "receive", "to": "matter", "label": "received", "variant": "emphasis", "role": "main", "route": "auto" },
+    { "from": "matter", "to": "context", "label": "WorkItems", "role": "main", "route": "bottom-channel", "fromSide": "bottom", "toSide": "bottom" },
+    { "from": "context", "to": "reason", "label": "Context", "labelDy": -28, "role": "main", "route": "auto" },
+    { "from": "reason", "to": "proposal", "label": "proposal", "labelDy": 14, "variant": "emphasis", "role": "main", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "proposal", "to": "review", "label": "复核", "role": "main", "route": "bottom-channel", "fromSide": "bottom", "toSide": "bottom" },
+    { "from": "review", "to": "approve", "label": "批办", "labelDx": 36, "labelDy": 14, "variant": "emphasis", "role": "main", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "approve", "to": "assign", "label": "分派", "labelDy": 14, "variant": "emphasis", "role": "main", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "assign", "to": "execute", "label": "开始办理", "role": "main", "route": "auto" },
+    { "from": "execute", "to": "outcome", "label": "提交回执", "labelDy": 14, "variant": "emphasis", "role": "main", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "outcome", "to": "archive", "label": "关闭", "labelDx": 42, "variant": "emphasis", "role": "main", "route": "outside-right", "fromSide": "right", "toSide": "right" },
+    { "from": "reason", "to": "review", "label": "unknown → 人工", "variant": "security", "role": "branch", "route": "auto" },
+    { "from": "assign", "to": "supervise", "label": "并行督办", "variant": "dashed", "role": "async", "route": "outside-right", "fromSide": "right", "toSide": "right" },
+    { "from": "supervise", "to": "outcome", "label": "核验", "variant": "dashed", "role": "async", "route": "auto" }
+  ]
+}

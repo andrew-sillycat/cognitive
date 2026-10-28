@@ -12,15 +12,15 @@
 
         <nav class="definition-toolbar" aria-label="本体定义目录">
           <span class="definition-toolbar-label">定义目录</span>
-          <router-link class="definition-toolbar-home" :to="{ name: 'CognitiveOntologyDefinitionLibrary' }">定义库总览</router-link>
-          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'entities' } }">对象列表</router-link>
-          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'relations' } }">关系列表</router-link>
+          <router-link class="definition-toolbar-home" :to="{ name: 'CognitiveOntologyDefinitionLibrary' }">建模总览</router-link>
+          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'entities' } }">Object Types</router-link>
+          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'relations' } }">Link Types</router-link>
           <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'logic' } }">Logic 列表</router-link>
-          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'actions' } }">Action 列表</router-link>
+          <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'actions' } }">Action Types</router-link>
           <router-link class="definition-toolbar-journey" :to="{ name: 'CognitiveJourneyDefinitions' }">Journey 定义</router-link>
           <span class="definition-toolbar-spacer" aria-hidden="true"></span>
-          <router-link class="definition-toolbar-secondary" :to="{ name: 'CognitiveCreateRelation' }">新建关系</router-link>
-          <router-link class="definition-toolbar-primary" :to="{ name: 'CognitiveCreateEntity' }">＋ 新建对象</router-link>
+          <router-link class="definition-toolbar-secondary" :to="{ name: 'CognitiveCreateRelation', query: route.query }">新建 Link Type</router-link>
+          <router-link class="definition-toolbar-primary" :to="{ name: 'CognitiveCreateEntity' }">＋ 新建 Object Type</router-link>
         </nav>
 
         <div v-if="overviewSub === 'biz'" class="fg-graph-sec">
@@ -268,7 +268,7 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">
-                对象定义 <span class="title-count">{{ entityCount }}</span>
+                Object Types <span class="title-count">{{ entityCount }}</span>
                 <span v-if="entitiesResult.state === ServiceStateEnum.Ready && entitiesResult.data" class="state-strip">
                   <span v-for="item in lifecycleSummary" :key="item.state" :class="['state-chip', item.copy]">
                     {{ item.state }}（{{ item.count }}）
@@ -279,10 +279,11 @@
             </div>
             <div class="page-actions">
               <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览</n-button>
-              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">+ 创建对象</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">＋ 新建 Object Type</n-button>
             </div>
           </div>
           <div class="filter-row">
+            <GroupFilter kind="object_type" />
             <n-input v-model:value="entityKeyword" class="filter-search" clearable placeholder="搜索对象名称..." />
             <n-select v-model:value="selectedDomain" class="filter-select" :options="domainOptions" />
             <n-select v-model:value="selectedLifecycle" class="filter-select" :options="lifecycleOptions" />
@@ -315,6 +316,7 @@
                   <span v-else class="table-muted">—</span>
                 </td>
                 <td class="object-actions" @click.stop>
+                  <AssetGroups :asset="{kind:'object_type',id:entity.name}" @changed="loadEntities" />
                   <button type="button" class="object-action primary" @click="openEntity(entity.name)">浏览实例</button>
                   <button type="button" class="object-action" @click="editEntity(entity.name)">编辑定义</button>
                 </td>
@@ -334,10 +336,10 @@
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">关系定义 <span class="title-count">{{ relationCount }}</span></h1>
+              <h1 class="page-title">Link Types <span class="title-count">{{ relationCount }}</span></h1>
               <p class="page-subtitle">关系直接创建完整连接定义：基础信息、左右对象、FK 或 M:N 结构来源一次完成。</p>
             </div>
-            <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateRelation' })">+ 创建关系</n-button>
+            <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateRelation', query: route.query })">＋ 新建 Link Type</n-button>
           </div>
           <div class="filter-row">
             <n-input v-model:value="relationKeyword" class="filter-search" clearable placeholder="搜索关系..." />
@@ -357,17 +359,20 @@
                 <tr
                   v-for="relation in (relationsResult.data.items ?? [])"
                   :key="`${relation.source}-${relation.name}-${relation.target}`"
-                  :class="{ selected: selectedRelationKey === getRelationKey(relation) }"
-                  @click="selectRelation(relation)">
+                  :class="{ selected: relationDetailVisible && selectedRelationKey === getRelationKey(relation) }"
+                  @click="selectRelation(relation, $event)">
                   <td>
-                    <span class="table-name">{{ getRelationLabelGap(relation.name, '缺少关系中文名') }}</span>
+                    <button type="button" class="table-name relation-open" aria-haspopup="dialog"
+                      :aria-expanded="relationDetailVisible && selectedRelationKey === getRelationKey(relation)">
+                      {{ getRelationLabelGap(relation.name, '未命名关系') }}
+                    </button>
                   </td>
                   <td>
                     <span>{{ getRelationLabelGap(relation.source, '缺少源对象中文名') }}</span>
                     <span class="relation-arrow">→</span>
                     <span>{{ getRelationLabelGap(relation.target, '缺少目标对象中文名') }}</span>
                   </td>
-                  <td>{{ relation.cardinality }}</td>
+                  <td>{{ relationCardinality(relation.cardinality) }}</td>
                   <td><span :class="['table-tag', relation.discovery_mode]">{{ getRelationLabelGap(relation.discovery_mode_label, '缺少发现模式中文名') }}</span></td>
                 </tr>
               </tbody>
@@ -379,59 +384,38 @@
               :total="relationPg.total.value" />
           </div>
 
-          <n-drawer v-model:show="relationDetailVisible" :width="460" placement="right">
-            <n-drawer-content :title="getRelationLabelGap(selectedRelation?.name, '关系详情')" closable>
+          <n-drawer :show="relationDetailVisible" @update:show="setRelationDetail" @after-enter="prepareRelationDrawer" class="relation-detail-drawer" width="min(760px, max(48vw, 560px), 100vw)"
+            :show-mask="false" :mask-closable="false" :trap-focus="false" :block-scroll="false" placement="right">
+            <n-drawer-content :title="selectedRelation?.name || '关系详情'" closable>
               <section v-if="selectedRelation" class="rel-detail">
-                <div class="detail-top">
-                  <div>
-                    <div class="detail-kicker">关系详情</div>
-                    <h2>{{ getRelationLabelGap(selectedRelation.name, '缺少关系中文名') }}</h2>
-                    <p>当前列表接口只返回关系基础索引字段，结构详情与实例样例需要后端详情接口补齐。</p>
-                  </div>
-                  <span class="readonly-badge">只读查看</span>
-                </div>
+                <div class="detail-kicker">LINK TYPE · 模式定义</div>
                 <div class="rel-graph">
-                  <span class="rel-node">{{ getRelationLabelGap(selectedRelation.source, '缺少源对象中文名') }}</span>
-                  <span class="rel-edge">{{ getRelationLabelGap(selectedRelation.name, '缺少关系中文名') }}</span>
-                  <span class="rel-node">{{ getRelationLabelGap(selectedRelation.target, '缺少目标对象中文名') }}</span>
+                  <div class="rel-node"><i></i><span>{{ selectedRelation.source }}</span></div>
+                  <div class="rel-edge">
+                    <span class="rel-cardinality">{{ relationCardinality(selectedRelation.cardinality) }}</span>
+                    <span class="rel-arrow-line"></span>
+                    <span class="rel-edge-label">{{ selectedRelation.name }}</span>
+                  </div>
+                  <div class="rel-node target"><i></i><span>{{ selectedRelation.target }}</span></div>
                 </div>
-                <div class="rel-meta-grid">
-                  <article class="rel-meta-card"><span>源对象</span><strong>{{ getRelationLabelGap(selectedRelation.source, '缺少源对象中文名') }}</strong></article>
-                  <article class="rel-meta-card"><span>目标对象</span><strong>{{ getRelationLabelGap(selectedRelation.target, '缺少目标对象中文名') }}</strong></article>
-                  <article class="rel-meta-card"><span>基数</span><strong>{{ selectedRelation.cardinality }}</strong></article>
-                  <article class="rel-meta-card"><span>发现模式</span><strong>{{ getRelationLabelGap(selectedRelation.discovery_mode_label, '缺少发现模式中文名') }}</strong></article>
-                </div>
+                <p class="rel-mapping-note">连接键映射尚未提供</p>
+                <dl class="rel-meta-grid">
+                  <div><dt>源对象</dt><dd class="relation-mono">{{ selectedRelation.source }}</dd></div>
+                  <div><dt>目标对象</dt><dd class="relation-mono">{{ selectedRelation.target }}</dd></div>
+                  <div><dt>发现模式</dt><dd>{{ getRelationLabelGap(selectedRelation.discovery_mode_label, '未声明') }}</dd></div>
+                  <div><dt>Timeline</dt><dd class="rel-unavailable">尚未提供</dd></div>
+                </dl>
                 <section class="rel-section">
-                  <div class="rel-section-head">
-                    <h3>构建结构</h3>
-                    <span>FK / M:N 来源</span>
-                  </div>
-                  <div class="rel-build-grid">
-                    <article><span>结构来源</span><p>缺少关系详情接口字段：structure_source / build_mode。</p></article>
-                    <article><span>字段映射</span><p>缺少连接键字段：source_primary_key、target_primary_key、foreign_key 或 left_id / right_id。</p></article>
-                    <article><span>映射承载</span><p>M:N 缺少 bridge entity 或 uploaded dataset 详情。</p></article>
-                    <article><span>Timeline</span><p>缺少 timeline 配置与事件读取接口；不展示为可用能力。</p></article>
-                  </div>
+                  <div class="rel-section-head"><h3>结构映射</h3><span>FK / M:N</span></div>
+                  <p class="rel-empty-panel">当前版本未提供连接键与中间实体映射。</p>
                 </section>
                 <section class="rel-section">
-                  <div class="rel-section-head">
-                    <h3>属性定义</h3>
-                    <span>关系属性</span>
-                  </div>
-                  <table class="schema-table relation-schema-table">
-                    <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-                    <tbody>
-                      <tr><td>relation.properties</td><td>—</td><td>缺少关系详情接口返回属性定义。</td></tr>
-                      <tr><td>ai_usage</td><td>—</td><td>缺少关系在推理、检索、时间线中的用途说明。</td></tr>
-                    </tbody>
-                  </table>
+                  <div class="rel-section-head"><h3>关系属性</h3><span>Properties</span></div>
+                  <p class="rel-empty-panel">当前版本未提供关系属性定义。</p>
                 </section>
                 <section class="rel-section instance-section">
-                  <div class="rel-section-head">
-                    <h3>样例实例</h3>
-                    <span>样例事实</span>
-                  </div>
-                  <div class="rel-empty-panel">缺少关系详情接口返回实例数、样例事实和证据来源；Web 不根据类型定义或图谱截断结果反推。</div>
+                  <div class="rel-section-head"><h3>实例采样</h3><span>未接入</span></div>
+                  <p class="rel-empty-panel">实例采样暂不可用。</p>
                 </section>
               </section>
             </n-drawer-content>
@@ -439,197 +423,19 @@
         </template>
       </section>
 
-      <!-- 逻辑 -->
-      <section v-else-if="activePage === 'logic'" class="subpage logic-subpage">
-        <div class="subpage-head">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">
-                逻辑定义 <span class="title-count">{{ logicCount }}</span>
-                <span v-if="logicGapCount" class="title-gap-count">待收紧 {{ logicGapCount }}</span>
-              </h1>
-            <p class="page-subtitle">Logic 只负责判断、约束、推理和底线；纯计算由 Function 承担。Intent 说它该判什么，「禁止推理」说它不许怎么判——两者齐了才算收紧。判定一律三态：命中 / 未命中 / 转人工，证据不足时转人工，不猜。</p>
-            </div>
-            <n-button class="filter-action" type="primary">+ 沉淀逻辑</n-button>
-          </div>
-          <div class="filter-row logic-toolbar">
-            <n-input v-model:value="logicKeyword" class="filter-search logic-search" clearable placeholder="搜索逻辑、能力、场景、类型..." />
-            <n-select v-model:value="selectedLogicGroup" class="filter-select wide" :options="logicGroupOptions" />
-            <n-select v-model:value="selectedLogicStatus" class="filter-select" :options="logicStatusOptions" />
-            <n-select v-model:value="selectedLogicStrength" class="filter-select" :options="logicStrengthOptions" />
-            <n-select v-model:value="selectedLogicGap" class="filter-select" :options="logicGapOptions" />
-          </div>
-        </div>
-        <ServiceGapState
-          v-if="logicsResult.state !== ServiceStateEnum.Ready || !logicsResult.data"
-          :state="logicsResult.state"
-          :message="logicsResult.message"
-          @retry="loadLogics" />
-        <template v-else>
-          <div class="logic-list-panel">
-            <div class="logic-list-head"><span>逻辑</span><span>类型</span><span>强度</span><span>状态</span></div>
-            <template v-if="groupedLogics.length">
-              <template v-for="group in groupedLogics" :key="group.label">
-                <div v-if="selectedLogicGroup !== BusinessMapLogicGroupEnum.None" class="logic-group-row">{{ group.label }} · {{ group.items.length }} 条逻辑</div>
-                <article
-                  v-for="logic in group.items"
-                  :key="logic.id"
-                  :class="['logic-row', { selected: selectedLogicId === logic.id }]"
-                  @click="selectLogic(logic.id)">
-                  <div>
-                    <div class="logic-name">
-                      {{ logic.name }}
-                      <span
-                        v-if="logic.governance_gap?.length"
-                        class="logic-gap-badge"
-                        :title="logic.governance_gap.join('；')">⚠ {{ logic.governance_gap.length }}</span>
-                    </div>
-                    <p class="logic-intent">{{ logic.intent }}</p>
-                  </div>
-                  <span class="logic-cell">{{ getSemanticLabel(logic.logic_type_label) }}</span>
-                  <span v-if="logic.deprecated" class="logic-pill logic-pill-warning">已弃用</span>
-                  <span class="logic-pill">{{ getSemanticLabel(logic.strength_label) }}</span>
-                  <span class="logic-pill">{{ getSemanticLabel(logic.status_label) }}</span>
-                </article>
-              </template>
-            </template>
-            <div v-else class="empty-hint">没有匹配逻辑</div>
-            <ListPagination
-              v-model:offset="logicPg.offset.value"
-              v-model:limit="logicPg.limit.value"
-              :total="logicPg.total.value" />
-          </div>
-
-          <n-drawer v-model:show="logicDetailVisible" :width="520" placement="right">
-            <n-drawer-content :title="selectedLogic?.name ?? '逻辑预览'" closable>
-              <template v-if="selectedLogic">
-                <div class="logic-preview-head">
-                  <div class="logic-meta-row">
-                    <span class="logic-pill">{{ getSemanticLabel(selectedLogic.status_label) }}</span>
-                    <span class="logic-pill">{{ getSemanticLabel(selectedLogic.strength_label) }}</span>
-                    <span class="logic-pill">{{ getSemanticLabel(selectedLogic.logic_type_label) }}</span>
-                    <span class="logic-pill">{{ getSemanticLabel(selectedLogic.resolution_label) }}</span>
-                  </div>
-                  <div v-if="selectedLogic.governance_gap?.length" class="logic-gap-banner">
-                    <b>治理缺口 {{ selectedLogic.governance_gap.length }}</b>
-                    <span v-for="item in selectedLogic.governance_gap" :key="item">{{ item }}</span>
-                  </div>
-                </div>
-                <div class="logic-preview-body">
-                  <section class="logic-block">
-                    <div class="logic-block-title">Intent</div>
-                    <p class="logic-block-copy">{{ selectedLogic.intent }}</p>
-                  </section>
-                  <section class="logic-block">
-                    <div class="logic-block-title">适用范围</div>
-                    <div class="logic-kv-grid">
-                      <span>归属能力</span><b>{{ selectedLogic.ability_ref?.label || '未归属能力' }}</b>
-                      <span>业务场景</span><b>{{ selectedLogic.scenario }}</b>
-                      <span>对象绑定</span><b>{{ getLogicAppliesToText(selectedLogic) }}</b>
-                      <span>范围</span><b>{{ selectedLogic.scope }}</b>
-                      <span>优先级</span><b>{{ selectedLogic.priority }}</b>
-                      <span>冲突处理</span><b>{{ selectedLogic.on_conflict }}</b>
-                    </div>
-                  </section>
-                  <section class="logic-read-write-grid">
-                    <div class="logic-block">
-                      <div class="logic-block-title">Reads</div>
-                      <div class="logic-code-list"><code v-for="item in selectedLogic.reads" :key="item">{{ item }}</code></div>
-                    </div>
-                    <div class="logic-block">
-                      <div class="logic-block-title">Writes</div>
-                      <div class="logic-code-list"><code v-for="item in selectedLogic.writes" :key="item">{{ item }}</code></div>
-                    </div>
-                  </section>
-                  <section class="logic-block">
-                    <div class="logic-block-title">证据要求</div>
-                    <div class="logic-chip-row"><span v-for="item in selectedLogic.evidence_requirements" :key="item" class="logic-chip">{{ item }}</span></div>
-                  </section>
-                  <!-- 负向下界：Intent 说该判什么，这里说不许怎么判 -->
-                  <section class="logic-block logic-block-negative">
-                    <div class="logic-block-title negative">禁止推理 · 命中也不许这样推</div>
-                    <ul v-if="selectedLogic.prohibitions?.length" class="logic-neg-list">
-                      <li v-for="item in selectedLogic.prohibitions" :key="item">{{ item }}</li>
-                    </ul>
-                    <p v-else class="logic-neg-empty">未声明禁止推理。智能裁决没有负向下界，不能标为可运行。</p>
-                  </section>
-                  <section class="logic-block">
-                    <div class="logic-block-title">边界与反例</div>
-                    <div v-if="selectedLogic.boundaries?.length" class="logic-chip-row">
-                      <span v-for="item in selectedLogic.boundaries" :key="item" class="logic-chip">{{ item }}</span>
-                    </div>
-                    <p v-else class="logic-block-copy">未声明反例。</p>
-                  </section>
-                  <section class="logic-block">
-                    <div class="logic-block-title">转人工条件</div>
-                    <ul v-if="selectedLogic.review_when?.length" class="logic-review-list">
-                      <li v-for="item in selectedLogic.review_when" :key="item">{{ item }}</li>
-                    </ul>
-                    <p v-else class="logic-block-copy">未声明转人工条件；证据不足时无兜底。</p>
-                  </section>
-                  <section class="logic-block">
-                    <div class="logic-block-title">何时被召回</div>
-                    <div class="logic-kv-grid">
-                      <span>召回方式</span><b>{{ selectedLogic.retrieval?.always_recall ? '始终进入候选集' : '按线索召回' }}</b>
-                      <span>字面线索</span><b>{{ selectedLogic.retrieval?.surface_cues?.join('、') || '—' }}</b>
-                      <span>语义检索式</span><b>{{ selectedLogic.retrieval?.semantic_queries?.join(' / ') || '—' }}</b>
-                      <span>互斥事理</span><b>{{ selectedLogic.exclusive_with?.join('、') || '无' }}</b>
-                    </div>
-                    <p class="logic-cue-note">线索命中只决定「是否进入候选」，不构成判定依据。</p>
-                  </section>
-                </div>
-                <div v-if="selectedLogic.logic_type === 'calculation'" class="logic-deprecated-panel">
-                  <div class="logic-block-title">已迁移到 FunctionSpec</div>
-                  <p class="logic-block-copy">calculation Logic 仅保留兼容读取。纯计算应声明为 FunctionSpec，并由派生属性通过 function_ref 引用；此处不再提供 Logic 试跑。</p>
-                </div>
-                <div v-else class="logic-test-panel">
-                  <div class="logic-block-title">试跑逻辑</div>
-                  <n-input
-                    v-model:value="logicTestInput"
-                    type="textarea"
-                    :autosize="{ minRows: 4, maxRows: 8 }"
-                    :placeholder="logicTestFocused ? '' : selectedLogic.hint || '输入业务样本，验证逻辑命中和证据要求；当前不写回业务结果。'"
-                    @focus="logicTestFocused = true"
-                    @blur="logicTestFocused = false" />
-                  <div class="logic-action-row logic-test-actions">
-                    <n-button type="primary" size="small" :loading="logicDryRunPending" @click="runLogicPreview">运行</n-button>
-                    <n-button size="small" data-phase="2">绑定能力/对象</n-button>
-                  </div>
-                  <div v-if="logicDryRun" class="logic-dry-result">
-                    <div class="logic-dry-head">
-                      <span :class="['logic-status-pill', logicDryRun.status]">{{ dryStatusLabel(logicDryRun.status) }}</span>
-                      <span class="logic-dry-meta">confidence={{ logicDryRun.confidence }} · {{ logicDryRun.resolution }}</span>
-                    </div>
-                    <p v-if="logicDryRun.status === 'review'" class="logic-review-note">
-                      <b>为什么转人工：</b>{{ logicDryRun.review_reason || logicDryRun.explanation || '证据不足，拒绝下结论' }}
-                    </p>
-                    <div class="logic-result-grid">
-                      <div><b>结论</b><p>{{ Object.entries(logicDryRun.result || {}).map(([k, v]) => `${k} = ${v}`).join('；') || '无写回' }}</p></div>
-                      <div><b>证据</b><p>{{ logicDryRun.evidence_refs?.join(' · ') || selectedLogic.evidence_requirements[0] || '缺少证据' }}</p></div>
-                    </div>
-                    <div v-if="logicDryRun.review_flags?.length" class="logic-chip-row">
-                      <span v-for="flag in logicDryRun.review_flags" :key="flag" class="logic-chip warn">{{ flag }}</span>
-                    </div>
-                  </div>
-                  <p v-else-if="logicTestResult" class="logic-block-copy">{{ logicTestResult }}</p>
-                </div>
-              </template>
-            </n-drawer-content>
-          </n-drawer>
-
-          <div class="note"><b>红线：</b>逻辑不强制挂对象；对象只是关联维度。默认用能力/场景收纳，未归属逻辑保留在「未归属能力」分组，等待试跑或人工整理。</div>
-        </template>
-      </section>
+      <!-- Logic shares the actual editor with the original HTML. -->
+      <LogicWorkbench v-else-if="activePage === 'logic'" />
 
       <!-- 行动 -->
       <section v-else-if="activePage === 'actions'" class="subpage">
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">行动定义 <span class="title-count">{{ actionCount }}</span></h1>
+              <h1 class="page-title">Action Types <span class="title-count">{{ actionCount }}</span></h1>
             </div>
           </div>
           <div class="filter-row">
+            <n-input v-model:value="actionObjectType" class="filter-search" clearable placeholder="关联对象 API 标识" />
             <n-input v-model:value="actionKeyword" class="filter-search" clearable placeholder="搜索行动..." />
             <n-select v-model:value="selectedActionStatus" class="filter-select" :options="actionStatusOptions" />
           </div>
@@ -663,6 +469,7 @@
 </template>
 <script setup lang="ts">
 import { usePagination } from '@dintal/common'
+import { useEventListener } from '@vueuse/core'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
 import { computed, nextTick, ref, watch } from 'vue'
@@ -670,31 +477,28 @@ import { useRoute, useRouter } from 'vue-router'
 import {
   getBusinessMapActions,
   getBusinessMapEntities,
-  getBusinessMapLogics,
   getBusinessMapRelations,
   getCategoryDetail,
   getCategoryTree,
   getInstanceGraph
 } from '../api/businessMap.api'
-import { runLogicDryRun } from '../api/ruleShelf.api'
+import LogicWorkbench from '../components/LogicWorkbench.vue'
 import ServiceGapState from '../components/ServiceGapState.vue'
+import GroupFilter from '../components/GroupFilter.vue'
+import AssetGroups from '../components/AssetGroups.vue'
+import { groupScope } from '../api/groups.api'
 import ListPagination from '../components/ListPagination.vue'
 import { useForceGraph, type ForceNode, type ForceLink } from '../composables/useForceGraph'
 import {
   ServiceStateEnum,
-  BusinessMapLogicGroupEnum,
   type ServiceResult,
   type BusinessMapActionListContract,
   type BusinessMapEntityListContract,
-  type BusinessMapLogicContract,
-  type BusinessMapLogicGroup,
-  type BusinessMapLogicListContract,
   type BusinessMapRelationContract,
   type BusinessMapRelationListContract,
   type CategoryDetailContract,
   type CategoryTreeContract,
   type InstanceGraphContract,
-  type LogicDryRunResponseContract
 } from '../types'
 type BusinessMapPage = 'overview' | 'category' | 'entities' | 'relations' | 'logic' | 'actions'
 const definitionPages: BusinessMapPage[] = ['entities', 'relations', 'logic', 'actions']
@@ -874,23 +678,12 @@ const baseGraph = useForceGraph(baseSvgRef, baseBoardRef, baseNodes, baseLinks, 
 // ── 列表页 state ──
 const entityKeyword = ref('')
 const relationKeyword = ref('')
-const logicKeyword = ref('')
 const actionKeyword = ref('')
+const actionObjectType=ref(String(route.query.object_type||''))
+watch(()=>route.query.object_type,value=>{actionObjectType.value=String(value||'')})
 const selectedDomain = ref('all')
 const selectedLifecycle = ref('all')
 const selectedRelationMode = ref('all')
-const selectedLogicGroup = ref<BusinessMapLogicGroup>(BusinessMapLogicGroupEnum.Ability)
-const selectedLogicStatus = ref('all')
-const selectedLogicStrength = ref('all')
-const selectedLogicGap = ref('all')
-const selectedLogicId = ref('')
-const logicDetailVisible = ref(false)
-const logicTestInput = ref('')
-const logicTestFocused = ref(false)
-const logicTestResult = ref('')
-// 试跑走真实 dry-run 接口；三态结果整体保留，不压成一句字符串。
-const logicDryRun = ref<LogicDryRunResponseContract | null>(null)
-const logicDryRunPending = ref(false)
 const selectedActionStatus = ref('all')
 const selectedRelationKey = ref('')
 const selectedRelation = ref<BusinessMapRelationContract | null>(null)
@@ -898,18 +691,14 @@ const relationDetailVisible = ref(false)
 
 const entityPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 const relationPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
-const logicPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 const actionPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 
 const entitiesResult = ref<ServiceResult<BusinessMapEntityListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/entities 未实现' })
 const relationsResult = ref<ServiceResult<BusinessMapRelationListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/relations 未实现' })
-const logicsResult = ref<ServiceResult<BusinessMapLogicListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/logic 未实现' })
 const actionsResult = ref<ServiceResult<BusinessMapActionListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/actions 未实现' })
 
 const entityCount = computed(() => entitiesResult.value.data?.total ?? 0)
 const relationCount = computed(() => relationsResult.value.data?.total ?? 0)
-const logicCount = computed(() => logicsResult.value.data?.summary.total ?? logicsResult.value.data?.items.length ?? 0)
-const logicGapCount = computed(() => logicsResult.value.data?.summary.gap_count ?? 0)
 const actionCount = computed(() => actionsResult.value.data?.total ?? 0)
 
 const domainOptions = computed(() => {
@@ -933,37 +722,9 @@ const lifecycleOptions = computed(() => {
   ]
 })
 const relationModeOptions = [{ label: '发现模式：全部', value: 'all' }, { label: '显式声明', value: 'declared' }, { label: '推断发现', value: 'learned' }]
-const logicGroupOptions = [
-  { label: '分组: 按业务能力', value: BusinessMapLogicGroupEnum.Ability },
-  { label: '分组: 按业务场景', value: BusinessMapLogicGroupEnum.Scenario },
-  { label: '分组: 按治理状态', value: BusinessMapLogicGroupEnum.Status },
-  { label: '分组: 按逻辑类型', value: BusinessMapLogicGroupEnum.Type },
-  { label: '不分组', value: BusinessMapLogicGroupEnum.None }
-]
-const logicStatusOptions = computed(() => buildLogicOptions('状态', 'status', 'status_label'))
-const logicStrengthOptions = computed(() => buildLogicOptions('强度', 'strength', 'strength_label'))
-const logicGapOptions = [
-  { label: '治理缺口: 不限', value: 'all' },
-  { label: '仅看有缺口', value: 'gap' },
-  { label: '仅看已收紧', value: 'clean' }
-]
 const actionStatusOptions = [{ label: '状态: 全部', value: 'all' }, { label: '已绑定', value: 'bound' }, { label: '未实现', value: 'missing' }]
 
 const displayedEntities = computed(() => entitiesResult.value.data?.items ?? [])
-const displayedLogics = computed(() => logicsResult.value.data?.items ?? [])
-
-const groupedLogics = computed(() => {
-  if (selectedLogicGroup.value === BusinessMapLogicGroupEnum.None) return [{ label: '', items: displayedLogics.value }]
-  const groups = new Map<string, BusinessMapLogicContract[]>()
-  for (const logic of displayedLogics.value) {
-    const label = getLogicGroupLabel(logic)
-    groups.set(label, [...(groups.get(label) ?? []), logic])
-  }
-  return Array.from(groups, ([label, items]) => ({ label, items }))
-})
-
-const selectedLogic = computed(() => displayedLogics.value.find((logic) => logic.id === selectedLogicId.value) ?? null)
-
 const lifecycleSummary = computed(() => {
   const entities = entitiesResult.value.data?.items ?? []
   const summaries = new Map<string, { label: string; count: number }>()
@@ -981,7 +742,7 @@ function getSemanticLabel(value?: string | null) {
 }
 
 function getRelationLabelGap(value: string | null | undefined, gap: string) {
-  return value && /\p{Script=Han}/u.test(value) ? value : gap
+  return value?.trim() || gap
 }
 
 function getEntitySources(entity: { source_labels?: string[]; source_summaries?: string[]; source_summary?: string }) {
@@ -989,68 +750,22 @@ function getEntitySources(entity: { source_labels?: string[]; source_summaries?:
   return Array.from(new Set(rawSources.filter((source) => /\p{Script=Han}/u.test(source))))
 }
 
-function buildLogicOptions(title: string, valueKey: 'status' | 'strength', labelKey: 'status_label' | 'strength_label') {
-  const values = new Map<string, string>()
-  for (const logic of logicsResult.value.data?.items ?? []) {
-    if (logic[valueKey] && getSemanticLabel(logic[labelKey]) !== '—') values.set(logic[valueKey], logic[labelKey] ?? '')
-  }
-  return [{ label: `${title}: 全部`, value: 'all' }, ...Array.from(values, ([value, label]) => ({ label, value }))]
-}
+watch(()=>[route.query.group,route.query.scope,route.query.workspace_id],()=>{entityPg.offset.value=0;void loadEntities()})
 
-function getLogicGroupLabel(logic: BusinessMapLogicContract) {
-  if (selectedLogicGroup.value === BusinessMapLogicGroupEnum.Scenario) return logic.scenario || '缺少业务场景'
-  if (selectedLogicGroup.value === BusinessMapLogicGroupEnum.Status) return getSemanticLabel(logic.status_label)
-  if (selectedLogicGroup.value === BusinessMapLogicGroupEnum.Type) return getSemanticLabel(logic.logic_type_label)
-  return logic.ability_ref?.label || '未归属能力'
-}
-
-function getLogicAppliesToText(logic: BusinessMapLogicContract) {
-  return logic.applies_to.length ? logic.applies_to.map((item) => item.label).join('、') : '未绑定对象'
-}
-
-function selectLogic(logicId: string) {
-  selectedLogicId.value = logicId
-  const logic = logicsResult.value.data?.items.find((item) => item.id === logicId)
-  logicTestInput.value = logic?.sample_input ?? ''
-  logicTestResult.value = ''
-  logicDryRun.value = null
-  logicDetailVisible.value = true
-}
-
-const dryStatusText: Record<string, string> = { matched: '命中', unmatched: '未命中', review: '转人工' }
-function dryStatusLabel(status: string): string {
-  return dryStatusText[status] ?? status
-}
-
-async function runLogicPreview() {
-  if (!selectedLogic.value) return
-  logicDryRunPending.value = true
-  logicTestResult.value = ''
-  logicDryRun.value = null
-  const result = await runLogicDryRun(selectedLogic.value.id, { input: logicTestInput.value, context: {} })
-  logicDryRunPending.value = false
-  if (result.state === ServiceStateEnum.Ready && result.data) {
-    logicDryRun.value = result.data
-    return
-  }
-  // 试跑失败不能显示成"未命中" —— 那是把不可裁定当成了结论。
-  logicTestResult.value = `试跑未完成：${result.message ?? '后端未返回结果'}`
-}
-
+let entityRequestID = 0
 async function loadEntities() {
-  entitiesResult.value = await getBusinessMapEntities({ keyword: entityKeyword.value, domain: selectedDomain.value, lifecycle: selectedLifecycle.value, offset: entityPg.offset.value, limit: entityPg.limit.value })
+  const requestID = ++entityRequestID
+  const result = await getBusinessMapEntities({ ...groupScope(route.query), group:String(route.query.group||''), keyword: entityKeyword.value, domain: selectedDomain.value, lifecycle: selectedLifecycle.value, offset: entityPg.offset.value, limit: entityPg.limit.value })
+  if (requestID !== entityRequestID) return
+  entitiesResult.value = result
   entityPg.setTotal(entitiesResult.value.data?.total ?? 0)
 }
 async function loadRelations() {
   relationsResult.value = await getBusinessMapRelations({ keyword: relationKeyword.value, mode: selectedRelationMode.value, offset: relationPg.offset.value, limit: relationPg.limit.value })
   relationPg.setTotal(relationsResult.value.data?.total ?? 0)
 }
-async function loadLogics() {
-  logicsResult.value = await getBusinessMapLogics({ keyword: logicKeyword.value, status: selectedLogicStatus.value, strength: selectedLogicStrength.value, gap: selectedLogicGap.value, offset: logicPg.offset.value, limit: logicPg.limit.value })
-  logicPg.setTotal(logicsResult.value.data?.summary.total ?? 0)
-}
 async function loadActions() {
-  actionsResult.value = await getBusinessMapActions({ keyword: actionKeyword.value, status: selectedActionStatus.value, offset: actionPg.offset.value, limit: actionPg.limit.value })
+  actionsResult.value = await getBusinessMapActions({ object_type: actionObjectType.value, keyword: actionKeyword.value, status: selectedActionStatus.value, offset: actionPg.offset.value, limit: actionPg.limit.value })
   actionPg.setTotal(actionsResult.value.data?.total ?? 0)
 }
 
@@ -1087,34 +802,45 @@ function getRelationKey(relation: BusinessMapRelationContract) {
   return `${relation.source}-${relation.name}-${relation.target}`
 }
 
-function selectRelation(relation: BusinessMapRelationContract) {
+let relationTrigger: HTMLElement | null = null
+function relationCardinality(value: string) {
+  return ({ one_to_one: '1:1', one_to_many: '1:N', many_to_one: 'N:1', many_to_many: 'M:N' } as Record<string, string>)[value] || value || '未声明'
+}
+function setRelationDetail(show: boolean) {
+  relationDetailVisible.value = show
+  if (!show && relationTrigger?.isConnected) relationTrigger.focus({ preventScroll: true })
+}
+function prepareRelationDrawer() {
+  const drawer = document.querySelector<HTMLElement>('.relation-detail-drawer')
+  // Naive UI marks even maskless drawers modal; this catalog stays interactive.
+  drawer?.setAttribute('aria-modal', 'false')
+  drawer?.setAttribute('aria-label', selectedRelation.value?.name || '关系详情')
+  drawer?.querySelector<HTMLElement>('.n-drawer-header__close')?.focus({ preventScroll: true })
+}
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && relationDetailVisible.value) { event.preventDefault(); setRelationDetail(false) }
+})
+function selectRelation(relation: BusinessMapRelationContract, event: MouseEvent) {
+  relationTrigger = (event.currentTarget as HTMLElement).querySelector<HTMLElement>('.relation-open')
   selectedRelation.value = relation
   selectedRelationKey.value = getRelationKey(relation)
   relationDetailVisible.value = true
+  void nextTick(prepareRelationDrawer)
 }
 
 watch([entityKeyword, selectedDomain, selectedLifecycle], () => { entityPg.setPage(1); void loadEntities() })
 watch(() => route.query.page, (page) => {
+  relationDetailVisible.value = false
   activePage.value = definitionPages.includes(page as BusinessMapPage) ? page as BusinessMapPage : 'overview'
 })
-watch([relationKeyword, selectedRelationMode], () => { relationPg.setPage(1); void loadRelations() })
-watch([logicKeyword, selectedLogicStatus, selectedLogicStrength, selectedLogicGap], () => { logicPg.setPage(1); void loadLogics() })
+watch([relationKeyword, selectedRelationMode], () => { relationDetailVisible.value = false; relationPg.setPage(1); void loadRelations() })
 watch([() => entityPg.offset.value, () => entityPg.limit.value], () => { void loadEntities() })
-watch([() => relationPg.offset.value, () => relationPg.limit.value], () => { void loadRelations() })
-watch([() => logicPg.offset.value, () => logicPg.limit.value], () => { void loadLogics() })
+watch([() => relationPg.offset.value, () => relationPg.limit.value], () => { relationDetailVisible.value = false; void loadRelations() })
 watch([() => actionPg.offset.value, () => actionPg.limit.value], () => { void loadActions() })
-watch(selectedLogic, (logic) => {
-  if (!logic) {
-    logicTestInput.value = ''
-    logicTestResult.value = ''
-    logicDryRun.value = null
-  }
-})
-watch([actionKeyword, selectedActionStatus], () => { actionPg.setPage(1); void loadActions() })
+watch([actionObjectType, actionKeyword, selectedActionStatus], () => { actionPg.setPage(1); void loadActions() })
 
 void loadEntities()
 void loadRelations()
-void loadLogics()
 void loadActions()
 void loadBizGraph()
 </script>
@@ -1489,87 +1215,36 @@ void loadBizGraph()
   gap: 10px;
 }
 
-.rel-detail {
-  padding: 4px 0;
-}
-.detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
-.detail-kicker { margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
-.detail-top h2 { margin: 0 0 6px; color: var(--ink); font-family: system-ui, sans-serif; font-size: 22px; letter-spacing: -0.03em; }
-.detail-top p { max-width: 680px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.rel-graph { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--line-soft); }
-.rel-node { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 900; text-align: center; }
-.rel-edge { position: relative; min-width: 170px; padding: 7px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft); color: var(--muted); font-family: 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 800; text-align: center; }
-.rel-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-.rel-meta-card { padding: 11px 12px; border: 1px solid var(--line-soft); border-radius: 13px; background: var(--panel); }
-.rel-meta-card span, .rel-build-grid span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
-.rel-meta-card strong { color: var(--ink); font-size: 12px; line-height: 1.45; }
-.rel-section { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line-soft); }
-.rel-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.rel-section-head h3 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 900; }
-.rel-section-head span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
-.rel-build-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.rel-build-grid article { padding: 11px 12px; border: 1px dashed color-mix(in srgb, var(--gap), transparent 60%); border-radius: 13px; background: color-mix(in srgb, var(--gap), transparent 90%); }
-.rel-build-grid p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-.relation-schema-table { border: 1px solid var(--line-soft); border-radius: 12px; overflow: hidden; }
-.rel-empty-panel { padding: 16px; border: 1px dashed var(--line); border-radius: 14px; background: var(--line-soft); color: var(--muted); font-size: 12px; line-height: 1.7; }
+.rel-detail { padding: 4px 0; color: #334155; }
+.relation-open { border: 0; padding: 0; background: none; font: inherit; font-weight: 600; color: #2563eb; text-align: left; cursor: pointer; }
+.relation-open:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.detail-kicker { margin: 4px 0 18px; color: #8a97aa; font: 10px 'SFMono-Regular', Consolas, monospace; letter-spacing: .08em; }
+.rel-graph { display: grid; grid-template-columns: minmax(0, 1fr) minmax(85px, .8fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 24px 18px; border: 1px solid #edf1f7; border-radius: 8px; background: #f9fbfe; }
+.rel-node { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 14px 10px; border: 1px solid #d9e5f6; border-radius: 7px; background: #fff; color: #304c73; font-size: 14px; font-weight: 600; }
+.rel-node span { overflow-wrap: anywhere; }
+.rel-node i { width: 7px; height: 7px; border-radius: 50%; background: #4b86df; flex-shrink: 0; }
+.rel-node.target { border-color: #e8ddc6; color: #795d2b; }
+.rel-node.target i { background: #c99b46; }
+.rel-edge { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.rel-cardinality { border: 1px solid #dae7fb; border-radius: 99px; background: #eaf1fd; padding: 2px 9px; color: #2563eb; font: 11px 'SFMono-Regular', Consolas, monospace; }
+.rel-arrow-line { position: relative; width: 100%; height: 1px; margin: 4px 0; background: #9bb5db; }
+.rel-arrow-line::after { content: ''; position: absolute; right: 0; top: -3px; border-left: 6px solid #9bb5db; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+.rel-edge-label { color: #7587a0; font-size: 11px; text-align: center; overflow-wrap: anywhere; }
+.rel-mapping-note { margin: 12px 0 24px; text-align: center; color: #8a97aa; font: 11px 'SFMono-Regular', Consolas, monospace; }
+.rel-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 0 0 24px; }
+.rel-meta-grid div { min-width: 0; }
+.rel-meta-grid dt { margin-bottom: 5px; color: #8a97aa; font-size: 12px; }
+.rel-meta-grid dd { margin: 0; color: #334155; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.rel-meta-grid dd.rel-unavailable { color: #94a3b8; }
+.relation-mono { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px!important; }
+.rel-section { padding-top: 20px; margin-top: 22px; border-top: 1px solid #edf0f5; }
+.rel-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rel-section-head h3 { margin: 0; color: #334155; font-size: 13px; font-weight: 600; }
+.rel-section-head span { color: #8a97aa; font-size: 11px; }
+.rel-empty-panel { margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.7; }
+.rel-detail .instance-section { margin: 26px -24px -24px; padding: 22px 24px 26px; background: #f8f9fb; border-top: 1px solid #e9edf3; }
+@media(max-width:600px) { .rel-graph { padding: 20px 10px; gap: 7px; grid-template-columns: minmax(0,1fr) 75px minmax(0,1fr); } .rel-node { padding: 12px 7px; font-size: 12px; gap: 5px; } }
 .empty-hint { padding: 24px; color: var(--muted); text-align: center; }
-.logic-subpage { min-width: 0; }
-.logic-toolbar { padding: var(--spacing-12); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
-.logic-search { max-width: 360px; }
-.logic-list-panel { border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--panel); box-shadow: var(--shadow-sm); overflow: hidden; }
-.logic-list-head, .logic-row { display: grid; grid-template-columns: minmax(0, 1.2fr) 96px 96px 96px; gap: var(--spacing-8); align-items: center; }
-.logic-list-head { padding: var(--spacing-10) var(--spacing-14); border-bottom: 1px solid var(--line-soft); background: var(--line-soft); color: var(--muted); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
-.logic-group-row { padding: var(--spacing-10) var(--spacing-14); border-bottom: 1px solid var(--line-soft); background: var(--line-soft); color: var(--ink); font-size: var(--font-size-11); font-weight: var(--font-weight-bold); letter-spacing: 0.04em; }
-.logic-row { padding: var(--spacing-12) var(--spacing-14); border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: background 0.1s; }
-.logic-row:hover, .logic-row.selected { background: var(--line-soft); }
-.logic-name { margin-bottom: var(--spacing-4); color: var(--ink); font-size: var(--font-size-13); font-weight: var(--font-weight-bold); }
-.logic-intent { margin: 0; color: var(--muted); font-size: var(--font-size-11); line-height: 1.5; }
-.logic-cell { color: var(--muted); font-size: var(--font-size-12); }
-.logic-pill, .logic-chip { display: inline-flex; align-items: center; justify-content: center; width: fit-content; border-radius: var(--radius-full); background: var(--line-soft); color: var(--ink); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); }
-.logic-pill { padding: var(--spacing-4) var(--spacing-8); }
-.logic-chip { padding: var(--spacing-5) var(--spacing-8); }
-.logic-preview-head { display: flex; justify-content: flex-start; gap: var(--spacing-14); padding: var(--spacing-12) var(--spacing-18) 0; }
-.logic-meta-row, .logic-action-row, .logic-chip-row { display: flex; flex-wrap: wrap; gap: var(--spacing-6); }
-.logic-preview-body { padding: var(--spacing-14) var(--spacing-18); }
-.logic-block { padding: var(--spacing-12) var(--spacing-14); margin-bottom: var(--spacing-8); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
-.logic-block-title { margin-bottom: var(--spacing-6); color: var(--muted); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); letter-spacing: 0.08em; text-transform: uppercase; }
-.logic-block-copy { margin: 0; color: var(--muted); font-size: var(--font-size-12); line-height: 1.6; }
-.logic-kv-grid { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: var(--spacing-7) var(--spacing-10); color: var(--muted); font-size: var(--font-size-11); }
-.logic-kv-grid b { color: var(--ink); line-height: 1.45; }
-.logic-read-write-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); }
-.logic-code-list { display: grid; gap: var(--spacing-5); }
-.logic-code-list code { width: fit-content; padding: var(--spacing-3) var(--spacing-6); border-radius: var(--radius-sm); background: var(--line-soft); color: var(--graph); font-family: 'SF Mono', Menlo, monospace; font-size: var(--font-size-11); }
-.logic-test-panel { padding: var(--spacing-16) var(--spacing-20); border-top: 1px solid var(--line-soft); background: var(--paper-2); }
-.logic-test-actions { align-items: center; margin-top: var(--spacing-8); }
-.logic-test-actions :deep(.n-button) { min-height: var(--spacing-28); }
-.logic-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); margin-top: var(--spacing-10); }
-.logic-result-grid div { padding: var(--spacing-10); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
-.logic-result-grid b { display: block; margin-bottom: var(--spacing-4); color: var(--good); font-size: var(--font-size-11); }
-.logic-result-grid p { margin: 0; color: var(--muted); font-size: var(--font-size-11); line-height: 1.55; }
-
-/* 负向下界 —— 与正向声明视觉分离：禁止推理用 danger，转人工用 gap */
-.logic-block-negative { border-color: color-mix(in srgb, var(--danger), transparent 65%); background: color-mix(in srgb, var(--danger), transparent 93%); }
-.logic-block-title.negative { color: var(--danger); }
-.logic-neg-list, .logic-review-list { margin: 0; padding-left: var(--spacing-16); display: grid; gap: var(--spacing-5); }
-.logic-neg-list li { color: var(--danger); font-size: var(--font-size-11); line-height: 1.6; }
-.logic-review-list li { color: var(--gap); font-size: var(--font-size-11); line-height: 1.6; }
-.logic-neg-empty { margin: 0; color: var(--danger); font-size: var(--font-size-11); line-height: 1.6; }
-.logic-cue-note { margin: var(--spacing-6) 0 0; color: var(--faint); font-size: var(--font-size-10); line-height: 1.55; }
-.logic-chip.warn { background: color-mix(in srgb, var(--gap), transparent 85%); color: var(--gap); }
-.logic-gap-badge { margin-left: var(--spacing-6); padding: var(--spacing-2) var(--spacing-5); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--danger), transparent 88%); color: var(--danger); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); cursor: help; }
-.title-gap-count { margin-left: var(--spacing-8); padding: var(--spacing-2) var(--spacing-8); border-radius: var(--radius-full); background: color-mix(in srgb, var(--danger), transparent 88%); color: var(--danger); font-size: var(--font-size-11); font-weight: var(--font-weight-bold); }
-.logic-gap-banner { display: flex; flex-wrap: wrap; gap: var(--spacing-6); align-items: center; margin-top: var(--spacing-8); padding: var(--spacing-8) var(--spacing-10); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--danger), transparent 91%); color: var(--danger); font-size: var(--font-size-10); line-height: 1.55; }
-
-/* 三态试跑结果 */
-.logic-dry-result { margin-top: var(--spacing-10); }
-.logic-dry-head { display: flex; flex-wrap: wrap; gap: var(--spacing-8); align-items: center; }
-.logic-dry-meta { color: var(--faint); font-size: var(--font-size-10); font-family: var(--font-family-mono, monospace); }
-.logic-status-pill { padding: var(--spacing-3) var(--spacing-8); border-radius: var(--radius-full); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); }
-.logic-status-pill.matched { background: color-mix(in srgb, var(--good), transparent 86%); color: var(--good); }
-.logic-status-pill.unmatched { background: var(--line-soft); color: var(--muted); }
-.logic-status-pill.review { background: color-mix(in srgb, var(--gap), transparent 85%); color: var(--gap); }
-.logic-review-note { margin: var(--spacing-8) 0 0; padding: var(--spacing-8) var(--spacing-10); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--gap), transparent 88%); color: var(--gap); font-size: var(--font-size-11); line-height: 1.6; }
-
 @media (max-width: 1100px) {
   .index-table { min-width: 860px; }
   .business-map-main { overflow-x: auto; }

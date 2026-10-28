@@ -1,0 +1,539 @@
+{
+  "schema_version": "pca-context-engine-eval/1.0",
+  "generated_at": "2026-09-02T10:07:41+08:00",
+  "engine": {
+    "engine_id": "pca-context-engine",
+    "capability_revision": "pca-runtime/2026-09-02.31",
+    "runtime_bundle_sha256": "15e38b6f667512409f52e8dd059e6173e70d1f123a03a5a52525928a3638ed94",
+    "knowledge_fingerprint": "ac893a8fe05b0a1d8f4209aa0c5af21b6ed5d1b9bdaace641ff1c02108c6e12c",
+    "knowledge_revisions": {
+      "权威原文库": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "组织元数据": "",
+      "组织关系": "2026-08-18.1",
+      "协调机制知识": "2026-08-19.1",
+      "概念层": "2026-08-13.2.no-domain-1",
+      "职责证据字典": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "判别规则": "2026-08-15.structure-cleanup-1",
+      "任务拆分与场景规则": "2026-08-15.structure-cleanup-1",
+      "拟文生成规则": "2026-08-05.1",
+      "权责函数索引": "7c6fd058c9ae46b1fe9ae30b434726ddd4f135d0fe1002a82fedce02c14e7d1d",
+      "责任求解规则": "2026-08-23.co-release-v1"
+    },
+    "artifact_id": "artifact:pca-context-engine:2026-09-02.31:a1415a4256f8a820",
+    "artifact_digest": "a1415a4256f8a820991c4056f053f0390c6281f5e27bff9d867fc8fa3c59b926"
+  },
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-102",
+    "revision": "2026-08-31.3-531ca85c5e8a",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting source cases executed by the migrated PCA ContextEngine; provisional Gold remains external.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/source_cases"
+    ],
+    "splits": {
+      "selected": 3
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:1d95d4ca2db98265511b98aa04979e9c0012aac8116108ee4bab531ca85c5e8a",
+    "parent_revision": null,
+    "redaction": "source-controlled",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "pca-eval/1.0",
+    "metadata": {
+      "assignment_event_content_digest": null,
+      "hidden_reference_visible_to_runtime": false,
+      "offset": 0,
+      "rows": [
+        {
+          "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+          "source_fingerprint": "7e8fdfd6056f06522acb85b3d0f7ec7dec2cb0752ba3787ed5b9a8f387d54e81",
+          "source_sha256": "587a03f233ea323e303f76d67dd043badadaa6cda04c3d458854f59cc679e475"
+        },
+        {
+          "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+          "source_fingerprint": "57238722cacdd63e51d1b79870e6d3a0ccfd8f8e4a4cc030d9ed70edc2eff238",
+          "source_sha256": "37982273482bfdb0fdfcc8b7a90c7d77ae0505941404a3033fc6b218b2039422"
+        },
+        {
+          "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+          "source_fingerprint": "dd6bee80db76f559b42391ad44c766db103e8d3392ab2a69f9e0f6aca3486d75",
+          "source_sha256": "dc82fd42c6711baba4a7abd8f4bb6f08e7e0b4144f72102de78f55059825f4a6"
+        }
+      ],
+      "source_case_count": 3,
+      "suite": "102"
+    },
+    "created_at": "2026-09-02T02:04:12.580046+00:00",
+    "manifest_digest": "sha256:b59b357d5e6e696bc1b9c72e183a2c5f3fd0862d60c84e37e18bbb2df87d20e5"
+  },
+  "shard": {
+    "suite": "102",
+    "offset": 0,
+    "limit": 3
+  },
+  "input_boundary": {
+    "source_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/source_cases",
+    "gold_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/hidden_gold",
+    "hidden_reference_visible_to_runtime": false,
+    "raw_source_embedded_in_artifact": false
+  },
+  "model": {
+    "provider": "sensenova",
+    "model": "deepseek-v4-flash",
+    "co_model": "deepseek-v4-flash"
+  },
+  "experiment": {
+    "procedure_qualifier_mode": "shadow",
+    "candidate_ranking_mode": "runtime_config",
+    "source_side_candidate_mode": "on",
+    "same_whole_artifact": true,
+    "catalog_injected_into_prompt": false,
+    "fact_snapshot_mode": "reuse_or_create",
+    "fact_snapshot_dir": "/Users/andredw/workspace/CognitiveFactory/eval/fact_snapshots/pca-materialized-20260902",
+    "assignment_event_source": null,
+    "assignment_event_source_table": null,
+    "assignment_event_source_count": 0,
+    "assignment_event_input_count": 0,
+    "assignment_event_unscoped_count": 0,
+    "assignment_event_content_digest": null,
+    "assignment_event_diagnostics": [],
+    "responsibility_data_plane_mode": "active",
+    "answer_requires_closed_proof": false,
+    "official_form_candidate_source": null,
+    "official_form_candidate_case_count": 0
+  },
+  "contract_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "contract",
+    "artifact_id": "artifact:pca-context-engine:2026-09-02.31:a1415a4256f8a820",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "case_id": "pca-context-engine:contract",
+        "issue_count": 0,
+        "passed": true,
+        "validation_digest": "c3800e88a6b58600c2b1de512d45d0cc7d4cdd4895b103a3408f0b3cbb87a2a8"
+      }
+    ],
+    "mode": "contract",
+    "dataset_id": "pca-eventrouting-source-102",
+    "dataset_revision": "2026-08-31.3-531ca85c5e8a",
+    "dataset_digest": "sha256:1d95d4ca2db98265511b98aa04979e9c0012aac8116108ee4bab531ca85c5e8a",
+    "report_digest": "3ebc340a49473b5b421391785b8cd6f5bf1792118e9dbd83c15adf9acd3486b0"
+  },
+  "evaluation_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-02.31:a1415a4256f8a820",
+    "passed": false,
+    "case_count": 3,
+    "cases": [
+      {
+        "business_exact": false,
+        "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      }
+    ],
+    "mode": "migrated_pca_runtime",
+    "dataset_id": "pca-eventrouting-source-102",
+    "dataset_revision": "2026-08-31.3-531ca85c5e8a",
+    "dataset_digest": "sha256:1d95d4ca2db98265511b98aa04979e9c0012aac8116108ee4bab531ca85c5e8a",
+    "report_digest": "e4e48019b96a58cb6bb83e71b92ef3531da4d99167c4cd3e3f9c664e3963fabc"
+  },
+  "summary": {
+    "selected_cases": 3,
+    "completed_cases": 3,
+    "execution_error_cases": 0,
+    "provisional_scored_cases": 3,
+    "lead_exact_count": 2,
+    "co_exact_count": 1,
+    "business_exact_count": 1,
+    "execution_gate": true,
+    "accuracy_gate": {
+      "target": 0.9,
+      "status": "scored",
+      "denominator": 3,
+      "business_exact_count": 1,
+      "business_exact_rate": 0.333333,
+      "lead_exact_rate": 0.666667,
+      "co_exact_rate": 0.333333,
+      "official_denominator": 0,
+      "official_business_exact_rate": null,
+      "passed": false,
+      "basis": "whole_suite_provisional_blind_score",
+      "decision_boundary": "不得按单案挑选、回写Gold或以执行成功替代准确率闸"
+    },
+    "evaluation_gate": false,
+    "source_observability": {
+      "completed_cases": 3,
+      "current_assignment_channel_ready_cases": 3,
+      "current_assignment_channel_ready_rate": 1.0,
+      "channel_counts": {
+        "source_side_current_instruction": 3
+      },
+      "scoring_denominator_adjusted": false,
+      "decision_boundary": "输入源可观测性仅作诊断，不改变盲评分母"
+    },
+    "procedure_qualifier_modes": [
+      "shadow"
+    ],
+    "procedure_qualified_work_items": 7,
+    "procedure_stage_injected_work_items": 0,
+    "source_side_candidate_count": 13,
+    "source_side_visible_candidate_count": 13,
+    "source_side_bound_candidate_count": 5,
+    "source_side_materialized_work_item_count": 3,
+    "source_side_projected_actor_count": 5,
+    "candidate_count": 1348,
+    "eligible_lead_candidate_count": 74,
+    "eligible_co_candidate_count": 93,
+    "authority_proof_count": 0,
+    "closed_authority_proof_count": 0,
+    "responsibility_data_plane_assignment_event_count": 0,
+    "responsibility_data_plane_active_assignment_count": 0,
+    "responsibility_data_plane_proof_count": 100,
+    "responsibility_data_plane_closed_proof_count": 51,
+    "responsibility_data_plane_conflict_count": 0,
+    "responsibility_data_plane_gap_count": 5,
+    "responsibility_data_plane_projected_claim_count": 0,
+    "responsibility_data_plane_overridden_claim_count": 0,
+    "total_tokens": 764543,
+    "review_required_cases": 3,
+    "avg_candidate_count": 449.333,
+    "avg_closed_authority_proof_count": 0.0,
+    "avg_total_tokens": 254847.667,
+    "candidate_ranker_modes": [
+      "rrf_evidence"
+    ],
+    "responsibility_data_plane_modes": [
+      "active"
+    ],
+    "candidate_ranked_count": 1348,
+    "candidate_ranker_training_required": false,
+    "catalog_injected_into_prompt": false
+  },
+  "results": [
+    {
+      "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "prediction_units": {
+        "lead_units": [
+          "市交通局福田"
+        ],
+        "co_units": [
+          "交警大队",
+          "各街道办",
+          "城管局",
+          "市监局福田",
+          "消防大队"
+        ]
+      },
+      "lead_count": 1,
+      "co_count": 5,
+      "usage": {
+        "calls": 15,
+        "prompt_tokens": 289118,
+        "completion_tokens": 12381,
+        "total_tokens": 301499
+      },
+      "latency_seconds": 103.826,
+      "validation_violation_count": 26,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "source_side_candidate_mode": "on",
+        "source_side_candidate_count": 7,
+        "source_side_visible_candidate_count": 7,
+        "source_side_bound_candidate_count": 2,
+        "source_side_materialized_work_item_count": 1,
+        "source_side_projected_actor_count": 2,
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 763,
+        "eligible_lead_candidate_count": 42,
+        "eligible_co_candidate_count": 68,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 301499,
+        "candidate_ranker_mode": [
+          "rrf_evidence"
+        ],
+        "candidate_ranker_training_required": false,
+        "candidate_ranked_count": 763,
+        "catalog_injected_into_prompt": false,
+        "responsibility_data_plane_mode": "active",
+        "responsibility_data_plane_assignment_event_count": 0,
+        "responsibility_data_plane_active_assignment_count": 0,
+        "responsibility_data_plane_proof_count": 53,
+        "responsibility_data_plane_closed_proof_count": 32,
+        "responsibility_data_plane_conflict_count": 0,
+        "responsibility_data_plane_gap_count": 1,
+        "responsibility_data_plane_projected_claim_count": 0,
+        "responsibility_data_plane_overridden_claim_count": 0
+      },
+      "source_observability": {
+        "channel": "source_side_current_instruction",
+        "current_assignment_event_count": 0,
+        "source_side_current_instruction_count": 4,
+        "inline_responsibility_row_count": 0,
+        "current_document_form_candidate_count": 0,
+        "authority_cover_count": 1,
+        "current_assignment_channel_ready": true,
+        "scoring_denominator_adjusted": false,
+        "decision_boundary": "仅用于诊断输入可观测性；不读取Gold、不改变准确率分母"
+      },
+      "standard_model": {
+        "entity_mention_count": 25,
+        "handling_object_count": 21,
+        "responsibility_matter_count": 23,
+        "work_item_count": 23,
+        "routing_case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "prediction_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "prediction_units": {
+        "lead_units": [
+          "机关事务局"
+        ],
+        "co_units": [
+          "财政局"
+        ]
+      },
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 13,
+        "prompt_tokens": 392007,
+        "completion_tokens": 10002,
+        "total_tokens": 402009
+      },
+      "latency_seconds": 86.775,
+      "validation_violation_count": 4,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "source_side_candidate_mode": "on",
+        "source_side_candidate_count": 4,
+        "source_side_visible_candidate_count": 4,
+        "source_side_bound_candidate_count": 2,
+        "source_side_materialized_work_item_count": 1,
+        "source_side_projected_actor_count": 2,
+        "procedure_qualified_work_items": 7,
+        "procedure_qualified_pre_scope_work_items": 7,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 562,
+        "eligible_lead_candidate_count": 31,
+        "eligible_co_candidate_count": 22,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 402009,
+        "candidate_ranker_mode": [
+          "rrf_evidence"
+        ],
+        "candidate_ranker_training_required": false,
+        "candidate_ranked_count": 562,
+        "catalog_injected_into_prompt": false,
+        "responsibility_data_plane_mode": "active",
+        "responsibility_data_plane_assignment_event_count": 0,
+        "responsibility_data_plane_active_assignment_count": 0,
+        "responsibility_data_plane_proof_count": 45,
+        "responsibility_data_plane_closed_proof_count": 17,
+        "responsibility_data_plane_conflict_count": 0,
+        "responsibility_data_plane_gap_count": 4,
+        "responsibility_data_plane_projected_claim_count": 0,
+        "responsibility_data_plane_overridden_claim_count": 0
+      },
+      "source_observability": {
+        "channel": "source_side_current_instruction",
+        "current_assignment_event_count": 0,
+        "source_side_current_instruction_count": 8,
+        "inline_responsibility_row_count": 0,
+        "current_document_form_candidate_count": 0,
+        "authority_cover_count": 0,
+        "current_assignment_channel_ready": true,
+        "scoring_denominator_adjusted": false,
+        "decision_boundary": "仅用于诊断输入可观测性；不读取Gold、不改变准确率分母"
+      },
+      "standard_model": {
+        "entity_mention_count": 19,
+        "handling_object_count": 16,
+        "responsibility_matter_count": 19,
+        "work_item_count": 19,
+        "routing_case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "prediction_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "prediction_units": {
+        "lead_units": [
+          "水务局"
+        ],
+        "co_units": [
+          "市交通局福田"
+        ]
+      },
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 58979,
+        "completion_tokens": 2056,
+        "total_tokens": 61035
+      },
+      "latency_seconds": 17.922,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "source_side_candidate_mode": "on",
+        "source_side_candidate_count": 2,
+        "source_side_visible_candidate_count": 2,
+        "source_side_bound_candidate_count": 1,
+        "source_side_materialized_work_item_count": 1,
+        "source_side_projected_actor_count": 1,
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 6,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 23,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 3,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 61035,
+        "candidate_ranker_mode": [
+          "rrf_evidence"
+        ],
+        "candidate_ranker_training_required": false,
+        "candidate_ranked_count": 23,
+        "catalog_injected_into_prompt": false,
+        "responsibility_data_plane_mode": "active",
+        "responsibility_data_plane_assignment_event_count": 0,
+        "responsibility_data_plane_active_assignment_count": 0,
+        "responsibility_data_plane_proof_count": 2,
+        "responsibility_data_plane_closed_proof_count": 2,
+        "responsibility_data_plane_conflict_count": 0,
+        "responsibility_data_plane_gap_count": 0,
+        "responsibility_data_plane_projected_claim_count": 0,
+        "responsibility_data_plane_overridden_claim_count": 0
+      },
+      "source_observability": {
+        "channel": "source_side_current_instruction",
+        "current_assignment_event_count": 0,
+        "source_side_current_instruction_count": 2,
+        "inline_responsibility_row_count": 0,
+        "current_document_form_candidate_count": 0,
+        "authority_cover_count": 0,
+        "current_assignment_channel_ready": true,
+        "scoring_denominator_adjusted": false,
+        "decision_boundary": "仅用于诊断输入可观测性；不读取Gold、不改变准确率分母"
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 6,
+        "work_item_count": 1,
+        "routing_case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a45f726cb-d4e3-4d00-a096-e74285984923a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "prediction_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    }
+  ],
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-02.31:a1415a4256f8a820",
+    "eligible": false,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": false,
+      "validation": true
+    },
+    "failures": [
+      "test_failed"
+    ],
+    "validation_digest": "c3800e88a6b58600c2b1de512d45d0cc7d4cdd4895b103a3408f0b3cbb87a2a8",
+    "test_digest": "e4e48019b96a58cb6bb83e71b92ef3531da4d99167c4cd3e3f9c664e3963fabc",
+    "simulation_digest": "",
+    "report_digest": "46e88253237a574348a861c0b5b7254deac31de76ac413a37afd7d8f5777d005"
+  },
+  "release": null
+}

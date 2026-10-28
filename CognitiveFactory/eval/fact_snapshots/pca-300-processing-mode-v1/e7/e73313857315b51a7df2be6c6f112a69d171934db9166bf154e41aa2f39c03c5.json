@@ -1,0 +1,643 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b49497c82258c969a376e33ee9e6cbbeff3b309ac738df12a9621051a7159576",
+    "extraction_context_fingerprint": "8c6b28d7f599be5a8f1457fccd23735caf65d8b9a430158fe28142c9c98bb7d4",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "e73313857315b51a7df2be6c6f112a69d171934db9166bf154e41aa2f39c03c5"
+  },
+  "packet_digest": "ff4d38a338f0547daa0a0be10107ace56291fa48fd62b0caffd1079fd188183d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a518bfe9c-0913-4d1c-a5a7-4bd395b633e1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "（一）原则同意福田区2026年度第四批次城市建设用地、南山区2026年度第五批次城市建设用地、宝安区2025年度第二十二批次城市建设用地、宝安区2026年度第五批次城市建设用地、光明区2026年度第十批次城市建设用地等5个批次城市建设用地及坪兰北路新建工程、东部过境通道连接过沥路匝道工程等2个单独选址项目用地。请市规划和自然资源局会同市财政局按规定及时缴纳涉及的新增建设用地土地有偿使用费。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "缴纳",
+            "concept_id": "action:E15"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新增建设用地土地有偿使用费",
+            "type": "资金",
+            "concept_id": "object:fund"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "按规定及时缴纳涉及的新增建设用地土地有偿使用费",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:325-521",
+                "quote": "（一）原则同意福田区2026年度第四批次城市建设用地、南山区2026年度第五批次城市建设用地、宝安区2025年度第二十二批次城市建设用地、宝安区2026年度第五批次城市建设用地、光明区2026年度第十批次城市建设用地等5个批次城市建设用地及坪兰北路新建工程、东部过境通道连接过沥路匝道工程等2个单独选址项目用地。请市规划和自然资源局会同市财政局按规定及时缴纳涉及的新增建设用地土地有偿使用费。",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:325-521",
+                "quote": "（一）原则同意福田区2026年度第四批次城市建设用地、南山区2026年度第五批次城市建设用地、宝安区2025年度第二十二批次城市建设用地、宝安区2026年度第五批次城市建设用地、光明区2026年度第十批次城市建设用地等5个批次城市建设用地及坪兰北路新建工程、东部过境通道连接过沥路匝道工程等2个单独选址项目用地。请市规划和自然资源局会同市财政局按规定及时缴纳涉及的新增建设用地土地有偿使用费。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [
+            "按规定"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [
+            "新增建设用地土地有偿使用费"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:325-521",
+            "quote": "（一）原则同意福田区2026年度第四批次城市建设用地、南山区2026年度第五批次城市建设用地、宝安区2025年度第二十二批次城市建设用地、宝安区2026年度第五批次城市建设用地、光明区2026年度第十批次城市建设用地等5个批次城市建设用地及坪兰北路新建工程、东部过境通道连接过沥路匝道工程等2个单独选址项目用地。请市规划和自然资源局会同市财政局按规定及时缴纳涉及的新增建设用地土地有偿使用费。",
+            "source_ref": "seg-007"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（二）福田区2026年度第四批次城市建设用地涉及福田公安分局香蜜湖训练基地项目，请福田区政府会同市公安局进一步完善该项目实施依据，确保立项依据充分、财政资金规范使用。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "完善",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目实施依据",
+            "type": "数据材料",
+            "concept_id": "object:data"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "完善",
+            "target": "项目实施依据",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "确保立项依据充分、财政资金规范使用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "立项审批"
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-606",
+                "quote": "（二）福田区2026年度第四批次城市建设用地涉及福田公安分局香蜜湖训练基地项目，请福田区政府会同市公安局进一步完善该项目实施依据，确保立项依据充分、财政资金规范使用。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-606",
+                "quote": "（二）福田区2026年度第四批次城市建设用地涉及福田公安分局香蜜湖训练基地项目，请福田区政府会同市公安局进一步完善该项目实施依据，确保立项依据充分、财政资金规范使用。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "财政资金"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:523-606",
+            "quote": "（二）福田区2026年度第四批次城市建设用地涉及福田公安分局香蜜湖训练基地项目，请福田区政府会同市公安局进一步完善该项目实施依据，确保立项依据充分、财政资金规范使用。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（一）原则同意南山区T204-0153宗地挂牌出让方案，市规划和自然资源局会同南山区政府按程序做好挂牌出让后续工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "做好",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "挂牌出让后续工作",
+            "type": "其他",
+            "concept_id": "object:other"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "按程序做好挂牌出让后续工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:634-692",
+                "quote": "（一）原则同意南山区T204-0153宗地挂牌出让方案，市规划和自然资源局会同南山区政府按程序做好挂牌出让后续工作。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "南山区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:634-692",
+                "quote": "（一）原则同意南山区T204-0153宗地挂牌出让方案，市规划和自然资源局会同南山区政府按程序做好挂牌出让后续工作。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "南山区"
+        ],
+        "constraints": {
+          "procedure": [
+            "按程序"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:634-692",
+            "quote": "（一）原则同意南山区T204-0153宗地挂牌出让方案，市规划和自然资源局会同南山区政府按程序做好挂牌出让后续工作。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "（二）请市规划和自然资源局加强规划统筹，科学划定项目红线范围，对形状不规则、边界不规整‌的地块要实施规划优化，努力实现供应土地边界工整、布局合理、高效利用。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "科学划定",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "实施",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "规划统筹",
+            "type": "其他",
+            "concept_id": "object:other"
+          },
+          {
+            "text": "项目红线范围",
+            "type": "其他",
+            "concept_id": "object:other"
+          },
+          {
+            "text": "规划优化",
+            "type": "其他",
+            "concept_id": "object:other"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "优化",
+            "target": "地块",
+            "change_type": "改造",
+            "change_dimensions": [
+              "质量"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "努力实现供应土地边界工整、布局合理、高效利用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:694-772",
+                "quote": "（二）请市规划和自然资源局加强规划统筹，科学划定项目红线范围，对形状不规则、边界不规整‌的地块要实施规划优化，努力实现供应土地边界工整、布局合理、高效利用。",
+                "source_ref": "seg-011"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:694-772",
+            "quote": "（二）请市规划和自然资源局加强规划统筹，科学划定项目红线范围，对形状不规则、边界不规整‌的地块要实施规划优化，努力实现供应土地边界工整、布局合理、高效利用。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "（三）请市规划和自然资源局会同市应急管理局、市消防救援局等单位按“统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点”原则，结合我市实际和《深圳市消防设施空间利用规划（2020—2035年）》实施效果评估，进一步优化消防设施空间布局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "优化",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "消防设施空间布局",
+            "type": "公共设施",
+            "concept_id": "object:facility"
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消防设施空间利用规划",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [
+          {
+            "text": "优化",
+            "target": "消防设施空间布局",
+            "change_type": "改造",
+            "change_dimensions": [
+              "布局"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "进一步优化消防设施空间布局",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:774-895",
+                "quote": "（三）请市规划和自然资源局会同市应急管理局、市消防救援局等单位按“统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点”原则，结合我市实际和《深圳市消防设施空间利用规划（2020—2035年）》实施效果评估，进一步优化消防设施空间布局。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "市应急管理局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:774-895",
+                "quote": "（三）请市规划和自然资源局会同市应急管理局、市消防救援局等单位按“统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点”原则，结合我市实际和《深圳市消防设施空间利用规划（2020—2035年）》实施效果评估，进一步优化消防设施空间布局。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "市消防救援局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:774-895",
+                "quote": "（三）请市规划和自然资源局会同市应急管理局、市消防救援局等单位按“统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点”原则，结合我市实际和《深圳市消防设施空间利用规划（2020—2035年）》实施效果评估，进一步优化消防设施空间布局。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [
+            "按'统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点'原则"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:774-895",
+            "quote": "（三）请市规划和自然资源局会同市应急管理局、市消防救援局等单位按“统一规划、合理布局、因地制宜、节约集约、覆盖全面、突出重点”原则，结合我市实际和《深圳市消防设施空间利用规划（2020—2035年）》实施效果评估，进一步优化消防设施空间布局。",
+            "source_ref": "seg-012"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "（四）请市住房建设局牵头开展系统研究，结合《住宅项目规范》、绿色建筑、海绵城市等要求，及市民群众在房屋设计、材料、建造、运维、医疗等方面的实际需求，探索建立我市“好房子”“好小区”的评价体系、设计要点等，成果及时报告市政府。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "探索建立",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "系统研究",
+            "type": "其他",
+            "concept_id": "object:other"
+          },
+          {
+            "text": "评价体系",
+            "type": "政策文件",
+            "concept_id": "object:policy"
+          },
+          {
+            "text": "设计要点",
+            "type": "政策文件",
+            "concept_id": "object:policy"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "建立",
+            "target": "评价体系、设计要点",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "成果及时报告市政府",
+        "deliverables": [
+          {
+            "text": "报告",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市住房建设局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:897-1009",
+                "quote": "（四）请市住房建设局牵头开展系统研究，结合《住宅项目规范》、绿色建筑、海绵城市等要求，及市民群众在房屋设计、材料、建造、运维、医疗等方面的实际需求，探索建立我市“好房子”“好小区”的评价体系、设计要点等，成果及时报告市政府。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:897-1009",
+            "quote": "（四）请市住房建设局牵头开展系统研究，结合《住宅项目规范》、绿色建筑、海绵城市等要求，及市民群众在房屋设计、材料、建造、运维、医疗等方面的实际需求，探索建立我市“好房子”“好小区”的评价体系、设计要点等，成果及时报告市政府。",
+            "source_ref": "seg-013"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-29",
+        "quote": "## 文件：市政府建设项目用地会审会议纪要.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:37-73",
+        "quote": "深圳市人民政府办公厅                 2026年5月2日",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:75-90",
+        "quote": "市政府建设项目用地会审会议纪要",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:92-169",
+        "quote": "2026年4月30日上午，代金涛副市长主持召开市政府建设项目用地会审会议，套开市城市空间整备项目指挥部会议，审议批次建设用地及土地供应方案事宜。纪要如下：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:171-309",
+        "quote": "会议审议了《市规划和自然资源局关于提请审议5个批次城市建设用地和2个单独选址项目用地的请示》（深规划资源〔2026〕291号）、《市规划和自然资源局关于提请审议1宗居住用地挂牌出让方案的请示》（深规划资源〔2026〕275号），听取了各参会单位的意见和建议。经研究，会议议定：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:311-323",
+        "quote": "一、关于建设项目用地事宜",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:608-632",
+        "quote": "二、关于南山区T204-0153宗地挂牌出让方案",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:1011-1228",
+        "quote": "参加会议人员：市发展改革委郑铁军，市教育局钟义应，市工业和信息化局谭岱，市公安局吕周海，市司法局王峻，市财政局傅卓荣，市规划和自然资源局朱伟华、邓子兵、谭力骏，市生态环境局周岸标，市住房建设局王德响，市交通运输局谭权，市水务局陈春浩，市文广旅体局熊德昌，市应急管理局王常效，市城管和综合执法局冯增军，市信访局张辉，市气象局罗华明，市消防救援局王新，福田区政府冯瑞，南山区政府蔡淡宏，宝安区政府何涛，龙岗区政府丁正红，光明区政府姚高科。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:1230-1260",
+        "quote": "分送：市长、副市长、市政府党组成员，市政府秘书长、副秘书长；",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:1262-1289",
+        "quote": "市发展改革委、教育局、工业和信息化局、公安局、司法局、",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:1291-1318",
+        "quote": "财政局、规划和自然资源局、生态环境局、住房建设局、交通",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1320-1347",
+        "quote": "运输局、水务局、文广旅体局、应急管理局、城管和综合执法",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1349-1377",
+        "quote": "局、信访局、气象局、消防救援局，福田、南山、宝安、龙岗、",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1379-1385",
+        "quote": "光明区政府。",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1387-1428",
+        "quote": "深圳市人民政府办公厅                    2026年5月6日印发",
+        "source_ref": "seg-021"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "review_decision",
+    "processing_mode_hints": {
+      "processing_mode": "review_decision",
+      "processing_mode_label": "审核论证（审批或提交决策）",
+      "extraction_scope": "抽取本级当前审核、论证、审批或提交决策义务，区分申请方事项与本级应形成的审查结论。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "提请审议"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:review_decision"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

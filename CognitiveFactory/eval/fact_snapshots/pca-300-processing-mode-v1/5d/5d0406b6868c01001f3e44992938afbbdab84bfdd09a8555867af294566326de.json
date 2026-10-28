@@ -1,0 +1,393 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "c08f7fdc299364e9efde7be970f7266d514c1c4286b2e102204b4efe348c0fda",
+    "extraction_context_fingerprint": "8733fcc7ab405f16e42ac67f4f9de4ed59b6e9fdb3852a1310271c71de43e51d",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "5d0406b6868c01001f3e44992938afbbdab84bfdd09a8555867af294566326de"
+  },
+  "packet_digest": "f00d92adce017ecfd39640ad1cdb333506891b13a2d75f5a30344a78bce3e4d3",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "ac9033a44-266f-44b1-b202-39ca8fd9dda8a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "办法（征求意见稿）》，现征求你们意见。请认真研究并提出修\n改意见建议，于 2026 年 5 月 18 日前将意见反馈我局。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "提出修改意见建议",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《广东省自然公园管理办法（征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "提出修改意见建议",
+            "target": "《广东省自然公园管理办法（征求意见稿）》",
+            "change_type": "其他",
+            "change_dimensions": [
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "为规范我省自然公园保护、管理和利用，促进全省自然公园持续健康发展",
+        "deliverables": [
+          {
+            "text": "修改意见建议",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府；省发展改革委、省科技厅、省民族宗教委、省自然资源厅、省生态环境厅、省住房城乡建设厅、省交通运输厅、省水利厅、省农业农村厅、省文化和旅游厅、省能源局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:124-152",
+                "quote": "各地级以上市人民政府；省发展改革委、省科技厅、省民族宗教",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:153-181",
+                "quote": "委、省自然资源厅、省生态环境厅、省住房城乡建设厅、省交通",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:182-211",
+                "quote": "运输厅、省水利厅、省农业农村厅、省文化和旅游厅、省能源局：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          {
+            "text": "各地级以上市",
+            "concept_id": null
+          }
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:386-414",
+            "quote": "办法（征求意见稿）》，现征求你们意见。请认真研究并提出修",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:415-447",
+            "quote": "改意见建议，于 2026 年 5 月 18 日前将意见反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-60",
+        "quote": "## 文件：广东省林业局关于征求《广东省自然公园管理办法》（征求意见稿）意见的函（以此件为准更正联系电话）.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:212-239",
+        "quote": "为规范我省自然公园保护、管理和利用，促进全省自然公园",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:240-268",
+        "quote": "持续健康发展，根据中共中央办公厅、国务院办公厅《关于建立",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:269-298",
+        "quote": "以国家公园为主体的自然保护地体系的指导意见》和省委办公厅、",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:299-327",
+        "quote": "省政府办公厅《关于建立以国家公园为主体的自然保护地体系的",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:328-356",
+        "quote": "实施意见》，以及国家林草局印发的《国家级自然公园管理办法",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:357-385",
+        "quote": "（试行）》，结合我省实际，我局起草了《广东省自然公园管理",
+        "source_ref": "seg-014"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:386-414",
+            "quote": "办法（征求意见稿）》，现征求你们意见。请认真研究并提出修",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:415-447",
+            "quote": "改意见建议，于 2026 年 5 月 18 日前将意见反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "提出修改意见建议",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "《广东省自然公园管理办法（征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "提出修改意见建议",
+          "target": "《广东省自然公园管理办法（征求意见稿）》",
+          "change_type": "其他",
+          "change_dimensions": [
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {
+          "text": "修改意见建议",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "为规范我省自然公园保护、管理和利用，促进全省自然公园持续健康发展",
+          "concept_id": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          {
+            "text": "各地级以上市",
+            "concept_id": null
+          }
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:386-414",
+            "quote": "办法（征求意见稿）》，现征求你们意见。请认真研究并提出修",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:415-447",
+            "quote": "改意见建议，于 2026 年 5 月 18 日前将意见反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府；省发展改革委、省科技厅、省民族宗教委、省自然资源厅、省生态环境厅、省住房城乡建设厅、省交通运输厅、省水利厅、省农业农村厅、省文化和旅游厅、省能源局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:124-152",
+                "quote": "各地级以上市人民政府；省发展改革委、省科技厅、省民族宗教",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:153-181",
+                "quote": "委、省自然资源厅、省生态环境厅、省住房城乡建设厅、省交通",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:182-211",
+                "quote": "运输厅、省水利厅、省农业农村厅、省文化和旅游厅、省能源局：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为规范我省自然公园保护、管理和利用，促进全省自然公园持续健康发展"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

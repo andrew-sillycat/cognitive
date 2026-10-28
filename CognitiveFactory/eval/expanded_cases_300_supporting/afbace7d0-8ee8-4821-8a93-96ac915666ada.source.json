@@ -1,0 +1,77 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "afbace7d0-8ee8-4821-8a93-96ac915666ada",
+  "source_fingerprint": "cac83e2ce81ed85e4d47ad8a10d727a4f1bc19560167fce1194d169b050aae26",
+  "package_fingerprint": "282a850b57d4755954187de1fe17e01d85097d500e36d9542527bf4c4de99ddd",
+  "document": {
+    "title": "市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等野生动物保护工作的通知",
+    "sender": "",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a63959ceda3966a4d6840cfefc589d355c8f855830415b703a0f1bbaf19bfeca",
+      "path": "验证数据集-300-md/afbace7d0-8ee8-4821-8a93-96ac915666ada_市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等/市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等野生动物保护工作的通知.ofd.md",
+      "name": "市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等野生动物保护工作的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5304,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等野生动物保护工作的通知.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局文件\n深规划资源〔2026〕324号\n市打击野生动植物非法贸易部门间联席会议\n关于贯彻落实市政府禁猎通告进一步加强\n鸟类等野生动物保护工作的通知\n各相关单位：\n为深入践行习近平生态文明思想，认真落实习近平总书记关\n于鸟类等野生动物保护的重要指示批示精神，坚决落实国家林草\n局、省林业局有关工作部署，近日市政府印发《关于禁止猎捕陆\n生野生动物的通告》（深府规〔2026〕3号，以下简称《禁猎通\n告》)，现就贯彻落实《禁猎通告》，进一步加强我市鸟类等野生\n动物保护工作事宜通知如下：\n一、提高政治站位，强化责任落实\n鸟类等野生动物资源是自然生态系统的重要组成部分，更是\n\n## 第 2 页\n\n城市生态文明建设的重要标志。深圳作为“东亚-澳大利西亚候\n鸟迁徙通道”的重要中途停歇地和补给地，每年大量候鸟在此停\n歇、觅食、休整，承担着保护候鸟迁徙通道和候鸟迁飞安全的重\n要责任。近年来，习近平总书记多次对鸟类等野生动物保护作了\n重要批示指示，各单位要切实提高政治站位，深化思想认识，深\n刻认识鸟类保护对于维护生态平衡、保障候鸟迁徙安全、提升城\n市生态品质、践行生态文明建设的重要意义，摒弃“临时应付”\n思想，认真履职尽责，层层压实责任，积极采取针对性举措抓实\n抓好鸟类等野生动物保护工作。各单位要将鸟类保护工作层层传\n递至街道、社区及公园绿地管理等基层单位，打通候鸟保护监管\n“最后一公里”，坚决杜绝因履职不到位引发候鸟伤害、栖息地\n破坏等相关问题。\n二、聚焦重点领域，全面排查整治\n各单位要结合我市鸟类等野生动物及其栖息地保护工作重\n点，聚焦鸟类等野生动物生存关键环节，全面开展排查整治，及\n时消除各类安全隐患和违法违规行为。\n（一）强化栖息地保护与监管\n要重点排查辖区内森林、湿地、滩涂、河流、湖泊等鸟类主\n要栖息地，严厉整治非法占用、围垦、填埋栖息地，非法采伐、\n破坏植被，以及污水排放、固体废弃物倾倒等污染栖息地的行为。\n对排查发现的问题，建立台账、立行立改，限期完成整改并组织\n复核，确保栖息地生态环境稳定，为鸟类等野生动物提供安全生\n存空间。\n（二）严厉打击非法猎捕交易行为\n—2—\n\n## 第 3 页\n\n市、区两级要充分发挥“打击野生动植物非法贸易部门间联\n席会议”作用，联合林业、公安、市场监管、城管等部门，开展\n日常巡查和专项行动，严厉打击非法猎捕、杀害、食用、交易鸟\n类等野生动物及其制品的行为，重点排查非法设置网具、兽夹、\n毒饵等猎捕工具，以及花鸟市场、餐饮场所、网络平台等非法交\n易渠道。对发现的违法违规行为，依法从严查处，形成有力震慑，\n坚决遏制非法伤害鸟类等野生动物的行为，维护生物多样性。\n（三）突出重点区域强化巡查整治\n各单位要组织加强巡查频次，实行常态化值守，建立重点时\n段、重点区域24小时巡查制度，及时发现和处置各类破坏鸟类\n资源情况，确保问题早发现、早处置、早整改。要着重排查栖息\n地周边非法施工、违规投喂等人为干扰鸟类栖息、繁殖的行为，\n及时劝阻整改；并采取对候鸟迁徙通道、集中栖息区域设置警示\n标识等方式，切实减少人为干扰，保障候鸟安全迁徙和鸟类正常\n生息繁衍。\n三、强化协同联动，提升保护效能\n各单位、各部门要加强协同配合，建立信息共享、执法处置\n工作机制，形成保护合力。要充分发挥我市、区两级“打击野生\n动植物非法贸易部门间联席会议制度”作用，打击非法饲养、猎\n捕鸟类等野生动物违法行为，规范市场经营秩序，查处非法交易\n行为，确保各项工作无缝衔接，并将相关工作开展情况报送至市\n“打击野生动植物非法贸易部门间联席会议”办公室，紧急情况\n随时报送。\n四、加强宣传引导，营造良好氛围\n—3—\n\n## 第 4 页\n\n4月21日，市政府发布了新修订的《禁猎通告》，在保护范\n围、管控强度、适用边界、执法刚性上全面升级，精准回应候鸟\n迁飞、栖息地碎片化、新型非法猎捕工具和方法等核心挑战，为\n高密度城市陆生野生动物保护提供了深圳范式。各有关单位要积\n极通过广播电视、微信公众号、宣传栏、入户宣讲等多种形式，\n广泛宣传《禁猎通告》以及鸟类等野生动物保护相关法律法规，\n普及保护知识，引导群众自觉抵制非法猎捕、交易鸟类等野生动\n物的行为，主动参与保护工作，形成“人人参与保护、共同守护\n生态”的良好氛围。\n此通知。\n市打击野生动植物非法贸易部门间联席会议\n市规划和自然资源局（代章）\n2026年5月18日\n深圳市规划和自然资源局办公室2026年5月19日印发\n—4—",
+    "primary_text_sha256": "d73cc9b7dda1f8a96874d993c05d901f718754e1f7e2825ff3f0c3c815cf8516",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 0,
+      "section_count": 0,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": []
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市打击野生动植物非法贸易部门间联席会议关于贯彻落实市政府禁猎通告进一步加强鸟类等野生动物保护工作的通知.ofd.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

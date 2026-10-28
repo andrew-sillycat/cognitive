@@ -1,0 +1,5 @@
+interface:
+  display_name: "文档角色投影"
+  short_description: "把已确认的 WorkItem 角色投影为文档级展示结果"
+  default_prompt: "Use $project-document-routing-roles to project confirmed WorkItem roles to the document."
+  deterministic: true

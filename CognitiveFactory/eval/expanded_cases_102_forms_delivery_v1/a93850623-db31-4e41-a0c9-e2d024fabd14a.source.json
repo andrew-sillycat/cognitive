@@ -1,0 +1,886 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+  "source_fingerprint": "39ab78e598e048d9cce249e10355e010440590cccb8e86464da0db319664af57",
+  "package_fingerprint": "4bac61894f7fb00fbfdcc5c5b8b6cf3a8498421627844e56854ce55455f8cebc",
+  "document": {
+    "title": "7.8【加急】市规划和自然资源局关于征求福田区1宗居住用地项目意见的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7d6225f342d047e3fcb52133e8c4197bcaf06776116c91e47d1b905b403076e1",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 127940,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "14ce284b055d64afdf7960b7765bb906e4d69351ba3d407bb3e25025d607f510",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/市规划和自然资源局关于征求福田区1宗居住用地项目意见的函.ofd",
+      "name": "市规划和自然资源局关于征求福田区1宗居住用地项目意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 106129,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "103b8d6bd0728027ee30f439eb41fd28529eb2b0a7d8b18afb28222fb1373271",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件1：B401-0151宗地坐标.DWG",
+      "name": "附件1：B401-0151宗地坐标.DWG",
+      "format": "dwg",
+      "size_bytes": 28582,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "82bd17b70686c8c3724714f2e0a0f8a502f0f881a95bc83091ceae959dd995f0",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件2：地块位置示意图.pdf",
+      "name": "附件2：地块位置示意图.pdf",
+      "format": "pdf",
+      "size_bytes": 243355,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "118c0e67a787449c6bd350257f033822c1452e06c1cc37f5f7fbc0c0d778c498",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件3：挂牌出让方案一览表.docx",
+      "name": "附件3：挂牌出让方案一览表.docx",
+      "format": "docx",
+      "size_bytes": 31079,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx",
+      "name": "附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx",
+      "format": "docx",
+      "size_bytes": 35292,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "1b1bcb6b0eb2f83b3f719a2417151e5d9d477dcdceb410f0fc4e6b568548abac",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件5：地块技术控制指标和管控要求表.doc",
+      "name": "附件5：地块技术控制指标和管控要求表.doc",
+      "format": "doc",
+      "size_bytes": 17920,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "e87a9e4eaecdc3479bd2ef9cee5714c9084fe62d9fea52c2fc727f5b0a0ed560",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件6：三维宗地图.pdf",
+      "name": "附件6：三维宗地图.pdf",
+      "format": "pdf",
+      "size_bytes": 4976020,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "8f019b3dde510832fee2bfa955b9bf61d765392026972f6d7f0b95704d41e685",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 52012,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "31d793480c9493f422f4ffeb0069f86a1844f35af78b0291a33e932af822737e",
+      "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5376,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深规划资源函〔2026〕2089号市规划和自然资源局关于征求福田区1宗居住用地项目意见的函各相关单位：按照市政府有关工作部署，为加快推进我市居住用地供应工作，拟选取福田区B401-0151宗地作为近期招拍挂出让居住用地。现就有关事宜征求你部门意见，具体如下：一、基本情况福田区B401-0151宗地位于福田区香蜜湖街道安托山四路与侨香三道交叉处西北侧。用地最大投影面积5844.41平方米，土地用途拟调整为二类居住用地，住宅用地容积率≤3.1，住宅建筑高度不超过80米，总建筑面积26002平方米（具体以规划设计要点为准）。地块用地范围、位置示意图等详见附件1、2、3。二、意见征询（一）请各部门依职能核查该地块有关情况，并提出明确处理意见。此外，按照市政府工作要求，请市住房建设局一并结合完整居住社区建设事宜就本地块出让方案提出意见。（二）按照市政府关于“用地清单制”的工作要求，该地块深圳市规划和自然资源局\n\n## 第 2 页\n\n—2—需联合制定《土地资源和技术控制指标清单》。请各部门按照《深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）》（附件4）中的职责分工及管理内容，结合核查意见，提出具体管控要求，填录《地块技术控制指标和管控要求表》（附件5）。相关意见及《地块技术控制指标和管控要求表》请于2026年7月10日前书面反馈我局，逾期未反馈视为无意见。此函。附件：1.地块用地范围2.地块基本情况图示3.出让方案一览表4.深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）5.地块技术控制指标和管控要求表6.三维宗地图市规划和自然资源局2026年7月6日（联系人：白瑞，联系电话：83949385、18682006256）公开方式：不予公开",
+    "primary_text_sha256": "ee8c30cbad5a094632dca97a6b84797348869e5b4a809f53640c6701c9e0babf",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/市规划和自然资源局关于征求福田区1宗居住用地项目意见的函.ofd",
+      "text_source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/市规划和自然资源局关于征求福田区1宗居住用地项目意见的函.ofd",
+      "text_source_sha256": "14ce284b055d64afdf7960b7765bb906e4d69351ba3d407bb3e25025d607f510",
+      "primary_text_chars": 755,
+      "selected_text_chars": 755
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:8f019b3dde510832fee2bfa955b9bf61d765392026972f6d7f0b95704d41e685",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请市住房建设局一并结合完整居住社区建设事宜就本地块出让方案提出意见。",
+        "start": 344,
+        "end": 378,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-02"
+        ],
+        "action_candidates": [
+          "E02",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各部门按照《深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）》（附件4）中的职责分工及管理内容，结合核查意见，提出具体管控要求，填录《地块技术控制指标和管控要求表》（附件5）。",
+        "start": 452,
+        "end": 550,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "请于2026年7月10日前书面反馈我局，逾期未反馈视为无意见。",
+        "start": 571,
+        "end": 602,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年7月10日前",
+        "deadline_texts": [
+          "于2026年7月10日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:475-578",
+        "source_quote": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；",
+        "task_content": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；",
+        "responsibility_actors": [
+          "市规划和自然资源局",
+          "区政府（含新区管委会，下同）作为"
+        ],
+        "action_terms": [
+          "组织实施",
+          "制定",
+          "实施",
+          "组织"
+        ],
+        "territory_terms": [
+          "各区"
+        ],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_coordination_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:578-611",
+        "source_quote": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。",
+        "task_content": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。",
+        "responsibility_actors": [
+          "区政府"
+        ],
+        "action_terms": [
+          "组织实施",
+          "实施",
+          "组织"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_responsibility_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2623-2739",
+        "source_quote": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。",
+        "task_content": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。",
+        "responsibility_actors": [
+          "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的、由“用地清单制”"
+        ],
+        "action_terms": [
+          "建设"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_coordination_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2763-2832",
+        "source_quote": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。",
+        "task_content": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。",
+        "responsibility_actors": [
+          "区政府"
+        ],
+        "action_terms": [
+          "制定",
+          "审批",
+          "组织",
+          "评估",
+          "调查"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_responsibility_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3022-3146",
+        "source_quote": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。",
+        "task_content": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。",
+        "responsibility_actors": [
+          "指标来源单位"
+        ],
+        "action_terms": [
+          "反馈",
+          "评估"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3375-3432",
+        "source_quote": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。",
+        "task_content": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。",
+        "responsibility_actors": [
+          "相关职能部门"
+        ],
+        "action_terms": [
+          "开展"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3620-3721",
+        "source_quote": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。",
+        "task_content": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。",
+        "responsibility_actors": [
+          "市规划和自然资源局应充分运用信息化技术手段、以“多规合一”平台为基础、开发“用地清单”功能模块、供市、区“用地清单制”"
+        ],
+        "action_terms": [
+          "反馈"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_coordination_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      },
+      {
+        "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3722-3804",
+        "source_quote": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。",
+        "task_content": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。",
+        "responsibility_actors": [
+          "相关职能部门"
+        ],
+        "action_terms": [
+          "核查"
+        ],
+        "territory_terms": [],
+        "evidence_kind": "normative_actor_duty",
+        "actor_assignment_semantics": "explicit_normative_duty",
+        "evidence_grade": "E1_EXPLICIT_DUTY",
+        "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "source_path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx"
+      }
+    ],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+        "path": "a93850623-db31-4e41-a0c9-e2d024fabd14a/原文/附件4：深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）.docx",
+        "purpose": "route_bearing_sections",
+        "parser": "route-bearing-text/docx+sections/1.0",
+        "source_format": ".docx",
+        "sections_discovered": 8,
+        "route_bearing_sections": [
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:475-578",
+            "source_quote": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；",
+            "task_content": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；",
+            "responsibility_actors": [
+              "市规划和自然资源局",
+              "区政府（含新区管委会，下同）作为"
+            ],
+            "action_terms": [
+              "组织实施",
+              "制定",
+              "实施",
+              "组织"
+            ],
+            "territory_terms": [
+              "各区"
+            ],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_coordination_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:578-611",
+            "source_quote": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。",
+            "task_content": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。",
+            "responsibility_actors": [
+              "区政府"
+            ],
+            "action_terms": [
+              "组织实施",
+              "实施",
+              "组织"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_responsibility_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2623-2739",
+            "source_quote": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。",
+            "task_content": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。",
+            "responsibility_actors": [
+              "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的、由“用地清单制”"
+            ],
+            "action_terms": [
+              "建设"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_coordination_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2763-2832",
+            "source_quote": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。",
+            "task_content": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。",
+            "responsibility_actors": [
+              "区政府"
+            ],
+            "action_terms": [
+              "制定",
+              "审批",
+              "组织",
+              "评估",
+              "调查"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_responsibility_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3022-3146",
+            "source_quote": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。",
+            "task_content": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。",
+            "responsibility_actors": [
+              "指标来源单位"
+            ],
+            "action_terms": [
+              "反馈",
+              "评估"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3375-3432",
+            "source_quote": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。",
+            "task_content": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。",
+            "responsibility_actors": [
+              "相关职能部门"
+            ],
+            "action_terms": [
+              "开展"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3620-3721",
+            "source_quote": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。",
+            "task_content": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。",
+            "responsibility_actors": [
+              "市规划和自然资源局应充分运用信息化技术手段、以“多规合一”平台为基础、开发“用地清单”功能模块、供市、区“用地清单制”"
+            ],
+            "action_terms": [
+              "反馈"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_coordination_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          },
+          {
+            "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3722-3804",
+            "source_quote": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。",
+            "task_content": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。",
+            "responsibility_actors": [
+              "相关职能部门"
+            ],
+            "action_terms": [
+              "核查"
+            ],
+            "territory_terms": [],
+            "evidence_kind": "normative_actor_duty",
+            "actor_assignment_semantics": "explicit_normative_duty",
+            "evidence_grade": "E1_EXPLICIT_DUTY"
+          }
+        ],
+        "selection_contract": {
+          "evidence_semantics": "仅表示原文明示的主体-动作关系，不直接决定主办或协办",
+          "candidate_set_policy": "open_evidence；不得冒充正式分工表闭集",
+          "full_text_policy": "原文全文不进入模型，仅注入结构化路由承载片段"
+        },
+        "allowed_for_model": true
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:344-378",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "请市住房建设局一并结合完整居住社区建设事宜就本地块出让方案提出意见。",
+          "actors": [
+            {
+              "source_actor": "市住房建设局",
+              "canonical_unit": "住建局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "related route-bearing attachment explicitly assigns collective district duties",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:694-703",
+          "source_quote": "—2—需联合制定《土地资源和技术控制指标清单》。请各部门按照《深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）》（附件4）中的职责分工及管理内容，结合核查意见，提出具体管控要求，填录《地块技术控制指标和管控要求表》（附件5）。相关意见及《地块技术控制指标和管控要求表》请于2026年7月10日前书面反馈我局，逾期未反馈视为无意见。此函。附件：1.地块用地范围2.地块基本情况图示3.出让方案一览表4.深圳市工程建设项目“土地资源和技术控制指标清单制度”实施细则（试行）5.地块技术控制指标和管控要求表",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市住房建设局"
+          ],
+          "relation_types": [
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "提出意见"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "此外，按照市政府工作要求，请市住房建设局一并结合完整居住社区建设事宜就本地块出让方案提出意见"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:331-377",
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:475-578",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "市规划和自然资源局",
+            "区政府（含新区管委会，下同）作为"
+          ],
+          "action_terms": [
+            "组织实施",
+            "制定",
+            "实施",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "actor_assignment_semantics": "explicit_coordination_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；",
+          "source_quote": "市规划和自然资源局、区政府（含新区管委会，下同）作为牵头单位负责“用地清单制”的组织实施，其中：市规划和自然资源局负责组织实施招拍挂居住用地的“土地资源和技术控制指标清单”，并监督各区的清单制定与核发情况；"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:578-611",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "区政府"
+          ],
+          "action_terms": [
+            "组织实施",
+            "实施",
+            "组织"
+          ],
+          "actor_assignment_semantics": "explicit_responsibility_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。",
+          "source_quote": "区政府负责组织实施其他招拍挂用地的“土地资源和技术控制指标清单”。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2623-2739",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的、由“用地清单制”"
+          ],
+          "action_terms": [
+            "建设"
+          ],
+          "actor_assignment_semantics": "explicit_coordination_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。",
+          "source_quote": "拟出让地块规划要求配套建设公共服务设施、市政设施等相关设施（幼儿园、中小学、居委会、警务室、公交站、消防、邮政等）的，由“用地清单制”牵头单位征询相关主管部门意见，各主管部门依职责提出公共服务设施、市政设施等相关设施的建设管控意见。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:2763-2832",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "区政府"
+          ],
+          "action_terms": [
+            "制定",
+            "审批",
+            "组织",
+            "评估",
+            "调查"
+          ],
+          "actor_assignment_semantics": "explicit_responsibility_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。",
+          "source_quote": "区政府负责审批的招拍挂出让用地，由区政府自行统筹组织市、区相关职能部门完成地块评估评价和现状调查工作，制定“土地资源和技术控制指标清单”。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3022-3146",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "指标来源单位"
+          ],
+          "action_terms": [
+            "反馈",
+            "评估"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。",
+          "source_quote": "指标来源单位应当在收到牵头单位发出的资料后10个工作日内（含第三方普查、评估、现场勘察时间）依职责提出技术控制指标和管控要求，确保所提出的指标和要求完整详实、科学合理、标准统一，并通过“多规合一”平台上传反馈给牵头单位，一经上传确认即视为正式意见。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3375-3432",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "相关职能部门"
+          ],
+          "action_terms": [
+            "开展"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。",
+          "source_quote": "相关职能部门应当严格按照清单要求开展项目后续报建、验收等工作，原则上不得变更“土地资源和技术控制指标清单”的内容。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3620-3721",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "市规划和自然资源局应充分运用信息化技术手段、以“多规合一”平台为基础、开发“用地清单”功能模块、供市、区“用地清单制”"
+          ],
+          "action_terms": [
+            "反馈"
+          ],
+          "actor_assignment_semantics": "explicit_coordination_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。",
+          "source_quote": "市规划和自然资源局应充分运用信息化技术手段，以“多规合一”平台为基础，开发“用地清单”功能模块，供市、区“用地清单制”牵头单位和指标来源单位用于“土地资源和技术控制指标清单”的启动、反馈、查询、修改等。"
+        },
+        {
+          "source_file_id": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a",
+          "source_locator": "51445f4673bc1a0312809a232ba9c597c7d2153b5672e982da9707802d78ba8a#chars:3722-3804",
+          "evidence_kind": "normative_actor_duty",
+          "responsibility_actors": [
+            "相关职能部门"
+          ],
+          "action_terms": [
+            "核查"
+          ],
+          "actor_assignment_semantics": "explicit_normative_duty",
+          "evidence_grade": "E1_EXPLICIT_DUTY",
+          "task_content": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。",
+          "source_quote": "相关职能部门应按要求在线汇交及更新需依托“多规合一”平台进行核查的空间管控数据，保证数据的及时性、准确性、真实性、合法性、安全性，并承担相应数据的咨询解释服务工作。"
+        }
+      ],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月10日前"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 8,
+    "attachment_evidence_packet_count": 1,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 1,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-f41863f5e1e04ea57c9f",
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f019b3dde510832fee2bfa955b9bf61d765392026972f6d7f0b95704d41e685",
+      "quote": "转办意见：接市规划和自然资源局《关于征求福田区1宗居住用地项目意见的函》，转请市规自局福田局牵头，会同区住建局、香蜜湖街道办研提意见，并填录《地块技术控制指标和管控要求表》（附件5）",
+      "locator": "chars:123-214",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b414a24c957976a3e4cd",
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f019b3dde510832fee2bfa955b9bf61d765392026972f6d7f0b95704d41e685",
+      "quote": "转办意见：接市规划和自然资源局《关于征求福田区1宗居住用地项目意见的函》，转请市规自局福田局牵头，会同区住建局、香蜜湖街道办研提意见，并填录《地块技术控制指标和管控要求表》（附件5）",
+      "locator": "chars:123-214",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2d0141dca7ed0f020af9",
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "role": "co",
+      "unit": "香蜜湖街道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8f019b3dde510832fee2bfa955b9bf61d765392026972f6d7f0b95704d41e685",
+      "quote": "转办意见：接市规划和自然资源局《关于征求福田区1宗居住用地项目意见的函》，转请市规自局福田局牵头，会同区住建局、香蜜湖街道办研提意见，并填录《地块技术控制指标和管控要求表》（附件5）",
+      "locator": "chars:123-214",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

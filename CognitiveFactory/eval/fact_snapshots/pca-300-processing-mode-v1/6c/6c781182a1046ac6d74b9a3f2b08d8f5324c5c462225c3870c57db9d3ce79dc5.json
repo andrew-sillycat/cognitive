@@ -1,0 +1,4569 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "322abc966a45f24a74e3046d005fa28f1edc26c6e58b57ff19cdedf4d44c75d1",
+    "extraction_context_fingerprint": "210794029a4722c8c926ef87704d4a676cbbdf000bd2bdd40464560ad30153d4",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "6c781182a1046ac6d74b9a3f2b08d8f5324c5c462225c3870c57db9d3ce79dc5"
+  },
+  "packet_digest": "cb9c682b977707eeaf655b17e0660ad94e75437a82c041f8453a5286809ab86b",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a4fa7cbf8-db57-4a18-9210-da56997fbf07a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+        "intent": [],
+        "actions": [
+          {
+            "text": "认真落实",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:108-227",
+                "quote": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:108-227",
+            "quote": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+            "source_ref": "seg-004"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "配合推广",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "发动参与",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“守住钱袋子·护好幸福家”防非宣传系列主题活动",
+            "type": "活动",
+            "concept_id": null
+          },
+          {
+            "text": "“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:252-362",
+                "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:252-362",
+            "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强条线指导和跨部门工作协同",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "深入开展",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "非法金融活动举报奖励宣传工作",
+            "type": "工作",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市专责小组成员单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强指导",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "银行、保险、证券等金融机构及地方金融组织",
+            "type": "机构",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "中央金融管理部门派出机构、地方金融工作部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "金融知识普及和防非宣传",
+            "type": "工作",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "中央金融管理部门派出机构、地方金融工作部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-8",
+          "AC-9",
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "部署和督促指导",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "做好",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "强化",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "管理服务对象和行业协会",
+            "type": "机构",
+            "concept_id": null
+          },
+          {
+            "text": "防范非法金融活动宣传教育工作",
+            "type": "工作",
+            "concept_id": null
+          },
+          {
+            "text": "行业自律管理",
+            "type": "管理",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市专责小组各成员单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协调发布",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防非宣传标语走马灯字幕",
+            "type": "宣传品",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协调发送",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防非宣传短信",
+            "type": "宣传品",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市通信管理局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-13",
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "创作",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "提供",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "有深圳特色的宣传素材",
+            "type": "材料",
+            "concept_id": null
+          },
+          {
+            "text": "喜闻乐见的宣传项目",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:706-892",
+                "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-15",
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推进",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "组织",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "市区街道社区多级联动宣传",
+            "type": "工作",
+            "concept_id": null
+          },
+          {
+            "text": "趣味问答、集章兑换等互动游戏",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:706-892",
+                "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "利用",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "继续办好",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "广播、学习强国等渠道",
+            "type": "渠道",
+            "concept_id": null
+          },
+          {
+            "text": "金融广播剧、金融大讲堂等宣传节目",
+            "type": "节目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:706-892",
+                "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-19",
+          "AC-20",
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "聚焦",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "开展",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "宣传",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域",
+            "type": "领域",
+            "concept_id": null
+          },
+          {
+            "text": "重点宣传",
+            "type": "工作",
+            "concept_id": null
+          },
+          {
+            "text": "非法金融活动的违法性、危害性及其表现形式",
+            "type": "信息",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:912-1200",
+                "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:912-1200",
+            "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-22",
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "发挥",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "巩固",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "主流媒体权威引领作用",
+            "type": "作用",
+            "concept_id": null
+          },
+          {
+            "text": "广播电视、报刊杂志、短信等传统宣传阵地",
+            "type": "阵地",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1219-1479",
+                "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-24",
+          "AC-25"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "拓展",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "官网、微信公众号、视频号、微博、短视频平台等新媒体阵地",
+            "type": "阵地",
+            "concept_id": null
+          },
+          {
+            "text": "防非短视频征集大赛成果运用",
+            "type": "工作",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1219-1479",
+                "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-26",
+          "AC-27"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "用好",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介",
+            "type": "媒介",
+            "concept_id": null
+          },
+          {
+            "text": "宣传触角下沉",
+            "type": "状态",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1219-1479",
+                "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      },
+      {
+        "work_item_id": "wi-016",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-016",
+        "action_claim_ids": [
+          "AC-28"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "宣传“五进”要求",
+            "type": "要求",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1219-1479",
+                "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-016"
+      },
+      {
+        "work_item_id": "wi-017",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-017",
+        "action_claim_ids": [
+          "AC-29",
+          "AC-30"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "融入",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防非宣传教育工作常态化、制度化、长效化",
+            "type": "状态",
+            "concept_id": null
+          },
+          {
+            "text": "本行业本地区日常监管、基层治理、行业管理全流程",
+            "type": "流程",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1495-1676",
+                "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-017"
+      },
+      {
+        "work_item_id": "wi-018",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-018",
+        "action_claim_ids": [
+          "AC-31",
+          "AC-32"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "深化",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "组建",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防非志愿宣传机制建设",
+            "type": "机制",
+            "concept_id": null
+          },
+          {
+            "text": "规范化、常态化的防非志愿宣传队伍",
+            "type": "队伍",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1495-1676",
+                "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-018"
+      },
+      {
+        "work_item_id": "wi-019",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-019",
+        "action_claim_ids": [
+          "AC-33"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "探索推动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“金融志愿者、老年志愿者、社区警务人员等+网格”工作",
+            "type": "工作",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1495-1676",
+                "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-019"
+      },
+      {
+        "work_item_id": "wi-020",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-020",
+        "action_claim_ids": [
+          "AC-34",
+          "AC-35",
+          "AC-36"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "obligation_text": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "把好",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "确保",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "宣传活动、宣传作品的质量关和意识形态关",
+            "type": "关口",
+            "concept_id": null
+          },
+          {
+            "text": "正面宣传引导",
+            "type": "工作",
+            "concept_id": null
+          },
+          {
+            "text": "宣传月活动依法、有序、有效开展",
+            "type": "状态",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1686-2000",
+                "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "responsibility_matter_id": "rm-020"
+      },
+      {
+        "work_item_id": "wi-021",
+        "source_matter_ref": "M-13",
+        "responsibility_chain_id": "rc-021",
+        "action_claim_ids": [
+          "AC-37"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "obligation_text": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "主动报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧",
+            "type": "信息",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1686-2000",
+                "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "responsibility_matter_id": "rm-021"
+      },
+      {
+        "work_item_id": "wi-022",
+        "source_matter_ref": "M-14",
+        "responsibility_chain_id": "rc-022",
+        "action_claim_ids": [
+          "AC-38",
+          "AC-39",
+          "AC-40",
+          "AC-41"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "obligation_text": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "总结",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "形成",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "填写",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "宣传月活动开展情况",
+            "type": "情况",
+            "concept_id": null
+          },
+          {
+            "text": "word版文字报告",
+            "type": "报告",
+            "concept_id": null
+          },
+          {
+            "text": "《2026年防范非法金融活动宣传月活动情况统计表》",
+            "type": "表格",
+            "concept_id": null
+          },
+          {
+            "text": "word版文字报告和《2026年防范非法金融活动宣传月活动情况统计表》",
+            "type": "材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1686-2000",
+                "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "responsibility_matter_id": "rm-022"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-39",
+        "quote": "## 文件：关于开展2026年防范非法金融活动宣传月活动的通知.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:41-66",
+        "quote": "关于开展2026年防范非法金融活动宣传月活动的通知",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:68-106",
+        "quote": "市防范和打击非法金融活动专责小组成员单位、各区（大鹏新区、深汕特别合作区）：",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:229-250",
+        "quote": "一、积极组织参与打非联办部署开展的宣传活动",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:364-383",
+        "quote": "二、立足行业部门职责组织开展宣传活动。",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:685-704",
+        "quote": "三、结合深圳本土特色创新宣传形式和内容",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:894-910",
+        "quote": "四、聚焦重点提高宣传教育的有效性",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:1202-1217",
+        "quote": "五、积极拓宽宣传阵地扩大覆盖面",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:1481-1493",
+        "quote": "六、建立防非宣传长效机制",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:1678-1684",
+        "quote": "七、工作要求",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:2002-2039",
+        "quote": "附件：1.关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:2041-2052",
+        "quote": "2.电子版防非宣传材料",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:2054-2079",
+        "quote": "3.2026年防范非法金融活动宣传月活动情况统计表",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:2081-2100",
+        "quote": "市防范和打击非法金融活动专责小组办公室",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:2102-2112",
+        "quote": "（市委金融办 代章）",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:2114-2124",
+        "quote": "2026年5月29日",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:2126-2162",
+        "quote": "(联系人：赖宇辉、谷明，电话：88121791、18714455520)",
+        "source_ref": "seg-025"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:108-227",
+            "quote": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "认真落实",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:252-362",
+            "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "配合推广",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "“守住钱袋子·护好幸福家”防非宣传系列主题活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:252-362",
+            "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "发动参与",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "加强条线指导和跨部门工作协同",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "非法金融活动举报奖励宣传工作",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "深入开展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "非法金融活动举报奖励宣传工作",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加强指导",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "银行、保险、证券等金融机构及地方金融组织",
+          "type": "机构",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "开展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "金融知识普及和防非宣传",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "部署和督促指导",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "管理服务对象和行业协会",
+          "type": "机构",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "做好",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "防范非法金融活动宣传教育工作",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "强化",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "行业自律管理",
+          "type": "管理",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "协调发布",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "防非宣传标语走马灯字幕",
+          "type": "宣传品",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "协调发送",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "防非宣传短信",
+          "type": "宣传品",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "创作",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "有深圳特色的宣传素材",
+          "type": "材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "提供",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "喜闻乐见的宣传项目",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "推进",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "市区街道社区多级联动宣传",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "组织",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "趣味问答、集章兑换等互动游戏",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "利用",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "广播、学习强国等渠道",
+          "type": "渠道",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "继续办好",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "金融广播剧、金融大讲堂等宣传节目",
+          "type": "节目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:912-1200",
+            "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "聚焦",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域",
+          "type": "领域",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-20",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:912-1200",
+            "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "开展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "重点宣传",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-21",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:912-1200",
+            "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "宣传",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "非法金融活动的违法性、危害性及其表现形式",
+          "type": "信息",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-22",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "发挥",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "主流媒体权威引领作用",
+          "type": "作用",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-23",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "巩固",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "广播电视、报刊杂志、短信等传统宣传阵地",
+          "type": "阵地",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-24",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "拓展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "官网、微信公众号、视频号、微博、短视频平台等新媒体阵地",
+          "type": "阵地",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-25",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "加强",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "防非短视频征集大赛成果运用",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-26",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "用好",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介",
+          "type": "媒介",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-27",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "推动",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "宣传触角下沉",
+          "type": "状态",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-28",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "落实",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "宣传“五进”要求",
+          "type": "要求",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-29",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "推动",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "防非宣传教育工作常态化、制度化、长效化",
+          "type": "状态",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-30",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "融入",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "本行业本地区日常监管、基层治理、行业管理全流程",
+          "type": "流程",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-31",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "深化",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "防非志愿宣传机制建设",
+          "type": "机制",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-32",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "组建",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "规范化、常态化的防非志愿宣传队伍",
+          "type": "队伍",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-33",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "探索推动",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "“金融志愿者、老年志愿者、社区警务人员等+网格”工作",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-34",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "把好",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "宣传活动、宣传作品的质量关和意识形态关",
+          "type": "关口",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-35",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "加强",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "正面宣传引导",
+          "type": "工作",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-36",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "确保",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "宣传月活动依法、有序、有效开展",
+          "type": "状态",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-37",
+        "matter_ref": "M-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "主动报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧",
+          "type": "信息",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-38",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "总结",
+          "concept_id": "action:E10"
+        },
+        "object": {
+          "text": "宣传月活动开展情况",
+          "type": "情况",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-39",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "形成",
+          "concept_id": "action:E10"
+        },
+        "object": {
+          "text": "word版文字报告",
+          "type": "报告",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-40",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "填写",
+          "concept_id": "action:E09"
+        },
+        "object": {
+          "text": "《2026年防范非法金融活动宣传月活动情况统计表》",
+          "type": "表格",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-41",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "word版文字报告和《2026年防范非法金融活动宣传月活动情况统计表》",
+          "type": "材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:108-227",
+            "quote": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:108-227",
+                "quote": "近日，我办收到省委金融办《关于印发广东省2026年防范非法金融活动宣传月活动工作方案的通知》，定于6月1日起组织开展为期1个月的“守住钱袋子·护好幸福家”防范非法金融活动宣传月活动。现将来文转去，请各区、各有关单位认真落实，具体要求如下：",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:252-362",
+            "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:252-362",
+                "quote": "配合推广中国金融传媒与人民网、中央广播电视总台云听、腾讯、抖音、新浪财经、支付宝联合举办的“守住钱袋子·护好幸福家”防非宣传系列主题活动，积极发动各方参与“马上防非之旅”——防范非法金融活动知识答题团队争霸赛第六季活动。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市专责小组成员单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "中央金融管理部门派出机构、地方金融工作部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市专责小组各成员单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:385-683",
+            "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市通信管理局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:385-683",
+                "quote": "市专责小组成员单位加强条线指导和跨部门工作协同，深入开展非法金融活动举报奖励宣传工作，群防群治，打好防非宣传组合拳。中央金融管理部门派出机构、地方金融工作部门要加强对银行、保险、证券等金融机构及地方金融组织的指导，充分运用金融机构网点、投资者教育服务基地、金融基础设施等资源，扎实开展金融知识普及和防非宣传。市专责小组各成员单位立足本行业、领域特点，积极部署和督促指导管理服务对象和行业协会做好防范非法金融活动宣传教育工作，强化行业自律管理，不组织、不协助、不参与非法金融活动。请市委宣传部协调市级电视频道发布防非宣传标语走马灯字幕，市通信管理局协调市内电信服务运营商向我市群众发送防非宣传短信。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:706-892",
+                "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:706-892",
+            "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:706-892",
+                "quote": "各区要因地制宜，结合深圳移民城市文化、创新文化、滨海文化及本地民俗特点、非物质文化遗产等，创作有深圳特色的宣传素材，为群众提供喜闻乐见的宣传项目，营造浓厚的防非氛围。纵深推进市区街道社区多级联动宣传，组织趣味问答、集章兑换等互动游戏，提升群众参与积极性。各区各单位可利用广播、学习强国等渠道持续拓宽宣传面，继续办好金融广播剧、金融大讲堂等宣传节目，形成“粉丝”再宣传效应。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:912-1200",
+            "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:912-1200",
+                "quote": "各区各部门要聚焦黄金白银领域、非法金融中介、涉非APP、虚拟货币等重点领域，解析打着民间投融资中介、云种植云养殖、健康、养老、公益慈善、文旅、市场零售、消费返利、售后返租、黄金托管、黄金白银定价销售、商品竞拍寄售、民间标会、稳定币、RWA（现实世界资产代币化）、量化交易、场外期权、影视投资、高新科技等旗号的非法金融活动套路话术，以及通过社交媒体软件、短视频平台和非上架APP开展非法金融活动的新模式手段等开展重点宣传，以法律政策解读、典型案例剖析、投资风险教育等方式，向社会公众宣传非法金融活动的违法性、危害性及其表现形式等，增强社会公众对非法金融活动的防范意识和识别能力。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:1219-1479",
+            "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1219-1479",
+                "quote": "要充分发挥主流媒体权威引领作用，巩固广播电视、报刊杂志、短信等传统宣传阵地，持续扩大覆盖面。要拓展官网、微信公众号、视频号、微博、短视频平台等新媒体阵地，加强防非短视频征集大赛成果运用，通过短视频、短剧等方式，有效解答群众关于防范非法金融活动的知识盲区和认识误区。要用好公交、地铁、地标建筑、商场大屏幕、社区网格宣传栏、村镇大喇叭等户外媒介，推动宣传触角下沉。要全面落实宣传“五进”要求，推动防非宣传进社区、进农村、进校园、进单位、进机构网点，有力打破“信息茧房”，帮助群众特别是“一老一少”等重点群体远离非法金融活动。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:1495-1676",
+            "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1495-1676",
+                "quote": "各区各部门要以本次宣传月活动为契机，推动防非宣传教育工作常态化、制度化、长效化，将防非宣传深度融入本行业本地区日常监管、基层治理、行业管理全流程。要深化防非志愿宣传机制建设，组建规范化、常态化的防非志愿宣传队伍，打通防非宣传“最后一公里”。积极探索推动“金融志愿者、老年志愿者、社区警务人员等+网格”工作，通过共同开展风险摸排、线索核查、宣传教育，实现群防群治。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:1686-2000",
+            "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+            "source_ref": "seg-018"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1686-2000",
+                "quote": "各区各部门要高度重视防范非法金融活动宣传月活动，按照“谁宣传谁负责”原则，把好宣传活动、宣传作品的质量关和意识形态关，加强正面宣传引导，确保宣传月活动依法、有序、有效开展。宣传月期间，各区各部门要主动报送防非打非良好做法、宣传活动开展情况、重要风险提示、典型案例警示、防非拒非经验技巧等，市委金融办将择优上报省打非办推荐至《中国银行保险报》、人民网、央广网、中国经济网等防非打非专栏刊发。同时，请各区各部门认真总结宣传月活动开展情况，（主要内容包括经验做法、存在的问题与不足、下一步工作措施建议等）形成word版文字报告，并填写《2026年防范非法金融活动宣传月活动情况统计表》（见附件3），于7月3日（周五）前反馈市委金融办。",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:e18fd3803cb39a23:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:8a42b31f37cfffcd:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-8",
+          "AC-9",
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:2"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:3"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:689694ad43104b2b:3"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-13",
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:735897cea9fd1748:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-15",
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:735897cea9fd1748:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:735897cea9fd1748:2"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-19",
+          "AC-20",
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:d9eabcae6c40f0e1:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-22",
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:93d533bc64913ea9:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-24",
+          "AC-25"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:93d533bc64913ea9:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-26",
+          "AC-27"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:93d533bc64913ea9:2"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-016",
+        "work_item_id": "wi-016",
+        "action_claim_ids": [
+          "AC-28"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:93d533bc64913ea9:3"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-017",
+        "work_item_id": "wi-017",
+        "action_claim_ids": [
+          "AC-29",
+          "AC-30"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1b0c3714cda16543:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-018",
+        "work_item_id": "wi-018",
+        "action_claim_ids": [
+          "AC-31",
+          "AC-32"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1b0c3714cda16543:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-019",
+        "work_item_id": "wi-019",
+        "action_claim_ids": [
+          "AC-33"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1b0c3714cda16543:2"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-020",
+        "work_item_id": "wi-020",
+        "action_claim_ids": [
+          "AC-34",
+          "AC-35",
+          "AC-36"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:55ef0354b38ac7e7:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-021",
+        "work_item_id": "wi-021",
+        "action_claim_ids": [
+          "AC-37"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "source_matter_ref": "M-13",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:55ef0354b38ac7e7:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-022",
+        "work_item_id": "wi-022",
+        "action_claim_ids": [
+          "AC-38",
+          "AC-39",
+          "AC-40",
+          "AC-41"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "source_matter_ref": "M-14",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:55ef0354b38ac7e7:2"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [
+      {
+        "actor_scope_id": "AS-8",
+        "matter_ref": "M-1",
+        "action_claim_ids": [
+          "AC-13",
+          "AC-14",
+          "AC-15",
+          "AC-16"
+        ],
+        "code": "possible_responsibility_matter_under_split",
+        "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "matter_ref": "M-2",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18"
+        ],
+        "code": "possible_responsibility_matter_under_split",
+        "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+      },
+      {
+        "actor_scope_id": "AS-12",
+        "matter_ref": "M-3",
+        "action_claim_ids": [
+          "AC-29",
+          "AC-30",
+          "AC-31",
+          "AC-32",
+          "AC-33"
+        ],
+        "code": "possible_responsibility_matter_under_split",
+        "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+      }
+    ],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 41,
+        "actor_scope_count": 13,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 22,
+        "work_item_count": 22,
+        "responsibility_matter_count": 22,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [
+      {
+        "status": "accepted_with_remaining_ambiguity",
+        "affected_claim_ids": [
+          "AC-13",
+          "AC-14",
+          "AC-15",
+          "AC-16",
+          "AC-17",
+          "AC-18",
+          "AC-29",
+          "AC-30",
+          "AC-31",
+          "AC-32",
+          "AC-33"
+        ],
+        "before": {
+          "AC-13": "M-8",
+          "AC-14": "M-8",
+          "AC-15": "M-8",
+          "AC-16": "M-8",
+          "AC-17": "M-8",
+          "AC-18": "M-8",
+          "AC-29": "M-11",
+          "AC-30": "M-11",
+          "AC-31": "M-11",
+          "AC-32": "M-11",
+          "AC-33": "M-11"
+        },
+        "after": {
+          "AC-13": "M-1",
+          "AC-14": "M-1",
+          "AC-15": "M-1",
+          "AC-16": "M-1",
+          "AC-17": "M-2",
+          "AC-18": "M-2",
+          "AC-29": "M-3",
+          "AC-30": "M-3",
+          "AC-31": "M-3",
+          "AC-32": "M-3",
+          "AC-33": "M-3"
+        },
+        "work_item_count": 22,
+        "remaining_ambiguities": [
+          {
+            "actor_scope_id": "AS-8",
+            "matter_ref": "M-1",
+            "action_claim_ids": [
+              "AC-13",
+              "AC-14",
+              "AC-15",
+              "AC-16"
+            ],
+            "code": "possible_responsibility_matter_under_split",
+            "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+          },
+          {
+            "actor_scope_id": "AS-9",
+            "matter_ref": "M-2",
+            "action_claim_ids": [
+              "AC-17",
+              "AC-18"
+            ],
+            "code": "possible_responsibility_matter_under_split",
+            "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+          },
+          {
+            "actor_scope_id": "AS-12",
+            "matter_ref": "M-3",
+            "action_claim_ids": [
+              "AC-29",
+              "AC-30",
+              "AC-31",
+              "AC-32",
+              "AC-33"
+            ],
+            "code": "possible_responsibility_matter_under_split",
+            "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+          }
+        ],
+        "decision_boundary": "模型只重分组既有ActionClaim，不修改事实、不接触单位知识、不产生角色"
+      }
+    ],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

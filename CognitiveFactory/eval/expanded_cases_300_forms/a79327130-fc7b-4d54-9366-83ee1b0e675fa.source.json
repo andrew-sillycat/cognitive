@@ -1,0 +1,191 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+  "source_fingerprint": "73a7bb0266753478d35ab227f008ff0e9b0e6e6cc7759315677c92b55cef667c",
+  "package_fingerprint": "0d65681fa7954a4ebc4b35caeb5ed211a1e8c5a66e836629e2a89449893a8377",
+  "document": {
+    "title": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知",
+    "sender": "深圳市生态环境局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "8251c5a0d381b9daa460695cfc9b70c809b1359e858191cd8a5b48234a57df1e",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md",
+      "name": "深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 3084,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4003d176445ec81ea44c6f78fe9cfa0fbbd60f4e432c8b7779df35522ac57b07",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1-1：关于印发《工业园区水污染问题排查整治工作指南（试行）》.pdf.md",
+      "name": "附件1-1：关于印发《工业园区水污染问题排查整治工作指南（试行）》.pdf.md",
+      "format": "pdf",
+      "size_bytes": 41,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "36f306b5a1a48f7fcb275d1c6b4d340717f972998b33e392428ed7dbda5de099",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+      "name": "附件1：广东省生态环境厅关于印发《广东省工业园区水污染问题排查整治工作方案》的通知(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 17607,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "6588688a14b94a42101b5ca92b8239662bc2e5161aded8e6efe5f66795cf921c",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件2：深圳市省级及以上工业园区清单.docx.md",
+      "name": "附件2：深圳市省级及以上工业园区清单.docx.md",
+      "format": "docx",
+      "size_bytes": 671,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "df7de2f992b96df1a6c1cb010763362d496ff9e0b44cd8b779ba8ef45fe2ca1e",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件3：各相关单位的负责人和联络人名单.docx.md",
+      "name": "附件3：各相关单位的负责人和联络人名单.docx.md",
+      "format": "docx",
+      "size_bytes": 285,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "f0b3d2af0a3a425075e86478098569c0ad4f97e7d6f1422486e2e92b4db891f0",
+      "path": "验证数据集-300-md/a79327130-fc7b-4d54-9366-83ee1b0e675fa_深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知/附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+      "name": "附件4：省级以上工业园区水污染问题排查整治联络信息表.wps.md",
+      "format": "wps",
+      "size_bytes": 1108,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2900,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市生态环境局关于加快推进工业园区水污染问题排查整治工作的通知.docx.md\n\n深圳市生态环境局关于加快推进工业园区\n\n水污染问题排查整治工作的通知\n\n各有关单位：\n\n根据《广东省生态环境厅关于印发〈广东省工业园区水污染问题排查整治工作方案〉的通知》（粤环函〔2026〕57号）（见附件1）有关要求，为加快推进我市工业园区水污染问题排查整治，防范工业园区水环境风险，现将有关事项通知如下：\n\n一、工作任务\n\n（一）组织园区自查。2026年7月底前，各区督促指导辖区内省级及以上工业园区（见附件2）的园区管理机构，严格按照省方案要求开展自查，收集园区基础资料，填报园区相关情况。自查材料由各区统一收集后报至市生态环境局。省级以下工业园区（集聚区）由各区结合实际参照施行，并纳入日常环境监管。\n\n（二）开展排查核实。2026年9月底前，市生态环境局统筹，各区组织相关单位对辖区内省级及以上工业园区上报的自查结果开展排查核实，重点核实“一张图”“一张表”的完整性、合理性及问题描述的准确性。各区核实后将结果报市生态环境局汇总，由市生态环境局统一编制全市工作报告，报送省生态环境厅。\n\n（三）问题整治与销号。各区督促指导园区对照问题清单制定“一园一策”整治方案，明确整改目标、责任主体、责任人及时限要求，完善园区管理。整治完成后，按“园区申请、区级初审、市级复核”的流程申请销号，即园区提交销号申请材料后由各区组织初核，通过后报市生态环境局，由市生态环境局组织开展现场复核验收，对完成整改的予以销号，未完成整改的限期整改。\n\n二、相关要求\n\n（一）加强组织领导。各区要高度重视，加强与发改、工信、水务等部门的协调联动，及时解决突出问题。园区管理机构是排查整治的责任主体，各区应督促其从严从实抓好整改，确保落实到位。\n\n（二）加强帮扶指导。市生态环境局将根据整改工作需要，适时组织技术单位和专家团队，为各区水污染问题排查、整治过程提供技术咨询，并指导开展整改销号等工作。\n\n（三）加强信息报送。各区要明确工业园区水污染排查整治工作的负责人和联络人，及时收集、整理、报送整改进展情况。请于2026年5月20日前将各相关单位的负责人和联络员名单（见附件3）以及省级以上工业园区水污染问题排查整治联络信息表（见附件4）通过粤政易报送至市生态环境局。\n\n附件：1.广东省生态环境厅关于印发《广东省工业园区水\n\n污染问题排查整治工作方案》的通知\n\n2.深圳市省级及以上工业园区清单\n\n3.各相关单位的负责人和联络人名单\n\n4.省级以上工业园区水污染问题排查整治联络\n\n信息表\n\n深圳市生态环境局\n\n2026年5月18日\n\n（联系人：梁儒，联系电话：23911758、15013821816）",
+    "primary_text_sha256": "064c1bf698a2a7a9abf771bf23fa12aafa3ec7a3d66777422cd00e82e0c0c910",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 6,
+      "input_file_count": 1,
+      "omitted_attachment_count": 5
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "source_ref": "form:sha256:f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-17aeafd24948748bff78",
+      "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+      "role": "lead",
+      "unit": "市生态局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "quote": "拟办意见：建议请市生态局福田局王伟同志牵头，会同区水务局、区发改局、区科工信局等部门协调联动，督促园区从严从实抓好自查和整改工作，确保落实到位",
+      "locator": "chars:817-888",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-bf3b2527222667945953",
+      "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "quote": "拟办意见：建议请市生态局福田局王伟同志牵头，会同区水务局、区发改局、区科工信局等部门协调联动，督促园区从严从实抓好自查和整改工作，确保落实到位",
+      "locator": "chars:817-888",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-209871d3ad5c9b8b03b9",
+      "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "quote": "拟办意见：建议请市生态局福田局王伟同志牵头，会同区水务局、区发改局、区科工信局等部门协调联动，督促园区从严从实抓好自查和整改工作，确保落实到位",
+      "locator": "chars:817-888",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3928107883d844f810c1",
+      "case_id": "a79327130-fc7b-4d54-9366-83ee1b0e675fa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:f3a0a302bc016ec512deac18f4cfa66e509d26059f60798a023702c857d11256",
+      "quote": "拟办意见：建议请市生态局福田局王伟同志牵头，会同区水务局、区发改局、区科工信局等部门协调联动，督促园区从严从实抓好自查和整改工作，确保落实到位",
+      "locator": "chars:817-888",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

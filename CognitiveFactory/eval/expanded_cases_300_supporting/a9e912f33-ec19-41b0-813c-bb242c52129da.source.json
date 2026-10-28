@@ -1,0 +1,353 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9e912f33-ec19-41b0-813c-bb242c52129da",
+  "source_fingerprint": "ab191204c20f18e63feea3ae2a9fc1990bb48a55a5ebf1a7725e328698544ad8",
+  "package_fingerprint": "227d097eb56bc8e46db2c83e07f0cdc02c4cf2b9eb849b99352758f34535351b",
+  "document": {
+    "title": "市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知",
+    "sender": "市交通运输局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f6538974860d50aac6d66799850468641493cd3cabdbe62b1cb0b9159d5c8b8e",
+      "path": "验证数据集-300-md/a9e912f33-ec19-41b0-813c-bb242c52129da_市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知/市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.docx.md",
+      "name": "市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 8083,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b716ecc9e20aaa93af541bf15e57b31aac3a9749c55d4807f0c314778072e746",
+      "path": "验证数据集-300-md/a9e912f33-ec19-41b0-813c-bb242c52129da_市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知/市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.ofd.md",
+      "name": "市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 8262,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.docx.md\n\n深交〔2026〕135号\n\n市交通运输局关于印发《深圳市电动自行车\n\n治理工作联席会议制度》的通知\n\n各有关单位：\n\n经市政府同意，现将《深圳市电动自行车治理工作联席会议制度》印发给你们，请认真贯彻实施。\n\n特此通知。\n\n市交通运输局\n\n2026年5月15日\n\n深圳市电动自行车治理工作联席会议制度\n\n为落实市委市政府工作部署，推动电动自行车治理工作常态化、长效化，依托市强化交通秩序治理工作机制，结合我市实际，建立深圳市电动自行车治理工作联席会议制度（以下简称联席会议）。\n\n一、工作任务\n\n落实市委市政府有关电动自行车治理的工作部署，按照《强化交通秩序治理工作方案》《道路交通和户外经营秩序提升攻坚行动方案》等文件要求，坚持“抑总量、减存量、优秩序、保安全”，聚焦电动自行车“行、停、充”等关键环节开展整治行动，督促各区、各有关部门强化交通秩序治理工作，规范道路交通和户外经营秩序，加强宣传教育，构建市区全覆盖、部门全联动、群众全参与的电动自行车共治机制，大幅优化全市交通出行环境，有效遏制交通违法违规乱象，明显改善市民出行体验。\n\n二、组成单位\n\n市交通运输局为联席会议召集人单位，市公安交管局、市城管和综合执法局为副召集人单位，成员单位包括市委宣传部、市委社会工作部、市委网信办、市工业和信息化局、市公安局、市司法局、市规划和自然资源局、市住房建设局、市商务局、市市场监管局、市政务和数据局、市信访局、前海管理局、市消防救援局、市邮政管理局、团市委、各区政府（含新区、合作区管委会，下同）、地铁集团、港铁（深圳）、深燃集团。\n\n联席会议办公室设在市交通运输局，承担联席会议组织联络和协调等日常工作。联席会议办公室主任由市交通运输局分管负责同志担任。联席会议设联络员作为办公室组成人员，由各成员单位指定一名处级领导及一名业务骨干担任（相关企业指定一名具体负责人担任）。联席会议成员因工作变动需要调整的，由所在单位提出并报联席会议办公室。\n\n各区政府结合实际情况建立区级电动自行车治理工作联席会议制度。\n\n三、职责分工\n\n延续市强化交通秩序治理工作机制分工安排，各成员单位各司其职推进电动自行车治理工作。具体职责分工如下:\n\n市交通运输局：负责统筹和指导各区政府开展非机动车道建设；统筹市政道路红线范围内、地铁出入口周边停放设施规划、建设和管养工作；负责指导相关单位做好交通枢纽、客货运场站范围的停放秩序管理工作；负责加快推进《深圳经济特区互联网租赁自行车管理若干规定》修订工作。\n\n市公安交管局：负责加强电动自行车登记管理、通行秩序管理和禁限行管理；负责上路超标车查处；负责机动车道范围内违规停放车辆的管理；负责统筹开展电动自行车通行安全教育；负责加快推动《深圳市电动自行车管理规定》修订工作。\n\n市城管和综合执法局：负责统筹指导各区开展非机动车道、人行道、公共绿地和其他城市公共场所的停放秩序管理和停放设施规划、建设、运营、管理工作。\n\n市委宣传部：负责指导各职能部门和各区做好宣传工作，必要时协调中央、省、市媒体开展宣传。\n\n市委社会工作部：负责统筹党建引领基层治理，助力强化提升交通秩序。\n\n市委网信办：负责指导协调各职能部门和各区舆情监测处理工作。\n\n市工业和信息化局：负责指导产业园区做好电动自行车停放管理和“入园”工作。\n\n市公安局：负责维护社会治安秩序，监测互联网涉电动自行车有害信息，依法查处相关违法犯罪案件。\n\n市司法局：负责电动自行车相关法规、规章的审查工作，配合牵头单位加快健全相关政策法规体系，强化源头治理。\n\n市规划和自然资源局：负责制定路外新建项目电动自行车停放充电设施配建标准，指导路外电动自行车停车场用地保障工作。\n\n市住房建设局：负责指导住宅小区物业服务企业做好电动自行车停放管理和“入小区”工作；负责统筹指导电动自行车充换电设施建设；鼓励和引导有条件的城中村、老旧小区在开展小区改造、城中村改造等工作时，同步完善电动自行车停放及充换电设施建设。\n\n市商务局：负责指导商业综合体做好电动自行车停放管理和“入企”工作。\n\n市市场监管局：负责电动自行车及相关产品生产、销售的产品质量和市场监管领域相关经营行为的监督管理；督促电动自行车使用较多的外卖等即时配送平台企业落实安全生产主体责任。\n\n市政务和数据局：负责电动自行车有关民意速办转办工作；负责配合各区将高清视频信号接入市工作机制，做好监测调度处置的技术支撑。\n\n市信访局：负责指导、协调、督办全市信访工作，处理市委、市政府及上级单位交办的来信、来访、来电和网络信访事项。\n\n前海管理局：负责配合市直有关部门和区政府，落实前海范围内电动自行车停放配套设施和非机动车道的规划建设工作。\n\n市消防救援局：负责统筹做好全市电动自行车消防安全隐患整治工作。\n\n市邮政管理局：负责快递行业落实电动自行车安全管理责任的指导和监督。\n\n团市委：统筹电动自行车停放治理环节中的志愿服务工作。\n\n各区政府：统筹协调组织落实辖区内电动自行车通行安全，停放秩序管理、停放设施建设；推动社区、企事业单位参与电动自行车综合治理。\n\n地铁集团、港铁（深圳）：负责加强地铁口周边巡查，将停放问题突出、影响乘客进出和集散安全问题等情况及时反馈区政府，协助各区进行清理整治；协助在地铁站点站台、车厢等管辖范围的公益广告栏位投放文明宣传广告及视频。\n\n深燃集团：配合推进电动自行车充换电设施建设。\n\n四、工作要求\n\n各成员单位要高度重视电动自行车治理工作，充分发挥联席会议统筹协调作用，按照职责分工，压实工作责任，明确专人负责抓好落实，切实加强沟通协作，相互支持、主动配合，合力推进电动自行车治理工作。\n\n强化会商协调。召集人单位、副召集人单位、联席会议办公室根据工作需要定期或不定期、线上或线下方式召开联席会议，成员单位可以提出召开会议的建议。需提交联席会议协调的事项，应先经联席会议办公室研究讨论并提出初步意见，重大复杂事项按程序报请市政府审定。\n\n从严督导检查。市联席会议办公室适时通过明察暗访、交叉检查、回头看等方式进行联合督导检查，各部门按照职责，结合工作实际，组织开展电动自行车治理工作专项督导检查，各区政府开展本辖区电动自行车治理自查自纠工作。对督导检查中发现的问题反弹回潮、整改流于形式、推动解决不力的，市联席会议办公室将予以通报，并视情况报市政府。\n\n强化信息共享。各成员单位要严格遵守保密管理规定，规范文件资料流转管理，定期向联席会议办公室报送工作进展，及时提交动态信息，由联席会议办公室进行信息汇总、研判和通报，并视情况适时报市政府。\n\n公开类型：依申请公开\n\n| 抄送：静态交通处、综合规划处、各辖区管理局。 |\n| --- |\n| 深圳市交通运输局办公室 2026年5月18日印发 |",
+    "primary_text_sha256": "440c6c62bd77065c0c0afd04acad55ef536c2ea6e860e69096a4c2175b5baaea",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b716ecc9e20aaa93af541bf15e57b31aac3a9749c55d4807f0c314778072e746",
+        "path": "验证数据集-300-md/a9e912f33-ec19-41b0-813c-bb242c52129da_市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知/市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:972-999",
+            "source_quote": "市交通运输局：负责统筹和指导各区政府开展非机动车道建",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1036-1057",
+            "source_quote": "负责指导相关单位做好交通枢纽、客货运场站",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1069-1086",
+            "source_quote": "负责加快推进《深圳经济特区互联网",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1104-1131",
+            "source_quote": "市公安交管局：负责加强电动自行车登记管理、通行秩序管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1139-1149",
+            "source_quote": "负责上路超标车查处；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1149-1160",
+            "source_quote": "负责机动车道范围内违",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1169-1187",
+            "source_quote": "负责统筹开展电动自行车通行安全教育；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1214-1241",
+            "source_quote": "市城管和综合执法局：负责统筹指导各区开展非机动车道、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1286-1313",
+            "source_quote": "市委宣传部：负责指导各职能部门和各区做好宣传工作，必",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1346-1373",
+            "source_quote": "市委社会工作部：负责统筹党建引领基层治理，助力强化提",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1380-1407",
+            "source_quote": "市委网信办：负责指导协调各职能部门和各区舆情监测处理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1411-1438",
+            "source_quote": "市工业和信息化局：负责指导产业园区做好电动自行车停放",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1449-1476",
+            "source_quote": "市公安局：负责维护社会治安秩序，监测互联网涉电动自行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1496-1523",
+            "source_quote": "市司法局：负责电动自行车相关法规、规章的审查工作，配",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1523-1548",
+            "source_quote": "合牵头单位加快健全相关政策法规体系，强化源头治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1549-1576",
+            "source_quote": "市规划和自然资源局：负责制定路外新建项目电动自行车停",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1607-1634",
+            "source_quote": "市住房建设局：负责指导住宅小区物业服务企业做好电动自",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1649-1663",
+            "source_quote": "负责统筹指导电动自行车充换",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1727-1754",
+            "source_quote": "市商务局：负责指导商业综合体做好电动自行车停放管理和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1762-1789",
+            "source_quote": "市市场监管局：负责电动自行车及相关产品生产、销售的产",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1847-1873",
+            "source_quote": "市政务和数据局：负责电动自行车有关民意速办转办工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1889-1918",
+            "source_quote": "负责配合各区将高清视频信号接入市工作机制，做好监测调度处",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1926-1954",
+            "source_quote": "市信访局：负责指导、协调、督办全市信访工作，处理市委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1982-2009",
+            "source_quote": "前海管理局：负责配合市直有关部门和区政府，落实前海范",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b716ecc9e20aaa93af541bf15e57b31aac3a9749c55d4807f0c314778072e746",
+        "path": "验证数据集-300-md/a9e912f33-ec19-41b0-813c-bb242c52129da_市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知/市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:972-999",
+            "source_quote": "市交通运输局：负责统筹和指导各区政府开展非机动车道建",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1036-1057",
+            "source_quote": "负责指导相关单位做好交通枢纽、客货运场站",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1069-1086",
+            "source_quote": "负责加快推进《深圳经济特区互联网",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1104-1131",
+            "source_quote": "市公安交管局：负责加强电动自行车登记管理、通行秩序管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1139-1149",
+            "source_quote": "负责上路超标车查处；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1149-1160",
+            "source_quote": "负责机动车道范围内违",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1169-1187",
+            "source_quote": "负责统筹开展电动自行车通行安全教育；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1214-1241",
+            "source_quote": "市城管和综合执法局：负责统筹指导各区开展非机动车道、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1286-1313",
+            "source_quote": "市委宣传部：负责指导各职能部门和各区做好宣传工作，必",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1346-1373",
+            "source_quote": "市委社会工作部：负责统筹党建引领基层治理，助力强化提",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1380-1407",
+            "source_quote": "市委网信办：负责指导协调各职能部门和各区舆情监测处理",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1411-1438",
+            "source_quote": "市工业和信息化局：负责指导产业园区做好电动自行车停放",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1449-1476",
+            "source_quote": "市公安局：负责维护社会治安秩序，监测互联网涉电动自行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1496-1523",
+            "source_quote": "市司法局：负责电动自行车相关法规、规章的审查工作，配",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1523-1548",
+            "source_quote": "合牵头单位加快健全相关政策法规体系，强化源头治理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1549-1576",
+            "source_quote": "市规划和自然资源局：负责制定路外新建项目电动自行车停",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1607-1634",
+            "source_quote": "市住房建设局：负责指导住宅小区物业服务企业做好电动自",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1649-1663",
+            "source_quote": "负责统筹指导电动自行车充换",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1727-1754",
+            "source_quote": "市商务局：负责指导商业综合体做好电动自行车停放管理和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1762-1789",
+            "source_quote": "市市场监管局：负责电动自行车及相关产品生产、销售的产",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1847-1873",
+            "source_quote": "市政务和数据局：负责电动自行车有关民意速办转办工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1889-1918",
+            "source_quote": "负责配合各区将高清视频信号接入市工作机制，做好监测调度处",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1926-1954",
+            "source_quote": "市信访局：负责指导、协调、督办全市信访工作，处理市委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1982-2009",
+            "source_quote": "前海管理局：负责配合市直有关部门和区政府，落实前海范",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于印发《深圳市电动自行车治理工作联席会议制度》的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "收文+《深圳市电动自行车治理工作联席会议制度（送审稿）》B202603134（伟中、泽晖、金涛和文鹏、耀东同志批示）.zip.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

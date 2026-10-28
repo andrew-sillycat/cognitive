@@ -1,0 +1,7 @@
+{
+  "schema_version": "pca-tbox/2.0",
+  "revision": "2026-09-01.2",
+  "status": "authoritative_projection",
+  "industry": "pca-context-engine",
+  "base_semantics": "responsibility proof and evidence-gated work-item routing"
+}

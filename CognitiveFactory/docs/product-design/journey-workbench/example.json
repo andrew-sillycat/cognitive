@@ -1,0 +1,530 @@
+{
+  "schema_version": "journey-design/0.1",
+  "id": "journey.order-recovery",
+  "version": "0.1.0",
+  "name": "订单履约恢复",
+  "owner": "客户服务运营",
+  "subject_type": "Order",
+  "goal": "确认订单异常，并通过补发或退款恢复履约，获得客户确认。",
+  "status": "draft",
+  "trigger": {
+    "event_types": [
+      "order.issue_reported"
+    ],
+    "condition": {
+      "path": "observation.issue_reported",
+      "equals": true
+    }
+  },
+  "suppression": {
+    "dedupe_key": [
+      "subject_id",
+      "definition_id"
+    ],
+    "active_instance": "reuse",
+    "cooldown_hours": 24
+  },
+  "scope": {
+    "channel": [
+      "web",
+      "sms"
+    ]
+  },
+  "outcome": {
+    "success_event": "customer.resolution_confirmed",
+    "required_evidence": [
+      "resolution_receipt",
+      "customer_confirmation"
+    ],
+    "description": "业务系统回执与客户确认均已取得"
+  },
+  "unknown_policy": {
+    "state": "blocked",
+    "action": "request_evidence"
+  },
+  "timeout_policy": {
+    "hours": 24,
+    "event": "journey.timeout",
+    "target": "blocked",
+    "retry_limit": 2
+  },
+  "relationships": {
+    "parent_ref": null,
+    "parallel_refs": [],
+    "focus_policy": "one_per_turn"
+  },
+  "source_refs": [
+    "SRC-SIERRA",
+    "SRC-FACTORY"
+  ],
+  "states": [
+    {
+      "id": "identify",
+      "name": "识别与核验",
+      "objective": "核实订单归属，明确本次要解决的异常。",
+      "required_evidence": [
+        "identity_verified"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "order.verified",
+          "target": "assess",
+          "evidence_refs": [
+            "identity_verified"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "核验通过后才能披露订单级上下文。"
+    },
+    {
+      "id": "assess",
+      "name": "调查与资格",
+      "objective": "检查物流证据，判断补发或退款的业务资格。",
+      "required_evidence": [
+        "delivery_evidence"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "resolution.proposed",
+          "target": "approval",
+          "evidence_refs": [
+            "delivery_evidence"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "证据不足时进入阻塞，模型不得补造物流事实。"
+    },
+    {
+      "id": "approval",
+      "name": "方案与审批",
+      "objective": "确认处理方案，并取得所需审批。",
+      "required_evidence": [
+        "approval_receipt"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "resolution.approved",
+          "target": "execute",
+          "evidence_refs": [
+            "approval_receipt"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "涉及写操作的方案必须经过权限、业务及幂等门。"
+    },
+    {
+      "id": "execute",
+      "name": "执行与回读",
+      "objective": "提交获批方案，回读业务系统处理结果。",
+      "required_evidence": [
+        "resolution_receipt"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "resolution.received",
+          "target": "confirm",
+          "evidence_refs": [
+            "resolution_receipt"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "超时不代表失败；先查询回执，避免重复执行。"
+    },
+    {
+      "id": "confirm",
+      "name": "确认与完成",
+      "objective": "取得客户确认，以业务结果结束 Journey。",
+      "required_evidence": [
+        "customer_confirmation"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "customer.resolution_confirmed",
+          "target": "completed",
+          "evidence_refs": [
+            "customer_confirmation"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "提案成功、短信发送成功，都不等于业务目标完成。"
+    },
+    {
+      "id": "completed",
+      "name": "已完成",
+      "objective": "成功结果终态；保留版本与证据链。",
+      "required_evidence": [],
+      "terminal": true,
+      "entry_condition": null,
+      "transitions": [],
+      "timeout_hours": 0,
+      "unknown_target": null,
+      "guidance": "终态不接受新的执行动作。"
+    },
+    {
+      "id": "blocked",
+      "name": "等待证据 / 转人工",
+      "objective": "缺失信息或超时后暂停推进，由人工或新证据恢复。",
+      "required_evidence": [
+        "delivery_evidence"
+      ],
+      "terminal": false,
+      "entry_condition": null,
+      "transitions": [
+        {
+          "event": "evidence.resolved",
+          "target": "assess",
+          "evidence_refs": [
+            "delivery_evidence"
+          ]
+        }
+      ],
+      "timeout_hours": 24,
+      "unknown_target": "blocked",
+      "guidance": "恢复前重新校验所需证据，不自动授予执行权限。"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "journey.order-recovery",
+      "type": "journey",
+      "content": {
+        "title": "恢复履约目标",
+        "text": "围绕订单异常，选择有证据支持的方案；仅在取得回执和客户确认后完成。",
+        "definition_ref": {
+          "id": "journey.order-recovery",
+          "version": "0.1.0"
+        }
+      },
+      "condition": null,
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 0,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "tool.order-query",
+      "type": "tool",
+      "content": {
+        "title": "查询订单与物流",
+        "text": "只读查询订单归属和物流轨迹；仅声明工具引用，不包含凭据。"
+      },
+      "condition": {
+        "all": [
+          {
+            "path": "journey.stage",
+            "in": [
+              "assess",
+              "approval",
+              "execute",
+              "confirm"
+            ]
+          },
+          {
+            "path": "customer.authenticated",
+            "equals": true
+          }
+        ]
+      },
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 1,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "policy.resolution",
+      "type": "rule_policy",
+      "content": {
+        "title": "履约补救政策",
+        "text": "方案需资格确认；退款执行前必须持有有效审批回执。"
+      },
+      "condition": {
+        "path": "journey.stage",
+        "in": [
+          "assess",
+          "approval",
+          "execute"
+        ]
+      },
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 1,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "workflow.identity",
+      "type": "workflow",
+      "content": {
+        "title": "身份核验程序",
+        "text": "先确认身份，再核验订单归属，未通过不披露账户级信息。"
+      },
+      "condition": {
+        "path": "journey.stage",
+        "in": [
+          "identify"
+        ]
+      },
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 0,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "knowledge.delivery",
+      "type": "knowledge",
+      "content": {
+        "title": "物流异常处理指引",
+        "text": "按物流回执区分延迟、丢失和漏发；找不到记录时请求补证。"
+      },
+      "condition": {
+        "all": [
+          {
+            "path": "journey.stage",
+            "in": [
+              "assess"
+            ]
+          },
+          {
+            "path": "evidence.delivery_evidence",
+            "equals": true
+          }
+        ]
+      },
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 1,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "memory.preference",
+      "type": "memory",
+      "content": {
+        "title": "联系偏好投影",
+        "text": "通过受授权的客户记忆引用获取偏好；实际客户记忆不写入定义包。"
+      },
+      "condition": {
+        "all": [
+          {
+            "path": "journey.stage",
+            "in": [
+              "confirm"
+            ]
+          },
+          {
+            "path": "customer.authenticated",
+            "equals": true
+          }
+        ]
+      },
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 1,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "glossary.fulfillment",
+      "type": "glossary",
+      "content": {
+        "title": "履约业务术语",
+        "text": "补发：针对原订单重新履约；退款：经审批的资金退回。"
+      },
+      "condition": null,
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 0,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    },
+    {
+      "id": "response.service",
+      "type": "response",
+      "content": {
+        "title": "服务表达约定",
+        "text": "说明已确认事实与下一步，避免承诺尚未执行的退款或补发。"
+      },
+      "condition": null,
+      "scope": {
+        "channel": [
+          "web",
+          "sms"
+        ]
+      },
+      "provenance": [
+        {
+          "source_id": "SRC-SIERRA",
+          "locator": "三、八种 Context Type",
+          "basis": "design_inference"
+        }
+      ],
+      "version": "0.1.0",
+      "priority": 50,
+      "disclosure": {
+        "level": 0,
+        "mode": "on_match",
+        "max_chars": 800
+      },
+      "metadata": {
+        "enabled": true
+      },
+      "status": "draft"
+    }
+  ]
+}

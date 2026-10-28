@@ -1,0 +1,1068 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "bd2af19f6a61e1dd16e619c1a76b04e5ee2199025830e919439dcdeb050a82db",
+    "extraction_context_fingerprint": "8f9c95b82f65c22140dcc4d580a13819c358040057f768b8da59bc09d52cbb46",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "e22ac7ae55be134c9e4deab07ef21d3d4c794e2b70949afd487873324e3420fb"
+  },
+  "packet_digest": "e710ea3137a9451ae9c9592c5d27d1fefd64a0c1d03cec8dfa62449f89df87a4",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a8c2698a9-e78c-48cc-9047-d6cdf58c12fca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+        "intent": [
+          {
+            "text": "申报",
+            "concept_id": "intent:L1-05"
+          }
+        ],
+        "actions": [
+          {
+            "text": "编写案例材料",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "加盖公章",
+            "concept_id": null
+          },
+          {
+            "text": "打包",
+            "concept_id": null
+          },
+          {
+            "text": "发送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "案例材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "全部电子版材料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "案例材料",
+            "artifact_type": "申报材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "actors": [
+          {
+            "text": "申报单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1030-1253",
+                "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "本市行政区域范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-5",
+          "AC-6",
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+        "intent": [
+          {
+            "text": "评审",
+            "concept_id": "intent:L1-05"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织专家评审",
+            "concept_id": "action:E13"
+          },
+          {
+            "text": "综合评估筛选",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "确定典型案例",
+            "concept_id": "action:E14"
+          }
+        ],
+        "objects": [
+          {
+            "text": "申报案例",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "2026年深圳市减污降碳协同增效典型案例",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "评审"
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1255-1328",
+                "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1255-1328",
+            "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-8",
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+        "intent": [
+          {
+            "text": "宣传推广",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "汇编",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "宣传推广",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "入选案例",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "减污降碳协同增效案例与技术",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "《深圳市减污降碳协同增效典型案例集（2026年度）》",
+            "artifact_type": "案例集"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1330-1429",
+                "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1330-1429",
+            "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-50",
+        "quote": "## 文件：深圳市生态环境局关于征集2026年度深圳市减污降碳协同增效典型案例的通知.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:123-159",
+        "quote": "深圳市生态环境局关于征集2026年度深圳市减污降碳协同增效典型案例的通知",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:169-308",
+        "quote": "为深入落实《深圳市减污降碳协同增效实施方案》（深环〔2023〕257号）文件要求，扎实推进本市减污降碳协同增效工作，挖掘和推广各领域先进经验和创新实践，充分发挥多层次多领域减污降碳试点的示范引领作用，我局现面向全市公开征集2026年度减污降碳协同增效典型案例，有关事项通知如下:",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:316-348",
+        "quote": "本市行政区域范围内注册、运营或实施的相关主体，主要包括以下四类：",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:350-427",
+        "quote": "（一）企业：在生产工艺革新、能源清洁利用、污染治理设施升级改造、资源循环利用等方面形成显著减污降碳协同效应的工业企业、建筑运营单位、交通企业、能源企业等。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:429-490",
+        "quote": "（二）园区/政府：园区/政府在所在园区/领域系统推进能源系统优化、资源循环利用、基础设施共建共享等减污降碳协同治理的实践。",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:492-537",
+        "quote": "（三）项目：已竣工投运并产生实际环境与气候效益的减污降碳项目（包括技术改造、工程建设等）。",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:539-583",
+        "quote": "（四）其他机构：专业服务机构、行业协会、科研院所等提供的技术解决方案或创新商业模式案例。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:591-717",
+        "quote": "聚焦能源、工业、交通运输、城乡建设、农业、生态建设等领域，协同推进大气、水、土壤、固废等环境要素治理与温室气体减排的减污降碳协同增效实践。案例应重点阐述在以上领域内，所采取的技术创新、管理模式或制度机制创新，并突出其协同控制污染物与温室气体排放的成效。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:725-765",
+        "quote": "（一）合规性：申报主体近三年内无重大及以上突发环境事件，未列入严重违法失信名单；",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:767-814",
+        "quote": "（二）真实性：案例应在本市辖区内实施完成并稳定运行一段时间（原则上不少于半年），数据真实可靠；",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:816-942",
+        "quote": "（三）协同性：环境污染物与温室气体协同减排效果突出，在实现碳减排的基础上，至少有一类污染物取得实质性减排效果。鼓励申报主体提供量化效益数据（如水耗、能耗节约量、碳减排量等），并说明核算方法或依据；同时鼓励体现经济可行性（如投资回收期、运营成本变化等）；",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:944-980",
+        "quote": "（四）创新性：在技术应用、管理机制、治理模式或商业模式等方面具有创新性；",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:982-1022",
+        "quote": "（五）示范性：经验做法具有可复制、可推广性，对全市绿色低碳转型具有示范引领作用。",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1437-1451",
+        "quote": "联系人：王泽颖、章程、吴青萍",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:1453-1484",
+        "quote": "电  话：23911923、23911771、25980226",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:1486-1514",
+        "quote": "电子邮箱：qihouchu@meeb.sz.gov.cn",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:1523-1545",
+        "quote": "附件：深圳市减污降碳协同增效典型案例编制大纲",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:1547-1555",
+        "quote": "深圳市生态环境局",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:1557-1567",
+        "quote": "2026年5月26日",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:1569-1590",
+        "quote": "（联系人：王泽颖，电话：23911923）",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:1592-1601",
+        "quote": "公开方式：主动公开",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:1603-1633",
+        "quote": "| 深圳市生态环境局办公室 | 2026年5月26日印发 |",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:1634-1647",
+        "quote": "| --- | --- |",
+        "source_ref": "seg-033"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "编写案例材料",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "案例材料",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "案例材料",
+          "artifact_type": "申报材料"
+        },
+        "intent": {
+          "text": "申报",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "本市行政区域范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "加盖公章",
+          "concept_id": null
+        },
+        "object": {
+          "text": "案例材料",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "申报",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "本市行政区域范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "打包",
+          "concept_id": null
+        },
+        "object": {
+          "text": "全部电子版材料",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "申报",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "本市行政区域范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "发送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "全部电子版材料",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "申报",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "本市行政区域范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1255-1328",
+            "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "组织专家评审",
+          "concept_id": "action:E13"
+        },
+        "object": {
+          "text": "申报案例",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "评审",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "评审"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1255-1328",
+            "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "综合评估筛选",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "申报案例",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "评审",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "评审"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1255-1328",
+            "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "确定典型案例",
+          "concept_id": "action:E14"
+        },
+        "object": {
+          "text": "2026年深圳市减污降碳协同增效典型案例",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "评审",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "评审"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1330-1429",
+            "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "汇编",
+          "concept_id": "action:E10"
+        },
+        "object": {
+          "text": "入选案例",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "《深圳市减污降碳协同增效典型案例集（2026年度）》",
+          "artifact_type": "案例集"
+        },
+        "intent": {
+          "text": "宣传推广",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1330-1429",
+            "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "宣传推广",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "减污降碳协同增效案例与技术",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "宣传推广",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:1030-1253",
+            "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actors": [
+          {
+            "text": "申报单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1030-1253",
+                "quote": "报送方式：申报单位参照典型案例内容提纲（附件1），编写案例材料，并附相关佐证材料（如照片、有关证书、监测报告、核算说明、验收文件等）。案例材料加盖申报单位公章后，将全部电子版材料（包括扫描件及word文档）打包，按照“2026年减污降碳典型案例申报+行政区+案例名称+申报单位名称”的格式标明邮件主题，于2026年6月15日18:00前发送至市生态环境局政务邮箱qihouchu@meeb.sz.gov.cn。邮件内容需注明联系人姓名、联系方式。",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1255-1328",
+            "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1255-1328",
+                "quote": "专家评审：市生态环境局组织相关专家，围绕申报案例的协同性、创新性、效益性等维度进行综合评估筛选，择优确定2026年深圳市减污降碳协同增效典型案例。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1330-1429",
+            "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1330-1429",
+                "quote": "（三）宣传推广：入选案例汇编成《深圳市减污降碳协同增效典型案例集（2026年度）》，通过“全国低碳日”主题活动、国家低碳城论坛、微信公众号等多种渠道宣传推广，推动减污降碳协同增效案例与技术推广应用。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "案例材料|申报材料",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-5",
+          "AC-6",
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:3dbd44afbd384a3a:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-8",
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "《深圳市减污降碳协同增效典型案例集（2026年度）》|案例集",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 9,
+        "actor_scope_count": 3,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 3,
+        "work_item_count": 3,
+        "responsibility_matter_count": 3,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

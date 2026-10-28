@@ -1,0 +1,2065 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "92956b80c8462e41fbc9333c2119817165af633706a18713e2abe3320bed3370",
+    "extraction_context_fingerprint": "3ab4fd344fd7f167aa8e4e62f60b0f7ed32c546a284c04f1e357c2780bd3a54f",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "86b08c23a290afe08f481883c334ff3bef683842ef74780c524760323cf17d0b"
+  },
+  "packet_digest": "2fcb8affc72951ca523e3c8f046ce054c56d0435581fb5afdc7570a51a05f0a9",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a3ad388c0-e88d-412b-8d43-69a25b59631ca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "《深圳市关于全链条打击涉烟违法活动的实施方案》已经市政府同意，现予印发，请认真组织实施。实施过程中遇到的问题，请径向深圳市烟草专卖局反映。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织实施",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市关于全链条打击涉烟违法活动的实施方案》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "组织实施",
+            "target": "《深圳市关于全链条打击涉烟违法活动的实施方案》",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "请认真组织实施",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府（大鹏新区管委会、深汕特别合作区管委会）",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:230-263",
+                "quote": "各区人民政府（大鹏新区管委会、深汕特别合作区管委会），市有关单位：",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "组织实施"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:264-333",
+            "quote": "《深圳市关于全链条打击涉烟违法活动的实施方案》已经市政府同意，现予印发，请认真组织实施。实施过程中遇到的问题，请径向深圳市烟草专卖局反映。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "完善建设",
+            "concept_id": null
+          },
+          {
+            "text": "强化治理",
+            "concept_id": null
+          },
+          {
+            "text": "综合运用",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "全市沿海人防、物防、技防设施",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "重点海域、滩涂、码头、船舶等",
+            "type": "场所",
+            "concept_id": null
+          },
+          {
+            "text": "无人机、光电雷达等技术手段",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "完善建设",
+            "target": "全市沿海人防、物防、技防设施",
+            "change_type": "改造",
+            "change_dimensions": [
+              "功能",
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "强化治理",
+            "target": "重点海域、滩涂、码头、船舶等",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "综合运用",
+            "target": "无人机、光电雷达等技术手段",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "进一步筑牢海岸监管防线",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（含大鹏、深汕管委会，下同）",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1319-1430",
+                "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "完善建设",
+          "强化治理",
+          "综合运用"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1319-1430",
+            "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+            "source_ref": "seg-045"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强走访检查",
+            "concept_id": null
+          },
+          {
+            "text": "深入宣传",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "我市海域码头及沿海渔村",
+            "type": "场所",
+            "concept_id": null
+          },
+          {
+            "text": "举报途径及奖励办法",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "加强走访检查",
+            "target": "我市海域码头及沿海渔村",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "深入宣传",
+            "target": "举报途径及奖励办法",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "提升群众举报涉烟违法活动积极性",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1431-1531",
+                "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "加强走访检查",
+          "深入宣传"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:1431-1531",
+            "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+            "source_ref": "seg-046"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-7",
+          "AC-8",
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "深入推进",
+            "concept_id": null
+          },
+          {
+            "text": "加强培训",
+            "concept_id": null
+          },
+          {
+            "text": "加大巡查发现力度",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "烟草专卖网格化管理",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "网格员识别涉烟违法活动能力",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "非法涉烟产品",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "深入推进",
+            "target": "烟草专卖网格化管理",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "加强培训",
+            "target": "网格员识别涉烟违法活动能力",
+            "change_type": "其他",
+            "change_dimensions": [
+              "质量"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "加大巡查发现力度",
+            "target": "非法涉烟产品",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "坚决遏制烟草制假活动",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3466-3575",
+                "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+                "source_ref": "seg-069"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "深入推进",
+          "加强培训",
+          "加大巡查发现力度"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:3466-3575",
+            "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+            "source_ref": "seg-069"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强排查走访",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "传统仓库、移动仓库及各类新型仓储设施",
+            "type": "场所",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "加强排查走访",
+            "target": "传统仓库、移动仓库及各类新型仓储设施",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "及时发现并上报非法储存涉烟产品违法行为，依法进行查处",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3800-3899",
+                "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+                "source_ref": "seg-073"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "加强排查走访"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:3800-3899",
+            "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+            "source_ref": "seg-073"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": null
+          }
+        ],
+        "actions": [
+          {
+            "text": "及时发现并上报",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "非法储存涉烟产品违法行为",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "及时发现并上报",
+            "target": "非法储存涉烟产品违法行为",
+            "change_type": "治理",
+            "change_dimensions": [
+              "状态",
+              "合规性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "依法进行查处",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3800-3899",
+                "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+                "source_ref": "seg-073"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "及时发现并上报"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:3800-3899",
+            "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+            "source_ref": "seg-073"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:81-89",
+        "quote": "深圳市交通运输局",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:90-96",
+        "quote": "深圳市商务局",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:97-107",
+        "quote": "深圳市市场监督管理局",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:108-121",
+        "quote": "‌深圳市社区网格管理办公室",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:122-133",
+        "quote": "中华人民共和国深圳海关",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:184-197",
+        "quote": "深烟专〔2026〕126号",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:198-213",
+        "quote": "关于印发《深圳市关于全链条打击",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:214-229",
+        "quote": "涉烟违法活动的实施方案》的通知",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:334-345",
+        "quote": "中共深圳市委网络安全和",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:346-373",
+        "quote": "深圳市烟草专卖局          信息化委员会办公室",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:427-454",
+        "quote": "深圳市司法局               深圳市财政局",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:455-485",
+        "quote": "深圳市交通运输局                深圳市商务局",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:486-515",
+        "quote": "深圳市市场监督管理局      ‌深圳市社区网格管理办公室",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:518-545",
+        "quote": "中华人民共和国深圳海关        深圳市通信管理局",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:546-576",
+        "quote": "深圳市邮政管理局             广东海警局直属分局",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:609-618",
+        "quote": "2026年7月1日",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:619-629",
+        "quote": "深圳市关于全链条打击",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:630-641",
+        "quote": "涉烟违法活动的实施方案",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:642-773",
+        "quote": "为深入贯彻落实党中央、国务院关于全链条打击涉烟违法活动的决策部署，根据《国务院办公厅关于全链条打击涉烟违法活动的意见》（国办发〔2025〕44号）和《广东省全链条打击涉烟违法活动专项行动方案》（粤烟专〔2026〕10号）工作要求，结合我市实际，制定以下实施方案。",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:774-780",
+        "quote": "一、工作目标",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:781-945",
+        "quote": "全面落实党中央、国务院决策部署，不断健全“党委领导、政府负责、部门联合、多方参与、密切协作”的烟草打假打私体系，持续凝聚监管合力，压实工作责任，构建更加有效的烟草市场监管机制，针对涉烟违法活动全链条实施综合治理和专项打击，有力打击烟草境外制假走私入境和境内涉烟违法活动，进一步规范我市烟草市场秩序，切实维护国家利益和消费者权益。",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:946-960",
+        "quote": "二、打击烟草境外制假走私入境",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:961-979",
+        "quote": "（一）积极推进境外烟草制假源头打击。",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:980-1060",
+        "quote": "1.加强与中国香港、澳大利亚等境外海关等部门合作，推进跨境涉烟情报共享和联合执法，持续完善境外制假走私活动协同打击体系。（责任单位：深圳海关、深圳市烟草专卖局）",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1061-1194",
+        "quote": "2.深化粤港澳大湾区法制衔接、警务合作，建立情报协作机制，对侦办涉烟案件中涉及境外线索或外籍人员，深挖拓线、追踪源头，积极查办跨境制假走私案件。（责任单位：市公安局、深圳海关、广东海警局直属分局、深圳海警局、市中级人民法院、市人民检察院、市商务局、深圳市烟草专卖局）",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1195-1301",
+        "quote": "3.强化深港等地打击涉烟违法犯罪工作会商，加强境外制假走私形势分析研判，准确把握涉烟违法活动态势，结合我市实际制定应对和打击措施。（责任单位：深圳海关、市公安局、广东海警局直属分局、深圳海警局、深圳市烟草专卖局）",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1302-1318",
+        "quote": "（二）全力防范海上烟草走私入境。",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1532-1658",
+        "quote": "6.开展海上联合执法专项行动，加大我市重点海域及重要航道巡查力度，强化重点海域、主要航线动态监控和可疑船舶情报感知，防范海上烟草走私登陆，精准打击母船贩运、中巴过驳、陆岸分销等烟草走私活动。（责任单位：广东海警局直属分局、深圳海警局、深圳市烟草专卖局）",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1659-1730",
+        "quote": "7.提升盐田港、蛇口港等国际贸易港区入境货物查验效率和水平，防范涉烟产品通过国际贸易途径夹藏走私入境。（责任单位：深圳海关、深圳市烟草专卖局）",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1731-1747",
+        "quote": "（三）强化口岸涉烟问题综合整治。",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1748-1902",
+        "quote": "8.加强我市烟草生产企业监督检查，完善对境外机构、合资企业和境外经销商的管理制度，防范发生免税出口卷烟走私回流风险。加强电子烟相关生产企业监督检查，督促企业严格落实出口备案等管理制度，探索建立出口产品国内物流和货代管控制度，防范电子烟企业假出口或参与实施走私回流活动。（责任单位：深圳市烟草专卖局、深圳海关）",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1903-2045",
+        "quote": "9.在口岸、国际机场、免税店等区域加强涉烟产品限量携带规定宣传，严格落实入境旅客及香港常旅客限量携带要求，加强口岸跨境车辆通关检查，严厉打击车辆藏匿、伪报品名等烟草走私行为，建立重点人员库，依法查处组织、夹带、揽货、分销“水客”团伙。（责任单位：深圳海关、市公安局、深圳市烟草专卖局）",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:2046-2187",
+        "quote": "10.加强我市口岸外围区域及中英街等特殊区域涉烟售假售私综合治理，在重点区域探索建立联合执法办公室，清理口岸周边实施涉烟违法活动的商户、仓储窝点、寄递网点、运输车辆等，净化口岸周边环境。（责任单位：深圳市烟草专卖局、市公安局、市市场监管局、市交通运输局、深圳海关、深圳市邮政管理局）",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:2188-2203",
+        "quote": "（四）加强特殊监管区涉烟治理。",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:2204-2414",
+        "quote": "11.深化烟草专卖法律法规在海关监管区、综合保税区等各类特殊区域的有效实施，建立特殊监管区联合执法协作机制，明确各部门监管职责、履职方式和工作流程，防止出现监管空白。加强过境运输、转口贸易、转关贸易等活动中涉烟产品管制，涉烟产品信息及时通报烟草专卖等部门检查确认，严格落实涉烟产品许可生产经营、持有准运证运输等规定，依法查处无证运输烟草专卖品、非法经营及走私烟草专卖品等违法行为。（责任单位：深圳市烟草专卖局、深圳海关）",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:2415-2511",
+        "quote": "12.推动我市烟草生产企业积极开展境外商标注册和海关知识产权保护，严厉打击海关监管环节假冒国内烟草品牌违法活动，依法维护国内烟草企业知识产权等合法利益。（责任单位：深圳市烟草专卖局、深圳海关）",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:2512-2592",
+        "quote": "13.开展免税烟草制品定期检查，监督我市烟草生产企业按规定组织免税烟草制品的生产、运输、仓储、销售、进出口以及规范使用免税烟标志。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:2593-2705",
+        "quote": "14.加强我市免税烟销售企业监管，加大口岸及市内免税店等检查力度，查处免税烟销售企业无证运输、不按规定张贴免税标识、不执行限量销售规定、销售非法烟草制品等违法行为，规范免税烟经营秩序。（责任单位：深圳市烟草专卖局、深圳海关）",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:2706-2726",
+        "quote": "（五）加强跨境物流寄递渠道涉烟风险管控。",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:2727-2800",
+        "quote": "15.完善各类智能安检设备，提升跨境电商物流、国际邮包过机检查效能，重点加大走私雪茄烟等涉烟产品拦截力度。（责任单位：深圳海关、深圳市烟草专卖局）",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:2801-2900",
+        "quote": "16.加强海关、邮政数据信息互通，分析研判境外雪茄烟等涉烟产品在境内物流、邮包流向，追踪落地分销网点，严厉打击非法经营走私烟草制品违法活动。（责任单位：深圳海关、深圳市邮政管理局、深圳市烟草专卖局）",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:2901-2986",
+        "quote": "17.加强对境外注册网站、利用虚拟货币交易涉烟产品等新型违法活动的分析研判，探索提升对利用新技术新渠道走私烟草行为的精准打击能力。（责任单位：市公安局、深圳市烟草专卖局）",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:2987-2999",
+        "quote": "三、打击境内涉烟违法活动",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:3000-3018",
+        "quote": "（六）斩断烟草制假原辅材料流通路径。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:3019-3117",
+        "quote": "18.加强市内烟草生产企业管理，强化原辅材料、烟草机械等生产销售监管，严格落实废弃烟草专卖品销毁处置要求，依法做好罚没烟草物品销毁、变卖等处置工作，防范流入制假窝点。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:3118-3260",
+        "quote": "19.建立罚没烟草物品处置联席工作机制，积极探索涉刑案件罚没烟草物品先行处置便利措施，高效落实移交、销毁、变卖等管理要求，减少仓储费用支出，防止国有资产流失。（责任单位：深圳市烟草专卖局、市中级人民法院、市人民检察院、市公安局、市财政局、市市场监管局、广东海警局直属分局、深圳海警局）",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:3261-3379",
+        "quote": "20.加强各部门信息互通，对市内工业园区等重点区域及高风险企业等重点对象开展联合摸底排查，严厉打击隐蔽非法生产卷烟纸、滤嘴棒、烟用丝束、烟草专用机械、烟草商标标识等违法犯罪活动。（责任单位：市公安局、深圳市烟草专卖局、市工业和信息化局）",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:3380-3448",
+        "quote": "21.严格烟草行业生产经营关键岗位在职人员和离职、退休人员管理，对参与涉烟违法活动的人员依法依规予以处理。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:3449-3465",
+        "quote": "（七）防范烟草制假转移扩散落地。",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:3576-3689",
+        "quote": "23.完善深汕特别合作区烟草专卖执法人员、装备配置，加大我市与外地交界地带、废弃厂房等监控巡查力度，拓展烟草市场监管覆盖面，及时掌握烟草市场动态变化，严防外地烟草制假活动转移扩散至我市。（责任单位：深圳市烟草专卖局、市公安局）",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:3690-3780",
+        "quote": "24.完善跨区域打击涉烟违法犯罪活动协作机制，加大涉烟案件上下游追踪力度，联合周边重点地区侦办跨省市重大案件，合力压缩烟草制假活动生存空间。（责任单位：市公安局、深圳市烟草专卖局）",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:3781-3799",
+        "quote": "（八）严查物流寄递中转涉烟违法活动。",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:3900-4094",
+        "quote": "26.加强物流企业和物流场站管理，组织开展联合执法检查，提醒督促货运物流企业落实烟草准运证管理规定，查处利用物流渠道非法运输烟草专卖品违法活动，依法处理违规包庇、主动参与违法活动的货运物流企业及站点。对互联网货运平台企业开展政策宣贯和约谈提醒，督促企业完善内控机制建设，加强从业人员教育，落实平台企业与执法部门信息互通和联合惩戒机制。（责任单位：深圳市烟草专卖局、市公安局、市交通运输局）",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:4095-4279",
+        "quote": "27.加强与高速公路、铁路等运输数据联动与信息共享，强化涉烟运输车辆数据分析和预警模型建设，依托国道、省道常设检查站、流动稽查点，精准拦截非法运输涉烟产品车辆，全力截断违法涉烟产品运输通道。紧盯铁路运输通道，拦截查处途经我市利用铁路实施非法涉烟产品运输活动，提升涉烟中转分销活动打击水平。（责任单位：市公安局、深圳市烟草专卖局、市交通运输局、广州铁路公安局深圳公安处）",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:4280-4458",
+        "quote": "28.加强寄递企业管理和寄递渠道监管，督促寄递企业完善智能安检设备配置，严格落实涉烟产品限量寄递规定及寄递安全三项制度等相关要求，从严处理参与涉烟违法活动的寄递企业及寄递网点。完善与寄递企业数据对接渠道，为打击寄递渠道涉烟违法活动提供支持。组织开展打击寄递渠道涉烟违法活动专项行动，联合查办寄递渠道涉烟案件。（责任单位：深圳市邮政管理局、深圳市烟草专卖局）",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:4459-4475",
+        "quote": "（九）净化烟草零售市场环境秩序。",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:4476-4601",
+        "quote": "29.严格落实涉企行政检查工作要求，综合运用信用监管、“双随机、一公开”监管、重点监管等手段，加强12313烟草市场监管服务热线数据和数字化工具、平台数据分析，精准查处零售市场售卖违法涉烟产品行为，净化烟草市场秩序环境。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:4602-4712",
+        "quote": "30.严厉打击违法违规经营涉烟产品地下组织者，加大跨省市倒烟、贩烟等扰乱烟草市场秩序违法活动整治力度，严肃追究持证烟草零售户倒卖真品烟草制品或销售走私涉烟产品等非法经营行为的责任。（责任单位：深圳市烟草专卖局、市公安局）",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:4713-4862",
+        "quote": "31.开展烟草零售市场售假活动摸底排查，加强连锁便利店售假问题整治工作，深挖幕后运输送货团伙，争取实现源头打击。全面落实《广东省反走私综合治理条例》相关规定，加大流通领域无合法来源进口涉烟产品查缉力度，严厉惩治违法商户及为违法经营活动提供帮助和便利的参与者。（责任单位：深圳市烟草专卖局、市公安局）",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:4863-4974",
+        "quote": "32.进一步理顺监管职责，组织开展无证经营涉烟产品清查专项工作，对校园周边、集贸市场、夜市摊点、景区门店、工地等重点区域进行拉网式清查，依法查处未经许可经营涉烟产品零售业务行为。（责任单位：深圳市烟草专卖局、市市场监管局）",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:4975-4992",
+        "quote": "（十）清理整治互联网涉烟违法活动。",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:4993-5184",
+        "quote": "33.及时互通网络涉烟违法违规线索，完善网络涉烟监测平台、社会协同共治系统涉烟处置项目建设，提升网络涉烟信息监测预警和违法信息清理处置能力。指导互联网平台企业完善内控机制，压实平台主体责任，推动企业自主清理、及时处置互联网涉烟违法信息并向监管部门报告处置情况，对措施不力、拒不配合的平台企业依法依规予以处罚。（责任单位：深圳市烟草专卖局、市委网信办、市市场监管局、深圳市通信管理局）",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:5185-5289",
+        "quote": "34.完善公安、市场监管、通信管理、烟草专卖等部门间的线上监测、线索移交、联合清理、落地查处协作机制，穿透式打击治理互联网涉烟违法活动。（责任单位：深圳市烟草专卖局、市公安局、市市场监管局、深圳市通信管理局）",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:5290-5305",
+        "quote": "（十一）严查涉电子烟违法活动。",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:5306-5472",
+        "quote": "35.组织开展专项行动，加大非法生产、批发、运输、销售电子烟和电子烟出口回流等违法犯罪活动打击整治力度，增强执法震慑力度，规范电子烟市场秩序。加强电子烟涉毒风险排查，进一步强化电子烟涉毒涉成瘾性物质打击整治，严厉打击制售“上头电子烟”等违法活动。（责任单位：市公安局、深圳市烟草专卖局、市市场监管局、广东海警局直属分局、深圳海警局）",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:5473-5623",
+        "quote": "36.贯彻国家限制类产业管理要求，严格落实电子烟产业政策，严禁违规新建项目（含“草本雾化”等无烟碱电子烟、无烟气烟草制品等），严格规范涉电子烟固定资产投资，加强产能管理，推动供需平衡，协调探索推进产业质量提升与标准化建设，持续引导提升企业合规经营水平。（责任单位：深圳市烟草专卖局、市工业和信息化局）",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:5624-5750",
+        "quote": "37.积极推动实现烟草部门与海关部门电子烟出口信息联网即时反馈，加大出口电子烟风险布控与精准查验力度，联动查处虚假报关、灰色清关问题，严厉打击、坚决遏制出口回流违法活动，有效防范应对电子烟出口贸易风险。（责任单位：深圳海关、深圳市烟草专卖局、市商务局）",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:5751-5926",
+        "quote": "38.加强互联网平台管理，严查利用互联网宣传引流及零售市场利用网络送货平台售卖调味电子烟违法活动，净化电子烟市场环境。严格落实医疗器械注册、备案和食品饮料安全管理规定，严防假借医疗器械、食品饮料等名义制售“草本雾化”等不含烟碱电子烟产品以及尼古丁袋、口含烟等无烟气烟草制品，依法查处相关违法活动。（责任单位：深圳市烟草专卖局、市公安局、市市场监管局）",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:5927-6004",
+        "quote": "39.支持和探索建立出口电子烟产品公共检测平台，助力我市电子烟生产企业提升出口产品质量，增强出口风险防范能力。（责任单位：深圳市烟草专卖局、市市场监管局）",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:6005-6022",
+        "quote": "（十二）坚决遏制新的涉烟违法活动。",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:6023-6114",
+        "quote": "40.加强各类新的涉烟产品政策宣传，强化烟草质量监督检测站各类涉烟产品检验检测能力建设，完善涉烟新产品价格认定标准，为打击新的涉烟违法活动提供支持保障。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:6115-6283",
+        "quote": "41.依法维护烟草专卖部门对各类涉烟产品属性和范围的认定权威，强化涉烟产品鉴别检测报告在涉烟案件办理中的支撑作用，严禁未经许可生产销售含有烟草、烟碱成分的涉烟产品和不含烟碱的电子烟产品，依法查处非法制售空管烟、茶烟、花烟等外观形状、使用方式、主要功能与烟草类似的产品，依法追究相关人员的法律责任。（责任单位：深圳市烟草专卖局、市公安局）",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:6284-6290",
+        "quote": "四、保障措施",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:6291-6320",
+        "quote": "（十三）设立深圳市全链条打击涉烟违法活动工作联席会议制度。",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:6321-6631",
+        "quote": "42.为统筹协调全市全链条打击涉烟违法活动工作，设立深圳市全链条打击涉烟违法活动工作联席会议（以下简称“联席会议”）制度，成员单位包括深圳市烟草专卖局、市委网信办、市中级人民法院、市人民检察院、市工业和信息化局、市公安局、市司法局、市财政局、市交通运输局、市商务局、市市场监管局、市网格办、深圳海关、深圳市通信管理局、深圳市邮政管理局、广东海警局直属分局、深圳海警局、广州铁路公安局深圳公安处等单位。联席会议由深圳市烟草专卖局主要负责同志任召集人，市公安局、市市场监管局、深圳海关负责同志任副召集人。联席会议不设实体性办事机构，办公室设在深圳市烟草专卖局，承担联席会议日常工作。（责任单位：深圳市烟草专卖局、各有关单位）",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:6632-6651",
+        "quote": "（十四）完善烟草专卖执法政策体系保障。",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:6652-6757",
+        "quote": "43.保障烟草行业垂直管理体系有效运行，支持烟草专卖部门在烟草市场监管工作中严格落实烟草行业涉企检查、信用监管等市场监管要求，联合加强烟草市场主体信用惩戒。（责任单位：深圳市烟草专卖局、市司法局、市市场监管局）",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:6758-6893",
+        "quote": "44.加快完善推广我市“两法衔接”平台，强化烟草专卖行政执法与刑事司法有效衔接，完善涉烟刑事案件办理机制，进一步明确行政执法与刑事司法证据转化规则和涉烟刑事案件移送标准，确保涉烟案件办理衔接顺畅、高效。（责任单位：市人民检察院、深圳市烟草专卖局、市公安局、市市场监管局）",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:6894-6915",
+        "quote": "（十五）强化打击涉烟违法活动技术装备支撑。",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:6916-7012",
+        "quote": "45.加强打击涉烟违法活动执法装备、技术保障，加快智能识别设备、快速烟草检测工具、移动终端、无人侦查设备等新型装备研制与运用，提升执法能力和执法效率。（责任单位：深圳市烟草专卖局、各有关单位）",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:7013-7092",
+        "quote": "46.进一步完善国内外烟草标样数据库，提升涉烟产品鉴别检验能力和工作效率，积极研究推进烟草鉴别检测与物证鉴定有机融合。（责任单位：深圳市烟草专卖局、市公安局）",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:7093-7218",
+        "quote": "47.强化我市涉烟情报研判体系建设，加强执法部门办案数据信息共享，建立完善各部门涉烟数据库，强化涉烟情报分析研判，提升打击涉烟违法活动现代化水平，深挖拓线查办大要案件。（责任单位：市公安局、深圳海关、广东海警局直属分局、深圳海警局、深圳市烟草专卖局）",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:7219-7238",
+        "quote": "（十六）强化打击涉烟违法活动经费保障。",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:7239-7314",
+        "quote": "48.持续完善烟草行业经费管理制度，烟草专卖部门履行经费保障职责，为各执法部门办理涉烟案件、实施跨境打击等提供有力支撑。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:7315-7378",
+        "quote": "49.完善涉烟举报奖励政策，提升群众参与举报投诉积极性，拓展情报线索来源，构建群防群治工作格局。（责任单位：深圳市烟草专卖局）",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:7379-7394",
+        "quote": "（十七）强化专业执法力量保障。",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:7395-7523",
+        "quote": "50.根据国家烟草专卖局工作部署，探索建立委托执法工作机制，加强执法力量保障。推进执法队伍规范化专业化建设，加大人才选拔、培养力度，开展跨部门联合交流培训，提升执法队伍能力素质。加强执法监督，坚持规范公正文明执法。（责任单位：深圳市烟草专卖局、各有关单位）",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:7524-7532",
+        "quote": "公开方式：不公开",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:7533-7543",
+        "quote": "抄送：区各有关单位。",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:7544-7584",
+        "quote": "深圳市烟草专卖局办公室                  2026年7月1日印发",
+        "source_ref": "seg-111"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:264-333",
+            "quote": "《深圳市关于全链条打击涉烟违法活动的实施方案》已经市政府同意，现予印发，请认真组织实施。实施过程中遇到的问题，请径向深圳市烟草专卖局反映。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "组织实施",
+          "concept_id": null
+        },
+        "object": {
+          "text": "《深圳市关于全链条打击涉烟违法活动的实施方案》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "组织实施",
+          "target": "《深圳市关于全链条打击涉烟违法活动的实施方案》",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "请认真组织实施",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "组织实施"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1319-1430",
+            "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "完善建设",
+          "concept_id": null
+        },
+        "object": {
+          "text": "全市沿海人防、物防、技防设施",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "完善建设",
+          "target": "全市沿海人防、物防、技防设施",
+          "change_type": "改造",
+          "change_dimensions": [
+            "功能",
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "进一步筑牢海岸监管防线",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "完善建设"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1319-1430",
+            "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "强化治理",
+          "concept_id": null
+        },
+        "object": {
+          "text": "重点海域、滩涂、码头、船舶等",
+          "type": "场所",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "强化治理",
+          "target": "重点海域、滩涂、码头、船舶等",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "进一步筑牢海岸监管防线",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "强化治理"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1319-1430",
+            "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "综合运用",
+          "concept_id": null
+        },
+        "object": {
+          "text": "无人机、光电雷达等技术手段",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "综合运用",
+          "target": "无人机、光电雷达等技术手段",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "进一步筑牢海岸监管防线",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "综合运用"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1431-1531",
+            "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+            "source_ref": "seg-046"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "加强走访检查",
+          "concept_id": null
+        },
+        "object": {
+          "text": "我市海域码头及沿海渔村",
+          "type": "场所",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强走访检查",
+          "target": "我市海域码头及沿海渔村",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "提升群众举报涉烟违法活动积极性",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "加强走访检查"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1431-1531",
+            "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+            "source_ref": "seg-046"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "深入宣传",
+          "concept_id": null
+        },
+        "object": {
+          "text": "举报途径及奖励办法",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "深入宣传",
+          "target": "举报途径及奖励办法",
+          "change_type": "其他",
+          "change_dimensions": [
+            "信息完整性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "提升群众举报涉烟违法活动积极性",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "深入宣传"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:3466-3575",
+            "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+            "source_ref": "seg-069"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "深入推进",
+          "concept_id": null
+        },
+        "object": {
+          "text": "烟草专卖网格化管理",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "深入推进",
+          "target": "烟草专卖网格化管理",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "坚决遏制烟草制假活动",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "深入推进"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:3466-3575",
+            "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+            "source_ref": "seg-069"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加强培训",
+          "concept_id": null
+        },
+        "object": {
+          "text": "网格员识别涉烟违法活动能力",
+          "type": "人员",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强培训",
+          "target": "网格员识别涉烟违法活动能力",
+          "change_type": "其他",
+          "change_dimensions": [
+            "质量"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "坚决遏制烟草制假活动",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "加强培训"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:3466-3575",
+            "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+            "source_ref": "seg-069"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加大巡查发现力度",
+          "concept_id": null
+        },
+        "object": {
+          "text": "非法涉烟产品",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加大巡查发现力度",
+          "target": "非法涉烟产品",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "坚决遏制烟草制假活动",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "加大巡查发现力度"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:3800-3899",
+            "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+            "source_ref": "seg-073"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "加强排查走访",
+          "concept_id": null
+        },
+        "object": {
+          "text": "传统仓库、移动仓库及各类新型仓储设施",
+          "type": "场所",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强排查走访",
+          "target": "传统仓库、移动仓库及各类新型仓储设施",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "及时发现并上报非法储存涉烟产品违法行为，依法进行查处",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "加强排查走访"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:3800-3899",
+            "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+            "source_ref": "seg-073"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "及时发现并上报",
+          "concept_id": null
+        },
+        "object": {
+          "text": "非法储存涉烟产品违法行为",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "及时发现并上报",
+          "target": "非法储存涉烟产品违法行为",
+          "change_type": "治理",
+          "change_dimensions": [
+            "状态",
+            "合规性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": null
+        },
+        "scopes": [],
+        "purpose": "依法进行查处",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "及时发现并上报"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:264-333",
+            "quote": "《深圳市关于全链条打击涉烟违法活动的实施方案》已经市政府同意，现予印发，请认真组织实施。实施过程中遇到的问题，请径向深圳市烟草专卖局反映。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府（大鹏新区管委会、深汕特别合作区管委会）",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:230-263",
+                "quote": "各区人民政府（大鹏新区管委会、深汕特别合作区管委会），市有关单位：",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1319-1430",
+            "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府（含大鹏、深汕管委会，下同）",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1319-1430",
+                "quote": "4.完善全市沿海人防、物防、技防设施建设，强化重点海域、滩涂、码头、船舶等综合治理，综合运用无人机、光电雷达等技术手段，进一步筑牢海岸监管防线。［责任单位：市公安局、深圳市烟草专卖局，各区政府（含大鹏、深汕管委会，下同）］",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1431-1531",
+            "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+            "source_ref": "seg-046"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1431-1531",
+                "quote": "5.加强我市海域码头及沿海渔村走访检查，通过张贴海报标语、发放宣传手册、播放宣传视频等方式深入宣传举报途径及奖励办法，提升群众举报涉烟违法活动积极性。（责任单位：深圳市烟草专卖局、市公安局，各区政府）",
+                "source_ref": "seg-046"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:3466-3575",
+            "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+            "source_ref": "seg-069"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3466-3575",
+                "quote": "22.深入推进烟草专卖网格化管理，加强网格员识别涉烟违法活动能力培训，加大非法涉烟产品巡查发现力度，一体强化“打、防、管、治、宣”建设，坚决遏制烟草制假活动。（责任单位：深圳市烟草专卖局、市公安局、市网格办，各区政府）",
+                "source_ref": "seg-069"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:3800-3899",
+            "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+            "source_ref": "seg-073"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "福田区人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3800-3899",
+                "quote": "25.组织烟草专卖稽查员、网格员等加强排查走访，强化传统仓库、移动仓库及各类新型仓储设施检查，及时发现并上报非法储存涉烟产品违法行为，依法进行查处。（责任单位：深圳市烟草专卖局、市网格办，各区政府）",
+                "source_ref": "seg-073"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "请认真组织实施"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "进一步筑牢海岸监管防线"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升群众举报涉烟违法活动积极性"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-7",
+          "AC-8",
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "坚决遏制烟草制假活动"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "及时发现并上报非法储存涉烟产品违法行为，依法进行查处"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "依法进行查处"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 11,
+        "actor_scope_count": 5,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 6,
+        "work_item_count": 6,
+        "responsibility_matter_count": 6,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "normative_issuance",
+    "document_processing_mode": "single_authority_implementation",
+    "document_scene_hints": {
+      "document_scene": "normative_issuance",
+      "processing_mode": "single_authority_implementation",
+      "extraction_scope": "只抽取印发机关向福田区下达的当前执行、反馈、报送或区级责任条款；制度正文的定义、背景、法律依据、公众行为和其他地区责任放入background_refs，不生成当前WorkItem。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [
+          "现予印发"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:normative_issuance"
+    },
+    "extraction_receipt": {
+      "mode": "focused_retry_after_truncation",
+      "reason": "full_document_pass_reached_output_limit",
+      "full_completion_tokens": 24000,
+      "source_segment_count": 111,
+      "focused_segment_count": 96,
+      "focus_index_count": 61,
+      "concept_menu": "omitted"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a5b74ef72-635e-4313-a2bb-938e1361e569a",
+  "source_fingerprint": "e4d366f5c35d79fd9f696f001056f52debe829c9185fc5c90f026abede46f109",
+  "package_fingerprint": "a29fefbfc32519c311a7ce3659f428b66810da2590518c2ab86fce7d7eb8303d",
+  "document": {
+    "title": "研究交通、住建有关工作的会议交办",
+    "sender": "研究交通、住建有关工作的会议交办",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "81645177d5e693c7937fb19982477324c12a13a4ab56ce18df376f9b6e40bc4f",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/研究交通、住建有关工作的会议交办.docx.md",
+      "name": "研究交通、住建有关工作的会议交办.docx.md",
+      "format": "docx",
+      "size_bytes": 5125,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8281fe940266d3c81089900926fb77b55f56107d34ad3aff246b63c2b27b013d",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件1：南山区深业云海湾小区周边道路噪音信访问题化解处置.pdf.md",
+      "name": "附件1：南山区深业云海湾小区周边道路噪音信访问题化解处置.pdf.md",
+      "format": "pdf",
+      "size_bytes": 22248,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0e6fc381aa2d84bb9e710d36b679cd18ba5b9080fe7a0da4cff161baac704c13",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件2：我市城市更新高中风险项目处置情况的报告.pdf.md",
+      "name": "附件2：我市城市更新高中风险项目处置情况的报告.pdf.md",
+      "format": "pdf",
+      "size_bytes": 16606,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "28c28bd048ad194c123838540c56702610ea639355893436ccdfb3731e4ff177",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件3：参会人员名单.pdf.md",
+      "name": "附件3：参会人员名单.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1441,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "e62b2a95a3f62542cfda4fe384b6ff8b4a534c5d430e9f7e34a5611ee8804f2f",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1811,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "372b6f40bceeb50b7b47dc5bf78517cc6cde31dd1d6077dcea248297218b4660",
+      "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/研究交通、住建有关工作的会议交办.ofd.md",
+      "name": "研究交通、住建有关工作的会议交办.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5228,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：研究交通、住建有关工作的会议交办.docx.md\n\n研究交通、住建有关工作的会议交办\n\n2026年5月20日下午，代金涛副市长主持召开会议，研究交通、住建等领域有关事宜，部署下一步工作，产耀东同志和有关单位负责同志参加。会议交办如下：\n\n一、关于南山区深业云海湾小区周边道路噪音信访事宜\n\n据汇报，2026年1月前海实施交通组织调整，将货车由地面道路改为地下道路行驶，因前海地下道路（临海大道）与南坪快速二期衔接段桥梁伸缩缝、隧道横截沟间隙，货车通过时产生较大噪音，引发周边深业云海湾小区居民信访投诉。为妥善解决此事，市交通局综合考虑地形、施工、交通等条件，认为该路段不具备设置全封闭声屏障条件，并商各相关单位研究提出降噪的近期、中远期方案：近期拟通过路面工程、限速限道、夜间限行分流等交通组织管理措施；中远期拟加快建设月亮湾大道—南坪二期衔接匝道工程，完善疏港货运交通网络，分流前湾片区货运压力，从根源上解决噪音问题。综合各单位意见，会议议定如下：\n\n（一）提高站位压实责任。深业云海湾周边道路噪声问题事关群众居住安宁与切身利益，市交通局、市信访局和南山区政府等单位要提高思想认识，坚持以人民为中心，树立和践行正确政绩观，认真落实中央生态环保督察要求，严格按照市委市政府工作部署，按照近期见效、中期治本的总体思路，推动各项整治措施落地见效，切实化解信访矛盾、维护社会稳定。\n\n（二）加快做好交通降噪工作。市交通局会同前海管理局，做好路面工程降噪工作，加快落实桥梁伸缩缝、桥台改造、隧道口横截沟改造、路面整修及降噪沥青摊铺等措施。\n\n（三）加强交通组织管控。市公安交管局要完善货车分流举措，按照前海道路交通规划，深化研究前海地下道路货车夜间限行分流方案，并结合片区交通流量、群众诉求等情况，择机启动实施；落实货车在前海地下道路限速、限道等交通组织管理措施，加大执法力度，确保货车降低速度、按道行驶，减少行驶噪音。\n\n（四）提速周边重点路网工程建设。市交通局会同市发改委等单位，加快建设月亮湾大道—南坪二期衔接匝道工程，尽快明确本项目投资主体和建设单位，倒排工期、压茬推进，确保尽快建成通车，推动片区货运交通组织调整，以解决货车通行噪音问题。请产耀东同志近期专题研究一次。\n\n（五）积极做好群众工作。请南山区政府切实落实属地责任，会同前海管理局、市交通局等单位，建立政府与小区业主常态化沟通平台，定期通报工作进展，面对面做好情况说明，及时回应居民诉求，积极争取居民理解支持，全力维护社会和谐稳定。\n\n二、关于重点城市更新项目盘活处置\n\n（一）加快重点风险项目源头化解。一是市住建局（市城更局）会同市规自局、各区政府等单位，牢固树立和践行正确政绩观，认真落实市委、市政府近期关于城市更新工作的部署要求，聚焦16个高风险项目和30个中风险项目，坚持市场化、法治化原则，在2026年6月底前，“一项目一策”制定盘活处置方案及信访维稳预案，特别是全力妥善解决拖欠安置过渡费、回迁安置难等问题，从源头化解信访维稳风险，为APEC会议在我市顺利举办，营造安全稳定的社会环境。二是市住建局（市城更局）要切实扛起行业部门主管责任，加强宏观统筹、整体推进，加大现场跟踪督促力度，特别是每月更新完善高、中风险项目盘活处置工作进展情况表，确保取得实质性成效。三是各区政府（含大鹏管委会）要切实扛起属地责任，结合项目实际，因地制宜采取“清调供”、“收储供”、行政征收、土地整备、转政府主导等方式，倒排工期、挂图作战，努力以最快速度依法依规盘活辖区内城市更新风险项目。\n\n（二）持续攻坚百个城市更新项目。市住建局（市城更局）要会同市规自局、市交通局（市轨道办）、市教育局、地铁集团和各区政府等单位，以“钉钉子”精神抓紧抓实百个城市更新项目攻坚工作，实时调度掌握项目推进动态，落细落实与《住宅项目规范》相衔接的规划审批细化规则，全力保续建、促新开、抓盘活，切实形成更多实物工作量。要定期深入一线，靠前指挥调度，加强督导检查，及时协调解决痛点堵点难点问题，统筹做好学校、地铁等周边配套基础设施规划建设，全力推动攻坚工作提速增效。\n\n以上交办事项，市政府将定期调度督办，请各相关单位抓好落实。\n\n市政府办公厅\n\n2026年5月  日\n\n（联系人及电话：魏程瑞，18033061032；赵森，13691805690）",
+    "primary_text_sha256": "9b13538c8492ce14acbe233071988037f4bbfdf1f2c3a63aa0b376af4acd0c91",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e62b2a95a3f62542cfda4fe384b6ff8b4a534c5d430e9f7e34a5611ee8804f2f",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:218-237",
+            "source_quote": "产耀东副秘书长和有关单位负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "372b6f40bceeb50b7b47dc5bf78517cc6cde31dd1d6077dcea248297218b4660",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/研究交通、住建有关工作的会议交办.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:86-95",
+            "source_quote": "单位负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:598-611",
+            "source_quote": "市交通局会同前海管理局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:838-849",
+            "source_quote": "市交通局会同市发改委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:982-1011",
+            "source_quote": "会同前海管理局、市交通局等单位，建立政府与小区业主常态化",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1112-1141",
+            "source_quote": "局）会同市规自局、各区政府等单位，牢固树立和践行正确政绩",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1545-1574",
+            "source_quote": "要会同市规自局、市交通局（市轨道办）、市教育局、地铁集团",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8281fe940266d3c81089900926fb77b55f56107d34ad3aff246b63c2b27b013d",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件1：南山区深业云海湾小区周边道路噪音信访问题化解处置.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2135-2173",
+            "source_quote": "4月7日，市信联办发出工作提醒函，明确了“南山区人民政府牵头搭建沟通平台；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2187-2217",
+            "source_quote": "战略规划和管理、道路管理的角度出发，牵头研究制定降噪方案；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2217-2241",
+            "source_quote": "前海管理局积极配合，按照市交通运输局指导意见，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2450-2502",
+            "source_quote": "5月18日，市交通运输局谭权副局长及南山管理局负责同志在市交通运输局接访，对居民开展耐心细致的政策解",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3656-3693",
+            "source_quote": "5月17日，市交通运输局会同市公安局交通管理局专题研究交通设施完善措施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3738-3772",
+            "source_quote": "市交通运输局已配合做好标志、标牌、标线、限高架等交通设施完善工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3840-3886",
+            "source_quote": "市交通运输局牵头开展了前海地下道路限行分流方案研究，提出了三项比选方案并征求了各单位意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "0e6fc381aa2d84bb9e710d36b679cd18ba5b9080fe7a0da4cff161baac704c13",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件2：我市城市更新高中风险项目处置情况的报告.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:159-188",
+            "source_quote": "况，并提出分级分类处置措施，进一步会同各区切实做好城市更",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:658-686",
+            "source_quote": "我局坚持城市更新项目风险源头防控，会同各区开展存量项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:716-745",
+            "source_quote": "会同各区采取“一项目一方案”推动风险项目盘活，并在市委政",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:820-849",
+            "source_quote": "起用时近一个月时间，先后赴各区开展调研，会同各区城市更新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:964-993",
+            "source_quote": "议期间城市更新领域社会稳定的通知》，会同各区加强城市更新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3783-3796",
+            "source_quote": "我局将会同各区按照“一项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4567-4596",
+            "source_quote": "府组织业务骨干作为专班，负责推进原市场主体清退及物业权利",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5417-5446",
+            "source_quote": "局将会同各区用好用全已出台政策，完善项目处置方案，杜绝拖",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5822-5844",
+            "source_quote": "在市委政法委的指导下，会同各区做好高风险项",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 23,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e62b2a95a3f62542cfda4fe384b6ff8b4a534c5d430e9f7e34a5611ee8804f2f",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:218-237",
+            "source_quote": "产耀东副秘书长和有关单位负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "372b6f40bceeb50b7b47dc5bf78517cc6cde31dd1d6077dcea248297218b4660",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/研究交通、住建有关工作的会议交办.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:86-95",
+            "source_quote": "单位负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:598-611",
+            "source_quote": "市交通局会同前海管理局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:838-849",
+            "source_quote": "市交通局会同市发改委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:982-1011",
+            "source_quote": "会同前海管理局、市交通局等单位，建立政府与小区业主常态化",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1112-1141",
+            "source_quote": "局）会同市规自局、各区政府等单位，牢固树立和践行正确政绩",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1545-1574",
+            "source_quote": "要会同市规自局、市交通局（市轨道办）、市教育局、地铁集团",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8281fe940266d3c81089900926fb77b55f56107d34ad3aff246b63c2b27b013d",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件1：南山区深业云海湾小区周边道路噪音信访问题化解处置.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2135-2173",
+            "source_quote": "4月7日，市信联办发出工作提醒函，明确了“南山区人民政府牵头搭建沟通平台；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2187-2217",
+            "source_quote": "战略规划和管理、道路管理的角度出发，牵头研究制定降噪方案；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2217-2241",
+            "source_quote": "前海管理局积极配合，按照市交通运输局指导意见，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2450-2502",
+            "source_quote": "5月18日，市交通运输局谭权副局长及南山管理局负责同志在市交通运输局接访，对居民开展耐心细致的政策解",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3656-3693",
+            "source_quote": "5月17日，市交通运输局会同市公安局交通管理局专题研究交通设施完善措施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3738-3772",
+            "source_quote": "市交通运输局已配合做好标志、标牌、标线、限高架等交通设施完善工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3840-3886",
+            "source_quote": "市交通运输局牵头开展了前海地下道路限行分流方案研究，提出了三项比选方案并征求了各单位意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "0e6fc381aa2d84bb9e710d36b679cd18ba5b9080fe7a0da4cff161baac704c13",
+        "path": "验证数据集-300-md/a5b74ef72-635e-4313-a2bb-938e1361e569a_研究交通、住建有关工作的会议交办/附件2：我市城市更新高中风险项目处置情况的报告.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:159-188",
+            "source_quote": "况，并提出分级分类处置措施，进一步会同各区切实做好城市更",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:658-686",
+            "source_quote": "我局坚持城市更新项目风险源头防控，会同各区开展存量项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:716-745",
+            "source_quote": "会同各区采取“一项目一方案”推动风险项目盘活，并在市委政",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:820-849",
+            "source_quote": "起用时近一个月时间，先后赴各区开展调研，会同各区城市更新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:964-993",
+            "source_quote": "议期间城市更新领域社会稳定的通知》，会同各区加强城市更新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3783-3796",
+            "source_quote": "我局将会同各区按照“一项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4567-4596",
+            "source_quote": "府组织业务骨干作为专班，负责推进原市场主体清退及物业权利",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5417-5446",
+            "source_quote": "局将会同各区用好用全已出台政策，完善项目处置方案，杜绝拖",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5822-5844",
+            "source_quote": "在市委政法委的指导下，会同各区做好高风险项",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "研究交通、住建有关工作的会议交办.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "附件3：参会人员名单.pdf.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

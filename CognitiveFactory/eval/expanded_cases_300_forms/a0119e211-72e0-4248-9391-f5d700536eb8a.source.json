@@ -1,0 +1,117 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0119e211-72e0-4248-9391-f5d700536eb8a",
+  "source_fingerprint": "800b7cae952ba5d0aeb364b4734202641987bd0c9c2c2d4d69e0b96a82e6a433",
+  "package_fingerprint": "a36f98f850f1da30f8e9f2ae2a4c75a9cb73f56a0c948b76e549e263dca20aa3",
+  "document": {
+    "title": "关于做好2026年安排工作退役士兵移交安置工作的通知",
+    "sender": "",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "bcd8dd39fe5e26999b9762d98fee3d22af36b0131b810d7d11ee07b4ed5dc894",
+      "path": "验证数据集-300-md/a0119e211-72e0-4248-9391-f5d700536eb8a_关于做好2026年安排工作退役士兵移交安置工作的通知/关于做好2026年安排工作退役士兵移交安置工作的通知.ofd.md",
+      "name": "关于做好2026年安排工作退役士兵移交安置工作的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 82,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "9e85000eac6098bdbd2eb10615f3618fc3646fb4b1701c74d635ae49fe533db3",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1247,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于做好2026年安排工作退役士兵移交安置工作的通知.ofd.md\n\n[OFD 没有可提取的文本对象；可能是空表单或图像签章文件。]",
+    "primary_text_sha256": "70d5e5c1ba56834629cea28e97760c0c3ea02b89079e073a737ad72b434d24f8",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:9e85000eac6098bdbd2eb10615f3618fc3646fb4b1701c74d635ae49fe533db3",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-18642f3ba958428da25b",
+      "case_id": "a0119e211-72e0-4248-9391-f5d700536eb8a",
+      "role": "lead",
+      "unit": "区退役军人局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:9e85000eac6098bdbd2eb10615f3618fc3646fb4b1701c74d635ae49fe533db3",
+      "quote": "拟办意见：建议请区退役军人局刘庆元同志牵头，会同区委组织部、区国资局等相关部门，按照通知要求做好安置工作，确保完成我区工作任务",
+      "locator": "chars:293-356",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-73df0e2e4ddb9e559f8f",
+      "case_id": "a0119e211-72e0-4248-9391-f5d700536eb8a",
+      "role": "co",
+      "unit": "区委组织部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:9e85000eac6098bdbd2eb10615f3618fc3646fb4b1701c74d635ae49fe533db3",
+      "quote": "拟办意见：建议请区退役军人局刘庆元同志牵头，会同区委组织部、区国资局等相关部门，按照通知要求做好安置工作，确保完成我区工作任务",
+      "locator": "chars:293-356",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6242389c47ec6d00c5f6",
+      "case_id": "a0119e211-72e0-4248-9391-f5d700536eb8a",
+      "role": "co",
+      "unit": "区国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:9e85000eac6098bdbd2eb10615f3618fc3646fb4b1701c74d635ae49fe533db3",
+      "quote": "拟办意见：建议请区退役军人局刘庆元同志牵头，会同区委组织部、区国资局等相关部门，按照通知要求做好安置工作，确保完成我区工作任务",
+      "locator": "chars:293-356",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

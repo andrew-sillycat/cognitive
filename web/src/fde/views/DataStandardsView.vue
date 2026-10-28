@@ -1,139 +1,32 @@
 <template>
-  <section class="standards-page">
-    <header class="page-head">
-      <div>
-
-        <h1>数据标准</h1>
-        <p>统一业务字段可复用的数据类型、值域、格式、单位与安全分级，并通过术语引用保持命名一致。</p>
-      </div>
-      <n-button type="primary" disabled title="数据标准 Repository 尚未接入">新建数据标准</n-button>
-    </header>
-
-    <div class="toolbar" aria-label="数据标准筛选">
-      <n-input class="search" disabled placeholder="搜索标准编码、名称或关联术语" />
-      <n-select class="filter" disabled placeholder="全部状态" :options="[]" />
-      <n-select class="filter" disabled placeholder="全部值域" :options="[]" />
-    </div>
-
-    <div class="workspace">
-      <section class="result-surface" aria-label="数据标准列表">
-        <ServiceGapState :state="ServiceStateEnum.Gap" message="数据标准 Repository 尚未实现" />
-      </section>
-      <aside class="contract-rail">
-        <span class="rail-kicker">DataStandardDef</span>
-        <h2>标准契约</h2>
-        <dl>
-          <div><dt>命名</dt><dd>引用业务术语</dd></div>
-          <div><dt>类型</dt><dd>数据类型与精度</dd></div>
-          <div><dt>约束</dt><dd>值域、格式、可空</dd></div>
-          <div><dt>语义</dt><dd>单位与业务规则</dd></div>
-          <div><dt>治理</dt><dd>安全级别与权威来源</dd></div>
-        </dl>
-      </aside>
-    </div>
+  <section class="value-types-page">
+    <header><h1>Value Types <small>{{ filtered.length }}</small></h1><n-button type="primary" @click="creating=true">＋ 新建 Value Type</n-button></header>
+    <div class="toolbar"><n-input v-model:value="search" placeholder="搜索编号、名称…" class="search" /><GroupFilter kind="value_type" /></div>
+    <p v-if="error" role="alert" class="error">{{ error }} <n-button size="small" @click="load">重试</n-button></p>
+    <div class="table-wrap"><table><thead><tr><th>Value Type</th><th>ID / Version</th><th>Base Type</th><th>Constraints</th><th>状态</th><th>分组</th></tr></thead><tbody><tr v-for="row in filtered" :key="row.id+'@'+row.version"><td>{{ row.name }}</td><td><code>{{ row.id }}</code><small>{{ row.version }}</small></td><td><code>{{ row.base_type }}</code></td><td><code>{{ JSON.stringify(row.constraints) }}</code></td><td><span class="pill">{{ row.status==='draft'?'草稿':row.status }}</span></td><td><AssetGroups :asset="{kind:'value_type',id:row.id,version:row.version}" @changed="load" /></td></tr></tbody></table></div>
+    <p v-if="!loading&&!filtered.length&&!error" class="empty">暂无匹配的 Value Types。</p>
+    <n-modal v-model:show="creating" preset="card" title="新建 Value Type" style="width:min(520px,94vw)">
+      <div class="form"><label>编号<n-input v-model:value="form.id" placeholder="如 CustomerCode" /></label><label>名称<n-input v-model:value="form.name" /></label><label>版本<n-input v-model:value="form.version" /></label><label>Base Type<n-select v-model:value="form.base_type" :options="baseTypes.map(value=>({label:value,value}))" /></label><label>约束（JSON）<n-input v-model:value="constraints" type="textarea" placeholder='{"regex":"^[A-Z]+$"}' /></label><label>来源<n-input v-model:value="form.source" /></label><p v-if="saveError" role="alert" class="error">{{ saveError }}</p></div>
+      <template #footer><div class="actions"><n-button @click="creating=false">取消</n-button><n-button type="primary" :loading="saving" @click="save">保存草稿</n-button></div></template>
+    </n-modal>
   </section>
 </template>
-
 <script setup lang="ts">
-import { NButton, NInput, NSelect } from 'naive-ui'
-import ServiceGapState from '../components/ServiceGapState.vue'
-import { ServiceStateEnum } from '../types'
+import { computed,onMounted,reactive,ref,watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { NButton,NInput,NModal,NSelect } from 'naive-ui'
+import GroupFilter from '../components/GroupFilter.vue'
+import AssetGroups from '../components/AssetGroups.vue'
+import { createValueType,groupScope,listValueTypes,type ValueType } from '../api/groups.api'
+const route=useRoute(),scope=computed(()=>groupScope(route.query)),rows=ref<ValueType[]>([]),search=ref(''),error=ref(''),loading=ref(false),creating=ref(false),saving=ref(false),saveError=ref(''),constraints=ref('{}')
+const baseTypes=['string','integer','long','double','decimal','boolean','date','timestamp']
+const form=reactive({id:'',name:'',version:'0.1.0',base_type:'string',source:''})
+const filtered=computed(()=>rows.value.filter(row=>(row.name+' '+row.id).toLowerCase().includes(search.value.toLowerCase())))
+let requestID=0
+async function load(){const id=++requestID;loading.value=true;error.value='';try{const result=await listValueTypes(scope.value,String(route.query.group||''));if(id===requestID)rows.value=result.items}catch(e){if(id===requestID){rows.value=[];error.value=String(e instanceof Error?e.message:e)}}finally{if(id===requestID)loading.value=false}}
+async function save(){saving.value=true;saveError.value='';try{const rules:unknown=JSON.parse(constraints.value);if(!rules||Array.isArray(rules)||typeof rules!=='object')throw new Error('约束必须为 JSON 对象');await createValueType(scope.value,{...form,constraints:rules as Record<string,unknown>,status:'draft'});creating.value=false;await load()}catch(e){saveError.value=String(e instanceof Error?e.message:e)}finally{saving.value=false}}
+watch(()=>[route.query.group,scope.value],load);onMounted(load)
 </script>
-
-<style lang="scss" scoped>
-.standards-page {
-  min-height: 100vh;
-  padding: 24px clamp(18px, 3vw, 34px) 48px;
-  color: var(--ink);
-}
-
-.page-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
-
-  h1 {
-    margin: 3px 0 6px;
-    font-family: system-ui, sans-serif;
-    font-size: 28px;
-    line-height: 1.2;
-  }
-
-  p {
-    max-width: 760px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.7;
-  }
-}
-
-.eyebrow,
-.rail-kicker {
-  color: var(--graph);
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.toolbar {
-  display: flex;
-  gap: 8px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.search { width: min(360px, 100%); }
-.filter { width: 150px; }
-
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  min-height: 440px;
-  border-bottom: 1px solid var(--line);
-}
-
-.result-surface {
-  min-width: 0;
-  display: grid;
-  place-items: center;
-  border-right: 1px solid var(--line);
-}
-
-.contract-rail {
-  padding: 22px 20px;
-  background: rgba(255, 255, 255, 0.42);
-
-  h2 {
-    margin: 5px 0 18px;
-    font-size: 15px;
-  }
-
-  dl { margin: 0; }
-
-  dl div {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line-soft);
-    font-size: 11px;
-  }
-
-  dt { color: var(--faint); }
-  dd { margin: 0; color: var(--ink); font-weight: 700; }
-}
-
-@media (max-width: 760px) {
-  .standards-page { padding: 18px 14px 36px; }
-  .page-head { flex-direction: column; }
-  .toolbar { flex-wrap: wrap; }
-  .search, .filter { width: 100%; }
-  .workspace { grid-template-columns: 1fr; }
-  .result-surface { min-height: 320px; border-right: 0; border-bottom: 1px solid var(--line); }
-}
+<style scoped>
+.value-types-page{padding:24px;min-height:100vh;background:#f5f7fa;color:#263248}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}h1{font-size:22px;margin:0}h1 small{color:#94a3b8;font-size:12px;font-weight:400}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:180px}.table-wrap{overflow:auto;background:#fff;border-radius:8px}table{width:100%;min-width:750px;border-collapse:collapse;font-size:12px}th,td{padding:14px 12px;text-align:left;border-bottom:1px solid #edf1f6;color:#6f8098}th{padding:11px 12px;background:#f8fafc;font-size:11px;font-weight:500;color:#94a3b8}code{font-family:monospace;font-size:11px;overflow-wrap:anywhere}td small{display:block;margin-top:4px;color:#94a3b8}.pill{background:#edf3ff;color:#547bb5;padding:3px 7px;border-radius:4px;font-size:10px}.empty{padding:40px;text-align:center;font-size:12px;color:#94a3b8}.error{color:#b45309;font-size:12px}.form{display:grid;gap:14px}label{font-size:12px;color:#8192aa}label :deep(.n-input),label :deep(.n-select){margin-top:5px}.actions{display:flex;gap:8px;justify-content:flex-end}
 </style>

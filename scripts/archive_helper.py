@@ -399,13 +399,19 @@ def register_entry(manifest: dict, root: Path, origpath: str, archivepath: str, 
         "sections": sections,
     }
 
-    key = record["origpath"]
+    # Records are keyed by archive destination, not source path. A single
+    # source file may be archived as multiple slices from different commits
+    # (or to different destinations), each with its own stable record; two
+    # records may therefore share ``origpath``. A destination may appear only
+    # once: an identical full re-registration is a no-op, and a differing
+    # record for the same destination is a conflict (never overwritten).
+    key = record["archivepath"]
     for existing in manifest.setdefault("entries", []):
-        if existing.get("origpath") == key:
+        if existing.get("archivepath") == key:
             if _record_key(existing) == _record_key(record):
                 return False
             raise ArchiveConflictError(
-                f"existing record for {key!r} conflicts with new registration"
+                f"existing record for archive path {key!r} conflicts with new registration"
             )
     manifest["entries"].append(record)
     return True
@@ -469,6 +475,30 @@ def verify_entry(entry: dict, root: Path) -> list[str]:
     return problems
 
 
+def verify_no_duplicate_archivepaths(entries: list[dict]) -> list[str]:
+    """Reject two records that share an archive destination.
+
+    A destination may be registered only once; two differing records for the
+    same archive path would be ambiguous provenance, so verification refuses
+    the manifest. Duplicate identical full records are already deduplicated at
+    registration and need not add a manifest item."""
+    problems: list[str] = []
+    seen: dict[str, tuple] = {}
+    for i, entry in enumerate(entries):
+        archivepath = entry.get("archivepath")
+        if not isinstance(archivepath, str):
+            continue  # structural problems are reported by verify_entry
+        key = _record_key(entry)
+        if archivepath in seen:
+            if seen[archivepath] != key:
+                problems.append(
+                    f"duplicate archivepath {archivepath!r} with differing records"
+                )
+        else:
+            seen[archivepath] = key
+    return problems
+
+
 # --- CLI ----------------------------------------------------------------------
 
 def main(argv: list[str]) -> int:
@@ -519,6 +549,8 @@ def main(argv: list[str]) -> int:
     for entry in manifest["entries"]:
         for p in verify_entry(entry, ROOT):
             problems.append(f"{entry.get('origpath')}: {p}")
+    for p in verify_no_duplicate_archivepaths(manifest["entries"]):
+        problems.append(p)
     if problems:
         print("verification failed:", file=sys.stderr)
         for p in problems:

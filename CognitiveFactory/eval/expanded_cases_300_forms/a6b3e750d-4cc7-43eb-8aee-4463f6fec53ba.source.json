@@ -1,0 +1,131 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba",
+  "source_fingerprint": "5a8f2518acfa39fcea8c0017ee8d79ef7400eefd62fb539e7f91f1bf03df2741",
+  "package_fingerprint": "1f7f078ac76b316a73f6ceb5dde4d5d8c01b551d9eb56e83d8f7bb57c120a892",
+  "document": {
+    "title": "深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函",
+    "sender": "深圳市医药和医疗器械产业办公室",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9ca1e67c36c26a8817cda3d645a666c8b2bbba5e2796f867dbc3a4ee71e2a641",
+      "path": "验证数据集-300-md/a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba_深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函/深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函.docx.md",
+      "name": "深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函.docx.md",
+      "format": "docx",
+      "size_bytes": 6165,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1157,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函.docx.md\n\n| 深圳市医药和医疗器械产业办公室 |\n| --- |\n\n市药械办函〔2026〕24号\n\n深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函\n\n各有关单位：\n\n为推动我市创新药企在深更好更快发展，形成示范效应，市领导近期会见了希格生科、默达生物、溪砾科技、莱芒生物等4家我市本地孵化成长的创新型医药企业。企业在会上提出相关诉求，市领导指示我办牵头，请各部门跟进办理。\n\n后续我办经与企业多次沟通并根据各部门职能，梳理形成了《支持深圳市生物医药企业发展分工表》（见附件）。请各有关单位按照市领导指示要求，对照分工表中涉及本单位职责的任务，认真研究并提出具体落实举措及办理计划，于2026年5月14日前将落实情况（填入分工表“落实情况”列）反馈我办联系人，后续请于每季度将本季度工作进展、存在问题等函告我办。\n\n专此致函。\n\n附件：支持我市生物医药企业发展分工表\n\n深圳市医药和医疗器械产业办公室\n\n（深圳市发展和改革委员会代章）\n\n2026年5月9日\n\n（联系人：叶旭兴，联系电话：15818648452）\n\n附件\n\n支持我市生物医药企业发展分工表\n\n| 序号 | 任务内容 | 任务内容 | 落实举措 | 责任单位 | 完成节点 | 落实情况 | 联系人及<br>联系方式 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | 资金支持 | 研发阶段：给予政策支持、融资支持等。 | 推动深创投、市区引导基金、松禾资本等机构协同发力，共同满足企业融资需求。 | 市财政局、福田区等 |  |  |  |\n| 1 | 资金支持 | 研发阶段：给予政策支持、融资支持等。 | 通过深圳医学科学院“深医专项”、市科创局“重点产业研发计划”“重点实验室”等政策予以支持。 | 深圳医学科学院、市科创局 |  |  |  |\n| 1 | 资金支持 | 研发阶段：给予政策支持、融资支持等。 | 参照“颠覆性技术”项目给予政策扶持。 | 市河套发展署 |  |  |  |\n| 1 | 资金支持 | 后续接力资金：待相关管线研发更为成熟后，市药械办、福田区等相关部门，通过竞争性政策，依法依规对其核心技术攻关及临床试验予以支持。 | 待企业完成IIT试验，达到新药临床试验申报条件后，申报以IND为目的的核心技术攻关项目；根据《深圳市全链条支持医药和医疗器械发展若干措施》，给予1类新药核心技术攻关项目按总投资40%，最高给予1000万元资助。 | 市发展改革委（市药械办） |  |  |  |\n| 1 | 资金支持 | 后续接力资金：待相关管线研发更为成熟后，市药械办、福田区等相关部门，通过竞争性政策，依法依规对其核心技术攻关及临床试验予以支持。 | 待企业分别完成Ⅰ、Ⅱ、Ⅲ期临床试验后，分别按照研发投入给予资金资助；根据《深圳市全链条支持医药和医疗器械发展若干措施》，对1类新药Ⅰ、Ⅱ、Ⅲ期临床试验，按研发投入的40%，分别给予最高1000万元、2000万元、3000万元资助。 | 市发展改革委（市药械办） |  |  |  |\n| 1 | 资金支持 | 后续接力资金：待相关管线研发更为成熟后，市药械办、福田区等相关部门，通过竞争性政策，依法依规对其核心技术攻关及临床试验予以支持。 | 待企业管线取得快速认定资格，通过福田区“关键核心技术攻关项目”，申请最高100万元支持。 | 福田区 |  |  |  |\n| 1 | 资金支持 | 后续接力资金：待相关管线研发更为成熟后，市药械办、福田区等相关部门，通过竞争性政策，依法依规对其核心技术攻关及临床试验予以支持。 | 按照企业研发费用投入规模、增速等条件，通过福田区“研发支持项目”，申请最高3000万元支持。 | 福田区 |  |  |  |\n| 1 | 资金支持 | 后续接力资金：待相关管线研发更为成熟后，市药械办、福田区等相关部门，通过竞争性政策，依法依规对其核心技术攻关及临床试验予以支持。 | 待企业新药上市，申请新药产线建设资助；根据《深圳市全链条支持医药和医疗器械发展若干措施》，对1类新药上市后产线建设，按照总投资20%，给予最高1500万元资助。 | 市发展改革委（市药械办） |  |  |  |\n| 2 | 新药申报支持 | 完善一类新药申报路径。提供全程监管与专业辅导，助力产品合规上市，降低试错成本、缩短产业化周期。 | 组建专项辅导团队，提前介入，为项目提供全过程监管与技术指导，助力产品合规上市，有效降低企业试错成本、缩短产业化周期。 | 市市场监督管理局、国家药品监督管理局药品审评检查大湾区分中心 |  |  |  |\n| 3 | 人才综合支持 | 高层次人才政策、住房补贴、子女入学、医疗绿色通道、引才留才保障。 | 落实高层次人才政策支持，提供人才住房、租房补贴、安家补贴、购房优惠、个税优惠、人才团队认定等保障；配套子女入学、医疗绿色通道，提升企业引才留才竞争力。 | 市人社局、市住建局、福田区政府、市河套发展署 |  |  |  |\n| 4 | 临床资源对接 | 医疗机构对接、罕见病资源对接。 | 通过举办“医企向未来”等系列对接活动，组织企业与市内三甲医疗机构、临床试验机构开展精准匹配与双向沟通，统筹支持罕见病临床资源对接。 | 市发展改革委（市药械办）、市卫生健康委 |  |  |  |\n| 5 | 算力支持 | 算力支持。 | 对企业使用AI驱动进行药物开发提供算力支持。 | 市人工智能产业办公室 |  |  |  |\n| 6 | 常态机制 | 建立常态化对接与服务机制。 | 安排专人负责，定期跟踪项目进展，确保政策与资源落实，确保企业落地任务按进度推进。 | 市发展改革委（市药械办）、市财政局、市河套发展署、福田区 |  |  |  |",
+    "primary_text_sha256": "5addee54c161ea2ddf3678b5d625b5700747a21e0f6990c3aaf3844448290494",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "source_ref": "form:sha256:0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-45c808d021ac0558f70d",
+      "case_id": "a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "quote": "转办意见：接市医药和医疗器械产业办公室《深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函》，转请区科工信局牵头，会同区财政局、区人才工作局、区住建局根据来文要求研究并提出具体落实举措及办理计划，填报附件",
+      "locator": "chars:136-248",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7038fba5d6ab3a75a52b",
+      "case_id": "a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "quote": "转办意见：接市医药和医疗器械产业办公室《深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函》，转请区科工信局牵头，会同区财政局、区人才工作局、区住建局根据来文要求研究并提出具体落实举措及办理计划，填报附件",
+      "locator": "chars:136-248",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e9952333dded28436384",
+      "case_id": "a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba",
+      "role": "co",
+      "unit": "区人才工作局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "quote": "转办意见：接市医药和医疗器械产业办公室《深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函》，转请区科工信局牵头，会同区财政局、区人才工作局、区住建局根据来文要求研究并提出具体落实举措及办理计划，填报附件",
+      "locator": "chars:136-248",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2a2cb1fea0b85f1c6bf8",
+      "case_id": "a6b3e750d-4cc7-43eb-8aee-4463f6fec53ba",
+      "role": "co",
+      "unit": "区住建局根据来文要求研究并提出具体落实举措及办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:0359b641ff7aec8b25e436e5fc904e9fb62b711394d3e154493d80fb082e5c66",
+      "quote": "转办意见：接市医药和医疗器械产业办公室《深圳市医药和医疗器械产业办公室关于商请支持解决我市生物医药企业诉求的函》，转请区科工信局牵头，会同区财政局、区人才工作局、区住建局根据来文要求研究并提出具体落实举措及办理计划，填报附件",
+      "locator": "chars:136-248",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

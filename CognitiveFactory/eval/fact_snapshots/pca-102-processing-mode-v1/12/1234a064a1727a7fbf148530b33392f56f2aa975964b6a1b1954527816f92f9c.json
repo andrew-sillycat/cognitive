@@ -1,0 +1,434 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e5cecf1a74493099379a32ba9312ff2c496bde629199b9fe3b78b3b0792a2761",
+    "extraction_context_fingerprint": "24db534b66a65f88fad286a8f4483499b15693edec927a7132962fcf8a727d50",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "1234a064a1727a7fbf148530b33392f56f2aa975964b6a1b1954527816f92f9c"
+  },
+  "packet_digest": "312d4b92af94237b4b23ce29cfdb0cbf37db16dcd9899ceac75ca4b7535d68f6",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各地级以上市人民政府 ， 省委金融办 、 地方金融管理局 ， 省发展\n改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅 ,\n省国资委 ， 省市场监管局 ， 人民银行 广东省 分行 、 广东省 税务局 ：\n干措施 （ 征求意见稿 ） 》 ， 拟报请省政府审定后印发实施 。 现征\n求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈\n我厅（邮箱： szrzyt_lyc@gd.gov.cn ）。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "intent:L1-02"
+          },
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "你单位意见",
+            "type": "意见",
+            "concept_id": null
+          },
+          {
+            "text": "意见",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "为深入贯彻落实党中央、国务院关于盘活用好低效用地和自然资源部关于开展低效用地再开发试点的决策部署，推动城乡发展从增量扩张向存量提质增效转变，全力支持城市更新行动和“百千万工程”，提升土地要素对我省高质量发展的保障能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府，省委金融办、地方金融管理局，省发展改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅，省国资委，省市场监管局，人民银行广东省分行、广东省税务局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:107-141",
+                "quote": "各地级以上市人民政府 ， 省委金融办 、 地方金融管理局 ， 省发展",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:142-171",
+                "quote": "改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅 ,",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:172-211",
+                "quote": "省国资委 ， 省市场监管局 ， 人民银行 广东省 分行 、 广东省 税务局 ：",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:107-141",
+            "quote": "各地级以上市人民政府 ， 省委金融办 、 地方金融管理局 ， 省发展",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:142-171",
+            "quote": "改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅 ,",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:172-211",
+            "quote": "省国资委 ， 省市场监管局 ， 人民银行 广东省 分行 、 广东省 税务局 ：",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:370-406",
+            "quote": "干措施 （ 征求意见稿 ） 》 ， 拟报请省政府审定后印发实施 。 现征",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:449-479",
+            "quote": "我厅（邮箱： szrzyt_lyc@gd.gov.cn ）。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:212-240",
+        "quote": "为深入贯彻落实党中央 、 国务院关于盘活用好低效用地和自",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:241-271",
+        "quote": "然资源部关于开展低效用地再开发试点的决策部署 ， 推动城乡发",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:272-305",
+        "quote": "展从增量扩张向存量提质增效转变 ， 全力支持城市更新行动和 “ 百",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:306-340",
+        "quote": "千万工程 ” ， 提升土地要素对我省高质量发展的保障能力 ， 我厅研",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:341-369",
+        "quote": "究起草了《关于全面推进低效用地 再开发促进高质量发展的若",
+        "source_ref": "seg-014"
+      }
+    ],
+    "document_deadlines": [
+      {
+        "text": "2026年7月14日前",
+        "subject": "各地级以上市人民政府等",
+        "node": "书面反馈我厅"
+      }
+    ],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:370-406",
+            "quote": "干措施 （ 征求意见稿 ） 》 ， 拟报请省政府审定后印发实施 。 现征",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:449-479",
+            "quote": "我厅（邮箱： szrzyt_lyc@gd.gov.cn ）。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "你单位意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "为深入贯彻落实党中央、国务院关于盘活用好低效用地和自然资源部关于开展低效用地再开发试点的决策部署，推动城乡发展从增量扩张向存量提质增效转变，全力支持城市更新行动和“百千万工程”，提升土地要素对我省高质量发展的保障能力",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:449-479",
+            "quote": "我厅（邮箱： szrzyt_lyc@gd.gov.cn ）。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "为深入贯彻落实党中央、国务院关于盘活用好低效用地和自然资源部关于开展低效用地再开发试点的决策部署，推动城乡发展从增量扩张向存量提质增效转变，全力支持城市更新行动和“百千万工程”，提升土地要素对我省高质量发展的保障能力",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:107-141",
+            "quote": "各地级以上市人民政府 ， 省委金融办 、 地方金融管理局 ， 省发展",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:142-171",
+            "quote": "改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅 ,",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:172-211",
+            "quote": "省国资委 ， 省市场监管局 ， 人民银行 广东省 分行 、 广东省 税务局 ：",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府，省委金融办、地方金融管理局，省发展改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅，省国资委，省市场监管局，人民银行广东省分行、广东省税务局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:107-141",
+                "quote": "各地级以上市人民政府 ， 省委金融办 、 地方金融管理局 ， 省发展",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:142-171",
+                "quote": "改革委、财政厅、生态环境厅、住房城乡建设厅、应急管理厅 ,",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:172-211",
+                "quote": "省国资委 ， 省市场监管局 ， 人民银行 广东省 分行 、 广东省 税务局 ：",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为深入贯彻落实党中央、国务院关于盘活用好低效用地和自然资源部关于开展低效用地再开发试点的决策部署，推动城乡发展从增量扩张向存量提质增效转变，全力支持城市更新行动和“百千万工程”，提升土地要素对我省高质量发展的保障能力"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

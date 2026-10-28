@@ -1,0 +1,205 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ada9d9a44-d96e-4969-b159-17132c9cd6aca",
+  "source_fingerprint": "64c5d3e257fc7820667d7cc5514f37e33b7685d8502a0e329e1c989e64d398d7",
+  "package_fingerprint": "be0cc2a76fc56efb1fffcc1296d3f64fae038f87e6f9d9825564a0c1201d6590",
+  "document": {
+    "title": "广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知",
+    "sender": "广东省安全生产委员会办公室",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4509a82655eeac14827d459454570f6841d39d67123aa04f198176fe40fca5dd",
+      "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.docx.md",
+      "name": "粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 11481,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f90616036dbc0f6058a8ebeff4abf260528c29eab7cab7cbb40ad6a3dec326b2",
+      "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/版式文件.pdf.md",
+      "name": "版式文件.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2806,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3aedd666edd48899da5bec1df59cdda8ea315ead91f420b575314c3c1984921c",
+      "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.pdf.md",
+      "name": "粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 11788,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.docx.md\n\n粤安办函〔2026〕68号\n\n广东省安全生产委员会办公室关于印发\n\n《2026年广东省“安全生产月”\n\n活动方案》的通知\n\n各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局：\n\n现将《2026年广东省“安全生产月”活动方案》印发给你们，请结合《国务院安委会办公室 应急管理部关于开展2026年全国 “安全生产月” 活动的通知》（安委办〔2026〕2号）精神和本单位实际，认真抓好贯彻落实。\n\n附件：2026年广东省“安全生产月”活动方案\n\n广东省安全生产委员会办公室\n\n2026年5月25日\n\n（联系人：蒋洪波，联系电话：020-83135463）\n\n附件\n\n2026年广东省“安全生产月”活动方案\n\n根据《国务院安委会办公室 应急管理部关于开展2026年全国“安全生产月”活动的通知》（安委办〔2026〕2号）精神，为组织开展好我省2026年“安全生产月”各项活动，制定本方案。\n\n一、活动主题\n\n人人讲安全、个个会应急——排查整治风险隐患\n\n二、活动时间\n\n2026年6月1日至6月30日\n\n三、组织架构\n\n由省安委会各成员单位组成省“安全生产月”活动指导委员会，活动结束后自行撤销。在省应急管理厅设活动指导委员会办公室，具体负责2026年广东省“安全生产月”活动的统筹组织、综合协调、业务指导等工作。\n\n四、主要内容\n\n（一）深入宣传贯彻习近平总书记关于安全生产的重要论述和重要指示批示精神\n\n1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。\n\n2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。\n\n3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。\n\n4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。\n\n（二）深入开展风险隐患排查整治\n\n5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。\n\n6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。\n\n7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。\n\n8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。\n\n（三）持续推进安全宣传“五进”工作\n\n9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。\n\n10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。\n\n11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。\n\n12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。\n\n13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。\n\n（四）认真组织开展“安全生产月”主题活动\n\n14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。\n\n15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。\n\n16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。\n\n17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。\n\n（五）统筹开展安全文化品牌活动\n\n18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。\n\n19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。\n\n20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。\n\n五、有关要求\n\n（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。\n\n（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。\n\n（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。\n\n请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。\n\n联系人及联系方式：蒋洪波，020-83135463，广东省广州市越秀区建设大马路19号应急管理大厦（邮编：510060），电子邮箱：yjt_xcc@gd.gov.cn。\n\n公开方式：主动公开\n\n抄送：应急管理部新闻司。",
+    "primary_text_sha256": "e6e792cc19c344826fc54e21589f5b36337c2a42cda1e018a27241f5b907359c",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f90616036dbc0f6058a8ebeff4abf260528c29eab7cab7cbb40ad6a3dec326b2",
+        "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:506-538",
+            "source_quote": "拟办意见：建议请市安委办（市应急局）会同市安委会各成员单位、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:604-637",
+            "source_quote": "宣教活动，强化风险隐患排查整治，并按时限向省安委办报送典型做法和",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3aedd666edd48899da5bec1df59cdda8ea315ead91f420b575314c3c1984921c",
+        "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:579-612",
+            "source_quote": "公室，具体负责 2026 年广东省“安全生产月”活动的统筹组织、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1912-1941",
+            "source_quote": "和实际控制人安全生产第一责任人责任落实，督促企业主要负责",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3141-3170",
+            "source_quote": "代表、“安全文化示范企业”负责人等先进典型和行业领域先进",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4114-4146",
+            "source_quote": "请各单位于 6 月 1 日前通过粤政易报送本单位联络员信息，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4146-4173",
+            "source_quote": "典型做法和经验材料请于 7 月 3 日前报送省安委办。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 7,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f90616036dbc0f6058a8ebeff4abf260528c29eab7cab7cbb40ad6a3dec326b2",
+        "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:506-538",
+            "source_quote": "拟办意见：建议请市安委办（市应急局）会同市安委会各成员单位、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:604-637",
+            "source_quote": "宣教活动，强化风险隐患排查整治，并按时限向省安委办报送典型做法和",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3aedd666edd48899da5bec1df59cdda8ea315ead91f420b575314c3c1984921c",
+        "path": "验证数据集-300-md/ada9d9a44-d96e-4969-b159-17132c9cd6aca_广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通/粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:579-612",
+            "source_quote": "公室，具体负责 2026 年广东省“安全生产月”活动的统筹组织、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1912-1941",
+            "source_quote": "和实际控制人安全生产第一责任人责任落实，督促企业主要负责",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3141-3170",
+            "source_quote": "代表、“安全文化示范企业”负责人等先进典型和行业领域先进",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4114-4146",
+            "source_quote": "请各单位于 6 月 1 日前通过粤政易报送本单位联络员信息，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4146-4173",
+            "source_quote": "典型做法和经验材料请于 7 月 3 日前报送省安委办。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.pdf.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

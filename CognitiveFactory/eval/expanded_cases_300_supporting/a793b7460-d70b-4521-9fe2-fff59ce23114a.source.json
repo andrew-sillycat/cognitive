@@ -1,0 +1,129 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a793b7460-d70b-4521-9fe2-fff59ce23114a",
+  "source_fingerprint": "d4b20ad8aa379f251112ed345d6812d17800dc674bedd7c85e690484977795c4",
+  "package_fingerprint": "dcc3e5262501884202d14c529c71be4fd061733d0b5f0d4eb7665c6676b57c7c",
+  "document": {
+    "title": "深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函",
+    "sender": "深圳市公平竞争审查联席会议办公室",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "cc92fc3394d8834f8fc52665e3389314ed9d808ecfcff90c3f613fa3fa97cb4e",
+      "path": "验证数据集-300-md/a793b7460-d70b-4521-9fe2-fff59ce23114a_深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查/深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 924,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "31a62df830e7dd1a8d5968f40fd3be2e47305a4aa7bff546661f0bd1245f43a8",
+      "path": "验证数据集-300-md/a793b7460-d70b-4521-9fe2-fff59ce23114a_深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查/深圳市招标投标领域政策措施公平竞争审查指引（试行）（征求意见稿）.docx.md",
+      "name": "深圳市招标投标领域政策措施公平竞争审查指引（试行）（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 9268,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市市场监督管理局\n深圳市公平竞争审查联席会议办公室关于征求\n《深圳市招标投标领域政策措施公平竞争\n审查指引(试行)（征求意见稿）》\n意见的函\n各成员单位：\n为深入贯彻党的二十届三中全会、四中全会精神，进一步推\n进公平竞争政策深入实施，规范和完善我市招标投标领域公平竞\n争审查工作，我办研究起草了《深圳市招标投标领域政策措施公\n平竞争审查指引(试行)（征求意见稿）》，现征求各单位意见。\n请认真研究，并于2026年5月25日前反馈意见，逾期视为无意见。\n此函。\n附件：深圳市招标投标领域政策措施公平竞争审查指引(试\n行)（征求意见稿）\n深圳市公平竞争审查联席会议办公室\n（深圳市市场监督管理局代章）\n2026年5月11日\n（联系人：张智超，电话：83070322）",
+    "primary_text_sha256": "517323811edf84e1a854eb6185b569c7c80e86a97e5280fc08662f6e096d67ea",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "31a62df830e7dd1a8d5968f40fd3be2e47305a4aa7bff546661f0bd1245f43a8",
+        "path": "验证数据集-300-md/a793b7460-d70b-4521-9fe2-fff59ce23114a_深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查/深圳市招标投标领域政策措施公平竞争审查指引（试行）（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2560-2664",
+            "source_quote": "（五）是否设置不合理的公示时间、响应时间、仅允许现场报名或者现场购买招标文件，在获取招标文件、开标环节违法要求投标人的法定代表人、技术负责人、项目负责人或者其他特定人员到场等，影响外地经营者参加本地招标采购；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3127-3179",
+            "source_quote": "第十五条 本指引的具体应用问题由深圳市公平竞争审查联席会议办公室负责解释，自发布之日起施行，试行期两年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "31a62df830e7dd1a8d5968f40fd3be2e47305a4aa7bff546661f0bd1245f43a8",
+        "path": "验证数据集-300-md/a793b7460-d70b-4521-9fe2-fff59ce23114a_深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查/深圳市招标投标领域政策措施公平竞争审查指引（试行）（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2560-2664",
+            "source_quote": "（五）是否设置不合理的公示时间、响应时间、仅允许现场报名或者现场购买招标文件，在获取招标文件、开标环节违法要求投标人的法定代表人、技术负责人、项目负责人或者其他特定人员到场等，影响外地经营者参加本地招标采购；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3127-3179",
+            "source_quote": "第十五条 本指引的具体应用问题由深圳市公平竞争审查联席会议办公室负责解释，自发布之日起施行，试行期两年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函.doc.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "深圳市公平竞争审查联席会议办公室关于征求《深圳市招标投标领域政策措施公平竞争审查指引(试行)（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

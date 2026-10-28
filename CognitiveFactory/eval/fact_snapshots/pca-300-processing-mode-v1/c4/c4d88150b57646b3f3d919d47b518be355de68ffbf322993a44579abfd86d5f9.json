@@ -1,0 +1,447 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b761248dc8bac137139e2f8db0cc2a75d51eba7c8715d2ee9d87652ce1795185",
+    "extraction_context_fingerprint": "80a350e4819912d5b2536ef87b8369fad39a71b654c227e038b83140535d0113",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "c4d88150b57646b3f3d919d47b518be355de68ffbf322993a44579abfd86d5f9"
+  },
+  "packet_digest": "312f11441dd4e1f68eb742b72c13e429f5cfbbafe5efbe9a24e7ed26c4397120",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a0c3a52ae-07a0-42b0-b963-aff2f620d52fa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈意见",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:118-372",
+                "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:118-372",
+            "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "附件4",
+            "type": "附件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "附件4",
+            "artifact_type": "表格"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:118-372",
+                "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:118-372",
+            "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:118-372",
+        "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+        "source_ref": "seg-006"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:118-372",
+            "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈意见",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:118-372",
+            "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "填报",
+          "concept_id": "action:E09"
+        },
+        "object": {
+          "text": "附件4",
+          "type": "附件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "附件4",
+          "artifact_type": "表格"
+        },
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:118-372",
+            "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:118-372",
+                "quote": "为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "附件4|表格",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 2,
+        "work_item_count": 2,
+        "responsibility_matter_count": 2,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

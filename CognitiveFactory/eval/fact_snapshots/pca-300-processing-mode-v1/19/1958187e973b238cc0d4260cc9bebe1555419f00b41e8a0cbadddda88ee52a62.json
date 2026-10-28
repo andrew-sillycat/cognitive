@@ -1,0 +1,283 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "52936995d7e81b3dcd587d661f6b6bcf6b90d7e3a6319db7a28cfc5bbf1ef894",
+    "extraction_context_fingerprint": "f6402dbfd1e4a5c89b622ac454e0a656ba10a3f3f571c6bb24b414436e3c1daa",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "1958187e973b238cc0d4260cc9bebe1555419f00b41e8a0cbadddda88ee52a62"
+  },
+  "packet_digest": "0aaa316d8d24bcc7253c3f08941609fdc92190b5795b9a27b10e5f92a5936131",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a76dfd39e-cbeb-4fe6-bf45-3e774f7efd51a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为提升全市公务接待工作水平，充分展现岭南风格、深圳本土餐饮文化特色，现商请各区（新区、合作区）协助梳理报送特色菜单及非遗文化产品。有关事项如下：\n立足深圳本土饮食文化底蕴、深挖岭南地域特色，优选时令食材，传承经典菜品传统烹制技法，深入挖掘非遗文创及非遗民俗文化产品，充分彰显地域代表性和本土风味。\n（一）菜品清单。请至少提供16道菜品（不设上限，至少含2款汤品、4款凉菜、4款热菜、2款主食、2款点心、1款水果、1款甜品或饮品等），包含菜品名称、图片、产品寓意、菜式、主要食材等。\n（二）非遗产品。扇面、垫巾、饰件、摆设等适配会客厅、餐厅、餐桌台面陈设的精致物品或其他特色非遗物品3-5样，包含产品名称、图片、工艺设计、产品寓意等。\n请各区（新区、合作区）高度重视此次征集报送工作，安排专人负责梳理、审核，于2026年5月15日（星期五）前，将彩色纸质版资料报送至市接待办餐饮保障工作组（罗湖区新园路15号），同时通过OA报送电子版至市接待办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "特色菜单",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "非遗文化产品",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "特色餐饮菜品及非遗文化产品征集",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为提升全市公务接待工作水平，充分展现岭南风格、深圳本土餐饮文化特色",
+        "deliverables": [
+          {
+            "text": "彩色纸质版资料",
+            "artifact_type": "材料"
+          },
+          {
+            "text": "电子版",
+            "artifact_type": "材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区（新区、合作区）",
+            "normalized_unit": "各区（新区、合作区）",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:87-98",
+                "quote": "各区（新区、合作区）：",
+                "source_ref": "seg-005"
+              },
+              {
+                "locator": "正文:100-172",
+                "quote": "为提升全市公务接待工作水平，充分展现岭南风格、深圳本土餐饮文化特色，现商请各区（新区、合作区）协助梳理报送特色菜单及非遗文化产品。有关事项如下：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:445-550",
+                "quote": "请各区（新区、合作区）高度重视此次征集报送工作，安排专人负责梳理、审核，于2026年5月15日（星期五）前，将彩色纸质版资料报送至市接待办餐饮保障工作组（罗湖区新园路15号），同时通过OA报送电子版至市接待办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（新区、合作区）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "安排专人负责梳理、审核"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "2026年5月15日（星期五）前",
+            "subject": "报送彩色纸质版资料至市接待办餐饮保障工作组（罗湖区新园路15号），同时通过OA报送电子版至市接待办",
+            "handoff": "市接待办餐饮保障工作组"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:100-172",
+            "quote": "为提升全市公务接待工作水平，充分展现岭南风格、深圳本土餐饮文化特色，现商请各区（新区、合作区）协助梳理报送特色菜单及非遗文化产品。有关事项如下：",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:182-257",
+            "quote": "立足深圳本土饮食文化底蕴、深挖岭南地域特色，优选时令食材，传承经典菜品传统烹制技法，深入挖掘非遗文创及非遗民俗文化产品，充分彰显地域代表性和本土风味。",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:267-358",
+            "quote": "（一）菜品清单。请至少提供16道菜品（不设上限，至少含2款汤品、4款凉菜、4款热菜、2款主食、2款点心、1款水果、1款甜品或饮品等），包含菜品名称、图片、产品寓意、菜式、主要食材等。",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:360-435",
+            "quote": "（二）非遗产品。扇面、垫巾、饰件、摆设等适配会客厅、餐厅、餐桌台面陈设的精致物品或其他特色非遗物品3-5样，包含产品名称、图片、工艺设计、产品寓意等。",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:445-550",
+            "quote": "请各区（新区、合作区）高度重视此次征集报送工作，安排专人负责梳理、审核，于2026年5月15日（星期五）前，将彩色纸质版资料报送至市接待办餐饮保障工作组（罗湖区新园路15号），同时通过OA报送电子版至市接待办。",
+            "source_ref": "seg-013"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-39",
+        "quote": "## 文件：关于协助做好全市特色餐饮菜品及非遗文化产品征集的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:41-56",
+        "quote": "深 圳 市 接 待 办 公 室",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:58-72",
+        "quote": "关于协助做好全市特色餐饮菜品",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:74-85",
+        "quote": "及非遗文化产品征集的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:87-98",
+        "quote": "各区（新区、合作区）：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:174-180",
+        "quote": "一、征集要求",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:259-265",
+        "quote": "二、征集内容",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:437-443",
+        "quote": "三、报送时间",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:552-562",
+        "quote": "此函，请予支持为盼！",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:564-571",
+        "quote": "附件：报送样例",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:573-581",
+        "quote": "深圳市接待办公室",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:583-592",
+        "quote": "2026年5月9日",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:594-620",
+        "quote": "（联系人：吴苑菲；联系电话：18998913718）",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:632-638",
+        "quote": "一、菜品清单",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:640-646",
+        "quote": "鸿运红米脆肠",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:648-735",
+        "quote": "产品寓意：红寓意鸿运当头、红红火火，契合喜庆宴席氛围；肠形圆润绵长，寓意圆圆满满、长久顺遂；内藏金脆油条与鲜虾，寓意金玉满堂、节节高升，口感外软内脆，象征生活和顺、事事称心。",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:737-743",
+        "quote": "菜式：点心。",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:745-775",
+        "quote": "主要食材：红米肠粉皮、鲜虾仁、脆油条、白芝麻、秘制广式蘸酱。",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:777-783",
+        "quote": "二、非遗产品",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:785-795",
+        "quote": "非遗苏绣花鸟团扇饰品",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:797-879",
+        "quote": "工艺设计：采用国家级非遗苏州制扇技艺与苏绣技艺，以真丝为扇面底料，红木为扇框，纯手工刺绣花鸟纹样，针脚细腻、色彩雅致，兼具陈设与装饰功能，适配餐桌、餐椅、玄关点缀。",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:881-939",
+        "quote": "产品寓意：扇通“善”，寓意崇德向善、阖家和睦；花鸟纹样象征富贵吉祥、平安顺遂，陈设室内可添东方雅韵，藏美好祝福之意。",
+        "source_ref": "seg-027"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月15日（星期五）前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

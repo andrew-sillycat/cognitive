@@ -1,0 +1,895 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "30cfde92c171a4040fa37236b8f9c377cbbec9a11ff9ad9b7b772a68e6284419",
+    "extraction_context_fingerprint": "2f2edef5a85eed6cd44675ad32d3d2f97211de580217750f0333f5b6ee4d0738",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "be1d6acbe11fa5d3a5b9b43fd1db66edff19df41ff4754e8293eee4a4fda7a90"
+  },
+  "packet_digest": "582afff00d5ed2047d3397eeac5589c9db416327599bd8da2d04db6894de8440",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a5e44a20e-89a3-4b98-956e-277343d39864a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路施工工期安排。每周由市交通运输局、市交通运输局福田管理局分别组织召开调度会推进建设工作，务必在目标工期前完成建设任务。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "牵头统筹",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "组织召开调度会",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "香蜜湖北片区道路施工工期安排",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "道路施工进度",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "推进建设工作，务必在目标工期前完成建设任务",
+        "deliverables": [
+          {
+            "text": "工期安排",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市交通运输局福田管理局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:287-372",
+                "quote": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路施工工期安排。每周由市交通运输局、市交通运输局福田管理局分别组织召开调度会推进建设工作，务必在目标工期前完成建设任务。",
+                "source_ref": "seg-006"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:287-372",
+                "quote": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路施工工期安排。每周由市交通运输局、市交通运输局福田管理局分别组织召开调度会推进建设工作，务必在目标工期前完成建设任务。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "香蜜湖北片区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:287-372",
+            "quote": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路施工工期安排。每周由市交通运输局、市交通运输局福田管理局分别组织召开调度会推进建设工作，务必在目标工期前完成建设任务。",
+            "source_ref": "seg-006"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "高效协同完成",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推进项目落实",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国交中心西侧及南侧路段各项目施工工作任务",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "其余路段",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "道路施工进度",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市交通运输局福田管理局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-496",
+                "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "福田区城管局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-496",
+                "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "福田区建筑工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-496",
+                "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "地铁集团",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-496",
+                "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "国交公司",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:374-496",
+                "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "香蜜湖北片区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "6月30日",
+            "subject": "国交中心西侧及南侧路段各项目施工工作任务",
+            "handoff": null
+          },
+          {
+            "text": "7月15日",
+            "subject": "其余路段",
+            "handoff": null
+          },
+          {
+            "text": "8月30日",
+            "subject": "其余路段",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:374-496",
+            "quote": "二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。",
+            "source_ref": "seg-007"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "完成",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "红荔路过路供电管项目建设工作",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "供电管项目",
+            "concept_id": "event:environment-19"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区建筑工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "福田供电局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "红荔路"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "5月20日前",
+            "subject": "红荔路过路供电管项目建设工作",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:498-666",
+            "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "完成",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道）",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "交通疏解",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "地铁集团",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "国交中心站"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "6月30日前",
+            "subject": "国交中心站地铁交通疏解路段的恢复工作",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:498-666",
+            "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "配合",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "安排完成",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "红荔路南侧相应临时施工用地腾挪",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "临时施工用地",
+            "concept_id": "event:environment-20"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "地铁集团",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局福田管理局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "福田区城管局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "红荔路南侧"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "5月20日前",
+            "subject": "红荔路南侧相应临时施工用地腾挪",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:498-666",
+            "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "支持",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "协助解决",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "临时施工用地搬迁场地",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "临时施工用地",
+            "concept_id": "event:environment-20"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:498-666",
+                "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:498-666",
+            "quote": "三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-007",
+        "obligation_text": "四、请市交通运输局福田管理局于5月6日前将香蜜湖中区停车场在红荔西路的出入口以及红荔西路路中绿化带开口方案书面征求相关部门意见。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "书面征求",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "香蜜湖中区停车场在红荔西路的出入口以及红荔西路路中绿化带开口方案",
+            "type": "方案",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "交通疏解",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市交通运输局福田管理局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:668-732",
+                "quote": "四、请市交通运输局福田管理局于5月6日前将香蜜湖中区停车场在红荔西路的出入口以及红荔西路路中绿化带开口方案书面征求相关部门意见。",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "香蜜湖中区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "5月6日前",
+            "subject": "书面征求相关部门意见",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:668-732",
+            "quote": "四、请市交通运输局福田管理局于5月6日前将香蜜湖中区停车场在红荔西路的出入口以及红荔西路路中绿化带开口方案书面征求相关部门意见。",
+            "source_ref": "seg-009"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-008",
+        "obligation_text": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "研究优化",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "红荔路交通疏解方案",
+            "type": "方案",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "交通疏解",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市公安交通管理局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:734-807",
+                "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:734-807",
+                "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "红荔路"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:734-807",
+            "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-009",
+        "obligation_text": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "支持",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "红荔路北侧人行道、绿化、湖畔路路口工程",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "道路施工",
+            "concept_id": "event:traffic-29"
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市公安交通管理局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:734-807",
+                "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:734-807",
+                "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "红荔路北侧"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "5月中旬前",
+            "subject": "红荔路北侧人行道、绿化、湖畔路路口工程先行开工建设",
+            "handoff": null
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:734-807",
+            "quote": "五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。",
+            "source_ref": "seg-010"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-35",
+        "quote": "## 文件：关于香蜜湖北片区道路施工进度协调会会议纪要.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:44-84",
+        "quote": "深圳市交通运输局办公室                   2026年5月13日",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:86-105",
+        "quote": "# 关于香蜜湖北片区道路施工进度协调会",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:107-113",
+        "quote": "# 会议纪要",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:115-285",
+        "quote": "2026年4月30日下午，市交通运输局谭权副局长主持召开香蜜湖北片区道路施工（含道路、绿化）进度协调会，相关单位负责同志参加。会议分别听取了市交通运输局福田管理局、福田区城管局、福田区建筑工务署、深圳市地铁集团有限公司（以下简称地铁集团）、深圳香蜜湖国际交流中心发展有限公司（以下简称国交公司）、福田供电局关于各项施工进展的汇报。纪要如下：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:809-915",
+        "quote": "参加会议人员：市交通运输局路政处胡政伟、陈坚，轨道规划处许晟，设施处胡文清，市公安交通管理局许建新，福田管理局刘文瑞，福田区城管局包隆桦，福田区建筑工务署刘权锋，地铁集团钟桂笙，国交公司郭晋杰，福田供电局郭祝平。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:917-926",
+        "quote": "公开类型：不予公开",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:928-942",
+        "quote": "| 分送：市政府办公厅。 |",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:943-950",
+        "quote": "| --- |",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:951-979",
+        "quote": "| 深圳市交通运输局办公室 2026年5月13日印发 |",
+        "source_ref": "seg-015"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "协调"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "配合"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

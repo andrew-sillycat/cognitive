@@ -1,0 +1,349 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aac483135-f0e6-464b-98ed-c13b9a36dabba",
+  "source_fingerprint": "4552ee39a09e64704395727f724bc649551449ba7f795ca49f590d5e2251638f",
+  "package_fingerprint": "887fbf3097e32942c49a9e856117f9e109d793266070123458eda01637a813bc",
+  "document": {
+    "title": "2026年第14次市政府党组会议纪要",
+    "sender": "2026年第14次市政府党组会议纪要",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0e5af549383cc2d232e7afffebf3ab5a789eae6228042a14b22ec8a3211921d7",
+      "path": "验证数据集-300-md/aac483135-f0e6-464b-98ed-c13b9a36dabba_2026年第14次市政府党组会议纪要/2026年第14次市政府党组会议纪要.docx.md",
+      "name": "2026年第14次市政府党组会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 17519,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e3e6cefcaa66905d22641d0c213e92db136f6933de5b3902a57e5b6d37b1f277",
+      "path": "验证数据集-300-md/aac483135-f0e6-464b-98ed-c13b9a36dabba_2026年第14次市政府党组会议纪要/2026年第14次市政府党组会议纪要.ofd.md",
+      "name": "2026年第14次市政府党组会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 17917,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：2026年第14次市政府党组会议纪要.docx.md\n\n（14）\n\n深圳市人民政府办公厅                2026年5月11日\n\n2026年5月6日上午，市政府党组书记、市长覃伟中主持召开2026年第14次市政府党组会议，传达学习习近平总书记在中央政治局会议上的重要讲话精神，习近平总书记对湖南长沙浏阳市一烟花厂爆炸事故作出的重要指示精神，研究市政府系统贯彻落实意见；深入学习习近平总书记关于树立和践行正确政绩观的重要论述，传达学习中央有关通知精神，审议市政府党组《学习教育整改整治台账（送审稿）》和更新后的市政府党组《学习教育查摆问题清单（送审稿）》，专题研究部署市政府党组开展树立和践行正确政绩观学习教育工作；传达学习省委财经委员会会议精神；会议研究部署了近期市政府重点工作。纪要如下：\n\n一、会议传达学习习近平总书记在中央政治局会议上的重要讲话精神，传达学习省委财经委员会会议精神，研究市政府系统贯彻落实意见\n\n会议强调，要深入学习贯彻习近平总书记在中央政治局会议上的重要讲话精神，认真落实省委财经委会议工作部署和市委财经委会议工作要求，坚定扛起经济大市挑大梁的责任担当，主动服务和融入全国统一大市场，持续扩大内需、优化供给，做优增量、盘活存量，以更大力度和更实举措抓好经济工作，全力巩固拓展经济向上向好、向新向优态势，努力为全国全省发展大局作出更大贡献。\n\n会议要求，市发展改革委要会同市统计局、市商务局、市文化广电旅游体育局、市住房建设局、市工业和信息化局、市财政局、市委金融办和各区各有关单位，认真做好以下工作：\n\n一是精准有效做好经济运行调度。用好用足中央稳经济、促发展一揽子政策，准确吃透中央政策精神，及时制定我市配套措施，谋划储备一批优质项目，争取更多项目布局、改革试点、资金支持，切实把政策利好转化为发展实效。紧盯重点领域、重点企业、重大项目、重要指标，推动2026年上半年和前三季度经济发展取得更好成果，为完成全年目标任务奠定坚实基础，努力实现“十五五”良好开局。\n\n二是深入挖掘内需潜力。大力实施提振消费专项行动，加大“深圳之约，畅享生活”促消费活动宣传推广力度，加快制定实施批零住餐市场主体倍增计划2.0版，统筹用好体育赛事、文艺演出、酒店住宿等各类资源，加快完善市体育中心、宝安体育中心等文体场馆配套商业设施并加强与周边商圈联动，进一步挖掘消费增量、激活消费潜力。抓好房地产开发投资和工业投资两大“胜负手”，依法依规加快推进轨道交通五期、西丽高铁枢纽、鹏鼎第三工业园、深汕特别合作区重点项目群、闪充旗舰站等建设。市交通运输局（市轨道办）要会同各区各有关单位，有力有序推进轨道交通工程征拆工作，强化现场督导，做好要素保障，及时协调解决难点堵点卡点问题，确保如期完成节点目标。\n\n三是加快建设现代化产业体系。坚持产业科技互促双强、制造业与服务业协同发展，推动“20+8”战略性新兴产业集群和未来产业规划3.0版落实落细，加快制定我市服务业扩能提质行动方案，全面推进我市服务业扩大开放综合试点工作，更大力度推动软信业提级倍增发展，主动靠前做好重点企业精准服务，持续巩固拓展工业良好增长势头。\n\n四是有效防范化解重点领域风险。加快推动城市更新停滞项目开工建设、风险项目化险盘活，多管齐下做好存量商品房、商办用房去化，稳妥处置房地产企业债务风险，坚决防范遏制新增地方政府隐性债务，推动中小金融机构减量提质，严厉打击非法金融活动，加强对外投资风险防控和企业海外利益保护。\n\n五是坚持在发展中保障和改善民生。用心用情办好各项民生实事，多措并举促进高质量充分就业，健全覆盖全人群、全生命周期的人口服务体系，织密扎牢社会保障网，抓好食品安全、公共卫生、安全生产、防灾减灾等工作，高水平打造“民生七优”幸福标杆。\n\n二、会议传达学习习近平总书记对湖南长沙浏阳市一烟花厂爆炸事故作出的重要指示精神，研究市政府系统贯彻落实意见\n\n会议强调，要深入学习贯彻习近平总书记关于安全生产的重要论述和习近平总书记对湖南长沙浏阳市一烟花厂爆炸事故作出的重要指示精神，按照省委主要领导批示要求，牢固树立安全发展理念，深刻汲取相关事故教训，增强风险意识、忧患意识，克服麻痹思想、侥幸心理，以“时时放心不下”的责任感抓好安全生产工作，坚决防范遏制重特大事故发生，切实维护市民群众生命财产安全和社会大局稳定。\n\n会议要求，市应急管理局（市安委办）要会同市公安局、市市场监管局、市交通运输局、市住房建设局、深圳市消防救援局和各区各有关单位，认真做好以下工作：\n\n一是时刻绷紧安全生产这根弦，坚持党政同责、一岗双责、齐抓共管、失职追责，坚持管行业必须管安全、管业务必须管安全、管生产经营必须管安全，压紧压实各方面、各领域、各环节责任链条，凝聚安全生产齐抓共管强大合力。\n\n二是持续深入开展安全生产治本攻坚三年行动，举一反三、不折不扣抓好重点行业领域、重点部位场所风险隐患排查整治，做好“五一”假期后复工复产安全宣传、强化精准防控，确保安全生产各项措施落实落细。\n\n三是毫不松懈抓好全市烟花爆竹安全管控工作，严格落实《烟花爆竹安全管理条例》《深圳经济特区禁止销售燃放烟花爆竹管理规定》等法规规章要求，扎实开展烟花爆竹全链条“打非治违”专项行动，确保“打防管控宣”各项措施落实到位。\n\n四是持续提升应急处置能力。优化完善高效应急组织体系，加强全过程应急预案管理，提前预置抢险救援力量，强化应急救援演练，严格执行领导干部带班和关键岗位24小时专人值班值守制度，确保突发事件第一时间得到妥善应对和有效处置。\n\n三、会议套开2026年第4次市政府党组理论学习中心组学习会，深入学习习近平总书记关于树立和践行正确政绩观的重要论述，传达学习中央有关通知精神，审议市政府党组《学习教育整改整治台账（送审稿）》和更新后的市政府党组《学习教育查摆问题清单（送审稿）》，专题研究部署市政府党组开展树立和践行正确政绩观学习教育工作\n\n会议强调，当前，树立和践行正确政绩观学习教育正在深入扎实开展。要深入学习贯彻习近平总书记关于树立和践行正确政绩观的重要论述，认真学习领会中央有关通知精神，全面贯彻“立党为公、为民造福、科学决策、真抓实干”总要求，深入贯彻三个“认认真真、扎扎实实”重要要求，发挥好先进典型示范引领和反面典型警示教育作用，引导广大党员干部深化以案促学、以案促改、以案促治，持续在深学、真查、实改上下功夫，以整改整治办好一批民生实事，以正确政绩观推动实现“十五五”良好开局。\n\n会议议定：\n\n（一）原则同意市政府党组《学习教育整改整治台账（送审稿）》和更新后的市政府党组《学习教育查摆问题清单（送审稿）》。请市政府办公厅按照会议审议意见，按程序组织实施并报送市委学习教育工作专班。\n\n（二）各区各部门各单位要把“四个深入学习”贯穿学习教育始终，深刻汲取有关案例经验教训，深入开展全方位“作风体检”，切实从党性上找差距、查根源、强修养，不断增强树立和践行正确政绩观的思想自觉和行动自觉。要认真落实“三个对照”要求，聚焦重点领域和短板弱项，把问题找精准、找深入、找具体，严格按照市政府党组《学习教育整改整治台账》和《学习教育查摆问题清单》，以坚决态度、坚定决心、务实作风推动查摆问题全面整改到位。要坚持“当下改”与“长久立”有机结合，健全有效防范纠治政绩观错位偏差的长效机制，进一步推动完善高质量发展综合考核体系，切实把学习教育成果转化为推动经济社会高质量发展的实际成效。\n\n四、会议研究部署了近期市政府重点工作\n\n（一）认真落实国家部委系列政策文件\n\n1．市工业和信息化局（市人工智能产业办）、市政务和数据局要会同各区各有关单位，认真落实工业和信息化部办公厅、国家数据局综合司联合印发的《关于联合实施2026年“模数共振”行动的通知》（工信厅联科函〔2026〕193号）要求，结合深圳实际，聚焦推动人工智能模型与数据资源协同互促、同频共振，充分调动人工智能应用企业、数据服务企业、模型技术企业、人工智能应用服务商等各类主体积极性，推动人工智能高水平赋能新型工业化。\n\n2．市发展改革委、市市场监管局要会同各区各有关单位，认真落实国家发展改革委、市场监管总局联合印发的《中华人民共和国实行能源效率标识的产品目录（2026年版）》及相关实施规则（发改环资规〔2026〕550号）要求，认真落实能效标识制度，积极推广高效节能产品设备，大力促进绿色消费，推动形成绿色低碳的生产方式和生活方式。\n\n3．市委金融办、人民银行深圳市分行要会同市发展改革委、市财政局和各区各有关单位，认真落实中国人民银行、国家发展改革委、财政部联合印发的《关于扩大科技创新和技术改造贷款投放 进一步支持设备更新的通知》要求，优化“两新”政策实施，创新科技金融服务，发挥好科技创新和技术改造再贷款增量政策作用，提升金融服务中小科技型企业、大规模设备更新的能力和质效。\n\n4．市商务局要会同各区各有关单位，认真落实商务部印发的《国家服务贸易创新发展示范区建设总体方案》要求，充分把握我市入选国家服务贸易创新发展示范区的重要机遇，加快制定我市建设方案，按程序报省政府批准、商务部备案，扎实推进各项建设任务，努力为全国服务贸易高质量发展作出更大贡献。\n\n5．市民政局要会同市发展改革委、市卫生健康委和各区各有关单位，认真落实民政部等部门联合印发的《关于推进互助性养老服务发展的意见》（民发〔2026〕11号）要求，结合我市实际，逐步形成政府引导、基层群众性自治组织支持、老年人自愿互助、社会广泛参与的互助性养老服务发展格局，更好满足老年人多样化养老服务需求。\n\n6．市教育局要会同各有关单位，认真落实教育部印发的《普通高等学校本科专业目录（2026年）》要求，引导和支持我市高校积极增设服务国家战略和现代产业发展需求的新专业，更好适应新兴交叉学科发展和复合型人才培养需求，持续提升高等教育对高质量发展的支撑力和贡献力。\n\n（二）认真配合第三轮中央生态环境保护督察各项工作。市生态环境局要会同市规划和自然资源局、市住房建设局、市水务局、市城管和综合执法局、市工业和信息化局与各区各有关单位，充分认识生态环境保护督察的政治性和严肃性，把做好督察迎检作为一项重要任务来抓，全面开展自查自纠，着力补齐工作短板弱项，从严从实从细做好各项准备，科学依法推进我市专业电镀企业入园治理等问题整改，确保整改到位、经得起检验。要全力做好配合保障，坚决服从督察组工作安排，对督察发现的问题要诚恳接受，即知即改、坚决整改、精准施策、以督促治，持续提升我市生态文明建设和生态环境保护工作质效。\n\n（三）扎实做好财政部深圳监管局来函指出的超长期特别国债相关问题整改。市发展改革委要会同市财政局、市教育局、市住房建设局、市国资委、龙岗区政府、光明区政府、地铁集团、特区建发集团等有关单位，依法依规推进相关项目涉及超长期特别国债资金使用问题的整改工作，确保按要求按进度整改到位，及时做好汇报反馈，举一反三、深入排查我市其他超长期特别国债资金支持项目情况，进一步健全项目全流程管理机制，确保资金依法依规使用，杜绝类似问题再次发生。\n\n（四）建好用好重点创新平台。市市场监管局要会同市发展改革委、市生态环境局等有关单位，扎实有序推进筹建国家碳计量中心（深圳）工作，努力打造全国领先、国际一流的碳计量技术创新高地。市科技创新局要会同市委宣传部（市政府新闻办）和各区各有关单位，跟踪服务好马克斯·普朗克—中国科学院合成生物化学联合研究中心、深圳市南山区汉希卡德智能传感应用技术研究院等落户深圳的国际科研机构，推动机构充分发挥作用，进一步加大宣介招引力度，吸引更多国际科研机构、顶尖企业研发中心进驻深圳，更好链接国际科技创新网络，助力粤港澳大湾区国际科技创新中心、综合性国家科学中心、高水平人才高地建设。\n\n（五）深化拓展我市与巴布亚新几内亚务实合作。市外办要会同市发展改革委、市商务局、市国资委、市文化广电旅游体育局、能源集团等有关单位，认真落实两国领导人达成的重要共识，积极服务国家总体外交大局，抢抓“一带一路”建设、APEC“中国年”等重大机遇，按照市场化、法治化原则，进一步深化拓展与巴布亚新几内亚在经贸投资、基础设施、绿色能源、文化旅游等领域务实合作，努力为两国友好发展作出新的更大贡献。\n\n主持：覃伟中。\n\n出席：陶永欣、陈清、代金涛、罗晃浩、王卫、卢文鹏。\n\n列席：市政府副秘书长产耀东、罗育德、邢继盛、吴筠、\n\n吴坤生、朱武，市纪委监委机关金伟，市委组织部邓晓俊，市委宣传部（市政府新闻办）苏荣才，市委改革办孙华明，市委编办向晖，市直机关工委孙乡瑜，市政府办公厅邓凌、许琳、许伟明、刘国海，市发展改革委郭子平，市司法局蒋小文，市财政局赵忠良，市审计局赖武，市政府研究室韩荡。\n\n议题一至四：市委网信办张忠亮，市委金融办时卫干，市发展改革委（市医药和医疗器械产业办）刘楚文，市教育局郑秀玉，市科技创新局张林，市工业和信息化局（市新能源汽车产业办、市人工智能产业办）黄强、唐上兴、林毅，市公安局林长平，市民政局黄哲，市人力资源保障局王楚宏，市规划和自然资源局徐松明，市生态环境局李水生，市住房建设局朱恩平，市交通运输局（市轨道办）韩立清，市水务局沈凌云，市商务局张非梦，市文化广电旅游体育局刘蕾，市卫生健康委吴红艳，市退役军人局商澎涛，市应急管理局（市安委办）郑雪峰，市国资委杨军，市市场监管局蔡英权，市政务和数据局周剑明，市统计局郭驰，市医保局单友亮，市城管和综合执法局张国宏，市口岸办刘卫翔，市乡村振兴和协作交流局顾东忠，市信访局张宗武，市海洋发展局陈华平，市投资促进局李萌，市外办曹赛先，市港澳办姜力琨，市中小企业服务局吕哲，市城市更新局赵亮，市机关事务管理局周建文，市建筑工务署李卓，市气象局兰红平，市公安局交通管理局蔡承荣，市总工会李映中，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府李小宁，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，河套发展署钟海，深圳海关梁丹虹，深圳市消防救援局窦礼念，广电集团尚博英，投控公司何建锋，深业集团王昱文，地铁集团黄力平，机场集团林小龙，能源集团杨锡龙，特区建发集团李文雄，安居集团赵宏伟，交易集团陈戈，资本集团朱志强，深智城集团张晓春，深高速公司徐恩利，广深铁路公司杨意坚。\n\n分送：市委书记，市政府党组成员，副市长，市政府秘书长、副秘书长，\n\n各有关单位。\n\n深圳市人民政府办公厅                    2026年5月11日印发",
+    "primary_text_sha256": "50a792938e7684d6bc13172777a582b80d80e3a8a82ba00fbaa252aa24b4f75f",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e3e6cefcaa66905d22641d0c213e92db136f6933de5b3902a57e5b6d37b1f277",
+        "path": "验证数据集-300-md/aac483135-f0e6-464b-98ed-c13b9a36dabba_2026年第14次市政府党组会议纪要/2026年第14次市政府党组会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:221-250",
+            "source_quote": "习教育整改整治台账（送审稿）》和更新后的市政府党组《学习",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:593-620",
+            "source_quote": "会议要求，市发展改革委要会同市统计局、市商务局、市文",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1109-1136",
+            "source_quote": "市交通运输局（市轨道办）要会同各区各有关单位，有力有",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1868-1895",
+            "source_quote": "会议要求，市应急管理局（市安委办）要会同市公安局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2471-2500",
+            "source_quote": "整改整治台账（送审稿）》和更新后的市政府党组《学习教育查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2716-2745",
+            "source_quote": "案促改、以案促治，持续在深学、真查、实改上下功夫，以整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2799-2826",
+            "source_quote": "（一）原则同意市政府党组《学习教育整改整治台账（送审",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2858-2887",
+            "source_quote": "请市政府办公厅按照会议审议意见，按程序组织实施并报送市委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3041-3070",
+            "source_quote": "体，严格按照市政府党组《学习教育整改整治台账》和《学习教",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3099-3108",
+            "source_quote": "问题全面整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3264-3293",
+            "source_quote": "据局要会同各区各有关单位，认真落实工业和信息化部办公厅、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3466-3493",
+            "source_quote": "2．市发展改革委、市市场监管局要会同各区各有关单位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3630-3658",
+            "source_quote": "3．市委金融办、人民银行深圳市分行要会同市发展改革委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3808-3835",
+            "source_quote": "4．市商务局要会同各区各有关单位，认真落实商务部印发",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3950-3977",
+            "source_quote": "5．市民政局要会同市发展改革委、市卫生健康委和各区各",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4123-4151",
+            "source_quote": "6．市教育局要会同各有关单位，认真落实教育部印发的《普",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4256-4281",
+            "source_quote": "（二）认真配合第三轮中央生态环境保护督察各项工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4283-4312",
+            "source_quote": "生态环境局要会同市规划和自然资源局、市住房建设局、市水务",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4429-4454",
+            "source_quote": "企业入园治理等问题整改，确保整改到位、经得起检验。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4458-4487",
+            "source_quote": "做好配合保障，坚决服从督察组工作安排，对督察发现的问题要",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4487-4516",
+            "source_quote": "诚恳接受，即知即改、坚决整改、精准施策、以督促治，持续提",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4573-4594",
+            "source_quote": "市发展改革委要会同市财政局、市教育局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4667-4696",
+            "source_quote": "别国债资金使用问题的整改工作，确保按要求按进度整改到位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4788-4801",
+            "source_quote": "市市场监管局要会同市发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e3e6cefcaa66905d22641d0c213e92db136f6933de5b3902a57e5b6d37b1f277",
+        "path": "验证数据集-300-md/aac483135-f0e6-464b-98ed-c13b9a36dabba_2026年第14次市政府党组会议纪要/2026年第14次市政府党组会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:221-250",
+            "source_quote": "习教育整改整治台账（送审稿）》和更新后的市政府党组《学习",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:593-620",
+            "source_quote": "会议要求，市发展改革委要会同市统计局、市商务局、市文",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1109-1136",
+            "source_quote": "市交通运输局（市轨道办）要会同各区各有关单位，有力有",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1868-1895",
+            "source_quote": "会议要求，市应急管理局（市安委办）要会同市公安局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2471-2500",
+            "source_quote": "整改整治台账（送审稿）》和更新后的市政府党组《学习教育查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2716-2745",
+            "source_quote": "案促改、以案促治，持续在深学、真查、实改上下功夫，以整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2799-2826",
+            "source_quote": "（一）原则同意市政府党组《学习教育整改整治台账（送审",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2858-2887",
+            "source_quote": "请市政府办公厅按照会议审议意见，按程序组织实施并报送市委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3041-3070",
+            "source_quote": "体，严格按照市政府党组《学习教育整改整治台账》和《学习教",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3099-3108",
+            "source_quote": "问题全面整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3264-3293",
+            "source_quote": "据局要会同各区各有关单位，认真落实工业和信息化部办公厅、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3466-3493",
+            "source_quote": "2．市发展改革委、市市场监管局要会同各区各有关单位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3630-3658",
+            "source_quote": "3．市委金融办、人民银行深圳市分行要会同市发展改革委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3808-3835",
+            "source_quote": "4．市商务局要会同各区各有关单位，认真落实商务部印发",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3950-3977",
+            "source_quote": "5．市民政局要会同市发展改革委、市卫生健康委和各区各",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4123-4151",
+            "source_quote": "6．市教育局要会同各有关单位，认真落实教育部印发的《普",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4256-4281",
+            "source_quote": "（二）认真配合第三轮中央生态环境保护督察各项工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4283-4312",
+            "source_quote": "生态环境局要会同市规划和自然资源局、市住房建设局、市水务",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4429-4454",
+            "source_quote": "企业入园治理等问题整改，确保整改到位、经得起检验。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4458-4487",
+            "source_quote": "做好配合保障，坚决服从督察组工作安排，对督察发现的问题要",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4487-4516",
+            "source_quote": "诚恳接受，即知即改、坚决整改、精准施策、以督促治，持续提",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4573-4594",
+            "source_quote": "市发展改革委要会同市财政局、市教育局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4667-4696",
+            "source_quote": "别国债资金使用问题的整改工作，确保按要求按进度整改到位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4788-4801",
+            "source_quote": "市市场监管局要会同市发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "2026年第14次市政府党组会议纪要.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae1f7e5ee-051e-4eef-8f32-751791458809a",
+  "source_fingerprint": "15ec0ce30ff45a6ac3522a6ea42b36fed2e84961acd199e596f142570f575d16",
+  "package_fingerprint": "d15ceb43bb6425653cbc6d3f5ac413db42489187baf7fbae5c9124adb08821aa",
+  "document": {
+    "title": "市规划和自然资源局关于临时用地超期占用整改工作的提醒函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e2a329a5b78c7c8480d5bd91b5deb6ca9991c730c5deaec2558cc87400ce9132",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/市规划和自然资源局关于临时用地超期占用整改工作的提醒函.ofd.md",
+      "name": "市规划和自然资源局关于临时用地超期占用整改工作的提醒函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2331,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ac4ad1c259ad54f29ec6222684e573a7a12a19a00b656ffd767ebe9fb871b9f5",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件1.福田区超期占用临时用地明细表.pdf.md",
+      "name": "附件1.福田区超期占用临时用地明细表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 7182,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "50c15410983073a6ca614d0a5f467342a410a94177c5b37ef2764e5cad58678c",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件1.福田区超期占用临时用地明细表.xlsx.md",
+      "name": "附件1.福田区超期占用临时用地明细表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 6458,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "4967e22c096b6d5fb8e4db0ee56d75956a81a20d53951b09667dcf767438d2f4",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件2.福田区截至2026年9月30日到期临时用地明细表.pdf.md",
+      "name": "附件2.福田区截至2026年9月30日到期临时用地明细表.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2368,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "552d389cf7ce42b41acf50dd595ca2204b6ac81bbb69e016b5d4c8ec66300011",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件2.福田区截至2026年9月30日到期临时用地明细表.xlsx.md",
+      "name": "附件2.福田区截至2026年9月30日到期临时用地明细表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 2432,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "bcfaf20017521c169aa41b9224698814df20d7d4b70a65dd164f90e59b03f7b7",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件3.市政府七届208次常务会议纪要.ofd.md",
+      "name": "附件3.市政府七届208次常务会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 8412,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "62df6b0f67673d1272d38afc6c432cc7901e86ad3a5194346a645fc96cb07e44",
+      "path": "验证数据集-300-md/ae1f7e5ee-051e-4eef-8f32-751791458809a_市规划和自然资源局关于临时用地超期占用整改工作的提醒函/附件4.2026年第3次市政府党组会议纪要.ofd.md",
+      "name": "附件4.2026年第3次市政府党组会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 16466,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "ff2ddaa2fa27f5c33d53f2dfe4aa0ca39c528a379b69fbc643f7e040dadd0b71",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2350,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于临时用地超期占用整改工作的提醒函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1476号\n市规划和自然资源局关于临时用地超期占用整\n改工作的提醒函\n福田区人民政府：\n近期，市政府党组会及常务会对全市临时用地超期占用专项\n整治工作作出专门部署，要求市规划和自然资源局会同各区各有\n关单位持续推进临时用地超期占用专项整治行动，“一案一策”\n压实整改主体责任、明确责任单位、处置路径、时间节点，逐宗\n解决、逐宗销号，依法依规清理、拆除建（构）筑物，确保于\n2026年第三季度前完成整改任务，全量处置所涉问题；确保临\n时用地和临时建筑“管得住、收得回、用得好”，实现“宝地宝\n用”。\n截至目前，你区尚有15宗临时用地超期未处置（详见附件\n1），同时，经梳理，截至2026年9月30日将到期的临时用地项\n目共有6宗（详见附件2）。现就你区临时用地专项整治工作提\n出如下工作要求：\n1\n——\n\n## 第 2 页\n\n一、请你区严格按上报审定的“一案一策”处置方案、压实\n责任单位、处置路径和时间节点，以强力手段集中攻坚，推进清\n场拆除、复垦（恢复）回收、完善相关手续及销号工作，确保在\n2026年第三季度前全部完成整治工作。对于2026年9月30日\n之前和后续新到期的临时用地，应按照前述要求，到期一宗，收\n回一宗，动态清零，杜绝新产生超期现象。\n二、临时用地超期占用整改工作已纳入市政府专项督办，我\n局将加强相关工作的调度，按照“每周一通报、双周一调度”、\n现场检查等方式督办。对于临时用地超期一年以上未完成土地复\n垦规模以及验收不达标规模达到应复垦规模20%以上的，按照省\n厅要求暂停辖区新的临时用地审批。\n此函。\n附件：1.福田区超期占用临时用地明细表\n2.福田区截至2026年9月30日到期临时用地明细表\n3.市政府七届208次常务会议纪要\n4.市政府2026年第3次党组会议纪要\n深圳市规划和自然资源局\n2026年5月29日\n（联系人及电话：谢静媚，83949433；杨健君，82925079）\n2\n——\n\n## 第 3 页\n\n公开方式：依申请公开\n3\n——\n\n## 第 4 页\n\n4\n——",
+    "primary_text_sha256": "8d802b42b7b30197a3f57472588cac55e7f789426ba00c87f19105d2fcc073a8",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 7,
+      "input_file_count": 1,
+      "omitted_attachment_count": 6
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "source_ref": "form:sha256:ff2ddaa2fa27f5c33d53f2dfe4aa0ca39c528a379b69fbc643f7e040dadd0b71",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-0d20a561e76502c4b483",
+      "case_id": "ae1f7e5ee-051e-4eef-8f32-751791458809a",
+      "role": "lead",
+      "unit": "规自局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ff2ddaa2fa27f5c33d53f2dfe4aa0ca39c528a379b69fbc643f7e040dadd0b71",
+      "quote": "周江涛2026-05-31请规自局牵头梳理，可完善手续的抓紧推进，应执法清理的通知城管局抓紧清理冯瑞2026-06-01请区城管局按要求抓好落实",
+      "locator": "chars:742-814",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3f514d92484cd2580a77",
+      "case_id": "ae1f7e5ee-051e-4eef-8f32-751791458809a",
+      "role": "lead",
+      "unit": "区城管局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ff2ddaa2fa27f5c33d53f2dfe4aa0ca39c528a379b69fbc643f7e040dadd0b71",
+      "quote": "周江涛2026-05-31请规自局牵头梳理，可完善手续的抓紧推进，应执法清理的通知城管局抓紧清理冯瑞2026-06-01请区城管局按要求抓好落实",
+      "locator": "chars:742-814",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

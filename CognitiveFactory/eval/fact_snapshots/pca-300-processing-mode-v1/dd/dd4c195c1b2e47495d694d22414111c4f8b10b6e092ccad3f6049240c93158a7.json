@@ -1,0 +1,68 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b5d8dd79b1c250260978b3ea3c315727380c6080a42a87e64d7e2b5ba18ff092",
+    "extraction_context_fingerprint": "b5d26b9b48ff4a3885ff5b7be0215d5d4b87c80d407cdff3dd1d91e026ea362a",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "dd4c195c1b2e47495d694d22414111c4f8b10b6e092ccad3f6049240c93158a7"
+  },
+  "packet_digest": "8b8f64cfd07ed7ffb5e5fc216cf4c60035838f095e6d3fea4015b0d90fc6f0dd",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ac991dc81-b821-4dd4-b854-1f06a2fe813da",
+    "work_items": [],
+    "background_items": [
+      {
+        "locator": "正文:0-30",
+        "quote": "## 文件：（深圳）20260506提醒函V1.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:32-67",
+        "quote": "[PDF 没有可提取的文本层，可能是扫描件；需要 OCR 后再补录。]",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "提醒函"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    },
+    "extraction_receipt": {
+      "mode": "focused_retry",
+      "reason": "full_document_pass_returned_no_work_items",
+      "source_segment_count": 2,
+      "focused_segment_count": 2,
+      "focus_index_count": 1
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e6b4da0f0105a04e8554f222252e133b36aac7bf4806488e3dfa34cca257057a",
+    "extraction_context_fingerprint": "7f2953771c6b0819905dbb158b04c7fe3e8a45a943edd6d0f2f50ce55d9ac7cd",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "dab1e9fae741fff145829e9f9b50aaaa1207f789f45ae7105e7b7af6ca8581b8"
+  },
+  "packet_digest": "249c279ae83f10c673bf66aeeb6d69fe7f73efc114da2fe13f241d0a9dc3a183",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a73549eaf-4ade-46d4-bc68-4fbeeec9a8daa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "〔2026〕605 号）。根据会议要求，现商请各有关地市政府和省\n直单位从本月起连续 3 个月在每月 25 日前，提供本地本单位推\n动电子电路产业发展相关工作情况，由我厅汇总后呈报省领导。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提供",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "推动电子电路产业发展相关工作情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "推动电子电路产业发展",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "由我厅汇总后呈报省领导",
+        "deliverables": [
+          {
+            "text": "工作情况",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "广州、深圳、珠海、惠州市人民政府",
+            "normalized_unit": "广州、深圳、珠海、惠州市人民政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:93-121",
+                "quote": "广州、深圳、珠海、惠州市人民政府，省发展改革委、科技厅、",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "省发展改革委、科技厅、生态环境厅",
+            "normalized_unit": "省发展改革委、科技厅、生态环境厅",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:93-121",
+                "quote": "广州、深圳、珠海、惠州市人民政府，省发展改革委、科技厅、",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关地市政府和省直单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "从本月起连续 3 个月在每月 25 日前",
+            "subject": "各有关地市政府和省直单位",
+            "handoff": "广东省工业和信息化厅"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:245-277",
+            "quote": "〔2026〕605 号）。根据会议要求，现商请各有关地市政府和省",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:278-310",
+            "quote": "直单位从本月起连续 3 个月在每月 25 日前，提供本地本单位推",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:311-339",
+            "quote": "动电子电路产业发展相关工作情况，由我厅汇总后呈报省领导。",
+            "source_ref": "seg-013"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-55",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:57-73",
+        "quote": "广东省工业和信息化厅关于商请提供",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:74-91",
+        "quote": "推动电子电路产业相关工作情况的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:93-121",
+        "quote": "广州、深圳、珠海、惠州市人民政府，省发展改革委、科技厅、",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:122-128",
+        "quote": "生态环境厅：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:129-155",
+        "quote": "为贯彻落实孟凡利省长关于研究推动电子电路产业高质量",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:156-188",
+        "quote": "发展有关指示批示要求，王胜副省长于 4 月 24 日主持召开专题",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:189-217",
+        "quote": "会议，研究部署推动电子电路产业发展重点工作，经报孟凡利省",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:218-244",
+        "quote": "长批示同意，省政府办公厅印发本次会议的议定事项（科教",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:340-348",
+        "quote": "感谢大力支持！",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:353-364",
+        "quote": "广东省工业和信息化厅",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:365-381",
+        "quote": "2026 年 5 月 18 日",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:382-404",
+        "quote": "（联系人：陈先倡，电话：83134730）",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:406-414",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:416-431",
+        "quote": "公开方式：不公开 （1299）",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:436-459",
+        "quote": "抄送：广州、深圳、珠海、惠州市工业和信息化局。",
+        "source_ref": "seg-020"
+      }
+    ],
+    "document_deadlines": [
+      "从本月起连续 3 个月在每月 25 日前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

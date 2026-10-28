@@ -1,0 +1,241 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "20fc0a402d98f2f16d68f2ffeec92f82715de84b11b5c8fe6f9b8c73b2e6d87c",
+    "extraction_context_fingerprint": "78b15b085bcc44855ed41cf16981c74ab56f06a3258b5331767b8a8f16b3ec43",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "3fff8f7deaad9ff29e11bcea7e0987d6e7357b6971ce70e2176f37d229b8106a"
+  },
+  "packet_digest": "2be1d22983bce781b07ff1451d3d97cd05aa4883a06be7cca4dd226be62dbd51",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "acaf82437-2319-48f1-917b-f44ebb967575a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为加速推进我市数字孪生先锋城市建设，结合2026年提质增效“十大计划”，新增50个以上应急管理、智慧三防、生态环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编制《深圳市数字孪生先锋城市行动计划（2026年）》。为确保行动计划具备实战性与科学性，现面向市各有关单位征集2026年数字孪生应用场景建设内容。具体要求如下：\n本次征集的场景，聚焦通过BIM、CIM、人工智能、物联感知等技术，解决应急管理、城市治理等领域的难点、堵点。请各单位结合本领域重点工作，梳理2-3个数字孪生先锋城市建设场景，填报2026年深圳市数字孪生建设场景征集表（见附件），于6月2日前反馈我局，电子材料可通过粤政易同步反馈我局联系人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "数字孪生先锋城市建设场景",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "2026年深圳市数字孪生建设场景征集表",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "数字孪生建设",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "征集2026年数字孪生应用场景建设内容",
+        "deliverables": [
+          {
+            "text": "2026年深圳市数字孪生建设场景征集表",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:80-242",
+                "quote": "为加速推进我市数字孪生先锋城市建设，结合2026年提质增效“十大计划”，新增50个以上应急管理、智慧三防、生态环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编制《深圳市数字孪生先锋城市行动计划（2026年）》。为确保行动计划具备实战性与科学性，现面向市各有关单位征集2026年数字孪生应用场景建设内容。具体要求如下：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:244-389",
+                "quote": "本次征集的场景，聚焦通过BIM、CIM、人工智能、物联感知等技术，解决应急管理、城市治理等领域的难点、堵点。请各单位结合本领域重点工作，梳理2-3个数字孪生先锋城市建设场景，填报2026年深圳市数字孪生建设场景征集表（见附件），于6月2日前反馈我局，电子材料可通过粤政易同步反馈我局联系人。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "电子材料可通过粤政易同步反馈我局联系人"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "6月2日前",
+            "subject": "反馈我局",
+            "handoff": "我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:80-242",
+            "quote": "为加速推进我市数字孪生先锋城市建设，结合2026年提质增效“十大计划”，新增50个以上应急管理、智慧三防、生态环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编制《深圳市数字孪生先锋城市行动计划（2026年）》。为确保行动计划具备实战性与科学性，现面向市各有关单位征集2026年数字孪生应用场景建设内容。具体要求如下：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:244-389",
+            "quote": "本次征集的场景，聚焦通过BIM、CIM、人工智能、物联感知等技术，解决应急管理、城市治理等领域的难点、堵点。请各单位结合本领域重点工作，梳理2-3个数字孪生先锋城市建设场景，填报2026年深圳市数字孪生建设场景征集表（见附件），于6月2日前反馈我局，电子材料可通过粤政易同步反馈我局联系人。",
+            "source_ref": "seg-006"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-40",
+        "quote": "## 文件：市政务和数据局关于征集2026年数字孪生建设场景的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:42-62",
+        "quote": "市政务和数据局关于征集2026年数字孪生",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:64-70",
+        "quote": "建设场景的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:72-78",
+        "quote": "各有关单位：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:398-420",
+        "quote": "附件：2026年深圳市数字孪生建设场景征集表",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:422-429",
+        "quote": "（此页无正文）",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:431-444",
+        "quote": "深圳市政务服务和数据管理局",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:446-456",
+        "quote": "2026年5月26日",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:458-496",
+        "quote": "（联系人：李芳、潘晓军，联系电话：18676774521、88121208）",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:502-521",
+        "quote": "2026年深圳市数字孪生建设场景征集表",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:523-574",
+        "quote": "填报单位：                    填报人：                 联系电话：",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:576-631",
+        "quote": "| 序号 | 场景名称 | 建设目标 | 建设内容 | 牵头单位 | 配合单位 | 联系人及电话 | 备注 |",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:632-681",
+        "quote": "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:682-857",
+        "quote": "| 示例 | （示例）低空经济智能融合孪生应用 | 落实“低空经济”先锋发展战略，解决多机型混飞防碰撞及三维航路规划等痛点，支撑低空起降设施布局。 | 融合CIM三维空域网格数据，开发超低延时自适应路径规划算法；完成起降点高精度三维数字落图及空域设施网格化纳管。 | XXXX | XXXX | 张三138xxxx | 拟纳入“十五五”重点项目库 |",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:858-884",
+        "quote": "| 1 |  |  |  |  |  |  |  |",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:885-911",
+        "quote": "| 2 |  |  |  |  |  |  |  |",
+        "source_ref": "seg-018"
+      }
+    ],
+    "document_deadlines": [
+      "于6月2日前反馈我局"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

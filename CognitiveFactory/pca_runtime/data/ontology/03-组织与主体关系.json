@@ -1,0 +1,476 @@
+{
+  "schema_version": "futian-runtime-organization-actor-relation/1.0",
+  "purpose": "定义组织间的可治理关系。关系用于身份解析和候选召回，不直接产生主办或协办结论。",
+  "协调机制体系": {
+    "purpose": "定义虚拟协调组织的类型和关系。具体机制实例、成员、挂靠和有效期由协调机制知识保存。",
+    "类型": [
+      {"id": "long_system_office", "中文名称": "长制办公室", "执行权": "成员单位承接"},
+      {"id": "safety_emergency_command", "中文名称": "安全生产与应急指挥机构", "执行权": "按行业或事件分工"},
+      {"id": "leading_group_office", "中文名称": "领导小组办公室", "执行权": "挂靠单位或成员单位承接"},
+      {"id": "joint_meeting_committee", "中文名称": "联席会议与协调委员会", "执行权": "牵头单位或成员单位承接"},
+      {"id": "project_command_team", "中文名称": "项目指挥部与专项专班", "执行权": "仅在授权和有效期内承接"},
+      {"id": "technical_review_committee", "中文名称": "技术与评审委员会", "执行权": "仅评审或咨询，不承担行政执行"},
+      {"id": "district_special_agency", "中文名称": "区级特色事务机构", "执行权": "按正式职能或授权承接"}
+    ],
+    "invariants": [
+      "协调机制不是普通组织实体；机制成员关系不等于当前事项角色",
+      "机制办公室默认不可作为主办；项目指挥部仅在明确授权、项目范围和有效期同时满足时例外进入主办候选",
+      "技术与评审委员会不可作为主办，只能承担当前明确的评审、论证或咨询义务",
+      "机制发文主体必须先投影到挂靠单位或核心对象主管单位，再进行主办裁决",
+      "成员单位只有在同一WorkItem存在当前独立动作、交付节点或法定审核义务时才能确认为协办",
+      "临时机制的生效时间和失效时间必须参与运行时过滤"
+    ]
+  },
+  "行政层级体系": {
+    "schema_version": "futian-administrative-hierarchy/1.0",
+    "purpose": "定义相对于福田区两办办理身份的行政层级、组织类别和层级关系约束。层级只负责身份解析和候选投影，不直接产生主办或协办。",
+    "levels": [
+      {"id": "provincial", "名称": "省级", "序": 1},
+      {"id": "municipal", "名称": "市级", "序": 2},
+      {"id": "district", "名称": "区级", "序": 3},
+      {"id": "subdistrict", "名称": "街道级", "序": 4},
+      {"id": "community", "名称": "社区级", "序": 5}
+    ],
+    "organization_classes": {
+      "党政机关": "区委、区政府组成部门及其工作机构",
+      "事业单位": "承担公共服务或事务执行职责的事业单位",
+      "垂管派出机构": "市级机关在福田区设置的派出或管理机构",
+      "司法机关": "依法独立履行司法职责的机关",
+      "群团组织": "群团和人民团体",
+      "街道办事处": "福田区人民政府派出的街道办事机构",
+      "协调机构": "议事协调机构及其办事机构",
+      "集合主体": "只表达一组主体的集合对象，不等于可直接定责的原子组织",
+      "行政主体": "省、市、区行政区域对应的政府主体，只用于层级和辖域关系"
+    },
+    "invariants": [
+      "每个组织实体必须且只能声明一个行政层级",
+      "组织类型与行政层级相互独立，垂管派出机构在福田办理时仍属于区级实体",
+      "市区业务对口不是行政主管关系，不得自动传递为上下级隶属",
+      "行政层级和对口关系只能生成候选；最终角色必须绑定当前 WorkItem、动作、对象或交付物与职责证据",
+      "集合主体不能作为主办；集合成员展开必须绑定成员版本"
+    ]
+  },
+  "record_required": [
+    "relation_id",
+    "relation_type",
+    "from_org",
+    "to_org",
+    "knowledge_status",
+    "boundary",
+    "evidence_ref"
+  ],
+  "relation_types": {
+    "MECHANISM_HOSTED_BY": {
+      "中文名称": "协调机制挂靠于",
+      "中文语义": "表示协调机制办公室或专项机构设在某个实体单位，不等于该单位自动承担本事项主办。",
+      "from": "CoordinationMechanism",
+      "to": "Organization",
+      "transitive": false,
+      "角色效果": "只生成机制宿主候选"
+    },
+    "MECHANISM_HAS_MEMBER": {
+      "中文名称": "协调机制包含成员",
+      "中文语义": "表示某一版本的协调机制成员单位。成员身份不等于当前事项协办。",
+      "from": "CoordinationMechanism",
+      "to": "Organization",
+      "transitive": false,
+      "角色效果": "仅用于机制激活后的成员候选展开"
+    },
+    "MECHANISM_COVERS_OBJECT": {
+      "中文名称": "协调机制覆盖对象",
+      "中文语义": "表示机制授权或制度文件覆盖的业务对象范围。",
+      "from": "CoordinationMechanism",
+      "to": "Concept",
+      "transitive": false,
+      "角色效果": "只用于激活和候选收窄"
+    },
+    "MECHANISM_PROJECTS_TO": {
+      "中文名称": "协调机制发文投影至",
+      "中文语义": "表示机制发文或机制部署在当前对象下应投影到的宿主或核心主管候选。",
+      "from": "CoordinationMechanism",
+      "to": "Organization",
+      "transitive": false,
+      "角色效果": "生成主办候选，不直接形成角色"
+    },
+    "MECHANISM_ACTIVE_DURING": {
+      "中文名称": "协调机制有效期间",
+      "中文语义": "表示机制实例的生效和失效边界，用于临时机构运行时过滤。",
+      "from": "CoordinationMechanism",
+      "to": "ValidityInterval",
+      "transitive": false,
+      "角色效果": "只做有效性校验"
+    },
+    "CITY_DISTRICT_COUNTERPART": {
+      "中文名称": "市区业务对口",
+      "中文语义": "表示市级业务单位的当前事项可投影到哪个区级单位进行责任判断。",
+      "from_level": "市级",
+      "to_level": "区级",
+      "transitive": false,
+      "角色效果": "仅生成区级候选，继承角色必须有当前原文责任谓词和业务范围证据。",
+      "禁止": "不得仅因收件、抬头、抄送、发文署名或主题相似而生成角色。"
+    },
+    "DIRECT_SUPERVISOR": {
+      "中文名称": "直接行政上级",
+      "中文语义": "表示行政主体之间相邻层级的直接行政管理关系。",
+      "allowed_level_pairs": [["省级", "市级"], ["市级", "区级"]],
+      "transitive": false,
+      "角色效果": "仅用于判断相对层级和辖域，不生成办理角色。"
+    },
+    "TERRITORIAL_JURISDICTION": {
+      "中文名称": "属地管辖",
+      "中文语义": "表示区级行政主体与所辖街道办事处之间的属地关系。",
+      "allowed_level_pairs": [["区级", "街道级"], ["街道级", "社区级"]],
+      "transitive": false,
+      "角色效果": "仅在当前 WorkItem 存在属地落地义务时生成属地候选。"
+    },
+    "HAS_MEMBER": {
+      "中文名称": "集合包含成员",
+      "中文语义": "表示版本化集合主体包含的具体成员组织。",
+      "transitive": false,
+      "角色效果": "仅用于集合展开；成员身份不等于当前事项协办资格。"
+    },
+    "HAS_ADMINISTRATIVE_LEVEL": {
+      "中文名称": "具有行政层级",
+      "中文语义": "表示组织实体唯一所属的行政层级。",
+      "functional": true,
+      "transitive": false,
+      "角色效果": "身份事实，不生成办理角色。"
+    }
+  },
+  "关系定义": {
+    "schema_version": "futian-runtime-relation-definitions/1.0",
+    "revision": "2026-08-05.2",
+    "status": "authoritative_projection",
+    "purpose": "统一声明静态职责图关系与运行时主体关系，关系本身不等于角色结论。",
+    "source": [
+      "runtime/data/ontology/03-组织与主体关系.json#relation_types",
+      "runtime/data/ontology/04-职责与证据.json#关系类型"
+    ],
+    "graph_relations": [
+      {
+        "id": "HAS_RESPONSIBILITY",
+        "层": "静态职责图",
+        "中文名称": "组织承担职责",
+        "中文描述": "表示某组织的权责依据中存在这条职责证据。它说明“谁的职责文本支持这项能力”，不表示当前公文已经确定由该组织主办或协办。",
+        "from": "Organization",
+        "to": "ResponsibilityEvidence",
+        "角色效果": "知识关联，不直接裁决角色",
+        "运行时用途": "命中职责证据后回连组织，形成候选单位并继承证据、来源和可承担角色。",
+        "边界": "不代表当前事项必然属于该组织，也不替代动作、范围、属地和人工裁决。",
+        "来源": "runtime/data/ontology/04-职责与证据.json#关系类型"
+      },
+      {
+        "id": "ABOUT_ACTION",
+        "层": "静态职责图",
+        "中文名称": "职责涉及办理动作",
+        "中文描述": "表示职责原文支持某个可执行的办理动作或意图，例如“审查”“统筹”“报送”。它用于按公文动作召回可能承担该动作的职责证据。",
+        "from": "ResponsibilityEvidence",
+        "to": "Concept",
+        "角色效果": "知识关联，不直接裁决角色",
+        "运行时用途": "将来文抽取出的 action 概念映射到职责证据，作为候选召回和排序的主要依据。",
+        "边界": "单独命中动作只说明具备办理动作，不能单独决定主办或协办，必须结合当前范围、运行时证据分层和裁决规则。",
+        "来源": "runtime/data/ontology/04-职责与证据.json#关系类型"
+      },
+      {
+        "id": "ABOUT_SCOPE",
+        "层": "静态职责图",
+        "中文名称": "职责适用业务范围",
+        "中文描述": "表示职责原文适用于某类当前事件。事件只限定动作职责的适用场景，不能单独生成责任候选。",
+        "from": "ResponsibilityEvidence",
+        "to": "Concept",
+        "角色效果": "知识关联，不直接裁决角色",
+        "运行时用途": "将来文事件概念与同一职责的动作条件求交，用于收窄候选。",
+        "边界": "单独命中范围只能作为弱候选，不能证明组织承担当前事项，也不能绕过动作必要性和最终裁决。",
+        "来源": "runtime/data/ontology/04-职责与证据.json#关系类型"
+      },
+      {
+        "id": "HAS_ADMINISTRATIVE_LEVEL",
+        "层": "行政层级图",
+        "中文名称": "具有行政层级",
+        "中文描述": "把组织实体连接到唯一行政层级节点，用于相对层级判断和层级关系校验。",
+        "from": "Organization",
+        "to": "AdministrativeLevel",
+        "角色效果": "身份事实，不直接裁决角色",
+        "运行时用途": "区分上级、本级、下级和外部主体，并校验对口关系的层级方向。",
+        "边界": "层级相同或相邻本身不产生主办、协办。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#行政层级体系"
+      },
+      {
+        "id": "DIRECT_SUPERVISOR",
+        "层": "行政层级图",
+        "中文名称": "直接行政上级",
+        "中文描述": "表示省、市、区行政主体之间相邻层级的直接行政管理关系。",
+        "from": "AdministrativeAuthority",
+        "to": "AdministrativeAuthority",
+        "角色效果": "身份事实，不直接裁决角色",
+        "运行时用途": "建立省、市、区行政层级骨架。",
+        "边界": "不得与市区业务对口或垂管关系混同。",
+        "来源": "runtime/data/knowledge/02-组织关系.json"
+      },
+      {
+        "id": "CITY_DISTRICT_COUNTERPART",
+        "层": "行政层级图",
+        "中文名称": "市区业务对口",
+        "中文描述": "表示市级业务单位到福田区级办理单位的受治理业务对口。",
+        "from": "ExternalOrganization",
+        "to": "Organization",
+        "角色效果": "只生成候选",
+        "运行时用途": "把原文明示的市级主体投影为本级可路由候选。",
+        "边界": "必须再通过当前 WorkItem 动作、业务范围和职责证据裁决。",
+        "来源": "runtime/data/knowledge/02-组织关系.json"
+      },
+      {
+        "id": "TERRITORIAL_JURISDICTION",
+        "层": "行政层级图",
+        "中文名称": "属地管辖",
+        "中文描述": "表示区级行政主体与其所辖街道办事处之间的属地关系。",
+        "from": "AdministrativeAuthority",
+        "to": "Organization",
+        "角色效果": "只生成属地候选",
+        "运行时用途": "当前事项存在基层现场落地义务时定位具体街道。",
+        "边界": "没有属地执行动作时不得据此增加街道协办。",
+        "来源": "runtime/data/knowledge/02-组织关系.json"
+      },
+      {
+        "id": "HAS_MEMBER",
+        "层": "行政层级图",
+        "中文名称": "集合包含成员",
+        "中文描述": "表示版本化集合主体包含的具体组织成员。",
+        "from": "CollectiveActor",
+        "to": "Organization",
+        "角色效果": "只用于集合展开",
+        "运行时用途": "将各街道办等集合主体解析为当前版本成员。",
+        "边界": "集合成员仍需逐 WorkItem 裁决，成员身份不等于协办。",
+        "来源": "runtime/data/knowledge/01-组织实体.json#集合映射"
+      }
+    ],
+    "runtime_relations": [
+      {
+        "id": "DIRECT_BUSINESS_RESPONSIBILITY",
+        "aliases": [],
+        "label": "承担直接业务职责",
+        "role_effect": "work_item_dependent",
+        "role_effect_label": "结合当前核心动作或独立子动作判定主办或协办",
+        "actor_binding_roles": [],
+        "fact_signal": "unknown",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "承担直接业务职责",
+        "中文描述": "承担直接业务职责。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "核心交付",
+        "aliases": [
+          "核心动作"
+        ],
+        "label": "牵头形成核心交付物",
+        "role_effect": "lead_eligible",
+        "role_effect_label": "具备主办资格",
+        "actor_binding_roles": [
+          "lead"
+        ],
+        "fact_signal": "lead_signal",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "牵头形成核心交付物",
+        "中文描述": "牵头形成核心交付物。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "AGGREGATES_REPORT",
+        "aliases": [],
+        "label": "汇总形成报送材料",
+        "role_effect": "lead_eligible",
+        "role_effect_label": "具备主办资格",
+        "actor_binding_roles": [
+          "lead"
+        ],
+        "fact_signal": "lead_signal",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "汇总形成报送材料",
+        "中文描述": "汇总形成报送材料。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "FORMALLY_SUBMITS",
+        "aliases": [
+          "FORMALLY_RESPONDS_OR_SUBMITS"
+        ],
+        "label": "负责正式报送或函复",
+        "role_effect": "lead_eligible",
+        "role_effect_label": "具备主办资格",
+        "actor_binding_roles": [
+          "lead"
+        ],
+        "fact_signal": "lead_signal",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "负责正式报送或函复",
+        "中文描述": "负责正式报送或函复。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "CO_EXECUTE",
+        "aliases": [
+          "CO_EXECUTES_REQUIRED_ACTION"
+        ],
+        "label": "共同执行",
+        "role_effect": "co_eligible",
+        "role_effect_label": "具备协办资格",
+        "actor_binding_roles": [
+          "co"
+        ],
+        "fact_signal": "co_execute_signal",
+        "lead_grammar_upgrade": true,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "共同执行",
+        "中文描述": "共同执行。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "PROVIDE_DATA",
+        "aliases": [
+          "PROVIDES_REQUIRED_INPUT"
+        ],
+        "label": "提供独立数据或材料",
+        "role_effect": "co_eligible",
+        "role_effect_label": "具备协办资格",
+        "actor_binding_roles": [
+          "co"
+        ],
+        "fact_signal": "provide_input_signal",
+        "lead_grammar_upgrade": true,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "提供独立数据或材料",
+        "中文描述": "提供独立数据或材料。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "TERRITORY_HANDLE",
+        "aliases": [
+          "IMPLEMENTS_IN_TERRITORY"
+        ],
+        "label": "承担属地落地办理",
+        "role_effect": "co_eligible",
+        "role_effect_label": "具备协办资格",
+        "actor_binding_roles": [
+          "co"
+        ],
+        "fact_signal": "territory_signal",
+        "lead_grammar_upgrade": true,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "承担属地落地办理",
+        "中文描述": "承担属地落地办理。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "REVIEW_OR_APPROVE",
+        "aliases": [
+          "PERFORMS_REQUIRED_REVIEW"
+        ],
+        "label": "承担审核审批",
+        "role_effect": "scene_dependent",
+        "role_effect_label": "依据场景判定主办或协办",
+        "actor_binding_roles": [
+          "co"
+        ],
+        "fact_signal": "review_signal",
+        "lead_grammar_upgrade": true,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "承担审核审批",
+        "中文描述": "承担审核审批。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "INFORMATION_REVIEW",
+        "aliases": [],
+        "label": "按事项类型阅处信息",
+        "role_effect": "lead_or_co_eligible_in_circulation",
+        "role_effect_label": "阅知传阅场景可具备主办或协办资格",
+        "actor_binding_roles": [],
+        "fact_signal": "unknown",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "按事项类型阅处信息",
+        "中文描述": "按事项类型阅处信息。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "IS_SOURCE_AUTHORITY",
+        "aliases": [],
+        "label": "发文或监督机关",
+        "role_effect": "identity_only",
+        "role_effect_label": "仅表示身份，不产生主协办资格",
+        "actor_binding_roles": [],
+        "fact_signal": "mentioned_only",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "发文或监督机关",
+        "中文描述": "发文或监督机关。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "IS_RECIPIENT",
+        "aliases": [],
+        "label": "主送抄送或收件身份",
+        "role_effect": "identity_only",
+        "role_effect_label": "仅表示身份，不产生主协办资格",
+        "actor_binding_roles": [],
+        "fact_signal": "recipient_only",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "主送抄送或收件身份",
+        "中文描述": "主送抄送或收件身份。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "REPRESENTS_SCOPE",
+        "aliases": [],
+        "label": "各区各部门等范围主体",
+        "role_effect": "identity_only",
+        "role_effect_label": "仅表示范围，不产生主协办资格",
+        "actor_binding_roles": [],
+        "fact_signal": "mentioned_only",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "各区各部门等范围主体",
+        "中文描述": "各区各部门等范围主体。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      },
+      {
+        "id": "BACKGROUND_MENTION",
+        "aliases": [],
+        "label": "背景提及",
+        "role_effect": "identity_only",
+        "role_effect_label": "仅表示背景，不产生主协办资格",
+        "actor_binding_roles": [],
+        "fact_signal": "mentioned_only",
+        "lead_grammar_upgrade": false,
+        "evidence_required": true,
+        "层": "运行时主体关系",
+        "中文名称": "背景提及",
+        "中文描述": "背景提及。该关系只表示当前 WorkItem 中的主体语义候选，必须结合原文证据和职责证据裁决。",
+        "来源": "runtime/data/ontology/03-组织与主体关系.json#relation_types"
+      }
+    ],
+    "关系层边界": {
+      "静态职责图": "表达稳定知识关联，用于召回、溯源和图查询。",
+      "运行时主体关系": "表达当前文书中主体与动作的事实语义，必须绑定 WorkItem 和 evidence_refs。",
+      "角色裁决": "由当前WorkItem派生的证据等级、职责关系、场景规则和裁决器共同完成，不能由关系名直接推出。"
+    }
+  }
+}

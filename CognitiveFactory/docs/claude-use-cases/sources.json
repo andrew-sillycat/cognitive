@@ -1,0 +1,38 @@
+{
+  "read_date": "2026-10-04",
+  "method": "web browser tool: opened linked official guides; no runtime demonstration executed",
+  "sources": [
+    {
+      "title": "官方用例总览",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview"
+    },
+    {
+      "title": "Ticket routing",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
+    },
+    {
+      "title": "Customer support agent",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+    },
+    {
+      "title": "Content moderation",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+    },
+    {
+      "title": "Legal summarization",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization"
+    },
+    {
+      "title": "Commerce agent",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents"
+    },
+    {
+      "title": "商业 Agent 工程实践",
+      "url": "https://claude.com/blog/the-anatomy-of-effective-commerce-agents"
+    },
+    {
+      "title": "成功标准与评估设计",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
+    }
+  ]
+}

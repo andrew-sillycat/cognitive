@@ -1,0 +1,313 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a965e602e-b4cf-46a4-a583-95646ee60700a",
+  "source_fingerprint": "e77204383055404740725ab81e23373f30078f7fa265e3187f8522a718b2163e",
+  "package_fingerprint": "34144c3290edc59f198431cd4a587bbf4f0b5f395bedf77f5eb61902b6c30c11",
+  "document": {
+    "title": "市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函",
+    "sender": "市文化广电旅游体育局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "59a49dccd5363ffff215ece48e643ddfb2cc46dfdb584985686ce8327e0302a7",
+      "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.docx.md",
+      "name": "市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1004,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "1c863e9905cd71023b124d79dff10f91bd45d07e2a99866e05f1869bc6a33d74",
+      "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件1：深圳市促进旅游业高质量发展的若干措施（试行）（征求意见稿）.docx.md",
+      "name": "附件1：深圳市促进旅游业高质量发展的若干措施（试行）（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 9156,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b0c91285f4babed10caee2b9abfe7618d599e1daba811ce8854b87f21441bfd0",
+      "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件2：《深圳市促进旅游业高质量发展的若干措施（试行）》起草说明.docx.md",
+      "name": "附件2：《深圳市促进旅游业高质量发展的若干措施（试行）》起草说明.docx.md",
+      "format": "docx",
+      "size_bytes": 24897,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "90a691c43e53a8c6c8676dab30923e8e2cc9bcad9c9953eaf89e3ff54ecd43d7",
+      "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件3：各有关单位及公众征求意见采纳情况.xlsx.md",
+      "name": "附件3：各有关单位及公众征求意见采纳情况.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 51297,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8688f1e208df7ee57f51b2a9bfe0a3b54255e048c292540fad4a02b8e5af5dda",
+      "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.ofd.md",
+      "name": "市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1016,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.docx.md\n\n市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求\n\n意见稿）》意见的函\n\n各有关单位：\n\n为深入贯彻落实习近平总书记对旅游工作作出的重要指示精神，落实市委、市政府工作部署，我局牵头编制了《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》（以下简称《若干措施》）。按照2月26日伟中市长主持召开的会议精神，我局进一步修改完善了《若干措施》。现再次征求贵单位意见，请认真研究，并于5月25日前将相关意见反馈我局，无意见也请书面反馈。\n\n此函。\n\n附件：1.深圳市促进旅游业高质量发展的若干措施（征求意见稿）\n\n2.《深圳市促进旅游业高质量发展的若干措施》起草说明\n\n3.各有关单位及公众征求意见情况\n\n深圳市文化广电旅游体育局\n\n2026年5月19日\n\n（联系人：邓军，电话：88101032、13798263765）",
+    "primary_text_sha256": "a0f72eb1f1a60b21b29dac507eaff5440907ade7870233db4104632369393f7d",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "8688f1e208df7ee57f51b2a9bfe0a3b54255e048c292540fad4a02b8e5af5dda",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:93-122",
+            "source_quote": "精神，落实市委、市政府工作部署，我局牵头编制了《深圳市促",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "1c863e9905cd71023b124d79dff10f91bd45d07e2a99866e05f1869bc6a33d74",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件1：深圳市促进旅游业高质量发展的若干措施（试行）（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1188-1269",
+            "source_quote": "鼓励各区和市场主体积极承办具有全球、全国影响力的旅游主题活动，对吸引游客效果显著、带动消费明显的活动，按照不超过投入的50%给予资助，最高资助不超过1000万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2868-2903",
+            "source_quote": "（十九）本措施由深圳市文化广电旅游体育局负责解释，并制定具体实施细则。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "b0c91285f4babed10caee2b9abfe7618d599e1daba811ce8854b87f21441bfd0",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件2：《深圳市促进旅游业高质量发展的若干措施（试行）》起草说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:3770-3854",
+            "source_quote": "政策效果：通过承办具有全球、全国影响力的旅游主题活动，可以显著提升深圳市的国际知名度和城市形象，吸引更多国内外游客和媒体关注，也能吸引大量游客和参与者直接拉动消费增长。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "90a691c43e53a8c6c8676dab30923e8e2cc9bcad9c9953eaf89e3ff54ecd43d7",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件3：各有关单位及公众征求意见采纳情况.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2923-3006",
+            "source_quote": "为此，建议你局对照《若干措施》相关规定，审慎研究涉及投资额、营业收入等与经济指标挂钩等规定，确保《若干措施》合法合规，并报送市场监管局对《若干措施》进行公平竞争审查。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4445-4542",
+            "source_quote": "| 20 | 深圳市市场监督管理局 | 市市场监管局已回复关于《深圳市促进旅游业高质量发展的若干措施(试行)(送审稿)》公平竞争会同审查意见的函 | 采纳 | 已按公平竞争会同审查意见进行修改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5066-5131",
+            "source_quote": "| 23 |  | 3.旅游度假区是可直接带来过夜经济度假型旅游产品，建议增加支持创建及评定性复核保留国家级旅游度假区的相关条款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5207-5233",
+            "source_quote": "对评定性复核保留国家级旅游度假区的，也应予一定奖励。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5859-5960",
+            "source_quote": "| 27 | 罗湖区 | 第二章第四条“支持举办重大旅游主题活动”措施中，“鼓励各区积极承办具有全球、全国影响力的节庆及赛事活动，按各区实际投入资金的50%给予补助，单个项目最高补助不超过1000万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5997-6088",
+            "source_quote": "| 采纳 | 已在《若干措施》“第四条 鼓励各区和市场主体积极承办具有全球、全国影响力的节庆及赛事活动，按实际投入资金的50%给予补助，单个项目最高补助不超过1000万元”中体现。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14396-14493",
+            "source_quote": "|  |  | 3.资金奖补金额设定跨度从几万至几千万，较低的金额对企业的激励作用不够明显，如包机游深圳每架次航班5万元、丙级旅游民宿复核2万元等，建议政策聚焦我市计划引进的项目或者扶持的品牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15584-15706",
+            "source_quote": "| 1 | 深圳市财政局 | 根据“避免‘撒胡椒面’式政策支持”的会议要求，建议市文化广电旅游体育局会同相关部门、相关区深入研究我市旅游产业规律，找到存在市场失灵的关键环节及其核心问题，并分析问题原因，研究政府能够提供支持的针对性、有效性措施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18705-18853",
+            "source_quote": "| 1 | 关于研究会展与酒店布局规划、旅游业高质量发展的会议纪要 | （一）市文广旅体局会同市统计局夯实统计基础工作,建立统一、完整的旅游产业(住宿业、旅行社及相关服务业)统计数据监测体系,确保数据真实、口径一致、衔接顺畅,持续开展旅游业数据比对分析,通过常态化监测及时发现问题、研究提升举措。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 13,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "8688f1e208df7ee57f51b2a9bfe0a3b54255e048c292540fad4a02b8e5af5dda",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:93-122",
+            "source_quote": "精神，落实市委、市政府工作部署，我局牵头编制了《深圳市促",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "1c863e9905cd71023b124d79dff10f91bd45d07e2a99866e05f1869bc6a33d74",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件1：深圳市促进旅游业高质量发展的若干措施（试行）（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1188-1269",
+            "source_quote": "鼓励各区和市场主体积极承办具有全球、全国影响力的旅游主题活动，对吸引游客效果显著、带动消费明显的活动，按照不超过投入的50%给予资助，最高资助不超过1000万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2868-2903",
+            "source_quote": "（十九）本措施由深圳市文化广电旅游体育局负责解释，并制定具体实施细则。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "b0c91285f4babed10caee2b9abfe7618d599e1daba811ce8854b87f21441bfd0",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件2：《深圳市促进旅游业高质量发展的若干措施（试行）》起草说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:3770-3854",
+            "source_quote": "政策效果：通过承办具有全球、全国影响力的旅游主题活动，可以显著提升深圳市的国际知名度和城市形象，吸引更多国内外游客和媒体关注，也能吸引大量游客和参与者直接拉动消费增长。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "90a691c43e53a8c6c8676dab30923e8e2cc9bcad9c9953eaf89e3ff54ecd43d7",
+        "path": "验证数据集-300-md/a965e602e-b4cf-46a4-a583-95646ee60700a_市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见/附件3：各有关单位及公众征求意见采纳情况.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2923-3006",
+            "source_quote": "为此，建议你局对照《若干措施》相关规定，审慎研究涉及投资额、营业收入等与经济指标挂钩等规定，确保《若干措施》合法合规，并报送市场监管局对《若干措施》进行公平竞争审查。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4445-4542",
+            "source_quote": "| 20 | 深圳市市场监督管理局 | 市市场监管局已回复关于《深圳市促进旅游业高质量发展的若干措施(试行)(送审稿)》公平竞争会同审查意见的函 | 采纳 | 已按公平竞争会同审查意见进行修改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5066-5131",
+            "source_quote": "| 23 |  | 3.旅游度假区是可直接带来过夜经济度假型旅游产品，建议增加支持创建及评定性复核保留国家级旅游度假区的相关条款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5207-5233",
+            "source_quote": "对评定性复核保留国家级旅游度假区的，也应予一定奖励。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5859-5960",
+            "source_quote": "| 27 | 罗湖区 | 第二章第四条“支持举办重大旅游主题活动”措施中，“鼓励各区积极承办具有全球、全国影响力的节庆及赛事活动，按各区实际投入资金的50%给予补助，单个项目最高补助不超过1000万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5997-6088",
+            "source_quote": "| 采纳 | 已在《若干措施》“第四条 鼓励各区和市场主体积极承办具有全球、全国影响力的节庆及赛事活动，按实际投入资金的50%给予补助，单个项目最高补助不超过1000万元”中体现。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14396-14493",
+            "source_quote": "|  |  | 3.资金奖补金额设定跨度从几万至几千万，较低的金额对企业的激励作用不够明显，如包机游深圳每架次航班5万元、丙级旅游民宿复核2万元等，建议政策聚焦我市计划引进的项目或者扶持的品牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15584-15706",
+            "source_quote": "| 1 | 深圳市财政局 | 根据“避免‘撒胡椒面’式政策支持”的会议要求，建议市文化广电旅游体育局会同相关部门、相关区深入研究我市旅游产业规律，找到存在市场失灵的关键环节及其核心问题，并分析问题原因，研究政府能够提供支持的针对性、有效性措施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18705-18853",
+            "source_quote": "| 1 | 关于研究会展与酒店布局规划、旅游业高质量发展的会议纪要 | （一）市文广旅体局会同市统计局夯实统计基础工作,建立统一、完整的旅游产业(住宿业、旅行社及相关服务业)统计数据监测体系,确保数据真实、口径一致、衔接顺畅,持续开展旅游业数据比对分析,通过常态化监测及时发现问题、研究提升举措。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市文化广电旅游体育局关于再次征求《深圳市促进旅游业高质量发展的若干措施（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

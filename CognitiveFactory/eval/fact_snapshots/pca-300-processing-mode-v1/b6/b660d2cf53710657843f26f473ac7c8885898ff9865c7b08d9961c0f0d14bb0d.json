@@ -1,0 +1,5183 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "bae7b8cc0681178fc029e226892d45d091e5e55555b7318927aebab5dfa19f0c",
+    "extraction_context_fingerprint": "d6a9142d812467ce2d2c00d45f4f59b023e138275d0d23066647743cea948710",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "b660d2cf53710657843f26f473ac7c8885898ff9865c7b08d9961c0f0d14bb0d"
+  },
+  "packet_digest": "af2c3a501f4fd1204c4af358f2ff71859bc85e55ef4ee00d0cde2ed167f941bf",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a0277893b-6e29-47a8-9954-8e93a0e9e2e1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会\n议情况向市委、市政府报告。现就有关情况报告如下：",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报告",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "会议情况",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市政府副秘书长、一级巡视员产耀东",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:348-376",
+                "quote": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市委、市政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:348-376",
+            "quote": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:377-401",
+            "quote": "议情况向市委、市政府报告。现就有关情况报告如下：",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动地质灾害防治工作提质增效、提档升级",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害防治工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "动态开展地质灾害调查评价",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害调查评价",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提升监测预警靶向能力",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "监测预警靶向能力",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快消除地质灾害风险隐患",
+            "concept_id": "action:E18"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害风险隐患",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "夯实群测群防基础能力",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "群测群防基础能力",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "会议要求，“十五五”期间，全省各地各有关部门要坚持人\n民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、\n提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质\n灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。\n要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，\n全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防\n灾减灾水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提升智慧防灾减灾水平",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "智慧防灾减灾水平",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十\n防九空、不可失防万一”的底线思维，抓实抓细汛期防御各项工\n作，坚决守住不发生重大地质灾害、不出现群死群伤的底线。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "抓实抓细汛期防御各项工作",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "汛期防御各项工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:772-800",
+                "quote": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:772-800",
+            "quote": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:801-829",
+            "quote": "防九空、不可失防万一”的底线思维，抓实抓细汛期防御各项工",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:830-857",
+            "quote": "作，坚决守住不发生重大地质灾害、不出现群死群伤的底线。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识\n到深圳地质灾害和地质安全风险具有极端隐蔽性。二是坚持系统\n思维，加强源头治理与系统防控并重。三是加快科技赋能，统筹\n提升“人防”“物防”“技防”水平。四是加强组织领导，进一\n步夯实全链条责任，强化组织领导与协同联动。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "作出工作部署",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "深圳市地质灾害、危险边坡和地面坍塌防治工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市政府副秘书长、一级巡视员产耀东",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:929-957",
+                "quote": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:929-957",
+            "quote": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:958-986",
+            "quote": "到深圳地质灾害和地质安全风险具有极端隐蔽性。二是坚持系统",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:987-1015",
+            "quote": "思维，加强源头治理与系统防控并重。三是加快科技赋能，统筹",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1016-1044",
+            "quote": "提升“人防”“物防”“技防”水平。四是加强组织领导，进一",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1045-1066",
+            "quote": "步夯实全链条责任，强化组织领导与协同联动。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编\n制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对\n“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测\n预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等\n防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防\n治责任，落实防治措施。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹指导各区组织编制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "辖区地质灾害和地面坍塌防治年度实施方案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3054-3082",
+                "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+                "source_ref": "seg-119"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3054-3082",
+            "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3083-3111",
+            "quote": "制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:3112-3140",
+            "quote": "“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3141-3169",
+            "quote": "预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3170-3198",
+            "quote": "防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3199-3210",
+            "quote": "治责任，落实防治措施。",
+            "source_ref": "seg-124"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编\n制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对\n“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测\n预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等\n防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防\n治责任，落实防治措施。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格落实巡查排查、监测预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等防御工作制度",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防御工作制度",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3054-3082",
+                "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+                "source_ref": "seg-119"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3054-3082",
+            "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3083-3111",
+            "quote": "制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:3112-3140",
+            "quote": "“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3141-3169",
+            "quote": "预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3170-3198",
+            "quote": "防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3199-3210",
+            "quote": "治责任，落实防治措施。",
+            "source_ref": "seg-124"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，\n及时纳入监测治理计划，需自动化监测的要求在2个月内完成监\n测设备的安装和数据汇交，需开展工程治理的于次年汛前基本完",
+        "intent": [],
+        "actions": [
+          {
+            "text": "纳入监测治理计划",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "新增地质灾害隐患点和危险边坡",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3238-3267",
+                "quote": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，",
+                "source_ref": "seg-126"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3238-3267",
+            "quote": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3268-3296",
+            "quote": "及时纳入监测治理计划，需自动化监测的要求在2个月内完成监",
+            "source_ref": "seg-127"
+          },
+          {
+            "locator": "正文:3297-3325",
+            "quote": "测设备的安装和数据汇交，需开展工程治理的于次年汛前基本完",
+            "source_ref": "seg-128"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-13",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快推进地质灾害重点防御区核查",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害重点防御区",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-14",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推广地质灾害“隐患点+风险区”双控管理",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害“隐患点+风险区”双控管理",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-15",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快推动部市共建超大城市地质安全风险防控重点实验室",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "部市共建超大城市地质安全风险防控重点实验室",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      },
+      {
+        "work_item_id": "wi-016",
+        "source_matter_ref": "M-16",
+        "responsibility_chain_id": "rc-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "启动城市地质安全风险调查评价与区划试点相关工作",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "城市地质安全风险调查评价与区划试点",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-016"
+      },
+      {
+        "work_item_id": "wi-017",
+        "source_matter_ref": "M-17",
+        "responsibility_chain_id": "rc-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强“地质安全风险一张图”更新运用",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“地质安全风险一张图”",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-017"
+      },
+      {
+        "work_item_id": "wi-018",
+        "source_matter_ref": "M-18",
+        "responsibility_chain_id": "rc-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地\n质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资\n源部、国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》，加快推动部市共建超大城市地质安全风\n险防控重点实验室；启动城市地质安全风险调查评价与区划试点\n相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给\n排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根\n源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆\n盖的地面坍塌隐患排查并及时科学处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "常态开展地毯式、全覆盖的地面坍塌隐患排查并及时科学处置",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地面坍塌隐患",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-018"
+      },
+      {
+        "work_item_id": "wi-019",
+        "source_matter_ref": "M-19",
+        "responsibility_chain_id": "rc-019",
+        "action_claim_ids": [
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米\n的遥感地质解译，开展200平方千米重点调查区无人机机载激光\n雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘\n朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥\n感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-\n空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已\n布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监\n测，进一步推动调查评价、监测预警、应急救援向高科技支撑；\n加大深部物探技术的引进、研发与应用力度，提升深部隐患探测\n技术水平和识别精度，将事故遏制在萌芽状态。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动斜坡类地质灾害风险调查",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "斜坡类地质灾害风险调查",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3619-3648",
+                "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+                "source_ref": "seg-140"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3619-3648",
+            "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3649-3678",
+            "quote": "的遥感地质解译，开展200平方千米重点调查区无人机机载激光",
+            "source_ref": "seg-141"
+          },
+          {
+            "locator": "正文:3679-3712",
+            "quote": "雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3713-3741",
+            "quote": "朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3742-3770",
+            "quote": "感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3771-3800",
+            "quote": "空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3801-3834",
+            "quote": "布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3835-3863",
+            "quote": "测，进一步推动调查评价、监测预警、应急救援向高科技支撑；",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3864-3892",
+            "quote": "加大深部物探技术的引进、研发与应用力度，提升深部隐患探测",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3893-3914",
+            "quote": "技术水平和识别精度，将事故遏制在萌芽状态。",
+            "source_ref": "seg-149"
+          }
+        ],
+        "responsibility_matter_id": "rm-019"
+      },
+      {
+        "work_item_id": "wi-020",
+        "source_matter_ref": "M-20",
+        "responsibility_chain_id": "rc-020",
+        "action_claim_ids": [
+          "AC-20"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米\n的遥感地质解译，开展200平方千米重点调查区无人机机载激光\n雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘\n朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥\n感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-\n空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已\n布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监\n测，进一步推动调查评价、监测预警、应急救援向高科技支撑；\n加大深部物探技术的引进、研发与应用力度，提升深部隐患探测\n技术水平和识别精度，将事故遏制在萌芽状态。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动开展斜坡类地质灾害场景“天-空-地”协同监测预警技术试点应用",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "斜坡类地质灾害场景“天-空-地”协同监测预警技术试点",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3619-3648",
+                "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+                "source_ref": "seg-140"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "盐田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3619-3648",
+            "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3649-3678",
+            "quote": "的遥感地质解译，开展200平方千米重点调查区无人机机载激光",
+            "source_ref": "seg-141"
+          },
+          {
+            "locator": "正文:3679-3712",
+            "quote": "雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3713-3741",
+            "quote": "朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3742-3770",
+            "quote": "感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3771-3800",
+            "quote": "空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3801-3834",
+            "quote": "布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3835-3863",
+            "quote": "测，进一步推动调查评价、监测预警、应急救援向高科技支撑；",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3864-3892",
+            "quote": "加大深部物探技术的引进、研发与应用力度，提升深部隐患探测",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3893-3914",
+            "quote": "技术水平和识别精度，将事故遏制在萌芽状态。",
+            "source_ref": "seg-149"
+          }
+        ],
+        "responsibility_matter_id": "rm-020"
+      },
+      {
+        "work_item_id": "wi-021",
+        "source_matter_ref": "M-21",
+        "responsibility_chain_id": "rc-021",
+        "action_claim_ids": [
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米\n的遥感地质解译，开展200平方千米重点调查区无人机机载激光\n雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘\n朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥\n感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-\n空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已\n布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监\n测，进一步推动调查评价、监测预警、应急救援向高科技支撑；\n加大深部物探技术的引进、研发与应用力度，提升深部隐患探测\n技术水平和识别精度，将事故遏制在萌芽状态。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加大深部物探技术的引进、研发与应用力度",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "深部物探技术",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3619-3648",
+                "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+                "source_ref": "seg-140"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3619-3648",
+            "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3649-3678",
+            "quote": "的遥感地质解译，开展200平方千米重点调查区无人机机载激光",
+            "source_ref": "seg-141"
+          },
+          {
+            "locator": "正文:3679-3712",
+            "quote": "雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3713-3741",
+            "quote": "朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3742-3770",
+            "quote": "感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3771-3800",
+            "quote": "空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3801-3834",
+            "quote": "布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3835-3863",
+            "quote": "测，进一步推动调查评价、监测预警、应急救援向高科技支撑；",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3864-3892",
+            "quote": "加大深部物探技术的引进、研发与应用力度，提升深部隐患探测",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3893-3914",
+            "quote": "技术水平和识别精度，将事故遏制在萌芽状态。",
+            "source_ref": "seg-149"
+          }
+        ],
+        "responsibility_matter_id": "rm-021"
+      },
+      {
+        "work_item_id": "wi-022",
+        "source_matter_ref": "M-22",
+        "responsibility_chain_id": "rc-022",
+        "action_claim_ids": [
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "（四）健全组织体系，完善上下联动、多跨协同工作机制。\n严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台\n风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密\n地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和\n责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网\n格，实现防治工作与基层治理深度融合，同时以街道为单元建立\n驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段\n重点区域进一步强化基层地质灾害防治技术支撑，进一步健全\n“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强与市应急、气象等部门沟通、会商",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "市应急、气象等部门",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3915-3941",
+                "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+                "source_ref": "seg-150"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3915-3941",
+            "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3942-3970",
+            "quote": "严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3986-4014",
+            "quote": "风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:4015-4043",
+            "quote": "地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和",
+            "source_ref": "seg-154"
+          },
+          {
+            "locator": "正文:4044-4072",
+            "quote": "责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网",
+            "source_ref": "seg-155"
+          },
+          {
+            "locator": "正文:4073-4101",
+            "quote": "格，实现防治工作与基层治理深度融合，同时以街道为单元建立",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4102-4130",
+            "quote": "驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4131-4158",
+            "quote": "重点区域进一步强化基层地质灾害防治技术支撑，进一步健全",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4159-4186",
+            "quote": "“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+            "source_ref": "seg-159"
+          }
+        ],
+        "responsibility_matter_id": "rm-022"
+      },
+      {
+        "work_item_id": "wi-023",
+        "source_matter_ref": "M-23",
+        "responsibility_chain_id": "rc-023",
+        "action_claim_ids": [
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "（四）健全组织体系，完善上下联动、多跨协同工作机制。\n严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台\n风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密\n地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和\n责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网\n格，实现防治工作与基层治理深度融合，同时以街道为单元建立\n驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段\n重点区域进一步强化基层地质灾害防治技术支撑，进一步健全\n“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "将地质灾害风险防控纳入全市基层综合治理网格",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地质灾害风险防控",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3915-3941",
+                "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+                "source_ref": "seg-150"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3915-3941",
+            "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3942-3970",
+            "quote": "严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3986-4014",
+            "quote": "风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:4015-4043",
+            "quote": "地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和",
+            "source_ref": "seg-154"
+          },
+          {
+            "locator": "正文:4044-4072",
+            "quote": "责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网",
+            "source_ref": "seg-155"
+          },
+          {
+            "locator": "正文:4073-4101",
+            "quote": "格，实现防治工作与基层治理深度融合，同时以街道为单元建立",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4102-4130",
+            "quote": "驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4131-4158",
+            "quote": "重点区域进一步强化基层地质灾害防治技术支撑，进一步健全",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4159-4186",
+            "quote": "“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+            "source_ref": "seg-159"
+          }
+        ],
+        "responsibility_matter_id": "rm-023"
+      },
+      {
+        "work_item_id": "wi-024",
+        "source_matter_ref": "M-24",
+        "responsibility_chain_id": "rc-024",
+        "action_claim_ids": [
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "（四）健全组织体系，完善上下联动、多跨协同工作机制。\n严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台\n风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密\n地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和\n责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网\n格，实现防治工作与基层治理深度融合，同时以街道为单元建立\n驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段\n重点区域进一步强化基层地质灾害防治技术支撑，进一步健全\n“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "建立驻点专家体系",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "驻点专家体系",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3915-3941",
+                "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+                "source_ref": "seg-150"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3915-3941",
+            "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3942-3970",
+            "quote": "严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3986-4014",
+            "quote": "风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:4015-4043",
+            "quote": "地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和",
+            "source_ref": "seg-154"
+          },
+          {
+            "locator": "正文:4044-4072",
+            "quote": "责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网",
+            "source_ref": "seg-155"
+          },
+          {
+            "locator": "正文:4073-4101",
+            "quote": "格，实现防治工作与基层治理深度融合，同时以街道为单元建立",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4102-4130",
+            "quote": "驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4131-4158",
+            "quote": "重点区域进一步强化基层地质灾害防治技术支撑，进一步健全",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4159-4186",
+            "quote": "“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+            "source_ref": "seg-159"
+          }
+        ],
+        "responsibility_matter_id": "rm-024"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:154-182",
+        "quote": "4月23日上午，广东省召开2026年全省地质灾害防治工作",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:183-211",
+        "quote": "电视电话会议，深入学习贯彻习近平总书记关于防灾减灾救灾重",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:212-240",
+        "quote": "要指示精神，系统总结全省地质灾害综合防治能力提升三年行动",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:241-274",
+        "quote": "（2023-2025年）成效，全面部署“十五五”时期和2026年地",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:275-303",
+        "quote": "质灾害防治重点工作。省政府副省长、党组成员李运出席会议并",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:304-332",
+        "quote": "讲话，省自然资源厅党组书记、厅长胡建斌主持会议。我市设分",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:402-410",
+        "quote": "一、会议有关精神",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:411-437",
+        "quote": "会议指出，全省各地各有关部门认真履责、主动作为，扎实",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:438-462",
+        "quote": "推进《广东省地质灾害综合防治能力提升三年行动方案",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:463-495",
+        "quote": "（2023-2025年）》，坚持汛期防御和综合治理“两手抓、两并",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:496-524",
+        "quote": "重”，持续深化“人防+技防”能力建设，推动全省地质灾害防",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:525-535",
+        "quote": "治形势持续稳定向好。",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:716-742",
+        "quote": "会议强调，当前我省已经入汛期，“龙舟水”、台风等极端",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:743-771",
+        "quote": "天气将集中来袭，地质灾害进入高发频发期，防控任务艰巨、责",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:858-884",
+        "quote": "会后，市政府副秘书长、一级巡视员产耀东主持召开了深圳",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:885-913",
+        "quote": "市地质灾害、危险边坡和地面坍塌防治工作会议，并结合省工作",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:1067-1077",
+        "quote": "二、我市工作开展情况",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1078-1093",
+        "quote": "（一）我市地质灾害防治总体情况",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1094-1120",
+        "quote": "我市地貌以低丘台地为主，地质构造复杂，地质灾害易发区",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1121-1151",
+        "quote": "面积1785.78平方千米（含深汕特别合作区），占全市总面积",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1152-1186",
+        "quote": "72.67%。其中，斜坡类地质灾害易发区1649.18平方千米，在强",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1187-1215",
+        "quote": "降雨等极端天气下，可能发生崩塌、滑坡等地质灾害和危险边坡",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1216-1246",
+        "quote": "垮塌，规模以微型、小型为主，突发性强；岩溶塌陷易发区88.9",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1247-1275",
+        "quote": "平方千米，主要位于分布有可溶岩的东部龙岗区、坪山区和大鹏",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1276-1306",
+        "quote": "新区，地铁等施工可能诱发岩溶塌陷事故；地面沉降易发区47.7",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1307-1335",
+        "quote": "平方千米，主要位于存在软土分布的西部宝安区、南山区，有发",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1336-1366",
+        "quote": "生地面沉降的可能。截至目前，全市共有各类边坡12798处。其",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1367-1397",
+        "quote": "中，12671处已完成工程治理并明确了归口部门，均已纳入群测",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1398-1428",
+        "quote": "群防；127处地质灾害隐患点和危险边坡全部落实治理责任单位，",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1429-1457",
+        "quote": "正在开展工程治理和自动化监测（隐患数量根据巡排查情况实行",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1458-1464",
+        "quote": "动态更新）。",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1465-1490",
+        "quote": "在应急响应方面，根据《深圳市突发地质灾害应急预案》",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1491-1520",
+        "quote": "（2025年修订版），我局会同市气象局联合发布地质灾害气象",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1526-1534",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1536-1565",
+        "quote": "风险预警，各区(含新区、合作区，下同)、市各有关部门按照预",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1566-1594",
+        "quote": "警响应措施开展地质灾害防范应对工作，紧急情况可会同相关部",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1595-1612",
+        "quote": "门点对点通知辖区主要领导应急响应。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1613-1628",
+        "quote": "（二）我市地面坍塌防治总体情况",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1629-1655",
+        "quote": "我市作为高密度、高强度的超大型城市，地下空间开发利用",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1656-1684",
+        "quote": "强度大，地面坍塌是指给排水管涵等地下市政设施因自身质量问",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1685-1713",
+        "quote": "题、老化破损、维护不当等原因，或者交通、水务等已建工程因",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1714-1742",
+        "quote": "施工质量遗留问题，导致地表岩土体向下塌落的现象。近年来，",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1743-1771",
+        "quote": "我市全面推进道路地下空洞检测工作，地面坍塌事故数量呈逐年",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1772-1800",
+        "quote": "下降趋势，地面坍塌事故得到有效遏制，防治工作取得阶段性成",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1801-1833",
+        "quote": "效。据统计，2025年发生地面坍塌33起，较2023年的84起下",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1834-1857",
+        "quote": "降60.7%，今年以来全市仅发生地面坍塌2起。",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1858-1884",
+        "quote": "在应急响应方面，根据《深圳市地面坍塌事故应急预案》，",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1885-1913",
+        "quote": "我局按事故发生的影响范围、危害程度等实际情况和相关部门会",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1914-1942",
+        "quote": "商研判后，启动相应应急响应级别，各相关区、市各有关部门依",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1943-1971",
+        "quote": "职责开展应急处置工作，紧急情况可会同相关部门点对点通知辖",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1972-1982",
+        "quote": "区主要领导应急响应。",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:1983-1994",
+        "quote": "（三）具体工作开展情况",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1995-2022",
+        "quote": "近年来，在市委、市政府的正确领导下，我市坚持预防为主、",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:2023-2051",
+        "quote": "防治结合，多年来未发生造成人员伤亡和较大财产损失的地质灾",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2052-2080",
+        "quote": "害或地面坍塌，地质灾害、危险边坡和地面坍塌防治形势总体可",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2081-2094",
+        "quote": "控。具体工作开展情况如下：",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2100-2108",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2110-2140",
+        "quote": "1.三年行动方案（2023—2025年）任务完成情况。一是强",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2141-2169",
+        "quote": "化顶层设计，构建了“统筹协调、分级负责、上下联动、多跨协",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2170-2198",
+        "quote": "同”的地质安全防治体制机制。二是严抓综合治理，三年来集中",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2199-2228",
+        "quote": "投入资金约8.5亿元，开展地质灾害隐患点和危险边坡综合治理",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2229-2259",
+        "quote": "599处、避险搬迁1处，对全市隐患点和风险点分级布设了位移、",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2260-2289",
+        "quote": "雨量、视频等自动化监测设备395套。三是提高预警精度，不断",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2290-2318",
+        "quote": "优化地质灾害气象风险预警模型，将预警精度提升至街道级别。",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2319-2348",
+        "quote": "三年来累计发布预警信息138次，向全市发布地质灾害预警短信",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2349-2378",
+        "quote": "7600余万条。四是摸清风险底数，组织各区各部门完成了地质",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2379-2406",
+        "quote": "灾害风险点专项调查，建立并动态更新全市地质灾害风险隐患",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2407-2413",
+        "quote": "“一张图”。",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2414-2441",
+        "quote": "2.地面坍塌防治工作开展情况。一是全面压实责任，形成了",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2442-2470",
+        "quote": "“市级统筹、属地负责、部门协同、齐抓共管”的工作机制，织",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2471-2500",
+        "quote": "密织牢防治责任体系。二是深化隐患排查治理，2023年以来累",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:2501-2533",
+        "quote": "计利用探地雷达检测道路长度7984公里、车道里程30348公里。",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2534-2563",
+        "quote": "主动发现较大及以上隐患535处，做到早发现、早治理。三是强",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:2564-2591",
+        "quote": "化事故复盘溯源，对每起事故均第一时间组织技术单位到场调",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:2592-2620",
+        "quote": "查，查明事故成因，建立“一事故一档”制度，针对薄弱环节提",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:2621-2649",
+        "quote": "出改进措施，推动工作由事后处置向事前预防转变。四是推进数",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:2650-2678",
+        "quote": "智赋能防控，充分运用数据建模与空间分析技术，融合隐患、事",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2679-2707",
+        "quote": "故、管网及地质等多源数据，科学划定全市道路风险等级，形成",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:2708-2722",
+        "quote": "道路地面坍塌风险“一张图”。",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:2728-2736",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2738-2766",
+        "quote": "3.2026年以来工作开展情况。我局组织各区、各部门开展",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:2767-2796",
+        "quote": "了汛前排查，并编制印发了《深圳市地质灾害防治2026年度实",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:2797-2826",
+        "quote": "施方案》《深圳市地面坍塌防治2026年度实施方案》，对全市",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:2827-2853",
+        "quote": "地质灾害、危险边坡和地面坍塌防治工作进行了统筹部署。",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:2854-2863",
+        "quote": "三、下一步工作计划",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:2864-2890",
+        "quote": "下一步，我局将按照省、市地质灾害、危险边坡和地面坍塌",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:2891-2919",
+        "quote": "防治工作会议以及省、市“五一”假期安全防范工作视频调度会",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:2920-2948",
+        "quote": "议精神，积极落实市委主要领导有关指示要求，立足“早谋划、",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:2949-2977",
+        "quote": "早部署、早落实”，市区联动、全力做好汛期地质灾害、危险边",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:2978-2996",
+        "quote": "坡和地面坍塌防治。重点推进以下工作：",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:2997-3023",
+        "quote": "（一）提高政治站位，全力抓好地质灾害、危险边坡和地面",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:3024-3053",
+        "quote": "坍塌防范措施。深刻认识我市地质结构复杂，紧扣APEC等重大",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3211-3237",
+        "quote": "（二）加强源头管控，努力实现地质灾害和地面坍塌防治从",
+        "source_ref": "seg-125"
+      },
+      {
+        "locator": "正文:3331-3339",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:3399-3427",
+        "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:3515-3543",
+        "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:3592-3618",
+        "quote": "（三）强化科技赋能，全面提升地质灾害和地面坍塌防范智",
+        "source_ref": "seg-139"
+      },
+      {
+        "locator": "正文:3976-3984",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-152"
+      },
+      {
+        "locator": "正文:4193-4208",
+        "quote": "中共深圳市规划和自然资源局党组",
+        "source_ref": "seg-160"
+      },
+      {
+        "locator": "正文:4209-4219",
+        "quote": "2026年4月30日",
+        "source_ref": "seg-161"
+      },
+      {
+        "locator": "正文:4220-4257",
+        "quote": "（联系人及电话：罗成宏，13823654770；黄倩倩，83536274、",
+        "source_ref": "seg-162"
+      },
+      {
+        "locator": "正文:4258-4270",
+        "quote": "13428718754）",
+        "source_ref": "seg-163"
+      },
+      {
+        "locator": "正文:4271-4280",
+        "quote": "公开方式：主动公开",
+        "source_ref": "seg-164"
+      },
+      {
+        "locator": "正文:4281-4306",
+        "quote": "深圳市规划和自然资源局办公室2026年4月30日印",
+        "source_ref": "seg-165"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:348-376",
+            "quote": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:377-401",
+            "quote": "议情况向市委、市政府报告。现就有关情况报告如下：",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "报告",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "会议情况",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "市委、市政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "推动地质灾害防治工作提质增效、提档升级",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "地质灾害防治工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "动态开展地质灾害调查评价",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "地质灾害调查评价",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "提升监测预警靶向能力",
+          "concept_id": "action:E20"
+        },
+        "object": {
+          "text": "监测预警靶向能力",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "加快消除地质灾害风险隐患",
+          "concept_id": "action:E18"
+        },
+        "object": {
+          "text": "地质灾害风险隐患",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "夯实群测群防基础能力",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "群测群防基础能力",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "提升智慧防灾减灾水平",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "智慧防灾减灾水平",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:772-800",
+            "quote": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:801-829",
+            "quote": "防九空、不可失防万一”的底线思维，抓实抓细汛期防御各项工",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:830-857",
+            "quote": "作，坚决守住不发生重大地质灾害、不出现群死群伤的底线。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "抓实抓细汛期防御各项工作",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "汛期防御各项工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:929-957",
+            "quote": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:958-986",
+            "quote": "到深圳地质灾害和地质安全风险具有极端隐蔽性。二是坚持系统",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:987-1015",
+            "quote": "思维，加强源头治理与系统防控并重。三是加快科技赋能，统筹",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1016-1044",
+            "quote": "提升“人防”“物防”“技防”水平。四是加强组织领导，进一",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1045-1066",
+            "quote": "步夯实全链条责任，强化组织领导与协同联动。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "作出工作部署",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "深圳市地质灾害、危险边坡和地面坍塌防治工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:3054-3082",
+            "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3083-3111",
+            "quote": "制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:3112-3140",
+            "quote": "“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3141-3169",
+            "quote": "预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3170-3198",
+            "quote": "防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3199-3210",
+            "quote": "治责任，落实防治措施。",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "统筹指导各区组织编制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "辖区地质灾害和地面坍塌防治年度实施方案",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:3112-3140",
+            "quote": "“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3141-3169",
+            "quote": "预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3170-3198",
+            "quote": "防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3199-3210",
+            "quote": "治责任，落实防治措施。",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "严格落实巡查排查、监测预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等防御工作制度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "防御工作制度",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:3238-3267",
+            "quote": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3268-3296",
+            "quote": "及时纳入监测治理计划，需自动化监测的要求在2个月内完成监",
+            "source_ref": "seg-127"
+          },
+          {
+            "locator": "正文:3297-3325",
+            "quote": "测设备的安装和数据汇交，需开展工程治理的于次年汛前基本完",
+            "source_ref": "seg-128"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "纳入监测治理计划",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "新增地质灾害隐患点和危险边坡",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "加快推进地质灾害重点防御区核查",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "地质灾害重点防御区",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "推广地质灾害“隐患点+风险区”双控管理",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "地质灾害“隐患点+风险区”双控管理",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-15",
+        "evidence_refs": [
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "加快推动部市共建超大城市地质安全风险防控重点实验室",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "部市共建超大城市地质安全风险防控重点实验室",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-16",
+        "evidence_refs": [
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "启动城市地质安全风险调查评价与区划试点相关工作",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "城市地质安全风险调查评价与区划试点",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-17",
+        "evidence_refs": [
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "加强“地质安全风险一张图”更新运用",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "“地质安全风险一张图”",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-18",
+        "evidence_refs": [
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "常态开展地毯式、全覆盖的地面坍塌隐患排查并及时科学处置",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "地面坍塌隐患",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-19",
+        "evidence_refs": [
+          {
+            "locator": "正文:3619-3648",
+            "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3649-3678",
+            "quote": "的遥感地质解译，开展200平方千米重点调查区无人机机载激光",
+            "source_ref": "seg-141"
+          },
+          {
+            "locator": "正文:3679-3712",
+            "quote": "雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3713-3741",
+            "quote": "朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥",
+            "source_ref": "seg-143"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "推动斜坡类地质灾害风险调查",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "斜坡类地质灾害风险调查",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-20",
+        "matter_ref": "M-20",
+        "evidence_refs": [
+          {
+            "locator": "正文:3742-3770",
+            "quote": "感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3771-3800",
+            "quote": "空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3801-3834",
+            "quote": "布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3835-3863",
+            "quote": "测，进一步推动调查评价、监测预警、应急救援向高科技支撑；",
+            "source_ref": "seg-147"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "推动开展斜坡类地质灾害场景“天-空-地”协同监测预警技术试点应用",
+          "concept_id": "action:E20"
+        },
+        "object": {
+          "text": "斜坡类地质灾害场景“天-空-地”协同监测预警技术试点",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "盐田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-21",
+        "matter_ref": "M-21",
+        "evidence_refs": [
+          {
+            "locator": "正文:3864-3892",
+            "quote": "加大深部物探技术的引进、研发与应用力度，提升深部隐患探测",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3893-3914",
+            "quote": "技术水平和识别精度，将事故遏制在萌芽状态。",
+            "source_ref": "seg-149"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "加大深部物探技术的引进、研发与应用力度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "深部物探技术",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-22",
+        "matter_ref": "M-22",
+        "evidence_refs": [
+          {
+            "locator": "正文:3915-3941",
+            "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3942-3970",
+            "quote": "严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3986-4014",
+            "quote": "风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:4015-4043",
+            "quote": "地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和",
+            "source_ref": "seg-154"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "加强与市应急、气象等部门沟通、会商",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "市应急、气象等部门",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-23",
+        "matter_ref": "M-23",
+        "evidence_refs": [
+          {
+            "locator": "正文:4044-4072",
+            "quote": "责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网",
+            "source_ref": "seg-155"
+          },
+          {
+            "locator": "正文:4073-4101",
+            "quote": "格，实现防治工作与基层治理深度融合，同时以街道为单元建立",
+            "source_ref": "seg-156"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "将地质灾害风险防控纳入全市基层综合治理网格",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "地质灾害风险防控",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-24",
+        "matter_ref": "M-24",
+        "evidence_refs": [
+          {
+            "locator": "正文:4102-4130",
+            "quote": "驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4131-4158",
+            "quote": "重点区域进一步强化基层地质灾害防治技术支撑，进一步健全",
+            "source_ref": "seg-158"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "建立驻点专家体系",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "驻点专家体系",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:348-376",
+            "quote": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:377-401",
+            "quote": "议情况向市委、市政府报告。现就有关情况报告如下：",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市政府副秘书长、一级巡视员产耀东",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:348-376",
+                "quote": "会场，市政府副秘书长、一级巡视员产耀东出席。会议要求将会",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:536-562",
+            "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:563-591",
+            "quote": "民至上、生命至上，全力以赴推动地质灾害防治工作提质增效、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:592-620",
+            "quote": "提档升级，筑牢地质安全屏障。要聚焦隐患识别，动态开展地质",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:621-649",
+            "quote": "灾害调查评价。要突出灾前预防，合力提升监测预警靶向能力。",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:650-679",
+            "quote": "要注重搬治结合，加快消除地质灾害风险隐患。要强化全民参与，",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:680-708",
+            "quote": "全面夯实群测群防基础能力。要强化科技赋能，不断提升智慧防",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:709-715",
+            "quote": "灾减灾水平。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:536-562",
+                "quote": "会议要求，“十五五”期间，全省各地各有关部门要坚持人",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:772-800",
+            "quote": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:801-829",
+            "quote": "防九空、不可失防万一”的底线思维，抓实抓细汛期防御各项工",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:830-857",
+            "quote": "作，坚决守住不发生重大地质灾害、不出现群死群伤的底线。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "actors": [
+          {
+            "text": "全省各地各有关部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:772-800",
+                "quote": "任重大。全省各地各有关部门要立即进入战时状态，以“宁可十",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:929-957",
+            "quote": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:958-986",
+            "quote": "到深圳地质灾害和地质安全风险具有极端隐蔽性。二是坚持系统",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:987-1015",
+            "quote": "思维，加强源头治理与系统防控并重。三是加快科技赋能，统筹",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:1016-1044",
+            "quote": "提升“人防”“物防”“技防”水平。四是加强组织领导，进一",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1045-1066",
+            "quote": "步夯实全链条责任，强化组织领导与协同联动。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市政府副秘书长、一级巡视员产耀东",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:929-957",
+                "quote": "要求和我市实际，作出工作部署：一是提高政治站位，深刻认识",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:3054-3082",
+            "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:3083-3111",
+            "quote": "制辖区地质灾害和地面坍塌防治年度实施方案并抓好落实；针对",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:3112-3140",
+            "quote": "“龙舟水”、台风强降雨等关键时期，严格落实巡查排查、监测",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:3141-3169",
+            "quote": "预警、分析研判、台账更新、撤离避险、宣传培训、值班值守等",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:3170-3198",
+            "quote": "防御工作制度，及时将新增风险隐患纳入台账动态管理，明确防",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3199-3210",
+            "quote": "治责任，落实防治措施。",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3054-3082",
+                "quote": "活动安全保障要求，进一步加强市区联动，统筹指导各区组织编",
+                "source_ref": "seg-119"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:3238-3267",
+            "quote": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3268-3296",
+            "quote": "及时纳入监测治理计划，需自动化监测的要求在2个月内完成监",
+            "source_ref": "seg-127"
+          },
+          {
+            "locator": "正文:3297-3325",
+            "quote": "测设备的安装和数据汇交，需开展工程治理的于次年汛前基本完",
+            "source_ref": "seg-128"
+          }
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3238-3267",
+                "quote": "“有”到“优”。对排查认定的新增地质灾害隐患点和危险边坡，",
+                "source_ref": "seg-126"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:3341-3369",
+            "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3370-3398",
+            "quote": "质灾害“隐患点+风险区”双控管理。同时，用足用好《自然资",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3399-3427",
+            "quote": "源部、国家林业和草原局关于支持深圳进一步全面深化自然资源",
+            "source_ref": "seg-132"
+          },
+          {
+            "locator": "正文:3428-3456",
+            "quote": "领域改革的若干措施》，加快推动部市共建超大城市地质安全风",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3457-3485",
+            "quote": "险防控重点实验室；启动城市地质安全风险调查评价与区划试点",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3486-3514",
+            "quote": "相关工作，加强“地质安全风险一张图”更新运用；牢牢抓住给",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3515-3543",
+            "quote": "排水管涵老化破损和交通、水务等工程质量遗留问题两大隐患根",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3544-3572",
+            "quote": "源，坚持把工作做在平时、防患于未然，常态开展地毯式、全覆",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3591",
+            "quote": "盖的地面坍塌隐患排查并及时科学处置。",
+            "source_ref": "seg-138"
+          }
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3341-3369",
+                "quote": "成主体施工。加快推进地质灾害重点防御区核查，在各区推广地",
+                "source_ref": "seg-130"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:3619-3648",
+            "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+            "source_ref": "seg-140"
+          },
+          {
+            "locator": "正文:3649-3678",
+            "quote": "的遥感地质解译，开展200平方千米重点调查区无人机机载激光",
+            "source_ref": "seg-141"
+          },
+          {
+            "locator": "正文:3679-3712",
+            "quote": "雷达（LiDAR）、385平方千米1：2000地质灾害测量，推动塘",
+            "source_ref": "seg-142"
+          },
+          {
+            "locator": "正文:3713-3741",
+            "quote": "朗山、梅林山、梧桐山、马峦山等自然山体地质灾害隐患综合遥",
+            "source_ref": "seg-143"
+          },
+          {
+            "locator": "正文:3742-3770",
+            "quote": "感识别；会同市应急管理局推动开展斜坡类地质灾害场景“天-",
+            "source_ref": "seg-144"
+          },
+          {
+            "locator": "正文:3771-3800",
+            "quote": "空-地”协同监测预警技术试点应用，计划在盐田区筛选10个已",
+            "source_ref": "seg-145"
+          },
+          {
+            "locator": "正文:3801-3834",
+            "quote": "布设自动化监测设备的风险边坡，开展“InSAR+LiDAR”重点监",
+            "source_ref": "seg-146"
+          },
+          {
+            "locator": "正文:3835-3863",
+            "quote": "测，进一步推动调查评价、监测预警、应急救援向高科技支撑；",
+            "source_ref": "seg-147"
+          },
+          {
+            "locator": "正文:3864-3892",
+            "quote": "加大深部物探技术的引进、研发与应用力度，提升深部隐患探测",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3893-3914",
+            "quote": "技术水平和识别精度，将事故遏制在萌芽状态。",
+            "source_ref": "seg-149"
+          }
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3619-3648",
+                "quote": "能化水平。推动斜坡类地质灾害风险调查，开展1917平方千米",
+                "source_ref": "seg-140"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:3915-3941",
+            "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3942-3970",
+            "quote": "严格落实部门监管责任，夯实各区属地责任，在“龙舟水”、台",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3986-4014",
+            "quote": "风等强降雨期间，加强与市应急、气象等部门沟通、会商，加密",
+            "source_ref": "seg-153"
+          },
+          {
+            "locator": "正文:4015-4043",
+            "quote": "地质灾害和地面坍塌防治部署调度频次，进一步确保防治工作和",
+            "source_ref": "seg-154"
+          },
+          {
+            "locator": "正文:4044-4072",
+            "quote": "责任人落实到位。将地质灾害风险防控纳入全市基层综合治理网",
+            "source_ref": "seg-155"
+          },
+          {
+            "locator": "正文:4073-4101",
+            "quote": "格，实现防治工作与基层治理深度融合，同时以街道为单元建立",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4102-4130",
+            "quote": "驻点专家体系，重点街道安排不少于3名专家驻点，在重点时段",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4131-4158",
+            "quote": "重点区域进一步强化基层地质灾害防治技术支撑，进一步健全",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4159-4186",
+            "quote": "“政府主导、部门协同、属地负责、社会参与”的工作机制。",
+            "source_ref": "seg-159"
+          }
+        ],
+        "actors": [
+          {
+            "text": "我局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3915-3941",
+                "quote": "（四）健全组织体系，完善上下联动、多跨协同工作机制。",
+                "source_ref": "seg-150"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:8644ddaff63f580b:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:6865db27e0e6ce23:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:13eea1447362aa82:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a7c9c9de74ce6361:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:439284a5e7e253dd:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:62323c2d2f732d73:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:170e753243958afe:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:40961002cce7f150:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:8239d30d5bd0d252:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:d39fb0d4a069c2b0:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:287bd7cc90b48b70:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:7218c185c305eac7:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-13",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:67f6d4044fe59b04:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-14",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:c3eca8113ee03a2c:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-15",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:dc75df70d84a603e:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-016",
+        "work_item_id": "wi-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-16",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:6b47a119efbeefb8:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-017",
+        "work_item_id": "wi-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-17",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:fd2a2a8bb8d55c38:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-018",
+        "work_item_id": "wi-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-18",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:434f39b49b67d053:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-019",
+        "work_item_id": "wi-019",
+        "action_claim_ids": [
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-19",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a1090a486d3ff242:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-020",
+        "work_item_id": "wi-020",
+        "action_claim_ids": [
+          "AC-20"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-20",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:9a54a85889be1e79:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-021",
+        "work_item_id": "wi-021",
+        "action_claim_ids": [
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-21",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:de1e438c49fb9ae8:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-022",
+        "work_item_id": "wi-022",
+        "action_claim_ids": [
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-22",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:34b6e6e1f551dd1e:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-023",
+        "work_item_id": "wi-023",
+        "action_claim_ids": [
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-23",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:78ce4f9fa93dbb00:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-024",
+        "work_item_id": "wi-024",
+        "action_claim_ids": [
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-24",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:87ef0bb94ef22b8b:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 24,
+        "actor_scope_count": 9,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 24,
+        "work_item_count": 24,
+        "responsibility_matter_count": 24,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "会议要求",
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "会同"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "一、",
+          "二、",
+          "三、",
+          "72.",
+          "1.",
+          "2.",
+          "3."
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

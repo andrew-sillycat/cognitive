@@ -1,166 +1,174 @@
-# Cognitive UX 索引
+# UX 规范与交互参考目录
 
-> 当前产品信息架构以 [PRODUCT-UX-MAP-V2.md](PRODUCT-UX-MAP-V2.md) 为唯一基线(2026-10-08 起)。<br>
-> 一级导航分三组：工作（我的工作/验证推演/交付管理）+ 企业资产（企业本体/资源网关）+ 外部资产（资产市场），外加系统设置；导航最多三层，第三层仅为当前实例的稳定分段。旧 V1 基线([PRODUCT-UX-MAP.md](PRODUCT-UX-MAP.md),三资产中心+六工作台)已退役,仅作历史参考。
+> 2026-10-17 整理及角色收敛。当前方向：**四种角色、两个工作台、管理放设置；结构化编辑 + 对话构建共用 ChangeSet**。本目录记录目标设计与参考原型，不等于对应产品能力已实现。
 
-# Task Packs
+## 当前 HTML 工程入口
 
-Task Pack replaces legacy inbox / action-ledger startup flow. Agents read this index first, then only the assigned task pack.
+直接在原来的 HTML 页面上整改，保留原专业编辑区，当前整改为白灰与蓝色视觉；Object Types 使用全宽列表，Value Types 与 Terminology 使用可收起的统一 Groups 目录。独立暗色工作台已停用，源码放入 [历史归档](bak1017/retired-workbench-20261019/README.md)。
 
-## 目录结构
+- [本体建模 · 项目构建](ontology-definition-library.html?ux_workbench=project&ux_scope=project&ux_demo=1)：圆点力导向 Schema Graph，拖拽、分组聚焦、右侧定义概要与最近／星标；[图谱规格](spec/schema-graph-overview-spec.md)。
+- [原有 Task 七段对象工作区](entity-workbench.html?fixture=task-entity-workbench&ux_workbench=project&ux_scope=project&ux_demo=1)：边界、身份、属性、绑定、视图、投影和检查保持完整。
+- [共享批准版本](entity-workbench.html?fixture=task-entity-workbench&ux_workbench=shared&ux_scope=domain&ux_demo=1)：默认只读，提出变更后编辑独立草稿。
+- [原有 AI 构建页](ontology-ai-design.html?ux_workbench=project&ux_scope=project&ux_demo=1)：保留上下文选择、对话、证据与候选确认。
+- [Terminology](glossary.html?view=catalog&ux_workbench=project&ux_scope=project&ux_demo=1)：与 Value Types、Object Types 共用 Groups、紧凑表格与状态标签；保留词条抽屉、同义词治理与设置。
+- [Value Types](business-map-data-standard.html?fixture=data-standard-registry-demo&ux_workbench=project&ux_scope=project&ux_demo=1)：Base Type 与 Constraints 分列、统一分组、详情、收藏、范围隔离与 ChangeSet；[命名与设计说明](spec/value-types-and-ontology-naming-spec.md)。
+- [Groups · 分组管理](groups.html?ux_workbench=project&ux_scope=project&ux_demo=1)：统一维护三类资产的扁平分组，按类型查看成员；[前后端实现与边界](spec/object-type-groups-spec.md)。
 
-```
-40-ux-spec/
-  {slug}.html          — HTML UX page
-  spec/
-    {slug}-spec.md     — UX 规格与跨页面设计决策
-  T-xxx-slug/
-    evidence.md        — 实现证据（如有）
-```
+[本次整改与体验说明](spec/ontology-workbench-walkthrough.md) · [原代码复用清单](spec/existing-capability-reuse-map.md)。ontology-workbench.html 仅作旧地址兼容跳转；不再使用其独立页面。
 
-## 产品结构（资产中心与智能工作台）
+- [Object Type · 360 能力视图](entity-workbench.html?fixture=task-entity-workbench&ux_workbench=shared&ux_scope=domain&workspace_id=demo-supervision&ux_mode=change&ux_demo=1&tab=actions&ux_rev=20261020-consistency)：Schema、Action Types、Functions、Logic 四标签聚合；[实现与边界](spec/object-capabilities-workbench-spec.md)。
 
-```
-资产中心                         智能工作台
-├─ 知识中心：知识与证据          ├─ 业务资源：接入、盘点与治理
-├─ 规则中心：可执行资产          ├─ 知识工程：对话确权与 Pipeline
-└─ 经验中心：实践与方案          ├─ 企业本体：知识组织与持续演进
-                                 ├─ 业务设计：业务逻辑与场景推演
-                                 └─ 解决方案：行业方案目录与环境启用
+本体建模各目录与编辑页已统一字体、字号、白灰蓝色板、操作命名和状态标签；原 HTML 与 Vue 共用 [样式代码](ontology-modeling.css) 与[统一规范](spec/ontology-modeling-pages-and-style-spec.md#当前实现的统一规范)。
 
-知识中心
-  Wiki 知识、知识文库、来源与血缘。内容可以检索和引用，但不能直接执行。
+## 复用已有能力
 
-规则中心
-  已发布 Logic、Policy、Action、业务服务的正式货架，管理版本、依赖、验证证据、上架与下架。
+[已有能力与代码复用清单](spec/existing-capability-reuse-map.md)：按现有 Vue 页面、API 与 Go 服务核对对象七段工作台、完整 Logic、FK／M:N 关系、资源、知识加工、实例、溯源、验证发布等能力。两个工作台用于重组入口，保留原有功能深度。当前整改沿用原 HTML 对象与 Logic 定义分段，新旧 Logic 目录共用 [治理契约代码](ontology-modeling-contracts.js)。
 
-经验中心
-  个人经验、团队实践和解决方案。未经知识工程与规则形式化，不进入受控执行。
+## 决策
 
-业务资源
-  管理数据、API、MCP、工具和 Skill 等技术资源，为知识工程与场景推演提供受控调用能力。
-  跨层对象、接口与真实性约束见 `business-resource-capability-spec.md`；内容型资源的六阶段门禁见 `business-resource-lifecycle-spec.md`。
+先读 [元模型骨架与分层设施定义](spec/metamodel-skeleton-and-facilities-spec.md)（2026-10-19）：先明确八类基础语义、通用定义契约、类型引用和组合边界，再反推分层设施。可浏览的 [全景报告](spec/ontology-metamodel-overview.html) 采用相同顺序；30 个注册条目与字段移到附录。这是上游设计提案，不是产品原型或功能验收说明。
 
-企业本体
-  左侧只保留 AI 辅助设计、定义库、对象浏览、事实图谱、权限治理五个稳定入口。AI 辅助设计从业务问题与设计依据形成可审阅 Design ChangeSet，只产生 Proposal；定义库统一管理术语、数据标准、对象、关系、Logic 与 Action 六类可发布定义，以类型筛选进入各自的确定性编辑器。术语内部保留“术语目录 / 治理待办 / 术语设置”三个任务 Tab，编码字典归入数据标准的码表。对象浏览读取已发布对象与实例，事实图谱观察事实网络，权限治理冻结授权范围与审计证据。
-  对象的多模态与联邦数据访问统一遵循 [对象联邦建模 UX 改造方案](spec/object-federation-ux-refactor-spec.md)：查询视图归业务资源，对象定义只维护身份、属性与映射，对象浏览负责按权限组合，事实图谱只保存稳定语义投影。
+归属与治理随后阅读 [本体、主数据与公司／部门／项目治理](spec/ontology-master-data-and-scope-governance-spec.md)：区分定义与具体记录，公司公共核心、部门／领域与项目的落位，责任／可见性分离，以及定义变更、数据维护和共享晋升三条流程。
 
-知识工程
-  只保留知识项目与 Pipeline 两个入口。知识发现降为项目内对话能力；项目绑定 KOS Slice、来源和当前 Release，Pipeline 批量生产检索知识与结构化候选，Run、质量、冲突、审核和回填均回到具体项目或 Pipeline。
+软件与页面落地阅读 [治理方案的软件与 UX 变更](spec/governance-software-and-ux-spec.md)：六处页面改造、按钮与保存目标、三种审查、固定依赖升级，以及复用现有服务的四个实施切片。
 
-业务设计
-  默认进入业务逻辑目录，查看已有 LogicDef、存放位置和实现版本；新建时声明名称、用途、命名空间与 Repository 路径，再用类型化 Inputs、有序 Blocks 和 Output 定义判断。Logic 的测试与 Eval 保留在具体 Logic 工作区。
-  场景推演以 Vertex 组织局部分析世界，始终关闭生产副作用。流程编排、人工任务、等待事件和长事务暂不进入当前产品，待 Workflow 或 Agent Runtime 底座明确后再设计。
+先读 [PRODUCT-UX-MAP-V3.md](PRODUCT-UX-MAP-V3.md)。原 V1、V2 与“只有一个对话外壳”的完整方案已归档，V2 原地址只保留迁移说明。用户已要求保留独立 CRUD 入口，因此不再由聊天垄断创建、编辑和草稿保存。
 
-解决方案
-  从 `cognitive-solutions` 声明目录发现累计形成的行业方案；解析领域、Pipeline、Skill、MCP 与工具依赖，按环境启用、升级和回退，不通过上传导入。
+1. [双入口与类型编辑器](spec/hybrid-asset-building-spec.md)：结构化编辑与 AI 构建可独立使用，互相切换；补函数体验。
+2. [变更审查与共享晋升](spec/changeset-review-and-promotion-spec.md)：人工和 AI 汇入相同 ChangeSet，评审、发布、晋升分开。
+3. [首页与平台协作概览](spec/platform-home-and-collaboration-spec.md)：默认我的工作，可选类 3D；Foundry 底座、AIFDE 设计、AIP 运行。
+4. [公共机制](spec/shared-mechanisms/README.md)：卡片、接纳、事实、推演、交付、权限与审计。
+5. [角色、工作台与页面归属](spec/roles-workbenches-and-page-ownership-spec.md)：四种角色、两个工作台、管理入口、专项授权、功能矩阵及 54 个参考原型的主要归属。
+6. [本体 CRUD 建模页面与样式](spec/ontology-modeling-pages-and-style-spec.md)：2026-10-19 首期范围，五类页面、两段式目录、类型编辑器、白灰蓝色板与 CRUD 主路径。
 
-场景推演
-  “场景”是业务设计的一个二级入口。场景列表管理可复用的 Vertex 定义；进入详情后按“概览 → 设计 → 发布 → 推演 → 复盘”流转。推演从不可变 VertexRevision 创建独立 Experiment，复盘把当时结果与后来实际对照并形成改进 Proposal。孪生仿真只是 Experiment 的可选执行器。
+2026-10-19 优先级补充：当前先做好传统本体 CRUD、可视化与管理建模。项目建模的页面和样式以第 6 项为本轮提案；Agent 运行由 Harness 承担，知识加工和高级交付按后续阶段补充，不新增 Agent 配置或应用组装平台。
 
-五个工作台会读取三个资产中心，并把本体、治理、编排和推演反馈持续回写到相应环节。
-```
+2026-10-20 导航补充：构建资产下并列「本体建模」与 [AI 编排](ai-orchestration.html?ux_workbench=project&ux_scope=project)。本体建模保留八个直接入口，用「结构与语义」「规则与行为」两个静态小标题区分；AI 编排内部使用 Agents、Harness、测试与评估三个标签，不增加左侧层级。当前编排支持按 Scope 与 workspace_id 隔离的浏览器草稿及格式检查，尚未连接 Harness 运行、服务端权限校验或发布。此项替代上方“不新增 Agent 配置”的阶段约束，未恢复旧的编排引擎。
 
-### 页面入口
+产品入口收敛为公共首页“我的工作”、左下角工作空间切换“项目构建 / 企业本体”和侧栏底部“管理与设置”。项目内固定四个分段：目标与材料、资产构建、变更审查、版本与交付。评测、审查、发布、交付不各占全局入口；业务运行进入 AIP。下方六类是资料分类，不是产品菜单。
 
-| 一级入口 | 页面 | 核心产物 |
-|---|---|---|
-| 知识中心 | `knowledge-center.html` | Wiki、知识文档和来源证据 |
-| 规则中心 | `rule-center.html` | Logic、Policy、Action 与业务服务 |
-| 经验中心 | `experience-center.html` | 个人经验、团队实践和解决方案候选 |
-| 业务资源 | `data-context.html` | 数据、API、MCP、工具和 Skill 资源及其连接、权限与运行状态 |
-| 企业本体 | `ontology-ai-design.html` / `ontology-definition-library.html` / `object-view.html` / `instance-graph.html` / `permission-governance.html` | AI 设计会话和 ChangeSet、六类定义的统一目录与确定性编辑器、对象实例浏览、事实快照和授权治理 |
-| 知识工程 | `ai-workbench.html` / `knowledge-into-graph.html` | 知识项目、当前 Release、内嵌检索服务与 Pipeline |
-| 业务设计 | `business-logic.html` / `business-logic-builder.html` / `rehearsal-scenarios.html` / `scenario-graph.html` / `task-workspace.html` / `rehearsal-calibration.html` | 业务 Logic、Logic Eval、场景 Vertex、实验与复盘 |
-| 解决方案 | `model-pack-loading.html` | 声明式方案目录、依赖锁、环境启用与回退 |
+共同引用：[ENGINEERING_HANDOFF](../../docs/handoff/claude-code-2026-10-08/ENGINEERING_HANDOFF.md)、[SOURCE_MAP](../../docs/handoff/claude-code-2026-10-08/SOURCE_MAP.md)、[CLAUDE_START_PROMPT](../../docs/handoff/claude-code-2026-10-08/CLAUDE_START_PROMPT.md)。当前 UX 决策以 V3 为准，历史工程“现状”需复核。
 
-## 历史任务索引（不作为产品导航）
+## 候选
 
-以下任务名称保留用于查找既有规格与证据，其中“认知世界 / 源域 / 探索世界 / AI 熔炉坊”等标题均为旧项目分类，不得继续出现在全局导航或新页面的信息架构中。
+以下原型只保留可借鉴部分。共享侧栏已在原 HTML 工程内接入两个工作台及管理入口；旧页的业务示例、发布、连接和运行仍以页面真实性声明为准。
 
-### Cognitive 孪生
+### 结构化资产编辑
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-003 Cognitive 孪生首页 | `business-twin-home-spec.md` | `cognitive.html` | - | draft |
-| T-025 解决方案目录 | `model-pack-loading-spec.md` | `model-pack-loading.html` | — | draft |
+保留类型编辑与确定性操作；Functions 已补目录、契约与实现测试工作台，属性在对象内编辑。
 
-### 认知世界
+| 页面 | 可借鉴原型 |
+|---|---|
+| 定义库 | [ontology-definition-library.html](ontology-definition-library.html) |
+| Object Types | [business-map-entity.html](business-map-entity.html) |
+| 创建对象 | [create-entity.html](create-entity.html) |
+| 对象定义 · Task | [entity-workbench.html](entity-workbench.html) |
+| Link Types | [business-map-relation.html](business-map-relation.html) |
+| 新建关系定义 | [create-relation.html](create-relation.html) |
+| Logic | [business-map-logic.html](business-map-logic.html) |
+| 沉淀逻辑 | [create-logic.html](create-logic.html) |
+| 自己写一条规则 | [create-logic-simple.html](create-logic-simple.html) |
+| 业务逻辑 | [business-logic.html](business-logic.html) |
+| 业务逻辑 | [business-logic-builder.html](business-logic-builder.html) |
+| Functions | [functions.html](functions.html) · [实现边界](spec/functions-workbench-spec.md) |
+| Action Types | [business-map-action.html](business-map-action.html) |
+| Terminology | [glossary.html](glossary.html) |
+| 业务版图 · 分类 | [business-map-category.html](business-map-category.html) |
+| Value Types | [business-map-data-standard.html](business-map-data-standard.html) |
+| Groups | [groups.html](groups.html) |
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-001 对象工作台 | `active/cognitive-center/entity-workbench-spec.md` | `active/T-001-entity-workbench/mock.html` | `active/T-001-entity-workbench/evidence.md` | ready |
-| T-005 业务版图 | `business-map-spec.md` | ~~`business-map.html`~~ retired | — | retired |
-| T-005A 业务版图 · 对象 | `business-map-entity-spec.md` | `business-map-entity.html` | — | draft |
-| T-005B 业务版图 · 关系 | `business-map-relation-spec.md` | `business-map-relation.html` | — | draft |
-| T-005C 业务版图 · 逻辑 | `business-map-logic-spec.md` | `business-map-logic.html` | — | draft |
-| T-005D 业务版图 · 行动 | `business-map-action-spec.md` | `business-map-action.html` | — | draft |
-| T-005E 业务版图 · 术语 | `business-map-term-spec.md` | ~~`business-map-term.html`~~ retired | — | retired |
-| T-005F 业务版图 · 业务能力 | `business-map-capability-spec.md` | `business-map-capability.html` | — | draft |
-| T-009 业务场景 | `business-scenarios-spec.md`（待建） | `business-scenarios.html` | — | draft |
-| T-008 实例工作台 | `instance-workbench-spec.md` | — | — | draft |
-| T-006 专家经验 | `expert-knowledge-spec.md` | — | — | draft |
-| T-010 知识溯源 | `knowledge-lineage-spec.md` | `knowledge-lineage.html` | — | draft |
-| T-004 本体中枢 | `metamodel-base-spec.md` | `metamodel-base.html` | — | draft |
-| T-040 领域边界与跨域引用 | `domain-modeling-spec.md` | `business-map-entity.html` | `domain-modeling.html` 仅兼容跳转 | active |
-| T-031 旧知识工程待办 | `knowledge-governance-spec.md` | `knowledge-governance.html` 仅兼容跳转 | — | retired |
-| T-032 知识演进 | `knowledge-pipeline-spec.md` | `knowledge-pipeline.html` | — | draft |
-| T-033 知识包 | `knowledge-pack-spec.md`（待建） | `knowledge-pack.html` | — | draft |
+### 对话构建与候选审查
 
-### 源域
+借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-007 数据供给 | `metadata-base-spec.md` | `metadata-base.html` | — | draft |
-| T-026 元数据采集连接器与调度器 | `active/T-026-metadata-connector-scheduler/spec.md` | `active/T-026-metadata-connector-scheduler/mock.html` | `active/T-026-metadata-connector-scheduler/evidence.md` | draft |
-| T-027 字段语义标注 → 对象草案生成 | `active/T-027-field-semantics-object-draft/spec.md` | `active/T-027-field-semantics-object-draft/mock.html` | `active/T-027-field-semantics-object-draft/evidence.md` | draft |
-| T-029 术语库 Glossary | `active/T-029-source-glossary/spec.md` | `glossary.html` | `active/T-029-source-glossary/evidence.md` | draft |
-| T-030 装配画布 Assembly Canvas | `active/T-030-assembly-canvas/spec.md` | `assembly-canvas.html` | `active/T-030-assembly-canvas/evidence.md` | draft |
-| T-039 能力库 · 工具/脚本/技能 | `ability-library-spec.md`（待建） | `ability-library.html` | — | draft |
-| T-028 作业中心 Job Center | `active/T-028-job-center/spec.md` | `job-center.html` | `active/T-028-job-center/evidence.md` | draft |
-| T-021 元数据治理 | `active/T-021-metadata-governance/spec.md` | `metadata-governance.html` | `active/T-021-metadata-governance/evidence.md` | ready |
-| T-034 福田文档分拣 · 命名画像与规则路由 | `active/T-034-futian-doc-triage/spec.md` | `active/T-034-futian-doc-triage/mock.html` | — | draft |
-| T-037 分类管理 · 职责缺口纠偏 | `active/T-037-classification-logic/spec.md` | `active/T-037-classification-logic/mock.html` | — | draft |
-| T-011 智能底座 | `ai-foundation-spec.md` | `ai-foundation.html` | — | draft |
-| T-012 推理中心 · 平台能力观测 | `inference-center-spec.md` | `inference-center.html` | `active/T-012-inference-center/evidence.md` | draft |
+| 页面 | 可借鉴原型 |
+|---|---|
+| AI 辅助设计 | [ontology-ai-design.html](ontology-ai-design.html) |
+| 知识项目 | [ai-workbench.html](ai-workbench.html) |
+| Pipeline | [knowledge-into-graph.html](knowledge-into-graph.html) |
+| 文档知识管线设计 | [knowledge-graph-design-doc.html](knowledge-graph-design-doc.html) |
+| 结构化知识构建管线 | [knowledge-graph-detail-struct.html](knowledge-graph-detail-struct.html) |
+| 供应商合规审查报告 2026-Q1.pdf | [knowledge-graph-detail-doc.html](knowledge-graph-detail-doc.html) |
+| 候选审查详情 | [knowledge-pipeline.html](knowledge-pipeline.html) |
+| 候选裁决详情 | [conflict-center.html](conflict-center.html) |
+| 记住这条判断 | [confirm-logic.html](confirm-logic.html) |
+| 数据草图 | [assembly-canvas.html](assembly-canvas.html) |
 
-### 探索世界
+### 资产浏览与证据
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-015 AI 展览坊 | `ai-exhibition-hall-spec.md` | `ai-exhibition-hall.html` | — | draft |
-| T-014 AI 熔炉坊 | `ai-workbench-spec.md` | `ai-workbench.html` | `active/T-014-ai-workbench/evidence.md` | draft |
-| T-013 行业包市场 | `model-pack-market-spec.md` | `model-pack-market.html` | `active/T-013-model-pack-market/evidence.md` | draft |
+借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。
 
-### 工作实施
+| 页面 | 可借鉴原型 |
+|---|---|
+| 对象浏览 - Cognitive | [object-view.html](object-view.html) |
+| 事实图谱 | [instance-graph.html](instance-graph.html) |
+| 知识溯源 | [knowledge-lineage.html](knowledge-lineage.html) |
+| 知识中心 | [knowledge-center.html](knowledge-center.html) |
+| 规则中心 | [rule-center.html](rule-center.html) |
+| 经验中心 | [experience-center.html](experience-center.html) |
+| 解决方案 | [model-pack-loading.html](model-pack-loading.html) |
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-040 数字推演 | `task-workspace-spec.md`（待建） | `rehearsal-scenarios.html` / `scenario-graph.html` / `task-workspace.html` / `attribution-results.html` / `rehearsal-calibration.html` | — | draft |
-| T-041 场景发布 | `scenario-publish-spec.md`（待建） | `scenario-publish.html` | — | draft |
+### 资源接入与治理
 
-### AI 熔炉坊（FDE 专属）
+按资源组织目录、连接、运行和质量，配置与事实确认分开。
 
-| Task | 规格 | Mock | Evidence | Status |
-|------|------|------|----------|--------|
-| T-020 能力运行时 · 能力包生成与AI 展览坊执行 | `active/T-020-capability-runtime/spec.md` | — | — | ready |
-| T-014 AI 熔炉坊 · 能力驱动模型 | `ai-workbench-capability-model-spec.md` | `ai-workbench-capability.html` | — | draft |
-| T-016 指标卡片 | `metric-card-spec.md` | `bak/metric-card.html` | — | archived |
-| （待规划）实体建模 | — | — | — | planned |
-| （待规划）关系与逻辑发现 | — | — | — | planned |
-| T-022 创建对象 | `object-creation-spec.md` | `object-creation.html` | — | draft |
-| T-023 知识加工 Pipeline | `knowledge-into-graph-spec.md` | `knowledge-into-graph.html` | — | active |
-| T-024 AI 行动坊 | `capability-orchestration-spec.md` | `capability-orchestration.html` | — | draft |
-| T-038 元数据中心·分类AI推荐日报与人工修正 | `active/T-038-metadata-overview-ai-triage/spec.md` | `metadata-catalog.html`(总览) | `active/T-038-metadata-overview-ai-triage/evidence.md` | draft |
-| （待规划）模拟验证 | — | — | — | planned |
+| 页面 | 可借鉴原型 |
+|---|---|
+| 业务资源 | [data-context.html](data-context.html) |
+| 数据源接入 | [metadata-base.html](metadata-base.html) |
+| 数据目录 | [metadata-catalog.html](metadata-catalog.html) |
+| 资源运行 | [harvest-schedule.html](harvest-schedule.html) |
+| 知识源资源工作台 | [business-resource-knowledge-source.html](business-resource-knowledge-source.html) |
+| 权限治理 | [permission-governance.html](permission-governance.html) |
+| AI 模型管理 | [ai-foundation.html](ai-foundation.html) |
 
-## Done
+### 验证、推演与回流
 
-- None
+借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。
 
-## Rules
+| 页面 | 可借鉴原型 |
+|---|---|
+| 逻辑与编排评测 | [capability-evaluation.html](capability-evaluation.html) |
+| 数字推演 · 验证工作区 | [knowledge-validation-space.html](knowledge-validation-space.html) |
+| 推理中心 | [inference-center.html](inference-center.html) |
+| 推理溯源 | [reasoning-trace.html](reasoning-trace.html) |
+| 孪生推演 | [twin-simulation.html](twin-simulation.html) |
+| 运行追溯 | [application-traces.html](application-traces.html) |
 
-- 一个页面 = 根目录 `{slug}.html` + `spec/{slug}-spec.md`；新增 UX 规格与跨页面设计决策统一放在 `40-ux-spec/spec/`。
-- Evidence 保留在 `T-xxx-slug/` 目录。
-- 开发启动只读 `INDEX.md` + 对应 `{slug}-spec.md`。
-- 根目录已有 Markdown 规格按 Legacy 处理，后续修改时再迁入 `spec/`，本次不批量搬迁。
+### 项目样例：资源与知识实验
+
+仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。
+
+| 页面 | 可借鉴原型 |
+|---|---|
+| 福田 OA 公文库 · 业务资源 | [business-resource-futian-oa.html](business-resource-futian-oa.html) |
+| 福田智库 · 业务资源 | [business-resource-futian-thinktank.html](business-resource-futian-thinktank.html) |
+| 资源内容 | [business-resource-object-viewer.html](business-resource-object-viewer.html) |
+| 福田智库 · 采集与加工 | [file-directory-collector.html](file-directory-collector.html) |
+| 知识实验 | [rehearsal-scenarios.html](rehearsal-scenarios.html) |
+| 知识实验 · CASE-037 | [scenario-graph.html](scenario-graph.html) |
+| 场景推演 | [task-workspace.html](task-workspace.html) |
+| 实验结果分析 | [attribution-results.html](attribution-results.html) |
+| 场景复盘 | [rehearsal-calibration.html](rehearsal-calibration.html) |
+
+### 继续保留的专项规格
+
+| 规格 | 采用范围 |
+|---|---|
+| [对象联邦](spec/object-federation-ux-refactor-spec.md) | 身份、属性、绑定、查询、视图与投影；不自动开放生产写回 |
+| [元模型与图谱](spec/metamodel-and-graph-visualization-spec.md) | 元模型/定义/实例区分、线型、Diff、规模处理 |
+| [领域边界](domain-modeling-spec.md) | 语义 owner、固定契约与跨域引用；导航由 V3 规定 |
+| [资源能力](business-resource-capability-spec.md) | 资源目录、真实连接、运行与权限；旧 Capability 引用仅作兼容 |
+| [资源生命周期样例](business-resource-lifecycle-spec.md) | 阶段门禁可借鉴；客户盘点事实仅在项目生效 |
+| [回流接入样例](eventrouting-trace-contract.md) | EventRouting 回执与评测隔离，不升级成全局 schema |
+| [五层 UX 参考](spec/five-layer-overall-ux-spec.md) | 上下文条、来源抽屉与边界；旧入口描述服从 V3 |
+| [用户旅程参考](spec/user-journey-driven-ux-spec.md) | 用户、角色、职责分离；补人工建模路径 |
+| [交互原则](ux-design-principles.md) | 内容优先、真实分页、双入口、诚实状态 |
+
+## 实现任务
+
+本轮新增规格，尚需对应原型/产品实现：函数编辑与测试、统一 ChangeSet 审查、共享晋升、工作首页与协作概览、真实适配器交付。分期与验收见 V3 §8，各原型已有按钮不算完成证据。
+
+归档取舍：[整理记录](RECONCILIATION-2026-10-17.md)、[逐文件清单](ux-inventory-2026-10-17.json)、[bak1017 说明](bak1017/README.md)。不删除历史原文；旧原型内部链接可能依赖原目录，仅用于历史查证。
+
+本轮检查命令：`node document/40-ux-spec/verify-ux-spec.mjs`（文件、链接、脚本语法与归档保全），`node document/40-ux-spec/verify-logic-negative-bounds.mjs`（沿用 Logic 负向边界检查）。历史失败记录保留在整理记录中，未以移动文件宣称历史问题修复。

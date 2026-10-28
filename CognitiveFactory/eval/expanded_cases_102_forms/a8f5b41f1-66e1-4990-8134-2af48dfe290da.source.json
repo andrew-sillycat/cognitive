@@ -1,0 +1,423 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+  "source_fingerprint": "a50cdaff088388edd8aae55e19e5b63c4af98ace89fb2df9587ed9bfc309e77d",
+  "package_fingerprint": "b5c16d5015270739a09938adb44018b5350f8cbe3d756efeea597bba038fae30",
+  "document": {
+    "title": "7.9关于征求《福田区 河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "6e1b08d5789f21407148b2d12c702886f4f7dc57c69133c43d085e2268a9f67a",
+      "path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/原文/关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.docx",
+      "name": "关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.docx",
+      "format": "docx",
+      "size_bytes": 23844,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "8ccf375ee9ded54d768bc5e7411a2b514ea42f8ef14882c92dd72e0e2e6cfefa",
+      "path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/原文/关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.ofd",
+      "name": "关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 199012,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "fb5a18adb197ef4a12888d533605f2976cf82bd86deff603b98213da9db1345f",
+      "path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 128264,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 49663,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e4562e5a433740f191f73047b26b7e4dc8bc2b35d28974b9c86400f253ff6bca",
+      "path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 7412,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函福þ区：2026年6月26日，在福þ区机关大楼二楼会议厅，黄伟同志主持召开福þ区、河套发展署2026年第八次联席会议。我署整理形成会议纪要（征求意见稿），现征求贵区意见。请于2026年7月13日下午下班前正式反馈（可先行粤政易反馈此件联系人），逾期未反馈视为无意见。如区相关部门对纪要内容存在理解不一致情况，请区两办商我署综合管理部研究。我署将综合考虑意见采纳情况，形成会议纪要（送审稿）。此函。附件：福þ区河套发展署2026年第八次联席会议纪要（征求意见稿）河套发展署2026年7月5日（联系人：朱奎全，联系电话：13923705698）公开方式：依申请公开。河套深港科技创新合作区深圳园区发展署\n\n## 第 2 页\n\n—2—附件福田区河套发展署2026年第八次联席会议纪要2026年6月26日，在福þ区机关大楼二楼会议厅，黄伟同志主持召开福þ区、河套发展署2026年第八次联席会议，研究前期区署联席会议交办事项落实情况、原福þ区河套事务署国有资产移交处置进展情况，听取河套发展署科技与人才部关于《福þ区人民政府河套深港科技创新合作区深圳园区发展署中国科学院深圳先进技术研究院战略合作协议（草案）》及深圳国际量子研究院ā请续租长富金茂大厦科研场地有关情况的汇报，部署下一步工作。纪要如下：一、研究前期区署联席会议交办事项落实情况，部署下一步重点工作会议要求区署分管领导靠前指挥、各部门加快推进，确保河套深圳园区各项重点任务和会议交办事项高质量落地落实。（一）关于289改造工程项目固定资产划转事宜。区投资促进局、署园区服务部要加强与坐标文化公司的沟通说明，争取与其股东就289园区资产确权事宜达成共识，并尽快确认资产分配方案；若双方确无法协商一致，应循司法途径解决。（二）关于优化河套深圳园区风貌景观事宜。署规划建设部、\n\n## 第 3 页\n\n—3—深港科创公司要加快落实中央港澳办夏宝龙主任调研河套香港园区时的要求及市政府工作部署，一是加强与市口岸办对接，尽快推动完成皇岗口岸片区海关、边检现状办公场地搬迁。二是加强与武警等部门对接，协调争取深圳河沿岸老旧边防建筑拆除。三是加快推进国际协同创新区土地供应、施工，确保2027年7月前形成标志性成果。四是用好河套“双总师”团队，抓紧优化深圳园区沿河岸线、滨河大道侧景观，从“自北望南”和“自南望北”两个角度统筹设计好深圳园区“第六立面”。五是组织专业团队实地调研香港园区，现场分析深圳园区沿河岸线景观存在问题并向区署主要领导提供有关实景图、视需要提请专题调研。二、研究原福田区河套事务署国有资产移交处置进展情况，部署下一步重点工作会议要求，一是署园区服务部，区投资促进局、财政局要加快推动原福þ区河套事务署（以下简称事务署）国有资产处置工作，对照清单逐一明确责任单位和完成时限，一周内提请区署主要领导专题研究。二是考虑到福þ区河套事务署法人证书将于2026年6月30日到期，为稳妥做好各项资产移交等事宜，区投资促进局要主动对接区委编办，按程序办理该署法人证书延期手续。三、研究《福田区人民政府河套深港科技创新合作区深圳园区发展署中国科学院深圳先进技术研究院战略合作协议（草案）》，部署下一步重点工作\n\n## 第 4 页\n\n—4—会议指出，签署《福þ区人民政府河套深港科技创新合作区深圳园区发展署中国科学院深圳先进技术研究院战略合作协议（草案）》（以下简称《合作协议》），是强化河套战略科技力量布局、落实市政府“十大计划”任务安排的重点举措。署科技与人才部要按照全国统一大市场建设、公平竞争审查、地方财政补贴负面清单管理等规定和市区事权划分，进一步优化《合作协议》文本，一是补充《公平竞争审查条例》第十二条（二）“为促进科学技术进步、增强国家自主创新能力”等表述。二是将福þ区政府（Ā方）的协议义务优化为“为中科院深港协同国际创新基地提供科研空间保障支持”等。会议要求署科技与人才部与区科技和工业信息化局、中科院深圳先进技术研究院充分沟通完善《合作协议》目标设定和文本表述，确保各项合作约定可落地、能见效。四、听取深圳国际量子研究院申请续租长富金茂大厦科研场地有关情况的汇报，部署下一步重点工作会议指出，为支持深圳国际量子研究院（以下简称国量院）高质量发展，稳妥做好续租工作，署科技与人才部按照《福þ区创新型产业用房管理办法》（深福发改规〔2025〕2号）、《福þ区创新型产业用房管理办法工作指引》（以下简称《工作指引》）等规定，经与国量院充分沟通协商，形成长富金茂大厦第23层场地续租方案，已征求区署各相关部门意见并经河套发展署署务会议审议。\n\n## 第 5 页\n\n—5—考虑到上述项目租赁的场地属于《工作指引》B类空间，根据《福þ区河套深港科技创新合作区深圳园区发展署联席协作机制》第十条“在河套深圳园区建设发展工作中，需区署联合推进的有关项目或工作事项，应在充分研究讨论并达成一致意见的基础上，ÿ区署双方各自按照内部决策程序具体执行”之规定，会议要求一是区物业中心按程序履行区级决策程序，做好涉及空间的租赁合同签订工作。二是署园区服务部、科技与人才部，区物业中心结合租赁合同签订情况，督促国量院及时补缴相应租金。主持：黄伟出席：福þ区邓俊、余枫，河套发展署钟海、黎慧来、余杰列席：福þ区委区府办杨嘉美，区发展改革局万昆、科技和工业信息化局徐阳、财政局林俊驹、商务局王汉伟、投资促进局高杨、物业中心周阳上，福保街道朱红，河套发展署综合管理部李昕、制度创新协同部王泽彬、科技与人才部刘擎、产业发展部尤萱文、规划建设部刘媛、园区服务部刘斯亮，深港科创公司焦飞议题一：福þ区住房建设局李新伟、建筑工务署韩阳，市交通运输局福þ局李波议题一、二：福þ区审计局刘振华",
+    "primary_text_sha256": "7b7d8f4f571ac6d65e6cc5ef7f6999ad3ca45f16495142fa18a92a56850d1334",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/原文/关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.ofd",
+      "text_source_path": "a8f5b41f1-66e1-4990-8134-2af48dfe290da/原文/关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函.ofd",
+      "text_source_sha256": "8ccf375ee9ded54d768bc5e7411a2b514ea42f8ef14882c92dd72e0e2e6cfefa",
+      "primary_text_chars": 2403,
+      "selected_text_chars": 2403
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请于2026年7月13日下午下班前正式反馈（可先行粤政易反馈此件联系人），逾期未反馈视为无意见。",
+        "start": 134,
+        "end": 182,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年7月13日",
+        "deadline_texts": [
+          "于2026年7月13日"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各部门加快推进，确保河套深圳园区各项重点任务和会议交办事项高质量落地落实。",
+        "start": 639,
+        "end": 676,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "区投资促进局、财政局要加快推动原福þ区河套事务署（以下简称事务署）国有资产处置工作，对照清单逐一明确责任单位和完成时限，一周内提请区署主要领导专题研究。",
+        "start": 1154,
+        "end": 1230,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "区投资促进局要主动对接区委编办，按程序办理该署法人证书延期手续。",
+        "start": 1277,
+        "end": 1309,
+        "subject": null,
+        "intent_candidates": [
+          "L1-05",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E12"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "区物业中心按程序履行区级决策程序，做好涉及空间的租赁合同签订工作。",
+        "start": 2104,
+        "end": 2137,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1946-2137",
+          "source_quote": "## 第 5 页 —5—考虑到上述项目租赁的场地属于《工作指引》B类空间，根据《福þ区河套深港科技创新合作区深圳园区发展署联席协作机制》第十条“在河套深圳园区建设发展工作中，需区署联合推进的有关项目或工作事项，应在充分研究讨论并达成一致意见的基础上，ÿ区署双方各自按照内部决策程序具体执行”之规定，会议要求一是区物业中心按程序履行区级决策程序，做好涉及空间的租赁合同签订工作。",
+          "actions": [
+            "做好",
+            "推进",
+            "研究"
+          ],
+          "object": "的有关项目或工作事项，应在充分研究讨论并达成一致意见的基础上，ÿ区署双方各自按照内部决策程序具体执行”之规定，会议要求一是区物业中心按程序履行区级决策程序，做好涉及空间的租赁合同签订工作",
+          "actors": [
+            {
+              "source_actor": "区物业中心",
+              "canonical_unit": "物业中心",
+              "identity_kind": "local"
+            }
+          ],
+          "relation_cues": [
+            "联合"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "物业中心",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "区物业中心"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "督促、做好、签订"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "机制》第十条“在河套深圳园区建设发展工作中，需区署联合推进的有关项目或工作事项，应在充分研究讨论并达成一致意见的基础上，ÿ区署双方各自按照内部决策程序具体执行”之规定，会议要求一是区物业中心按程序履行区级决策程序，做好涉及空间的租赁合同签订工作"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2014-2136",
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月13日"
+    ],
+    "obligation_count": 5,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 1,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-30272bf13a0359a68ce5",
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "role": "lead",
+      "unit": "区投资促进局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函，转请区投资促进局牵头，会同区科工信局、区财政局、区物业中心研提意见",
+      "locator": "chars:126-210",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-c4fc3a85e7d2396ceb4e",
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函，转请区投资促进局牵头，会同区科工信局、区财政局、区物业中心研提意见",
+      "locator": "chars:126-210",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ba7d537915d0d08120c1",
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函，转请区投资促进局牵头，会同区科工信局、区财政局、区物业中心研提意见",
+      "locator": "chars:126-210",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-eb91d8135302b5714b20",
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "role": "co",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8b4c0bc08300943862ad34ede76cecc20bc105d61c533ddc24629be4fd1e7b19",
+      "quote": "转办意见：接河套发展署关于征求《福田区河套发展署2026年第八次联席会议纪要（征求意见稿）》意见的函，转请区投资促进局牵头，会同区科工信局、区财政局、区物业中心研提意见",
+      "locator": "chars:126-210",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

@@ -1,0 +1,4340 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "6174f5de72a095d5415e636d28235db6bea8f415486edbbacf470dd1ac2849e7",
+    "extraction_context_fingerprint": "70b5bbadcc78d1b850a55ee9ba3a96401c285f686463a36e5d3bf5a07b5f5865",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "ae954bf82987018d5b9ce76da72a1358077414b85180d925cb9dda1cf5f3701c"
+  },
+  "packet_digest": "deaf0bcd8f5efe9d351c58ca1d05178226bf15707fd04ea9bd2a0ce399c113ea",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "ada9d9a44-d96e-4969-b159-17132c9cd6aca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "现将《2026年广东省“安全生产月”活动方案》印发给你们，请结合《国务院安委会办公室 应急管理部关于开展2026年全国 “安全生产月” 活动的通知》（安委办〔2026〕2号）精神和本单位实际，认真抓好贯彻落实。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《2026年广东省“安全生产月”活动方案》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:132-207",
+                "quote": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局：",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:209-314",
+            "quote": "现将《2026年广东省“安全生产月”活动方案》印发给你们，请结合《国务院安委会办公室 应急管理部关于开展2026年全国 “安全生产月” 活动的通知》（安委办〔2026〕2号）精神和本单位实际，认真抓好贯彻落实。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "学习",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "习近平总书记关于安全生产的重要论述和重要指示批示精神",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:720-898",
+                "quote": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:720-898",
+            "quote": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动安全生产治理模式向事前预防转型",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全生产治理模式",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:900-1046",
+                "quote": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:900-1046",
+            "quote": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织观看",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1048-1181",
+                "quote": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+                "source_ref": "seg-024"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1048-1181",
+            "quote": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+            "source_ref": "seg-024"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "学习",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "习近平总书记关于安全生产重要论述",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各类生产经营单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1183-1303",
+                "quote": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1183-1303",
+            "quote": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+            "source_ref": "seg-025"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "畅通",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全生产风险隐患举报渠道",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1322-1460",
+                "quote": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1322-1460",
+            "quote": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "宣贯解读",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "重大事故隐患判定标准",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1462-1575",
+                "quote": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1462-1575",
+            "quote": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+            "source_ref": "seg-028"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展整治",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“一件事”全链条整治",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1577-1691",
+                "quote": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1577-1691",
+            "quote": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "曝光整治",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "一批典型问题和突出隐患",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1693-1833",
+                "quote": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+                "source_ref": "seg-030"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1693-1833",
+            "quote": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "督促",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1854-1997",
+                "quote": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1854-1997",
+            "quote": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+            "source_ref": "seg-032"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "普及",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全知识",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1999-2172",
+                "quote": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+                "source_ref": "seg-033"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1999-2172",
+            "quote": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+            "source_ref": "seg-033"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动建设",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "社区安全宣教体验角",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2174-2328",
+                "quote": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2174-2328",
+            "quote": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-13",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "obligation_text": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“小手拉大手”活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2330-2470",
+                "quote": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+                "source_ref": "seg-035"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2330-2470",
+            "quote": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+            "source_ref": "seg-035"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-14",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-14",
+        "actor_scope_ids": [
+          "AS-14"
+        ],
+        "obligation_text": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "发放",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "家庭应急手册",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2472-2590",
+                "quote": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+                "source_ref": "seg-036"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2472-2590",
+            "quote": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+            "source_ref": "seg-036"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-15",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-15",
+        "actor_scope_ids": [
+          "AS-15"
+        ],
+        "obligation_text": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "参加",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "全国“安全生产月”活动启动仪式",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "省安委会有关成员单位、各地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2614-2704",
+                "quote": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2614-2704",
+            "quote": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+            "source_ref": "seg-038"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      },
+      {
+        "work_item_id": "wi-016",
+        "source_matter_ref": "M-16",
+        "responsibility_chain_id": "rc-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-16",
+        "actor_scope_ids": [
+          "AS-16"
+        ],
+        "obligation_text": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“安全宣传咨询日”活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2706-2836",
+                "quote": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+                "source_ref": "seg-039"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2706-2836",
+            "quote": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+            "source_ref": "seg-039"
+          }
+        ],
+        "responsibility_matter_id": "rm-016"
+      },
+      {
+        "work_item_id": "wi-017",
+        "source_matter_ref": "M-17",
+        "responsibility_chain_id": "rc-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "obligation_text": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织参与",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2838-2955",
+                "quote": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+                "source_ref": "seg-040"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2838-2955",
+            "quote": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+            "source_ref": "seg-040"
+          }
+        ],
+        "responsibility_matter_id": "rm-017"
+      },
+      {
+        "work_item_id": "wi-018",
+        "source_matter_ref": "M-18",
+        "responsibility_chain_id": "rc-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-18",
+        "actor_scope_ids": [
+          "AS-18"
+        ],
+        "obligation_text": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "指导服务、宣讲互动、事迹展播等形式多样的活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2957-3088",
+                "quote": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+                "source_ref": "seg-041"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2957-3088",
+            "quote": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+            "source_ref": "seg-041"
+          }
+        ],
+        "responsibility_matter_id": "rm-018"
+      },
+      {
+        "work_item_id": "wi-019",
+        "source_matter_ref": "M-19",
+        "responsibility_chain_id": "rc-019",
+        "action_claim_ids": [
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-19",
+        "actor_scope_ids": [
+          "AS-19"
+        ],
+        "obligation_text": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全科普竞赛和展播活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3107-3241",
+                "quote": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+                "source_ref": "seg-043"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3107-3241",
+            "quote": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+            "source_ref": "seg-043"
+          }
+        ],
+        "responsibility_matter_id": "rm-019"
+      },
+      {
+        "work_item_id": "wi-020",
+        "source_matter_ref": "M-20",
+        "responsibility_chain_id": "rc-020",
+        "action_claim_ids": [
+          "AC-20"
+        ],
+        "actor_scope_id": "AS-20",
+        "actor_scope_ids": [
+          "AS-20"
+        ],
+        "obligation_text": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“全民安全公开课”等活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3243-3368",
+                "quote": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+                "source_ref": "seg-044"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3243-3368",
+            "quote": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+            "source_ref": "seg-044"
+          }
+        ],
+        "responsibility_matter_id": "rm-020"
+      },
+      {
+        "work_item_id": "wi-021",
+        "source_matter_ref": "M-21",
+        "responsibility_chain_id": "rc-021",
+        "action_claim_ids": [
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-21",
+        "actor_scope_ids": [
+          "AS-21"
+        ],
+        "obligation_text": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协调开展",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全文化宣传活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3370-3594",
+                "quote": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3370-3594",
+            "quote": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "responsibility_matter_id": "rm-021"
+      },
+      {
+        "work_item_id": "wi-022",
+        "source_matter_ref": "M-22",
+        "responsibility_chain_id": "rc-022",
+        "action_claim_ids": [
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-22",
+        "actor_scope_ids": [
+          "AS-22"
+        ],
+        "obligation_text": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化组织领导",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“安全生产月”活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3604-3745",
+                "quote": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+                "source_ref": "seg-047"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3604-3745",
+            "quote": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+            "source_ref": "seg-047"
+          }
+        ],
+        "responsibility_matter_id": "rm-022"
+      },
+      {
+        "work_item_id": "wi-023",
+        "source_matter_ref": "M-23",
+        "responsibility_chain_id": "rc-023",
+        "action_claim_ids": [
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-23",
+        "actor_scope_ids": [
+          "AS-23"
+        ],
+        "obligation_text": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "有序安全实施",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "各项工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3747-3846",
+                "quote": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+                "source_ref": "seg-048"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3747-3846",
+            "quote": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+            "source_ref": "seg-048"
+          }
+        ],
+        "responsibility_matter_id": "rm-023"
+      },
+      {
+        "work_item_id": "wi-024",
+        "source_matter_ref": "M-24",
+        "responsibility_chain_id": "rc-024",
+        "action_claim_ids": [
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-24",
+        "actor_scope_ids": [
+          "AS-24"
+        ],
+        "obligation_text": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "务求工作实效",
+            "concept_id": null
+          }
+        ],
+        "objects": [
+          {
+            "text": "“安全生产月”活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3848-3936",
+                "quote": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+                "source_ref": "seg-049"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3848-3936",
+            "quote": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+            "source_ref": "seg-049"
+          }
+        ],
+        "responsibility_matter_id": "rm-024"
+      },
+      {
+        "work_item_id": "wi-025",
+        "source_matter_ref": "M-25",
+        "responsibility_chain_id": "rc-025",
+        "action_claim_ids": [
+          "AC-25"
+        ],
+        "actor_scope_id": "AS-25",
+        "actor_scope_ids": [
+          "AS-25"
+        ],
+        "obligation_text": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "本单位联络员信息",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3938-3987",
+                "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3938-3987",
+            "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+            "source_ref": "seg-050"
+          }
+        ],
+        "responsibility_matter_id": "rm-025"
+      },
+      {
+        "work_item_id": "wi-026",
+        "source_matter_ref": "M-26",
+        "responsibility_chain_id": "rc-026",
+        "action_claim_ids": [
+          "AC-26"
+        ],
+        "actor_scope_id": "AS-25",
+        "actor_scope_ids": [
+          "AS-25"
+        ],
+        "obligation_text": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "典型做法和经验材料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3938-3987",
+                "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3938-3987",
+            "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+            "source_ref": "seg-050"
+          }
+        ],
+        "responsibility_matter_id": "rm-026"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-68",
+        "quote": "## 文件：粤安办函〔2026〕68号广东省安全生产委员会办公室关于印发《2026年广东省“安全生产月”活动方案》的通知.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:70-83",
+        "quote": "粤安办函〔2026〕68号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:85-102",
+        "quote": "广东省安全生产委员会办公室关于印发",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:104-120",
+        "quote": "《2026年广东省“安全生产月”",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:122-130",
+        "quote": "活动方案》的通知",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:132-207",
+        "quote": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:316-338",
+        "quote": "附件：2026年广东省“安全生产月”活动方案",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:340-353",
+        "quote": "广东省安全生产委员会办公室",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:355-365",
+        "quote": "2026年5月25日",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:367-394",
+        "quote": "（联系人：蒋洪波，联系电话：020-83135463）",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:400-419",
+        "quote": "2026年广东省“安全生产月”活动方案",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:421-510",
+        "quote": "根据《国务院安委会办公室 应急管理部关于开展2026年全国“安全生产月”活动的通知》（安委办〔2026〕2号）精神，为组织开展好我省2026年“安全生产月”各项活动，制定本方案。",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:512-518",
+        "quote": "一、活动主题",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:520-541",
+        "quote": "人人讲安全、个个会应急——排查整治风险隐患",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:543-549",
+        "quote": "二、活动时间",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:551-566",
+        "quote": "2026年6月1日至6月30日",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:568-574",
+        "quote": "三、组织架构",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:576-673",
+        "quote": "由省安委会各成员单位组成省“安全生产月”活动指导委员会，活动结束后自行撤销。在省应急管理厅设活动指导委员会办公室，具体负责2026年广东省“安全生产月”活动的统筹组织、综合协调、业务指导等工作。",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:675-681",
+        "quote": "四、主要内容",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:683-718",
+        "quote": "（一）深入宣传贯彻习近平总书记关于安全生产的重要论述和重要指示批示精神",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1305-1320",
+        "quote": "（二）深入开展风险隐患排查整治",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:1835-1852",
+        "quote": "（三）持续推进安全宣传“五进”工作",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:2592-2612",
+        "quote": "（四）认真组织开展“安全生产月”主题活动",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:3090-3105",
+        "quote": "（五）统筹开展安全文化品牌活动",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:3596-3602",
+        "quote": "五、有关要求",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:3989-4073",
+        "quote": "联系人及联系方式：蒋洪波，020-83135463，广东省广州市越秀区建设大马路19号应急管理大厦（邮编：510060），电子邮箱：yjt_xcc@gd.gov.cn。",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:4075-4084",
+        "quote": "公开方式：主动公开",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:4086-4098",
+        "quote": "抄送：应急管理部新闻司。",
+        "source_ref": "seg-053"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:209-314",
+            "quote": "现将《2026年广东省“安全生产月”活动方案》印发给你们，请结合《国务院安委会办公室 应急管理部关于开展2026年全国 “安全生产月” 活动的通知》（安委办〔2026〕2号）精神和本单位实际，认真抓好贯彻落实。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "object": {
+          "text": "《2026年广东省“安全生产月”活动方案》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:720-898",
+            "quote": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "学习",
+          "concept_id": null
+        },
+        "object": {
+          "text": "习近平总书记关于安全生产的重要论述和重要指示批示精神",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:900-1046",
+            "quote": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "推动安全生产治理模式向事前预防转型",
+          "concept_id": null
+        },
+        "object": {
+          "text": "安全生产治理模式",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1048-1181",
+            "quote": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+            "source_ref": "seg-024"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "组织观看",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1183-1303",
+            "quote": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+            "source_ref": "seg-025"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "学习",
+          "concept_id": null
+        },
+        "object": {
+          "text": "习近平总书记关于安全生产重要论述",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1322-1460",
+            "quote": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "畅通",
+          "concept_id": null
+        },
+        "object": {
+          "text": "安全生产风险隐患举报渠道",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:1462-1575",
+            "quote": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+            "source_ref": "seg-028"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "宣贯解读",
+          "concept_id": null
+        },
+        "object": {
+          "text": "重大事故隐患判定标准",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1577-1691",
+            "quote": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "开展整治",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“一件事”全链条整治",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:1693-1833",
+            "quote": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "曝光整治",
+          "concept_id": null
+        },
+        "object": {
+          "text": "一批典型问题和突出隐患",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1854-1997",
+            "quote": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+            "source_ref": "seg-032"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "督促",
+          "concept_id": null
+        },
+        "object": {
+          "text": "企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:1999-2172",
+            "quote": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+            "source_ref": "seg-033"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "普及",
+          "concept_id": null
+        },
+        "object": {
+          "text": "安全知识",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:2174-2328",
+            "quote": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "推动建设",
+          "concept_id": null
+        },
+        "object": {
+          "text": "社区安全宣教体验角",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:2330-2470",
+            "quote": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+            "source_ref": "seg-035"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“小手拉大手”活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:2472-2590",
+            "quote": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+            "source_ref": "seg-036"
+          }
+        ],
+        "actor_scope_id": "AS-14",
+        "predicate": {
+          "text": "发放",
+          "concept_id": null
+        },
+        "object": {
+          "text": "家庭应急手册",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-15",
+        "evidence_refs": [
+          {
+            "locator": "正文:2614-2704",
+            "quote": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+            "source_ref": "seg-038"
+          }
+        ],
+        "actor_scope_id": "AS-15",
+        "predicate": {
+          "text": "参加",
+          "concept_id": null
+        },
+        "object": {
+          "text": "全国“安全生产月”活动启动仪式",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-16",
+        "evidence_refs": [
+          {
+            "locator": "正文:2706-2836",
+            "quote": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+            "source_ref": "seg-039"
+          }
+        ],
+        "actor_scope_id": "AS-16",
+        "predicate": {
+          "text": "组织开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“安全宣传咨询日”活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-17",
+        "evidence_refs": [
+          {
+            "locator": "正文:2838-2955",
+            "quote": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+            "source_ref": "seg-040"
+          }
+        ],
+        "actor_scope_id": "AS-17",
+        "predicate": {
+          "text": "组织参与",
+          "concept_id": null
+        },
+        "object": {
+          "text": "2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-18",
+        "evidence_refs": [
+          {
+            "locator": "正文:2957-3088",
+            "quote": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+            "source_ref": "seg-041"
+          }
+        ],
+        "actor_scope_id": "AS-18",
+        "predicate": {
+          "text": "开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "指导服务、宣讲互动、事迹展播等形式多样的活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-19",
+        "evidence_refs": [
+          {
+            "locator": "正文:3107-3241",
+            "quote": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+            "source_ref": "seg-043"
+          }
+        ],
+        "actor_scope_id": "AS-19",
+        "predicate": {
+          "text": "组织开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "安全科普竞赛和展播活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-20",
+        "matter_ref": "M-20",
+        "evidence_refs": [
+          {
+            "locator": "正文:3243-3368",
+            "quote": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+            "source_ref": "seg-044"
+          }
+        ],
+        "actor_scope_id": "AS-20",
+        "predicate": {
+          "text": "统筹开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“全民安全公开课”等活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-21",
+        "matter_ref": "M-21",
+        "evidence_refs": [
+          {
+            "locator": "正文:3370-3594",
+            "quote": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-21",
+        "predicate": {
+          "text": "协调开展",
+          "concept_id": null
+        },
+        "object": {
+          "text": "安全文化宣传活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-22",
+        "matter_ref": "M-22",
+        "evidence_refs": [
+          {
+            "locator": "正文:3604-3745",
+            "quote": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actor_scope_id": "AS-22",
+        "predicate": {
+          "text": "强化组织领导",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“安全生产月”活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-23",
+        "matter_ref": "M-23",
+        "evidence_refs": [
+          {
+            "locator": "正文:3747-3846",
+            "quote": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+            "source_ref": "seg-048"
+          }
+        ],
+        "actor_scope_id": "AS-23",
+        "predicate": {
+          "text": "有序安全实施",
+          "concept_id": null
+        },
+        "object": {
+          "text": "各项工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-24",
+        "matter_ref": "M-24",
+        "evidence_refs": [
+          {
+            "locator": "正文:3848-3936",
+            "quote": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+            "source_ref": "seg-049"
+          }
+        ],
+        "actor_scope_id": "AS-24",
+        "predicate": {
+          "text": "务求工作实效",
+          "concept_id": null
+        },
+        "object": {
+          "text": "“安全生产月”活动",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-25",
+        "matter_ref": "M-25",
+        "evidence_refs": [
+          {
+            "locator": "正文:3938-3987",
+            "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actor_scope_id": "AS-25",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "本单位联络员信息",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-26",
+        "matter_ref": "M-26",
+        "evidence_refs": [
+          {
+            "locator": "正文:3938-3987",
+            "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actor_scope_id": "AS-25",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "典型做法和经验材料",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全省"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:209-314",
+            "quote": "现将《2026年广东省“安全生产月”活动方案》印发给你们，请结合《国务院安委会办公室 应急管理部关于开展2026年全国 “安全生产月” 活动的通知》（安委办〔2026〕2号）精神和本单位实际，认真抓好贯彻落实。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:132-207",
+                "quote": "各地级以上市、横琴粤澳深度合作区安全生产委员会，省安委会各成员单位，中央驻粤有关单位和省属企业，各地级以上市应急管理局，横琴粤澳深度合作区商事服务局：",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:720-898",
+            "quote": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+            "source_ref": "seg-022"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:720-898",
+                "quote": "1.各地、各有关部门和单位要通过集中宣讲、辅导培训等多种形式，深入系统学习习近平总书记关于安全生产的重要论述和重要指示批示精神，结合深刻汲取近期省外有关重特大事故教训，全面领会其重大意义、丰富内涵、科学体系和实践要求，努力将学习成果转化为更好统筹发展和安全的创新思路、务实举措，切实把安全生产这根弦绷得更紧，把排查整治风险隐患抓得更实、把安全红线守得更稳。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:900-1046",
+            "quote": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+            "source_ref": "seg-023"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:900-1046",
+                "quote": "2.各地、各有关部门和单位要贯彻落实广东“十五五”《规划纲要》部署，加快推动安全生产治理模式向事前预防转型，认真落实《广东省安全生产治本攻坚三年行动2026年重点任务》，持续深入推进全省治本攻坚“九大行动”，全面完成治本攻坚各项工作任务，不断提升本质安全水平，努力以高水平安全保障高质量发展。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1048-1181",
+            "quote": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+            "source_ref": "seg-024"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1048-1181",
+                "quote": "3.各地、各有关部门和单位要组织观看“安全生产月”主题宣传片、安全生产治本攻坚三年行动专题片、安全生产风险隐患曝光片、典型事故警示教育片，从正反两个方面深刻认识安全生产容不得半点马虎、一丝侥幸，更加激发落实安全生产责任、排查整治风险隐患、防范遏制各类事故的内生动力。",
+                "source_ref": "seg-024"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1183-1303",
+            "quote": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+            "source_ref": "seg-025"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各类生产经营单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1183-1303",
+                "quote": "4.各类生产经营单位要通过“安全生产大家谈”“以案普法”、班前会等形式，持续深入学习习近平总书记关于安全生产重要论述，强化全员安全红线意识，推动安全责任落实到具体场景、具体岗位、具体人员，更加自觉履行安全生产主体责任，不断提升安全发展水平。",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1322-1460",
+            "quote": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1322-1460",
+                "quote": "5.畅通安全生产风险隐患举报渠道，鼓励从业人员主动排查报告身边隐患，推动生产经营单位持续完善内部隐患报告奖励机制；大力推广使用应急管理部“安全生产举报”“我要拍隐患”等小程序和12350安全生产举报热线，广泛发动群众举报风险隐患和违法违规行为，推动实现小隐患小奖、大隐患大奖。",
+                "source_ref": "seg-027"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:1462-1575",
+            "quote": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+            "source_ref": "seg-028"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1462-1575",
+                "quote": "6.学好用好重大事故隐患判定标准，结合“万名专家下基层、服务帮扶促安全”行动，用好“广东省安全生产在线问诊平台”，统筹采取专家解读、骨干宣讲、科普讲解等形式，加强重大事故隐患判定标准的宣贯解读，提升基层一线隐患辨识和处置能力。",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1577-1691",
+            "quote": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1577-1691",
+                "quote": "7.突出矿山、危险化学品、建筑施工、交通运输、工贸、烟花爆竹、燃气、消防等重点行业领域，聚焦“九小场所”、多业态混合生产经营场所、人员密集场所，扎实开展“一件事”全链条整治和指导帮扶，着力从根本上消除事故隐患、从根本上解决问题。",
+                "source_ref": "seg-029"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:1693-1833",
+            "quote": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1693-1833",
+                "quote": "8.用好“明查暗访+媒体曝光”工作机制，开设“风险隐患曝光台”专栏，在广东“民声热线”栏目开通排查整治风险隐患专属渠道，用好安责险“五方”联动安全治理模式，开展“安责险+隐患排查”行动，聚焦重点行业领域集中曝光整治一批典型问题和突出隐患，广泛发动社会公众参与，提升全社会安全意识。",
+                "source_ref": "seg-030"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1854-1997",
+            "quote": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+            "source_ref": "seg-032"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1854-1997",
+                "quote": "9.持续推进安全宣传进企业，聚焦生产经营单位法定代表人和实际控制人安全生产第一责任人责任落实，督促企业主要负责人带头讲安全专题课、带头学判定标准、带头查风险隐患、带头练应急处置，广泛组织以隐患识别、应急处置、逃生避险为重点的数字推演、实战模拟和综合演练，进一步提升企业安全风险防范能力。",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:1999-2172",
+            "quote": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+            "source_ref": "seg-033"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1999-2172",
+                "quote": "10.持续推进安全宣传进农村，聚焦“一老一小”等重点人群和灾害高风险时段安全提示服务，依托乡村广播、宣传栏等阵地，深入镇村集市、文化广场等人员密集场所，普及有限空间、烟花爆竹、农机安全、用电用气、防溺水、地质灾害防御等安全知识。结合广东特点制作方言版安全提示音频，依托“村村通”应急广播精准推送、循环播报，切实提升农村群众防灾避险和自救互救能力。",
+                "source_ref": "seg-033"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:2174-2328",
+            "quote": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+            "source_ref": "seg-034"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2174-2328",
+                "quote": "11.持续推进安全宣传进社区，聚焦社区安全治理与居民应急能力提升，推动建设社区安全宣教体验角，发挥网格员、物业管理人员、志愿者作用，培育社区安全骨干队伍，统筹用好最小应急单元、第一响应人等基层应急力量，常态化开展楼道清障、电动车规范充电等安全微治理行动，组织邻里互助式应急培训，鼓励公众主动查找身边风险隐患。",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:2330-2470",
+            "quote": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+            "source_ref": "seg-035"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2330-2470",
+                "quote": "12.持续推进安全宣传进学校，聚焦学生在校安全防范及居家避险教育，开展“小手拉大手”活动，将防溺水、防风防雷、交通安全、水电气安全、消防安全等内容融入中小学安全教育课程和日常教学，组织开展安全第一课、应急避险训练营、校园应急演练、学校安全知识竞赛等活动，全面提升师生应急避险能力。",
+                "source_ref": "seg-035"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:2472-2590",
+            "quote": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+            "source_ref": "seg-036"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2472-2590",
+                "quote": "13.持续开展安全宣传进家庭，聚焦家庭隐患自查、避险和自救互救知识普及，结合“敲门行动”发放家庭应急手册，指导家庭开展风险隐患排查，倡导储备家庭应急物资，广泛普及高层建筑火灾逃生、电动车规范充电、储能设备安全、燃气安全、用电安全等知识。",
+                "source_ref": "seg-036"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-15",
+        "evidence_refs": [
+          {
+            "locator": "正文:2614-2704",
+            "quote": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+            "source_ref": "seg-038"
+          }
+        ],
+        "actors": [
+          {
+            "text": "省安委会有关成员单位、各地级以上市",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2614-2704",
+                "quote": "14.参加全国“安全生产月”活动启动仪式，5月底，省安委会有关成员单位、各地级以上市视频参加由国务院安委办、应急管理部统一组织的启动仪式，会后召开全省“安全生产月”活动工作部署会。",
+                "source_ref": "seg-038"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-16",
+        "evidence_refs": [
+          {
+            "locator": "正文:2706-2836",
+            "quote": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+            "source_ref": "seg-039"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2706-2836",
+                "quote": "15.组织开展“安全宣传咨询日”活动，6月16日在广州市组织开展广东省2026年“安全宣传咨询日”活动，本着务实简约的原则策划组织开展形式多样、内容丰富的安全宣传咨询活动，普及安全生产、工伤预防、职业安全、应急避险和自救互救知识，提供举报投诉、政策咨询等服务。",
+                "source_ref": "seg-039"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-17",
+        "evidence_refs": [
+          {
+            "locator": "正文:2838-2955",
+            "quote": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+            "source_ref": "seg-040"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2838-2955",
+                "quote": "16.组织参与2026年全国“安全生产月”网络知识答题公益活动和全国“排查整治风险隐患训练营”线上活动，坚持自愿参与，不搞积分排名，不向下摊派任务，鼓励社会公众参与闯关答题，积累安全知识、获取学习认证，提升风险隐患识别与应急处置能力。",
+                "source_ref": "seg-040"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-18",
+        "evidence_refs": [
+          {
+            "locator": "正文:2957-3088",
+            "quote": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+            "source_ref": "seg-041"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2957-3088",
+                "quote": "17.发挥典型引领作用，鼓励“时代楷模”“最美应急管理工作者”、全国“安康杯”和“青年安全生产示范岗”优胜单位代表、“安全文化示范企业”负责人等先进典型和行业领域先进模范，开展指导服务、宣讲互动、事迹展播等形式多样的活动，积极营造全社会关注、全民参与的良好氛围。",
+                "source_ref": "seg-041"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-19",
+        "evidence_refs": [
+          {
+            "locator": "正文:3107-3241",
+            "quote": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+            "source_ref": "seg-043"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3107-3241",
+                "quote": "18.组织开展安全科普竞赛和展播活动，认真筹备开展广东省安全知识竞赛暨粤港澳安全知识竞赛广东选拔赛，统筹开展广东应急科普讲解大赛、安康杯竞赛、工伤预防知识竞赛、优秀宣传作品征集展播等宣传竞赛活动，全民动员、广泛发动，充分调动社会公众学习安全知识、提升安全意识的积极性。",
+                "source_ref": "seg-043"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-20",
+        "evidence_refs": [
+          {
+            "locator": "正文:3243-3368",
+            "quote": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+            "source_ref": "seg-044"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3243-3368",
+                "quote": "19.统筹开展“全民安全公开课”等活动，邀请应急科普讲解员、社会救援力量、志愿者等，开展全民安全公开课、应急科普讲解、应急避险训练营、工伤预防说等活动，有针对性地讲解风险隐患的成因，在实践中掌握辨识方法和处置措施，通过群众喜闻乐见的方式传播安全知识。",
+                "source_ref": "seg-044"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-21",
+        "evidence_refs": [
+          {
+            "locator": "正文:3370-3594",
+            "quote": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3370-3594",
+                "quote": "20.协调开展安全文化宣传活动，推动与兄弟省市、港澳地区的应急装备产业发展和安全文化合作交流；依托城市商圈、地标建筑等宣传大屏，电影院、公园、商场、公交车站、候车室、航站楼等公共场所电子屏，地铁、公交、飞机、高铁等移动终端，播放“安全生产月”活动宣传片、公益广告、海报等；用好安全文化主题公园、应急安全体验馆等实体阵地，定期组织开放日活动；协调电子政务、社交娱乐等热门APP发起话题讨论，推送安全知识，推动形成“人人讲安全、个个会应急”的生动局面。",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-22",
+        "evidence_refs": [
+          {
+            "locator": "正文:3604-3745",
+            "quote": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3604-3745",
+                "quote": "（一）强化组织领导。各地、各有关部门和单位要高度重视，统筹推进，将开展“安全生产月”活动与正在开展的树立和践行正确政绩观学习教育紧密结合，坚持把防范化解重大安全风险、提升全民安全素养作为检验政绩观的重要标尺，切实提高活动的实效性，推动安全宣传下沉基层、直达末梢，取得实实在在的效果。",
+                "source_ref": "seg-047"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-23",
+        "evidence_refs": [
+          {
+            "locator": "正文:3747-3846",
+            "quote": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+            "source_ref": "seg-048"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3747-3846",
+                "quote": "（二）有序安全实施。各地、各有关部门和单位要牢固树立“安全第一、预防为主”的理念，因地制宜开展好各项工作。对照国家及省的要求和标准，安全、有序地筹划组织各项活动，确保“安全生产月”各项活动安全有序。",
+                "source_ref": "seg-048"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-24",
+        "evidence_refs": [
+          {
+            "locator": "正文:3848-3936",
+            "quote": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+            "source_ref": "seg-049"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关部门和单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3848-3936",
+                "quote": "（三）务求工作实效。各地、各有关部门和单位要严格落实为基层减负要求，坚持节俭规范办活动，坚决防止形式主义。鼓励创新活动载体、丰富宣传形式，不断提升活动的针对性、实效性和覆盖面。",
+                "source_ref": "seg-049"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-25",
+        "evidence_refs": [
+          {
+            "locator": "正文:3938-3987",
+            "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3938-3987",
+                "quote": "请各单位于6月1日前通过粤政易报送本单位联络员信息，典型做法和经验材料请于7月3日前报送省安委办。",
+                "source_ref": "seg-050"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:c1709879ff4152d5:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:86116bb602cc5758:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:9301e57292d3f4a1:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a7cade98c6c65a92:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:975646ffba762100:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:f9da7f51e137ea16:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:0e399a9536614612:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:ece5092f15640d5a:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:6d8649ec02474b2a:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b257fb35cbc36bd6:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:d136142bd4ef6d54:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b79744ea2f01807e:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "source_matter_ref": "M-13",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:24c5d7aa974eeae9:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-14",
+        "actor_scope_ids": [
+          "AS-14"
+        ],
+        "source_matter_ref": "M-14",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:54df27f65cd212a5:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-15",
+        "actor_scope_ids": [
+          "AS-15"
+        ],
+        "source_matter_ref": "M-15",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:227d4dc2b5c55988:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-016",
+        "work_item_id": "wi-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-16",
+        "actor_scope_ids": [
+          "AS-16"
+        ],
+        "source_matter_ref": "M-16",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:3aecf386622f950a:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-017",
+        "work_item_id": "wi-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "source_matter_ref": "M-17",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:ffc08ed29e87b78d:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-018",
+        "work_item_id": "wi-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-18",
+        "actor_scope_ids": [
+          "AS-18"
+        ],
+        "source_matter_ref": "M-18",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:f6fe1f64d700ab6b:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-019",
+        "work_item_id": "wi-019",
+        "action_claim_ids": [
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-19",
+        "actor_scope_ids": [
+          "AS-19"
+        ],
+        "source_matter_ref": "M-19",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:46fbeccf23bdbb21:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-020",
+        "work_item_id": "wi-020",
+        "action_claim_ids": [
+          "AC-20"
+        ],
+        "actor_scope_id": "AS-20",
+        "actor_scope_ids": [
+          "AS-20"
+        ],
+        "source_matter_ref": "M-20",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:d928f8115b974509:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-021",
+        "work_item_id": "wi-021",
+        "action_claim_ids": [
+          "AC-21"
+        ],
+        "actor_scope_id": "AS-21",
+        "actor_scope_ids": [
+          "AS-21"
+        ],
+        "source_matter_ref": "M-21",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:e54e5b2ca047368e:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-022",
+        "work_item_id": "wi-022",
+        "action_claim_ids": [
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-22",
+        "actor_scope_ids": [
+          "AS-22"
+        ],
+        "source_matter_ref": "M-22",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:78a29af9b4d855c4:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-023",
+        "work_item_id": "wi-023",
+        "action_claim_ids": [
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-23",
+        "actor_scope_ids": [
+          "AS-23"
+        ],
+        "source_matter_ref": "M-23",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:3b55fab54ef60194:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-024",
+        "work_item_id": "wi-024",
+        "action_claim_ids": [
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-24",
+        "actor_scope_ids": [
+          "AS-24"
+        ],
+        "source_matter_ref": "M-24",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a7d451433aa67c71:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-025",
+        "work_item_id": "wi-025",
+        "action_claim_ids": [
+          "AC-25"
+        ],
+        "actor_scope_id": "AS-25",
+        "actor_scope_ids": [
+          "AS-25"
+        ],
+        "source_matter_ref": "M-25",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a3802d5a0956f997:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-026",
+        "work_item_id": "wi-026",
+        "action_claim_ids": [
+          "AC-26"
+        ],
+        "actor_scope_id": "AS-25",
+        "actor_scope_ids": [
+          "AS-25"
+        ],
+        "source_matter_ref": "M-26",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a3802d5a0956f997:0"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 26,
+        "actor_scope_count": 25,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 26,
+        "work_item_count": 26,
+        "responsibility_matter_count": 26,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "报送"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "（五）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "一、",
+          "二、",
+          "三、",
+          "四、",
+          "五、",
+          "1.",
+          "2.",
+          "3.",
+          "4.",
+          "5.",
+          "6.",
+          "7.",
+          "8.",
+          "9.",
+          "10.",
+          "11.",
+          "12.",
+          "13.",
+          "14.",
+          "15.",
+          "16.",
+          "17.",
+          "18.",
+          "19.",
+          "20."
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

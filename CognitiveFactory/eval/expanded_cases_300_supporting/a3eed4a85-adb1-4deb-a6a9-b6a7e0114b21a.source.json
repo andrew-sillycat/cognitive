@@ -1,0 +1,345 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a",
+  "source_fingerprint": "79260cc8043bc237650bc0993c093c4ea2555f6490492640c98a8aacd9d345d9",
+  "package_fingerprint": "42a3bb0d2cfe34c83789183da1b97c8380eafa1b261f73d7fbe7f621d585a0ab",
+  "document": {
+    "title": "广东省减灾委员会关于印发2026年工作要点的通知",
+    "sender": "广东省减灾委员会",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "878732b8410278422a1847d9958826fd8c63c926ee2fb433ae3dabc68eeef4b9",
+      "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.docx.md",
+      "name": "粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 17214,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "5ce2d4b80c688c27c2bf4f1009cf1dc30ff948a3ab6a5c9b50f7d9b00e889988",
+      "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2442,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3e6c0cce75cee10fbf9583a78648bbfa2d4c478a2658467feb2394e1995133b3",
+      "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.pdf.md",
+      "name": "粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 17745,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.docx.md\n\n粤减灾〔2026〕4号\n\n广东省减灾委员会关于印发\n\n2026年工作要点的通知\n\n省减灾委员会成员单位：\n\n《广东省减灾委员会2026年工作要点》已经省领导同志同意，现印发给你们。各部门要结合本地实际，细化任务分工，加强协作，抓好贯彻落实。有关工作情况请于2026年12月底前报送省减灾办（省应急管理厅）。省减灾办将形成省减灾委年度工作情况报省政府及国家防灾减灾救灾委员会办公室。\n\n广东省减灾委员会\n\n2026年5月9日\n\n广东省减灾委员会2026年工作要点\n\n2026年做好全省防灾减灾救灾工作的总体思路是：坚持以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党的二十大和二十届历次全会精神，认真学习贯彻习近平总书记在中共中央政治局第二十五次集体学习时的重要讲话精神，深入贯彻习近平总书记对广东系列重要讲话、重要指示精神，全面落实省委“1310”具体部署，以高水平安全保障高质量发展为主题，以推进治理模式向事前预防转型为主线，以强化风险管控、夯实基层防灾减灾基础、提升新质战斗力为主攻方向，以保护人民群众生命财产安全和维护社会稳定为根本目的，最大限度降低自然灾害损失。坚持依法减灾，严格落实《突发事件应对法》《广东省突发事件应对条例》等法律法规，运用法治思维和法治方式防范化解重大自然灾害风险，努力为“十五五”开好局起好步夯实安全基础，为广东高质量发展营造更加安全稳定的社会环境。\n\n一、健全完善防灾减灾救灾统筹协调机制和责任体系\n\n1.完善法律法规和预案体系。研究起草《广东省自然灾害防治条例》，稳步推进《广东省森林防火条例》修订工作。推动修订《广东省突发事件总体应急预案》和《广东省突发事件应急预案管理办法》，启动新一轮省级专项、部门预案修订，指导各地市修订市总体应急预案。推进省防灾减灾救灾标准化技术委员会设立工作，完善省应急管理标准化技术委员会运行管理机制。（省应急管理厅牵头负责，省减灾委各成员单位按职责分工负责）\n\n2.推进责任体系和监督机制建设。发挥好省减灾委员会统筹协调作用，健全省减灾委工作机制，指导地方防灾减灾救灾议事协调机构和专项指挥部建设，针对薄弱环节组织实施专项任务，增强工作权威性。严格规范开展自然灾害调查评估工作，对造成重大社会影响的自然灾害提级调查、挂牌督办。通过灾害调查、问题整改、追责问责形成闭环，推动行业主管部门举一反三抓好整改。完善防灾减灾救灾综合督查检查工作制度。（省应急管理厅牵头负责）\n\n3.健全应急指挥和协同联动工作机制。构建完善部门协同、上下联动的指挥体系，加强资源信息共享、预警响应联动、应急指挥协同。坚持“人在岗、事精准、时高效”真值班制度，完善突发事件信息接报与共享机制。优化提升“应急一键通”“一网统管”运营服务水平，强化应急指挥信息化辅助支撑能力。修订完善抢险救援类非战争军事行动方案及后勤保障方案，细化军地协同措施、完善军地应急联动机制。（省减灾委各成员单位按职责分工负责）\n\n二、提高自然灾害防治能力\n\n4.推动建立自然灾害综合风险空间管控机制。按照国家出台的国土空间综合防灾专项规划编制指导文件，推动有需要的市县制定市、县国土空间防灾实施方案。加强自然灾害综合风险空间管控，将安全韧性要求贯穿国土空间规划及各类建设规划之中，强化安全避让要求，指导医院、学校、养老院等场所科学选址，严禁在重点防控区内新建、扩建居民区、大型公共设施、文旅项目等人员聚集场所。严管高速公路和普通国省道的自然灾害风险路段及桥梁隧道，强化暴雨、台风、大雾、冰冻等恶劣天气的交通管制、分流疏导、路况预警工作。严管大型活动与人员密集场所群众性活动安全管理工作，强化景区、商圈、车站、码头、地铁等巡防。（省发展改革委、公安厅、自然资源厅、住房城乡建设厅、交通运输厅、水利厅、文化和旅游厅、卫生健康委、应急管理厅、林业局、地震局等按职责分工负责）\n\n5.深化涉灾风险隐患排查整治。要针对水利工程（包括河道堤防、蓄滞洪区、重点山塘等）、地质灾害隐患点、山洪灾害危险区、城乡低洼易涝区、涉山涉水旅游景区、船舶、海洋牧场（渔排养殖场）、避风渔港（避风塘）、海上平台、避风锚地、锚位、核电站、尾矿库、堆渣场、危化品生产存储点、应急避难场所等重点部位和学校、医院、养老院、福利院等人员密集场所存在的风险隐患，明确责任人和整改管控措施，落实闭环管理。常态化推进森林火灾重大隐患动态清零和查处违规用火、“林电共安”等专项行动，突出重要目标，建立隐患管理数据库，实行销号管理。健全完善共建共管共保铁路沿线森林防灭火机制，开展塔（基）站隐患排查清理整治活动。聚焦汛期、暑期等关键时段，对洪灾风险区、地质灾害易发区、涉水项目及景区未开发区域开展细致摸排。（省减灾委各成员单位按职责分工负责）\n\n6.推进自然灾害防治工程建设。持续推进自然灾害风险普查数据共享、更新和成果应用。建设完善自然灾害“空天地海”一体化监测网络。持续推进森林防灭火能力建设、防汛抗旱水利工程建设、地质灾害综合治理和避险搬迁、防震减灾、海岸带保护修复和海堤、避风锚地建设、城市内涝治理等工程。推进市县应急避难场所建设方案编制和存量应急避难场所的调查评估，推动各地开展应急避难场所标准化建设与改造。实施城乡韧性改造工程，开展基础设施安全监测与隐患排查治理，推进公共建筑与基础设施防灾韧性改造。支持地市开展“平急两用”公共基础设施规划建设与改造。统筹推进排水防涝工程体系建设，动态消除存量易涝点。组织对全省城镇预制板房屋进行摸查，摸清全省城镇预制板房屋基本情况，实施治理改造行动。加快推进清远市黄茅峡水库、环北部湾广东水资源配置工程一期、二期建设，推动韩江榕江练江水系连通后续优化工程全线贯通。优先在珠三角、7度及以上高烈度设防区等开展活动断层精细探测与地震危险性评价。（省发展改革委、自然资源厅、住房城乡建设厅、省水利厅、应急管理厅、气象局、林业局、地震局等单位按职责分工负责）\n\n三、提升自然灾害应对能力\n\n7.持续推进三防工作能力建设。修订完善并印发《广东省三防工作手册（2026年版）》。以规划引领基层建设，推进重点地区流域防洪工程、城市排涝、气象监测、预警发布、应急救援等设施建设。深化极端天气条件下“镇自为战、村自为战”三防工作机制，支持基层提升灾害防范应对能力。（省发展改革委、住房城乡建设厅、水利厅、应急管理厅、广电局、气象局等按职责分工负责）\n\n8.提升森林防灭火新质能力。持续优化数字化智能化防灭火指挥调度平台，完善全省森林火灾监测预警体系，推动视频监控、无人机机降点等“多感合一”复合前端项目立项。推进《广东省森林防灭火应急能力重点建设三年行动方案（2025—2027年）》建设任务实施，进一步完善林火阻隔系统网格化布局，优化防火道路，提升路网密度和连通性。构建高效实用“以水灭火”体系，因地制宜建设消防水池（箱）、拦水坝、山体消防管道，推动高速公路沿线消防水源“一水多用”，探索利用无人机和AG600大型飞机“地空配合”灭火实战，提升“以水灭火”能力。（交通运输厅、应急管理厅、林业局、省交通集团等按职责分工负责）\n\n9.筑牢城乡防灾减灾韧性。坚持不懈推动全省地震易发区房屋加固工作，建立加固工程部门协调工作机制。对量大面广的城市自建房地震安全进行智能化监测。对重大基础设施开展全生命周期地震安全监测和健康诊断。建立城市重大工程结构地震灾害风险感知和评估工作机制，进一步提升重大工程抵御地震及其他振动破坏能力，推动韧性城市建设，守牢安全底线。（省地震局、发展改革委、住房城乡建设厅、交通运输厅、水利厅、能源局等按职责分工负责）\n\n10.完善灾害监测预警响应机制。提升极端暴雨等灾害监测预警能力，推动开展4000个村庄自动雨量站建设，更新补充山洪易发区雨量自动监测站点，构建多源监测预警网络。大力发展气象灾害风险预报预警业务，推广使用决策气象服务“风铃”APP，提升灾害预警水平。推进地震预警信息发布“最后一公里”建设，深化在重大基础设施和人员密集场所的应用。持续推进全省应急广播体系建设、管理和应用，确保精准高效播发和安全可靠运行。规范台风、暴雨、洪水、山洪、地质灾害、风暴潮等临灾预警“叫应”工作机制，提升高等级灾害预警期间基层应急处置效率。（省应急管理厅、自然资源厅、水利厅、广播电视局、地震局、气象局等按职责分工负责）\n\n11.加强应急指挥通信保障能力建设。持续推动多灾易灾边远村配备保底通信装备，建立健全专人管理和定期测试制度。建强370MHz无线通信网、卫星电话、无人机等三重保障，加强应急指挥通信队伍建设，健全优化应急指挥通信机制和实战方案，确保在未来更大的不确定性风险中发挥应急指挥通信保障最佳效能。（省应急管理厅、工业和信息化厅、通信管理局等按职责分工负责）\n\n四、加强救援救灾能力建设\n\n12.强化应急救援力量建设。对标“全灾种、大应急”任务需求，进一步优化应急救援队伍布局，提升应对复杂灾害的专业攻坚能力。持续推进省级应急救援抢险队伍建设，加强对57支省级队伍和25家省级协作单位的能力建设支持和动态管理。聚焦危险化学品、森林灭火、地震地灾、三防抢险等重点行业领域，依托大型企业和相关单位建强专业应急救援队，支持符合条件的专业救援队伍申报国家级专业应急救援队伍。持续推动航空应急救援体系建设，进一步完善省应急航空救援指挥调度中心，完善直升机起降网络，积极推动驻防基地升级改造。进一步完善军地应急联动机制，推动驻粤部队积极参与属地抢险救援。完成粤北区域应急救援中心建设。（省应急管理厅牵头，省消防救援总队、省军区战备建设局、省委军民融合办、省武警总队等单位按职责分工负责）\n\n13.强化应急救援协调保障。统筹整合全省各级应急支援力量，建设应急支援力量“一张图”，全面强化灾害事故救援信息化决策支撑。加强基础设施安全防护及交通保畅，保障灾害预警期和应急响应期间救援车辆、物资、人员快速通行。落实灾区现场封控、警戒、交通疏导、人员疏散工作，严打趁灾盗窃、诈骗、哄抢物资、造谣滋事等违法犯罪活动，保障群众与救援人员安全，维护灾区社会治安稳定。（省应急管理厅牵头，省公安厅、交通运输厅、消防救援总队等单位按职责分工负责）\n\n14.强化应急物资保障和救灾救助。优化救灾物资品类、规模和布局，推动建立应急物资政社协同保障机制，加大多元储备体系建设力度。建立应急物资全省“一张图”，持续推进应急物资“一镇一库”建设，指导“三断”（断路、断电、断网）风险较高镇街建立物资储备库。加快推进因灾倒损民房恢复重建，确保安置“全倒户”的新居在春节前具备搬迁条件。做好冬春救助工作，及时发放困难补助和救灾物资。加强灾后房屋建筑安全应急评估队伍建设，组建涵盖岩土、结构、建筑工程等领域的省级应急评估专家库。制定印发《广东省台风强降雨巨灾指数保险标准化方案》。（省应急管理厅牵头，省发展改革委、财政厅、住房城乡建设厅、气象局、粮食和储备局、地方金融管理局、广东金融监管局等单位按职责分工负责）\n\n五、提高防灾减灾救灾科技支撑水平\n\n15.加强科研力量建设。支持高等学校、职业学校新增防灾减灾救灾相关专业，强化课程体系建设和人才供给。深化自然灾害综合风险监测预警融合平台建设应用，提升风险智能感知、监测和预警等能力。加快推动防灾减灾救灾领域重点实验室和科技协同创新中心等平台建设。（省发展改革委、教育厅、科技厅、应急管理厅等按职责分工负责）\n\n16.加快关键技术装备研发和实战应用。实施“智慧应急”战略，加强“久安”大模型创新应用和本地化部署，加快“粤应急”大模型建设。推动人工智能、大数据、物联网等技术创新攻关，打造一批“人工智能+应急管理”应用场景创新试点，孵化一批安全应急高科技创新产品。推动安全应急产业发展，加大先进适用装备推广应用力度，并积极争取纳入国家有关部委发布的《先进安全应急装备推广目录》《防灾减灾救灾应急工业产品目录》。（省应急管理厅、科技厅、工业和信息化厅、自然资源厅、水利厅、气象局、地震局、消防救援总队等按职责分工负责）\n\n六、深化防灾减灾救灾社会共治\n\n17.加强基层防灾减灾救灾能力建设。持续提升基层应急处置能力，完善行政村（社区）“一页纸”应急预案，扎实做好灾害救助、应急物资保障等工作。组织相关县（市、区）推进全国综合减灾示范县创建及县域综合减灾能力建设。深入开展防灾减灾宣传教育“五进”活动，积极挖掘、宣传基层有效做法及成功避险避灾案例，提升公众防灾意识和避险自救能力。（省应急管理厅牵头负责，省减灾委各成员单位按职责分工负责）\n\n18.健全社会力量参与机制。常态化开展社会应急力量分级分类测评工作，推动落实保险保障政策，支持、引导、培育社会应急力量健康发展，逐步拓展测评覆盖范围和等级序列，支持符合条件的社会应急力量申报一级分类分级测评工作。加强红十字赈济救援、水域救援、建筑物倒塌、山地搜救等社会应急力量与国家综合性消防救援队伍及各类专业救援队伍的联训联演，推进训练基地共享机制。（省应急管理厅、省民政厅、省红十字会、省消防救援总队等单位按职责分工负责）\n\n19.健全科普宣传教育长效机制。推动将自然灾害防治工作纳入领导干部培训课程，针对性强化新任职领导干部能力培训。创新开展全国防灾减灾日、国际减灾日等活动，普及隐患识别、灾害预警、应急避险等知识，推动“人人讲安全、个个会应急”。支持各地将应急科普教育融入基础教育课堂活动、课外实践等环节，发挥学校安全教育外溢带动作用。（省减灾委各成员单位按职责分工负责）\n\n20.扎实开展国际防灾减灾合作和跨区域应急管理合作。持续深化与太平洋岛国防灾减灾合作，推动共建太平洋岛国自然灾害监测设施，组织办好太平洋岛国防灾减灾能力建设研修班，推动中国-太平洋岛国防灾减灾学术交流。健全粤港澳应急管理合作联席会议和定期联络机制，推进粤港澳应急管理务实合作。制定实施《粤港澳大湾区应急救援行动方案》，推进粤港澳在共训共练、突发事件信息共享等方面开展务实合作。深化省际、城际应急协同机制，加强跨省跨区域应急救援合作和重大风险联防联控。（省委外办、省委港澳办、省应急管理厅、省消防救援总队牵头负责）\n\n公开方式：不公开\n\n抄报：省减灾委员会主任、副主任。\n\n抄送：各地级以上市减灾委员会，横琴粤澳深度合作区防汛防旱防风\n\n指挥部。\n\n广东省减灾委员会办公室                  2026年5月9日印发",
+    "primary_text_sha256": "76132c8b5cc5e5d937aa81533c14a8e5c8a2b26e789b4823393a89eb067dcd22",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "5ce2d4b80c688c27c2bf4f1009cf1dc30ff948a3ab6a5c9b50f7d9b00e889988",
+        "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:220-251",
+            "source_quote": "转请市减灾办（市应急管理局）会同市减灾委各成员单位、各区政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:441-458",
+            "source_quote": "20项工作任务，并明确了责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:459-490",
+            "source_quote": "拟办意见：建议市减灾办（市应急管理局）牵头，会同市减灾委各成",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3e6c0cce75cee10fbf9583a78648bbfa2d4c478a2658467feb2394e1995133b3",
+        "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:871-899",
+            "source_quote": "应急管理厅牵头负责，省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1044-1073",
+            "source_quote": "问题整改、追责问责形成闭环，推动行业主管部门举一反三抓好",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1701-1722",
+            "source_quote": "管理厅、林业局、地震局等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1898-1923",
+            "source_quote": "风险隐患，明确责任人和整改管控措施，落实闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2098-2117",
+            "source_quote": "（省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2583-2612",
+            "source_quote": "应急管理厅、气象局、林业局、地震局等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3074-3098",
+            "source_quote": "飞机“地空配合”灭火实战，提升“以水灭火”能力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3106-3131",
+            "source_quote": "应急管理厅、林业局、省交通集团等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3658-3675",
+            "source_quote": "地震局、气象局等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4198-4218",
+            "source_quote": "（省应急管理厅牵头，省消防救援总队、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4440-4458",
+            "source_quote": "（省应急管理厅牵头，省公安厅、交通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4458-4480",
+            "source_quote": "运输厅、消防救援总队等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4766-4792",
+            "source_quote": "（省应急管理厅牵头，省发展改革委、财政厅、住房城乡",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4821-4835",
+            "source_quote": "管局等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4998-5013",
+            "source_quote": "应急管理厅等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5276-5300",
+            "source_quote": "气象局、地震局、消防救援总队等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5492-5515",
+            "source_quote": "牵头负责，省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5718-5737",
+            "source_quote": "省消防救援总队等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 21,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "5ce2d4b80c688c27c2bf4f1009cf1dc30ff948a3ab6a5c9b50f7d9b00e889988",
+        "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:220-251",
+            "source_quote": "转请市减灾办（市应急管理局）会同市减灾委各成员单位、各区政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:441-458",
+            "source_quote": "20项工作任务，并明确了责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:459-490",
+            "source_quote": "拟办意见：建议市减灾办（市应急管理局）牵头，会同市减灾委各成",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3e6c0cce75cee10fbf9583a78648bbfa2d4c478a2658467feb2394e1995133b3",
+        "path": "验证数据集-300-md/a3eed4a85-adb1-4deb-a6a9-b6a7e0114b21a_广东省减灾委员会关于印发2026年工作要点的通知/粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:871-899",
+            "source_quote": "应急管理厅牵头负责，省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1044-1073",
+            "source_quote": "问题整改、追责问责形成闭环，推动行业主管部门举一反三抓好",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1701-1722",
+            "source_quote": "管理厅、林业局、地震局等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1898-1923",
+            "source_quote": "风险隐患，明确责任人和整改管控措施，落实闭环管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2098-2117",
+            "source_quote": "（省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2583-2612",
+            "source_quote": "应急管理厅、气象局、林业局、地震局等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3074-3098",
+            "source_quote": "飞机“地空配合”灭火实战，提升“以水灭火”能力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3106-3131",
+            "source_quote": "应急管理厅、林业局、省交通集团等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3658-3675",
+            "source_quote": "地震局、气象局等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4198-4218",
+            "source_quote": "（省应急管理厅牵头，省消防救援总队、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4440-4458",
+            "source_quote": "（省应急管理厅牵头，省公安厅、交通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4458-4480",
+            "source_quote": "运输厅、消防救援总队等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4766-4792",
+            "source_quote": "（省应急管理厅牵头，省发展改革委、财政厅、住房城乡",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4821-4835",
+            "source_quote": "管局等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4998-5013",
+            "source_quote": "应急管理厅等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5276-5300",
+            "source_quote": "气象局、地震局、消防救援总队等按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5492-5515",
+            "source_quote": "牵头负责，省减灾委各成员单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5718-5737",
+            "source_quote": "省消防救援总队等单位按职责分工负责）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "粤减灾〔2026〕4号广东省减灾委员会关于印发2026年工作要点的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

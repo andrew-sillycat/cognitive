@@ -1,0 +1,30 @@
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"01","label":"来文证据装载","status":"running","details":{"files":2}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"01","label":"来文证据装载","status":"passed","details":{"files":2,"supplemental_records":0,"compiled_chars":18731}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"02","label":"初始知识切片","status":"passed","details":{"knowledge_sources":18}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"03","label":"责任事实抽取","status":"running","details":{}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"03","label":"责任事实抽取","status":"passed","details":{"extraction_ir_mode":"direct_work_item","action_claims":240,"work_items":36,"complexity_lane":"complex","responsibility_groups":36,"overflow_work_items":28}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"03b","label":"复杂事项分流与责任组聚合","status":"review","details":{"lane":"complex","groups":36,"work_items":36,"overflow_work_items":28,"preservation":"all_work_items_preserved"}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"04","label":"工作项知识编译","status":"running","details":{}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"04b","label":"当前责任资格补全","status":"running","details":{}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"04b","label":"当前责任资格补全","status":"passed","details":{"requests":36,"runnable":31,"accepted_calls":1}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"04","label":"工作项知识编译","status":"passed","details":{"work_items":36}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"05","label":"主办责任证据台账编译","status":"passed","details":{"lead_rows":158}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"06","label":"主办确认","status":"running","details":{}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"06","label":"主办确认","status":"review","details":{"leads":1}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"07","label":"协办确认","status":"blocked","details":{"co_units":0}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"08","label":"证据链校验","status":"review","details":{"violations":1,"blocking_violations":1}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"09","label":"拟办摘要生成","status":"running","details":{}}
+RUNTIME_TOPOLOGY {"case_id":"ae8345a38-36bd-422f-8a00-aef9727ae15ba","stage":"09","label":"拟办摘要生成","status":"passed","details":{"violations":0}}
+{
+  "selected_cases": 1,
+  "completed_cases": 1,
+  "execution_error_cases": 0,
+  "provisional_scored_cases": 1,
+  "lead_exact_count": 0,
+  "co_exact_count": 0,
+  "business_exact_count": 0,
+  "evaluation_gate": true
+}
+artifact=/Users/andredw/workspace/CognitiveFactory/runtime/artifacts/pca-context-engine.json
+report=eval/reports/shards/300/retry-direct-ae834.json
+release=release:artifact:pca-context-engine:2026-08-31.1:1728152f552f99e3:staging

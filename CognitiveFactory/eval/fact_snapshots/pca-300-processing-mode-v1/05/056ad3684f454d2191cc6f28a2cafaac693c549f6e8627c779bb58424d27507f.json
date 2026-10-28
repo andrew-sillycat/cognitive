@@ -1,0 +1,2091 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "dc80dc5cb417ae267347c4c321a9d556bf78af576ccf3f97518a2fe91d38ee35",
+    "extraction_context_fingerprint": "8f7ee3e71f54e2f2d5d2db001bef86bcaa9b1c6abe76fef3d8d18b2086b01150",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "056ad3684f454d2191cc6f28a2cafaac693c549f6e8627c779bb58424d27507f"
+  },
+  "packet_digest": "aa65324548bcab79485d98dd59a41e93d1d30ffcc03cc2a0e6920bed19b0b0c8",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aa7307333-5473-4b0a-b701-e73a4f48cdb1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "现提请市政府审议皇岗口岸及同乐检查站片区土地盘活利\n用收益补偿方案，并建议：",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提请审议",
+            "concept_id": "action:E14"
+          }
+        ],
+        "objects": [
+          {
+            "text": "皇岗口岸及同乐检查站片区土地盘活利用收益补偿方案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "土地盘活利用",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "提请市政府审议皇岗口岸及同乐检查站片区土地盘活利用收益补偿方案",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "立项审批"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "市规划和自然资源局",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3219-3244",
+                "quote": "现提请市政府审议皇岗口岸及同乐检查站片区土地盘活利",
+                "source_ref": "seg-126"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3219-3244",
+            "quote": "现提请市政府审议皇岗口岸及同乐检查站片区土地盘活利",
+            "source_ref": "seg-126"
+          },
+          {
+            "locator": "正文:3245-3257",
+            "quote": "用收益补偿方案，并建议：",
+            "source_ref": "seg-127"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（一）关于皇岗口岸联检场土地补偿事宜。为加快推进河套\n深港科技创新合作区协同创新区建设，根据粤办函〔2021〕221\n号文关于省交通集团分成收益补偿的有关要求，建议由福田区政\n府与省交通集团签订深威地块收回及土地分成收益补偿协议，相\n关补偿款从整备资金中列支。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "签订",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "深威地块收回及土地分成收益补偿协议",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "土地补偿",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为加快推进河套深港科技创新合作区协同创新区建设，签订深威地块收回及土地分成收益补偿协议",
+        "deliverables": [],
+        "modality": "conditional",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": "福田区政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3317-3345",
+                "quote": "号文关于省交通集团分成收益补偿的有关要求，建议由福田区政",
+                "source_ref": "seg-130"
+              }
+            ]
+          },
+          {
+            "text": "省交通集团",
+            "normalized_unit": "省交通集团",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3346-3374",
+                "quote": "府与省交通集团签订深威地块收回及土地分成收益补偿协议，相",
+                "source_ref": "seg-131"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            [
+              "补偿款从整备资金中列支",
+              "财政资金"
+            ]
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3258-3284",
+            "quote": "（一）关于皇岗口岸联检场土地补偿事宜。为加快推进河套",
+            "source_ref": "seg-128"
+          },
+          {
+            "locator": "正文:3285-3316",
+            "quote": "深港科技创新合作区协同创新区建设，根据粤办函〔2021〕221",
+            "source_ref": "seg-129"
+          },
+          {
+            "locator": "正文:3317-3345",
+            "quote": "号文关于省交通集团分成收益补偿的有关要求，建议由福田区政",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3346-3374",
+            "quote": "府与省交通集团签订深威地块收回及土地分成收益补偿协议，相",
+            "source_ref": "seg-131"
+          },
+          {
+            "locator": "正文:3375-3388",
+            "quote": "关补偿款从整备资金中列支。",
+            "source_ref": "seg-132"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（二）关于同乐检查站片区土地资源盘活事宜。因涉及同乐\n互通立交改造费用（约4亿元）是否纳入扣减成本，建议按2025\n年第45次市政府党组会议要求，由市发展改革委会同我局、市\n交通运输局、南山区政府等部门优化资金平衡方案，做好统筹协\n调，并与省交通集团沟通对接，进一步细化上述补偿方案。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "优化",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "做好统筹协调",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "沟通对接",
+            "concept_id": "action:E19"
+          },
+          {
+            "text": "细化",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资金平衡方案",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "补偿方案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "同乐检查站片区土地资源盘活",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "优化资金平衡方案，做好统筹协调，并与省交通集团沟通对接，进一步细化上述补偿方案",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": "市发展改革委",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3447-3475",
+                "quote": "年第45次市政府党组会议要求，由市发展改革委会同我局、市",
+                "source_ref": "seg-135"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": "市规划和自然资源局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3447-3475",
+                "quote": "年第45次市政府党组会议要求，由市发展改革委会同我局、市",
+                "source_ref": "seg-135"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "市交通运输局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3476-3504",
+                "quote": "交通运输局、南山区政府等部门优化资金平衡方案，做好统筹协",
+                "source_ref": "seg-136"
+              }
+            ]
+          },
+          {
+            "text": "南山区政府",
+            "normalized_unit": "南山区政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3476-3504",
+                "quote": "交通运输局、南山区政府等部门优化资金平衡方案，做好统筹协",
+                "source_ref": "seg-136"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3389-3415",
+            "quote": "（二）关于同乐检查站片区土地资源盘活事宜。因涉及同乐",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3416-3446",
+            "quote": "互通立交改造费用（约4亿元）是否纳入扣减成本，建议按2025",
+            "source_ref": "seg-134"
+          },
+          {
+            "locator": "正文:3447-3475",
+            "quote": "年第45次市政府党组会议要求，由市发展改革委会同我局、市",
+            "source_ref": "seg-135"
+          },
+          {
+            "locator": "正文:3476-3504",
+            "quote": "交通运输局、南山区政府等部门优化资金平衡方案，做好统筹协",
+            "source_ref": "seg-136"
+          },
+          {
+            "locator": "正文:3505-3531",
+            "quote": "调，并与省交通集团沟通对接，进一步细化上述补偿方案。",
+            "source_ref": "seg-137"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-58",
+        "quote": "## 文件：市规划和自然资源局关于提请审议皇岗口岸联检场及同乐检查站片区土地盘活利用收益补偿方案的请示.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:158-184",
+        "quote": "根据市政府有关会议要求，我局联合福田区政府、南山区政",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:185-213",
+        "quote": "府、市发展改革委、市财政局等部门组成谈判团队，与省交通集",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:214-241",
+        "quote": "团就皇岗口岸联检场及同乐检查站片区土地盘活利用收益补偿",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:242-271",
+        "quote": "事宜进行了多轮磋商，形成了补偿方案（见附件1、2）。现将有",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:272-280",
+        "quote": "关事宜请示如下：",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:288-315",
+        "quote": "2025年6月4日，省交通运输厅厅长林飞鸣、省交通集团",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:321-329",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:331-359",
+        "quote": "总经理刘晓华与陶永欣常务副市长主持召开专题会议，议定由省",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:360-388",
+        "quote": "交通集团和市规划和自然资源局、福田区政府牵头，组建联合工",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:389-417",
+        "quote": "作专班，按照市场化、法治化原则积极稳妥推动皇岗口岸土地历",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:418-446",
+        "quote": "史遗留问题处理；请市发展改革委抓紧制定《同乐关片区城市规",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:447-461",
+        "quote": "划及投融资方案》（附件3）。",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:462-491",
+        "quote": "2025年12月8日，覃伟中市长主持召开市政府2025年第",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:492-520",
+        "quote": "45次党组会议，会议审议暂不通过市发展改革委《关于审定同",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:521-549",
+        "quote": "乐关片区规划及建设资金平衡方案的请示》，议定由市规划和自",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:550-578",
+        "quote": "然资源局、市交通运输局、市发展改革委会同市司法局等单位，",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:579-607",
+        "quote": "采用“一揽子”方式，依法依规研究推动同乐关片区等沿线土地",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:608-636",
+        "quote": "资源盘活利用及皇岗口岸土地补偿工作，加强与省交通集团协商",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:637-665",
+        "quote": "谈判，依法维护我市合法权益。市发展改革委、市规划和自然资",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:666-694",
+        "quote": "源局会同市司法局等单位，进一步优化同乐关片区规划及建设资",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:695-716",
+        "quote": "金平衡方案，强化规划引领作用（见附件4）。",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:717-745",
+        "quote": "2026年1月14日，代金涛副市长与省交通集团就皇岗口岸",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:746-774",
+        "quote": "联检场及同乐检查站片区土地补偿进行座谈，双方同意按照《广",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:775-802",
+        "quote": "东省人民政府办公厅关于印发推进省管高速公路沿线土地资源",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:803-834",
+        "quote": "盘活利用工作方案的通知》（粤办函〔2021〕221号，以下简称",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:835-866",
+        "quote": "粤办函〔2021〕221号文，见附件5）处理同乐检查站片区土地",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:867-895",
+        "quote": "资源盘活利用分成收益补偿事宜，皇岗口岸联检场用地参照该通",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:896-924",
+        "quote": "知执行，即：遵循收益共享原则，深圳市先据实扣除土地收回、",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:930-938",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:940-968",
+        "quote": "收购、交通改造等费用，并按国家和省规定进行各项政策性计提",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:969-997",
+        "quote": "后，将皇岗口岸联检场及同乐检查站片区盘活形成的土地出让收",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:998-1028",
+        "quote": "益，按40%的比例拨付给省交通集团作为收益补偿，剩余60%归",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1029-1035",
+        "quote": "深圳市财政。",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1036-1062",
+        "quote": "根据上述会议要求，我局联合福田区政府、南山区政府、市",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1063-1091",
+        "quote": "发展改革委、市财政局等部门组成谈判团队，与省交通集团就皇",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1092-1119",
+        "quote": "岗口岸联检场及同乐检查站片区土地盘活利用收益补偿方案进",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1120-1127",
+        "quote": "行了多轮磋商。",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1128-1151",
+        "quote": "二、关于皇岗口岸联检场土地盘活利用收益补偿方案",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1152-1159",
+        "quote": "（一）基本情况",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1160-1187",
+        "quote": "皇岗口岸联检场用地共72.6公顷，包括货检区、旅检区、",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1188-1216",
+        "quote": "生活区，征地批复主体为原深圳市口岸建设指挥部，由省交通集",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1217-1244",
+        "quote": "团及其下属公司广深珠高速公路有限公司（以下简称广深珠公",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1245-1273",
+        "quote": "司）于上世纪90年代提供征地费用并建设。因河套深港科创区",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1274-1302",
+        "quote": "协同创新区建设，福田区政府拟通过土地整备方式收回省交通集",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1303-1331",
+        "quote": "团下属深圳市深威驳运有限公司（以下简称深威公司）在皇岗口",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1332-1361",
+        "quote": "岸联检场地实际占有用地（约2.7公顷，以下简称深威地块）。",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1362-1390",
+        "quote": "省交通集团提出：深圳市除核定深威公司收地补偿外，还需对广",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1391-1419",
+        "quote": "深珠公司在皇岗口岸的历史投入予以专项补偿（皇岗口岸联检场",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1420-1438",
+        "quote": "土地和深威地块历史情况详见附件6）。",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1439-1451",
+        "quote": "（二）规划情况及地价预估",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1457-1465",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1467-1494",
+        "quote": "根据[河套深港科技创新合作区深圳园区]法定图则，皇岗口",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1495-1533",
+        "quote": "岸联检场用地涉及FT04-09、FT04-10、FT03-02三个单元，主导",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1534-1566",
+        "quote": "功能分别为口岸及综合服务区（S、C、R）、科创发展区（GIC0、",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1567-1580",
+        "quote": "M0）、居住生活区（R）。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1581-1609",
+        "quote": "经测算，该用地盘活后的总地价约118.34亿元。其中，已",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1610-1640",
+        "quote": "出让地块1宗，为河套公馆地块（居住用地），地价约33.22亿",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1641-1670",
+        "quote": "元。其它待出让用地中：商业用地2块，按容积率为6.7、不得",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1671-1701",
+        "quote": "转让总部办公用地测算，预估地价共约7.8亿元；居住用地1块，",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1702-1733",
+        "quote": "按容积率3.1计算建筑量，预估地价约42.32亿元；国际协同创",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1734-1766",
+        "quote": "新区主导功能为科创发展区（GIC0、M0），建筑总容积为118万",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1767-1795",
+        "quote": "平方米，按可分割转让的通用产业用房计算，预估地价约35亿",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1799-1806",
+        "quote": "（三）补偿方案",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1807-1836",
+        "quote": "参照粤办函〔2021〕221号文，经初步测算，该用地土地出",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1837-1869",
+        "quote": "让收益为：土地出让收入（118.34亿元）-土地收回成本（40亿",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1870-1903",
+        "quote": "元，含深威地块补偿款约1.41亿元）-政策性计提（39.17亿元）",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1904-1938",
+        "quote": "-交通改造费用（0.7亿元）=38.47亿元。其中，40%土地出让收",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1939-1972",
+        "quote": "益约15.39亿元补偿给省交通集团，60%土地出让收益约23.08",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1973-2002",
+        "quote": "亿元归深圳市（后续以实际土地收回成本及土地出让收入为准）。",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:2003-2032",
+        "quote": "因粤办函〔2021〕221号文要求按实际土地收益分成，故拟",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:2033-2061",
+        "quote": "按照“出让一块，补偿一块”原则，对省交通集团实行按宗结算",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:2067-2075",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2077-2091",
+        "quote": "该用地盘活土地分成收益补偿。",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2092-2113",
+        "quote": "三、关于同乐检查站片区盘活利用收益补偿方案",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2114-2121",
+        "quote": "（一）基本情况",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2122-2149",
+        "quote": "同乐检查站片区占地约32.4公顷（含广深珠公司已办产权",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2150-2181",
+        "quote": "的广深高速红线用地11.5公顷、仅有管理权的蓝线用地20.9公",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2182-2214",
+        "quote": "顷），粤办函〔2021〕221号文将该片区列入盘活利用工作计划，",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2215-2243",
+        "quote": "要求我市收回盘活后按照收益共享原则，对省交通集团进行分成",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2244-2272",
+        "quote": "收益补偿，用于支持我省新时期高速公路建设事业发展。另深圳",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2273-2300",
+        "quote": "地铁15号线同乐关站项目选址位于该片区，亟需收回用地。",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2301-2313",
+        "quote": "（二）规划情况及地价预估",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2314-2342",
+        "quote": "根据2021年发布实施的[西丽中心区]法定图则，同乐检查",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2343-2372",
+        "quote": "站片区规划为教育设施用地（60班高中）及发展备用地、道路、",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2373-2401",
+        "quote": "绿地。其中，发展备用地拟作为盘活地块出让并进行收益分成，",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2402-2432",
+        "quote": "该地块初步规划为二类居住用地（约5.7公顷），居住建筑按80",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2433-2462",
+        "quote": "米限高管控，按街坊控制，容积率上限3.1，初步估算片区最大",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2463-2486",
+        "quote": "开发量约17.6万平方米，预估地价约54亿元。",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2487-2494",
+        "quote": "（三）补偿方案",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:2495-2524",
+        "quote": "按照粤办函〔2021〕221号文，经初步测算，该用地土地出",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2525-2556",
+        "quote": "让收益为：土地出让收入（54亿元）-土地收回成本（1.5亿元）",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:2557-2592",
+        "quote": "-政策性计提（26.25亿元）-交通改造费用（0.7亿元）=25.55",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:2593-2625",
+        "quote": "亿元。其中，40%土地出让收益约10.22亿元补偿给省交通集团，",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:2631-2639",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:2641-2672",
+        "quote": "60%土地出让收益约15.33亿元归深圳市（后续以实际土地收回",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2673-2686",
+        "quote": "成本及土地出让收入为准）。",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:2687-2695",
+        "quote": "四、征求意见情况",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:2696-2724",
+        "quote": "2026年3月30日，我局就上述补偿方案征求了市发展改革",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2725-2754",
+        "quote": "委、市财政局、市司法局等9个单位意见，共收到反馈意见9条。",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:2755-2783",
+        "quote": "其中，采纳5条，未采纳4条（附件7）。未采纳意见主要涉及",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:2784-2812",
+        "quote": "土地成本扣除、政策性计提比例等方面，我局与相关部门进行了",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:2819-2846",
+        "quote": "其中，针对市财政局提出的两用地在原政策性计提50%的基",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:2847-2876",
+        "quote": "础上再增加10%用于保障房建设，以及市发展改革委、南山区政",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:2877-2905",
+        "quote": "府提出的将广深高速同乐互通立交改造费用（约4亿元）纳入扣",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:2906-2934",
+        "quote": "减成本等意见，我局与省交通集团进一步沟通，省交通集团明确",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:2941-2967",
+        "quote": "（一）关于政策性计提比例，在全过程沟通中，深圳市均未",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:2968-2999",
+        "quote": "提及增加前述10%计提比例，且已协商达成一致按50%比例计提。",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:3000-3028",
+        "quote": "另保障房建设属于深圳市内民生支出，为市级自身财政需要统筹",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:3029-3035",
+        "quote": "承担的事项。",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:3036-3062",
+        "quote": "（二）关于同乐互通立交改造费用问题，同乐互通立交改造",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3063-3091",
+        "quote": "为广深高速公路改扩建工程的组成部分，与同乐检查站片区土地",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:3092-3119",
+        "quote": "盘活开发并无直接关系，且深圳市与广深珠公司已达成基本共",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:3120-3148",
+        "quote": "识：由深圳市承担新增互通立交、新增路基改桥、互通立交重构",
+        "source_ref": "seg-121"
+      },
+      {
+        "locator": "正文:3154-3162",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-122"
+      },
+      {
+        "locator": "正文:3164-3192",
+        "quote": "等投资费用。同乐互通立交属于前述深圳市承担费用范围，故不",
+        "source_ref": "seg-123"
+      },
+      {
+        "locator": "正文:3193-3211",
+        "quote": "应转嫁由省交通集团与深圳市共同承担。",
+        "source_ref": "seg-124"
+      },
+      {
+        "locator": "正文:3538-3565",
+        "quote": "附件：1.皇岗口岸联检场土地出让分成收益方案测算（送审",
+        "source_ref": "seg-138"
+      },
+      {
+        "locator": "正文:3569-3593",
+        "quote": "2.同乐检查站片区土地出让分成收益方案测算（送审",
+        "source_ref": "seg-139"
+      },
+      {
+        "locator": "正文:3602-3610",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-140"
+      },
+      {
+        "locator": "正文:3612-3633",
+        "quote": "3.关于对接深圳交通项目建设工作的会议纪要",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:3634-3658",
+        "quote": "4.2025年第45次市政府党组会议纪要（之二）",
+        "source_ref": "seg-142"
+      },
+      {
+        "locator": "正文:3659-3682",
+        "quote": "5.广东省人民政府办公厅关于印发推进省管高速公",
+        "source_ref": "seg-143"
+      },
+      {
+        "locator": "正文:3683-3701",
+        "quote": "路沿线土地资源盘活利用工作方案的通知",
+        "source_ref": "seg-144"
+      },
+      {
+        "locator": "正文:3702-3725",
+        "quote": "6.皇岗口岸联检场土地和同乐检查站片区土地基本",
+        "source_ref": "seg-145"
+      },
+      {
+        "locator": "正文:3729-3740",
+        "quote": "7.征求意见情况处理表",
+        "source_ref": "seg-146"
+      },
+      {
+        "locator": "正文:3741-3750",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-147"
+      },
+      {
+        "locator": "正文:3751-3760",
+        "quote": "2026年5月7日",
+        "source_ref": "seg-148"
+      },
+      {
+        "locator": "正文:3761-3794",
+        "quote": "（联系人及电话：韦亚芬，83536873、13699861010）",
+        "source_ref": "seg-149"
+      },
+      {
+        "locator": "正文:3814-3829",
+        "quote": "皇岗口岸联检场土地出让分成收益",
+        "source_ref": "seg-151"
+      },
+      {
+        "locator": "正文:3841-3851",
+        "quote": "内容金额（亿元）备注",
+        "source_ref": "seg-152"
+      },
+      {
+        "locator": "正文:3852-3882",
+        "quote": "预估33.22+35+7.8+42.32=118.34亿元，",
+        "source_ref": "seg-153"
+      },
+      {
+        "locator": "正文:3883-3894",
+        "quote": "土地收入A118.34",
+        "source_ref": "seg-154"
+      },
+      {
+        "locator": "正文:3895-3909",
+        "quote": "后续以实际土地出让收入为准。",
+        "source_ref": "seg-155"
+      },
+      {
+        "locator": "正文:3910-3932",
+        "quote": "预估旅检区3.83亿元（含广深珠公司5740",
+        "source_ref": "seg-156"
+      },
+      {
+        "locator": "正文:3933-3955",
+        "quote": "平方米物业0.8亿元），货检区7.49亿元，",
+        "source_ref": "seg-157"
+      },
+      {
+        "locator": "正文:3956-3983",
+        "quote": "土地成本B40口岸生活区28.68亿元（按全部原址回迁",
+        "source_ref": "seg-158"
+      },
+      {
+        "locator": "正文:3984-4003",
+        "quote": "安置预估），后续以实际土地土地收回成本",
+        "source_ref": "seg-159"
+      },
+      {
+        "locator": "正文:4008-4014",
+        "quote": "政策性计提C",
+        "source_ref": "seg-160"
+      },
+      {
+        "locator": "正文:4015-4044",
+        "quote": "39.17（118.34-40）*50%=39.17亿元。",
+        "source_ref": "seg-161"
+      },
+      {
+        "locator": "正文:4045-4056",
+        "quote": "【（A-B）*50%】",
+        "source_ref": "seg-162"
+      },
+      {
+        "locator": "正文:4057-4070",
+        "quote": "改造费用D0.7道路改造。",
+        "source_ref": "seg-163"
+      },
+      {
+        "locator": "正文:4071-4077",
+        "quote": "对省交通集团",
+        "source_ref": "seg-164"
+      },
+      {
+        "locator": "正文:4078-4110",
+        "quote": "（118.34-40-39.17-0.7）*40%=15.39亿",
+        "source_ref": "seg-165"
+      },
+      {
+        "locator": "正文:4116-4139",
+        "quote": "15.39元，后续需根据实际的地价收入和土地成",
+        "source_ref": "seg-166"
+      },
+      {
+        "locator": "正文:4140-4151",
+        "quote": "补【（A-B-C-D）",
+        "source_ref": "seg-167"
+      },
+      {
+        "locator": "正文:4152-4158",
+        "quote": "本进行调整。",
+        "source_ref": "seg-168"
+      },
+      {
+        "locator": "正文:4159-4165",
+        "quote": "偿*40%】",
+        "source_ref": "seg-169"
+      },
+      {
+        "locator": "正文:4168-4174",
+        "quote": "深圳市财政分",
+        "source_ref": "seg-170"
+      },
+      {
+        "locator": "正文:4175-4208",
+        "quote": "果（118.34-40-39.17-0.7）*60%=23.08亿",
+        "source_ref": "seg-171"
+      },
+      {
+        "locator": "正文:4213-4236",
+        "quote": "23.08元，后续需根据实际的地价收入和土地成",
+        "source_ref": "seg-172"
+      },
+      {
+        "locator": "正文:4237-4247",
+        "quote": "【（A-B-C-D）",
+        "source_ref": "seg-173"
+      },
+      {
+        "locator": "正文:4248-4254",
+        "quote": "本进行调整。",
+        "source_ref": "seg-174"
+      },
+      {
+        "locator": "正文:4261-4293",
+        "quote": "备注：经初步测算，深威公司补偿约1.41亿元、广深珠公司5740",
+        "source_ref": "seg-175"
+      },
+      {
+        "locator": "正文:4294-4328",
+        "quote": "平方米物业补偿约0.8亿元、省交通集团分成收益补偿约15.39亿元，",
+        "source_ref": "seg-176"
+      },
+      {
+        "locator": "正文:4329-4342",
+        "quote": "深圳留存约23.08亿元。",
+        "source_ref": "seg-177"
+      },
+      {
+        "locator": "正文:4363-4378",
+        "quote": "同乐检查站片区土地出让分成收益",
+        "source_ref": "seg-179"
+      },
+      {
+        "locator": "正文:4390-4400",
+        "quote": "内容金额（亿元）备注",
+        "source_ref": "seg-180"
+      },
+      {
+        "locator": "正文:4401-4421",
+        "quote": "按17.6万平方米商品住宅测算，后续以实",
+        "source_ref": "seg-181"
+      },
+      {
+        "locator": "正文:4422-4429",
+        "quote": "土地收入A54",
+        "source_ref": "seg-182"
+      },
+      {
+        "locator": "正文:4430-4440",
+        "quote": "际土地出让收入为准。",
+        "source_ref": "seg-183"
+      },
+      {
+        "locator": "正文:4441-4461",
+        "quote": "①土地收储补偿标准376元/平方米×拟收",
+        "source_ref": "seg-184"
+      },
+      {
+        "locator": "正文:4462-4482",
+        "quote": "储土地面积32.4万平方米，补偿对象广深",
+        "source_ref": "seg-185"
+      },
+      {
+        "locator": "正文:4483-4503",
+        "quote": "珠公司；②376元/平方米参考类似项目案",
+        "source_ref": "seg-186"
+      },
+      {
+        "locator": "正文:4504-4532",
+        "quote": "土地成本B1.5例确定，包含330元/平方米土地补偿+构",
+        "source_ref": "seg-187"
+      },
+      {
+        "locator": "正文:4533-4552",
+        "quote": "筑物补偿。③建筑物价值初步测算约0.3",
+        "source_ref": "seg-188"
+      },
+      {
+        "locator": "正文:4553-4571",
+        "quote": "亿元。后续以土地整备实际收回土地面积",
+        "source_ref": "seg-189"
+      },
+      {
+        "locator": "正文:4572-4587",
+        "quote": "及实际产生的土地收回成本为准。",
+        "source_ref": "seg-190"
+      },
+      {
+        "locator": "正文:4588-4594",
+        "quote": "政策性计提C",
+        "source_ref": "seg-191"
+      },
+      {
+        "locator": "正文:4595-4621",
+        "quote": "26.25（54-1.5）*50%=26.25亿元。",
+        "source_ref": "seg-192"
+      },
+      {
+        "locator": "正文:4622-4633",
+        "quote": "【（A-B）*50%】",
+        "source_ref": "seg-193"
+      },
+      {
+        "locator": "正文:4634-4656",
+        "quote": "地块周边三条道路改造费用0.7亿元（5000",
+        "source_ref": "seg-194"
+      },
+      {
+        "locator": "正文:4657-4665",
+        "quote": "改造费用D0.7",
+        "source_ref": "seg-195"
+      },
+      {
+        "locator": "正文:4666-4682",
+        "quote": "万元/公里×总长度1.4公里）。",
+        "source_ref": "seg-196"
+      },
+      {
+        "locator": "正文:4683-4689",
+        "quote": "对省交通集团",
+        "source_ref": "seg-197"
+      },
+      {
+        "locator": "正文:4690-4722",
+        "quote": "①（54-1.5-26.25-0.7）*40%=10.22亿元；",
+        "source_ref": "seg-198"
+      },
+      {
+        "locator": "正文:4729-4752",
+        "quote": "10.22②初步测算价格，后续需根据实际的地价",
+        "source_ref": "seg-199"
+      },
+      {
+        "locator": "正文:4753-4764",
+        "quote": "补【（A-B-C-D）",
+        "source_ref": "seg-200"
+      },
+      {
+        "locator": "正文:4765-4777",
+        "quote": "收入和土地成本进行调整。",
+        "source_ref": "seg-201"
+      },
+      {
+        "locator": "正文:4778-4784",
+        "quote": "偿*40%】",
+        "source_ref": "seg-202"
+      },
+      {
+        "locator": "正文:4785-4792",
+        "quote": "结深圳市财政分",
+        "source_ref": "seg-203"
+      },
+      {
+        "locator": "正文:4793-4825",
+        "quote": "①（54-1.5-26.25-0.7）*60%=15.33亿元；",
+        "source_ref": "seg-204"
+      },
+      {
+        "locator": "正文:4831-4854",
+        "quote": "15.33②初步测算价格，后续需根据实际的地价",
+        "source_ref": "seg-205"
+      },
+      {
+        "locator": "正文:4855-4865",
+        "quote": "【（A-B-C-D）",
+        "source_ref": "seg-206"
+      },
+      {
+        "locator": "正文:4866-4878",
+        "quote": "收入和土地成本进行调整。",
+        "source_ref": "seg-207"
+      },
+      {
+        "locator": "正文:4885-4914",
+        "quote": "备注：经初步测算，广深珠公司补偿约1.5亿元、省交通集团分",
+        "source_ref": "seg-208"
+      },
+      {
+        "locator": "正文:4915-4946",
+        "quote": "成收益补偿约10.22亿元，深圳财政分成收益约15.33亿元。",
+        "source_ref": "seg-209"
+      },
+      {
+        "locator": "正文:4947-4977",
+        "quote": "皇岗+同乐项目深威公司可获得约1.41亿元，广深珠公司可获得",
+        "source_ref": "seg-210"
+      },
+      {
+        "locator": "正文:4978-5014",
+        "quote": "约2.3亿元，省交通集团可获得约25.61亿元，深圳分成收益约38.41",
+        "source_ref": "seg-211"
+      },
+      {
+        "locator": "正文:5307-5324",
+        "quote": "皇岗口岸联检场土地和同乐检查站片区",
+        "source_ref": "seg-228"
+      },
+      {
+        "locator": "正文:5325-5331",
+        "quote": "土地基本情况",
+        "source_ref": "seg-229"
+      },
+      {
+        "locator": "正文:5332-5356",
+        "quote": "皇岗口岸（含联检场）和广深高速深圳段用地（含同乐",
+        "source_ref": "seg-230"
+      },
+      {
+        "locator": "正文:5357-5383",
+        "quote": "检查站）土地均由广深珠高速公路公司（省交通集团下属公",
+        "source_ref": "seg-231"
+      },
+      {
+        "locator": "正文:5384-5410",
+        "quote": "司，以下简称广深珠公司）于上世纪出资征地和建设。相关",
+        "source_ref": "seg-232"
+      },
+      {
+        "locator": "正文:5417-5428",
+        "quote": "一、皇岗口岸联检场土地",
+        "source_ref": "seg-233"
+      },
+      {
+        "locator": "正文:5429-5446",
+        "quote": "（一）皇岗口岸联检场建设的历史情况",
+        "source_ref": "seg-234"
+      },
+      {
+        "locator": "正文:5447-5472",
+        "quote": "皇岗口岸联检场用地面积约72.6公顷用地，包括货检",
+        "source_ref": "seg-235"
+      },
+      {
+        "locator": "正文:5473-5499",
+        "quote": "区、旅检区、生活区，征地批复主体为原深圳市口岸建设指",
+        "source_ref": "seg-236"
+      },
+      {
+        "locator": "正文:5500-5526",
+        "quote": "挥部（以下简称口岸指挥部）。皇岗口岸联检场用地完善征",
+        "source_ref": "seg-237"
+      },
+      {
+        "locator": "正文:5527-5553",
+        "quote": "地手续后，以征地范围作为用地红线范围，后续未办理产权",
+        "source_ref": "seg-238"
+      },
+      {
+        "locator": "正文:5554-5577",
+        "quote": "登记手续，土地性质属于口岸指挥部的行政划拨地。",
+        "source_ref": "seg-239"
+      },
+      {
+        "locator": "正文:5578-5602",
+        "quote": "皇岗口岸联检场于上世纪80年代末开始建设，根据时",
+        "source_ref": "seg-240"
+      },
+      {
+        "locator": "正文:5603-5630",
+        "quote": "任广东省副省长匡吉于1987年8月主持召开的会议决定、",
+        "source_ref": "seg-241"
+      },
+      {
+        "locator": "正文:5631-5658",
+        "quote": "省政府办公厅1988年4月下发的《关于深圳皇岗口岸建设",
+        "source_ref": "seg-242"
+      },
+      {
+        "locator": "正文:5659-5685",
+        "quote": "若干问题的通知》，成立皇岗口岸建设联合工作小组（下称",
+        "source_ref": "seg-243"
+      },
+      {
+        "locator": "正文:5686-5712",
+        "quote": "三人小组），由时任深圳市副市长周溪舞担任组长，成员为",
+        "source_ref": "seg-244"
+      },
+      {
+        "locator": "正文:5713-5739",
+        "quote": "广深珠高速工程副总指挥省交通厅厅长李牧、广深珠公司总",
+        "source_ref": "seg-245"
+      },
+      {
+        "locator": "正文:5740-5766",
+        "quote": "经理胡应湘，负责审查批准皇岗口岸有关规划工程管理等工",
+        "source_ref": "seg-246"
+      },
+      {
+        "locator": "正文:5767-5793",
+        "quote": "作。口岸指挥部负责口岸征地拆迁成本的贷款、广深珠公司",
+        "source_ref": "seg-247"
+      },
+      {
+        "locator": "正文:5800-5809",
+        "quote": "## 第 27 页",
+        "source_ref": "seg-248"
+      },
+      {
+        "locator": "正文:5811-5837",
+        "quote": "负责筹措口岸基本建设费用，皇岗口岸建设工程总承包公司",
+        "source_ref": "seg-249"
+      },
+      {
+        "locator": "正文:5838-5864",
+        "quote": "（项目公司）负责口岸建设工作，建成的口岸设施移交深圳",
+        "source_ref": "seg-250"
+      },
+      {
+        "locator": "正文:5865-5891",
+        "quote": "市政府，口岸建设成本（包括征地拆迁成本）在高速公路的",
+        "source_ref": "seg-251"
+      },
+      {
+        "locator": "正文:5892-5900",
+        "quote": "综合收益中偿还。",
+        "source_ref": "seg-252"
+      },
+      {
+        "locator": "正文:5901-5910",
+        "quote": "（二）深威地块情况",
+        "source_ref": "seg-253"
+      },
+      {
+        "locator": "正文:5911-5935",
+        "quote": "根据三人小组有关会议议定事项，进入皇岗口岸联检场",
+        "source_ref": "seg-254"
+      },
+      {
+        "locator": "正文:5936-5963",
+        "quote": "片区的各非口岸联检单位（深威公司等），需要根据所占地、",
+        "source_ref": "seg-255"
+      },
+      {
+        "locator": "正文:5964-5990",
+        "quote": "占房面积向皇岗口岸工程总承包公司缴纳部分资金，以支援",
+        "source_ref": "seg-256"
+      },
+      {
+        "locator": "正文:5991-6017",
+        "quote": "皇岗口岸建设资金缺口，深威公司在皇岗口岸联检场片区占",
+        "source_ref": "seg-257"
+      },
+      {
+        "locator": "正文:6018-6051",
+        "quote": "地面积为27067.9平方米，需交纳占地费用为1043.09万元。",
+        "source_ref": "seg-258"
+      },
+      {
+        "locator": "正文:6052-6078",
+        "quote": "由市口岸办监证广深珠公司与深威公司于1991年签订了",
+        "source_ref": "seg-259"
+      },
+      {
+        "locator": "正文:6079-6106",
+        "quote": "《协议书（占地）》，约定深威公司交纳相关占地费用后，在",
+        "source_ref": "seg-260"
+      },
+      {
+        "locator": "正文:6107-6133",
+        "quote": "皇岗口岸货检区内使用所占场地。深威公司后续陆续建成办",
+        "source_ref": "seg-261"
+      },
+      {
+        "locator": "正文:6134-6160",
+        "quote": "公楼（含宿舍）、查验台等配套设施，所占场地未签订土地",
+        "source_ref": "seg-262"
+      },
+      {
+        "locator": "正文:6161-6187",
+        "quote": "使用权出让合同，所占建筑物未办理规划报建手续，也未取",
+        "source_ref": "seg-263"
+      },
+      {
+        "locator": "正文:6188-6197",
+        "quote": "得不动产登记证书。",
+        "source_ref": "seg-264"
+      },
+      {
+        "locator": "正文:6198-6209",
+        "quote": "二、同乐检查站片区土地",
+        "source_ref": "seg-265"
+      },
+      {
+        "locator": "正文:6216-6225",
+        "quote": "## 第 28 页",
+        "source_ref": "seg-266"
+      },
+      {
+        "locator": "正文:6227-6251",
+        "quote": "位于广深高速深圳段用地范围内，征地批复主体为广深",
+        "source_ref": "seg-267"
+      },
+      {
+        "locator": "正文:6252-6278",
+        "quote": "珠公司。为解决广深高速征地后土地使用问题，原规划国土",
+        "source_ref": "seg-268"
+      },
+      {
+        "locator": "正文:6279-6308",
+        "quote": "部门先后划定红线用地（含他项权利用地）6603亩（440公",
+        "source_ref": "seg-269"
+      },
+      {
+        "locator": "正文:6309-6338",
+        "quote": "顷）和蓝线用地2074亩（138公顷）。其中红线用地共21",
+        "source_ref": "seg-270"
+      },
+      {
+        "locator": "正文:6339-6366",
+        "quote": "宗约6530亩用地产权登记为行政划拨用地，土地用途为高",
+        "source_ref": "seg-271"
+      },
+      {
+        "locator": "正文:6367-6395",
+        "quote": "速公路用地，土地使用年限30年，自1997年7月1日（通",
+        "source_ref": "seg-272"
+      },
+      {
+        "locator": "正文:6396-6424",
+        "quote": "车之日）至2027年6月30日止（与收费期限一致）。另有",
+        "source_ref": "seg-273"
+      },
+      {
+        "locator": "正文:6425-6452",
+        "quote": "4宗共约73亩用地设定他项权利（对高速公路上跨城市道路",
+        "source_ref": "seg-274"
+      },
+      {
+        "locator": "正文:6453-6479",
+        "quote": "及河流的立体交叉部分，登记权利人仅享有他项权；在不影",
+        "source_ref": "seg-275"
+      },
+      {
+        "locator": "正文:6480-6506",
+        "quote": "响高速公路正常运行情况下，政府有权根据规划修建上跨或",
+        "source_ref": "seg-276"
+      },
+      {
+        "locator": "正文:6507-6533",
+        "quote": "下穿高速公路的市政道路及管线设施），上述用地权利人均",
+        "source_ref": "seg-277"
+      },
+      {
+        "locator": "正文:6534-6560",
+        "quote": "为广深珠高速公司。另划定了高速公路的蓝线控制范围，不",
+        "source_ref": "seg-278"
+      },
+      {
+        "locator": "正文:6561-6587",
+        "quote": "确认产权，明确“该用地未经批准不得从事道路经营管理以",
+        "source_ref": "seg-279"
+      },
+      {
+        "locator": "正文:6588-6614",
+        "quote": "外的用途。政府日后如有需要时，有权收回该用地，只退还",
+        "source_ref": "seg-280"
+      },
+      {
+        "locator": "正文:6615-6628",
+        "quote": "征地费，不另作其它补偿”。",
+        "source_ref": "seg-281"
+      },
+      {
+        "locator": "正文:6629-6652",
+        "quote": "同乐检查站片区土地包含广深珠公司已办产权的广深",
+        "source_ref": "seg-282"
+      },
+      {
+        "locator": "正文:6653-6683",
+        "quote": "高速红线用地11.5公顷、仅有管理权的蓝线用地20.9公顷。",
+        "source_ref": "seg-283"
+      },
+      {
+        "locator": "正文:6684-6706",
+        "quote": "红线：11.5公顷，广深蓝线：20.9公顷，",
+        "source_ref": "seg-284"
+      },
+      {
+        "locator": "正文:6728-6737",
+        "quote": "征求意见情况处理表",
+        "source_ref": "seg-286"
+      },
+      {
+        "locator": "正文:6742-6750",
+        "quote": "反馈意见处理情况",
+        "source_ref": "seg-287"
+      },
+      {
+        "locator": "正文:6755-6782",
+        "quote": "一、如市政府审定通过补偿方案，补偿资金列入年度土地整备",
+        "source_ref": "seg-288"
+      },
+      {
+        "locator": "正文:6783-6810",
+        "quote": "资金计划，我局将根据你局资金分配申请文件统筹做好资金保",
+        "source_ref": "seg-289"
+      },
+      {
+        "locator": "正文:6811-6838",
+        "quote": "障，具体由项目主管部门按协议约定和进度完成资金拨付。为",
+        "source_ref": "seg-290"
+      },
+      {
+        "locator": "正文:6839-6851",
+        "quote": "1采纳。已修改相关表述。",
+        "source_ref": "seg-291"
+      },
+      {
+        "locator": "正文:6852-6880",
+        "quote": "落实预算主体责任，建议删除“相关补偿款从整备资金中列支，",
+        "source_ref": "seg-292"
+      },
+      {
+        "locator": "正文:6881-6908",
+        "quote": "请市财政局做好资金保障，按进度完成资金拨付”中“请市财",
+        "source_ref": "seg-293"
+      },
+      {
+        "locator": "正文:6909-6922",
+        "quote": "政局做好资金保障”的表述。",
+        "source_ref": "seg-294"
+      },
+      {
+        "locator": "正文:6923-6948",
+        "quote": "未采纳：1.根据《广东省人民政府办公厅关于印发推进",
+        "source_ref": "seg-295"
+      },
+      {
+        "locator": "正文:6949-6978",
+        "quote": "市财二、请你局会同市发展改革委等部门严格核算土地出让收入、",
+        "source_ref": "seg-296"
+      },
+      {
+        "locator": "正文:6979-7003",
+        "quote": "省管高速公路沿线土地资源盘活利用工作方案的通知》",
+        "source_ref": "seg-297"
+      },
+      {
+        "locator": "正文:7004-7033",
+        "quote": "政局土地收回范围和成本、交通改造等费用，确保我市权益不受损",
+        "source_ref": "seg-298"
+      },
+      {
+        "locator": "正文:7034-7061",
+        "quote": "（粤办函〔2021〕221号）扣除项为土地收回、收购、",
+        "source_ref": "seg-299"
+      },
+      {
+        "locator": "正文:7062-7089",
+        "quote": "害。如：按照我市同乐关片区规划，该片区配套规划有高中学",
+        "source_ref": "seg-300"
+      },
+      {
+        "locator": "正文:7090-7113",
+        "quote": "交通改造等费用及按国家和省规定进行各项政策性计",
+        "source_ref": "seg-301"
+      },
+      {
+        "locator": "正文:7114-7141",
+        "quote": "区，即使土地收回后通过修改规划增加了土地出让收入，仍需",
+        "source_ref": "seg-302"
+      },
+      {
+        "locator": "正文:7142-7167",
+        "quote": "2提，不含高中建设费用，且目前方案不涉及高中调整。",
+        "source_ref": "seg-303"
+      },
+      {
+        "locator": "正文:7168-7195",
+        "quote": "要我市在其他地段配套安排高中建设，建议考虑将高中建设费",
+        "source_ref": "seg-304"
+      },
+      {
+        "locator": "正文:7196-7220",
+        "quote": "另高中学位可全市协调、跨区调剂，因此高中建设费用",
+        "source_ref": "seg-305"
+      },
+      {
+        "locator": "正文:7221-7248",
+        "quote": "用一并纳入土地成本；同时，按照国家有关规定需要将土地出",
+        "source_ref": "seg-306"
+      },
+      {
+        "locator": "正文:7249-7274",
+        "quote": "不应作为本项目建设成本；2.在我市与省交通集团全过",
+        "source_ref": "seg-307"
+      },
+      {
+        "locator": "正文:7275-7303",
+        "quote": "让收益10%用于保障性住房建设，建议一并纳入成本或刚性计",
+        "source_ref": "seg-308"
+      },
+      {
+        "locator": "正文:7304-7329",
+        "quote": "程沟通对接中，我方均未提及前述10%刚性计提扣除相",
+        "source_ref": "seg-309"
+      },
+      {
+        "locator": "正文:7330-7337",
+        "quote": "提项统筹考虑。",
+        "source_ref": "seg-310"
+      },
+      {
+        "locator": "正文:7338-7365",
+        "quote": "关安排，且50%计提比例已协商达成一致（50%已属较高",
+        "source_ref": "seg-311"
+      },
+      {
+        "locator": "正文:7372-7381",
+        "quote": "## 第 30 页",
+        "source_ref": "seg-312"
+      },
+      {
+        "locator": "正文:7383-7407",
+        "quote": "比例）。现阶段若再度调整提高计提比例，将推翻前期",
+        "source_ref": "seg-313"
+      },
+      {
+        "locator": "正文:7408-7432",
+        "quote": "谈判既定成果，造成工作反复、衔接脱节，制约项目整",
+        "source_ref": "seg-314"
+      },
+      {
+        "locator": "正文:7433-7451",
+        "quote": "体推进节奏，建议按原有谈判方案落实。",
+        "source_ref": "seg-315"
+      },
+      {
+        "locator": "正文:7452-7479",
+        "quote": "一、关于补偿方案。来文所附《市规划和自然资源局关于皇岗",
+        "source_ref": "seg-316"
+      },
+      {
+        "locator": "正文:7480-7507",
+        "quote": "口岸及同乐检查站地块土地盘活利用收益补偿方案的请示(征",
+        "source_ref": "seg-317"
+      },
+      {
+        "locator": "正文:7508-7539",
+        "quote": "求意见稿)》(以下简称《请示》)提及，2026年1月14日市领",
+        "source_ref": "seg-318"
+      },
+      {
+        "locator": "正文:7540-7567",
+        "quote": "导与省交通集团座谈，同意按照《广东省人民政府办公厅关于",
+        "source_ref": "seg-319"
+      },
+      {
+        "locator": "正文:7568-7594",
+        "quote": "印发推进省管高速公路沿线土地资源盘活利用工作方案的通",
+        "source_ref": "seg-320"
+      },
+      {
+        "locator": "正文:7595-7627",
+        "quote": "知》(粤办函(2021)221号，以下简称《通知》)处理同乐关片",
+        "source_ref": "seg-321"
+      },
+      {
+        "locator": "正文:7633-7660",
+        "quote": "区土地资源盘活利用分成收益补偿事宜，皇岗口岸片区参照该",
+        "source_ref": "seg-322"
+      },
+      {
+        "locator": "正文:7661-7688",
+        "quote": "通知执行。鉴于《请示》中涉及的补偿方案是贵局根据上述座",
+        "source_ref": "seg-323"
+      },
+      {
+        "locator": "正文:7692-7719",
+        "quote": "谈会精神及《通知》中规定的收益共享原则，并会同福田区政",
+        "source_ref": "seg-324"
+      },
+      {
+        "locator": "正文:7723-7751",
+        "quote": "府、南山区政府等部门与省交通集团多轮磋商后拟定的，因此，",
+        "source_ref": "seg-325"
+      },
+      {
+        "locator": "正文:7752-7779",
+        "quote": "我局对补偿方案原则上无意见，涉及的测算金额及资金列支等",
+        "source_ref": "seg-326"
+      },
+      {
+        "locator": "正文:7780-7803",
+        "quote": "事宜，建议以市发改、财政等主管部门的意见为准。",
+        "source_ref": "seg-327"
+      },
+      {
+        "locator": "正文:7804-7831",
+        "quote": "二、关于其他。《请示》中提及贵局系与省交通集团进行磋商",
+        "source_ref": "seg-328"
+      },
+      {
+        "locator": "正文:7832-7859",
+        "quote": "并达成了共识，并建议由项目所在辖区政府负责与省交通集团",
+        "source_ref": "seg-329"
+      },
+      {
+        "locator": "正文:7860-7891",
+        "quote": "4签订土地收回及土地分成收益补偿协议。鉴于补偿方案中涉及采纳。",
+        "source_ref": "seg-330"
+      },
+      {
+        "locator": "正文:7892-7919",
+        "quote": "的补偿对象还包括广深珠公司、深威公司，因此，如确拟与省",
+        "source_ref": "seg-331"
+      },
+      {
+        "locator": "正文:7920-7947",
+        "quote": "交通集团签订相关补偿协议的，则建议贵局进一步考虑是否可",
+        "source_ref": "seg-332"
+      },
+      {
+        "locator": "正文:7954-7963",
+        "quote": "## 第 31 页",
+        "source_ref": "seg-333"
+      },
+      {
+        "locator": "正文:7965-7992",
+        "quote": "以确定广深珠公司、深威公司对补偿方案及相关补偿协议不持",
+        "source_ref": "seg-334"
+      },
+      {
+        "locator": "正文:7997-8049",
+        "quote": "《市规划和自然资源局关于征求皇岗口岸及同乐检查站地块未采纳：依据2025年第45次市政府党组会议要求，我",
+        "source_ref": "seg-335"
+      },
+      {
+        "locator": "正文:8050-8098",
+        "quote": "土地盘活利用收益补偿方案意见的函》(深规划资源函局已全面梳理同乐片区历史档案资料和法律法规依据，",
+        "source_ref": "seg-336"
+      },
+      {
+        "locator": "正文:8099-8157",
+        "quote": "市发[2026]832号)收悉。经研究，我委对你局牵头谈判形成的同乐并牵头就项目补偿处理原则与省交通集团达成共识。关",
+        "source_ref": "seg-337"
+      },
+      {
+        "locator": "正文:8158-8214",
+        "quote": "5展改检查站地块土地盘活利用收益补偿方案原则无不同意见。考虑于同乐立交费用纳入成本事宜，建议按2025年第45次",
+        "source_ref": "seg-338"
+      },
+      {
+        "locator": "正文:8215-8267",
+        "quote": "革委到广深高速同乐互通立交改造是同乐关片区土地盘活利用的市政府党组会议要求，由市发改委会同南山区政府优化",
+        "source_ref": "seg-339"
+      },
+      {
+        "locator": "正文:8268-8319",
+        "quote": "前置条件，建议研究上述立交改造费用在土地出让收益中扣除资金平衡方案,做好统筹协调,并与省交通集团进一步",
+        "source_ref": "seg-340"
+      },
+      {
+        "locator": "正文:8320-8334",
+        "quote": "的可行性。对接细化补偿方案。",
+        "source_ref": "seg-341"
+      },
+      {
+        "locator": "正文:8338-8346",
+        "quote": "6通运无意见。/",
+        "source_ref": "seg-342"
+      },
+      {
+        "locator": "正文:8350-8377",
+        "quote": "一、关于同乐互通立交改造费用纳入交通改造成本统一解决的",
+        "source_ref": "seg-343"
+      },
+      {
+        "locator": "正文:8378-8404",
+        "quote": "未采纳：依据2025年第45次市政府党组会议要求，我",
+        "source_ref": "seg-344"
+      },
+      {
+        "locator": "正文:8405-8432",
+        "quote": "意见。同乐关片区开发后，新增住宅及学校将带来较高强度的",
+        "source_ref": "seg-345"
+      },
+      {
+        "locator": "正文:8433-8457",
+        "quote": "局已全面梳理同乐片区历史档案资料和法律法规依据，",
+        "source_ref": "seg-346"
+      },
+      {
+        "locator": "正文:8458-8485",
+        "quote": "客流需求，片区交通压力显著增大。根据《广东省人民政府办",
+        "source_ref": "seg-347"
+      },
+      {
+        "locator": "正文:8486-8512",
+        "quote": "南山并牵头就项目补偿处理原则与省交通集团达成共识。关",
+        "source_ref": "seg-348"
+      },
+      {
+        "locator": "正文:8513-8539",
+        "quote": "公厅关于印发推进省管高速公路沿线土地资源盘活利用工作",
+        "source_ref": "seg-349"
+      },
+      {
+        "locator": "正文:8540-8569",
+        "quote": "7区政于同乐立交费用纳入成本事宜，建议按2025年第45次",
+        "source_ref": "seg-350"
+      },
+      {
+        "locator": "正文:8570-8600",
+        "quote": "方案的通知》（粤办函〔2021〕221号）关于“支持以改善区",
+        "source_ref": "seg-351"
+      },
+      {
+        "locator": "正文:8601-8626",
+        "quote": "府市政府党组会议要求，由市发改委会同南山区政府优化",
+        "source_ref": "seg-352"
+      },
+      {
+        "locator": "正文:8627-8654",
+        "quote": "域交通、集约节约土地为导向，通过交通改造，在保障交通功",
+        "source_ref": "seg-353"
+      },
+      {
+        "locator": "正文:8655-8679",
+        "quote": "资金平衡方案,做好统筹协调,并与省交通集团进一步",
+        "source_ref": "seg-354"
+      },
+      {
+        "locator": "正文:8680-8707",
+        "quote": "能的前提下，进行周边土地盘活利用”“按照收益共享原则，",
+        "source_ref": "seg-355"
+      },
+      {
+        "locator": "正文:8708-8717",
+        "quote": "对接细化补偿方案。",
+        "source_ref": "seg-356"
+      },
+      {
+        "locator": "正文:8718-8745",
+        "quote": "有关地级以上市政府将扣除土地收回、收购、交通改造等费用",
+        "source_ref": "seg-357"
+      },
+      {
+        "locator": "正文:8752-8761",
+        "quote": "## 第 32 页",
+        "source_ref": "seg-358"
+      },
+      {
+        "locator": "正文:8763-8789",
+        "quote": "及按国家和省规定进行各项政策性计提后的土地出让收益的",
+        "source_ref": "seg-359"
+      },
+      {
+        "locator": "正文:8790-8818",
+        "quote": "40%，对省交通集团进行收益补偿”的规定，提出以下两点建",
+        "source_ref": "seg-360"
+      },
+      {
+        "locator": "正文:8819-8846",
+        "quote": "议：一是充分利用广深高速及轨道15号线的良好交通条件，",
+        "source_ref": "seg-361"
+      },
+      {
+        "locator": "正文:8847-8874",
+        "quote": "同步改造同乐关互通立交、片区道路等交通基础设施。二是将",
+        "source_ref": "seg-362"
+      },
+      {
+        "locator": "正文:8875-8901",
+        "quote": "同乐互通立交改造等交通改造费用纳入土地出让分成收益中",
+        "source_ref": "seg-363"
+      },
+      {
+        "locator": "正文:8902-8922",
+        "quote": "统筹解决，不再由市、区政府另行商议承担。",
+        "source_ref": "seg-364"
+      },
+      {
+        "locator": "正文:8923-8950",
+        "quote": "二、关于将同乐关片区整体纳入地铁融资地块，优先保障轨道",
+        "source_ref": "seg-365"
+      },
+      {
+        "locator": "正文:8951-8978",
+        "quote": "五期建设融资任务缺口的意见。目前，我区在轨道五期建设中",
+        "source_ref": "seg-366"
+      },
+      {
+        "locator": "正文:8979-9030",
+        "quote": "提供的同乐车辆段及红花岭停车场融资地块，受新的住宅规划未采纳：本方案依据《广东省人民政府办公厅关于印发",
+        "source_ref": "seg-367"
+      },
+      {
+        "locator": "正文:9031-9081",
+        "quote": "设计规范影响，预计实际可融资金额将大幅缩减，导致我区履推进省管高速公路沿线土地资源盘活利用工作方案的",
+        "source_ref": "seg-368"
+      },
+      {
+        "locator": "正文:9084-9135",
+        "quote": "行轨道建设出资责任面临较大资金压力。为保障轨道五期项目通知》解决地块盘活问题，地铁融资地块问题建议按现",
+        "source_ref": "seg-369"
+      },
+      {
+        "locator": "正文:9136-9181",
+        "quote": "顺利推进，实现同乐关片区整体开发与轨道建设的协同发展，有职能分工，由市财政局另行研究确定。",
+        "source_ref": "seg-370"
+      },
+      {
+        "locator": "正文:9182-9209",
+        "quote": "建议将整个同乐关片区统一纳入地铁融资地块范围，其土地出",
+        "source_ref": "seg-371"
+      },
+      {
+        "locator": "正文:9210-9235",
+        "quote": "让收益优先用于弥补我区在轨道五期建设中的融资缺口。",
+        "source_ref": "seg-372"
+      },
+      {
+        "locator": "正文:9236-9263",
+        "quote": "三、关于进一步核实片区土地及建筑物信息的意见。经辖区街",
+        "source_ref": "seg-373"
+      },
+      {
+        "locator": "正文:9264-9316",
+        "quote": "道办核查，该地块内建有海关大楼，日常使用单位为南头海关，采纳：本方案中为初步测算价值，实际收回成本在后续",
+        "source_ref": "seg-374"
+      },
+      {
+        "locator": "正文:9319-9366",
+        "quote": "资产实际权属单位为市口岸办，来函未载明市口岸办相关信实施中由负责部门进行进一步核查并测绘评估。",
+        "source_ref": "seg-375"
+      },
+      {
+        "locator": "正文:9367-9390",
+        "quote": "息。请贵单位进一步核查确认该地块用地权属主体。",
+        "source_ref": "seg-376"
+      },
+      {
+        "locator": "正文:9391-9442",
+        "quote": "四、关于细化义务教育学位专项分析合理预估地价的意见。根采纳。在同乐关片区教育设施用地已规划配建一所27",
+        "source_ref": "seg-377"
+      },
+      {
+        "locator": "正文:9446-9498",
+        "quote": "据来文附件，发展备用地初步规划为二类居住用地，初步预计班九年一贯制学校，占地1.24公顷。不影响待招拍挂",
+        "source_ref": "seg-378"
+      },
+      {
+        "locator": "正文:9505-9514",
+        "quote": "## 第 33 页",
+        "source_ref": "seg-379"
+      },
+      {
+        "locator": "正文:9516-9551",
+        "quote": "产生10班小学学位需求，4.5班初中学位需求，建议细化该片的居住用地。",
+        "source_ref": "seg-380"
+      },
+      {
+        "locator": "正文:9552-9579",
+        "quote": "区义务教育学位专项分析，确保教育相关公共配套设施完善。",
+        "source_ref": "seg-381"
+      },
+      {
+        "locator": "正文:9580-9602",
+        "quote": "如需规划义务教育用地，预估地价需扣除该用地。",
+        "source_ref": "seg-382"
+      },
+      {
+        "locator": "正文:9603-9609",
+        "quote": "市口无意见。",
+        "source_ref": "seg-383"
+      },
+      {
+        "locator": "正文:9617-9623",
+        "quote": "福田无意见。",
+        "source_ref": "seg-384"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "检查"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

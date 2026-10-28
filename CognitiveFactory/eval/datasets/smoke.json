@@ -1,0 +1,14 @@
+{
+  "schema_version": "cognitive-dataset/1.0",
+  "dataset_id": "retail-journey-smoke-001",
+  "revision": "2026.08.28.1",
+  "kind": "simulation",
+  "status": "sealed",
+  "description": "用于验证四类数据来源、Journey状态和Context装配的最小样例",
+  "source_refs": ["synthetic:retail-journey-smoke"],
+  "splits": {"test": 1},
+  "schema": "cognitive-dataset/1.0",
+  "redaction": "synthetic",
+  "labels": ["journey", "context_selection"],
+  "case_ids": ["journey:j1"]
+}

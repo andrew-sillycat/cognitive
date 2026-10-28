@@ -1,0 +1,171 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+  "source_fingerprint": "1e4737fe255d20eeb1ae7ed99c5d7a68f94f0f310e6385f3cac278650c8cb792",
+  "package_fingerprint": "0d327dd346f8d66acef2ee483335464c9a944058ec834ee5f2aa798b0ea732c7",
+  "document": {
+    "title": "深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "1b9266bdfb3e21be818de077073880cb514cf01b11f4945e04c5f919b4797169",
+      "path": "验证数据集-300-md/a140141dc-5d0a-495c-bbac-7263ec52ffeea_深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（/深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的.docx.md",
+      "name": "深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的.docx.md",
+      "format": "docx",
+      "size_bytes": 1600,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8868cf3c7d62aaf1e7d0a15fbfe2a0fd01096ffaf0bc2b8201b3e5994f598e33",
+      "path": "验证数据集-300-md/a140141dc-5d0a-495c-bbac-7263ec52ffeea_深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（/附件深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）.xlsx.md",
+      "name": "附件深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 17998,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1263,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的.docx.md\n\n深圳市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函\n\n各有关单位：\n\n根据国家发展改革委《关于做好成长性领域促进民间投资有关工作的通知》要求，我委正积极配合做好相关措施的落地实施，通过前期调研，编制形成了《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》（以下简称《措施清单》），为切实提高该《措施清单》的编制质量，健全支持民营企业参与成长性工作领域的工作机制，请各单位予以大力支持。具体事项如下：\n\n一、完善并补充举措清单\n\n请各单位对《措施清单》逐项研究、校核完善，聚焦政策落地的堵点卡点和相关工作进展，结合我市实际情况，进一步梳理民营企业投资意愿强、发展空间大的领域，补充完善相关政策举措。\n\n二、建立健全工作机制\n\n在现有工作基础上，建立健全支持民营企业参与成长性领域工作机制，对本部门负责的措施清单定期调度、对账销号、动态增补、接续推动，持续提升服务效能，不断挖掘民间投资增长潜力。\n\n请各单位于5月14日下班前将书面意见反馈我委，电子版可先行通过粤政易反馈。\n\n专此致函。\n\n附件：深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）\n\n深圳市发展和改革委员会\n\n2026年5月7日\n\n（联系人及电话：龚香京，88128403）\n\n20262095",
+    "primary_text_sha256": "ead105e16648db65cd3ea4835b0ea4839f2c832c8e4d26f2e0ca17445ecf4807",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 6,
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-5899dca53dbbdb3a3a1f",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-c36ec5d572b8b224c390",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "co",
+      "unit": "区国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2adc7a42d9c645ec81e6",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b037d0bb612cd055ed75",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-741e541fa1da8ba74e5e",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b7a685a7e7933e927161",
+      "case_id": "a140141dc-5d0a-495c-bbac-7263ec52ffeea",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c673b7b60b421cc1e0d7a01c92623078ea64775bf5d3c0d8889e5561d6c8fa08",
+      "quote": "转办意见：5月13日接市发展和改革委员会关于征求《深圳市促进成长性领域民间投资发展的政策措施清单（征求意见稿）》意见的函，转请区发改局牵头，会同区国资局、区卫健局、区住建局、市规自局福田局、市交通运输局福田局、各街道办研提意见",
+      "locator": "chars:152-265",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "manifest_id": "retail-journey-smoke-001",
+  "revision": "2026-08-27.1",
+  "cases": [
+    {
+      "case_id": "journey:j1",
+      "metrics": {
+        "stage_accuracy": 1.0,
+        "step_accuracy": 1.0,
+        "intent": {
+          "true_positive": 2,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "context_key_coverage": 1.0,
+        "outcome_accuracy": null
+      }
+    }
+  ],
+  "source_kinds": [
+    "business_pull",
+    "cdc",
+    "dialogue",
+    "manual_card"
+  ],
+  "facts": 36,
+  "relations": 45,
+  "context_selection": {
+    "included_block_ids": [
+      "block:tool:account-memory",
+      "block:knowledge:competitor-compare",
+      "block:workflow:competitor-compare",
+      "block:policy:competitor-claim",
+      "block:memory:customer-preferences",
+      "block:glossary:retail",
+      "block:response:brand",
+      "resource:glossary",
+      "resource:knowledge",
+      "resource:memory",
+      "resource:response",
+      "resource:rule",
+      "resource:tool",
+      "resource:workflow"
+    ],
+    "used_tokens": 161,
+    "token_budget": null,
+    "progressive_disclosure": true,
+    "disclosure_level": 1
+  },
+  "context_trace_summary": {
+    "included": 14,
+    "omitted": 2,
+    "omission_reasons": [
+      "canonical_journey_fact",
+      "condition_not_met"
+    ]
+  }
+}

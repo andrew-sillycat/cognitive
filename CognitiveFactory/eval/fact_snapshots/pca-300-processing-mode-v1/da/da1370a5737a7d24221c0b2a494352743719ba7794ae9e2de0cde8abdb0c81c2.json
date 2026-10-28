@@ -1,0 +1,271 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "38eeb6b777836fdac8aa06ea1db6f3f82bb2c75fbfc1715a3b17981f43fc8a88",
+    "extraction_context_fingerprint": "bc0e90e4a3c3f1918f5fa783e25e6fc63ff19836fd759a349b1a256fad30ab5d",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "da1370a5737a7d24221c0b2a494352743719ba7794ae9e2de0cde8abdb0c81c2"
+  },
+  "packet_digest": "0745ac6f78132ed15c9d16d1ad091c77ec40efd42d2e51795e74ebd0a8184230",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ae37ca8f9-4f9b-446c-be13-416ee17934eca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为落实市政府主要领导的指示要求，加快完善重点体育场馆及片区周边配套商业设施、加强与周边商圈联动，精准评估重点体育场馆和片区周边酒店承载能力，补齐高品质酒店缺口，现商请各区协助开展重点体育场馆周边及重点片区内酒店资源摸底及承载能力评估工作，具体如下：\n梳理范围。重点围绕深圳市体育中心（福田）、深圳湾体育中心（南山）、宝安体育中心、大运中心体育场（龙岗）、西丽湖国际科教城（南山）、光明科学城等重点场馆及片区开展，场馆按照“以场馆为中心，车行距离10分钟等时圈”划定范围（需结合实际交通路况合理界定），片区按照规划核心范围划定，全面梳理范围内酒店资源，做到应统尽统、不重不漏。\n二、梳理内容。统计各场馆周边不同建设阶段、不同等级类型的酒店数量及核心信息（附件1），并汇总该场馆周边酒店总量情况，结合场馆过往举办大型赛事、演艺、会议、科教论坛活动实际客流、住宿需求情况，进行住宿保障能力初步研判和评估（附件2）。\n以上材料请于5月22日（星期五）下班前以书面形式反馈我局(可先行通过粤政易反馈电子版)。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "统计",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "汇总",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "酒店资源",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "酒店数量及核心信息",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "酒店总量情况",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "住宿保障能力初步研判和评估",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "重点体育场馆周边及重点片区内酒店资源摸底及承载能力评估",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为落实市政府主要领导的指示要求，加快完善重点体育场馆及片区周边配套商业设施、加强与周边商圈联动，精准评估重点体育场馆和片区周边酒店承载能力，补齐高品质酒店缺口",
+        "deliverables": [
+          {
+            "text": "重点场馆车行10分钟及片区核心范围内酒店情况",
+            "artifact_type": "表格"
+          },
+          {
+            "text": "场馆周边住宿保障能力评估情况",
+            "artifact_type": "表格"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-78",
+                "quote": "福田、南山、宝安、龙岗、光明区：",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "南山区",
+            "normalized_unit": "南山区",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-78",
+                "quote": "福田、南山、宝安、龙岗、光明区：",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "宝安区",
+            "normalized_unit": "宝安区",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-78",
+                "quote": "福田、南山、宝安、龙岗、光明区：",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "龙岗区",
+            "normalized_unit": "龙岗区",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-78",
+                "quote": "福田、南山、宝安、龙岗、光明区：",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "光明区",
+            "normalized_unit": "光明区",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:62-78",
+                "quote": "福田、南山、宝安、龙岗、光明区：",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、南山、宝安、龙岗、光明区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "书面形式反馈我局",
+            "可先行通过粤政易反馈电子版"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5月22日（星期五）下班前",
+            "subject": "以上材料",
+            "handoff": "反馈我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:80-204",
+            "quote": "为落实市政府主要领导的指示要求，加快完善重点体育场馆及片区周边配套商业设施、加强与周边商圈联动，精准评估重点体育场馆和片区周边酒店承载能力，补齐高品质酒店缺口，现商请各区协助开展重点体育场馆周边及重点片区内酒店资源摸底及承载能力评估工作，具体如下：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:206-368",
+            "quote": "梳理范围。重点围绕深圳市体育中心（福田）、深圳湾体育中心（南山）、宝安体育中心、大运中心体育场（龙岗）、西丽湖国际科教城（南山）、光明科学城等重点场馆及片区开展，场馆按照“以场馆为中心，车行距离10分钟等时圈”划定范围（需结合实际交通路况合理界定），片区按照规划核心范围划定，全面梳理范围内酒店资源，做到应统尽统、不重不漏。",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:370-486",
+            "quote": "二、梳理内容。统计各场馆周边不同建设阶段、不同等级类型的酒店数量及核心信息（附件1），并汇总该场馆周边酒店总量情况，结合场馆过往举办大型赛事、演艺、会议、科教论坛活动实际客流、住宿需求情况，进行住宿保障能力初步研判和评估（附件2）。",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:488-532",
+            "quote": "以上材料请于5月22日（星期五）下班前以书面形式反馈我局(可先行通过粤政易反馈电子版)。",
+            "source_ref": "seg-008"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-35",
+        "quote": "## 文件：关于商请提供重点场馆及片区周边酒店情况的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:37-52",
+        "quote": "关于商请提供重点场馆及片区周边",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:54-60",
+        "quote": "酒店情况的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:541-568",
+        "quote": "附件：1.重点场馆车行10分钟及片区核心范围内酒店情况",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:570-586",
+        "quote": "2.场馆周边住宿保障能力评估情况",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:588-600",
+        "quote": "深圳市文化广电旅游体育局",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:602-612",
+        "quote": "2026年5月18日",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:614-653",
+        "quote": "（联系人：俞欣，刘腾飞，电话：17677608606、18773197242）",
+        "source_ref": "seg-013"
+      }
+    ],
+    "document_deadlines": [
+      "5月22日（星期五）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

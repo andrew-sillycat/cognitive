@@ -1,0 +1,4 @@
+interface:
+  display_name: "当前责任资格补全"
+  short_description: "把候选职责绑定到当前 WorkItem 的动作、对象和程序阶段"
+  default_prompt: "Use $qualify-current-responsibility to qualify current responsibility for one WorkItem candidate."

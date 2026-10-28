@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cognitive 知识工程工作台：项目建模、固定共享依赖、定义与数据治理的离线交互原型。">
+  <title>Cognitive · 知识工程工作台</title>
+  <link rel="stylesheet" href="ontology-workbench.css">
+  <script src="ontology-modeling-contracts.js" defer></script>
+  <script src="ontology-workbench.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到工作区域</a>
+  <div class="demo-bar">
+    <div><span class="demo-dot"></span><b>交互原型</b><span class="demo-description">合成数据 · 浏览器本地保存 · 未连接业务系统</span></div>
+    <div class="demo-controls"><label for="demo-user">演示身份</label><select id="demo-user" aria-label="演示身份"></select><button id="reset-demo" type="button">重置样例</button><a href="spec/governance-software-and-ux-spec.md">设计依据 ↗</a></div>
+  </div>
+  <header id="app-header"></header>
+  <main id="main" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <noscript>这个交互原型需要启用 JavaScript。可先阅读 <a href="spec/governance-software-and-ux-spec.md">软件与 UX 设计规格</a>。</noscript>
+</body>
+</html>

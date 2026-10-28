@@ -125,3 +125,13 @@ rejection on every path, archive destinations must live under `old_argue/`, the
 manifest must be a real (non-symlink) file at its fixed location, writes are
 atomic and never overwrite an unknown file, and re-registering a differing
 record raises a conflict instead of silently keeping stale content.
+
+Records are keyed by **archive destination** (`archivepath`), not by source
+path. One source file may be archived more than once — e.g. as several snippet
+slices from different commits or to different destinations — each with its own
+stable record and its own `source_commit`/hashes/sections. A given destination
+may be registered only once: an identical re-registration is a no-op, and a
+differing record for the same destination raises `ArchiveConflictError` (never
+overwrite, never weaken hashes/sections). `verify` likewise rejects two
+differing records that share an `archivepath`.
+

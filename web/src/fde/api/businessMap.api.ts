@@ -141,7 +141,7 @@ export function getBusinessMapSummary(): Promise<ServiceResult<BusinessMapSummar
   return requestJson<BusinessMapSummaryContract>('/api/cognitive/business-map/summary')
 }
 
-export function getBusinessMapEntities(params: { keyword?: string; domain?: string; status?: string; lifecycle?: string; capability?: string; offset?: number; limit?: number }): Promise<ServiceResult<BusinessMapEntityListContract>> {
+export function getBusinessMapEntities(params: { scope?: string; workspace_id?: string; group?: string; keyword?: string; domain?: string; status?: string; lifecycle?: string; capability?: string; offset?: number; limit?: number }): Promise<ServiceResult<BusinessMapEntityListContract>> {
   return requestJson<BusinessMapEntityListContract>(`/api/cognitive/business-map/entities${buildQuery(withPage(params))}`)
 }
 
@@ -153,7 +153,7 @@ export function getBusinessMapLogics(params: { keyword?: string; status?: string
   return requestJson<BusinessMapLogicListContract>(`/api/cognitive/logic${buildQuery(withPage(params))}`)
 }
 
-export function getBusinessMapActions(params: { keyword?: string; status?: string; offset?: number; limit?: number }): Promise<ServiceResult<BusinessMapActionListContract>> {
+export function getBusinessMapActions(params: { object_type?: string; keyword?: string; status?: string; offset?: number; limit?: number }): Promise<ServiceResult<BusinessMapActionListContract>> {
   return requestJson<BusinessMapActionListContract>(`/api/cognitive/business-map/actions${buildQuery(withPage(params))}`)
 }
 
@@ -418,8 +418,8 @@ export function updatePropertySemantics(entityType: string, propertyKey: string,
   return requestJsonWithMethod<SemanticUpdateResponse>(`/api/cognitive/entity-types/${encodeURIComponent(entityType)}/properties/${encodeURIComponent(propertyKey)}`, 'PATCH', body)
 }
 
-export function createRelation(body: RelationCreateRequest): Promise<ServiceResult<RelationCreateResponse>> {
-  return requestJsonWithBody<RelationCreateResponse>('/api/cognitive/relations', body)
+export function createRelation(body: RelationCreateRequest, scope: { scope?: string; workspace_id?: string } = {}): Promise<ServiceResult<RelationCreateResponse>> {
+  return requestJsonWithBody<RelationCreateResponse>(`/api/cognitive/relations${buildQuery(scope)}`, body)
 }
 
 export function updateRelationSemantics(relationId: string, body: RelationSemanticUpdateRequest): Promise<ServiceResult<SemanticUpdateResponse>> {

@@ -1,0 +1,131 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad58db2b2-b312-4a81-888d-b5348c9fc770a",
+  "source_fingerprint": "9a8fcac45c3011d8378690b9c5bfefad349ff78513e8ed73eac7fd6e60a01799",
+  "package_fingerprint": "3fb9929614ca776d2c4e3ba10945661bdd19bdeb64121fa1ba7be07754c28b60",
+  "document": {
+    "title": "深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "df20d618bde212dce5047f832abea6f78fddf43024cbb3a3e2771a90af507d7a",
+      "path": "验证数据集-300-md/ad58db2b2-b312-4a81-888d-b5348c9fc770a_深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）/深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 983,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "78c12aca73f729c224adbcd6a3a0b0c04552feff11caba66a6f19fdba7155d8d",
+      "path": "验证数据集-300-md/ad58db2b2-b312-4a81-888d-b5348c9fc770a_深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）/附件：深圳市空天科技技术创新“十五五”行动计划（征求意见稿）.docx.md",
+      "name": "附件：深圳市空天科技技术创新“十五五”行动计划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 20124,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "35ef426862a813d3f3bd81795a856b7b72b35e5547594c74287414fba6f095c4",
+      "path": "验证数据集-300-md/ad58db2b2-b312-4a81-888d-b5348c9fc770a_深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）/深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 947,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《深圳市空天\n\n科技技术创新“十五五”行动计划\n\n（征求意见稿）》意见的函\n\n|  |\n| --- |\n|  |\n\n各相关单位：\n\n为深入贯彻落实深圳市“20+8”战略性新兴产业集群发展部署，抢抓科技创新范式变革机遇，充分发挥我市低空经济与空天产业基础优势，我局牵头编制了《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》（以下简称《行动计划》）。\n\n为确保《行动计划》研判重点布局方向科学合理、贴合我市产业发展实际，现征求贵单位意见及建议。请于5月22日前书面反馈。逾期未反馈的，视为无意见。\n\n专此致函。\n\n附件：《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》\n\n深圳市科技创新局\n\n2026年5月13日\n\n（联系人：王天一，电话：0755-88121607）",
+    "primary_text_sha256": "17bf697dacadc568811581002f3941ea365fffb3d3b30191967cce77794166b0",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "35ef426862a813d3f3bd81795a856b7b72b35e5547594c74287414fba6f095c4",
+        "path": "验证数据集-300-md/ad58db2b2-b312-4a81-888d-b5348c9fc770a_深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）/深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:132-161",
+            "source_quote": "产业基础优势，我局牵头编制了《深圳市空天科技技术创新“十",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 1,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "35ef426862a813d3f3bd81795a856b7b72b35e5547594c74287414fba6f095c4",
+        "path": "验证数据集-300-md/ad58db2b2-b312-4a81-888d-b5348c9fc770a_深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）/深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:132-161",
+            "source_quote": "产业基础优势，我局牵头编制了《深圳市空天科技技术创新“十",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市科技创新局关于征求《深圳市空天科技技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件：深圳市空天科技技术创新“十五五”行动计划（征求意见稿）.docx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

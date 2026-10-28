@@ -1,0 +1,199 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+  "source_fingerprint": "2be32ef4ceb434e1e435d2790d64eadb432bfff4c64521793a4b667b9f157e8a",
+  "package_fingerprint": "c6c94171e94a2e182933caa727408d6c9aaa568f865739263d2917fd2b467e36",
+  "document": {
+    "title": "深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "dc517f8b36e4259ce731ad1e8b000861a85992e95c89c38df65f2a4fda6b31f9",
+      "path": "验证数据集-300-md/a04dd711f-181b-4ad0-8747-b29549c1f582a_深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函/深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函.docx.md",
+      "name": "深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1505,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8d7a57c8e184fbd4991bf6b4f1e5f84d5e4e4aa780e33af0228325607d575bed",
+      "path": "验证数据集-300-md/a04dd711f-181b-4ad0-8747-b29549c1f582a_深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函/附件重点推进实施项目一览表-四片区.xlsx.md",
+      "name": "附件重点推进实施项目一览表-四片区.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 87714,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1081,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函.docx.md\n\n深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函\n\n各有关单位：\n\n为落实市政府主要领导专题研究部署2026年重点项目推进工作交办事项的有关要求，科学有序推进重要会议相关重点片区重点项目建设，提质提速开展城市形象提升专项行动，现请各相关单位定期更新补充重点项目建设进展，具体要求如下：\n\n一、每周一报送工作进展情况。请各单位按分工（福田区：香蜜湖—安托山片区；南山区：西丽湖国际科教城片区、后海中心区；前海管理局：前海湾片区）定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报送至我委相关片区对接联系人。填报数据为截至报送时间点所在月的年度累计完成投资情况、至次月的预计完成投资情况、项目最新形象进度等。\n\n二、及时补充新项目相关信息。若相关片区内有新增重要会议相关项目，请各单位及时在每周报送项目进展时，一并补充报送项目基本情况、建设内容、总投资、年度计划投资、推进时序及当前进展等相关信息。\n\n请各单位压实工作责任，明确专人报送有关情况，确保报送及时准确、内容规范完整。\n\n专此致函。\n\n附件：重点推进实施项目一览表—四片区\n\n深圳市发展和改革委员会\n\n2026年5月22日\n\n（联系人及电话：陈皓明，88127103）\n\n20262252",
+    "primary_text_sha256": "8c479b4a70eb5b18e21ae2c883f2ec1aefe084d2936e857e5b5cfc6c9d967e53",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 8,
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-af4b50e0eb35be88e30c",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "lead",
+      "unit": "区重点片区建设发展中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d9b58b72f2ab7232c7cd",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-665917851105b8233699",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1ad70c9ad04dfc213a66",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2e730b1a11ff05e78b15",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "区建筑工务署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ffbc4f88b2ae6e0cbc08",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-38064589d14d5295b927",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "香蜜湖街道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-259176321b10f583b084",
+      "case_id": "a04dd711f-181b-4ad0-8747-b29549c1f582a",
+      "role": "co",
+      "unit": "福田安居有限公司",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd526c42a1adf2a5bc7f252e5f7781fd7ba8326529f3941715190d1f31fab309",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于定期更新补充重点项目工作进展的函》，转请区重点片区建设发展中心牵头，会同区发改局、区水务局、区城管和综合执法局、区建筑工务署、市交通运输局福田局、香蜜湖街道办、福田安居有限公司根据来文要求定期更新填写项目进展情况、投资数据（详见附件），于每周一下班前报市发改委相关片区对接联系人",
+      "locator": "chars:126-294",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

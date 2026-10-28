@@ -1,0 +1,2121 @@
+{
+  "schema_version": "pca-context-engine-suite-attestation/1.0",
+  "suite": "102",
+  "report": "/Users/andredw/workspace/CognitiveFactory/eval/reports/pca-routing-case-102.json",
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-102",
+    "revision": "2026-08-31.102-b6ccb767aadc",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting 102 source cases; provisional Gold remains outside the runtime.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/source_cases"
+    ],
+    "splits": {
+      "selected": 102
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:d9cd50f320fdaebf17fe1a29b3588b26ef2cb860c279108a2c63b6ccb767aadc",
+    "parent_revision": null,
+    "redaction": "deidentified",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "",
+    "metadata": {},
+    "created_at": "2026-09-01T01:47:46.797234+00:00",
+    "manifest_digest": "sha256:ef762e2320478f6d5186bb8257b4694ea258a71fc0fe9518756f665c290c480d"
+  },
+  "artifact": {
+    "schema_version": "cognitive-factory-artifact/2.0",
+    "pack_id": "pca-context-engine",
+    "pack_revision": "2026-09-01.2",
+    "ontology_revision": "ontology:pca-context-engine:2026-09-01.2",
+    "knowledge_release": "knowledge:pca-context-engine:2026-09-01.2",
+    "logic_revision": "logic:pca-context-engine:fc73fc8161d9cc1d",
+    "context_revision": "pca-context-engine@2026-09-01.2",
+    "ontology_digest": "d8081f8c98e81c05771a1a7c414b760a2776d6b21374e0a2c7fbc8f78f1cc58e",
+    "execution_model_digest": "6ea2bcdbb3218a997cfef8834565fe846624ee25617f8a3f3cc7a085b660ce3d",
+    "rule_digest": "fc73fc8161d9cc1d323b85eb04037b065583f05957dc7e6f31d50cad1498598c",
+    "context_digest": "12c1d11d2ddfe6838b906e78a309098b75d92ee84eae7a2b9993c7a6bb508387",
+    "mapping_digest": "e347d01bc88099cf2c611526852601f205a8b588341ad1acc8a93bdaafcf7d55",
+    "source_manifest_digest": "6be69a38ea4a6fb754b71aefc1e67be1b576171321067e9920c561526362d251",
+    "context_block_ids": [
+      "block:pca:case",
+      "block:pca:glossary",
+      "block:pca:knowledge",
+      "block:pca:policy",
+      "block:pca:response",
+      "block:pca:tool",
+      "block:pca:workflow"
+    ],
+    "guardrail_ids": [
+      "authenticated_before_mutation",
+      "idempotency_required"
+    ],
+    "protocol_version": "cognitive-reasoning/2.0",
+    "compiler_version": "cognitive-engine-factory/0.1.0",
+    "metadata": {
+      "abox_included": false,
+      "case_types": [
+        "government.pca-routing"
+      ],
+      "context_block_count": 7,
+      "execution_model": "routing_case",
+      "function_count": 5,
+      "journey_types": [],
+      "label": "PCA 拟办行动建议 ContextEngine",
+      "route_count": 7,
+      "rule_count": 8,
+      "runtime_resource_count": 6,
+      "runtime_state_included": false
+    },
+    "package": {
+      "case_workflows": [
+        {
+          "case_type_id": "government.pca-routing",
+          "initial_state": "received",
+          "name": "政务责任拟办决策",
+          "states": [
+            {
+              "name": "已接收",
+              "state": "received"
+            },
+            {
+              "name": "证据已装载",
+              "state": "evidence_ready"
+            },
+            {
+              "name": "责任事项已编译",
+              "state": "matter_compiled"
+            },
+            {
+              "name": "职责推理中",
+              "state": "reasoning"
+            },
+            {
+              "name": "主协办裁决中",
+              "state": "adjudicating"
+            },
+            {
+              "name": "证据门禁已完成",
+              "state": "proof_checked"
+            },
+            {
+              "name": "拟办提案已形成",
+              "state": "proposed"
+            },
+            {
+              "name": "需要人工复核",
+              "state": "review_required"
+            },
+            {
+              "name": "拟办结果已发布",
+              "state": "released"
+            },
+            {
+              "name": "执行失败",
+              "state": "failed"
+            }
+          ],
+          "terminal_states": [
+            "released",
+            "failed"
+          ],
+          "transitions": [
+            {
+              "event": "evidence.loaded",
+              "from": "received",
+              "to": "evidence_ready"
+            },
+            {
+              "event": "matter.compiled",
+              "from": "evidence_ready",
+              "to": "matter_compiled"
+            },
+            {
+              "event": "reasoning.started",
+              "from": "matter_compiled",
+              "to": "reasoning"
+            },
+            {
+              "event": "adjudication.started",
+              "from": "reasoning",
+              "to": "adjudicating"
+            },
+            {
+              "event": "proof.checked",
+              "from": "adjudicating",
+              "to": "proof_checked"
+            },
+            {
+              "event": "proposal.created",
+              "from": "proof_checked",
+              "to": "proposed"
+            },
+            {
+              "event": "review.required",
+              "from": "proof_checked",
+              "to": "review_required"
+            },
+            {
+              "event": "proposal.released",
+              "from": "proposed",
+              "to": "released"
+            },
+            {
+              "event": "review.required",
+              "from": "proposed",
+              "to": "review_required"
+            },
+            {
+              "event": "case.reopened",
+              "from": "review_required",
+              "to": "received"
+            },
+            {
+              "event": "proposal.released",
+              "from": "review_required",
+              "to": "released"
+            },
+            {
+              "event": "case.reopened",
+              "from": "released",
+              "to": "received"
+            },
+            {
+              "event": "case.reopened",
+              "from": "failed",
+              "to": "received"
+            },
+            {
+              "event": "case.failed",
+              "from": "received",
+              "to": "failed"
+            },
+            {
+              "event": "case.failed",
+              "from": "evidence_ready",
+              "to": "failed"
+            },
+            {
+              "event": "case.failed",
+              "from": "matter_compiled",
+              "to": "failed"
+            },
+            {
+              "event": "case.failed",
+              "from": "reasoning",
+              "to": "failed"
+            },
+            {
+              "event": "case.failed",
+              "from": "adjudicating",
+              "to": "failed"
+            },
+            {
+              "event": "case.failed",
+              "from": "proof_checked",
+              "to": "failed"
+            }
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "deterministic": false,
+          "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+          "id": "pca.extract_facts",
+          "input_schema": "ActionClaimInput/1.0",
+          "kind": "candidate_generation",
+          "name": "事实与动作抽取",
+          "output_schema": "ActionClaimSet/1.0",
+          "purpose": "从事项原文提取对象、动作、时间、主体和证据片段",
+          "side_effect": false
+        },
+        {
+          "deterministic": true,
+          "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+          "id": "pca.compile_matter",
+          "input_schema": "ActionClaimSet/1.0",
+          "kind": "logic",
+          "name": "责任事项归一",
+          "output_schema": "ResponsibilityMatterSet/1.0",
+          "purpose": "把 ActionClaim 组合成边界明确的 ResponsibilityMatter 和 WorkItem",
+          "side_effect": false
+        },
+        {
+          "deterministic": true,
+          "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+          "id": "pca.prove_responsibility",
+          "input_schema": "ResponsibilityMatterSet/1.0",
+          "kind": "logic",
+          "name": "责任证明",
+          "output_schema": "ResponsibilityProofSet/1.0",
+          "purpose": "基于职责、权责函数、当前有效性和 Evidence 形成可审计证明",
+          "side_effect": false
+        },
+        {
+          "deterministic": true,
+          "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+          "id": "pca.adjudicate_roles",
+          "input_schema": "ResponsibilityProofSet/1.0",
+          "kind": "decision",
+          "name": "主办协办裁决",
+          "output_schema": "RoleDecisionSet/1.0",
+          "purpose": "按 WorkItem 独立裁决主办、协办或复核，不从组织名录直接推断",
+          "side_effect": false
+        },
+        {
+          "deterministic": true,
+          "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine.run_case",
+          "id": "pca.propose_route",
+          "input_schema": "RoleDecisionSet/1.0",
+          "kind": "proposal",
+          "name": "路由动作提案",
+          "output_schema": "PCAProposal/2.0",
+          "purpose": "将已证明的角色结论转换为绑定 RoutingCase、证据和版本的 PCAProposal",
+          "side_effect": false
+        }
+      ],
+      "journey_templates": [],
+      "knowledge": {
+        "context_blocks": [
+          {
+            "condition": null,
+            "content": {
+              "case_type_id": "government.pca-routing",
+              "goal": "把一次来文转换为可审计的责任拟办提案",
+              "outcome": "每个 WorkItem 都有证据闭合的角色结论或复核状态"
+            },
+            "disclosure": {
+              "level": 0,
+              "max_chars": null,
+              "mode": "always",
+              "reveal_condition": null
+            },
+            "id": "block:pca:case",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 100,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:routing-case",
+              "source_kind": "business_pull",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "case",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": {
+              "equals": "received",
+              "path": "case.current_state"
+            },
+            "content": {
+              "steps": [
+                "抽取事实",
+                "归一事项",
+                "召回候选",
+                "形成证明",
+                "裁决主协办",
+                "发布结果"
+              ]
+            },
+            "disclosure": {
+              "level": 0,
+              "max_chars": null,
+              "mode": "always",
+              "reveal_condition": null
+            },
+            "id": "block:pca:workflow",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 0,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:workflow",
+              "source_kind": "manual_card",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "workflow",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": {
+              "any": [
+                {
+                  "equals": "reasoning",
+                  "path": "case.current_state"
+                },
+                {
+                  "equals": "adjudicating",
+                  "path": "case.current_state"
+                },
+                {
+                  "equals": "proof_checked",
+                  "path": "case.current_state"
+                }
+              ]
+            },
+            "content": "动作事实不能直接推出角色；证据不闭合必须复核",
+            "disclosure": {
+              "level": 0,
+              "max_chars": null,
+              "mode": "always",
+              "reveal_condition": null
+            },
+            "id": "block:pca:policy",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 0,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:rules",
+              "source_kind": "business_pull",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "rule_policy",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": {
+              "equals": "proof_checked",
+              "path": "case.current_state"
+            },
+            "content": {
+              "guidance": "按事项、职责、权限、当前有效性和证据拼接证明链",
+              "topic": "责任证明"
+            },
+            "disclosure": {
+              "level": 1,
+              "max_chars": null,
+              "mode": "on_match",
+              "reveal_condition": null
+            },
+            "id": "block:pca:knowledge",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 0,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:proof",
+              "source_kind": "business_pull",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "knowledge",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": {
+              "equals": "proposed",
+              "path": "case.current_state"
+            },
+            "content": {
+              "action": "action.propose",
+              "name": "生成责任路由提案",
+              "side_effect": false
+            },
+            "disclosure": {
+              "level": 1,
+              "max_chars": null,
+              "mode": "on_match",
+              "reveal_condition": null
+            },
+            "id": "block:pca:tool",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 0,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:proposal",
+              "source_kind": "manual_card",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "tool",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": null,
+            "content": "RoutingCase、EntityMention、HandlingObject、ActionClaim、ResponsibilityMatter、WorkItem、OrganizationUnit、RoleAssignment、ResponsibilityProof、PCAProposal、主办、协办",
+            "disclosure": {
+              "level": 0,
+              "max_chars": null,
+              "mode": "always",
+              "reveal_condition": null
+            },
+            "id": "block:pca:glossary",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 60,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:glossary",
+              "source_kind": "business_pull",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "glossary",
+            "version": "2026-09-01.2"
+          },
+          {
+            "condition": null,
+            "content": "输出结论时同时给出 WorkItem、责任角色、证明链、证据引用和复核原因；不要把候选召回写成最终事实",
+            "disclosure": {
+              "level": 0,
+              "max_chars": null,
+              "mode": "always",
+              "reveal_condition": null
+            },
+            "id": "block:pca:response",
+            "kind": "context_block",
+            "metadata": {},
+            "priority": 0,
+            "provenance": {
+              "evidence_status": "asserted",
+              "observed_at": "2026-09-01T00:00:00+08:00",
+              "source_id": "pack:pca:response",
+              "source_kind": "manual_card",
+              "version": "2026-09-01.2"
+            },
+            "schema_version": "contextengine-context-block/1.0",
+            "scope": {},
+            "status": "active",
+            "type": "response",
+            "version": "2026-09-01.2"
+          }
+        ],
+        "context_types": [
+          {
+            "id": "case",
+            "label": "Routing Case",
+            "purpose": "本次拟办的状态、输入边界和待交付提案"
+          },
+          {
+            "id": "workflow",
+            "label": "Case Workflow",
+            "purpose": "一次拟办必须经过的状态迁移"
+          },
+          {
+            "id": "rule_policy",
+            "label": "Rule/Policy",
+            "purpose": "职责证据、主协办和复核边界"
+          },
+          {
+            "id": "knowledge",
+            "label": "Responsibility Knowledge",
+            "purpose": "职责、权限、组织与有效版本"
+          },
+          {
+            "id": "tool",
+            "label": "Tool",
+            "purpose": "当前状态允许调用的无副作用能力"
+          },
+          {
+            "id": "memory",
+            "label": "Case History",
+            "purpose": "同一 RoutingCase 的历史事件与复核记录"
+          },
+          {
+            "id": "glossary",
+            "label": "Glossary",
+            "purpose": "政务职责和拟办统一术语"
+          },
+          {
+            "id": "response",
+            "label": "Response",
+            "purpose": "拟办结论、证明、证据和复核原因的表达契约"
+          }
+        ],
+        "glossary_terms": [
+          {
+            "meaning": "从原文抽取出的对象与动作事实，不等于角色结论",
+            "term": "ActionClaim"
+          },
+          {
+            "meaning": "一次来文触发、以拟办提案或复核状态结束的有界责任决策",
+            "term": "RoutingCase"
+          },
+          {
+            "meaning": "材料中出现的实体短语，未经过办理对象提升门禁",
+            "term": "EntityMention"
+          },
+          {
+            "meaning": "同时绑定当前动作、WorkItem 和原文证据的办理目标",
+            "term": "HandlingObject"
+          },
+          {
+            "meaning": "经过对象、动作、边界归一后的责任事项",
+            "term": "ResponsibilityMatter"
+          },
+          {
+            "meaning": "可以独立判断主办或协办的最小工作单元",
+            "term": "WorkItem"
+          },
+          {
+            "meaning": "由职责、权限、当前有效性和证据组成的可审计证明链",
+            "term": "ResponsibilityProof"
+          },
+          {
+            "meaning": "承担主办、协办或复核角色的部门、街道或机构",
+            "term": "OrganizationUnit"
+          },
+          {
+            "meaning": "绑定 RoutingCase、WorkItem、角色分配、证明和版本的拟办行动建议",
+            "term": "PCAProposal"
+          },
+          {
+            "meaning": "对核心结果或不可替代法定程序承担最终交付责任的单位",
+            "term": "主办"
+          },
+          {
+            "meaning": "对独立且必要的工作单元承担协同责任的单位",
+            "term": "协办"
+          }
+        ],
+        "rules": [
+          {
+            "description": "ActionClaim 只表达原文动作事实，不能直接作为主办或协办答案",
+            "id": "ER-001",
+            "name": "action_is_fact"
+          },
+          {
+            "description": "必须先形成 ResponsibilityMatter，再召回职责和组织候选",
+            "id": "ER-002",
+            "name": "matter_before_candidate"
+          },
+          {
+            "description": "职责候选只用于召回，不能替代 ResponsibilityProof 或 RoleDecision",
+            "id": "ER-003",
+            "name": "candidate_is_not_decision"
+          },
+          {
+            "description": "RoleDecision 必须关联闭合的 ResponsibilityProof 和 EvidenceRef",
+            "id": "ER-004",
+            "name": "evidence_gate"
+          },
+          {
+            "description": "主办、协办裁决必须在 WorkItem 粒度完成，再投影到文档或事项",
+            "id": "ER-005",
+            "name": "work_item_adjudication"
+          },
+          {
+            "description": "协办需要证明对独立且必要工作单元有实际贡献，不能按组织名录推断",
+            "id": "ER-006",
+            "name": "independent_contribution"
+          },
+          {
+            "description": "证据不闭合时进入 review，不以置信度分数替代事实补全",
+            "id": "ER-007",
+            "name": "review_on_gap"
+          },
+          {
+            "description": "行业包只生成绑定 RoutingCase 的可审计 PCAProposal，不直接写入外部政务系统",
+            "id": "ER-008",
+            "name": "proposal_is_side_effect_free"
+          }
+        ]
+      },
+      "logic": {
+        "execution_mode": "deterministic_declarative",
+        "relation_rules": [
+          {
+            "description": "ActionClaim 只表达原文动作事实，不能直接作为主办或协办答案",
+            "id": "ER-001",
+            "name": "action_is_fact"
+          },
+          {
+            "description": "必须先形成 ResponsibilityMatter，再召回职责和组织候选",
+            "id": "ER-002",
+            "name": "matter_before_candidate"
+          },
+          {
+            "description": "职责候选只用于召回，不能替代 ResponsibilityProof 或 RoleDecision",
+            "id": "ER-003",
+            "name": "candidate_is_not_decision"
+          },
+          {
+            "description": "RoleDecision 必须关联闭合的 ResponsibilityProof 和 EvidenceRef",
+            "id": "ER-004",
+            "name": "evidence_gate"
+          },
+          {
+            "description": "主办、协办裁决必须在 WorkItem 粒度完成，再投影到文档或事项",
+            "id": "ER-005",
+            "name": "work_item_adjudication"
+          },
+          {
+            "description": "协办需要证明对独立且必要工作单元有实际贡献，不能按组织名录推断",
+            "id": "ER-006",
+            "name": "independent_contribution"
+          },
+          {
+            "description": "证据不闭合时进入 review，不以置信度分数替代事实补全",
+            "id": "ER-007",
+            "name": "review_on_gap"
+          },
+          {
+            "description": "行业包只生成绑定 RoutingCase 的可审计 PCAProposal，不直接写入外部政务系统",
+            "id": "ER-008",
+            "name": "proposal_is_side_effect_free"
+          }
+        ]
+      },
+      "manifest": {
+        "artifact_kind": "reasoning_package",
+        "label": "PCA 拟办行动建议 ContextEngine",
+        "pack_id": "pca-context-engine",
+        "protocol_version": "cognitive-reasoning/2.0",
+        "revision": "2026-09-01.2"
+      },
+      "ontology": {
+        "classes": [
+          {
+            "attributes": [
+              "display_name"
+            ],
+            "id": "Entity",
+            "parent": null
+          },
+          {
+            "attributes": [
+              "title",
+              "document_type",
+              "received_at"
+            ],
+            "id": "SourceDocument",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "text",
+              "entity_type",
+              "locator"
+            ],
+            "id": "EntityMention",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "object_type",
+              "scope",
+              "status"
+            ],
+            "id": "HandlingObject",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "name",
+              "org_code",
+              "org_type",
+              "current_duty_status"
+            ],
+            "id": "OrganizationUnit",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "case_type_id",
+              "current_state",
+              "status",
+              "runtime_revision"
+            ],
+            "id": "RoutingCase",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "event_type",
+              "occurred_at",
+              "from_state",
+              "to_state"
+            ],
+            "id": "RoutingCaseEvent",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "intent_code",
+              "name",
+              "polarity"
+            ],
+            "id": "Intent",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "action_type",
+              "object_ref",
+              "span",
+              "modality"
+            ],
+            "id": "ActionClaim",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "handling_request",
+              "boundary",
+              "status"
+            ],
+            "id": "ResponsibilityMatter",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "work_item_code",
+              "stage",
+              "status"
+            ],
+            "id": "WorkItem",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "source_id",
+              "quote",
+              "locator",
+              "observed_at",
+              "evidence_status"
+            ],
+            "id": "EvidenceRef",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "proof_status",
+              "proof_version",
+              "closed_at"
+            ],
+            "id": "ResponsibilityProof",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "role",
+              "status",
+              "decision_source"
+            ],
+            "id": "RoleAssignment",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "case_type_id",
+              "route_kind",
+              "requires_human_review"
+            ],
+            "id": "RouteDefinition",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "route_id",
+              "status",
+              "idempotency_key"
+            ],
+            "id": "PCAProposal",
+            "parent": "Entity"
+          },
+          {
+            "attributes": [
+              "outcome_code",
+              "status",
+              "receipt_ref"
+            ],
+            "id": "OutcomeReceipt",
+            "parent": "Entity"
+          }
+        ],
+        "relations": [
+          {
+            "domain": "RoutingCaseEvent",
+            "id": "TRIGGERS_CASE",
+            "range": "RoutingCase",
+            "transitive": false
+          },
+          {
+            "domain": "RoutingCase",
+            "id": "HAS_EVENT",
+            "range": "RoutingCaseEvent",
+            "transitive": false
+          },
+          {
+            "domain": "RoutingCase",
+            "id": "USES_SOURCE",
+            "range": "SourceDocument",
+            "transitive": false
+          },
+          {
+            "domain": "SourceDocument",
+            "id": "MENTIONS",
+            "range": "EntityMention",
+            "transitive": false
+          },
+          {
+            "domain": "EntityMention",
+            "id": "PROMOTES_TO",
+            "range": "HandlingObject",
+            "transitive": false
+          },
+          {
+            "domain": "SourceDocument",
+            "id": "HAS_ACTION_CLAIM",
+            "range": "ActionClaim",
+            "transitive": false
+          },
+          {
+            "domain": "ActionClaim",
+            "id": "HAS_INTENT",
+            "range": "Intent",
+            "transitive": false
+          },
+          {
+            "domain": "ActionClaim",
+            "id": "COMPILES_MATTER",
+            "range": "ResponsibilityMatter",
+            "transitive": false
+          },
+          {
+            "domain": "RoutingCase",
+            "id": "HAS_MATTER",
+            "range": "ResponsibilityMatter",
+            "transitive": false
+          },
+          {
+            "domain": "ResponsibilityMatter",
+            "id": "CONTAINS_WORK_ITEM",
+            "range": "WorkItem",
+            "transitive": false
+          },
+          {
+            "domain": "WorkItem",
+            "id": "TARGETS",
+            "range": "HandlingObject",
+            "transitive": false
+          },
+          {
+            "domain": "Entity",
+            "id": "SUPPORTED_BY",
+            "range": "EvidenceRef",
+            "transitive": false
+          },
+          {
+            "domain": "WorkItem",
+            "id": "HAS_PROOF",
+            "range": "ResponsibilityProof",
+            "transitive": false
+          },
+          {
+            "domain": "WorkItem",
+            "id": "ASSIGNS_ROLE",
+            "range": "RoleAssignment",
+            "transitive": false
+          },
+          {
+            "domain": "RoleAssignment",
+            "id": "ASSIGNED_UNIT",
+            "range": "OrganizationUnit",
+            "transitive": false
+          },
+          {
+            "domain": "RoutingCase",
+            "id": "PRODUCES",
+            "range": "PCAProposal",
+            "transitive": false
+          },
+          {
+            "domain": "PCAProposal",
+            "id": "SELECTS_ROUTE",
+            "range": "RouteDefinition",
+            "transitive": false
+          },
+          {
+            "domain": "PCAProposal",
+            "id": "RESULTS_IN",
+            "range": "OutcomeReceipt",
+            "transitive": false
+          }
+        ]
+      },
+      "policy": {
+        "context_policy": {
+          "disclosure_level": null,
+          "include_candidates": false,
+          "include_quarantined": false,
+          "max_items_per_type": 20,
+          "progressive_disclosure": true,
+          "token_budget": null
+        },
+        "guardrail_ids": [
+          "authenticated_before_mutation",
+          "idempotency_required"
+        ],
+        "guardrails": [
+          {
+            "action_types": [],
+            "condition": {
+              "equals": false,
+              "path": "authenticated"
+            },
+            "description": "",
+            "effect": "deny",
+            "id": "authenticated_before_mutation",
+            "kind": "guardrail",
+            "name": "身份核验前不可改变业务状态",
+            "priority": 100,
+            "revision": "",
+            "status": "active"
+          }
+        ],
+        "require_authentication": true
+      },
+      "route_definitions": [
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "source_obligation",
+              "delivery_target"
+            ]
+          },
+          "name": "商请报送",
+          "requires_human_review": false,
+          "route_id": "route:submit-material",
+          "terminal": true,
+          "trigger_modes": [
+            "商请报送"
+          ],
+          "workflow_profile": [
+            "识别报送对象",
+            "核验材料范围",
+            "形成报送/反馈责任"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "source_obligation",
+              "opinion_scope"
+            ]
+          },
+          "name": "征求意见回复",
+          "requires_human_review": false,
+          "route_id": "route:reply-consultation",
+          "terminal": true,
+          "trigger_modes": [
+            "征求意见回复"
+          ],
+          "workflow_profile": [
+            "识别意见主题",
+            "核验专业输入",
+            "形成回复责任"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "work_item",
+              "responsibility_proof"
+            ]
+          },
+          "name": "分办落实",
+          "requires_human_review": false,
+          "route_id": "route:assign-execution",
+          "terminal": true,
+          "trigger_modes": [
+            "分办落实"
+          ],
+          "workflow_profile": [
+            "拆分 WorkItem",
+            "形成主协办证明",
+            "发布办理责任"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "resolution_item",
+              "responsibility_proof"
+            ]
+          },
+          "name": "议定事项落实",
+          "requires_human_review": false,
+          "route_id": "route:implement-resolution",
+          "terminal": true,
+          "trigger_modes": [
+            "议定事项落实"
+          ],
+          "workflow_profile": [
+            "识别议定事项",
+            "绑定责任对象",
+            "形成落实责任"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "source_document"
+            ]
+          },
+          "name": "阅处",
+          "requires_human_review": false,
+          "route_id": "route:read-circulate",
+          "terminal": true,
+          "trigger_modes": [
+            "阅处"
+          ],
+          "workflow_profile": [
+            "确认阅知范围",
+            "记录阅处结果"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "source_obligation",
+              "upward_target"
+            ]
+          },
+          "name": "转报上级",
+          "requires_human_review": false,
+          "route_id": "route:escalate-upward",
+          "terminal": true,
+          "trigger_modes": [
+            "转报上级"
+          ],
+          "workflow_profile": [
+            "识别转报对象",
+            "核验材料与时限",
+            "形成转报责任"
+          ]
+        },
+        {
+          "case_type_id": "government.pca-routing",
+          "evidence_policy": {
+            "required": [
+              "review_reason"
+            ]
+          },
+          "name": "复核/补证",
+          "requires_human_review": true,
+          "route_id": "route:review-required",
+          "route_kind": "control",
+          "terminal": false,
+          "trigger_modes": [
+            "复核",
+            "证据不足",
+            "无法判定"
+          ],
+          "workflow_profile": [
+            "记录证据缺口",
+            "人工复核",
+            "重新裁决"
+          ]
+        }
+      ],
+      "runtime_binding": {
+        "engine_id": "pca-context-engine",
+        "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine",
+        "kind": "pca_context_engine",
+        "runtime_bundle_revision": "pca-runtime/2026-09-01.2",
+        "runtime_bundle_sha256": "c77e00b78ac4e137e3034ebcb1e92abbcc549639182cc723ee9f2861cb9f2457",
+        "runtime_root": "pca_runtime",
+        "source_boundary": "当前 EventRouting route-futian-document runtime 的迁移快照；评测 Gold、凭证和外部副作用不进入运行包。",
+        "source_repository": "EventRouting"
+      },
+      "runtime_resources": [
+        {
+          "capabilities": [
+            "facts",
+            "relations",
+            "routing_cases",
+            "routing_case_events",
+            "trace_index"
+          ],
+          "configuration": {
+            "append_only_events": true,
+            "mode": "wal",
+            "path_env": "COGNITIVE_SQLITE_PATH"
+          },
+          "kind": "persistence",
+          "required": true,
+          "resource_id": "persistence:sqlite",
+          "role": "authoritative_local_state",
+          "technology": "sqlite"
+        },
+        {
+          "capabilities": [
+            "embedding_lookup",
+            "vector_recall"
+          ],
+          "configuration": {
+            "must_not_close_proof": true,
+            "path_env": "COGNITIVE_SQLITE_PATH",
+            "table": "embedding_index"
+          },
+          "kind": "retrieval_index",
+          "required": false,
+          "resource_id": "persistence:sqlite-vec",
+          "role": "semantic_candidate_recall",
+          "technology": "sqlite-vec"
+        },
+        {
+          "configuration": {
+            "credential_env": "COGNITIVE_MODEL_API_KEY",
+            "model_env": "COGNITIVE_REASONING_MODEL"
+          },
+          "kind": "llm",
+          "required": true,
+          "resource_id": "model:reasoning",
+          "role": "reasoning_and_adjudication",
+          "technology": "openai_compatible"
+        },
+        {
+          "configuration": {
+            "fallback": "model:reasoning",
+            "model_env": "COGNITIVE_ASSIST_MODEL"
+          },
+          "kind": "llm",
+          "required": false,
+          "resource_id": "model:assist",
+          "role": "candidate_extraction_and_assistance",
+          "technology": "openai_compatible"
+        },
+        {
+          "configuration": {
+            "default": "text-embedding-v4",
+            "model_env": "COGNITIVE_EMBEDDING_MODEL"
+          },
+          "kind": "embedding_model",
+          "required": false,
+          "resource_id": "model:embedding",
+          "role": "vector_indexing_and_recall",
+          "technology": "openai_compatible"
+        },
+        {
+          "capabilities": [
+            "read_external_context",
+            "submit_action_proposal",
+            "receive_outcome_receipt"
+          ],
+          "configuration": {
+            "endpoint_env": "COGNITIVE_MCP_ENDPOINT",
+            "mutations_require_action_guard": true
+          },
+          "kind": "mcp",
+          "required": false,
+          "resource_id": "mcp:external-tools",
+          "role": "external_read_and_action_adapters",
+          "technology": "model_context_protocol"
+        }
+      ],
+      "schema_version": "cognitive-reasoning-package/2.0",
+      "schemas": {
+        "request": {
+          "properties": {
+            "artifact_id": "string",
+            "case_id": "string|null",
+            "journey_id": "string|null",
+            "protocol_version": "string",
+            "request_id": "string",
+            "subject": {
+              "id": "string",
+              "kind": "journey|routing_case"
+            }
+          },
+          "required": [
+            "protocol_version",
+            "request_id",
+            "artifact_id",
+            "subject"
+          ]
+        },
+        "result": {
+          "properties": {
+            "action_proposals": "array",
+            "evidence_refs": "array",
+            "proof": "array",
+            "status": "string",
+            "trace_ref": "string|null"
+          },
+          "required": [
+            "protocol_version",
+            "request_id",
+            "status",
+            "artifact_id"
+          ]
+        }
+      },
+      "sources": {
+        "manifest": {
+          "files": [
+            {
+              "path": "functions/runtime-functions.json",
+              "sha256": "39ee1db75f28721b9137090a361f9fdfee655844dd39a7b7de15924d66aa1541"
+            },
+            {
+              "path": "knowledge/context_blocks.json",
+              "sha256": "756deb49862d38746ec77b1f75ba5b8e5f1505c72730eaf9993d17b89e757535"
+            },
+            {
+              "path": "knowledge/context_types.json",
+              "sha256": "8b4406ef0321df3ad3e5ac1fd59cd311d1fc8f399f4627869badf7e0260223bb"
+            },
+            {
+              "path": "knowledge/glossary.json",
+              "sha256": "ca86ba89fe204b5bbed451bcc3bd471ea9c3eb26301bd050478880c78f9b549f"
+            },
+            {
+              "path": "knowledge/rules.json",
+              "sha256": "96072e700e13939547345d76eaafb20d48862dddb7c39a44dcbb5430969a7c15"
+            },
+            {
+              "path": "mappings/sources.json",
+              "sha256": "7fb43dcc57393d80049cb23178affb5288353e22e73a5b38a66f0be8014bba3d"
+            },
+            {
+              "path": "ontology/classes.json",
+              "sha256": "5037eeaa5a3477cb476f5f618fd5b4be7855c6a9956419f3815dcf8a28a1289c"
+            },
+            {
+              "path": "ontology/relations.json",
+              "sha256": "94fd2f12642efc7064f7bc53341d075b06ed51df4c28af23ad15081355d5d26a"
+            },
+            {
+              "path": "ontology/route_definitions.json",
+              "sha256": "d674a1cdfc6772a3bdcfcd4c9e8c2766cb1ef322225fbaa12dfb81c425cfca83"
+            },
+            {
+              "path": "ontology/routing_case_workflow.json",
+              "sha256": "986afc8f78c7762e4d5342bf011dc63fc73f5104d9cf4ed78dfc57fd2de5583a"
+            },
+            {
+              "path": "ontology/schema.json",
+              "sha256": "1c304106d37167c0f7b3a35b2ba284394c0b5907ed96dafdb8d184c6601d8409"
+            },
+            {
+              "path": "ontology/route_definitions.json",
+              "sha256": "d674a1cdfc6772a3bdcfcd4c9e8c2766cb1ef322225fbaa12dfb81c425cfca83"
+            },
+            {
+              "path": "ontology/routing_case_workflow.json",
+              "sha256": "986afc8f78c7762e4d5342bf011dc63fc73f5104d9cf4ed78dfc57fd2de5583a"
+            },
+            {
+              "path": "runtime/resources.json",
+              "sha256": "9e9ebcf6ab7caf1f3c5c57ce6b87f24823792e49fa90074e4ca70ea51d25ea08"
+            }
+          ],
+          "manifest": {
+            "case_workflow_files": [
+              "ontology/routing_case_workflow.json"
+            ],
+            "function_manifest_files": [
+              "functions/runtime-functions.json"
+            ],
+            "knowledge_files": [
+              "knowledge/context_types.json",
+              "knowledge/context_blocks.json",
+              "knowledge/glossary.json",
+              "knowledge/rules.json"
+            ],
+            "label": "PCA 拟办行动建议 ContextEngine",
+            "mapping_files": [
+              "mappings/sources.json"
+            ],
+            "pack_id": "pca-context-engine",
+            "revision": "2026-09-01.2",
+            "route_definition_files": [
+              "ontology/route_definitions.json"
+            ],
+            "runtime_binding": {
+              "engine_id": "pca-context-engine",
+              "entrypoint": "context_engine.adapters.pca.instance:PCAContextEngine",
+              "kind": "pca_context_engine",
+              "runtime_bundle_revision": "pca-runtime/2026-09-01.2",
+              "runtime_bundle_sha256": "c77e00b78ac4e137e3034ebcb1e92abbcc549639182cc723ee9f2861cb9f2457",
+              "runtime_root": "pca_runtime",
+              "source_boundary": "当前 EventRouting route-futian-document runtime 的迁移快照；评测 Gold、凭证和外部副作用不进入运行包。",
+              "source_repository": "EventRouting"
+            },
+            "runtime_resource_files": [
+              "runtime/resources.json"
+            ],
+            "schema_version": "contextengine-industry-pack/1.0",
+            "tbox_dir": "ontology"
+          }
+        },
+        "mappings": {
+          "document": {
+            "creates": "RoutingCase",
+            "document_id": "entity_id",
+            "document_type": "document_type",
+            "emits_event": "document.received",
+            "quote": "quote",
+            "received_at": "observed_at"
+          },
+          "evidence": {
+            "locator": "locator",
+            "observed_at": "observed_at",
+            "quote": "quote",
+            "source_id": "source_id"
+          },
+          "human_review": {
+            "decision": "decision_status",
+            "reason": "reason",
+            "review_id": "source_id"
+          },
+          "organization_directory": {
+            "current_duty_status": "status",
+            "name": "display_name",
+            "org_code": "external_id"
+          },
+          "responsibility_knowledge": {
+            "authority_function": "function_code",
+            "effective_from": "valid_from",
+            "effective_to": "valid_to",
+            "matter_type": "matter_type"
+          },
+          "source_repository": {
+            "authority_data": "runtime/data/{ontology,knowledge,schema}",
+            "migration_boundary": "pca_runtime/",
+            "name": "EventRouting",
+            "runtime_skill": "runtime/skills/route-futian-document"
+          }
+        }
+      },
+      "tests": {
+        "sealed_cases_included": false,
+        "supported_suites": [
+          "contract",
+          "unit",
+          "simulation",
+          "context",
+          "smoke"
+        ]
+      }
+    },
+    "policy_digest": "34c7e65ea0f39be892c99142238d139b0a44dc44ed01f939ece6b887e6d522d3",
+    "guardrail_digest": "b81a6e5edeb420e9f3ae6c85f925e3be80daae81f95a5116b3dff6033e9cd524",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "kind": "inference_machine_artifact",
+    "build_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252",
+    "status": "built",
+    "created_at": "2026-09-01T01:47:46.801546+00:00",
+    "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252"
+  },
+  "evaluation": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "passed": true,
+    "case_count": 102,
+    "cases": [
+      {
+        "business_exact": false,
+        "case_id": "6f2af993-6e15-4fdb-a011-9fd456f19354",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a0640a4ed-5d6a-43e5-9c5c-f451553f6451a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a11182a43-92ec-4cc8-a81f-128c85d7a653a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a12978f72-7c13-4085-8a00-1e5e7a0a754fa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a1465412c-3395-450c-9c66-9673ed6df154a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a15fe18f3-af3c-41b3-8f1f-a7b6b0704235a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a17acd8f8-47cf-4401-b905-f187bca43090a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a190291da-481f-4225-ae9d-8f65b61335eea",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a1b1eb0fa-7e9b-4722-86c7-e03f00960292a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a1ccd5c23-eab8-43a2-8522-ad4ac01a82d3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a1e147d54-8337-403f-9ee2-4b1950b0f93ea",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a20783588-b23d-49c9-84d2-34a28c9f0d59a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a22100eb1-16cd-4faa-9010-69073b627f29a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a2c72882d-2c9b-4756-8b41-95176674405fa",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a32348cf2-1e0e-4fe9-965c-c156db731ef3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a35b32175-0315-474c-9c74-ce1bca91c529a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a35f7cffe-fb83-4b6f-9923-09cc42b7271ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a3ad388c0-e88d-412b-8d43-69a25b59631ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a3f53b41a-17b7-4037-8eb1-39ed5ad1f431a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a40557db2-3ee8-419f-a493-5a55e25e7e8aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a42046688-f4fb-4991-8bbf-49a484006654a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a45720ec4-d4ae-4c02-9855-971b37bbe871a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a45f726cb-d4e3-4d00-a096-e74285984923a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a47e07dd0-dbec-45d7-b3c4-1372f9d7719aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a4b6346ed-01e5-44b8-aded-c733e235fa2fa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a506101ad-eb58-4cf6-b176-4962278f5f5ea",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a51ed2250-3310-42ff-b0a4-f17eeed47844a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a53e31a37-e01a-4cf0-b3e9-960eb5a3f73fa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a58cc1cdf-548b-45f5-991a-439c70713b82a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a6219238a-f016-4b02-983e-b4f5fd0ead82a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a67a3e2cb-7cf3-4cdf-bc92-9134642d5131a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a6a4aa99e-8757-43d9-b975-3140b19b546ea",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a6e09a3d2-acac-40e6-8c29-2e1825992870a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a7543a56d-da56-4fd5-8e83-14daa758768da",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a7e1b297d-12d9-4104-9a1f-d4fdf0fd9be3a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a8856deef-9737-418d-aaa8-4634cf74be38a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a88853213-df27-40af-aa45-b0df558f07eca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a89f74a79-aa10-47c2-94d2-af0688ee57a9a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a8ac2e23b-e67c-41dd-bfd0-dbf25f843ebfa",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a8cbaa27f-5d0a-4931-a664-b795873a4e4fa",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a8dbed9f1-3549-468f-88db-270f0b765f9ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+        "passed": true,
+        "score_status": "provisional_scored"
+      }
+    ],
+    "mode": "migrated_pca_runtime_sharded",
+    "dataset_id": "pca-eventrouting-source-102",
+    "dataset_revision": "2026-08-31.102-b6ccb767aadc",
+    "dataset_digest": "sha256:d9cd50f320fdaebf17fe1a29b3588b26ef2cb860c279108a2c63b6ccb767aadc",
+    "report_digest": "400ae267dba9ca5c3499864319cf9ad4521ccd7dcdf24743f9c0f7fc8df90336"
+  },
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "eligible": true,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": true,
+      "validation": true
+    },
+    "failures": [],
+    "validation_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e",
+    "test_digest": "400ae267dba9ca5c3499864319cf9ad4521ccd7dcdf24743f9c0f7fc8df90336",
+    "simulation_digest": "",
+    "report_digest": "fccfd8cab205bfce4b4e5aa6f0185c7646dbd747098d8fcabc6f05a09a136198"
+  },
+  "release": {
+    "schema_version": "contextengine-release-snapshot/1.0",
+    "snapshot_id": "release:artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9:staging",
+    "pack_id": "pca-context-engine",
+    "revision": "2026-09-01.2",
+    "context_block_ids": [
+      "block:pca:case",
+      "block:pca:glossary",
+      "block:pca:knowledge",
+      "block:pca:policy",
+      "block:pca:response",
+      "block:pca:tool",
+      "block:pca:workflow"
+    ],
+    "policy_revision": "policy:34c7e65ea0f39be8",
+    "knowledge_revision": "knowledge:pca-context-engine:2026-09-01.2",
+    "simulation_suite_id": "",
+    "status": "staging",
+    "parent_id": null,
+    "created_at": "2026-09-01T01:47:46.804120+00:00",
+    "metadata": {
+      "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+      "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252",
+      "verification_digest": "fccfd8cab205bfce4b4e5aa6f0185c7646dbd747098d8fcabc6f05a09a136198",
+      "actor": "pca-context-engine-suite-attestation",
+      "protocol_version": "cognitive-reasoning/2.0"
+    },
+    "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252",
+    "validation_report_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e",
+    "test_report_digest": "400ae267dba9ca5c3499864319cf9ad4521ccd7dcdf24743f9c0f7fc8df90336",
+    "simulation_report_digest": "",
+    "compiler_version": "cognitive-engine-factory/0.1.0"
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+  "source_fingerprint": "ce04babbbc50d2205a904443c33ef5f4c9ec0b9282067a5a4d79f6344305f20c",
+  "package_fingerprint": "106627c43f58dbf2579e0c4b557e8b8ace66f86307e6c43bad9e6de0d211b556",
+  "document": {
+    "title": "关于市容环境品质提升工作推进会的交办事项",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "38fb19a1fa5b8d117f6d5cd63128c81bdffed997899edc8caa265af5dcc77f94",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/关于市容环境品质提升工作推进会的交办事项.docx",
+      "name": "关于市容环境品质提升工作推进会的交办事项.docx",
+      "format": "docx",
+      "size_bytes": 16386,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "debbbd0a57290fb22f8d586e34d66577a2e5abbfdf127dcbdc0b96fc5894a859",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/关于市容环境品质提升工作推进会的交办事项.ofd",
+      "name": "关于市容环境品质提升工作推进会的交办事项.ofd",
+      "format": "ofd",
+      "size_bytes": 89821,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "c568eb3d333fa09abae4190778fd8589cb70bd568ba7c992d21df9c269bb40a5",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 162628,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "444d2e674368b6148bb1ca03d0a87c5ed45b008b9c9c54fdd346bf2b7a624cf3",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 51354,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 91288,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "23958371464e3dc1c7ff6959f40dfcf5e6cfdfc5437989e3b09edbfbaa4459dc",
+      "path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6240,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n关于市容环境品质提升工作推进会的交办事项2026年6月30日下午，代金涛副市长主持召开市容环境品质提升工作推进会，听取市城管和综合执法局及各相关单位工作情况汇报，部署市容环境品质提升重点工作。交办事项如下：一、市城管和综合执法局紧盯市容环境整治提升核心项目实施进度，强化督导调度，督促各区（新区、合作区）在确保质量和安全的前提下，严格按照时间节点推进项目高质量完工。各区（新区、合作区）落实属地主体责任，统筹推进项目建设，规范项目资金使用，确保工程高质量如期投用、惠及民生，持续改善辖区市容环境品质。二、即日起在全市范围内启动治理违规占道经营、环境卫生深度保洁、城市家具及户外广告“做减法”三项攻坚行动。市城管和综合执法局牵头，健全市区常态化会商机制，联动各区及各行业主管部门，及时化解跨领域、跨区域权属争议及执行分歧，推动各项整治措施落地见效，筑牢城市环境精细化、常态化、长效化治理根基。三、各区、各部门立足职能，强化协同，一体推进市容环境品质提升与设施规范整治：一是加强杆件设施综合整治。市城管\n\n## 第 2 页\n\n和综合执法局、各区（新区、合作区）会同市交通、公安、交警、工信等部门，全面排查并分类整治道路及绿地杆件，统一拆除闲置废弃杆件，对具备条件的杆件实施“多杆合一、减杆留牌”改造，同步修复破损路面；对因权属争议导致推进困难的，应及时上报市级统筹部门研究处置标准，统一执行口径。二是加强路面护栏与岗亭规范清理。市交通运输局会同城管、交警部门加大冗余护栏清拆力度，联动市环水集团治理凹凸井盖，提升路面平整度。市公安局、团市委等部门按职责做好警亭、志愿服务U站等管护，拆除废弃闲置亭体，强化在用亭体保洁。报业集团、市邮政分公司落实主体责任，加快清拆超期报刊亭；市口岸办统筹推进口岸区域市容秩序整治，巩固提升口岸整体环境品质，切实提升旅客出行体验。三是加强绿化景观风貌管控。市城管和综合执法局会同市交通运输局、总师团队，全面排查城市道路交叉口、转弯处等关键节点绿化，以通行安全为首要原则，参照工地围挡通透要求，整改遮挡视线绿植等问题；强化绿化设计方案前置审核，杜绝重景观、轻安全的设计导向。坚持经济、简约、实用原则，针对道路安全岛、人行道隔离岛，减少大面积花草栽植，降低后期管养负荷；针对城市重点区域，适度采用精致设计，提升环境品质；针对非重点区域，充分利用原有设施基础，严控额外装饰、过度美化。\n\n## 第 3 页\n\n（此页无正文）市政府办公厅2026年7月5日（联系人：市府办城建处余文学，13688831626）",
+    "primary_text_sha256": "46a8ea579bb968703a8d5697fd339ebdef0febf02084a54adcfda023e5d06234",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/关于市容环境品质提升工作推进会的交办事项.ofd",
+      "text_source_path": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa/原文/关于市容环境品质提升工作推进会的交办事项.ofd",
+      "text_source_sha256": "debbbd0a57290fb22f8d586e34d66577a2e5abbfdf127dcbdc0b96fc5894a859",
+      "primary_text_chars": 1073,
+      "selected_text_chars": 1073
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各区（新区、合作区）落实属地主体责任，统筹推进项目建设，规范项目资金使用，确保工程高质量如期投用、惠及民生，持续改善辖区市容环境品质。",
+        "start": 193,
+        "end": 260,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "市城管和综合执法局牵头，健全市区常态化会商机制，联动各区及各行业主管部门，及时化解跨领域、跨区域权属争议及执行分歧，推动各项整治措施落地见效，筑牢城市环境精细化、常态化、长效化治理根基。",
+        "start": 312,
+        "end": 405,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "市交通运输局会同城管、交警部门加大冗余护栏清拆力度，联动市环水集团治理凹凸井盖，提升路面平整度。",
+        "start": 622,
+        "end": 670,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "市口岸办统筹推进口岸区域市容秩序整治，巩固提升口岸整体环境品质，切实提升旅客出行体验。",
+        "start": 745,
+        "end": 788,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "市城管和综合执法局会同市交通运输局、总师团队，全面排查城市道路交叉口、转弯处等关键节点绿化，以通行安全为首要原则，参照工地围挡通透要求，整改遮挡视线绿植等问题；强化绿化设计方案前置审核，杜绝重景观、轻安全的设计导向。",
+        "start": 801,
+        "end": 909,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:801-909",
+          "source_quote": "市城管和综合执法局会同市交通运输局、总师团队，全面排查城市道路交叉口、转弯处等关键节点绿化，以通行安全为首要原则，参照工地围挡通透要求，整改遮挡视线绿植等问题；强化绿化设计方案前置审核，杜绝重景观、轻安全的设计导向。",
+          "actions": [
+            "排查",
+            "整改"
+          ],
+          "object": "城市道路交叉口、转弯处等关键节点绿化，以通行安全为首要原则，参照工地围挡通透要求，整改遮挡视线绿植等问题",
+          "actors": [
+            {
+              "source_actor": "市城管和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市交通运输局",
+              "canonical_unit": "市交通局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "城管局",
+          "source_actor": "市城管和综合执法局",
+          "source_type": "explicit_current_task_lead_relation",
+          "source_tier": "E1",
+          "source_locator": "chars:312-405",
+          "source_quote": "市城管和综合执法局牵头，健全市区常态化会商机制，联动各区及各行业主管部门，及时化解跨领域、跨区域权属争议及执行分歧，推动各项整治措施落地见效，筑牢城市环境精细化、常态化、长效化治理根基。",
+          "role_signal": "explicit_current_task_lead",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": false,
+          "event_ids": [
+            "EV-002"
+          ],
+          "decision_semantics": "explicit current-task lead evidence"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "市交通局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市交通运输局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、执法、排查、整改"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市城管和综合执法局会同市交通运输局、总师团队，全面排查城市道路交叉口、转弯处等关键节点绿化，以通行安全为首要原则，参照工地围挡通透要求，整改遮挡视线绿植等问题"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:801-880",
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 5,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 1,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-4fca6ff94404140562f8",
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "role": "lead",
+      "unit": "区城管局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同市交通局福田局、福田交警大队、区科工信局等相关部门及各街道办，认真抓好会议交办事项执行落实：一是统筹推进市容环境整治提升项目建设，确保按期高质量完工",
+      "locator": "chars:953-1049",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-10d728256f7d3ec6ad8b",
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "role": "lead",
+      "unit": "认真抓好会议交办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同市交通局福田局、福田交警大队、区科工信局等相关部门及各街道办，认真抓好会议交办事项执行落实：一是统筹推进市容环境整治提升项目建设，确保按期高质量完工",
+      "locator": "chars:953-1049",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d9668f0f6f3a73b2f53d",
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同市交通局福田局、福田交警大队、区科工信局等相关部门及各街道办，认真抓好会议交办事项执行落实：一是统筹推进市容环境整治提升项目建设，确保按期高质量完工",
+      "locator": "chars:953-1049",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8f3249ca8e86c9df8ed8",
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "role": "co",
+      "unit": "福田交警大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同市交通局福田局、福田交警大队、区科工信局等相关部门及各街道办，认真抓好会议交办事项执行落实：一是统筹推进市容环境整治提升项目建设，确保按期高质量完工",
+      "locator": "chars:953-1049",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-33243da0a232216f6434",
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:31b110f765770c303abb6d8e2293f2b836f55311825af1d17d808887099e2e4e",
+      "quote": "拟办意见：建议请区城管局杨曙光同志牵头，会同市交通局福田局、福田交警大队、区科工信局等相关部门及各街道办，认真抓好会议交办事项执行落实：一是统筹推进市容环境整治提升项目建设，确保按期高质量完工",
+      "locator": "chars:953-1049",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

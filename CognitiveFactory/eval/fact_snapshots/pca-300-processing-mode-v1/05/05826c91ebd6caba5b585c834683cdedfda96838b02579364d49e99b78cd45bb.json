@@ -1,0 +1,242 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "494a21f6c08dba5f6322896cd8ff3f036e7810766d52dde5a0cb24994f2d50e5",
+    "extraction_context_fingerprint": "0f970908ce8b711807a6c0cc33dd36b06d924bac84c51edf4c72a4422f4c8f56",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "05826c91ebd6caba5b585c834683cdedfda96838b02579364d49e99b78cd45bb"
+  },
+  "packet_digest": "07f6db77e10fd68b76502c57a190cdefc693ed11542c900fd01c641623ec06cc",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "经与税务部门沟通明确，请各区全面梳理2025年1月1日\n至2025年12月31日期间，依据《中华人民共和国土地管理法》\n等土地管理类法律、法规、规章，对未经批准占用农用地作出的\n行政处罚决定（含不予处罚决定，下同）相关信息。具体包括：\n违法用地主体、实际占用农用地面积、违法行为具体发生时间、\n决定书正式作出时间、违法地点、所属辖区、整改状态（已复垦\n/已取得批复/未整改）等（详见附件2）。\n请各区于5月12日前，将梳理汇总后的相关信息以区政府\n名义正式反馈至我局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "未经批准占用农用地作出的行政处罚决定（含不予处罚决定，下同）相关信息",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "违法用地主体、实际占用农用地面积、违法行为具体发生时间、决定书正式作出时间、违法地点、所属辖区、整改状态（已复垦/已取得批复/未整改）等",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保报送数据真实、完整、准确，坚决杜绝漏报、错报、迟报等情况",
+        "deliverables": [
+          {
+            "text": "相关信息",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（新区、合作区管委会）",
+            "normalized_unit": "各区政府（新区、合作区管委会）",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:113-129",
+                "quote": "各区政府（新区、合作区管委会）：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "如因错报、漏报引发税收欠缴的责任，由报送部门承担"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5月12日前",
+            "subject": "各区政府（新区、合作区管委会）",
+            "handoff": "反馈至我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:252-279",
+            "quote": "经与税务部门沟通明确，请各区全面梳理2025年1月1日",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:280-311",
+            "quote": "至2025年12月31日期间，依据《中华人民共和国土地管理法》",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:312-340",
+            "quote": "等土地管理类法律、法规、规章，对未经批准占用农用地作出的",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:341-369",
+            "quote": "行政处罚决定（含不予处罚决定，下同）相关信息。具体包括：",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:370-398",
+            "quote": "违法用地主体、实际占用农用地面积、违法行为具体发生时间、",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "决定书正式作出时间、违法地点、所属辖区、整改状态（已复垦",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:428-448",
+            "quote": "/已取得批复/未整改）等（详见附件2）。",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:597-623",
+            "quote": "请各区于5月12日前，将梳理汇总后的相关信息以区政府",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:624-634",
+            "quote": "名义正式反馈至我局。",
+            "source_ref": "seg-029"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-41",
+        "quote": "## 文件：市规划和自然资源局关于报送未经批准占用农用地案件信息的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:130-156",
+        "quote": "我局近期收到《国家税务总局深圳税务局关于商请提供未批",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:157-185",
+        "quote": "准占用农用地相关情况的函》（详见附件1），要求我局协助提",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:186-216",
+        "quote": "供2025年1月至12月的未经批准占用农用地信息。为确保此项",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:217-244",
+        "quote": "工作有序推进、落实到位，现就有关信息报送事项通知如下：",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:467-493",
+        "quote": "该项工作直接关联耕地占用税追缴工作的顺利开展，事关国",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:494-522",
+        "quote": "家税收权益和土地管理秩序。请各区高度重视此项工作，全面认",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:523-551",
+        "quote": "真核实相关信息，确保报送数据真实、完整、准确，坚决杜绝漏",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:552-580",
+        "quote": "报、错报、迟报等情况。如因错报、漏报引发税收欠缴的责任，",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:581-589",
+        "quote": "由报送部门承担。",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:639-666",
+        "quote": "附件：1.国家税务总局深圳市税务局关于商请提供未批准占",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:667-677",
+        "quote": "用农用地相关情况的函",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:678-694",
+        "quote": "2.2025年土地违法案件汇总表",
+        "source_ref": "seg-032"
+      }
+    ],
+    "document_deadlines": [
+      "5月12日前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,512 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "80b1733a508f651566ae24d97076a53f16e489d43c6469ae3fa7de13e04fcf84",
+    "extraction_context_fingerprint": "46e2e1cbc3921bb710f1f5aefe71bebf4ca770611458441c937f5c8dcc29826f",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "1e59e74c67e46f41fad622225cc5e5d654ccfad4bfeba0471fdca6ad39d0cd56"
+  },
+  "packet_digest": "89be743b394b66ad5f93adfab65049aa2e1cb519869dbf6b985af77954744239",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a27a594c0-9de7-4d66-af98-b7e582d88f49a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹协调",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "2名科级骨干力量",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "筹备工作",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "参与各项筹备工作",
+        "deliverables": [
+          {
+            "text": "临时工作群",
+            "artifact_type": "其他"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "贵单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:601-727",
+                "quote": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区、罗湖区、南山区，前海管理局"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "5月20日-5月29日"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:601-727",
+            "quote": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+            "source_ref": "seg-007"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "扫码加入",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "临时工作群",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "筹备工作",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "分管领导、金融工作部门负责同志及参与筹备工作人员",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:601-727",
+                "quote": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区、罗湖区、南山区，前海管理局"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:601-727",
+            "quote": "为确保系列会议活动圆满成功，特商请有关领导结合工作安排出席支持系列重要活动（具体参加活动另行请示协调）；商请贵单位统筹协调2名科级骨干力量于5月20日-5月29日参与各项筹备工作，并请分管领导、金融工作部门负责同志及参与筹备工作人员扫码加入临时工作群。",
+            "source_ref": "seg-007"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-46",
+        "quote": "## 文件：市委金融办关于商请协助支持第二十届深圳国际金融博览会筹备工作的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:48-65",
+        "quote": "市委金融办关于商请协助支持第二十届",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:67-82",
+        "quote": "深圳国际金融博览会筹备工作的函",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:84-102",
+        "quote": "福田区、罗湖区、南山区，前海管理局：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:104-345",
+        "quote": "为全面贯彻党的二十大和二十届历次全会精神，扎实抓好金融强省建设，搭建金融与产业深度对接的优质平台，由市政府主办的第二十届深圳国际金融博览会（以下简称“金博会”）将于2026年5月27日-29日在深圳会展中心（福田）1号馆举办。本届金博会主题为“AI时代：制造业与服务业协同发展”，已构建“1+5+N”活动体系，主要包括1场主论坛，5月27日上午举办由凤凰卫视承办湾区财经论坛；5大主题平行大会，涵盖创新资本、金融科技、产业金融、财富管理、跨境金融五大板块（开幕式和活动清单见附件）。",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:347-599",
+        "quote": "同时，5月25日至5月29日，我办将以深圳科技金融周为品牌，密集组织40余场高质量系列活动：一是深圳金博会所含凤凰湾区财经论坛、2026湾区财富大会、跨境金融创新大会等30余场活动，并与深交所全球投资者大会、中国基金报全球资产管理大会等高规格活动同期举办；二是向全国30个省（自治区、直辖市）发出正式邀请，已有河北、江苏、浙江、山东、安徽等16省以及7个省内市报名参加金博会，并于5月26日出席有关调研活动和内部座谈会；三是香港财库局许正宇局长将于5月27日带队来深参加金博会及深港合作委员会第四次会议。",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:729-739",
+        "quote": "专此致函,盼予支持。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:741-756",
+        "quote": "附件：1.深圳金博会开幕式议程",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:758-778",
+        "quote": "2.第二十届深圳国际金融博览会活动排期表",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:787-797",
+        "quote": "2026年5月18日",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:799-820",
+        "quote": "（联系人：肖贡峰，16620786966）",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:827-837",
+        "quote": "深圳金博会开幕式议程",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:839-854",
+        "quote": "时间：2026年5月27日上午",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:856-877",
+        "quote": "地点：深圳会展中心（福田）1号馆 会议A区",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:879-899",
+        "quote": "（一）致辞环节  09:00—09:35",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:901-913",
+        "quote": "1.领导致辞（15分钟）",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:915-934",
+        "quote": "李  运  广东省人民政府副省长（拟）",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:936-945",
+        "quote": "深圳市领导（待定）",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:947-967",
+        "quote": "徐  威  凤凰卫视董事局主席兼行政总裁",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:969-977",
+        "quote": "2.特邀嘉宾演讲",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:979-996",
+        "quote": "许正宇  香港财经事务及库务局局长",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:998-1020",
+        "quote": "张为忠  上海浦东发展银行股份有限公司董事长",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:1022-1041",
+        "quote": "（二）启动仪式 09:35—09:38",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:1043-1070",
+        "quote": "深圳国际金融博览会—凤凰湾区财经论坛·金融峰会启动仪式",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:1072-1090",
+        "quote": "（三）成果发布09:38—09:55",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:1092-1109",
+        "quote": "1.系列支付便利化服务创新成果发布",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:1111-1135",
+        "quote": "（1）关于优化前海合作区国际化支付服务的十条措施",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:1137-1169",
+        "quote": "（2）财付通与PayPal“外包内绑”签约-“外卡内绑”免手续费",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:1171-1193",
+        "quote": "（3）农业银行深圳市分行数字人民币主题硬钱包",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:1195-1221",
+        "quote": "2.粤港澳大湾区创业投资引导基金首批投资项目签约仪式",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:1223-1246",
+        "quote": "3.系列科技保险产品发布及深港金融创新大赛启动",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:1248-1267",
+        "quote": "（四）主旨演讲 09:55—11:00",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:1269-1289",
+        "quote": "刘  昼  ‌达晨财智创始合伙人、董事长",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:1291-1311",
+        "quote": "赵  蕊  华为中国政企金融系统部总经理",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:1313-1332",
+        "quote": "吴  晖  荣耀终端股份有限公司董事长",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:1334-1353",
+        "quote": "郑思祯  星展银行（中国）有限公司行长",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:1355-1376",
+        "quote": "贾佳亚  思谋科技SmartMore创始人",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:1385-1512",
+        "quote": "| 第二十届深圳国际金融博览会活动排期表 | 第二十届深圳国际金融博览会活动排期表 | 第二十届深圳国际金融博览会活动排期表 | 第二十届深圳国际金融博览会活动排期表 | 第二十届深圳国际金融博览会活动排期表 | 第二十届深圳国际金融博览会活动排期表 |",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:1513-1550",
+        "quote": "| --- | --- | --- | --- | --- | --- |",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1551-1590",
+        "quote": "| 日期 | 时间 | 活动名称 | 主办单位 | 地点 | 邀请领导出席 |",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1591-1668",
+        "quote": "| 5月27日<br>周三 | 9:00-17:00 | 第二十届深圳国际金融博览会开幕式 | 第二十届深圳国际金融博览会组委会 | 会议A区 | √ |",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1669-1730",
+        "quote": "| 5月27日<br>周三 | 9:00-17:00 | 2026凤凰湾区财经论坛 | 凤凰卫视 | 会议A区 | √ |",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1731-1800",
+        "quote": "| 5月27日<br>周三 | 9:30-12:30 | 金融·AI·科创：变局与破局 | 复旦大学国际金融学院 | 会议B区 | - |",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1801-1858",
+        "quote": "| 5月27日<br>周三 | 9:30-12:30 | 跨境金融创新大会 | 界面新闻 | 会议C区 | √ |",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1859-1921",
+        "quote": "| 5月27日<br>周三 | 9:30-12:30 | 光明区产融对接活动 | 光明区发改局 | 产融对接专区 | - |",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1922-2010",
+        "quote": "| 5月27日<br>周三 | 14:30-16:30 | “联智全球·融通湾区”跨境金融服务生态交流会——深圳市工商联金融服务专场 | 深圳市工商联 | 会议B区 | √ |",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:2011-2085",
+        "quote": "| 5月27日<br>周三 | 14:00-17:10 | 第二届企业出海发展大会 | 香港中文大学（深圳）高等金融研究院 | 会议C区 | - |",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:2086-2162",
+        "quote": "| 5月27日<br>周三 | 14:30-16:30 | “坪创未来”新能源与智能网联汽车投融资对接会 | 坪山区发改局 | 产融对接专区 | - |",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:2163-2226",
+        "quote": "| 5月28日<br>周四 | 9:30-12:30 | 科创产业投资大会 | 深圳市注册会计师协会 | 会议A区 | √ |",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:2227-2292",
+        "quote": "| 5月28日<br>周四 | 9:30-12:30 | 第四届香蜜湖财富管理论坛 | 深圳财富管理协会 | 会议B区 | √ |",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:2293-2361",
+        "quote": "| 5月28日<br>周四 | 9:30-12:30 | X-day西丽湖路演系列 | 南山区金融发展服务中心 | 会议C区 | - |",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:2362-2441",
+        "quote": "| 5月28日<br>周四 | 9:30-12:30 | 智享银发・投启新程-银发经济优质项目投融资对接会 | 罗湖区金融工作署 | 产融对接专区 | √ |",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:2442-2542",
+        "quote": "| 5月28日<br>周四 | 14:00-17:00 | AI时代的创新资本与价值创造会议暨北大汇丰-剑桥嘉治全球创新创业大赛（深圳赛区选拔赛） | 北京大学汇丰金融研究院 | 会议A区 | - |",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:2543-2615",
+        "quote": "| 5月28日<br>周四 | 14:00-17:00 | 湾区创新经济发展大会 | 21世纪经济报道<br>华润银行 | 会议B区 | - |",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:2616-2697",
+        "quote": "| 5月28日<br>周四 | 14:00-17:00 | 2026AI赋能产业金融创新发展会议 | 融易学、山西陕西苏州等融资租赁协会 | 会议C区 | - |",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:2698-2767",
+        "quote": "| 5月28日<br>周四 | 14:00-17:00 | 上市公司“ESG”主题活动 | 深圳上市公司协会 | 产融对接专区 | √ |",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:2768-2864",
+        "quote": "| 5月28日<br>周四 | 14:00-17:00 | 人工智能专委会工作会——智能体技术金融应用研究与探索 | 中国金融电子化集团<br>北京金融科技产业联盟 | 6楼桂花厅 | √ |",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:2865-2949",
+        "quote": "| 5月29日<br>周五 | 9:30-12:30 | 高校校友企业U-Day硬科技路演-第五期 | 高校校友联合平台<br>资本创投委员会 | 会议A区 | √ |",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:2950-3013",
+        "quote": "| 5月29日<br>周五 | 9:30-16:30 | 2026湾区财富大会 | 21世纪经济报道 | 会议B区 | √ |",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:3014-3101",
+        "quote": "| 5月29日<br>周五 | 9:30-12:30 | 2026第八届国际保理和供应链金融大会暨第十一届商业保理合作洽谈会 | 深圳市商业保理协会 | 会议C区 | √ |",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:3102-3199",
+        "quote": "| 5月29日<br>周五 | 9:30-12:30 | “数据要素市场建设与人工智能伦理治理”专题发布及研讨活动 | 深圳职业技术大学、<br>深圳市金融科技协会 | 产融对接专区 | √ |",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:3200-3300",
+        "quote": "| 5月29日<br>周五 | 13:30-16:30 | 2026湾区科创企业家投资并购对接大会暨投资并购百人会启动 | 科创榜联盟、<br>深圳市互联网创新创业服务促进会 | 会议A区 | - |",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:3301-3379",
+        "quote": "| 5月29日<br>周五 | 13:30-16:30 | “携手深航协·共建生态圈”深航协会员体系共建大会 | 深圳市航空业协会 | 会议C区 | - |",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:3380-3451",
+        "quote": "| 5月29日<br>周五 | 13:30-16:30 | “智能制造业”项目路演 | 深圳智能制造产业促进促会 | 产融对接专区 | - |",
+        "source_ref": "seg-065"
+      }
+    ],
+    "document_deadlines": [
+      "5月20日-5月29日"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "商请",
+          "支持"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

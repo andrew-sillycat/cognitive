@@ -1,0 +1,468 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+  "source_fingerprint": "2c50e06cc88aa2b17f31fc5a079fac459de7473b7d5bf5f9d32f8a04953c7c79",
+  "package_fingerprint": "cbe1ac2067062878bb6c15399896ba3f4abd9cf2bd9f963c054abb5d1d578f4f",
+  "document": {
+    "title": "广东省安全生产委员会办公室关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知",
+    "sender": "市府办",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "2edab73fdd722feba923811714fcaa101281073509339ed6c9c6d9d4e6525c22",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 133855,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "ad6ed66f576c964306b56d857eb6148fd3f42b9e357efdcb881b320e4ae433ea",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/原文/广东省安全生产委员会办公室关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知.pdf",
+      "name": "广东省安全生产委员会办公室关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 231499,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "ccb37d75ed6b3fbffa24d287319719f6d2890a893271e27b08df54f6289fb4d8",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 111192,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 76368,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "ccb37d75ed6b3fbffa24d287319719f6d2890a893271e27b08df54f6289fb4d8",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/拟文/转办处理表.ofd",
+      "name": "转办处理表.ofd",
+      "format": "ofd",
+      "size_bytes": 111192,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b6adf4148ece44b1b93f176c38f495ca557b4f9ef7a793fbfd1b30f9f3646b31",
+      "path": "af6824d19-4513-448b-afc2-1fe643618d82a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 7795,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "source-authority-cover:ccb37d75ed6b3fbffa24d287319719f6d2890a893271e27b08df54f6289fb4d8",
+      "path": "验证数据集/af6824d19-4513-448b-afc2-1fe643618d82a/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 0,
+      "source_role": "source_authority_cover",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "read_route_bearing_spans",
+      "purpose": "recover approved upstream instruction",
+      "read_mode": "directive_sentences_only",
+      "forward": true
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n广东省安全生产委员会办公室\n广东省安全生产委员会办公室关于深刻汲取\n福建晋江“7•9”重大火灾事故教训\n举一反三开展隐患排查整治的通知\n各地级以上市安委会、横琴粤澳深度合作区安委会，省安委会各\n成员单位：\n7月9日12时许，福建泉州晋江市一鞋厂发生火灾，目前\n已造成28人死亡。事故发生后，习近平总书记高度重视并作出\n重要指示，要求全力做好人员搜救、善后安抚，尽快查明事故原\n因并严肃追责。7月10日上午，省委常委会会议专题部署我省\n贯彻落实措施。为深入贯彻习近平总书记重要指示精神，认真落\n实省委常委会会议部署要求，深刻汲取事故血的教训，牢牢守住\n不发生重特大事故的底线，现启动全省安全生产“一盘棋”应急\n响应，并就抓好重点工作提出如下要求。\n一、强化源头管理，狠抓劳动密集型企业安全防范，坚决遏\n制群死群伤事故发生\n我省制鞋、服装、箱包、玩具等劳动密集型企业多，鞋业规\n模占全国五分之一，安全风险呈现“四多、四突出”，极易引发\n群死群伤火灾事故。一是小微企业数量多，厂房分租混用隐患突\n出；二是易燃可燃物料多，高荷载火灾风险突出；三是从业聚集\n\n## 第 2 页\n\n人员多，违规“三合一”乱象突出；四是现场动火作业多，电气\n线路老化隐患突出。各地各有关部门要深刻汲取福建晋江“7•9”\n重大火灾事故教训，举一反三抓实隐患整治。\n（一）精准开展劳动密集型企业火灾隐患排查整治。针对制\n鞋、服装、箱包、玩具等劳动密集型企业集聚区实施全域拉网式\n排查，实行一栋一档、一层一册标准化台账管理。重点整治违规\n住人、防火分隔缺失、消防设施失效、疏散通道堵塞等重点隐患。\n限期清理车间、楼道、安全出口堆放的货物及半成品，逾期未整\n改的依法停产；全面拆除遮挡逃生救援窗口的铁栅栏、广告牌；\n对彩钢板搭建、易燃发泡材料大量堆放、胶水混存混用的典型问\n题企业建立问题清单，实施挂牌督办。\n（二）从严管控动火作业与易燃品。针对劳动密集型企业生\n产特点，压紧压实企业主体责任，将胶水、清洗剂、海绵、聚氨\n酯泡沫等易燃品列为重点致灾风险管控对象。将动火作业列为日\n常执法必查内容，落实动火审批、持证操作、专人现场监护硬性\n管理要求，对违规动火行为顶格处罚并公开曝光。高温汛期同步\n排查整治电气线路老化、私拉乱接、设备超负荷运行等隐患。\n（三）系统实施治本攻坚与智慧技防建设。结合村镇工业集\n聚区改造同步落实消防规划。督促劳动密集型企业规范配备逃生\n缓降器、自救呼吸器、智能烟感、应急照明等消防器材，常态化\n开展全员疏散演练。推行高风险工序机械化、自动化改造，落实\n淘汰退出、整合重组、改造升级“三个一批”整治举措，引导鞋\n服加工企业进区入园、规范集约发展，源头化解消防安全短板。\n-≥-\n\n## 第 3 页\n\n二、举一反三，紧盯重点行业领域风险防控，全面堵塞各类\n安全管理漏洞\n（一）深化人员密集场所消防整治。各地要由消防救援机构\n牵头，组织相关部门，紧盯商超、酒店、影院、学校、医院、“三\n合一”场所、“九小场所”等消防安全重点领域。要核查疏散安\n全，严禁堵塞、锁闭安全出口、疏散通道及消防车通道，清理逃\n生窗口障碍物，配齐完好应急照明、疏散指示标识。严查消防设\n施，确保消火栓、灭火器、自动报警、喷淋系统完好有效、正常\n运行，杜绝设施停用、损坏、过期失效。严控用火用电，整治私\n拉乱接电线、违规使用大功率电器、室内电动自行车充电、违规\n动火作业等隐患。严查违规住人、违规采用易燃可燃装修材料、\n违规夹层住人、多合一场所混存隐患，落实日常防火巡查和值班\n值守制度，确保从业人员熟练掌握应急处置和疏散逃生技能。\n（二）严控易燃易爆场所安全风险。各地要组织公安、应急\n管理、消防救援、住建、工信等有关部门，严查严管危化品、炸\n药等易燃易爆物品存储、堆放、装卸环节隐患，严格落实分区分\n类、专库专柜、双人双锁等安全管理措施，严控超量存储、混存\n混放、违规存放。要组织排查整治设备管线泄漏、防爆电气失效、\n防雷防静电设施缺失失效等隐患，严格动火、受限空间等高危作\n业审批及现场监护。严查非法生产、储存、运输、售卖、违规处\n置各类易燃易爆危险品行为。\n（三）细化危化品重大危险源管控。各地要紧盯停产化工企\n业、易自聚危化品专项风险防控，聚焦检维修、特殊作业、工艺\n-3—\n\n## 第 4 页\n\n变更等高风险环节，严格落实事前安全风险研判机制。从严规范\n易自聚化学品储存管理，常态化核查温控、报警装置运行状态，\n杜绝超温储存。严查制度悬空、报警不处置、违章操作等违规行\n为，健全隐患排查治理闭环机制，全面防范化解各类安全风险。\n（四）规范粉尘涉爆企业全链监管。各地要常态化开展粉尘\n涉爆企业专项检查，紧盯铝镁等金属粉尘收集、堆存、仓储环节，\n督促落实通风除湿、防静电、防爆防护措施，严防氢气积聚引发\n爆炸隐患。逐项核查积尘定期清理、除尘系统运维情况，确保\n爆、隔爆安全装置完整可用。规范划分粉尘爆炸危险区域，严格\n管控区域内动火作业，杜绝非防爆电气设备违规使用行为。\n（五）抓实自建房屋安全排查整治。7月9日下午，梅州兴\n宁市坭陂镇一民房房顶坍塌，致2人死亡，3人受伤，省领导高\n度重视，批示要求加强隐患排查和安全管理，防范类似事件发生。\n各地要组织农业农村、自然资源、住房城乡建设等部门深入开展\n房屋安全隐患排查，重点检查年代较久建筑、老旧土坯房、加层\n改建房、临山临水房屋，坚决从严整治擅自改动承重结构、违规\n加层、私建夹层、野蛮装修等违法行为。对存在结构性隐患的房\n屋，坚决落实停用、封存、整改、管控措施；对墙体开裂、地基\n下沉、屋架腐朽等危房，立即停止使用，组织人员撤离，严防房\n屋坍塌等事故发生。\n（六）筑牢海陆客运出行安全防线。各地要组织交通运输、\n海事部门聚焦暑期客流高峰、汛期暴雨大风、水位上涨等风险，\n紧盯渡口、短途客船、观光游船等重点领域，以及风景旅游水域、\n-4一\n\n## 第 5 页\n\n网红水上打卡点、滨海水域等人流客流密集水域，严格船舶营运\n监管，督促船舶配齐职务船员、救生消防设备，常态化开展动态\n巡查，严查船舶超员超载、违规载客、非法营运、带病航行等违\n法行为，严禁恶劣天气、夜间违规开航。\n三、强基固本，健全安全长效管控机制，筑牢安全生产坚固\n防线\n（一）全面开展全员安全培训教育，提高从业人员安全准入\n门槛。各行业主管部门要分行业领域制定专项安全培训实施方\n案，全覆盖组织辖区企业开展安全教育培训。要严格核查企业主\n要负责人、安全管理人员持证考核情况，特种作业人员必须100%\n持证上岗。坚决落实新员工三级安全教育全覆盖，粉尘涉爆、有\n限空间、危化品等高危岗位人员需通过专项实操考核方可上岗。\n严厉整治档案造假、代考、培训流于形式等问题。\n（二）常态化规范厂区功能分区管理，固化现场安全管控标\n准。持续从严核查企业生产、维修、仓储区域规划设置合规性，\n刚性落实动火作业“三个一律”管控要求，坚决杜绝无证、无审\n批、无防护违规动火。仓储场所严格执行货物堆垛“五距”规范，\n甲、乙类危化品仓库严控存储总量，禁止违规设置办公休息区；\n动火维修区域与生产、仓储区间隔达标，车间仓库不得超量存放\n易燃易爆品，常态化清理堵塞占用疏散通道、安全出口等隐患。\n（三）深化安全警示宣传与违法曝光，构建全民共治长效氛\n围。全方位开展安全生产常态化宣传警示，依托线下宣传栏、企\n业晨会、线上新媒体平台普及风险防范知识，定期组织典型坍塌、\n-5—\n\n## 第 6 页\n\n火灾、爆炸事故警示教育，倒逼企业负责人树牢底线思维。健全\n违法违规行为公开曝光机制，对培训造假、现场隐患拒不整改、\n违规作业等企业及责任人予以通报公示，强化执法震慑。畅通群\n众安全隐患举报渠道，引导员工主动自查自纠身边风险，营造人\n人讲安全、时时守安全的常态化治理氛围。\n教育、民航、建筑施工、特种设备、非煤矿山、地质勘探、\n文化旅游、能源电力等其他行业领域要举一反三开展排查整治，\n全面补齐各行业、各领域安全监管盲区和治理短板，层层压实监\n管责任与企业主体责任，从源头防范化解系统性、区域性安全风\n险，坚决守住不发生重特大安全生产事故的底线。请各地、各有\n关部门对照上述要求，建立隐患清单和整改台账，实行闭环管理。\n省安委办将适时组织督导组对各地落实情况进行明查暗访，对工\n作不力、措施不实、发生同类事故的，将严肃追究相关单位和人\n员责任。\n金生心\n茶\n广东省安全生产委贵尝办公室\n202/年42\n公开方式：不公开\n抄报：省安委会主任、副主任；\n抄送：各地级以上市安委办、横琴粤澳深度合作区安委办。\n—6—",
+    "primary_text_sha256": "71491d1f9df8d345b45c583fbf4535e1bd2b166878c2f837ed2c55bbdba7e2e8",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "af6824d19-4513-448b-afc2-1fe643618d82a/原文/广东省安全生产委员会办公室关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知.pdf",
+      "text_source_path": "af6824d19-4513-448b-afc2-1fe643618d82a/原文/广东省安全生产委员会办公室关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知.pdf",
+      "text_source_sha256": "ad6ed66f576c964306b56d857eb6148fd3f42b9e357efdcb881b320e4ae433ea",
+      "primary_text_chars": 3539,
+      "selected_text_chars": 3539
+    },
+    "authority_covers": [
+      {
+        "file_id": "source-authority-cover:ccb37d75ed6b3fbffa24d287319719f6d2890a893271e27b08df54f6289fb4d8",
+        "sha256": "ccb37d75ed6b3fbffa24d287319719f6d2890a893271e27b08df54f6289fb4d8",
+        "path": "验证数据集/af6824d19-4513-448b-afc2-1fe643618d82a/原文/版式文件.ofd",
+        "source_role": "source_authority_cover",
+        "directive_sentences": [
+          "转请市安委办（市应急局）牵头会同市安委会各成员单位、各区政府（大鹏管委会、深汕管委会）先行落实",
+          "财金处周丹娜2026-07-13省安委办印发《关于深刻汲取福建晋江“7·9”重大火灾事故教训举一反三开展隐患排查整治的通知》（以下简称《通知》）",
+          "事故发生后，习近平总书记作出重要指示，要求全力做好人员搜救、善后安抚，尽快查明事故原因并严肃追责",
+          "并要求教育、民航、建筑施工、特种设备、非煤矿山、地质勘探、文化旅游、能源电力等其他行业领域要举一反三开展排查整治",
+          "有关情况：一、7月13日，覃伟中同志主持召开市政府党组会议，传达学习习近平总书记关于“7·9”重大火灾事故的重要指示精神，研究部署我市贯彻落实意见",
+          "二、我厅收文即转市安委办（市应急局）先行落实",
+          "拟办意见：建议请市安委办（市应急局）牵头，会同市发改委、市教育局、市工信局、市公安局、市规自局、市住建局、市交通局、市文广旅体局、市市场监管局、市消防救援局、深圳海事局、深圳供电局、深圳机场集团等市安委会成员单位、各区政府（大鹏管委会、深汕管委会），迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，强化全员安(意见续下页)"
+        ],
+        "directive_text_sha256": "295230031865ef18a66c683cf7f89fc0ebc27d504c89368d3d2a7e90d4999216",
+        "provenance": {
+          "origin": "raw_bundle_original_directory",
+          "answer_side": false,
+          "selection_reason": "approved upstream routing instruction"
+        }
+      }
+    ],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 11,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各地各有关部门要深刻汲取福建晋江“7•9”\n重大火灾事故教训，举一反三抓实隐患整治。",
+        "start": 533,
+        "end": 575,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各地要组织农业农村、自然资源、住房城乡建设等部门深入开展\n房屋安全隐患排查，重点检查年代较久建筑、老旧土坯房、加层\n改建房、临山临水房屋，坚决从严整治擅自改动承重结构、违规\n加层、私建夹层、野蛮装修等违法行为。",
+        "start": 2164,
+        "end": 2269,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各行业主管部门要分行业领域制定专项安全培训实施方\n案，全覆盖组织辖区企业开展安全教育培训。",
+        "start": 2615,
+        "end": 2660,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E04",
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各地、各有\n关部门对照上述要求，建立隐患清单和整改台账，实行闭环管理。",
+        "start": 3357,
+        "end": 3392,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 1,
+    "source_authority_directive_count": 7
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-5c8d9a39b3279b175a60",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "lead",
+      "unit": "区安委办（区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-52b9518e4dbb4f3e7570",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-56b29c92bbc11e4cebe7",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-40d8d139f93ae5241bab",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-fc45763ad6698f88fdad",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "福田公安分局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e94fb59527661993d9ce",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8413d1af99f740e9c3c3",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-08dde4668147de821903",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0c25d5bdb06343f599f7",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0e18510713ccc0b8ffe6",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "市市监局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9ea211fd0938781bf429",
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "role": "co",
+      "unit": "福田消防救援大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:6020e8d33219ee1cab612524cdbaffcbc929fbebbf2d9a3d626cba957ac1bd15",
+      "quote": "拟办意见：建议请区安委办（区应急局）黄思睿同志牵头，会同区发改局、区教育局、区科工信局、福田公安分局、市规自局福田局、区住建局、市交通局福田局、区文广旅体局、市市监局福田局、福田消防救援大队等区安委会成员单位、各街道办，迅速落实省安委办部署和市政府党组会议要求，深刻汲取事故教训，立即开展劳动密集型企业、人员密集场所及其他重点行业、重点领域风险隐患排查整治，落实隐患闭环整改，压实监管责任和企业主体责任，坚决防范重特大事故发生",
+      "locator": "chars:511-724",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

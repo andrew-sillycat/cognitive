@@ -1,0 +1,733 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+  "source_fingerprint": "bbe3bbcfec29e1c6623bc0faddfc1a8b5aa61fb391343d176d946f75447597f3",
+  "package_fingerprint": "9d3192b0fff9120eda79ba2f2bdf222a262ddc0f9632240bd8bd430c577af35f",
+  "document": {
+    "title": "市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知",
+    "sender": "市交通运输局",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f3216bff2c5e1beaa317b9e7a1e861f2a66889e9e8afb4c0826bb5a219d6ad9d",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 8196,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "011539e99f5ccf43ab5acdefaf37838deec298f82ee26770ad8121f8fc7b838e",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 130963,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "15fcb7d64e51e7d63bcf33fcdfe0a0f84709ca46df1137fd53da2ae5735caedd",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.docx",
+      "name": "市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.docx",
+      "format": "docx",
+      "size_bytes": 21075,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "abadb68350bffbca0692049a7758c642861759047928106942b5c8a101d85bf7",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.ofd",
+      "name": "市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 81569,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "81445db6f647bcbc3f73acd7446471cdfd51d2fc8d112d654b29ecdde84131b4",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件10：大鹏新区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件10：大鹏新区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 6324587,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "f57054eaff3afc0700e1a9727bd342891fbb7b3d889468ba5f50f248b1722841",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件1：福田区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件1：福田区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 8071100,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": "routing_dimensions",
+      "read_mode": "routing_dimensions",
+      "forward": true
+    },
+    {
+      "file_id": "535abddb94ff76423b59aca6d3aadaccdda39086e01dd5cbb06b031f25a4a0c6",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件2：罗湖区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件2：罗湖区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 950486,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "6b89da1904a91fc32b63c385a02891b286b26ed917d3fd8706b084f7c7bf5635",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件3：盐田区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件3：盐田区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 3992642,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "37788555f0bc1c62e5a959867b9c058e3a0671f82d83f2f2b4ab5e3ec5ec411d",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件4：南山区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件4：南山区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 2244334,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "85e36ddc6c7c46f4ae8004c50be00b4035467ac818b149d9fd9f488cd635feb8",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件5：宝安区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件5：宝安区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 15879099,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "407a8c25856b512fafd64a7c82e7b65a415dd95c9262498e448deed6b1060c43",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件6：龙岗区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件6：龙岗区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 10268630,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e35938570a653460e5eebf5f2e810de7f4e884cb338d2c1cd3186fe00336383d",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件7：龙华区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件7：龙华区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 3257683,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "13d8187359264e4c5bff7e87cc96b0f0d500e0f40bfeb9681973d03a3b4acfa8",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件8：坪山区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件8：坪山区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 2191035,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e23d28d9f8b0c767511f572d93012fb7142bce48e334d2cc860958bd8e7640b4",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件9：光明区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "name": "附件9：光明区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 643695,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "EXCLUDE_OTHER_TERRITORY",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/拟文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c491ebfb42a722bd432abc1352efd9cd39b07a23594daad5ae7c5dc9cc8c2847",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 49888,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a0d912b0e872d2f366ad7575c67e81ec23728f4286801760f4212b3cc0800b3c",
+      "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5401,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市交通运输局市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知各区政府（含新区管委会）：按照市政府工作安排，根据《市交通运输局电动自行车停放治理工作督导检查行动方案》要求，我局组织对各区电动自行车停放治理工作进行督导检查，经梳理，本期共收集各区电动自行车停放相关问题点位25个，需进一步推动“入园入企入小区”治理工作点位1个。各区点位分布情况如下：行政区停放相关问题点位（个）需进一步推动“入园入企入小区”治理工作点位（个）福田区2罗湖区2盐田区3南山区1宝安区2龙岗区51龙华区3坪山区3光明区1大鹏新区3合计251现请各有关单位围绕点位清单，组织属地街道会同相关部禁止外传禁上互联网\n\n## 第 2 页\n\n—2—门，迅速行动、立行立改、强化推动，并于7月9日（星期四）12:00时前报送整改及强化治理情况（详见附件），由各区汇总后通过粤政易报送至市交通运输局（联系人：陈朗桥，联系电话：83173506）。我局将对整改及治理完成情况进行“回头看”，对于需长期推进整改及治理工作、本次报送周期内无法完成整改及治理的点位，将纳入下一期点位清单持续通报。特此通知。附件：1.福田区第67期电动自行车相关点位整改及强化治理落实情况反馈表2.罗湖区第67期电动自行车相关点位整改及强化治理落实情况反馈表3.盐田区第67期电动自行车相关点位整改及强化治理落实情况反馈表4.南山区第67期电动自行车相关点位整改及强化治理落实情况反馈表5.宝安区第67期电动自行车相关点位整改及强化治理落实情况反馈表6.龙岗区第67期电动自行车相关点位整改及强化治理落实情况反馈表7.龙华区第67期电动自行车相关点位整改及强化治理落实情况反馈表8.坪山区第67期电动自行车相关点位整改及强化治理落实情况反馈表\n\n## 第 3 页\n\n—3—9.光明区第67期电动自行车相关点位整改及强化治理落实情况反馈表10.大鹏新区第67期电动自行车相关点位整改及强化治理落实情况反馈表市交通运输局2026年7月6日（联系人：陈朗桥，联系电话：83173506）\n\n## 第 4 页\n\n—4—公开类型：不予公开",
+    "primary_text_sha256": "e75e1b9dcc2a5b7a45bdd4874b9b8dcd1b2270f689006f176c112e8a48dd592f",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.ofd",
+      "text_source_path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知.ofd",
+      "text_source_sha256": "abadb68350bffbca0692049a7758c642861759047928106942b5c8a101d85bf7",
+      "primary_text_chars": 907,
+      "selected_text_chars": 907
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:c491ebfb42a722bd432abc1352efd9cd39b07a23594daad5ae7c5dc9cc8c2847",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "现请各有关单位围绕点位清单，组织属地街道会同相关部禁止外传禁上互联网\n\n## 第 2 页\n\n—2—门，迅速行动、立行立改、强化推动，并于7月9日（星期四）12:00时前报送整改及强化治理情况（详见附件），由各区汇总后通过粤政易报送至市交通运输局（联系人：陈朗桥，联系电话：83173506）。",
+        "start": 283,
+        "end": 429,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-06",
+          "L1-02",
+          "L1-03",
+          "L1-04",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E10",
+          "E11",
+          "E16",
+          "E18"
+        ],
+        "deadline_text": "于7月9日（星期四）12:00时前",
+        "deadline_texts": [
+          "于7月9日（星期四）12:00时前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f57054eaff3afc0700e1a9727bd342891fbb7b3d889468ba5f50f248b1722841",
+        "path": "a1d293eb3-937b-4f6d-8afd-33e918416c73a/原文/附件1：福田区第67期电动自行车相关点位整改及强化治理落实情况反馈表.xlsx",
+        "purpose": "routing_dimensions",
+        "parser": "xlsx-routing-dimensions/1.0",
+        "routing_dimension_schema": {
+          "header_position": 1,
+          "header_row_number": 2,
+          "dimension_columns": {
+            "street": [
+              2
+            ]
+          },
+          "dimension_headers": {
+            "street": [
+              "街道"
+            ]
+          },
+          "included_column_count": 1,
+          "excluded_payload_column_count": 15,
+          "confidence": "exact_governed_dimension_header"
+        },
+        "routing_dimension_values": [
+          {
+            "dimension": "street",
+            "surface": "福田街道",
+            "locator": "sheet1!C3"
+          }
+        ],
+        "rows_discovered": 7,
+        "allowed_for_model": true,
+        "selection_contract": {
+          "evidence_semantics": "仅用于将主文已明示的属地执行主体从泛称收窄到具体属地",
+          "role_semantics": "维度值本身不产生主协办，必须与当前义务中的属地执行谓词绑定",
+          "payload_policy": "除路由维度列外的业务数据全部排除"
+        },
+        "review_reason": ""
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:283-429",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "现请各有关单位围绕点位清单，组织属地街道会同相关部禁止外传禁上互联网 ## 第 2 页 —2—门，迅速行动、立行立改、强化推动，并于7月9日（星期四）12:00时前报送整改及强化治理情况（详见附件），由各区汇总后通过粤政易报送至市交通运输局（联系人：陈朗桥，联系电话：83173506）。",
+          "actions": [
+            "整改",
+            "报送",
+            "汇总",
+            "组织"
+          ],
+          "object": "属地街道会同相关部禁止外传禁上互联网",
+          "actors": [
+            {
+              "source_actor": "市交通运输局",
+              "canonical_unit": "市交通局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各有关单位",
+            "各区"
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "territory_terms": [
+            "属地",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-187",
+          "source_quote": "## 第 1 页 深圳市交通运输局市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知各区政府（含新区管委会）：按照市政府工作安排，根据《市交通运输局电动自行车停放治理工作督导检查行动方案》要求，我局组织对各区电动自行车停放治理工作进行督导检查，经梳理，本期共收集各区电动自行车停放相关问题点位25个，需进一步推动“入园入企入小区”治理工作点位1个。",
+          "actions": [
+            "整改",
+            "落实",
+            "报送",
+            "检查",
+            "组织"
+          ],
+          "object": "第67期电动自行车相关点位整改及强化治理落实情况的通知各区政府（含新区管委会）：按照市政府工作安排，根据《市交通运输局电动自行车停放治理工作督导检查行动方案》要求，我局组织对各区电动自行车停放治理工作进行督导检查，经梳理，本期共收集各区电动",
+          "actors": [
+            {
+              "source_actor": "市交通运输局",
+              "canonical_unit": "市交通局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市交通局福田",
+          "source_actor": "市交通运输局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:845-851",
+          "source_quote": "—3—9.光明区第67期电动自行车相关点位整改及强化治理落实情况反馈表10.大鹏新区第67期电动自行车相关点位整改及强化治理落实情况反馈表市交通运输局2026年7月6日（联系人：陈朗桥，联系电话：83173506）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "district_function_actor_resolution",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "街道"
+          ],
+          "relation_types": [
+            "explicit_grouped_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、整改、推动、报送",
+            "会同、整改、汇总、推动、报送"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "现请各有关单位围绕点位清单，组织属地街道会同相关部禁止外传禁上互联网 ## 第 2 页 —2—门，迅速行动、立行立改、强化推动，并于7月9日（星期四）12:00时前报送整改及强化治理情况（详见附件），由各区汇总后通过粤政易报送至市交通运输局（联系人：陈朗桥，联系电话：83173506）。"
+          ],
+          "include_rules": [
+            "AR-01",
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-001",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "parking_point_rectification_executor"
+          ],
+          "current_contribution_statuses": [
+            "recommended_current_capability_contributor"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-E-BIKE-PARKING-POINT-RECTIFICATION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "拟办数据/organizations.json#区城市管理和综合执法局"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按城市管理和综合执法职责核查并整改电动自行车停放问题点位"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#区城市管理和综合执法局"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "现请各有关单位围绕点位清单，组织属地街道会同相关部禁止外传禁上互联网 ## 第 2 页 —2—门，迅速行动、立行立改、强化推动，并于7月9日（星期四）12:00时前报送整改及强化治理情况（详见附件），由各区汇总后通过粤政易报送至市交通运输局（联系人：陈朗桥，联系电话：83173506）。",
+            "## 第 1 页 深圳市交通运输局市交通运输局关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知各区政府（含新区管委会）：按照市政府工作安排，根据《市交通运输局电动自行车停放治理工作督导检查行动方案》要求，我局组织对各区电动自行车停放治理工作进行督导检查，经梳理，本期共收集各区电动自行车停放相关问题点位25个，需进一步推动“入园入企入小区”治理工作点位1个。"
+          ],
+          "include_rules": [
+            "CJ-14"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:283-429",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:0-187",
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": [
+          {
+            "candidate_unit": "城管局",
+            "target_role": "co",
+            "decision_effect": "recommended_include_co",
+            "event_ids": [
+              "EV-001",
+              "EV-002"
+            ],
+            "relation_types": [],
+            "capability_ids": [
+              "CAP-E-BIKE-PARKING-POINT-RECTIFICATION"
+            ],
+            "knowledge_rule_ids": [
+              "CJ-14"
+            ],
+            "accepted_aliases": [],
+            "reason_codes": [
+              "CAPABILITY-CURRENT-EVENT",
+              "CAPABILITY-ALL-RULE-GATES-MATCHED"
+            ],
+            "recommendation_reasons": [
+              "approved capability rule matched every current-event gate"
+            ],
+            "allowed_drop_reason_codes": [
+              "lead_role_conflict",
+              "parallel_agenda_not_selected",
+              "non_current_event",
+              "no_independent_action",
+              "territory_not_applicable",
+              "closed_matrix_excluded"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于7月9日（星期四）12:00时前"
+    ],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 1,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-08ae36e015119b83da10",
+      "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+      "role": "lead",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c491ebfb42a722bd432abc1352efd9cd39b07a23594daad5ae7c5dc9cc8c2847",
+      "quote": "转办意见：接市交通运输局《关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知》，转请市交通运输局福田局牵头，会同区城管和综合执法局、福田街道办迅速行动、立行立改、强化推动，并于7月9日12:00时前报送整改及强化治理情况通过粤政易报送市交通运输局（联系人：陈朗桥，联系电话：83173506）",
+      "locator": "chars:123-275",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1fca800775235ce7585d",
+      "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c491ebfb42a722bd432abc1352efd9cd39b07a23594daad5ae7c5dc9cc8c2847",
+      "quote": "转办意见：接市交通运输局《关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知》，转请市交通运输局福田局牵头，会同区城管和综合执法局、福田街道办迅速行动、立行立改、强化推动，并于7月9日12:00时前报送整改及强化治理情况通过粤政易报送市交通运输局（联系人：陈朗桥，联系电话：83173506）",
+      "locator": "chars:123-275",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-25ce8a4692cf22742908",
+      "case_id": "a1d293eb3-937b-4f6d-8afd-33e918416c73a",
+      "role": "co",
+      "unit": "福田街道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:c491ebfb42a722bd432abc1352efd9cd39b07a23594daad5ae7c5dc9cc8c2847",
+      "quote": "转办意见：接市交通运输局《关于报送第67期电动自行车相关点位整改及强化治理落实情况的通知》，转请市交通运输局福田局牵头，会同区城管和综合执法局、福田街道办迅速行动、立行立改、强化推动，并于7月9日12:00时前报送整改及强化治理情况通过粤政易报送市交通运输局（联系人：陈朗桥，联系电话：83173506）",
+      "locator": "chars:123-275",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

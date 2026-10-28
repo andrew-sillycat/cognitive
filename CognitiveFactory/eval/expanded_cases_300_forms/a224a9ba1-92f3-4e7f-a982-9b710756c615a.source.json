@@ -1,0 +1,175 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a224a9ba1-92f3-4e7f-a982-9b710756c615a",
+  "source_fingerprint": "17e623d9cedec67b2f34dc9735feae30aac67c697fa382328496b88ce69dc364",
+  "package_fingerprint": "7199c73f11ddc06396aa7dc4a9ff63788548a68a2108462c1f8753ef96e58b05",
+  "document": {
+    "title": "深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》的请示",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 6,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "2622dc79696c2392ec65e7e4a24727efa15cfd49c0bc088df465330b2ef223d0",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》的请示.docx.md",
+      "name": "深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》的请示.docx.md",
+      "format": "docx",
+      "size_bytes": 3284,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "41dc320030b1b57921ba3d0d3f56fa3d101a41bb8ecb06f95a84745a85c84729",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件1.《“APEC能源部长深圳行”概念文件》.docx.md",
+      "name": "附件1.《“APEC能源部长深圳行”概念文件》.docx.md",
+      "format": "docx",
+      "size_bytes": 5724,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "803692708238738efa35d8a880143fef6c098f98df182fbf516ba5a8a7d76857",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件1.《“APEC能源部长深圳行”概念文件》.pdf.md",
+      "name": "附件1.《“APEC能源部长深圳行”概念文件》.pdf.md",
+      "format": "pdf",
+      "size_bytes": 5946,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "df3fe17bb0ee9065b25f418d29cd5dda9698844721a528447a92705c7077dede",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件1之附件《深圳数字能源城市应用地图》(1).pdf.md",
+      "name": "附件1之附件《深圳数字能源城市应用地图》(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 261,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "df3fe17bb0ee9065b25f418d29cd5dda9698844721a528447a92705c7077dede",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件1之附件《深圳数字能源城市应用地图》.pdf.md",
+      "name": "附件1之附件《深圳数字能源城市应用地图》.pdf.md",
+      "format": "pdf",
+      "size_bytes": 261,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "2a5f479c398383a5466414ee5e1079368eb4ee99756405d6a9485eeead692a19",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件2.深圳市人民政府外事办公室关于征求《“APEC能源部长深圳行”概念文件》意见的复函(1).pdf.md",
+      "name": "附件2.深圳市人民政府外事办公室关于征求《“APEC能源部长深圳行”概念文件》意见的复函(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 22,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "2a5f479c398383a5466414ee5e1079368eb4ee99756405d6a9485eeead692a19",
+      "path": "验证数据集-300-md/a224a9ba1-92f3-4e7f-a982-9b710756c615a_深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》/附件2.深圳市人民政府外事办公室关于征求《“APEC能源部长深圳行”概念文件》意见的复函.pdf.md",
+      "name": "附件2.深圳市人民政府外事办公室关于征求《“APEC能源部长深圳行”概念文件》意见的复函.pdf.md",
+      "format": "pdf",
+      "size_bytes": 22,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "cf6b38b877ebb100e24f3f0a30f7a5f78bc8fadcdf3254660a7d9777bbafddde",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3007,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于向国家能源局报送《“APEC能源部长深圳行”概念文件》的请示.docx.md\n\n深发改〔2026〕322号                  签发人：郭子平\n\n深圳市发展和改革委员会关于向国家能源局 报送《“APEC能源部长深圳行”概念文件》         的请示\n\n市政府：\n\n为落实市委市政府关于做好APEC成果设计的工作部署，市发展改革委在前期沟通国家能源局基础上，结合我市数字能源先锋城市建设实践，编制形成《“APEC能源部长深圳行”概念文件》（附件1，以下简称《概念文件》），拟报送国家能源局并推动其作为APEC能源部长会议活动类成果。现将有关事项请示如下：\n\n一、背景情况\n\n2026年4月21日，我委赴京拜会国家能源局国际合作司魏晓威司长，汇报我市联动北京参与APEC能源部长会有关考虑。国家能源局表示，深圳在数字能源创新方面亮点纷呈，值得向国际社会推介，支持深圳做好能源部长“深圳行”等宣介工作。\n\n会后，结合国家能源局指导要求，我委修改完善《概念文件》，并计划在APEC能源部长会议（9月10-11日在北京召开）前后，策划举办“APEC能源部长深圳行”活动，面向APEC各经济体能源部长、高级别官员及国际组织代表，集中展示深圳在智慧能源、新型电力系统、虚拟电厂、超充生态、绿色港口、碳捕集等领域的领先实践，搭建非正式交流平台，促进经验互鉴、项目对接、务实合作。国家能源局拟将《概念文件》作为有关邀请附件，向各成员国做好宣传、联络和推介工作。5月9日，我委就《概念文件》征求市政府外办意见。5月11日，市政府外办反馈无不同意见，将积极支持（附件2）。\n\n二、《概念文件》主要内容\n\n《概念文件》包括背景、愿景与目标、考察路线与核心内容和《深圳数字能源城市应用地图》四部分内容。其中，背景部分介绍策划“APEC能源部长深圳行”实地调研活动的意义、必要性。愿景与目标部分介绍“APEC能源部长深圳行”的主要目标，包括促进当面交流、推动务实合作、共享实践方案等。考察路线与核心内容基于“体验身边设施之便、引领科技创新之光、展现未来城市之变”原则，从深圳全域33个数字能源城市地标中，精心优选两条主题路线，供成员国代表沉浸式体验。《深圳数字能源城市应用地图》以“星罗万象、棋布未来”为主题，通过宣传画形式，集中、形象地推荐展示我市33个（对应第三十三次APEC峰会）数字能源地标“打卡点”。\n\n三、请示事项\n\n为抢抓2026 APEC能源部长会在我国举办契机，对外集中展示深圳数字能源先锋城市建设成果，我委拟按照国家能源局要求，于本周内完成《概念文件》报送工作并恳请其给予外宾邀请支持。\n\n专此请示。\n\n附件：1.“APEC能源部长深圳行”概念文件\n\n2.深圳市人民政府外事办公室关于征求《“APEC能源\n\n部长深圳行”概念文件》意见的复函\n\n深圳市发展和改革委员会\n\n2026年5月11日\n\n（联系人及电话：杨洋，13670060035）\n\n深圳市发展和改革委员会秘书处　           2026年5月11日印发",
+    "primary_text_sha256": "7bafb19146848d12db80106945447498d81271f79300ce0b528a822e9bbe293e",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 7,
+      "input_file_count": 1,
+      "omitted_attachment_count": 6
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "source_ref": "form:sha256:cf6b38b877ebb100e24f3f0a30f7a5f78bc8fadcdf3254660a7d9777bbafddde",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c4f180de404fec88cdd0",
+      "case_id": "a224a9ba1-92f3-4e7f-a982-9b710756c615a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cf6b38b877ebb100e24f3f0a30f7a5f78bc8fadcdf3254660a7d9777bbafddde",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区委区府办等有关单位，认真做好活动各项筹备工作",
+      "locator": "chars:745-789",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4285516ed7b0fac8c13e",
+      "case_id": "a224a9ba1-92f3-4e7f-a982-9b710756c615a",
+      "role": "co",
+      "unit": "区委区府办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cf6b38b877ebb100e24f3f0a30f7a5f78bc8fadcdf3254660a7d9777bbafddde",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区委区府办等有关单位，认真做好活动各项筹备工作",
+      "locator": "chars:745-789",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

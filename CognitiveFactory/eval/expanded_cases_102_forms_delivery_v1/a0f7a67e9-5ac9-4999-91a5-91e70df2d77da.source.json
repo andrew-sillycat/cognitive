@@ -1,0 +1,345 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+  "source_fingerprint": "925f1cdeef37b3a64d99c33667a4dbb6ea31587be8f4d111b46003a0582fdc6c",
+  "package_fingerprint": "a64f939be4f20a72f05dcd75af3383695a3cd34e117d3ef4cc17dc130b56fc81",
+  "document": {
+    "title": "关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函",
+    "sender": "河套发展署",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e44ff4d6ca43f593cd865b6670f11f3bc5231dceb1c4171b05b6376d728f2478",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 10244,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3c4b28ff427706eb3177f9d672c39bff9088e6174319585da03caffac438bfb5",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.docx",
+      "name": "关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.docx",
+      "format": "docx",
+      "size_bytes": 17672,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "f9756a0481e8cbabe1b8a6f0b255a464e28eb8d82785eb30410720411b50a18f",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.ofd",
+      "name": "关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.ofd",
+      "format": "ofd",
+      "size_bytes": 107521,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "7451fa01ac182cdc99e7c9fe88ea0ac295158dbb1761b267d89e90c110852e11",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 168419,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "97980a468a6c7ebac6332e7d8317c180cb509198e47a4637c3f3992b2e6c1b1c",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 58927,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "cc645c14f753551aba728e1ceac4ff24f6cc358145e6ea2220da55964d5a50af",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/附件1.河套发展署2026年第十四次署务会会议纪要.pdf",
+      "name": "附件1.河套发展署2026年第十四次署务会会议纪要.pdf",
+      "format": "pdf",
+      "size_bytes": 204107,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "ee0062568d47c43466edcb47b49c8ae3fe99c53f299b45d21dcb038f9dc3374b",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/附件2.企业入驻确认表-香港中文大学（深圳）福田生物医药创新研发中心.pdf",
+      "name": "附件2.企业入驻确认表-香港中文大学（深圳）福田生物医药创新研发中心.pdf",
+      "format": "pdf",
+      "size_bytes": 152597,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/拟文/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "733d86c3a444beaf719395bd947c786ac651d71363db370249e40eb1f0b50fde",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 56033,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a864905fc2af23ec446a3f65a51627e65e85c3b9852e7c633a4db9b924f2f76c",
+      "path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 3166,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函福田区人民政府：经河套发展署2026年第十四次署务会议审议（附件1），同意香港中文大学（深圳）福田生物医药创新研发中心租赁国际生物医药产业园一期106，租赁面积总计1906平方米（以实际测绘面积为准），租赁期3年，租期自2023年12月1日至2026年12月31日止，给予免租支持；由项目入驻单位自行缴纳押金、物业、水电等费用（附件2）。现商请福田区政府物业管理中心按程序加快办理租赁合同等续租相关手续。特此函达，望予配合。附件：1.2026年第十四次河套发展署署务会会议纪要2.企业入驻确认表河套深港科技创新合作区深圳园区发展署\n\n## 第 2 页\n\n—2—（本页无正文）河套发展署2026年7月5日（联系人：聂玲莉，联系方式：18665839701）公开方式：不予公开。抄送：深港科创公司。",
+    "primary_text_sha256": "88e741f11055b5f92a3743f0967ed916b41179173c4217a14cc51109759bb02d",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.ofd",
+      "text_source_path": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da/原文/关于商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函.ofd",
+      "text_source_sha256": "f9756a0481e8cbabe1b8a6f0b255a464e28eb8d82785eb30410720411b50a18f",
+      "primary_text_chars": 393,
+      "selected_text_chars": 393
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 1,
+      "explicit_routing_directives": [
+        "建议请区物业中心周阳上同志负责，依法依规办理"
+      ],
+      "source_ref": "form:sha256:733d86c3a444beaf719395bd947c786ac651d71363db370249e40eb1f0b50fde",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "商请办理香港中文大学（深圳）福田生物医药创新研发中心场地租赁手续的函福田区人民政府：经河套发展署2026年第十四次署务会议审议（附件1），同意香港中文大学（深圳）福田生物医药创新研发中心租赁国际生物医药产业园一期106，租赁面积总计1906平方米（以实际测绘面积为准），租赁期3年，租期自2023年12月1日至2026年12月31日止，给予免租支持；由项目入驻单位自行缴纳押金、物业、水电等费用（附件2）。",
+        "start": 12,
+        "end": 215,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": "2023年12月1日",
+        "deadline_texts": [
+          "2023年12月1日",
+          "2026年12月31日"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "现商请福田区政府物业管理中心按程序加快办理租赁合同等续租相关手续。",
+        "start": 215,
+        "end": 248,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "望予配合。",
+        "start": 253,
+        "end": 258,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "2023年12月1日",
+      "2026年12月31日"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-9e8a3826c0fd5f010f0e",
+      "case_id": "a0f7a67e9-5ac9-4999-91a5-91e70df2d77da",
+      "role": "lead",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:733d86c3a444beaf719395bd947c786ac651d71363db370249e40eb1f0b50fde",
+      "quote": "拟办意见：建议请区物业中心周阳上同志负责，依法依规办理租赁合同等续租相关手续",
+      "locator": "chars:312-350",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

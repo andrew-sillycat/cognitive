@@ -1,0 +1,5 @@
+interface:
+  display_name: "福田拟办总编排 V9"
+  short_description: "编排来文附件挑选、责任证据抽取、职责强度判别、主协办裁决与摘要生成"
+  default_prompt: "Use $route-futian-document to route an incoming Futian document package."
+

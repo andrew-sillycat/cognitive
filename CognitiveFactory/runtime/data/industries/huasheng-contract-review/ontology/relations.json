@@ -1,0 +1,448 @@
+{
+  "schema_version": "cognitivefactory-tbox-relations/1.1",
+  "revision": "2026-10-02.3",
+  "status": "candidate",
+  "relations": [
+    {
+      "id": "HAS_CUSTOMER",
+      "domain": "Contract",
+      "range": "Customer",
+      "name": "拥有客户",
+      "name_en": "has customer",
+      "description": "合同关联的客户主体"
+    },
+    {
+      "id": "HAS_SUPPLIER",
+      "domain": "Contract",
+      "range": "Supplier",
+      "name": "拥有供应商",
+      "name_en": "has supplier",
+      "description": "合同关联的供应商主体"
+    },
+    {
+      "id": "HAS_END_USER",
+      "domain": "Contract",
+      "range": "EndUser",
+      "name": "拥有最终用户",
+      "name_en": "has end user",
+      "description": "合同关联的最终使用方"
+    },
+    {
+      "id": "BELONGS_TO_PROJECT",
+      "domain": "Contract",
+      "range": "Project",
+      "name": "属于项目",
+      "name_en": "belongs to project",
+      "description": "合同归属于项目"
+    },
+    {
+      "id": "GENERATES_ORDER",
+      "domain": "Contract",
+      "range": "Order",
+      "name": "生成订单",
+      "name_en": "generates order",
+      "description": "合同生成或关联订单"
+    },
+    {
+      "id": "USES_FRAMEWORK_AGREEMENT",
+      "domain": "Contract",
+      "range": "FrameworkAgreement",
+      "name": "使用框架协议",
+      "name_en": "uses framework agreement",
+      "description": "合同使用框架协议作为依据"
+    },
+    {
+      "id": "HAS_MILESTONE",
+      "domain": "Contract",
+      "range": "Milestone",
+      "name": "包含里程碑",
+      "name_en": "has milestone",
+      "description": "合同或项目包含交付里程碑"
+    },
+    {
+      "id": "HAS_PAYMENT_TERM",
+      "domain": "Contract",
+      "range": "PaymentTerm",
+      "name": "包含付款条件",
+      "name_en": "has payment term",
+      "description": "合同包含付款条件"
+    },
+    {
+      "id": "HAS_DELIVERABLE",
+      "domain": "Contract",
+      "range": "Deliverable",
+      "name": "包含交付物",
+      "name_en": "has deliverable",
+      "description": "合同约定交付物"
+    },
+    {
+      "id": "REQUIRES_GUARANTEE",
+      "domain": "Contract",
+      "range": "Guarantee",
+      "name": "要求保函",
+      "name_en": "requires guarantee",
+      "description": "合同要求开具保函"
+    },
+    {
+      "id": "REQUIRES_DEPOSIT",
+      "domain": "Contract",
+      "range": "Deposit",
+      "name": "要求保证金",
+      "name_en": "requires deposit",
+      "description": "合同要求提交保证金"
+    },
+    {
+      "id": "HAS_ACCEPTANCE_DOCUMENT",
+      "domain": "Project",
+      "range": "AcceptanceDocument",
+      "name": "拥有验收文件",
+      "name_en": "has acceptance document",
+      "description": "项目关联验收、测试或交付文件"
+    },
+    {
+      "id": "HAS_COLLECTION",
+      "domain": "Contract",
+      "range": "Collection",
+      "name": "拥有回款",
+      "name_en": "has collection",
+      "description": "合同关联实际回款记录"
+    },
+    {
+      "id": "HAS_PAYMENT_PLAN",
+      "domain": "Contract",
+      "range": "PaymentPlan",
+      "name": "拥有付款计划",
+      "name_en": "has payment plan",
+      "description": "合同关联付款计划"
+    },
+    {
+      "id": "HAS_FUND_PLAN",
+      "domain": "Project",
+      "range": "FundPlan",
+      "name": "拥有资金计划",
+      "name_en": "has fund plan",
+      "description": "项目关联资金计划"
+    },
+    {
+      "id": "HAS_ADVANCE_FUNDING",
+      "domain": "Project",
+      "range": "AdvanceFunding",
+      "name": "存在垫资",
+      "name_en": "has advance funding",
+      "description": "项目关联资金垫付或占用"
+    },
+    {
+      "id": "HAS_INVOICE",
+      "domain": "PurchasePayment",
+      "range": "Invoice",
+      "name": "拥有发票",
+      "name_en": "has invoice",
+      "description": "采购付款关联发票"
+    },
+    {
+      "id": "SUPPORTS_SALES_CONTRACT",
+      "domain": "PurchaseContract",
+      "range": "SalesContract",
+      "name": "支持销售合同",
+      "name_en": "supports sales contract",
+      "description": "采购合同为销售合同提供履约支持"
+    },
+    {
+      "id": "PAYS_FOR",
+      "domain": "PurchasePayment",
+      "range": "PurchaseContract",
+      "name": "支付采购合同",
+      "name_en": "pays for",
+      "description": "采购付款用于支付采购合同"
+    },
+    {
+      "id": "RELATES_TO_SALES_ORDER",
+      "domain": "PaymentRequest",
+      "range": "Order",
+      "name": "关联销售订单",
+      "name_en": "relates to sales order",
+      "description": "付款申请关联销售订单"
+    },
+    {
+      "id": "APPLIES_TO",
+      "domain": "ReviewCase",
+      "range": "Contract",
+      "name": "评审对象为",
+      "name_en": "applies to",
+      "description": "评审事项针对合同对象"
+    },
+    {
+      "id": "HAS_BPM_SUBMISSION",
+      "domain": "ReviewCase",
+      "range": "BPMSubmission",
+      "name": "拥有BPM提交",
+      "name_en": "has BPM submission",
+      "description": "评审事项关联BPM提交记录"
+    },
+    {
+      "id": "ASSIGNED_TO",
+      "domain": "ReviewCase",
+      "range": "OrganizationUnit",
+      "name": "分配给组织",
+      "name_en": "assigned to",
+      "description": "评审事项分配给组织部门"
+    },
+    {
+      "id": "PERFORMS_ROLE",
+      "domain": "OrganizationUnit",
+      "range": "ReviewRole",
+      "name": "承担评审角色",
+      "name_en": "performs role",
+      "description": "组织部门承担某个评审角色"
+    },
+    {
+      "id": "USES_POLICY",
+      "domain": "ReviewCase",
+      "range": "ReviewPolicy",
+      "name": "使用评审策略",
+      "name_en": "uses policy",
+      "description": "评审事项使用评审策略包"
+    },
+    {
+      "id": "CONTAINS_RULE",
+      "domain": "ReviewPolicy",
+      "range": "ReviewRule",
+      "name": "包含规则",
+      "name_en": "contains rule",
+      "description": "评审策略包包含具体规则"
+    },
+    {
+      "id": "HAS_OPINION",
+      "domain": "ReviewCase",
+      "range": "ReviewOpinion",
+      "name": "拥有评审意见",
+      "name_en": "has opinion",
+      "description": "评审事项包含部门评审意见"
+    },
+    {
+      "id": "AGGREGATES_TO",
+      "domain": "ReviewOpinion",
+      "range": "ReviewDecision",
+      "name": "汇总为评审结论",
+      "name_en": "aggregates to",
+      "description": "部门意见汇总为评审结论"
+    },
+    {
+      "id": "IDENTIFIES_RISK",
+      "domain": "ReviewOpinion",
+      "range": "RiskItem",
+      "name": "识别风险",
+      "name_en": "identifies risk",
+      "description": "评审意见识别风险事项"
+    },
+    {
+      "id": "MITIGATED_BY",
+      "domain": "RiskItem",
+      "range": "CreditEnhancement",
+      "name": "由增信措施缓解",
+      "name_en": "mitigated by",
+      "description": "风险事项由增信措施缓解"
+    },
+    {
+      "id": "SUPPORTED_BY",
+      "domain": "ReviewOpinion",
+      "range": "Evidence",
+      "name": "由证据支持",
+      "name_en": "supported by",
+      "description": "评审意见由证据支持"
+    },
+    {
+      "id": "SUGGESTS_REVISION",
+      "domain": "ReviewOpinion",
+      "range": "RevisionSuggestion",
+      "name": "提出修订建议",
+      "name_en": "suggests revision",
+      "description": "评审意见提出合同修订建议"
+    },
+    {
+      "id": "PRODUCES_DOCUMENT",
+      "domain": "ReviewCase",
+      "range": "RevisionDocument",
+      "name": "生成修订文档",
+      "name_en": "produces document",
+      "description": "评审事项生成合同修订文档"
+    },
+    {
+      "id": "BINDS_FIELD",
+      "domain": "DataSourceBinding",
+      "range": "BusinessObject",
+      "name": "绑定字段",
+      "name_en": "binds field",
+      "description": "数据源字段绑定业务对象或属性"
+    },
+    {
+      "id": "HAS_JOURNEY",
+      "domain": "ReviewCase",
+      "range": "Journey",
+      "name": "拥有旅程实例",
+      "name_en": "has journey",
+      "description": "评审事项拥有运行中的Journey实例"
+    },
+    {
+      "id": "HAS_STAGE",
+      "domain": "Journey",
+      "range": "Stage",
+      "name": "包含阶段",
+      "name_en": "has stage",
+      "description": "Journey包含阶段"
+    },
+    {
+      "id": "TRIGGERS_ACTION",
+      "domain": "Event",
+      "range": "Action",
+      "name": "触发行动",
+      "name_en": "triggers action",
+      "description": "事件触发Action"
+    },
+    {
+      "id": "PROTECTED_BY",
+      "domain": "Action",
+      "range": "Guard",
+      "name": "受守卫保护",
+      "name_en": "protected by",
+      "description": "Action执行前后受Guard约束"
+    },
+    {
+      "id": "GENERATES_EVENT",
+      "domain": "Action",
+      "range": "Event",
+      "name": "生成事件",
+      "name_en": "generates event",
+      "description": "Action完成后生成事件"
+    },
+    {
+      "id": "CITES_EVIDENCE",
+      "domain": "ReviewRule",
+      "range": "Evidence",
+      "name": "引用证据",
+      "name_en": "cites evidence",
+      "description": "规则引用所需证据"
+    },
+    {
+      "id": "HAS_METRIC",
+      "domain": "AnalysisDefinition",
+      "range": "Metric",
+      "name": "使用指标",
+      "name_en": "has metric",
+      "description": "分析定义使用指标"
+    },
+    {
+      "id": "USES_ANALYSIS_METHOD",
+      "domain": "AnalysisDefinition",
+      "range": "AnalysisMethod",
+      "name": "使用分析方法",
+      "name_en": "uses analysis method",
+      "description": "分析定义使用分析方法"
+    },
+    {
+      "id": "HAS_ANALYSIS_DEFINITION",
+      "domain": "BusinessSolution",
+      "range": "AnalysisDefinition",
+      "name": "包含分析定义",
+      "name_en": "has analysis definition",
+      "description": "业务方案包含可复用分析定义"
+    },
+    {
+      "id": "USES_REPORT_TEMPLATE",
+      "domain": "Report",
+      "range": "ReportTemplate",
+      "name": "使用报告模板",
+      "name_en": "uses report template",
+      "description": "报告使用报告模板"
+    },
+    {
+      "id": "INSTANTIATES_DEFINITION",
+      "domain": "AnalysisExecution",
+      "range": "AnalysisDefinition",
+      "name": "实例化分析定义",
+      "name_en": "instantiates definition",
+      "description": "分析执行实例化分析定义"
+    },
+    {
+      "id": "HAS_ANALYSIS_PLAN",
+      "domain": "Journey",
+      "range": "AnalysisPlan",
+      "name": "拥有分析计划",
+      "name_en": "has analysis plan",
+      "description": "Journey拥有本次分析计划"
+    },
+    {
+      "id": "HAS_EXECUTION",
+      "domain": "AnalysisPlan",
+      "range": "AnalysisExecution",
+      "name": "包含分析执行",
+      "name_en": "has execution",
+      "description": "分析计划包含具体执行记录"
+    },
+    {
+      "id": "GENERATES_REPORT",
+      "domain": "AnalysisPlan",
+      "range": "Report",
+      "name": "生成报告",
+      "name_en": "generates report",
+      "description": "分析计划生成报告产物"
+    },
+    {
+      "id": "CONTAINS_SECTION",
+      "domain": "Report",
+      "range": "ReportSection",
+      "name": "包含报告章节",
+      "name_en": "contains section",
+      "description": "报告包含报告章节"
+    },
+    {
+      "id": "GENERATES_INSIGHT",
+      "domain": "AnalysisExecution",
+      "range": "Insight",
+      "name": "生成洞察",
+      "name_en": "generates insight",
+      "description": "分析执行生成洞察"
+    },
+    {
+      "id": "USES_SNAPSHOT",
+      "domain": "AnalysisExecution",
+      "range": "DataSnapshot",
+      "name": "使用数据快照",
+      "name_en": "uses snapshot",
+      "description": "分析执行使用固定数据快照"
+    },
+    {
+      "id": "COMPARES_WITH_BUDGET",
+      "domain": "AnalysisExecution",
+      "range": "Budget",
+      "name": "对比预算",
+      "name_en": "compares with budget",
+      "description": "分析执行与预算进行对比"
+    },
+    {
+      "id": "USES_FORECAST",
+      "domain": "AnalysisExecution",
+      "range": "Forecast",
+      "name": "使用预测",
+      "name_en": "uses forecast",
+      "description": "分析执行使用预测结果"
+    },
+    {
+      "id": "TRIGGERED_BY_SIGNAL",
+      "domain": "Journey",
+      "range": "ExternalSignal",
+      "name": "由外部信号触发",
+      "name_en": "triggered by signal",
+      "description": "Journey由外部事件或行业信号触发"
+    },
+    {
+      "id": "OWNED_BY_SOLUTION",
+      "domain": "AnalysisDefinition",
+      "range": "BusinessSolution",
+      "name": "归属于业务方案",
+      "name_en": "owned by solution",
+      "description": "分析定义归属于BusinessSolution"
+    }
+  ],
+  "label_language": "zh-CN"
+}

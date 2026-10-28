@@ -1,0 +1,1350 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "9ff08f994e6f7b74c24fb35e1617f251d26432e93bef3719939977e5437c64d5",
+    "extraction_context_fingerprint": "e22fc38579895d646406e3d820bb08376619a1c9b57246abd4e8d88f74a2eb2f",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "bbd87faba4594fed3a781660901ad588dec5054c3a6cfcc05a10f958b6e3b45a"
+  },
+  "packet_digest": "72adbcaf56886fbd290662e56c0be26ed67d834f756c1eb418165785c9c12fa0",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a0d4649f7-00aa-4f32-ae13-908705737dcea",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "建立",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "常态化联动机制",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "商业运营",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:505-703",
+                "quote": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:505-703",
+                "quote": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": "市文化广电旅游体育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:505-703",
+                "quote": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "公安、消防、商务等",
+            "normalized_unit": "公安、消防、商务等",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:505-703",
+                "quote": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:505-703",
+            "quote": "建立由福田区牵头，市体育产业集团具体负责，市文化广电旅游体育局指导，持续导入体育赛事、文艺演出、酒店住宿等资源，公安、消防、商务等协同参与的常态化联动机制，动态协调解决商业运营推进过程中的堵点难点，确保各项工作高效推进、闭环落实。市文化广电旅游体育局由政策法规处牵头，文化产业发展处、体育产业发展处和旅游推广处等相关处室协同配合，各处室要指定专人密切跟进负责，统筹做好各项服务支撑与落地保障工作。",
+            "source_ref": "seg-012"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "编制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "市体育中心商业运营专项策划方案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "商业运营",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保方案科学务实、精准可行",
+        "deliverables": [
+          {
+            "text": "市体育中心商业运营专项策划方案",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:727-869",
+                "quote": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": "市文化广电旅游体育局",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:727-869",
+                "quote": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": "市商务局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:727-869",
+                "quote": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:727-869",
+                "quote": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年5月底",
+            "subject": "市体育产业集团和市文化广电旅游体育局",
+            "handoff": "上报市政府"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:727-869",
+            "quote": "由市体育产业集团和市文化广电旅游体育局牵头，联合市商务局、福田区等有关部门，结合场馆资源禀赋、区位优势和市场实际，系统编制市体育中心商业运营专项策划方案，细化明确业态布局、运营模式、提升举措、时间节点及责任分工，确保方案科学务实、精准可行，按期于2026年5月底完成编制并上报市政府。",
+            "source_ref": "seg-014"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "针对场馆现有商业标识设计同质化、创新性不足、辨识度不高，商户装修风格杂乱、品质参差不齐等问题，市体育产业集团要全面优化升级商业标识体系，强化设计创意、体育特色与专属辨识度。健全商户装修全流程管控机制，严格落实方案前置审核、施工过程管控、完工验收把关，统一商业区域整体风格、视觉调性和品质标准，规范空间风貌，全面提升商业整体质感与档次。请市商务局给予支持指导。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "优化升级",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "健全",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "商业标识体系",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "商户装修全流程管控机制",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "商业空间",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "统一商业区域整体风格、视觉调性和品质标准，规范空间风貌，全面提升商业整体质感与档次",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:895-1074",
+                "quote": "针对场馆现有商业标识设计同质化、创新性不足、辨识度不高，商户装修风格杂乱、品质参差不齐等问题，市体育产业集团要全面优化升级商业标识体系，强化设计创意、体育特色与专属辨识度。健全商户装修全流程管控机制，严格落实方案前置审核、施工过程管控、完工验收把关，统一商业区域整体风格、视觉调性和品质标准，规范空间风貌，全面提升商业整体质感与档次。请市商务局给予支持指导。",
+                "source_ref": "seg-016"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": "市商务局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:895-1074",
+                "quote": "针对场馆现有商业标识设计同质化、创新性不足、辨识度不高，商户装修风格杂乱、品质参差不齐等问题，市体育产业集团要全面优化升级商业标识体系，强化设计创意、体育特色与专属辨识度。健全商户装修全流程管控机制，严格落实方案前置审核、施工过程管控、完工验收把关，统一商业区域整体风格、视觉调性和品质标准，规范空间风貌，全面提升商业整体质感与档次。请市商务局给予支持指导。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:895-1074",
+            "quote": "针对场馆现有商业标识设计同质化、创新性不足、辨识度不高，商户装修风格杂乱、品质参差不齐等问题，市体育产业集团要全面优化升级商业标识体系，强化设计创意、体育特色与专属辨识度。健全商户装修全流程管控机制，严格落实方案前置审核、施工过程管控、完工验收把关，统一商业区域整体风格、视觉调性和品质标准，规范空间风貌，全面提升商业整体质感与档次。请市商务局给予支持指导。",
+            "source_ref": "seg-016"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "市体育产业集团要立足场馆核心资源优势，坚定“体育+”特色业态定位、提炼专属核心主题，彻底摒弃传统单一租赁式、“二房东”式的粗放经营思维。坚持专业化、市场化发展方向，组建专属专职专业的商业运营团队，清晰界定团队在业态规划、商户培育、场景运营、品牌塑造等核心职能，切实扛起商业统筹、业态主理主体责任，推动运营模式从传统物业租赁向专业运营、精细服务、价值增值全方位转型升级。同时深度推动体育与商业、文旅业态融合共生，打造差异化特色消费场景，以赛事、演艺活动为核心流量入口，延伸拓展健身、餐饮、文创等多元衍生消费场景，有效将赛演公域流量转化为场馆常态化消费留量，持续激活商业运营内生动力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组建",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "商业运营团队",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "运营模式",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "体育+",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造差异化特色消费场景，持续激活商业运营内生动力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1107-1397",
+                "quote": "市体育产业集团要立足场馆核心资源优势，坚定“体育+”特色业态定位、提炼专属核心主题，彻底摒弃传统单一租赁式、“二房东”式的粗放经营思维。坚持专业化、市场化发展方向，组建专属专职专业的商业运营团队，清晰界定团队在业态规划、商户培育、场景运营、品牌塑造等核心职能，切实扛起商业统筹、业态主理主体责任，推动运营模式从传统物业租赁向专业运营、精细服务、价值增值全方位转型升级。同时深度推动体育与商业、文旅业态融合共生，打造差异化特色消费场景，以赛事、演艺活动为核心流量入口，延伸拓展健身、餐饮、文创等多元衍生消费场景，有效将赛演公域流量转化为场馆常态化消费留量，持续激活商业运营内生动力。",
+                "source_ref": "seg-018"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1107-1397",
+            "quote": "市体育产业集团要立足场馆核心资源优势，坚定“体育+”特色业态定位、提炼专属核心主题，彻底摒弃传统单一租赁式、“二房东”式的粗放经营思维。坚持专业化、市场化发展方向，组建专属专职专业的商业运营团队，清晰界定团队在业态规划、商户培育、场景运营、品牌塑造等核心职能，切实扛起商业统筹、业态主理主体责任，推动运营模式从传统物业租赁向专业运营、精细服务、价值增值全方位转型升级。同时深度推动体育与商业、文旅业态融合共生，打造差异化特色消费场景，以赛事、演艺活动为核心流量入口，延伸拓展健身、餐饮、文创等多元衍生消费场景，有效将赛演公域流量转化为场馆常态化消费留量，持续激活商业运营内生动力。",
+            "source_ref": "seg-018"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "市体育产业集团要依托现有积分体系，稳妥探索会员制运营模式，科学论证落地路径，打通场内商户消费权益互通渠道，兼顾场馆公益属性与市场化差异化服务需求。深耕精细化社群运营，精准沉淀核心客群，通过专属权益、主题活动、常态化运维等方式，持续提升用户粘性，稳步拉升场馆到店率与消费复购率。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "探索",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "打通",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "会员制运营模式",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "场内商户消费权益互通渠道",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "会员社群",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "持续提升用户粘性，稳步拉升场馆到店率与消费复购率",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1421-1559",
+                "quote": "市体育产业集团要依托现有积分体系，稳妥探索会员制运营模式，科学论证落地路径，打通场内商户消费权益互通渠道，兼顾场馆公益属性与市场化差异化服务需求。深耕精细化社群运营，精准沉淀核心客群，通过专属权益、主题活动、常态化运维等方式，持续提升用户粘性，稳步拉升场馆到店率与消费复购率。",
+                "source_ref": "seg-020"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1421-1559",
+            "quote": "市体育产业集团要依托现有积分体系，稳妥探索会员制运营模式，科学论证落地路径，打通场内商户消费权益互通渠道，兼顾场馆公益属性与市场化差异化服务需求。深耕精细化社群运营，精准沉淀核心客群，通过专属权益、主题活动、常态化运维等方式，持续提升用户粘性，稳步拉升场馆到店率与消费复购率。",
+            "source_ref": "seg-020"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全域品牌推广",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "宣传推广",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "持续提升场馆人气热度、品牌知名度和市场影响力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1583-1745",
+                "quote": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局旅游推广处",
+            "normalized_unit": "市文化广电旅游体育局旅游推广处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1583-1745",
+                "quote": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": "市商务局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1583-1745",
+                "quote": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1583-1745",
+                "quote": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1583-1745",
+            "quote": "市体育产业集团要深度挖掘场馆赛事、演艺、特色商业核心亮点与品牌价值，统筹线上线下宣传资源，开展全域品牌推广。依托抖音、小红书等新媒体平台，整合网红大V、达人矩阵流量资源，实施场景化、精准化引流造势。市文化广电旅游体育局旅游推广处、市商务局、福田区要统筹协调官方宣传资源赋能加持，持续提升场馆人气热度、品牌知名度和市场影响力。",
+            "source_ref": "seg-022"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-007",
+        "obligation_text": "市体育产业集团要积极引进头部演艺经纪机构与专业运营团队，补齐演艺运营专业短板，丰富演艺内容供给、提升演艺品质与吸引力，倾力打造城市特色演艺新空间。同步探索组建自主演艺运营队伍，全面提升活动策划、剧目引进、市场运作、整体统筹的自主运营能力。市文化广电旅游体育局政策法规处和文化产业发展处在行政审批、政策匹配和业态引进方面予以支持指导。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "引进",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "探索组建",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "头部演艺经纪机构与专业运营团队",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "自主演艺运营队伍",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "演艺内容",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造城市特色演艺新空间",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1770-1936",
+                "quote": "市体育产业集团要积极引进头部演艺经纪机构与专业运营团队，补齐演艺运营专业短板，丰富演艺内容供给、提升演艺品质与吸引力，倾力打造城市特色演艺新空间。同步探索组建自主演艺运营队伍，全面提升活动策划、剧目引进、市场运作、整体统筹的自主运营能力。市文化广电旅游体育局政策法规处和文化产业发展处在行政审批、政策匹配和业态引进方面予以支持指导。",
+                "source_ref": "seg-024"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局政策法规处",
+            "normalized_unit": "市文化广电旅游体育局政策法规处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1770-1936",
+                "quote": "市体育产业集团要积极引进头部演艺经纪机构与专业运营团队，补齐演艺运营专业短板，丰富演艺内容供给、提升演艺品质与吸引力，倾力打造城市特色演艺新空间。同步探索组建自主演艺运营队伍，全面提升活动策划、剧目引进、市场运作、整体统筹的自主运营能力。市文化广电旅游体育局政策法规处和文化产业发展处在行政审批、政策匹配和业态引进方面予以支持指导。",
+                "source_ref": "seg-024"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局文化产业发展处",
+            "normalized_unit": "市文化广电旅游体育局文化产业发展处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1770-1936",
+                "quote": "市体育产业集团要积极引进头部演艺经纪机构与专业运营团队，补齐演艺运营专业短板，丰富演艺内容供给、提升演艺品质与吸引力，倾力打造城市特色演艺新空间。同步探索组建自主演艺运营队伍，全面提升活动策划、剧目引进、市场运作、整体统筹的自主运营能力。市文化广电旅游体育局政策法规处和文化产业发展处在行政审批、政策匹配和业态引进方面予以支持指导。",
+                "source_ref": "seg-024"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1770-1936",
+            "quote": "市体育产业集团要积极引进头部演艺经纪机构与专业运营团队，补齐演艺运营专业短板，丰富演艺内容供给、提升演艺品质与吸引力，倾力打造城市特色演艺新空间。同步探索组建自主演艺运营队伍，全面提升活动策划、剧目引进、市场运作、整体统筹的自主运营能力。市文化广电旅游体育局政策法规处和文化产业发展处在行政审批、政策匹配和业态引进方面予以支持指导。",
+            "source_ref": "seg-024"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-008",
+        "obligation_text": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统筹整合",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "创新推出",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "场内各类商户资源",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "票根增值优惠礼包",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "票根经济",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1960-2115",
+                "quote": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+                "source_ref": "seg-026"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1960-2115",
+                "quote": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+                "source_ref": "seg-026"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局旅游推广处",
+            "normalized_unit": "市文化广电旅游体育局旅游推广处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1960-2115",
+                "quote": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+                "source_ref": "seg-026"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": "市商务局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1960-2115",
+                "quote": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+                "source_ref": "seg-026"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1960-2115",
+            "quote": "市体育产业集团、福田区要统筹整合场内各类商户资源，创新推出票根增值优惠礼包，支持商圈商家与“湾游记”平台合作，打造“票根+赛事”等模式，发放专享文商旅体消费礼包，整合景区、酒店、餐饮、商圈等商户资源，实现“一票通享、多场景优惠”，拉通“乐活新城”连片消费。市文化广电旅游体育局旅游推广处、市商务局给予支持指导。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-009",
+        "obligation_text": "市体育产业集团建立健全企业及消费统计数据监测体系，搭建常态化数据统计、分析、复盘工作机制。全面采集赛事、演艺、主题活动等场景的客流、消费、转化核心数据，深度研判客群特征、消费规律及业态短板，以数据赋能业态优化、活动升级、精细运营，实现场馆商业科学化、精准化、高效化管理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "建立健全",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "搭建",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "企业及消费统计数据监测体系",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "常态化数据统计、分析、复盘工作机制",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "数据监测",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "以数据赋能业态优化、活动升级、精细运营，实现场馆商业科学化、精准化、高效化管理",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2139-2274",
+                "quote": "市体育产业集团建立健全企业及消费统计数据监测体系，搭建常态化数据统计、分析、复盘工作机制。全面采集赛事、演艺、主题活动等场景的客流、消费、转化核心数据，深度研判客群特征、消费规律及业态短板，以数据赋能业态优化、活动升级、精细运营，实现场馆商业科学化、精准化、高效化管理。",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2139-2274",
+            "quote": "市体育产业集团建立健全企业及消费统计数据监测体系，搭建常态化数据统计、分析、复盘工作机制。全面采集赛事、演艺、主题活动等场景的客流、消费、转化核心数据，深度研判客群特征、消费规律及业态短板，以数据赋能业态优化、活动升级、精细运营，实现场馆商业科学化、精准化、高效化管理。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-010",
+        "obligation_text": "市文化广电旅游体育局、福田区和市体育产业集团要强化公安部门联动对接，以2026年8月8日场馆赛演“双开”为试点，深入研究推进体育场、体育馆大型赛演“双开”运营模式，最大限度盘活场馆资源、提升综合利用率。科学优化大型活动封控边界、管控范围，将票检区域调整至二层平台，全面打通南广场商业通道，疏通动线堵点，显著提升市民观演消费体验。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "深入研究推进",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "科学优化",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "公安部门联动对接",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "体育场、体育馆大型赛演“双开”运营模式",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "大型活动封控边界、管控范围",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "场馆开放",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "最大限度盘活场馆资源、提升综合利用率，显著提升市民观演消费体验",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": "市文化广电旅游体育局",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2299-2463",
+                "quote": "市文化广电旅游体育局、福田区和市体育产业集团要强化公安部门联动对接，以2026年8月8日场馆赛演“双开”为试点，深入研究推进体育场、体育馆大型赛演“双开”运营模式，最大限度盘活场馆资源、提升综合利用率。科学优化大型活动封控边界、管控范围，将票检区域调整至二层平台，全面打通南广场商业通道，疏通动线堵点，显著提升市民观演消费体验。",
+                "source_ref": "seg-030"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2299-2463",
+                "quote": "市文化广电旅游体育局、福田区和市体育产业集团要强化公安部门联动对接，以2026年8月8日场馆赛演“双开”为试点，深入研究推进体育场、体育馆大型赛演“双开”运营模式，最大限度盘活场馆资源、提升综合利用率。科学优化大型活动封控边界、管控范围，将票检区域调整至二层平台，全面打通南广场商业通道，疏通动线堵点，显著提升市民观演消费体验。",
+                "source_ref": "seg-030"
+              }
+            ]
+          },
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2299-2463",
+                "quote": "市文化广电旅游体育局、福田区和市体育产业集团要强化公安部门联动对接，以2026年8月8日场馆赛演“双开”为试点，深入研究推进体育场、体育馆大型赛演“双开”运营模式，最大限度盘活场馆资源、提升综合利用率。科学优化大型活动封控边界、管控范围，将票检区域调整至二层平台，全面打通南广场商业通道，疏通动线堵点，显著提升市民观演消费体验。",
+                "source_ref": "seg-030"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年8月8日",
+            "subject": "市文化广电旅游体育局、福田区和市体育产业集团",
+            "handoff": "试点"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2299-2463",
+            "quote": "市文化广电旅游体育局、福田区和市体育产业集团要强化公安部门联动对接，以2026年8月8日场馆赛演“双开”为试点，深入研究推进体育场、体育馆大型赛演“双开”运营模式，最大限度盘活场馆资源、提升综合利用率。科学优化大型活动封控边界、管控范围，将票检区域调整至二层平台，全面打通南广场商业通道，疏通动线堵点，显著提升市民观演消费体验。",
+            "source_ref": "seg-030"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-011",
+        "obligation_text": "市体育产业集团要对标万象城、万象汇等成熟商业标杆项目，补齐场馆商业烟火气不足的短板。市文化广电旅游体育局会同市体育产业集团协调消防部门给予政策及审批支持，充分盘活地面一层、负一层下沉广场闲置空间，规划建设乐活运动市集，增设多元经营点位，打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "规划建设",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "增设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "乐活运动市集",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "多元经营点位",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "夜经济",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2487-2645",
+                "quote": "市体育产业集团要对标万象城、万象汇等成熟商业标杆项目，补齐场馆商业烟火气不足的短板。市文化广电旅游体育局会同市体育产业集团协调消防部门给予政策及审批支持，充分盘活地面一层、负一层下沉广场闲置空间，规划建设乐活运动市集，增设多元经营点位，打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态。",
+                "source_ref": "seg-032"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": "市文化广电旅游体育局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2487-2645",
+                "quote": "市体育产业集团要对标万象城、万象汇等成熟商业标杆项目，补齐场馆商业烟火气不足的短板。市文化广电旅游体育局会同市体育产业集团协调消防部门给予政策及审批支持，充分盘活地面一层、负一层下沉广场闲置空间，规划建设乐活运动市集，增设多元经营点位，打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态。",
+                "source_ref": "seg-032"
+              }
+            ]
+          },
+          {
+            "text": "消防部门",
+            "normalized_unit": "消防部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2487-2645",
+                "quote": "市体育产业集团要对标万象城、万象汇等成熟商业标杆项目，补齐场馆商业烟火气不足的短板。市文化广电旅游体育局会同市体育产业集团协调消防部门给予政策及审批支持，充分盘活地面一层、负一层下沉广场闲置空间，规划建设乐活运动市集，增设多元经营点位，打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态。",
+                "source_ref": "seg-032"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2487-2645",
+            "quote": "市体育产业集团要对标万象城、万象汇等成熟商业标杆项目，补齐场馆商业烟火气不足的短板。市文化广电旅游体育局会同市体育产业集团协调消防部门给予政策及审批支持，充分盘活地面一层、负一层下沉广场闲置空间，规划建设乐活运动市集，增设多元经营点位，打造乐活大道夜经济特色街区，丰富夜间消费场景，培育活力十足、业态多元的商业生态。",
+            "source_ref": "seg-032"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-012",
+        "obligation_text": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "引入",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "配合",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "潮流娱乐业态",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "年度盛典",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "泥岗天桥改造",
+            "type": "基础设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "新型娱乐",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造沉浸式娱乐消费板块，扩大场馆承接超大型活动的运营能力和影响力，实现场馆与周边商圈、社区流量互通、共生发展",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市体育产业集团",
+            "normalized_unit": "市体育产业集团",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2670-2957",
+                "quote": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+                "source_ref": "seg-034"
+              }
+            ]
+          },
+          {
+            "text": "腾讯集团",
+            "normalized_unit": "腾讯集团",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2670-2957",
+                "quote": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+                "source_ref": "seg-034"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局文化产业发展处",
+            "normalized_unit": "市文化广电旅游体育局文化产业发展处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2670-2957",
+                "quote": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+                "source_ref": "seg-034"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "福田区",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2670-2957",
+                "quote": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2670-2957",
+            "quote": "市体育产业集团要聚焦年轻消费群体需求，积极引入星聚会、演艺新空间、特色酒吧等潮流娱乐业态，集聚优质品牌形成规模效应，打造沉浸式娱乐消费板块。配合腾讯集团办好王者荣耀、和平精英等年度盛典，扩大场馆承接超大型活动的运营能力和影响力。市文化广电旅游体育局文化产业发展处给予支持指导。福田区要加快通过软硬双向联动打通全域流量链路：硬件层面，提速泥岗天桥改造，完善上步、笋岗天桥骑行配套，设置国际化双语导视系统，串联笔架山公园、深业上城、八卦岭美食街等周边优质资源；软件层面，深化票根联动优惠机制，精准对接周边居民康养、健身等日常消费需求，实现场馆与周边商圈、社区流量互通、共生发展。",
+            "source_ref": "seg-034"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-37",
+        "quote": "## 文件：关于深圳市体育中心商业运营调研座谈会议的备忘录.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:39-62",
+        "quote": "关于深圳市体育中心商业运营调研座谈会议的备忘录",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:64-83",
+        "quote": "时 间：2026年5月9日14：30时",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:85-108",
+        "quote": "地 点：深圳市体育中心体育场S5区域1号会议室",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:110-137",
+        "quote": "主 持 人：市文化广电旅游体育局党组成员、副局长施文丽",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:139-245",
+        "quote": "出 席 人：市文化广电旅游体育局姜博、林成、周天龙、高容、闫海燕，市体育产业集团王鹏程、林养植、黄明智、黄始元、张曦、夏园圳子、张柱山、黄俊涛、徐光明、郭弘扬、郑如煜、常琳，福田区文化广电旅游体育局罗春方、傅东阳",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:247-266",
+        "quote": "记 录 人：市文化广电旅游体育局邹治国",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:268-278",
+        "quote": "### 一、会议概况",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:280-472",
+        "quote": "为深入贯彻落实《关于研究批零住餐市场主体培育工作的会议纪要》的部署要求，按照市体育中心联动笔架山体育公园和中心公园的思路，更好统筹体育赛事、文艺演出、酒店住宿、购物消费等资源，进一步激发有潜能的消费，5月9日，市文化广电旅游体育局牵头市体育产业集团、福田区文化广电旅游体育局召开深圳市体育中心商业运营调研座谈会议，听取相关工作进展汇报，深入研究相关问题，明确下一步工作举措和工作要求。",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:474-480",
+        "quote": "二、备忘事项",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:482-503",
+        "quote": "（一）建立跨部门联动机制，明确专人跟进负责",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:705-725",
+        "quote": "（二）系统编制运营方案，明确整体实施路径",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:871-893",
+        "quote": "（三）优化标识装修体系，统一商业空间品质调性",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:1076-1105",
+        "quote": "（四）树立“体育+”运营思维，推动运营模式与业态能级双升级",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1399-1419",
+        "quote": "（五）搭建会员社群体系，持续沉淀精准客群",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1561-1581",
+        "quote": "（六）多维开展宣传推广，持续提升场馆热度",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1747-1768",
+        "quote": "（七）做强演艺内容业态，打造城市演艺新空间",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:1938-1958",
+        "quote": "（八）深耕票根特色经济，推动线下消费转化",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:2117-2137",
+        "quote": "（九）建立数据监测体系，赋能精准精细运营",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:2276-2297",
+        "quote": "（十）优化场馆开放与动线，提升场馆使用效能",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:2465-2485",
+        "quote": "（十一）培育夜经济业态，丰富商业烟火氛围",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:2647-2668",
+        "quote": "（十二）布局新型娱乐业态，打通全域联动流量",
+        "source_ref": "seg-033"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月底",
+      "2026年8月8日"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "协调解决"
+        ],
+        "mixed_item_hits": [
+          "会同",
+          "配合"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

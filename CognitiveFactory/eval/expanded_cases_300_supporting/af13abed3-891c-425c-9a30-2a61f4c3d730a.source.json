@@ -1,0 +1,349 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af13abed3-891c-425c-9a30-2a61f4c3d730a",
+  "source_fingerprint": "dc66dd30efc500829a22bb94d4bafde060a60431555ed2fddabe5e905c29cd66",
+  "package_fingerprint": "9195009533df14cd81b7e21cf168746c3487209d78e919bbfb786fbba020686d",
+  "document": {
+    "title": "市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1-4月）》的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "5e9af55028d2b515a2660ed4bacf1e4eeeca68d70f2e550e1914561dac968c35",
+      "path": "验证数据集-300-md/af13abed3-891c-425c-9a30-2a61f4c3d730a_市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1/市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1-4月）》的函.ofd.md",
+      "name": "市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1-4月）》的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 716,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b17e14525ef3e48bcd46d392c8c6294211cd05c7560e9eb2c72043cf4cf398a2",
+      "path": "验证数据集-300-md/af13abed3-891c-425c-9a30-2a61f4c3d730a_市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1/附件：全市自然资源领域执法硬任务进展情况专报（2026年1-4月）.wps.md",
+      "name": "附件：全市自然资源领域执法硬任务进展情况专报（2026年1-4月）.wps.md",
+      "format": "wps",
+      "size_bytes": 22759,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1-4月）》的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n市规划和自然资源局关于抄送《全市自然资源\n领域执法硬任务进展情况专报（2026年\n1-4月）》的函\n各区委（党工委）、各区政府(新区、合作区管委会)：\n我局编制的《全市自然资源领域执法硬任务进展情况专报\n（2026年1-4月）》已呈送市领导，烦请分送区委（党工委）、\n区政府(新区、合作区管委会)主要负责同志和分管负责同志。\n此函。\n附件：全市自然资源领域执法硬任务进展情况专报（2026\n年1-4月）\n市规划和自然资源局\n2026年5月19日\n（联系人及电话：陈芳，23930306、13428703973）\n公开方式：不予公开",
+    "primary_text_sha256": "c5618fbc27cdd48d9499a11c4a2cf204e5884f5a908a212699ea393c8d7db4b7",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b17e14525ef3e48bcd46d392c8c6294211cd05c7560e9eb2c72043cf4cf398a2",
+        "path": "验证数据集-300-md/af13abed3-891c-425c-9a30-2a61f4c3d730a_市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1/附件：全市自然资源领域执法硬任务进展情况专报（2026年1-4月）.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:80-180",
+            "source_quote": "为落实联动巡视反馈违建问题和国家自然资源督察指出问题整改工作，加快推进我市自然资源执法有关硬任务，市政府建立定期调度机制，市规划和自然资源局加强统筹协调，开展专题研究和现场督导，统筹各区推动工作落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:326-431",
+            "source_quote": "2026年5月12日，受代金涛副市长委托，市规划和自然资源局党组成员、副局长王海江主持召开全市违建整治工作专班会暨自然资源领域执法硬任务调度会议，研究推动自然资源领域有关巡视、巡察、审计和督察指出问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:458-519",
+            "source_quote": "1.任务来源：根据省住建厅工作指导意见及我市落实巡视反馈意见整改工作要求，全市2026年违法建设治理目标为500万平方米。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:521-579",
+            "source_quote": "整改进展：截至4月底，全市累计完成违法建设治理建筑面积约193.27万平方米，完成年度任务的38.65%，详见表1。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1576-1636",
+            "source_quote": "2.任务来源：联动巡视指出2018年以来已立案且未完成处置的37万平方米违建，整改要求为2026年5月底前作出行政处罚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1638-1697",
+            "source_quote": "整改进展：市规划和自然资源局下发通知并多次开展协调调度，组织各区建立清单台账，逐宗明确整改措施，依法依规作出行政处罚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2378-2431",
+            "source_quote": "任务来源：2023年省委机动巡视和2025年联动巡视均指出我市没收违建4788宗执行不到位、整改力度不足。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2431-2483",
+            "source_quote": "要求全面摸排梳理剩余没收违建案件情况，制定处置工作计划，逐宗明确整改措施、整改路径、整改时限和责任单位；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2483-2528",
+            "source_quote": "成立由相关区主要领导牵头的辖区没收违建处置工作专班，综合施策、分类处置，推动执行处置到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2530-2593",
+            "source_quote": "整改进展：截至目前，按照联动巡视整改要求，涉及整改任务的宝安、龙岗、龙华、光明区和大鹏新区均已成立工作专班、逐宗制定工作计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3210-3296",
+            "source_quote": "任务来源：2025年7月，农业农村部牵头印发住宅类专项整治第二步试点工作方案，涉及宝安、龙华两区问题图斑16宗，目前已完成补充调查工作，正在按照省级审核的处置意见推进整治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3399-3445",
+            "source_quote": "整改进展：根据2026年底前完成不低于70%的任务，全市2026年需完成475宗、803亩。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3445-3498",
+            "source_quote": "根据各区反馈，截至目前已整改386宗、用地面积977亩（耕地523.21亩），需及时录入系统进行验收销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3531-3592",
+            "source_quote": "| 区域 | 任务总数 | 任务总数 | 初步反馈已整改 | 初步反馈已整改 | 2026年任务 | 2026年任务 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4288-4415",
+            "source_quote": "根据省自然资源厅要求，今年要持续做好存量违法占用耕地整治收尾工作，对2025 年底未完成整治而申请挂账处理的图斑，区分违法主体、用地类型及整治困难的原因，建立“一宗一策”整改台账，明确整改措施和完成时限，分类稳妥推进处置工作，在2026 年底前整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4417-4471",
+            "source_quote": "整改进展：截至目前，全市2018至2024年存量违法占耕已整改744宗4752.33亩，整改率98.19%。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4471-4538",
+            "source_quote": "待整改问题41宗87.39亩，其中：深汕22宗67.16亩、龙岗17宗16.97亩、坪山1宗2.88亩、大鹏1宗0.38亩，详见表5。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4540-4564",
+            "source_quote": "表5：2018-2024年违法占耕问题整改情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4573-4612",
+            "source_quote": "| 区域 | 任务总数 | 任务总数 | 待整改 | 待整改 | 待整改 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4650-4687",
+            "source_quote": "| 区域 | 宗数 | 耕地面积 | 宗数 | 耕地面积 | 整改率 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5144-5162",
+            "source_quote": "（五）国家自然资源督察指出问题整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5163-5209",
+            "source_quote": "任务来源：国家自然资源督察机构定期开展例行督察和专项督察，向地方政府下发问题，要求进行整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5209-5275",
+            "source_quote": "3月24日，国家自然资源督察广州局在省政府召开全省2025年督察情况通报会，要求压实整改主体责任，做到对账销号、举一反三、标本兼治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5296-5325",
+            "source_quote": "2025年及以前督察问题原则上要在2026年底前整改销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b17e14525ef3e48bcd46d392c8c6294211cd05c7560e9eb2c72043cf4cf398a2",
+        "path": "验证数据集-300-md/af13abed3-891c-425c-9a30-2a61f4c3d730a_市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1/附件：全市自然资源领域执法硬任务进展情况专报（2026年1-4月）.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:80-180",
+            "source_quote": "为落实联动巡视反馈违建问题和国家自然资源督察指出问题整改工作，加快推进我市自然资源执法有关硬任务，市政府建立定期调度机制，市规划和自然资源局加强统筹协调，开展专题研究和现场督导，统筹各区推动工作落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:326-431",
+            "source_quote": "2026年5月12日，受代金涛副市长委托，市规划和自然资源局党组成员、副局长王海江主持召开全市违建整治工作专班会暨自然资源领域执法硬任务调度会议，研究推动自然资源领域有关巡视、巡察、审计和督察指出问题整改工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:458-519",
+            "source_quote": "1.任务来源：根据省住建厅工作指导意见及我市落实巡视反馈意见整改工作要求，全市2026年违法建设治理目标为500万平方米。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:521-579",
+            "source_quote": "整改进展：截至4月底，全市累计完成违法建设治理建筑面积约193.27万平方米，完成年度任务的38.65%，详见表1。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1576-1636",
+            "source_quote": "2.任务来源：联动巡视指出2018年以来已立案且未完成处置的37万平方米违建，整改要求为2026年5月底前作出行政处罚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1638-1697",
+            "source_quote": "整改进展：市规划和自然资源局下发通知并多次开展协调调度，组织各区建立清单台账，逐宗明确整改措施，依法依规作出行政处罚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2378-2431",
+            "source_quote": "任务来源：2023年省委机动巡视和2025年联动巡视均指出我市没收违建4788宗执行不到位、整改力度不足。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2431-2483",
+            "source_quote": "要求全面摸排梳理剩余没收违建案件情况，制定处置工作计划，逐宗明确整改措施、整改路径、整改时限和责任单位；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2483-2528",
+            "source_quote": "成立由相关区主要领导牵头的辖区没收违建处置工作专班，综合施策、分类处置，推动执行处置到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2530-2593",
+            "source_quote": "整改进展：截至目前，按照联动巡视整改要求，涉及整改任务的宝安、龙岗、龙华、光明区和大鹏新区均已成立工作专班、逐宗制定工作计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3210-3296",
+            "source_quote": "任务来源：2025年7月，农业农村部牵头印发住宅类专项整治第二步试点工作方案，涉及宝安、龙华两区问题图斑16宗，目前已完成补充调查工作，正在按照省级审核的处置意见推进整治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3399-3445",
+            "source_quote": "整改进展：根据2026年底前完成不低于70%的任务，全市2026年需完成475宗、803亩。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3445-3498",
+            "source_quote": "根据各区反馈，截至目前已整改386宗、用地面积977亩（耕地523.21亩），需及时录入系统进行验收销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3531-3592",
+            "source_quote": "| 区域 | 任务总数 | 任务总数 | 初步反馈已整改 | 初步反馈已整改 | 2026年任务 | 2026年任务 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4288-4415",
+            "source_quote": "根据省自然资源厅要求，今年要持续做好存量违法占用耕地整治收尾工作，对2025 年底未完成整治而申请挂账处理的图斑，区分违法主体、用地类型及整治困难的原因，建立“一宗一策”整改台账，明确整改措施和完成时限，分类稳妥推进处置工作，在2026 年底前整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4417-4471",
+            "source_quote": "整改进展：截至目前，全市2018至2024年存量违法占耕已整改744宗4752.33亩，整改率98.19%。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4471-4538",
+            "source_quote": "待整改问题41宗87.39亩，其中：深汕22宗67.16亩、龙岗17宗16.97亩、坪山1宗2.88亩、大鹏1宗0.38亩，详见表5。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4540-4564",
+            "source_quote": "表5：2018-2024年违法占耕问题整改情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4573-4612",
+            "source_quote": "| 区域 | 任务总数 | 任务总数 | 待整改 | 待整改 | 待整改 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4650-4687",
+            "source_quote": "| 区域 | 宗数 | 耕地面积 | 宗数 | 耕地面积 | 整改率 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5144-5162",
+            "source_quote": "（五）国家自然资源督察指出问题整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5163-5209",
+            "source_quote": "任务来源：国家自然资源督察机构定期开展例行督察和专项督察，向地方政府下发问题，要求进行整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5209-5275",
+            "source_quote": "3月24日，国家自然资源督察广州局在省政府召开全省2025年督察情况通报会，要求压实整改主体责任，做到对账销号、举一反三、标本兼治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5296-5325",
+            "source_quote": "2025年及以前督察问题原则上要在2026年底前整改销号。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于抄送《全市自然资源领域执法硬任务进展情况专报（2026年1-4月）》的函.ofd.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

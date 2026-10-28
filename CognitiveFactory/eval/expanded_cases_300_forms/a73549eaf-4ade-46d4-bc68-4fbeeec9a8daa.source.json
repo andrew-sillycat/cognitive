@@ -1,0 +1,89 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a73549eaf-4ade-46d4-bc68-4fbeeec9a8daa",
+  "source_fingerprint": "2757cef6c36797ca91fecf34b172a445b3418df177361ed3d0a3700145f455e9",
+  "package_fingerprint": "845874ec59b3b94c661323e42545083082202d463de1ddb8023a09b061552e2c",
+  "document": {
+    "title": "广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函",
+    "sender": "广东省工业和信息化厅",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "dacd4ad3d7016ff1070cfff213565777d442c159b5c4ee2041a0f1775169e6dd",
+      "path": "验证数据集-300-md/a73549eaf-4ade-46d4-bc68-4fbeeec9a8daa_广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函/广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函.pdf.md",
+      "name": "广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1047,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a860b075653518fd952dd4c1f4c242b9b4b39266df6d7fc01ba9734c934a4f3a",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 759,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函.pdf.md\n\n## 第 1 页\n\n广东省工业和信息化厅关于商请提供\n 推动电子电路产业相关工作情况的函\n\n广州、深圳、珠海、惠州市人民政府，省发展改革委、科技厅、\n生态环境厅：\n 为贯彻落实孟凡利省长关于研究推动电子电路产业高质量\n发展有关指示批示要求，王胜副省长于 4 月 24 日主持召开专题\n会议，研究部署推动电子电路产业发展重点工作，经报孟凡利省\n长批示同意，省政府办公厅印发本次会议的议定事项（科教\n〔2026〕605 号）。根据会议要求，现商请各有关地市政府和省\n直单位从本月起连续 3 个月在每月 25 日前，提供本地本单位推\n动电子电路产业发展相关工作情况，由我厅汇总后呈报省领导。\n 感谢大力支持！\n\n\n\n\n 广东省工业和信息化厅\n 2026 年 5 月 18 日\n （联系人：陈先倡，电话：83134730）\n\n## 第 2 页\n\n公开方式：不公开 （1299）\n\n\n\n\n抄送：广州、深圳、珠海、惠州市工业和信息化局。",
+    "primary_text_sha256": "7069235df8787f3cacbbafe92f7550f6c8c762cf489905b0af4350bba4856888",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:a860b075653518fd952dd4c1f4c242b9b4b39266df6d7fc01ba9734c934a4f3a",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-a7b42915781017818832",
+      "case_id": "a73549eaf-4ade-46d4-bc68-4fbeeec9a8daa",
+      "role": "co",
+      "unit": "市工业和信息化局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a860b075653518fd952dd4c1f4c242b9b4b39266df6d7fc01ba9734c934a4f3a",
+      "quote": "转办意见：接市府办《广东省工业和信息化厅关于商请提供推动电子电路产业相关工作情况的函》，转请区科工信局根据来文要求，配合市工业和信息化局梳理我市推动电子电路产业发展相关工作情况",
+      "locator": "chars:119-207",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

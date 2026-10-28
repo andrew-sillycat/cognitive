@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {validate,condition,disclose,advance,exportArtifact} from './model.mjs';
+const d=JSON.parse(fs.readFileSync(new URL('./example.json',import.meta.url)));
+test('示例满足制品契约，损坏输入返回错误',()=>{assert.deepEqual(validate(d),[]);for(const bad of [null,[],{...d,states:[null]},{...d,states:[{transitions:3}]},{...d,blocks:[null]}])assert.ok(validate(bad).length);});
+test('缺失事实保持未知，缺失 scope 不披露',()=>{assert.equal(condition({not:{path:'x',equals:true}},{}),null);assert.equal(disclose(d.blocks[0],{},1).visible,false);});
+test('结果证据与成功事件共同控制完成，已消费事件幂等',()=>{const run={stage:'confirm',event_ids:[]},e={id:'one',type:d.outcome.success_event};assert.equal(advance(d,run,e,{evidence:{customer_confirmation:true}}).ok,false);const ctx={evidence:{customer_confirmation:true,resolution_receipt:true}};const r=advance(d,run,e,ctx);assert.equal(r.run.stage,'completed');assert.match(advance(d,r.run,e,ctx).reason,/重复/);const copy=structuredClone(d);copy.outcome.success_event='different';assert.equal(advance(copy,run,e,ctx).ok,false);});
+test('定义导出拒绝运行实例字段',()=>{assert.deepEqual(exportArtifact(d),d);assert.throws(()=>exportArtifact({...d,instance:{customer_id:'x'}}));});

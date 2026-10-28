@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a19a62de2-f2fb-4992-9dbb-6885bf79de07a",
+  "source_fingerprint": "a5026e407051fc75efef98e88b9954b6cf22897f628ad140358e632e3d645a1b",
+  "package_fingerprint": "0d1422bd1fad6e4f2648fd2f1850282d9ae51b7d75806ac33398d3bd36bd2e7c",
+  "document": {
+    "title": "深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "d4a9bc8a32c9589abf41933a77eef99e3a2fab330352a45fb6a6c07e8db1e69a",
+      "path": "验证数据集-300-md/a19a62de2-f2fb-4992-9dbb-6885bf79de07a_深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计/深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意.docx.md",
+      "name": "深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意.docx.md",
+      "format": "docx",
+      "size_bytes": 1058,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "7769bb5ccc33d6e568e2a82c586cfc2808b3222f5347cea60014f5d0fff37802",
+      "path": "验证数据集-300-md/a19a62de2-f2fb-4992-9dbb-6885bf79de07a_深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计/附件深圳市第六代移动通信与未来网络技术创新“十五五”行动计划.docx.md",
+      "name": "附件深圳市第六代移动通信与未来网络技术创新“十五五”行动计划.docx.md",
+      "format": "docx",
+      "size_bytes": 19252,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "03211657907516de71317c7ff6123d8850bec4aedbe981cfc3760ede352ff308",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 834,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意见的函\n\n|  |\n| --- |\n|  |\n\n各相关单位：\n\n为深入贯彻落实深圳市“20+8”战略性新兴产业集群发展部署，抢抓科技创新范式变革机遇，充分发挥我市第六代移动通信与未来网络产业基础优势，我局牵头编制了《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》（以下简称《行动计划》）。\n\n为确保《行动计划》研判重点布局方向科学合理、贴合我市产业发展实际，现征求贵单位意见及建议。请于5月26日前书面反馈。逾期未反馈的，视为无意见。\n\n专此函至。\n\n附件：《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》\n\n深圳市科技创新局\n\n2026年5月19日\n\n（联系人：钟山，电话：88102165）",
+    "primary_text_sha256": "548883b603326eb2ed221aaef3e0bd3415d5fb0c25b435796bb0e625de29e9ef",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:03211657907516de71317c7ff6123d8850bec4aedbe981cfc3760ede352ff308",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-cfc2f85435c6a87d8c6f",
+      "case_id": "a19a62de2-f2fb-4992-9dbb-6885bf79de07a",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:03211657907516de71317c7ff6123d8850bec4aedbe981cfc3760ede352ff308",
+      "quote": "转办意见：接市科技创新局关于征求《深圳市第六代移动通信与未来网络技术创新“十五五”行动计划（征求意见稿）》意见的函，转请区科工信局研提意见，并于5月26日前将意见反馈市科技创新局",
+      "locator": "chars:147-236",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a77c98892-6f5b-4369-8527-fb61ab3943c6a",
+  "source_fingerprint": "c2b881acff3790f7cb4ba4dc54573e9fa9262dfa4cb59221f02a313d3ff6f4d4",
+  "package_fingerprint": "f62aaa9e02ae37e4a106c7a88c460fcc41bcec89a2cff84089faebdaeb66c09b",
+  "document": {
+    "title": "市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "cd743b7a7e28cc40bd33fe3bc76d2472578b76c5bcafadf63e63a7a20f26c582",
+      "path": "验证数据集-300-md/a77c98892-6f5b-4369-8527-fb61ab3943c6a_市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函/市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函.ofd.md",
+      "name": "市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1007,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "315dc3076c1a7ae238052ca1d987bd416939e966557e820ee7de03994b77703e",
+      "path": "验证数据集-300-md/a77c98892-6f5b-4369-8527-fb61ab3943c6a_市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函/附件：土地整备利益统筹项目留用土地预计可产生固投情况统计表.xlsx.md",
+      "name": "附件：土地整备利益统筹项目留用土地预计可产生固投情况统计表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 471369,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1588号\n市规划和自然资源局关于统计土地整备\n利益统筹项目留用土地可产生固投\n情况的函\n各区政府（含新区管委会）：\n为落实市政府有关土地整备项目固投工作的要求，全面掌握\n我市土地整备利益统筹项目固投情况，请各区政府（含新区管委\n会）全面梳理辖区内土地整备利益统筹项目在留用土地开发建设\n可产生固投金额的情况，按要求填写《土地整备利益统筹项目留\n用土地预计可产生固投情况统计表》（详见附件），表中项目可\n结合实际推进情况予以增减。请于2026年5月29日下班前反馈\n我局。\n此函。\n附件：土地整备利益统筹项目留用土地预计可产生固投情况\n\n## 第 2 页\n\n统计表\n市规划和自然资源局\n2026年5月23日\n（联系人：陈远豪，联系电话：23965951、13510111610）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "e3b5fa2320c26fdaf9873bb93bf11477d2d77d2b4f3a969c936336230fdcba79",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "315dc3076c1a7ae238052ca1d987bd416939e966557e820ee7de03994b77703e",
+        "path": "验证数据集-300-md/a77c98892-6f5b-4369-8527-fb61ab3943c6a_市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函/附件：土地整备利益统筹项目留用土地预计可产生固投情况统计表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:34131-34643",
+            "source_quote": "| 罗湖区 | 2 | 清水河街道草埔西社区土地整备利益统筹项目 | 在列计划（2026年） | 否 | 清水河 | 04已批规划未出让 | 1.74 | 300 | 6200 | 2649.75 | 9149.75 | 2020 | 已审批 | 2023.2.23 | 图则委审议通过 | 2023.11.24 | 项目内留用 | 0.3 | 300 | 6200 | 2649.75 | 9149.75 | 1 | 是 | 0 | 1079.6 | 0 | 1079.6 | 0.118 | 赣深铁路笋岗动走线 | 1.73 | 0.4 | 0 | 0 | —— | 否 | 0 | 0 | 是 | 2024.4.7 | 深圳市草莆章輋实业股份合作公司 | 1.33 | 0 | 0 | 0 | 0 | 1.01 | 0.32 | 0.4 | 0.4 | 0 | 0 | 0 | 0 | 22070 | 0 | 0 | 0 | 1000 | 0 | 0 | 23070 | 22070 | 22070 | 否 | 无 | 无 | 无 | 无 | 无 | 1、为配合赣深铁路笋岗动走线工程、地铁14号线工程的快速建设施工；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:37937-37971",
+            "source_quote": "现已完成项目测绘和复核工作，正协调丽新股份公司尽快完成测绘数据确认。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55265-55371",
+            "source_quote": "| 落实法雷奥企业增资扩充 | 福永街道办尚未就本项目实施路径与怀德社区股份公司达成公司 | 暂未明确 | —— | 4.优化规划方案 | 1、会同福永街道办加快编制实施方案（货币部分+单元规划），并程序报审。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:63667-63696",
+            "source_quote": "| 项目涉及土壤污染治理，需完成后办理土地验收入库工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:79295-79885",
+            "source_quote": "| 前海合作区 | 56 | 西乡街道盐田社区银田地块土地整备利益统筹项目 | 在列计划（2026年） | 否 | 西乡 | 04已批规划未出让 | 8.19 | 43009.55 | 86151.41 | 0 | 129160.96 | 2022 | 已审批 | 2024.12.2 | 图则委审议通过 | 2025-04-29 00:00:00 | 项目内留用 | 2.0287620014 | 2488.85 | 86151.41 | 0 | 88640.26 | 0.68627749437601 | 否 | —— | —— | 0 | —— | 0 | —— | 0 | 0 | 0 | 0 | —— | 否 | —— | —— | 是 | 45876 | 深圳市汇银投资控股有限公司 | 4.89 | 0.05 | 0 | 0 | 0 | 4.84 | 0 | 3.29 | 2.22 | 0 | 1.07 | 0 | 0 | 117700 | 80402 | 0 | 0 | 0 | 0 |  | 198102 | - | - | 是 | 深圳市汇银投资控股有限公司 | 民企 | 27.5 | - | - | 湾区体育公园”选址于西乡中心片区,紧邻宝安国际机场,拟建设融合承办国际大型足球赛事、足球训练及后勤保障、全民健身等功能为一体的国际顶尖足球运动地标性设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:84842-85467",
+            "source_quote": "| 龙岗区 | 63 | 平湖街道辅城坳社区盛东片区土地整备利益统筹项目 | 在列计划（2026年） | 否 | 平湖 | 02实施方案未批已拆除 | 4.39 | 4200 | 58800 | 0 | 63000 | 2024 | 在编 | —— | 编制中 | —— | 项目内留用（占用国有储备地） | 0 | 1849.11 | 5584.58 | 1486.95 | 8920.6 | =W66/L66 | 是 | 1849.11 | 5584.58 | 1894 | 9327 | =AC66/L66 | 河道用地 | 0 | 0 | 0 | 0 | —— | 是 | 520 | 30个月 | 否 | —— | 深圳市辅城坳股份合作公司 | 2.44 | 0.54 | 0 | 0 | 0 | 1.64 | 0.26 | 1.95 | 1.95 | 0 | 0 | 0 |  | 93800 | 0 | 0 |  | 14900 | 0 |  | 108700 | - | - | 否 | - | - | - | 是 | 深圳市星盛投资有限公司 | 为解决历史遗留问题，完善片区公配设施，盘活片区零星居住用地，保障被拆迁人的合法权益，维护社会稳定，前期全面配合街道办推进河道整治等工作贡献，且经研究项目具备较强的实施必要性和经济可行性 | 是 | 该项目已配合属地街道完成河道整治等工作，目前正在编制实施方案及留用地规划，加快推动报审。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:85467-85490",
+            "source_quote": "| 配合完成河道整治任务、保障各类用地移交。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:89160-89249",
+            "source_quote": "<br>项目已完成实施方案及规划审批，已全部完成项目范围内29.6万平方米建筑物拆除及权利人房产证注销工作，22.7公顷用地正在办理土地入库，已支付土地整备资金约15.35亿元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94072-94164",
+            "source_quote": "| —— | 2025年4月29日实施方案已通过街道党工委会议审议并按程序报送至区土地整备事务中心审查，目前受住宅规范“双限”政策影响，需进行规划调整后研究项目可行性在进行报批程序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:97830-97887",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:105262-105676",
+            "source_quote": "| 9.4（含调入市职教园项目范围） | 6.96 | 0 | 6.96 | —— | 是 | 7078 | 36 | 否 | —— | 深圳市坪地中心股份合作公司 | 19.75 | 3.9 | 3.02(轨道交通与二类居住混合用地) | 0.003 | 0 | 7.82 | 0.04 | 10.38 | 8.42 | 1.96 | 0 | 0 |  | 615920 | 86520 | 0 |  | 14160 | 41138 | 27425 | =SUM(BD89:BH89) | - | - | 是 | - | - | - | 是 | 深圳市特发中塘置业发展有限公司 | 有利于完成地铁3号线四期（东延）坪地停车场、白石塘站建设工作 | 是 | 已提前拆除建筑物5.41万平方米、签订搬迁补偿协议6.55万平方米、移交政府用地8.3万平方米 | 1、配合政府完成地铁3号线四期（东延）坪地停车场、白石塘站征拆工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:105807-105876",
+            "source_quote": "| 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:106877-106934",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:107484-107551",
+            "source_quote": "| 否 | 已完成测绘、评估、历史文化资源和古树名木调查报告、旧屋村范围认定、土地信息核查以及实施方案和规划方案初稿编制等前期工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:110129-110221",
+            "source_quote": "| —— | 2025年4月29日实施方案已通过街道党工委会议审议并按程序报送至区土地整备事务中心审查，目前受住宅规范“双限”政策影响，需进行规划调整后研究项目可行性在进行报批程序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:114522-114591",
+            "source_quote": "| 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:115396-115508",
+            "source_quote": "目前，市规资局龙岗管理局正结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案 | 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:116409-116428",
+            "source_quote": "涉及0.9万平方米土地正在办理入库。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:118971-119049",
+            "source_quote": "| 是，已提前拆除部分建筑，及移交部分政府用地 | 项目已完成测绘、权属核查等基础数据固化工作，并编制了实施方案及规划研究初稿，目前正在开展方案报审工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122700-122782",
+            "source_quote": "| 是 | 是 | 2.范围优化 | 请龙岗街道会同社区股份公司积极主动寻找洽谈意向合作方，区城市更新和土地整备局进一步加大工作力度向具备实力的央企国企推荐项目；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:124011-124068",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:132533-132600",
+            "source_quote": "<br>保障深惠城际大鹏支线、宝龙四路、宝龙五路及宝同路的建设工作， | 项目一期范围内涉及两户钉子户，需街道成立工作组配合全力攻坚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:136413-136501",
+            "source_quote": "辖区街道会同土地整备部门多次约谈企业，要求协调资金到位，尽快启动现场签约工作，目前意向合作方正在会同股份公司及新的出资方商讨合作协议，预计于2026年6月重新启动谈判签约工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:138676-138735",
+            "source_quote": "2、受制于房价下行等因素，项目亏损可能性较大，导致股份合作公司尚未办理02-13及02-17、18等两个地块出让合同；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "315dc3076c1a7ae238052ca1d987bd416939e966557e820ee7de03994b77703e",
+        "path": "验证数据集-300-md/a77c98892-6f5b-4369-8527-fb61ab3943c6a_市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函/附件：土地整备利益统筹项目留用土地预计可产生固投情况统计表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:34131-34643",
+            "source_quote": "| 罗湖区 | 2 | 清水河街道草埔西社区土地整备利益统筹项目 | 在列计划（2026年） | 否 | 清水河 | 04已批规划未出让 | 1.74 | 300 | 6200 | 2649.75 | 9149.75 | 2020 | 已审批 | 2023.2.23 | 图则委审议通过 | 2023.11.24 | 项目内留用 | 0.3 | 300 | 6200 | 2649.75 | 9149.75 | 1 | 是 | 0 | 1079.6 | 0 | 1079.6 | 0.118 | 赣深铁路笋岗动走线 | 1.73 | 0.4 | 0 | 0 | —— | 否 | 0 | 0 | 是 | 2024.4.7 | 深圳市草莆章輋实业股份合作公司 | 1.33 | 0 | 0 | 0 | 0 | 1.01 | 0.32 | 0.4 | 0.4 | 0 | 0 | 0 | 0 | 22070 | 0 | 0 | 0 | 1000 | 0 | 0 | 23070 | 22070 | 22070 | 否 | 无 | 无 | 无 | 无 | 无 | 1、为配合赣深铁路笋岗动走线工程、地铁14号线工程的快速建设施工；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:37937-37971",
+            "source_quote": "现已完成项目测绘和复核工作，正协调丽新股份公司尽快完成测绘数据确认。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55265-55371",
+            "source_quote": "| 落实法雷奥企业增资扩充 | 福永街道办尚未就本项目实施路径与怀德社区股份公司达成公司 | 暂未明确 | —— | 4.优化规划方案 | 1、会同福永街道办加快编制实施方案（货币部分+单元规划），并程序报审。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:63667-63696",
+            "source_quote": "| 项目涉及土壤污染治理，需完成后办理土地验收入库工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:79295-79885",
+            "source_quote": "| 前海合作区 | 56 | 西乡街道盐田社区银田地块土地整备利益统筹项目 | 在列计划（2026年） | 否 | 西乡 | 04已批规划未出让 | 8.19 | 43009.55 | 86151.41 | 0 | 129160.96 | 2022 | 已审批 | 2024.12.2 | 图则委审议通过 | 2025-04-29 00:00:00 | 项目内留用 | 2.0287620014 | 2488.85 | 86151.41 | 0 | 88640.26 | 0.68627749437601 | 否 | —— | —— | 0 | —— | 0 | —— | 0 | 0 | 0 | 0 | —— | 否 | —— | —— | 是 | 45876 | 深圳市汇银投资控股有限公司 | 4.89 | 0.05 | 0 | 0 | 0 | 4.84 | 0 | 3.29 | 2.22 | 0 | 1.07 | 0 | 0 | 117700 | 80402 | 0 | 0 | 0 | 0 |  | 198102 | - | - | 是 | 深圳市汇银投资控股有限公司 | 民企 | 27.5 | - | - | 湾区体育公园”选址于西乡中心片区,紧邻宝安国际机场,拟建设融合承办国际大型足球赛事、足球训练及后勤保障、全民健身等功能为一体的国际顶尖足球运动地标性设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:84842-85467",
+            "source_quote": "| 龙岗区 | 63 | 平湖街道辅城坳社区盛东片区土地整备利益统筹项目 | 在列计划（2026年） | 否 | 平湖 | 02实施方案未批已拆除 | 4.39 | 4200 | 58800 | 0 | 63000 | 2024 | 在编 | —— | 编制中 | —— | 项目内留用（占用国有储备地） | 0 | 1849.11 | 5584.58 | 1486.95 | 8920.6 | =W66/L66 | 是 | 1849.11 | 5584.58 | 1894 | 9327 | =AC66/L66 | 河道用地 | 0 | 0 | 0 | 0 | —— | 是 | 520 | 30个月 | 否 | —— | 深圳市辅城坳股份合作公司 | 2.44 | 0.54 | 0 | 0 | 0 | 1.64 | 0.26 | 1.95 | 1.95 | 0 | 0 | 0 |  | 93800 | 0 | 0 |  | 14900 | 0 |  | 108700 | - | - | 否 | - | - | - | 是 | 深圳市星盛投资有限公司 | 为解决历史遗留问题，完善片区公配设施，盘活片区零星居住用地，保障被拆迁人的合法权益，维护社会稳定，前期全面配合街道办推进河道整治等工作贡献，且经研究项目具备较强的实施必要性和经济可行性 | 是 | 该项目已配合属地街道完成河道整治等工作，目前正在编制实施方案及留用地规划，加快推动报审。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:85467-85490",
+            "source_quote": "| 配合完成河道整治任务、保障各类用地移交。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:89160-89249",
+            "source_quote": "<br>项目已完成实施方案及规划审批，已全部完成项目范围内29.6万平方米建筑物拆除及权利人房产证注销工作，22.7公顷用地正在办理土地入库，已支付土地整备资金约15.35亿元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94072-94164",
+            "source_quote": "| —— | 2025年4月29日实施方案已通过街道党工委会议审议并按程序报送至区土地整备事务中心审查，目前受住宅规范“双限”政策影响，需进行规划调整后研究项目可行性在进行报批程序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:97830-97887",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:105262-105676",
+            "source_quote": "| 9.4（含调入市职教园项目范围） | 6.96 | 0 | 6.96 | —— | 是 | 7078 | 36 | 否 | —— | 深圳市坪地中心股份合作公司 | 19.75 | 3.9 | 3.02(轨道交通与二类居住混合用地) | 0.003 | 0 | 7.82 | 0.04 | 10.38 | 8.42 | 1.96 | 0 | 0 |  | 615920 | 86520 | 0 |  | 14160 | 41138 | 27425 | =SUM(BD89:BH89) | - | - | 是 | - | - | - | 是 | 深圳市特发中塘置业发展有限公司 | 有利于完成地铁3号线四期（东延）坪地停车场、白石塘站建设工作 | 是 | 已提前拆除建筑物5.41万平方米、签订搬迁补偿协议6.55万平方米、移交政府用地8.3万平方米 | 1、配合政府完成地铁3号线四期（东延）坪地停车场、白石塘站征拆工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:105807-105876",
+            "source_quote": "| 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:106877-106934",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:107484-107551",
+            "source_quote": "| 否 | 已完成测绘、评估、历史文化资源和古树名木调查报告、旧屋村范围认定、土地信息核查以及实施方案和规划方案初稿编制等前期工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:110129-110221",
+            "source_quote": "| —— | 2025年4月29日实施方案已通过街道党工委会议审议并按程序报送至区土地整备事务中心审查，目前受住宅规范“双限”政策影响，需进行规划调整后研究项目可行性在进行报批程序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:114522-114591",
+            "source_quote": "| 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:115396-115508",
+            "source_quote": "目前，市规资局龙岗管理局正结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案 | 是 | 否 | 4.优化规划方案 | 配合市规资局龙岗管理局结合《住宅项目规范》要求及项目经济可行性调整完善项目规划方案后启动报批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:116409-116428",
+            "source_quote": "涉及0.9万平方米土地正在办理入库。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:118971-119049",
+            "source_quote": "| 是，已提前拆除部分建筑，及移交部分政府用地 | 项目已完成测绘、权属核查等基础数据固化工作，并编制了实施方案及规划研究初稿，目前正在开展方案报审工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122700-122782",
+            "source_quote": "| 是 | 是 | 2.范围优化 | 请龙岗街道会同社区股份公司积极主动寻找洽谈意向合作方，区城市更新和土地整备局进一步加大工作力度向具备实力的央企国企推荐项目；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:124011-124068",
+            "source_quote": "| 是 | 是 | 4.优化规划方案 | 请市规资局龙岗管理局牵头、我局全力配合做好该项目规划方案调整相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:132533-132600",
+            "source_quote": "<br>保障深惠城际大鹏支线、宝龙四路、宝龙五路及宝同路的建设工作， | 项目一期范围内涉及两户钉子户，需街道成立工作组配合全力攻坚。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:136413-136501",
+            "source_quote": "辖区街道会同土地整备部门多次约谈企业，要求协调资金到位，尽快启动现场签约工作，目前意向合作方正在会同股份公司及新的出资方商讨合作协议，预计于2026年6月重新启动谈判签约工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:138676-138735",
+            "source_quote": "2、受制于房价下行等因素，项目亏损可能性较大，导致股份合作公司尚未办理02-13及02-17、18等两个地块出让合同；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于统计土地整备利益统筹项目留用土地可产生固投情况的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

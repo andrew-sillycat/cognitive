@@ -1,0 +1,283 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+  "source_fingerprint": "0413446d03b9a518e87dd997962a4c01926bbac9726e80682d786faffc446a7a",
+  "package_fingerprint": "2a9991a73bf402f9b90c3c735cfe5c2745e354bbab5abf1ec1e254b5d522e397",
+  "document": {
+    "title": "7.9深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函",
+    "sender": "市商务局",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7a1a42a2c07f3f69510f1326d01040a999f0cf942c6186b87a93c3b248e7460c",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/.DS_Store",
+      "name": ".DS_Store",
+      "format": "",
+      "size_bytes": 6148,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "IGNORE_SYSTEM",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "44e4080634d8ed63ff7ee04d46cb33b8c00efa3b5077eb251d9ac6484ff51c55",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 132937,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c701b3f97fa22f21f1d0ce3c676790a6f75fdfad7553e09f74109d20eb9f94a4",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.docx",
+      "name": "深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.docx",
+      "format": "docx",
+      "size_bytes": 35480,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "4b7d4b8406f30e7c6f91b272193e8d860195f66d3960a36d525900a92f02e0b5",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.pdf",
+      "name": "深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.pdf",
+      "format": "pdf",
+      "size_bytes": 319519,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "28a6b21e34d5e1fd958183fd01eb793aeec5e59b185e859a5c9ee44e218fbc2a",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/附件：深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议.docx",
+      "name": "附件：深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议.docx",
+      "format": "docx",
+      "size_bytes": 27435,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "5e280c41bdf74348e2f6e1626a42a600eda98cce87076e63def42459db6d3f27",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 46795,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "f658daeed8a9c4c6938671f24afffb11ea23d78f3ffdccb949833ef4017224ac",
+      "path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5488,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n— 1 —\n深商务函〔2026〕1334 号\n深圳市商务局关于征求《深圳市人民政府与沃\n尔玛（中国）投资有限公司“十五五”时期战\n略合作框架协议》意见的函\n各有关单位：\n为深入贯彻落实党中央、国务院关于扩大高水平对外开放的\n决策部署，充分发挥深圳作为中国特色社会主义先行示范区的政\n策优势与沃尔玛作为全球零售业标杆企业的产业优势，进一步深\n化政企合作、推动商贸流通业高质量发展，根据市政府工作部署，\n我局牵头起草了《深圳市人民政府与沃尔玛（中国）投资有限公\n司“十五五”时期战略合作框架协议》（征求意见稿）（见附件）。\n现就《深圳市人民政府与沃尔玛（中国）投资有限公司“十\n五五”时期战略合作框架协议》（征求意见稿）征求意见。请结\n合单位职责，重点围绕协议文本中双方合作领域、重点任务、保\n障机制等内容，提出具体修改意见和建议。\n请于 2026 年 7 月 9 日（星期四）下班前，将书面意见（加\n盖单位公章）反馈至我局，电子版同步发送至联系人粤政易。逾\n期未反馈的，视为无不同意见。\n此函，请予支持为盼。\n\n## 第 2 页\n\n— 2 —\n附件：深圳市人民政府与沃尔玛（中国）投资有限公司“十\n五五”时期战略合作框架协议（征求意见稿）\n深圳市商务局\n2026 年 7 月 7 日\n（ 联 系 人 ： 雷 显 勇 、 欧 建 波 ， 联 系 方 式 ： 88107084 、\n15814609627）",
+    "primary_text_sha256": "c3263878b56be51056786a42a899189dca9acc804861c102c05afbacad71aae6",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.pdf",
+      "text_source_path": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a/原文/深圳市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函.pdf",
+      "text_source_sha256": "4b7d4b8406f30e7c6f91b272193e8d860195f66d3960a36d525900a92f02e0b5",
+      "primary_text_chars": 610,
+      "selected_text_chars": 610
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:5e280c41bdf74348e2f6e1626a42a600eda98cce87076e63def42459db6d3f27",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请予支持为盼。",
+        "start": 456,
+        "end": 463,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-269",
+          "source_quote": "## 第 1 页 — 1 — 深商务函〔2026〕1334 号 深圳市商务局关于征求《深圳市人民政府与沃 尔玛（中国）投资有限公司“十五五”时期战 略合作框架协议》意见的函 各有关单位： 为深入贯彻落实党中央、国务院关于扩大高水平对外开放的 决策部署，充分发挥深圳作为中国特色社会主义先行示范区的政 策优势与沃尔玛作为全球零售业标杆企业的产业优势，进一步深 化政企合作、推动商贸流通业高质量发展，根据市政府工作部署， 我局牵头起草了《深圳市人民政府与沃尔玛（中国）投资有限公 司“十五五”时期战略合作框架协议》（征求意见稿）（见附件）。",
+          "actions": [
+            "落实"
+          ],
+          "object": "党中央、国务院关于扩大高水平对外开放的",
+          "actors": [
+            {
+              "source_actor": "商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "牵头"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "商务局",
+          "source_actor": "市商务局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:531-535",
+          "source_quote": "深圳市商务局",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-cb3f824e4ff11b9470a7",
+      "case_id": "a25e5ce69-6b15-4cba-a1c0-75baa765ee10a",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:5e280c41bdf74348e2f6e1626a42a600eda98cce87076e63def42459db6d3f27",
+      "quote": "转办意见：接市商务局关于征求《深圳市人民政府与沃尔玛（中国）投资有限公司“十五五”时期战略合作框架协议》意见的函，转请区商务局牵头研提意见，并于7月9日前经分管区领导签批后将意见反馈市商务局",
+      "locator": "chars:138-233",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "verified_on": "2026-10-20",
+  "article": "/Users/andredw/workspace/cognitive/document/80-articles/assets/2026-10-20-ai-native-onboarding/企业开户工程实践-技术附录-v0.2.md",
+  "scope": "技术附录的来源与覆盖核对；原 v0.2 技术稿保留于附录。未运行产品回归或真实模型准确率评测。",
+  "status": "passed",
+  "counts": {
+    "objects": 14,
+    "declared_object_properties": 162,
+    "field_mappings": 97,
+    "cards": 18,
+    "intent_actions": 13,
+    "steps": 12,
+    "source_files": 37
+  },
+  "semantic_review": "银行业务语义待审核；推导关系和建议契约不作为已部署事实",
+  "checks": [
+    {
+      "check": "全部对象且无重复",
+      "passed": true,
+      "detail": {
+        "objects": 14
+      }
+    },
+    {
+      "check": "全部对象声明属性保留",
+      "passed": true,
+      "detail": {
+        "total_properties": 162,
+        "missing": []
+      }
+    },
+    {
+      "check": "全部字段各列一次",
+      "passed": true,
+      "detail": {
+        "fields": 97
+      }
+    },
+    {
+      "check": "97字段类型作用域绑定一致",
+      "passed": true
+    },
+    {
+      "check": "全部卡片各列一次",
+      "passed": true,
+      "detail": {
+        "cards": 18
+      }
+    },
+    {
+      "check": "18卡片全部活动字段保留",
+      "passed": true
+    },
+    {
+      "check": "全部上下文动作词",
+      "passed": true,
+      "detail": {
+        "actions": 13
+      }
+    },
+    {
+      "check": "23路由目标均出现",
+      "passed": true
+    },
+    {
+      "check": "12步骤齐全",
+      "passed": true
+    },
+    {
+      "check": "原始模型快照逐字节一致",
+      "passed": true
+    },
+    {
+      "check": "全部来源哈希与当前读取内容一致",
+      "passed": true,
+      "detail": {
+        "source_files": 37,
+        "mismatches": []
+      }
+    },
+    {
+      "check": "主链Function和Action入口名称在源码存在",
+      "passed": true,
+      "detail": {
+        "function_or_method_names_checked": 21
+      }
+    },
+    {
+      "check": "字段绑定端点对象已定义",
+      "passed": true
+    },
+    {
+      "check": "已知未声明属性已在文中解释",
+      "passed": true,
+      "detail": [
+        {
+          "field": "customer_persons",
+          "binding": "application.persons"
+        },
+        {
+          "field": "billing_contacts_count",
+          "binding": "account_request.billing_contacts_count"
+        }
+      ]
+    },
+    {
+      "check": "复合映射已在文中解释",
+      "passed": true,
+      "detail": [
+        "location_info",
+        "appointment_time"
+      ]
+    },
+    {
+      "check": "卡片字段均能解析到完整字段表",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "本地链接和配图可解析",
+      "passed": true,
+      "detail": {
+        "local_links": 43,
+        "missing": []
+      }
+    },
+    {
+      "check": "代码围栏闭合",
+      "passed": true
+    },
+    {
+      "check": "无生成占位符",
+      "passed": true
+    }
+  ]
+}

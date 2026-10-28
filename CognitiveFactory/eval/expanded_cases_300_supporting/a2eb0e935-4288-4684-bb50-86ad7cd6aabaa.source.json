@@ -1,0 +1,461 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a2eb0e935-4288-4684-bb50-86ad7cd6aabaa",
+  "source_fingerprint": "1e74cdf9ec7b1add4915ce3511d48d279735d4b4437a993066d29a164d0612bb",
+  "package_fingerprint": "11f6a1da483251c4700eae5a950c7f97c9970b773342d5d3a3db687ad47b9d7c",
+  "document": {
+    "title": "深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示",
+    "sender": "深圳市水务局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "b2daf0fe4387c22864fa38a4938e3df2d5c19dfe7469d22ee2e0f01ae2653030",
+      "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/广东省河长办关于进一步加强万里碧道运行管护的指导意见.pdf.md",
+      "name": "广东省河长办关于进一步加强万里碧道运行管护的指导意见.pdf.md",
+      "format": "pdf",
+      "size_bytes": 9445,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0432bd7dc0fe6d2b0b4d4c7df3e0580081e44f053766bef7d6826af7df114817",
+      "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示.ofd.md",
+      "name": "深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3332,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e4008654ab29bfe24af19e5a916531c7f553eeb04c9b092bd7468ce92542fa62",
+      "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件1：深圳市河长制办公室关于进一步加强碧道运行管护、充分发挥碧道效益的通知.wps.md",
+      "name": "附件1：深圳市河长制办公室关于进一步加强碧道运行管护、充分发挥碧道效益的通知.wps.md",
+      "format": "wps",
+      "size_bytes": 6400,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "59b5e8ad044e30002dddf6b937ce9afc07c5c610314f9df14f969a150c5dc29e",
+      "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件2：征求意见采纳情况.xls.md",
+      "name": "附件2：征求意见采纳情况.xls.md",
+      "format": "xls",
+      "size_bytes": 52881,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "40f92c134ce4e0dd77f3423c36a791614111ec800afa6c32f633c3a2780503fe",
+      "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3449,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示.ofd.md\n\n## 第 1 页\n\n深水务〔2026〕60号签发人：沈凌云\n深圳市水务局关于印发《关于进一步加强碧道\n运行管护、充分发挥碧道效益的通知》的请示\n市政府：\n我市积极落实《广东万里碧道总体规划（2020-2035年）》\n要求，截至2025年底已建成碧道1011.8公里。为持续释放碧道\n生态、社会、经济综合效益，切实提高碧道运行管护水平,根据\n《广东省河长办关于进一步加强万里碧道运行管护的指导意见》\n第4条“各级政府要在明确财政事权、收支办法和各类设施所有\n权、经营权、管理权的基础上，制订责任清单和验收移交办法，\n明确碧道管护主体、责任分工、工作机制、经费来源”，我局组\n织编制《关于进一步加强碧道运行管护、充分发挥碧道效益的通\n——1——\n\n## 第 2 页\n\n知（代拟稿）》（以下简称《通知》，详见附件1）。有关情况\n如下：\n一、主要内容\n（一）明确碧道管护责任。政府投资建设的碧道，原则上纳\n入区域公共基础设施管护体系，按市、区事权划分管护责任。涉\n及多部门的，由政府指定牵头部门或按区域分工负责管护，管护\n费用纳入同级财政部门预算。因水经济发展或整体管护需要不宜\n分割的区域，由区政府申请，我局可将市管河道相关绿化、巡检\n道路等设施委托区政府管养，相关管护费用由区政府承担。\n（二）健全水生态价值转换机制。鼓励社会资本参与碧道开\n发利用，碧道管理单位可通过公共资源招商、物业招租、综合管\n养等方式实施市场化运营，符合条件的，可参照《深圳经济特区\n公园条例》以竞争方式择优确定经营者，提供餐饮、零售、游览、\n游艺、体育健身、文化休闲等配套服务。市、区水务部门负责制\n定运营负面清单，规范业态管控与审批流程。\n（三）进一步明确各部门工作职责。各相关部门依法依规，\n在水务部门选取的河势稳定、防洪能力达标的非饮用水水源地的\n河道湖库开展水上游览、水上运动等活动。海事部门负责船长5\n米及以上船舶以及船长5米以下载客船舶登记、签发船员适任证\n书和管理。文化广电旅游体育部门负责演艺活动、高危险性体育\n赛事等审批和行业监督管理。市场监督部门负责水上游览、水上\n运动活动市场秩序监管和特种设备安全管理。生态、公安、医疗\n——2——\n\n## 第 3 页\n\n等其他相关职能部门依法履行监管、协助等工作职责。\n二、意见征求及采纳情况\n《通知》编制完成后，我局征求相关市直部门、各区政府意\n见，共收到意见建议28条，其中采纳19条，解释说明9条（详\n见附件2）。\n三、请示事项\n现提请市政府审议《通知》。如无不妥，由我局以市河长办\n名义印发实施。\n专此请示。\n附件：1.深圳市河长制办公室关于进一步加强碧道运行管\n护、充分发挥碧道效益的通知\n2.征求意见采纳情况\n深圳市水务局\n2026年5月11日\n（联系人：张举成，联系电话：15889667518）\n——3——\n\n## 第 4 页\n\n深圳市水务局办公室2026年5月12日印发\n——4——",
+    "primary_text_sha256": "1248ec9cb57e4200de51215727a7f9de3d4ea34d4c501b35271fa0f81bffbbf3",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b2daf0fe4387c22864fa38a4938e3df2d5c19dfe7469d22ee2e0f01ae2653030",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/广东省河长办关于进一步加强万里碧道运行管护的指导意见.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1584-1611",
+            "source_quote": "碧道管护单位是具体负责碧道运行管护工作的直接责任主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1863-1875",
+            "source_quote": "位负责碧道运行管护工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1910-1939",
+            "source_quote": "管部门的，可由政府指定一个部门负责，或由相关部门按区域分",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2721-2734",
+            "source_quote": "题，督促责任单位及时履职。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "40f92c134ce4e0dd77f3423c36a791614111ec800afa6c32f633c3a2780503fe",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:500-533",
+            "source_quote": "与市场化运营，市、区水务部门负责制定运营负面清单，规范业态管控与",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e4008654ab29bfe24af19e5a916531c7f553eeb04c9b092bd7468ce92542fa62",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件1：深圳市河长制办公室关于进一步加强碧道运行管护、充分发挥碧道效益的通知.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:348-414",
+            "source_quote": "市水务局负责接收：1.河道水面、河床及水工设施（包括但不限于堤防、挡墙、护岸、护堤地、排涝泵站、水闸、调蓄池、人工湿地、橡胶坝等）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:570-663",
+            "source_quote": "区政府（含新区、合作区管委会，下同）负责接收：1.河道管理范围内新建的驿站、主题雕塑及相关建（构）筑物，文体设施（球场、健身器材、儿童游乐设备等），停车场、公厕，以及配套供水、供电设施；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:827-913",
+            "source_quote": "建设单位按照相关部门审核后的实际价值（尚未审核的按暂估价）入账，按照“谁承担主要管理维护职责，由谁接收”的原则，建设单位和接收单位共同确定项目移交清单后，办理资产调拨手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1325-1359",
+            "source_quote": "市、区水务部门负责研究制定碧道运营负面清单，规范管理权限和审批流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1463-1516",
+            "source_quote": "碧道范围内因经营需要报装水、电的，如需在碧道范围外新增配套设施建设的，由市政公用事业服务单位负责投资建设；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1516-1550",
+            "source_quote": "如需在碧道范围内新增配套设施，由碧道管理单位或经营主体负责投资建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1678-1739",
+            "source_quote": "对参与水上活动的船舶实施分类分级管理，海事部门负责船长5米及以上船舶以及船长5米以下载客船舶登记、签发船员适任证书和管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1739-1775",
+            "source_quote": "文化广电旅游体育部门负责演艺活动、高危险性体育赛事等审批和行业监督管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1775-1812",
+            "source_quote": "市场监督部门负责水上游览、水上运动等活动的市场秩序监管和特种设备安全管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "59b5e8ad044e30002dddf6b937ce9afc07c5c610314f9df14f969a150c5dc29e",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件2：征求意见采纳情况.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5497-5621",
+            "source_quote": "| 2 | 市财政局 | 1 | 市管河道列入市政公园名录的设施主要为湿地公园，你局会同我局印发的《深圳市河道管养预算编制指引（试行）》（深水河湖〔2023〕128号）已明确湿地公园管养预算标准，其中绿地管养等标准与市管市政公园现行标准无明显差异。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8517-8695",
+            "source_quote": "| 4 | 市交通运输局 | 4 | 建议将第三点第八项的“交通、海事部门负责船舶登记与检验、船员资质审核等”修改为“海事部门负责船舶登记与检验、船员资质审核等”理由：一是《中华人民共和国海上交通安全法》第十条明确规定“船舶依照有关船舶登记的法律、行政法规的规定向海事管理机构申请船舶国籍登记、取得国籍证书后，方可悬挂中华人民共和国国旗航行、停泊、作业”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8799-8848",
+            "source_quote": "三是《中华人民共和国船员条例》第三条明确规定“国家海事管理机构依照本条例负责统一实施船员管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8848-8902",
+            "source_quote": "负责管理中央管辖水域的海事管理机构和负责管理其他水域的地方海事管理机构，依照各自职责具体负责船员管理工作”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8902-8933",
+            "source_quote": "综上，需修改为“海事部门负责船舶登记与检验、船员资质审核等”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9882-9973",
+            "source_quote": "二是根据《国内水路运输管理条例（2023修订）》《国内水路运输管理规定》，在中华人民共和国管辖的通航水域内使用船舶从事经营性旅客运输的企业及船舶需依法办理水路运输许可证及船舶营运证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18339-18418",
+            "source_quote": "| 13 | 罗湖区 | 9 | 建议将“市水务局负责接收”部分第2点修改为：“2.河道管理范围线内绿化、硬质及半硬质铺装（含巡检道路及跨河桥梁、栈道等）”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18418-18456",
+            "source_quote": "| 解释说明：碧道项目中新建的跨河桥梁属于非水务设施，应由区政府负责接收。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19215-19335",
+            "source_quote": "|  |  | 10 | 建议将“三、市区协同，健全水生态价值转换机制（八）依法依规开展水上经营活动”中“文化广电旅游体育部门负责大型体育赛事等审批和行业监督管理”修改为“文化广电旅游体育部门负责高危险性体育赛事活动等审批和行业监督管理”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20325-20471",
+            "source_quote": "理由：根据《应急管理部的“三定”方案》及《安全生产法》，应急管理部门负责安全生产综合监督管理和工矿商贸行业安全生产监督管理，主要包括冶金、有色、建材、轻工、纺织、机械、烟草、商贸等八大行业，以及危险化学品、烟花爆竹等，不负责水上经营活动的安全监管，不应对水上经营活动履行监管、协助等工作职责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29955-30086",
+            "source_quote": "|  |  | 20 | 鉴于龙岗河干流碧道非示范段项目同时涉及市、区管养范围，目前处于项目验收和移交阶段，建议：一是根据市、区管理事权划分原则，结合项目和管养工作实际对《通知》第二部分中涉及的市区管护接收原则、经费保障等事项进行复核，确保相关内容科学、可操作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30181-30239",
+            "source_quote": "将进一步复核市区管护接收原则、经费保障等内容，确保相关内容科学、可操作，且加快推进市级管养范围设施设备和资产的接收。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32187-32253",
+            "source_quote": "建议将《通知》中第八条里的“交通、海事部门负责船舶登记与检验、船员资质审核等”修改为“海事部门负责船舶登记与检验、船员资质审核等”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 27,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b2daf0fe4387c22864fa38a4938e3df2d5c19dfe7469d22ee2e0f01ae2653030",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/广东省河长办关于进一步加强万里碧道运行管护的指导意见.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1584-1611",
+            "source_quote": "碧道管护单位是具体负责碧道运行管护工作的直接责任主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1863-1875",
+            "source_quote": "位负责碧道运行管护工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1910-1939",
+            "source_quote": "管部门的，可由政府指定一个部门负责，或由相关部门按区域分",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2721-2734",
+            "source_quote": "题，督促责任单位及时履职。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "40f92c134ce4e0dd77f3423c36a791614111ec800afa6c32f633c3a2780503fe",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:500-533",
+            "source_quote": "与市场化运营，市、区水务部门负责制定运营负面清单，规范业态管控与",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e4008654ab29bfe24af19e5a916531c7f553eeb04c9b092bd7468ce92542fa62",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件1：深圳市河长制办公室关于进一步加强碧道运行管护、充分发挥碧道效益的通知.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:348-414",
+            "source_quote": "市水务局负责接收：1.河道水面、河床及水工设施（包括但不限于堤防、挡墙、护岸、护堤地、排涝泵站、水闸、调蓄池、人工湿地、橡胶坝等）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:570-663",
+            "source_quote": "区政府（含新区、合作区管委会，下同）负责接收：1.河道管理范围内新建的驿站、主题雕塑及相关建（构）筑物，文体设施（球场、健身器材、儿童游乐设备等），停车场、公厕，以及配套供水、供电设施；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:827-913",
+            "source_quote": "建设单位按照相关部门审核后的实际价值（尚未审核的按暂估价）入账，按照“谁承担主要管理维护职责，由谁接收”的原则，建设单位和接收单位共同确定项目移交清单后，办理资产调拨手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1325-1359",
+            "source_quote": "市、区水务部门负责研究制定碧道运营负面清单，规范管理权限和审批流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1463-1516",
+            "source_quote": "碧道范围内因经营需要报装水、电的，如需在碧道范围外新增配套设施建设的，由市政公用事业服务单位负责投资建设；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1516-1550",
+            "source_quote": "如需在碧道范围内新增配套设施，由碧道管理单位或经营主体负责投资建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1678-1739",
+            "source_quote": "对参与水上活动的船舶实施分类分级管理，海事部门负责船长5米及以上船舶以及船长5米以下载客船舶登记、签发船员适任证书和管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1739-1775",
+            "source_quote": "文化广电旅游体育部门负责演艺活动、高危险性体育赛事等审批和行业监督管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1775-1812",
+            "source_quote": "市场监督部门负责水上游览、水上运动等活动的市场秩序监管和特种设备安全管理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "59b5e8ad044e30002dddf6b937ce9afc07c5c610314f9df14f969a150c5dc29e",
+        "path": "验证数据集-300-md/a2eb0e935-4288-4684-bb50-86ad7cd6aabaa_深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示/附件2：征求意见采纳情况.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5497-5621",
+            "source_quote": "| 2 | 市财政局 | 1 | 市管河道列入市政公园名录的设施主要为湿地公园，你局会同我局印发的《深圳市河道管养预算编制指引（试行）》（深水河湖〔2023〕128号）已明确湿地公园管养预算标准，其中绿地管养等标准与市管市政公园现行标准无明显差异。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8517-8695",
+            "source_quote": "| 4 | 市交通运输局 | 4 | 建议将第三点第八项的“交通、海事部门负责船舶登记与检验、船员资质审核等”修改为“海事部门负责船舶登记与检验、船员资质审核等”理由：一是《中华人民共和国海上交通安全法》第十条明确规定“船舶依照有关船舶登记的法律、行政法规的规定向海事管理机构申请船舶国籍登记、取得国籍证书后，方可悬挂中华人民共和国国旗航行、停泊、作业”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8799-8848",
+            "source_quote": "三是《中华人民共和国船员条例》第三条明确规定“国家海事管理机构依照本条例负责统一实施船员管理工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8848-8902",
+            "source_quote": "负责管理中央管辖水域的海事管理机构和负责管理其他水域的地方海事管理机构，依照各自职责具体负责船员管理工作”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8902-8933",
+            "source_quote": "综上，需修改为“海事部门负责船舶登记与检验、船员资质审核等”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9882-9973",
+            "source_quote": "二是根据《国内水路运输管理条例（2023修订）》《国内水路运输管理规定》，在中华人民共和国管辖的通航水域内使用船舶从事经营性旅客运输的企业及船舶需依法办理水路运输许可证及船舶营运证。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18339-18418",
+            "source_quote": "| 13 | 罗湖区 | 9 | 建议将“市水务局负责接收”部分第2点修改为：“2.河道管理范围线内绿化、硬质及半硬质铺装（含巡检道路及跨河桥梁、栈道等）”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18418-18456",
+            "source_quote": "| 解释说明：碧道项目中新建的跨河桥梁属于非水务设施，应由区政府负责接收。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19215-19335",
+            "source_quote": "|  |  | 10 | 建议将“三、市区协同，健全水生态价值转换机制（八）依法依规开展水上经营活动”中“文化广电旅游体育部门负责大型体育赛事等审批和行业监督管理”修改为“文化广电旅游体育部门负责高危险性体育赛事活动等审批和行业监督管理”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20325-20471",
+            "source_quote": "理由：根据《应急管理部的“三定”方案》及《安全生产法》，应急管理部门负责安全生产综合监督管理和工矿商贸行业安全生产监督管理，主要包括冶金、有色、建材、轻工、纺织、机械、烟草、商贸等八大行业，以及危险化学品、烟花爆竹等，不负责水上经营活动的安全监管，不应对水上经营活动履行监管、协助等工作职责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29955-30086",
+            "source_quote": "|  |  | 20 | 鉴于龙岗河干流碧道非示范段项目同时涉及市、区管养范围，目前处于项目验收和移交阶段，建议：一是根据市、区管理事权划分原则，结合项目和管养工作实际对《通知》第二部分中涉及的市区管护接收原则、经费保障等事项进行复核，确保相关内容科学、可操作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30181-30239",
+            "source_quote": "将进一步复核市区管护接收原则、经费保障等内容，确保相关内容科学、可操作，且加快推进市级管养范围设施设备和资产的接收。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:32187-32253",
+            "source_quote": "建议将《通知》中第八条里的“交通、海事部门负责船舶登记与检验、船员资质审核等”修改为“海事部门负责船舶登记与检验、船员资质审核等”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市水务局关于印发《关于进一步加强碧道运行管护、充分发挥碧道效益的通知》的请示.ofd.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

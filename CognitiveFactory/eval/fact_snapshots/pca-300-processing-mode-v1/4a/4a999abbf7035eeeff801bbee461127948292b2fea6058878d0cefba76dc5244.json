@@ -1,0 +1,3380 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "62bb91c5e9e61f3f941571b8b4c85553555b0497d3fd34352671953e8491dbe9",
+    "extraction_context_fingerprint": "18556105684f1e03eb5940a2a613f123547c668ef3545c2a572369c4ca162bc1",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "4a999abbf7035eeeff801bbee461127948292b2fea6058878d0cefba76dc5244"
+  },
+  "packet_digest": "c06552813595a3db11bd3208665011e3e5956e6d1a8a83be62b01fe34303f411",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a76754264-d384-45ef-afe6-396dfa252da1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区\n域提升任务，承担更重的责任，应按照市政府最新工作部署，务\n必确保今年9月底前高质量完成重要区域全部第六立面提升工",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "确保高质量完成",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重要区域全部第六立面提升工作",
+            "type": "项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安、前海等5个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:401-427",
+                "quote": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区",
+                "source_ref": "seg-019"
+              },
+              {
+                "locator": "正文:428-456",
+                "quote": "域提升任务，承担更重的责任，应按照市政府最新工作部署，务",
+                "source_ref": "seg-020"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安、前海等5个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:401-427",
+            "quote": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "域提升任务，承担更重的责任，应按照市政府最新工作部署，务",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:457-484",
+            "quote": "必确保今年9月底前高质量完成重要区域全部第六立面提升工",
+            "source_ref": "seg-021"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结\n合辖区特色，加快推进相关工作进度，力争在今年9月底前，确\n保在今年10月底前完成辖区内城市第六立面提升工作，全面提",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加快推进",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "辖区内城市第六立面提升工作",
+            "type": "项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "盐田、龙岗、龙华、坪山、光明、大鹏等6个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:488-514",
+                "quote": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "盐田、龙岗、龙华、坪山、光明、大鹏等6个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:488-514",
+            "quote": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:515-543",
+            "quote": "合辖区特色，加快推进相关工作进度，力争在今年9月底前，确",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:544-572",
+            "quote": "保在今年10月底前完成辖区内城市第六立面提升工作，全面提",
+            "source_ref": "seg-024"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三）各区要根据最新时间要求，及时调整优化进度安排，\n尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》\n等报送市住房建设局备案，尚未完成《实施方案》《专项设计方\n案》报备的区要加快完善方案、及时上报。\n从容有序推进各提升项目实施落地，避免出现前松后紧、虎头蛇",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "调整优化进度安排",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "进度安排",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:580-606",
+                "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+                "source_ref": "seg-026"
+              },
+              {
+                "locator": "正文:636-664",
+                "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:580-606",
+            "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:694-713",
+            "quote": "案》报备的区要加快完善方案、及时上报。",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:607-635",
+            "quote": "从容有序推进各提升项目实施落地，避免出现前松后紧、虎头蛇",
+            "source_ref": "seg-027"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三）各区要根据最新时间要求，及时调整优化进度安排，\n尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》\n等报送市住房建设局备案，尚未完成《实施方案》《专项设计方\n案》报备的区要加快完善方案、及时上报。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "调整后的《实施方案》《倒排工期表》",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:580-606",
+                "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+                "source_ref": "seg-026"
+              },
+              {
+                "locator": "正文:636-664",
+                "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:580-606",
+            "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:694-713",
+            "quote": "案》报备的区要加快完善方案、及时上报。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三）各区要根据最新时间要求，及时调整优化进度安排，\n尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》\n等报送市住房建设局备案，尚未完成《实施方案》《专项设计方\n案》报备的区要加快完善方案、及时上报。",
+        "intent": [
+          {
+            "text": "数据材料进展报送",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "完善方案、及时上报",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《实施方案》《专项设计方案》",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:580-606",
+                "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+                "source_ref": "seg-026"
+              },
+              {
+                "locator": "正文:636-664",
+                "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "尚未完成报备的区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:580-606",
+            "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:694-713",
+            "quote": "案》报备的区要加快完善方案、及时上报。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关\n管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织排查及整治",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "清单",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:793-821",
+            "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:822-850",
+            "quote": "管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+            "source_ref": "seg-035"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关\n管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施\n项目清单》《专项设计方案》等跟踪落实。一是关于存在严重问",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "纳入跟踪落实",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《实施方案》《实施项目清单》《专项设计方案》",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:793-821",
+            "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:822-850",
+            "quote": "管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:866-894",
+            "quote": "项目清单》《专项设计方案》等跟踪落实。一是关于存在严重问",
+            "source_ref": "seg-037"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制\n定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促\n施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等\n具体措施与计划；三是关于闲置空地与临时用地，要与土地产权\n单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "制定治理措施与提升计划",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "存在严重问题的屋顶",
+            "type": "建筑物",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:895-923",
+            "quote": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:953-981",
+            "quote": "施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:982-1010",
+            "quote": "具体措施与计划；三是关于闲置空地与临时用地，要与土地产权",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1011-1040",
+            "quote": "单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制\n定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促\n施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等\n具体措施与计划；三是关于闲置空地与临时用地，要与土地产权\n单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "督促制定工地环境治理方案",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "施工单位",
+            "type": "企业",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:895-923",
+            "quote": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:953-981",
+            "quote": "施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:982-1010",
+            "quote": "具体措施与计划；三是关于闲置空地与临时用地，要与土地产权",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1011-1040",
+            "quote": "单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制\n定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促\n施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等\n具体措施与计划；三是关于闲置空地与临时用地，要与土地产权\n单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+        "intent": [
+          {
+            "text": "协调转办问题处置",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "沟通协调、压实主体责任、限期完成环境整治",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "闲置空地与临时用地",
+            "type": "城市空间",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:895-923",
+            "quote": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:953-981",
+            "quote": "施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:982-1010",
+            "quote": "具体措施与计划；三是关于闲置空地与临时用地，要与土地产权",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1011-1040",
+            "quote": "单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、\n街道办等相关部门单位联合行动，压实主体责任，督促问题严重\n楼宇及公共设施的业主与管养单位落实整改。",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织联合行动、压实主体责任、督促落实整改",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "问题严重楼宇及公共设施的业主与管养单位",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1376-1404",
+                "quote": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1376-1404",
+            "quote": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1405-1433",
+            "quote": "街道办等相关部门单位联合行动，压实主体责任，督促问题严重",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1434-1454",
+            "quote": "楼宇及公共设施的业主与管养单位落实整改。",
+            "source_ref": "seg-057"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "（二）落实管养责任，建立长效机制。各区要坚持长期主义\n思路，因地制宜健全城市第六立面提升的长效机制，保持提升项\n期突击行为，在完工后要注意及时移交，切实落实维护管理责任\n主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导\n目的长久品质，实现各类城市第六立面提升项目尤其是建筑屋",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "健全长效机制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "城市第六立面提升的长效机制",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1455-1481",
+                "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1455-1481",
+            "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "思路，因地制宜健全城市第六立面提升的长效机制，保持提升项",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1583-1611",
+            "quote": "期突击行为，在完工后要注意及时移交，切实落实维护管理责任",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1612-1640",
+            "quote": "主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "目的长久品质，实现各类城市第六立面提升项目尤其是建筑屋",
+            "source_ref": "seg-061"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "（二）落实管养责任，建立长效机制。各区要坚持长期主义\n思路，因地制宜健全城市第六立面提升的长效机制，保持提升项\n期突击行为，在完工后要注意及时移交，切实落实维护管理责任\n主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导\n顶、露台的可持续运行维护。对于政府投资类提升项目，杜绝短",
+        "intent": [
+          {
+            "text": "制定措施贯彻落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "及时移交、落实维护管理责任主体、建立常态长效运行维护及监管制度",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "政府投资类提升项目",
+            "type": "项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "运营养护"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1455-1481",
+                "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1455-1481",
+            "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "思路，因地制宜健全城市第六立面提升的长效机制，保持提升项",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1583-1611",
+            "quote": "期突击行为，在完工后要注意及时移交，切实落实维护管理责任",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1612-1640",
+            "quote": "主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1554-1582",
+            "quote": "顶、露台的可持续运行维护。对于政府投资类提升项目，杜绝短",
+            "source_ref": "seg-062"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "（二）严守安全底线，防范事故风险。各区要高度重视安全\n生产，严抓工程质量安全监管，督促施工单位和业主单位落实安\n全责任，加强风险管控，及时排查隐患，避免因安全问题引发舆",
+        "intent": [
+          {
+            "text": "督查检查评价整改",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "严抓工程质量安全监管、督促落实安全责任、加强风险管控、及时排查隐患",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "施工单位和业主单位",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1860-1886",
+                "quote": "（二）严守安全底线，防范事故风险。各区要高度重视安全",
+                "source_ref": "seg-074"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1860-1886",
+            "quote": "（二）严守安全底线，防范事故风险。各区要高度重视安全",
+            "source_ref": "seg-074"
+          },
+          {
+            "locator": "正文:1887-1915",
+            "quote": "生产，严抓工程质量安全监管，督促施工单位和业主单位落实安",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1916-1944",
+            "quote": "全责任，加强风险管控，及时排查隐患，避免因安全问题引发舆",
+            "source_ref": "seg-076"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-13",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "（三）重视项目密度，保障整体成效。各区要以整体提升效\n果为主要价值导向，严格落实设计文件要求，重视提升项目密度，\n避免项目过度分散、碎片化，从而保障整体提升效果。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "严格落实设计文件要求、重视提升项目密度",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "提升项目",
+            "type": "项目",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1957-1983",
+                "quote": "（三）重视项目密度，保障整体成效。各区要以整体提升效",
+                "source_ref": "seg-078"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1957-1983",
+            "quote": "（三）重视项目密度，保障整体成效。各区要以整体提升效",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:1984-2013",
+            "quote": "果为主要价值导向，严格落实设计文件要求，重视提升项目密度，",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2014-2038",
+            "quote": "避免项目过度分散、碎片化，从而保障整体提升效果。",
+            "source_ref": "seg-080"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      },
+      {
+        "work_item_id": "wi-016",
+        "source_matter_ref": "M-14",
+        "responsibility_chain_id": "rc-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆\n拍摄留存高质量照片和视频，建立第六立面提升工作亮点与成效\n相关档案。鼓励各区结合自身区域特色及提升成效，与市住房建",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "协调拍摄留存高质量照片和视频、建立档案",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "第六立面提升工作亮点与成效相关档案",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2039-2065",
+                "quote": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆",
+                "source_ref": "seg-081"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2039-2065",
+            "quote": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:2081-2109",
+            "quote": "拍摄留存高质量照片和视频，建立第六立面提升工作亮点与成效",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2110-2138",
+            "quote": "相关档案。鼓励各区结合自身区域特色及提升成效，与市住房建",
+            "source_ref": "seg-084"
+          }
+        ],
+        "responsibility_matter_id": "rm-016"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-41",
+        "quote": "## 文件：关于研究2026年全市城市第六立面提升有关工作的会议纪要.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:43-51",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:53-62",
+        "quote": "深圳市住房和建设局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:63-69",
+        "quote": "工作会议纪要",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:70-91",
+        "quote": "深圳市住房和建设局办公室2026年5月6日",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:92-111",
+        "quote": "关于研究2026年全市城市第六立面提升",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:112-121",
+        "quote": "有关工作的会议纪要",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:122-150",
+        "quote": "2026年4月28日下午，市住房建设局二级巡视员宋延同志",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:151-179",
+        "quote": "主持召开会议，听取勘察设计处暨市城市第六立面提升工作项目",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:180-209",
+        "quote": "组关于2026年重要区域暨全市城市第六立面提升专项行动工作",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:210-238",
+        "quote": "推进情况的汇报，以及各区（含大鹏新区、前海合作区，以下称",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:239-265",
+        "quote": "各区）的工作推进情况和下一步工作计划汇报。纪要如下：",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:266-293",
+        "quote": "会议指出，2026年重要区域暨全市城市第六立面提升专项",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:299-307",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:309-337",
+        "quote": "行动是事关城市形象和影响力的重要基础性工作，各区应深刻把",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:338-366",
+        "quote": "握提升工作的重要性与紧迫性，全力以赴推进年度各项工作，确",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:367-380",
+        "quote": "保如期高质量完成提升任务。",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:381-400",
+        "quote": "一是要紧盯时间节点，全力推进工作进度。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:714-737",
+        "quote": "二是要聚焦突出问题，全力攻坚重要区域难点堵点。",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:738-763",
+        "quote": "（一）市住房建设局已基本完成对全市提升片区的调研走",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:764-792",
+        "quote": "访，对重要酒店和城市观景点视线范围内问题较严重的屋顶或场",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:856-864",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:1041-1067",
+        "quote": "（二）罗湖区城市第六立面提升项目尚未开工，进度计划安",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1068-1096",
+        "quote": "排相对滞后，要注意认真梳理工作计划，加快推进工作进度，并",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1097-1125",
+        "quote": "加强全过程跟踪指导，确保如期保质落实第六立面提升任务。宝",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1126-1154",
+        "quote": "安区要加大对部分进度滞后观景平台项目的督促力度，必要时及",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1155-1183",
+        "quote": "时请有关区领导协调调度，克服困难，尽快推动项目启动建设。",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1184-1203",
+        "quote": "三是要压实法定职责，健全长效管理机制。",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1204-1230",
+        "quote": "（一）落实法规政策，明确管理责任。根据《深圳经济特区",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1231-1259",
+        "quote": "市容和环境卫生管理条例》《深圳市建筑物和公共设施清洗翻新",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1260-1288",
+        "quote": "管理规定》等法规规章规定，对建筑屋顶和外墙定期清洁维护是",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1289-1317",
+        "quote": "业主及管养单位的法定义务，城市管理行政主管部门是建筑物和",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1318-1346",
+        "quote": "公共设施清洗翻新的日常监管和普法宣传主体，对于拒不履行维",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1347-1375",
+        "quote": "护义务的单位、伪造维护记录的行为，均有明确的法规政策工具",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1487-1495",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1641-1650",
+        "quote": "致脏污破损等问题。",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1651-1670",
+        "quote": "四是要加强统筹协调，保障提升工作成效。",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1671-1697",
+        "quote": "（一）强化统筹调度，适时提醒通报。一是市住房建设局将",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1698-1726",
+        "quote": "根据城市第六立面提升工作推进需要，实地考察提升工作推进情",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1727-1755",
+        "quote": "况，加强现场调研频次，并适时召开重要区域调度会；二是市住",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1756-1784",
+        "quote": "房建设局对工作未落实、问题未整改或进度滞后的情况及时形成",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1785-1813",
+        "quote": "提醒函，发至相关区政府督促推进；三是市住房建设局定期向市",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1814-1842",
+        "quote": "政府报送工作简报；四是各区统筹部门可参照市住房建设局上述",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1843-1859",
+        "quote": "做法，做好本区相关统筹调度工作。",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1945-1956",
+        "quote": "情甚至影响进度和质量。",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:2071-2079",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2139-2157",
+        "quote": "设局联合开展系列宣传，扩大宣传效果。",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2158-2184",
+        "quote": "参加会议人员：市住房建设局王玉亭、方军、吴益平，福田",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2185-2213",
+        "quote": "区住房和建设局梁鸿鹏，罗湖区住房和建设局徐娜娜，盐田区住",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2214-2242",
+        "quote": "房和建设局杨展，南山区住房和建设局王晓斌，宝安区住房和建",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2243-2271",
+        "quote": "设局黄达，龙岗区住房和建设局朱祎纬，龙华区住房和建设局潘",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2272-2300",
+        "quote": "勇，坪山区住房和建设局黄晖，光明区住房和建设局令云芳，大",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2301-2329",
+        "quote": "鹏新区住房和建设局张传雷，前海管理局杨昊东，市城市规划设",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2330-2344",
+        "quote": "计研究院股份有限公司郭洁等。",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2350-2358",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2360-2380",
+        "quote": "深圳市住房和建设局2026年5月6日印发",
+        "source_ref": "seg-094"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:401-427",
+            "quote": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "域提升任务，承担更重的责任，应按照市政府最新工作部署，务",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:457-484",
+            "quote": "必确保今年9月底前高质量完成重要区域全部第六立面提升工",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "确保高质量完成",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "重要区域全部第六立面提升工作",
+          "type": "项目",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安、前海等5个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:488-514",
+            "quote": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:515-543",
+            "quote": "合辖区特色，加快推进相关工作进度，力争在今年9月底前，确",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:544-572",
+            "quote": "保在今年10月底前完成辖区内城市第六立面提升工作，全面提",
+            "source_ref": "seg-024"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "加快推进",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "辖区内城市第六立面提升工作",
+          "type": "项目",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "盐田、龙岗、龙华、坪山、光明、大鹏等6个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:580-606",
+            "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:607-635",
+            "quote": "从容有序推进各提升项目实施落地，避免出现前松后紧、虎头蛇",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "调整优化进度安排",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "进度安排",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "调整后的《实施方案》《倒排工期表》",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:694-713",
+            "quote": "案》报备的区要加快完善方案、及时上报。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "完善方案、及时上报",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "《实施方案》《专项设计方案》",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "数据材料进展报送",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "尚未完成报备的区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:793-821",
+            "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:822-850",
+            "quote": "管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+            "source_ref": "seg-035"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "组织排查及整治",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "清单",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:822-850",
+            "quote": "管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:866-894",
+            "quote": "项目清单》《专项设计方案》等跟踪落实。一是关于存在严重问",
+            "source_ref": "seg-037"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "纳入跟踪落实",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "《实施方案》《实施项目清单》《专项设计方案》",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:895-923",
+            "quote": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "制定治理措施与提升计划",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "存在严重问题的屋顶",
+          "type": "建筑物",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:953-981",
+            "quote": "施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等",
+            "source_ref": "seg-040"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "督促制定工地环境治理方案",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "施工单位",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:982-1010",
+            "quote": "具体措施与计划；三是关于闲置空地与临时用地，要与土地产权",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1011-1040",
+            "quote": "单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "沟通协调、压实主体责任、限期完成环境整治",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "闲置空地与临时用地",
+          "type": "城市空间",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "协调转办问题处置",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "福田、罗湖、南山、宝安等4个区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:1376-1404",
+            "quote": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1405-1433",
+            "quote": "街道办等相关部门单位联合行动，压实主体责任，督促问题严重",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1434-1454",
+            "quote": "楼宇及公共设施的业主与管养单位落实整改。",
+            "source_ref": "seg-057"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "组织联合行动、压实主体责任、督促落实整改",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "问题严重楼宇及公共设施的业主与管养单位",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1455-1481",
+            "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "思路，因地制宜健全城市第六立面提升的长效机制，保持提升项",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "目的长久品质，实现各类城市第六立面提升项目尤其是建筑屋",
+            "source_ref": "seg-061"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "健全长效机制",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "城市第六立面提升的长效机制",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:1554-1582",
+            "quote": "顶、露台的可持续运行维护。对于政府投资类提升项目，杜绝短",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1583-1611",
+            "quote": "期突击行为，在完工后要注意及时移交，切实落实维护管理责任",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1612-1640",
+            "quote": "主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导",
+            "source_ref": "seg-064"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "及时移交、落实维护管理责任主体、建立常态长效运行维护及监管制度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "政府投资类提升项目",
+          "type": "项目",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "制定措施贯彻落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "运营养护"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:1860-1886",
+            "quote": "（二）严守安全底线，防范事故风险。各区要高度重视安全",
+            "source_ref": "seg-074"
+          },
+          {
+            "locator": "正文:1887-1915",
+            "quote": "生产，严抓工程质量安全监管，督促施工单位和业主单位落实安",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1916-1944",
+            "quote": "全责任，加强风险管控，及时排查隐患，避免因安全问题引发舆",
+            "source_ref": "seg-076"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "严抓工程质量安全监管、督促落实安全责任、加强风险管控、及时排查隐患",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "施工单位和业主单位",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查评价整改",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:1957-1983",
+            "quote": "（三）重视项目密度，保障整体成效。各区要以整体提升效",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:1984-2013",
+            "quote": "果为主要价值导向，严格落实设计文件要求，重视提升项目密度，",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2014-2038",
+            "quote": "避免项目过度分散、碎片化，从而保障整体提升效果。",
+            "source_ref": "seg-080"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "严格落实设计文件要求、重视提升项目密度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "提升项目",
+          "type": "项目",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:2039-2065",
+            "quote": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:2081-2109",
+            "quote": "拍摄留存高质量照片和视频，建立第六立面提升工作亮点与成效",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2110-2138",
+            "quote": "相关档案。鼓励各区结合自身区域特色及提升成效，与市住房建",
+            "source_ref": "seg-084"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "协调拍摄留存高质量照片和视频、建立档案",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "第六立面提升工作亮点与成效相关档案",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:401-427",
+            "quote": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:428-456",
+            "quote": "域提升任务，承担更重的责任，应按照市政府最新工作部署，务",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:457-484",
+            "quote": "必确保今年9月底前高质量完成重要区域全部第六立面提升工",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安、前海等5个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:401-427",
+                "quote": "（一）福田、罗湖、南山、宝安、前海等5个区涉及重要区",
+                "source_ref": "seg-019"
+              },
+              {
+                "locator": "正文:428-456",
+                "quote": "域提升任务，承担更重的责任，应按照市政府最新工作部署，务",
+                "source_ref": "seg-020"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:488-514",
+            "quote": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结",
+            "source_ref": "seg-022"
+          },
+          {
+            "locator": "正文:515-543",
+            "quote": "合辖区特色，加快推进相关工作进度，力争在今年9月底前，确",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:544-572",
+            "quote": "保在今年10月底前完成辖区内城市第六立面提升工作，全面提",
+            "source_ref": "seg-024"
+          }
+        ],
+        "actors": [
+          {
+            "text": "盐田、龙岗、龙华、坪山、光明、大鹏等6个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:488-514",
+                "quote": "（二）盐田、龙岗、龙华、坪山、光明、大鹏等6个区要结",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:580-606",
+            "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:636-664",
+            "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:665-693",
+            "quote": "等报送市住房建设局备案，尚未完成《实施方案》《专项设计方",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:694-713",
+            "quote": "案》报备的区要加快完善方案、及时上报。",
+            "source_ref": "seg-030"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:580-606",
+                "quote": "（三）各区要根据最新时间要求，及时调整优化进度安排，",
+                "source_ref": "seg-026"
+              },
+              {
+                "locator": "正文:636-664",
+                "quote": "尾的情况。各区要尽快将调整后的《实施方案》《倒排工期表》",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:793-821",
+            "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:822-850",
+            "quote": "管理部门根据清单逐一排查及整治，并纳入《实施方案》《实施",
+            "source_ref": "seg-035"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:895-923",
+            "quote": "题的屋顶，要针对黑化生锈、杂物堆放、违章搭建等突出问题制",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:924-952",
+            "quote": "定治理措施与提升计划；二是关于杂乱无序的施工场地，要督促",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:953-981",
+            "quote": "施工单位制定工地环境治理方案，明确清运、覆绿或气膜封闭等",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:982-1010",
+            "quote": "具体措施与计划；三是关于闲置空地与临时用地，要与土地产权",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:1011-1040",
+            "quote": "单位作好沟通协调，压实管理单位主体责任，限期完成环境整治。",
+            "source_ref": "seg-042"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田、罗湖、南山、宝安等4个区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:793-821",
+                "quote": "地梳理形成清单，福田、罗湖、南山、宝安等4个区应组织相关",
+                "source_ref": "seg-034"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1376-1404",
+            "quote": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1405-1433",
+            "quote": "街道办等相关部门单位联合行动，压实主体责任，督促问题严重",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1434-1454",
+            "quote": "楼宇及公共设施的业主与管养单位落实整改。",
+            "source_ref": "seg-057"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1376-1404",
+                "quote": "及执法手段。各区要善于运用现有的政策法规，认真组织城管、",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:1455-1481",
+            "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "思路，因地制宜健全城市第六立面提升的长效机制，保持提升项",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1583-1611",
+            "quote": "期突击行为，在完工后要注意及时移交，切实落实维护管理责任",
+            "source_ref": "seg-063"
+          },
+          {
+            "locator": "正文:1612-1640",
+            "quote": "主体，建立常态长效运行维护及监管制度，避免长期缺乏管养导",
+            "source_ref": "seg-064"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1455-1481",
+                "quote": "（二）落实管养责任，建立长效机制。各区要坚持长期主义",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1860-1886",
+            "quote": "（二）严守安全底线，防范事故风险。各区要高度重视安全",
+            "source_ref": "seg-074"
+          },
+          {
+            "locator": "正文:1887-1915",
+            "quote": "生产，严抓工程质量安全监管，督促施工单位和业主单位落实安",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1916-1944",
+            "quote": "全责任，加强风险管控，及时排查隐患，避免因安全问题引发舆",
+            "source_ref": "seg-076"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1860-1886",
+                "quote": "（二）严守安全底线，防范事故风险。各区要高度重视安全",
+                "source_ref": "seg-074"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:1957-1983",
+            "quote": "（三）重视项目密度，保障整体成效。各区要以整体提升效",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:1984-2013",
+            "quote": "果为主要价值导向，严格落实设计文件要求，重视提升项目密度，",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2014-2038",
+            "quote": "避免项目过度分散、碎片化，从而保障整体提升效果。",
+            "source_ref": "seg-080"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1957-1983",
+                "quote": "（三）重视项目密度，保障整体成效。各区要以整体提升效",
+                "source_ref": "seg-078"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2039-2065",
+            "quote": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:2081-2109",
+            "quote": "拍摄留存高质量照片和视频，建立第六立面提升工作亮点与成效",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2110-2138",
+            "quote": "相关档案。鼓励各区结合自身区域特色及提升成效，与市住房建",
+            "source_ref": "seg-084"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2039-2065",
+                "quote": "（四）加强宣传推广，做好档案留存。各区协调本区档案馆",
+                "source_ref": "seg-081"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:cedbaad3aaf2415f:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:135528e790c0ecc4:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b27d141aa1e80d14:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a21984f223a07e2e:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:028724efd60ede20:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:a3645c7be2109aae:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:569b91c29e21ac9b:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:6d6dfa3bbc2a6572:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:32904549cc2cb06b:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:44579e5e0a9e32ad:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:5f1f0fc6ee799fcf:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:8c0715b742be5e99:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:80ff22273edd42ed:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:15ab4c63a1f14e80:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-13",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:130098281f1e73e4:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-016",
+        "work_item_id": "wi-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-14",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b10381867062734a:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 16,
+        "actor_scope_count": 10,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 16,
+        "work_item_count": 16,
+        "responsibility_matter_count": 16,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "会议纪要"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "报送"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（一）",
+          "（二）",
+          "（一）",
+          "（二）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）"
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

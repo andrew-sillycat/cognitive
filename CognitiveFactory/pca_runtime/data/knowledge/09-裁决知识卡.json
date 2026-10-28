@@ -1,0 +1,1334 @@
+{
+  "schema_version": "futian-routing-decision-knowledge-card-dictionary/1.0",
+  "revision": "2026-08-04.1",
+  "status": "authoritative_projection",
+  "purpose": "定义事实到召回、推导和 review 的边界；不保存具体单位答案。",
+  "source": [
+    "runtime/data/knowledge/09-裁决知识卡.json"
+  ],
+  "version": "runtime/1.0",
+  "retrieval_policy": {
+    "unit_of_retrieval": "WorkItem",
+    "fact_first": true,
+    "hybrid_retrieval": [
+      "fact_id",
+      "fact_value",
+      "surface_cue",
+      "semantic_query"
+    ],
+    "weak_signal_only_recalls": true,
+    "card_never_assigns_final_role": true
+  },
+  "card_governance": {
+    "active_card_count": 20,
+    "current_release_policy": "当前 runtime 保持 20 张活动卡，不新增活动卡片；先稳定现有卡边界、互斥关系、优先级和上层裁决。",
+    "unit_binding_policy": "知识卡只识别任务类型或流程范式，不保存、指定或推导具体单位；具体单位只能由当前 WorkItem 事实与 approved 职责证据绑定。",
+    "admission_criteria": [
+      "现有卡片无法覆盖，且问题不是边界模糊、文字疏漏或反例不足",
+      "属于稳定、高频、独立闭环的政务任务范式",
+      "若不独立设卡，会造成现有卡条件臃肿、边界撕裂或长期不可维护"
+    ],
+    "fallback_measures": [
+      "微调现有卡片",
+      "补充正例和反例",
+      "增加互斥或优先级元数据",
+      "交由上层裁决器处理",
+      "扩充职责本体知识"
+    ],
+    "forbidden_card_types": [
+      "行业垂直细分卡",
+      "单一部门专属卡",
+      "单纯信息类文书卡",
+      "临时一次性专项工作卡"
+    ],
+    "candidate_reserve": [
+      {
+        "candidate_id": "CARD-MEETING-ARRANGE-001",
+        "name": "会议组织类任务判定",
+        "target_stage": 5,
+        "status": "reserve_not_active",
+        "activation_gate": "积累足量会议筹办正例、仅参会反例，并证明现有卡边界调整仍无法稳定区分后再评估"
+      },
+      {
+        "candidate_id": "CARD-LETTER-PETITION-001",
+        "name": "信访诉求处置闭环判定",
+        "target_stage": 5,
+        "status": "reserve_not_active",
+        "activation_gate": "积累完整受理、调查、答复、回访、办结案例，并证明现有通用流程卡无法保持闭环后再评估"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "knowledge_card_id": "CARD-WORKITEM-CURRENT-001",
+      "name": "当前办理事项资格",
+      "pipeline_stage": {
+        "stage": 1,
+        "stage_name": "预处理",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "该内容是否可以进入当前拟办 WorkItem",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-CURRENT-TASK",
+          "operator": "in",
+          "value": [
+            "current_required",
+            "current_conditional"
+          ]
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-BUSINESS-OBJECT",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "该分句具备当前 WorkItem 候选资格"
+      ],
+      "next_retrieval_or_judgment": [
+        "继续判断动作、交付物和责任关系"
+      ],
+      "prohibited_inferences": [
+        "不得仅凭主题标题创建 WorkItem",
+        "不得在此卡直接确定单位"
+      ],
+      "counterexamples_or_boundaries": [
+        "历史总结",
+        "政策背景",
+        "仅供阅知"
+      ],
+      "review_conditions": [
+        "无法确定当前要求或动作对象不完整"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": [
+          "请",
+          "应",
+          "须",
+          "要求",
+          "推动",
+          "开展"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#6"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-WORKITEM-BACKGROUND-001",
+      "name": "背景历史排除",
+      "pipeline_stage": {
+        "stage": 1,
+        "stage_name": "预处理",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "背景、历史或愿景内容是否应排除出当前办理",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-CURRENT-TASK",
+          "operator": "in",
+          "value": [
+            "historical",
+            "aspirational",
+            "informational"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "该内容不产生当前承办责任"
+      ],
+      "next_retrieval_or_judgment": [
+        "保留为背景证据或阅知事项"
+      ],
+      "prohibited_inferences": [
+        "不得从背景参与单位推导当前主办协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "历史句后另有明确当前命令时，应拆出新的 WorkItem"
+      ],
+      "review_conditions": [
+        "同一分句同时混有历史和当前命令且无法拆分"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": [
+          "此前",
+          "曾经",
+          "已完成",
+          "截至",
+          "建议",
+          "鼓励",
+          "力争"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/07-系统路由约束.json#evidence_language_gates"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-WORKITEM-SPLIT-001",
+      "name": "多交付节点拆分",
+      "pipeline_stage": {
+        "stage": 1,
+        "stage_name": "预处理",
+        "position": 3
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "一个长句是否包含多个需要独立裁决的 WorkItem",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "count_gte",
+          "value": 2
+        },
+        {
+          "fact_id": "FACT-DELIVERABLE",
+          "operator": "multiple_handoffs_or_receivers"
+        }
+      ],
+      "inferable_conclusions": [
+        "按责任主体、交付物、接收方或时限拆分 WorkItem"
+      ],
+      "next_retrieval_or_judgment": [
+        "对每个拆分后的 WorkItem 独立抽取事实和召回知识"
+      ],
+      "prohibited_inferences": [
+        "不得把反馈、汇总、签批、报送压成一个总事项"
+      ],
+      "counterexamples_or_boundaries": [
+        "同一主体对同一交付物的并列修饰动作可保留在同一 WorkItem"
+      ],
+      "review_conditions": [
+        "无法确认动作是否共享同一主体和交付物"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "分别",
+          "反馈",
+          "汇总",
+          "再报",
+          "报送",
+          "签批"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/07-系统路由约束.json#work_item.multiple_handoffs_split"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-DIRECT-RESPONSIBILITY-BINDING-001",
+      "name": "直接业务职责与当前事项绑定",
+      "pipeline_stage": {
+        "stage": 2,
+        "stage_name": "职责绑定",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "候选单位的受治理业务范围是否与当前 WorkItem 构成直接职责关系",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-CURRENT-TASK",
+          "operator": "in",
+          "value": [
+            "current_required",
+            "current_conditional"
+          ]
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-BUSINESS-OBJECT",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-SOURCE-EVIDENCE",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "业务范围与当前动作、对象或交付物直接对应的单位具备当前事项职责资格",
+        "主办或协办角色仍须根据当前 WorkItem 中承担的是核心动作还是独立必要子动作判定"
+      ],
+      "next_retrieval_or_judgment": [
+        "沿图谱召回候选单位的 DIRECT_BUSINESS_RESPONSIBILITY 职责证据",
+        "将职责范围与同一 WorkItem 的原文动作、对象、交付物逐项绑定",
+        "再应用主办核心动作卡或协办独立义务卡"
+      ],
+      "prohibited_inferences": [
+        "不得因候选单位被提及、收件、行政对口、主题相关或机制成员身份直接定责",
+        "不得仅凭宽泛业务领域名称判定主办或协办",
+        "不得跨 WorkItem 拼接职责范围和原文事实"
+      ],
+      "counterexamples_or_boundaries": [
+        "单位业务范围相关但当前来文只要求另一单位形成交付物",
+        "单位仅在背景、历史工作或附件名单中出现",
+        "当前事项属于其业务范围但没有可识别的当前动作或原文证据"
+      ],
+      "review_conditions": [
+        "业务范围与当前动作或对象只有主题相似而无直接对应",
+        "多个单位对同一核心动作具有同等级直接职责",
+        "无法区分核心动作与独立必要子动作"
+      ],
+      "applicable_responsibility_relations": [
+        "DIRECT_BUSINESS_RESPONSIBILITY"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": []
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#7-10",
+        "runtime/data/knowledge/01-组织实体.json"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-LEAD-PRIMARY-ACTION-001",
+      "name": "核心动作主办资格",
+      "pipeline_stage": {
+        "stage": 3,
+        "stage_name": "主办通路",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "某单位是否具备主办候选资格",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-BUSINESS-OBJECT",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "命中核心动作权限的单位可进入主办候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回同一动作和对象的 approved 职责证据",
+        "检查是否存在更直接的核心交付物责任"
+      ],
+      "prohibited_inferences": [
+        "主题相关或行政对口不能单独支持主办"
+      ],
+      "counterexamples_or_boundaries": [
+        "仅提供辅助数据",
+        "只参与历史工作"
+      ],
+      "review_conditions": [
+        "多个单位以同等级证据承担同一核心动作"
+      ],
+      "applicable_responsibility_relations": [
+        "核心动作"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": [
+          "负责",
+          "牵头",
+          "组织实施",
+          "统筹推进"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.1"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-LEAD-CORE-DELIVERABLE-001",
+      "name": "核心交付物主办资格",
+      "pipeline_stage": {
+        "stage": 3,
+        "stage_name": "主办通路",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "谁对当前核心交付物承担形成责任",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-DELIVERABLE",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-CURRENT-TASK",
+          "operator": "in",
+          "value": [
+            "current_required",
+            "current_conditional"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "命中核心交付权限的单位可进入主办候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回负责形成该交付物的 approved 职责证据"
+      ],
+      "prohibited_inferences": [
+        "提供单项材料的单位不得因此成为总交付物主办"
+      ],
+      "counterexamples_or_boundaries": [
+        "仅会签",
+        "仅提供数据",
+        "仅审查"
+      ],
+      "review_conditions": [
+        "交付物不明确或多个单位同时被要求形成同一最终件"
+      ],
+      "applicable_responsibility_relations": [
+        "核心交付"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "形成",
+          "编制",
+          "起草",
+          "汇总",
+          "制定",
+          "出具"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.1"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-LEAD-FORMAL-SUBMISSION-001",
+      "name": "正式报送答复主办资格",
+      "pipeline_stage": {
+        "stage": 3,
+        "stage_name": "主办通路",
+        "position": 3
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "谁代表本级完成最终报送或答复",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-PROCESS-STAGE",
+          "operator": "in",
+          "value": [
+            "正式报送",
+            "正式答复"
+          ]
+        },
+        {
+          "fact_id": "FACT-DELIVERABLE",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "命中 FORMALLY_RESPONDS_OR_SUBMITS 的单位可进入主办候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回汇总报送、正式函复或答复职责"
+      ],
+      "prohibited_inferences": [
+        "单项材料提供者不得自动成为最终报送主办"
+      ],
+      "counterexamples_or_boundaries": [
+        "内部反馈节点应与对外报送节点拆分"
+      ],
+      "review_conditions": [
+        "最终接收方或代表本级报送主体不明确"
+      ],
+      "applicable_responsibility_relations": [
+        "FORMALLY_RESPONDS_OR_SUBMITS"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "汇总报送",
+          "统一反馈",
+          "函复",
+          "正式答复",
+          "上报"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.1",
+        "runtime/data/knowledge/07-系统路由约束.json"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-CO-INDEPENDENT-ACTION-001",
+      "name": "独立必要动作协办资格",
+      "pipeline_stage": {
+        "stage": 4,
+        "stage_name": "协办通路",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "某单位是否承担不可省略的协办动作",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTOR-RELATION",
+          "operator": "supports",
+          "value": "co_execute_signal"
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "matches_approved_responsibility"
+        }
+      ],
+      "inferable_conclusions": [
+        "命中 CO_EXECUTES_REQUIRED_ACTION 的单位可进入协办候选",
+        "原文明确要求收并转、转送或转递当前材料，属于可独立核验的当前办理动作"
+      ],
+      "next_retrieval_or_judgment": [
+        "核验该单位具体做什么以及独立证据"
+      ],
+      "prohibited_inferences": [
+        "可能有帮助、主题相关或被提及不得列协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "一般协调便利",
+        "抄送知悉",
+        "成员单位身份",
+        "最终接收方为外部协会或下游单位，不否定当前被点名单位的流转动作"
+      ],
+      "review_conditions": [
+        "无法说明候选单位的独立动作"
+      ],
+      "applicable_responsibility_relations": [
+        "CO_EXECUTES_REQUIRED_ACTION"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "会同",
+          "配合开展",
+          "协同实施",
+          "协同联动",
+          "联合执行",
+          "收并转",
+          "转送",
+          "转递"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2",
+        "runtime/data/knowledge/07-系统路由约束.json#assist.independent_action_required"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-CO-INPUT-001",
+      "name": "必要数据材料协办资格",
+      "pipeline_stage": {
+        "stage": 4,
+        "stage_name": "协办通路",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "提供数据、材料或专业意见是否构成协办",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTOR-RELATION",
+          "operator": "supports",
+          "value": "provide_input_signal"
+        },
+        {
+          "fact_id": "FACT-DELIVERABLE",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "独立且不可省略的输入可支持 PROVIDES_REQUIRED_INPUT 协办候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回该单位提供特定数据、材料或专业意见的 approved 职责"
+      ],
+      "prohibited_inferences": [
+        "泛化的可能提供资料不得列协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "可选参考材料",
+        "已有公开数据",
+        "未要求该单位提供"
+      ],
+      "review_conditions": [
+        "输入是否不可省略或由谁提供不明确"
+      ],
+      "applicable_responsibility_relations": [
+        "PROVIDES_REQUIRED_INPUT"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "提供资料",
+          "提供数据",
+          "反馈材料",
+          "研提意见",
+          "报送清单"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-CO-REVIEW-001",
+      "name": "法定审核协办资格",
+      "pipeline_stage": {
+        "stage": 4,
+        "stage_name": "协办通路",
+        "position": 3
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "审核、审批、核准、备案或会签是否构成协办",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTOR-RELATION",
+          "operator": "supports",
+          "value": "review_signal"
+        },
+        {
+          "fact_id": "FACT-PROCEDURE-SIGNAL",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "法定或正式审核职责可支持 PERFORMS_REQUIRED_REVIEW 协办候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回对当前对象和程序有效的 approved 审核职责"
+      ],
+      "prohibited_inferences": [
+        "一般征求意见或礼貌会签不得自动列协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "内部流转审签",
+        "非本单位法定程序",
+        "已完成的历史审批"
+      ],
+      "review_conditions": [
+        "审核是否为当前必要程序不明确"
+      ],
+      "applicable_responsibility_relations": [
+        "PERFORMS_REQUIRED_REVIEW"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "审核",
+          "审查",
+          "审批",
+          "核准",
+          "备案",
+          "会签"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-CO-TERRITORY-001",
+      "name": "属地实施协办资格",
+      "pipeline_stage": {
+        "stage": 4,
+        "stage_name": "协办通路",
+        "position": 4
+      },
+      "mutually_exclusive": [],
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "识别当前事项是否存在实质性属地落地执行义务，并生成层级相对的协办角色槽",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-CURRENT-TASK",
+          "operator": "in",
+          "value": [
+            "current_required",
+            "current_conditional"
+          ]
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-ACTOR-RELATION",
+          "operator": "supports",
+          "value": "territory_signal"
+        },
+        {
+          "fact_id": "FACT-JURISDICTION",
+          "operator": "specific_or_level_relative_territory"
+        }
+      ],
+      "activation_paths": [
+        "原文明示属地主体承担当前独立处置、落实或交付动作",
+        "上级指令属于全覆盖、点位分散且需要现场实施的任务，满足层级下沉投影条件",
+        "正式协调机制已被当前事项激活，并存在独立属地基层执行义务；仅机制成员身份不触发",
+        "当前事项匹配属地现场执行、基层组织治理或属地材料贡献能力，并有 approved 职责证据"
+      ],
+      "supported_action_semantics": [
+        "排查",
+        "巡查",
+        "检查",
+        "整治",
+        "现场处置",
+        "整改落实",
+        "基层组织",
+        "组织开展",
+        "现场协调",
+        "项目协调",
+        "宣传发动",
+        "矛盾调解",
+        "居民沟通",
+        "沟通解释",
+        "信访答复",
+        "辖区信息采集",
+        "台账填报",
+        "属地项目清单报送",
+        "进展反馈"
+      ],
+      "inferable_conclusions": [
+        "形成层级相对的属地执行角色槽，可进入 IMPLEMENTS_IN_TERRITORY 协办资格核验"
+      ],
+      "next_retrieval_or_judgment": [
+        "依据当前行政层级解析下一级属地执行主体",
+        "召回与当前现场动作、对象和辖域匹配的 approved 职责证据"
+      ],
+      "prohibited_inferences": [
+        "知识卡不得直接指定具体单位",
+        "仅因事项发生在某地、出现收件名单或机制成员身份不得生成属地执行角色",
+        "不得因已存在专业职责角色就取消相互独立的属地执行角色槽"
+      ],
+      "counterexamples_or_boundaries": [
+        "全域统一政策但没有末端执行动作",
+        "地点只是背景、抄送、参会或列席信息",
+        "规划研究、资金审批、专业技术审查或纯对上报送",
+        "当前专业单位只是组织、统筹、协调或指导下游执行主体，且下游没有直接面向来文的独立交付义务",
+        "原文只点名单一属地主体时不得扩张为全域集合",
+        "只召回协调机制成员清单但没有当前属地执行义务"
+      ],
+      "review_conditions": [
+        "只有属地弱线索，无法确认独立落地任务",
+        "上级全域指令边界模糊，无法判断是否需要下沉基层",
+        "机制已召回但属地执行义务证据不足",
+        "无法区分集中专业办理与逐点属地执行"
+      ],
+      "typical_positive_patterns": [
+        "组织下一级属地主体开展用户排查登记",
+        "全域市容巡查整治并逐点整改",
+        "应急机制启动后承担辖区隐患巡查值守",
+        "报送辖区项目或台账清单"
+      ],
+      "typical_negative_patterns": [
+        "文件背景介绍某地现状",
+        "邀请属地主体参会研讨政策草案",
+        "专业单位统筹制定方案但下游没有独立任务",
+        "只列机制成员单位清单而未下达执行工作"
+      ],
+      "applicable_responsibility_relations": [
+        "IMPLEMENTS_IN_TERRITORY"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "属地",
+          "辖区",
+          "全覆盖",
+          "现场排查",
+          "巡查",
+          "社区末梢",
+          "网格",
+          "落地实施"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2",
+        "runtime/data/knowledge/07-系统路由约束.json#territory.level_relative_execution_slot"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-CONSULTATION-001",
+      "name": "征求意见流程",
+      "pipeline_stage": {
+        "stage": 5,
+        "stage_name": "通用流程",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "征求意见事项中的主办与协办责任如何区分",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-PROCESS-STAGE",
+          "operator": "in",
+          "value": [
+            "正式答复",
+            "正式报送"
+          ]
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "contains_semantics",
+          "value": [
+            "研提意见",
+            "汇总意见",
+            "反馈意见"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "负责汇总统一反馈者优先检查主办资格",
+        "被明确要求研提独立意见者检查协办资格",
+        "附件中明示的当前主体动作可作为专业意见贡献维度",
+        "未排序的未来责任单位列表只能召回候选"
+      ],
+      "next_retrieval_or_judgment": [
+        "分别召回汇总答复职责和专业意见职责",
+        "将附件中明示的当前主体动作投影到征求意见 WorkItem",
+        "对未排序责任列表去除单位名单后，再核对正文专业事项与已批准职责",
+        "正文需命中一个具体职责域，或在同一事项中命中两个相互独立的短职责域，才能进入角色资格判断"
+      ],
+      "prohibited_inferences": [
+        "不得把市级主送或征求名单整体映射成区级协办",
+        "不得把征求意见稿附件中的未来执行任务直接创建为本次区级当前执行 WorkItem",
+        "不得仅因出现在意见稿责任单位列表中就直接确定主办或协办",
+        "不得用单位在未排序责任列表中的出现次数代替当前责任证据",
+        "不得用‘财政’‘金融’‘工业’等单个宽泛短词直接确定协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "仅供阅知的意见稿",
+        "未要求区级反馈",
+        "‘责任单位：A、B、C按职责分工落实’只是未来方案的无排序责任列表，不能直接确定本次征求意见协办",
+        "正式印发并明确要求立即执行的任务分工不适用本卡的意见稿投影边界"
+      ],
+      "review_conditions": [
+        "区级反馈主体或征求范围不明确"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "征求意见",
+          "研提意见",
+          "反馈意见",
+          "统一反馈",
+          "会签"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/06-业务路由规则.json#consultation",
+        "runtime/data/knowledge/07-系统路由约束.json#actor.recipient_list_candidate_only"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-COLLECT-REPORT-001",
+      "name": "材料收集汇总报送流程",
+      "pipeline_stage": {
+        "stage": 5,
+        "stage_name": "通用流程",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "多单位提供材料、一个单位汇总报送时如何分责",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "contains_semantics",
+          "value": [
+            "收集",
+            "汇总",
+            "报送",
+            "填报"
+          ]
+        },
+        {
+          "fact_id": "FACT-DELIVERABLE",
+          "operator": "non_empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "汇总并最终报送者检查主办资格",
+        "被明确要求提供独立材料者检查协办资格"
+      ],
+      "next_retrieval_or_judgment": [
+        "拆分内部材料反馈和对外报送 WorkItem"
+      ],
+      "prohibited_inferences": [
+        "不得把所有可能掌握数据的单位列为协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "只需主办单位自行填报",
+        "材料已在附件中完备"
+      ],
+      "review_conditions": [
+        "材料提供单位或最终汇总主体不明确"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "收集",
+          "汇总",
+          "填报",
+          "报送",
+          "反馈表",
+          "材料清单"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/06-业务路由规则.json#collect_report"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-INSPECT-RECTIFY-001",
+      "name": "检查整改闭环流程",
+      "pipeline_stage": {
+        "stage": 5,
+        "stage_name": "通用流程",
+        "position": 3
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "核查、整改、复核和报送整改结果如何拆分责任",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-REQUESTED-CHANGE",
+          "operator": "contains",
+          "value": "整改"
+        },
+        {
+          "fact_id": "FACT-ACTION",
+          "operator": "contains_semantics",
+          "value": [
+            "核查",
+            "整改",
+            "复核",
+            "反馈"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "承担问题整改者检查实施责任",
+        "承担复核或汇总闭环者检查相应主办或协办资格"
+      ],
+      "next_retrieval_or_judgment": [
+        "按整改对象、属地、复核和报送节点拆分"
+      ],
+      "prohibited_inferences": [
+        "问题涉及某领域不等于该领域所有单位都协办"
+      ],
+      "counterexamples_or_boundaries": [
+        "仅通报已完成整改",
+        "没有当前整改动作"
+      ],
+      "review_conditions": [
+        "整改对象、责任主体或闭环交付物缺失"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "督查",
+          "检查",
+          "核查",
+          "整改",
+          "复核",
+          "闭环"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/06-业务路由规则.json#inspect_rectify"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-PROJECT-PROCEDURE-001",
+      "name": "建设改造事项的项目程序判断",
+      "pipeline_stage": {
+        "stage": 6,
+        "stage_name": "专项场景",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "建设、改造或升级事项是否需要继续判断项目立项和投资程序",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-OBJECT-CLASS",
+          "operator": "intersects",
+          "value": [
+            "公共设施",
+            "建筑物",
+            "城市空间",
+            "基础设施"
+          ]
+        },
+        {
+          "fact_id": "FACT-REQUESTED-CHANGE",
+          "operator": "intersects",
+          "value": [
+            "新增",
+            "扩容",
+            "重建",
+            "系统改造",
+            "功能提升"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "可能属于项目化工程建设，需要继续检查项目程序和投资属性"
+      ],
+      "next_retrieval_or_judgment": [
+        "检查 FACT-PROCEDURE-SIGNAL",
+        "检查 FACT-FUNDING-INVESTMENT",
+        "召回行业实施职责和项目程序职责"
+      ],
+      "prohibited_inferences": [
+        "不得直接推导已经需要立项",
+        "不得直接推导任何具体程序单位参与"
+      ],
+      "counterexamples_or_boundaries": [
+        "日常保洁、巡查和一般管护",
+        "仅维修、养护、修缮或翻新且无项目程序证据",
+        "社会投资或其他投资属性未明确"
+      ],
+      "review_conditions": [
+        "无法判断是否项目化建设",
+        "没有项目、资金、立项、申报、投资计划或报批证据"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "建设",
+          "改造",
+          "升级",
+          "新建",
+          "扩建",
+          "扩容",
+          "重建",
+          "功能提升"
+        ],
+        "semantic_queries": [
+          "设施功能或规模发生实质变化",
+          "工程项目程序"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#3-10",
+        "runtime/data/knowledge/06-业务路由规则.json#government_investment_and_finance"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-PROJECT-PROCEDURE-ROLE-001",
+      "name": "项目程序职责参与资格",
+      "pipeline_stage": {
+        "stage": 6,
+        "stage_name": "专项场景",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "当前项目程序是否具备绑定程序职责协办资格的充分事实",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-FUNDING-INVESTMENT",
+          "operator": "contains",
+          "value": "政府投资"
+        },
+        {
+          "fact_id": "FACT-PROCEDURE-SIGNAL",
+          "operator": "intersects",
+          "value": [
+            "立项",
+            "审批",
+            "核准",
+            "备案",
+            "年度投资计划"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "可召回对当前项目程序有效的 approved 职责证据，并检查 PERFORMS_REQUIRED_REVIEW 协办资格"
+      ],
+      "next_retrieval_or_judgment": [
+        "按政府投资属性和程序动作召回 approved 职责证据",
+        "核验当前项目属于区级政府投资项目",
+        "核验候选主体已由原文明示或合法候选关系进入当前候选池"
+      ],
+      "prohibited_inferences": [
+        "仅有建设、改造或升级词不得绑定任何程序单位",
+        "一般项目清单、国企自行投资、历史政策引用不得绑定程序职责"
+      ],
+      "counterexamples_or_boundaries": [
+        "日常养护且无项目程序任务",
+        "只有工程实施目标没有政府投资和程序动作",
+        "纯社会投资项目"
+      ],
+      "review_conditions": [
+        "政府投资属性不明",
+        "项目程序动作不明",
+        "项目是否属于区级事权不明"
+      ],
+      "applicable_responsibility_relations": [
+        "PERFORMS_REQUIRED_REVIEW"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "政府投资",
+          "立项",
+          "审批",
+          "核准",
+          "备案",
+          "年度投资计划",
+          "项目申报"
+        ],
+        "semantic_queries": [
+          "政府投资项目程序性职责"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2",
+        "runtime/data/knowledge/06-业务路由规则.json#government_investment_and_finance"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-REGULATED-USE-CHANGE-REVIEW-001",
+      "name": "受监管空间用途变更审查",
+      "pipeline_stage": {
+        "stage": 6,
+        "stage_name": "专项场景",
+        "position": 3
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "受监管空间、设施或地块发生用途变更或临时改建时，是否需要继续检查法定审查协办",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-BUSINESS-OBJECT",
+          "operator": "non_empty"
+        },
+        {
+          "fact_id": "FACT-REQUESTED-CHANGE",
+          "operator": "intersects",
+          "value": [
+            "系统改造",
+            "功能提升",
+            "用途转换",
+            "临时改建"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "可能存在用途变更、规划建设、消防或其他法定程序审查，需要召回当前对象适用的 approved 审核职责"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回与当前对象、用途变化和程序动作同时匹配的 approved 审核职责",
+        "核验程序是否属于当前 WorkItem 的必要步骤"
+      ],
+      "prohibited_inferences": [
+        "仅有改建、改造或用途变化表述不得直接绑定具体单位",
+        "不得把程序审核协办升级为事项实施主办"
+      ],
+      "counterexamples_or_boundaries": [
+        "既有设施日常运营",
+        "一般维修养护",
+        "只出现空间背景而没有当前用途变化",
+        "用途变化明确但没有当前程序任务"
+      ],
+      "review_conditions": [
+        "对象是否受程序监管不明确",
+        "用途变化或必要审查程序不明确"
+      ],
+      "applicable_responsibility_relations": [
+        "PERFORMS_REQUIRED_REVIEW"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "用途变更",
+          "用途转换",
+          "临时使用",
+          "临时改建",
+          "改建",
+          "报批",
+          "审查"
+        ],
+        "semantic_queries": [
+          "受监管空间用途变化的法定程序审查"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.2",
+        "runtime/data/knowledge/06-业务路由规则.json#planning_and_construction"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-MAINTENANCE-EXCLUSION-001",
+      "name": "日常维修养护排除项目程序",
+      "pipeline_stage": {
+        "stage": 6,
+        "stage_name": "专项场景",
+        "position": 4
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "维修、养护、修缮或翻新是否足以触发项目程序部门",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-REQUESTED-CHANGE",
+          "operator": "intersects",
+          "value": [
+            "维修",
+            "养护",
+            "修缮",
+            "翻新",
+            "维持现状"
+          ]
+        },
+        {
+          "fact_id": "FACT-PROCEDURE-SIGNAL",
+          "operator": "empty"
+        }
+      ],
+      "inferable_conclusions": [
+        "仅凭日常维修养护事实不能推出项目程序参与"
+      ],
+      "next_retrieval_or_judgment": [
+        "召回行业管养职责",
+        "如另有资金或报批证据再重新判断项目程序"
+      ],
+      "prohibited_inferences": [
+        "不得因对象是公共设施就自动绑定任何项目程序单位"
+      ],
+      "counterexamples_or_boundaries": [
+        "大修、重建或系统改造可能超出日常养护，需要结合程序证据判断"
+      ],
+      "review_conditions": [
+        "维修规模和是否项目化无法判断"
+      ],
+      "retrieval_profile": {
+        "surface_cues": [
+          "维修",
+          "养护",
+          "修缮",
+          "翻新",
+          "保洁",
+          "巡查",
+          "日常维护"
+        ]
+      },
+      "source": [
+        "runtime/data/knowledge/06-业务路由规则.json#government_investment_and_finance",
+        "runtime/data/ontology/01-拟办事项.json#8.3"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-WEAK-SIGNAL-001",
+      "name": "弱信号不得定责",
+      "pipeline_stage": {
+        "stage": 7,
+        "stage_name": "全局治理兜底",
+        "position": 1
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "主题、提及、收件、对口或机制成员身份能否直接支持角色",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-ACTOR-RELATION",
+          "operator": "intersects",
+          "value": [
+            "recipient_only",
+            "mentioned_only"
+          ]
+        }
+      ],
+      "inferable_conclusions": [
+        "只能召回候选，不能形成主办或协办结论"
+      ],
+      "next_retrieval_or_judgment": [
+        "继续寻找当前独立动作、交付物和 approved 职责证据"
+      ],
+      "prohibited_inferences": [
+        "TOPIC_RELEVANCE",
+        "MENTIONED_IN_DOCUMENT",
+        "IS_SENDER_OR_RECIPIENT",
+        "COUNTERPART_MAPPING",
+        "MECHANISM_MEMBERSHIP",
+        "能力用途为一般能力的候选均不得单独定责"
+      ],
+      "counterexamples_or_boundaries": [
+        "同一原文另有明确牵头、会同、提供或审核动作时，可基于该独立证据继续判断"
+      ],
+      "review_conditions": [
+        "协办候选只有弱信号而没有独立义务"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": [
+          "主送",
+          "抄送",
+          "成员单位",
+          "相关部门",
+          "对口",
+          "涉及"
+        ]
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#8.3",
+        "runtime/data/knowledge/07-系统路由约束.json#actor.recipient_list_candidate_only"
+      ],
+      "version": "runtime/1.0"
+    },
+    {
+      "knowledge_card_id": "CARD-MISSING-EVIDENCE-REVIEW-001",
+      "name": "证据不足转人工复核",
+      "pipeline_stage": {
+        "stage": 7,
+        "stage_name": "全局治理兜底",
+        "position": 2
+      },
+      "unit_binding_policy": "responsibility_evidence_only",
+      "decision_target": "何时必须停止自动推导并进入 review",
+      "input_fact_conditions": [
+        {
+          "fact_id": "FACT-SOURCE-EVIDENCE",
+          "operator": "missing_or_unbound"
+        }
+      ],
+      "inferable_conclusions": [
+        "当前角色结论不得确认，应进入 review"
+      ],
+      "next_retrieval_or_judgment": [
+        "补读附件或责任表",
+        "补齐职责来源",
+        "处理职责冲突或单位归一问题"
+      ],
+      "prohibited_inferences": [
+        "不得用模型常识、主题相似或空数组伪装成功"
+      ],
+      "counterexamples_or_boundaries": [
+        "已存在逐字原文证据、approved 职责来源和唯一角色关系时无需因低检索分数单独 review"
+      ],
+      "review_conditions": [
+        "核心动作缺失",
+        "职责知识过期",
+        "多个 approved 职责冲突",
+        "责任关系不明",
+        "主办不唯一",
+        "协办只有弱信号"
+      ],
+      "retrieval_profile": {
+        "always_recall": true,
+        "surface_cues": []
+      },
+      "source": [
+        "runtime/data/ontology/01-拟办事项.json#10"
+      ],
+      "version": "runtime/1.0"
+    }
+  ],
+  "source_revision": "2026-08-04.1",
+  "projection": "runtime/1.0"
+}

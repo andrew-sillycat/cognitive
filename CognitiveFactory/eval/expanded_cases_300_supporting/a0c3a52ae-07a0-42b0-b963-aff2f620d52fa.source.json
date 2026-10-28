@@ -1,0 +1,273 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0c3a52ae-07a0-42b0-b963-aff2f620d52fa",
+  "source_fingerprint": "d280e2984e9b6b7db462c83ac4d75fc011be95a88b21dbc4a1f31e4d52c04ec1",
+  "package_fingerprint": "173686607a8a60aa9ae566d9767c31eb77f91a5911dc6340a2ff92f157aa15c2",
+  "document": {
+    "title": "深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函",
+    "sender": "深圳市生态环境局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "790a97ab97cc08df485988b225df2786bb128e25899360dc1c62b6bc9189cd06",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1058,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0ab51124a989ae999c39f5fbac2df14e85d5cd4480e7c605c0830e3224ffa878",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件1：2026年深圳市及各区、大鹏新区、深汕特别合作区减排量目标分解表.xlsx.md",
+      "name": "附件1：2026年深圳市及各区、大鹏新区、深汕特别合作区减排量目标分解表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 876,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "36d8c6d21501bf6a9de03b237b3ff0242c58a6f48fad64829822f914ea2994cc",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件2：2026年深圳市VOCs重点企业深度治理清单.xlsx.md",
+      "name": "附件2：2026年深圳市VOCs重点企业深度治理清单.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 23042,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "21db061d35f1a57973c580e792a65ea890f7bae73499a85138eaaf70067d2c9d",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件3：2026年深圳市及各区、大鹏新区、深汕特别合作区已有水质净化厂主要污染物削减总量目标.xlsx.md",
+      "name": "附件3：2026年深圳市及各区、大鹏新区、深汕特别合作区已有水质净化厂主要污染物削减总量目标.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 1401,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "6db13f780c23c1ebaf4607e711b723a951c431dd29b9cbdf27a8483c08084072",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件4：2026年深圳市主要污染物重点工作分工表.xlsx.md",
+      "name": "附件4：2026年深圳市主要污染物重点工作分工表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 14344,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3b9eb2309e9663156738a3a065971ffe85a829bbaf5c7fb7d9f8a1826a1780a0",
+      "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件：深圳市2026年主要污染物总量减排实施方案（征求意见稿）.docx.md",
+      "name": "附件：深圳市2026年主要污染物总量减排实施方案（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 6973,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函.docx.md\n\n深圳市生态环境局关于征求《深圳市2026年\n\n主要污染物减排工作方案（征求\n\n意见稿）》意见的函\n\n各有关单位：\n\n为做好深圳市2026年主要污染物减排工作，充分支撑“十五五”主要污染物减排，结合深圳市生态环境质量改善要求及社会经济发展现状，依据《生态环境部办公厅关于印发〈“十五五”污染减排工作方案编制技术指南〉的通知》（环办综合函〔2025〕184号）和《深圳市生态环境局关于印发深圳市2026年度主要污染物总量减排计划的通知》（深环〔2026〕90号）等文件要求，我局编制了《深圳市2026年主要污染物减排工作方案（征求意见稿）》。现征求各单位意见，请于6月5日下班前将意见反馈我局并按要求填报附件4，无意见也请反馈。\n\n此函。\n\n附件：深圳市2026年主要污染物减排工作方案（征求意见\n\n稿）\n\n深圳市生态环境局\n\n2026年5月28日\n\n（联系人：戴晓燕，电话：23911803、13537628134）",
+    "primary_text_sha256": "4138ed64c5114ef9698899f313e0f0bbd0587aef2c84e7fb88d15c5c53b70f62",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 6,
+      "input_file_count": 1,
+      "omitted_attachment_count": 5
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6db13f780c23c1ebaf4607e711b723a951c431dd29b9cbdf27a8483c08084072",
+        "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件4：2026年深圳市主要污染物重点工作分工表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:160-229",
+            "source_quote": "| 序号 | 重点工作类型 | 工作内容 |  | 完成期限 | 责任单位 | 责任领导 | 责任部门 | 责任人（联系方式） |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3065-3137",
+            "source_quote": "| 7 | （七）强化机动车减排管理 | 各单位按季度统计并报送机动车减排数据及机动车注销淘汰情况，完成年度机动车注销淘汰减排量核算及系统填报。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3211-3284",
+            "source_quote": "| 8 | （八）加强电厂监管 | 各单位加强电厂污染防治设施运行维护管理，确保在运发电机组氮氧化物年均排放浓度稳定达标，按季度报送电厂排放数据。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6724-6801",
+            "source_quote": "| 14 | （十四）按时报送减排相关材料 | 各单位按时报送年度主要污染物总量减排计划、年度主要污染物总量减排工作方案和年度主要污染物总量减排自查报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3b9eb2309e9663156738a3a065971ffe85a829bbaf5c7fb7d9f8a1826a1780a0",
+        "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件：深圳市2026年主要污染物总量减排实施方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:949-1000",
+            "source_quote": "各单位按季度统计并报送机动车减排数据及机动车注销淘汰情况，完成年度机动车注销淘汰减排量核算及系统填报。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1013-1068",
+            "source_quote": "各单位加强电厂污染防治设施运行维护管理，确保在运发电机组氮氧化物年均排放浓度稳定达标，按季度报送电厂排放数据。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1984-1999",
+            "source_quote": "（十四）按时报送减排相关材料",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2000-2053",
+            "source_quote": "各单位按时报送年度主要污染物总量减排计划、年度主要污染物总量减排工作方案和年度主要污染物总量减排自查报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2258-2304",
+            "source_quote": "各单位应于每季度初通过粤政易报送上一季度重点工程项目，整理减排台账资料，核算重点工程减排量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 9,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6db13f780c23c1ebaf4607e711b723a951c431dd29b9cbdf27a8483c08084072",
+        "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件4：2026年深圳市主要污染物重点工作分工表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:160-229",
+            "source_quote": "| 序号 | 重点工作类型 | 工作内容 |  | 完成期限 | 责任单位 | 责任领导 | 责任部门 | 责任人（联系方式） |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3065-3137",
+            "source_quote": "| 7 | （七）强化机动车减排管理 | 各单位按季度统计并报送机动车减排数据及机动车注销淘汰情况，完成年度机动车注销淘汰减排量核算及系统填报。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3211-3284",
+            "source_quote": "| 8 | （八）加强电厂监管 | 各单位加强电厂污染防治设施运行维护管理，确保在运发电机组氮氧化物年均排放浓度稳定达标，按季度报送电厂排放数据。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6724-6801",
+            "source_quote": "| 14 | （十四）按时报送减排相关材料 | 各单位按时报送年度主要污染物总量减排计划、年度主要污染物总量减排工作方案和年度主要污染物总量减排自查报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3b9eb2309e9663156738a3a065971ffe85a829bbaf5c7fb7d9f8a1826a1780a0",
+        "path": "验证数据集-300-md/a0c3a52ae-07a0-42b0-b963-aff2f620d52fa_深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》/附件：深圳市2026年主要污染物总量减排实施方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:949-1000",
+            "source_quote": "各单位按季度统计并报送机动车减排数据及机动车注销淘汰情况，完成年度机动车注销淘汰减排量核算及系统填报。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1013-1068",
+            "source_quote": "各单位加强电厂污染防治设施运行维护管理，确保在运发电机组氮氧化物年均排放浓度稳定达标，按季度报送电厂排放数据。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1984-1999",
+            "source_quote": "（十四）按时报送减排相关材料",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2000-2053",
+            "source_quote": "各单位按时报送年度主要污染物总量减排计划、年度主要污染物总量减排工作方案和年度主要污染物总量减排自查报告。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2258-2304",
+            "source_quote": "各单位应于每季度初通过粤政易报送上一季度重点工程项目，整理减排台账资料，核算重点工程减排量。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "深圳市生态环境局关于征求《深圳市2026年主要污染物减排工作方案（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件1：2026年深圳市及各区、大鹏新区、深汕特别合作区减排量目标分解表.xlsx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2：2026年深圳市VOCs重点企业深度治理清单.xlsx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件3：2026年深圳市及各区、大鹏新区、深汕特别合作区已有水质净化厂主要污染物削减总量目标.xlsx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

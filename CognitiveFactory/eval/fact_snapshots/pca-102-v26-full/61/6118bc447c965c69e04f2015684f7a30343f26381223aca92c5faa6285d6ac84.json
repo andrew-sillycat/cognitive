@@ -1,0 +1,536 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "47b9898c38ddbd95cf1a3982f3d829e85aaec6958ad1da897320466459cdb3a3",
+    "extraction_context_fingerprint": "f0d2d2e80b513a6f60031e95a09b3bb03d4044ac4f776107cdaf48e38cc3c3e4",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "6118bc447c965c69e04f2015684f7a30343f26381223aca92c5faa6285d6ac84"
+  },
+  "packet_digest": "2633494a1eac12273f4e30d05e03d4ac0899234342b509447f1c2b2aedae0a99",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a32348cf2-1e0e-4fe9-965c-c156db731ef3a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "反馈修改意见及理由",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《方案》",
+            "type": "document",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "修改意见及理由",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "反馈分管负责同志和联络员名单",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "分管负责同志和联络员名单",
+            "type": "material",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "分管负责同志和联络员名单",
+            "artifact_type": "名单"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市卫生健康委员会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市市场监督管理局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市消防救援局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-350",
+        "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈修改意见及理由",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "《方案》",
+          "type": "document",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "修改意见及理由",
+          "artifact_type": "意见"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "反馈分管负责同志和联络员名单",
+          "concept_id": "intent:L1-04"
+        },
+        "object": {
+          "text": "分管负责同志和联络员名单",
+          "type": "material",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "分管负责同志和联络员名单",
+          "artifact_type": "名单"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-350",
+            "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市卫生健康委员会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市市场监督管理局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市消防救援局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-350",
+                "quote": "—1—市文化广电旅游体育局关于征求《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》意见的函各有关单位：为落实市领导关于住宿业提质升级工作指示要求，通过集中整治提升我市住宿业卫生管理、安全风险防控、经营规范、内部管理与综合服务水平，我局会同有关单位起草了《臻致服务美宿深圳｜深圳市住宿业提质升级专项行动方案（征求意见稿）》（以下简称《方案》），现征求各相关单位意见，以便进一步完善方案后，由我局和市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局联合印发实施。请各相关单位认真研究《方案》内容，于7月10日（星期五）前反馈修改意见及理由，逾期视为无意见；请市卫生健康委员会、市市场监督管理局、市公安局、市消防救援局同时反馈分管负责同志和联络员名单。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "修改意见及理由|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "分管负责同志和联络员名单|名单",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 2,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 2,
+        "work_item_count": 2,
+        "responsibility_matter_count": 2,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "consultation_review",
+    "document_processing_mode": "consultation_review",
+    "document_scene_hints": {
+      "document_scene": "consultation_review",
+      "processing_mode": "consultation_review",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、职责分工、未来实施任务和背景材料只作为审阅依据，不生成本次办理WorkItem。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:consultation_review"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

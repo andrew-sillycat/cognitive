@@ -1,0 +1,780 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "67ce13d06ef4c348a103c3630ca80c4a8841a0d2c1f9b71cc5360a57e7ec7c01",
+    "extraction_context_fingerprint": "d845daae38b2e386000623036dfb3463aafddf2cd77ed1acc2d7d07c784c4f29",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "b43fb9b616c8aabaaac51667b147aa2b6a246ae8b7d752a82093094734dba29a"
+  },
+  "packet_digest": "b865caa4ecc2ac1a4c6c772f006e0e86e98a31ced81344e7b855d1f2b7c97d13",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a8b349120-01e8-485f-bc22-ce6e49c9a454a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "规划建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "一批电动自行车停车场",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "建设一批电动自行车停车场",
+            "target": "电动自行车停车场",
+            "change_type": "新增",
+            "change_dimensions": [
+              "规模"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "增加路外电动自行车停放设施供给，满足市民日常停放需求",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对热点区域（地铁站、住宅区、商圈、学校、医院、城中村等）"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "配套完善充换电设施建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "充换电设施",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "配套完善充换电设施建设",
+            "target": "充换电设施",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "增加路外电动自行车停放设施供给，满足市民日常停放需求",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          },
+          {
+            "text": "相关单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [
+            "会同相关单位"
+          ],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3",
+          "AC-4",
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "摸排、筛选",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "更新",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "拟建路外电动自行车停车场地块",
+            "type": "城市空间",
+            "concept_id": null
+          },
+          {
+            "text": "建设进展情况说明（参考附件格式）、具体联系人",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "地块谋划、建设推进等相关情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "建设进展情况说明",
+            "artifact_type": "报告"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "谋划",
+          "正式报送",
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:377-517",
+                "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "每月定期向我局更新"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:377-517",
+            "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:84-152",
+        "quote": "按照市交通秩序治理及道路品质提升工作推进会有关部署，为进一步增加路外电动自行车停放设施供给，满足市民日常停放需求，现就具体要求通知如下：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:607-621",
+        "quote": "抄送：深汕特别合作区管委会。",
+        "source_ref": "seg-013"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "规划建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "一批电动自行车停车场",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "建设一批电动自行车停车场",
+          "target": "电动自行车停车场",
+          "change_type": "新增",
+          "change_dimensions": [
+            "规模"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "增加路外电动自行车停放设施供给，满足市民日常停放需求",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对热点区域（地铁站、住宅区、商圈、学校、医院、城中村等）"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "配套完善充换电设施建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "充换电设施",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "配套完善充换电设施建设",
+          "target": "充换电设施",
+          "change_type": "新增",
+          "change_dimensions": [
+            "功能"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "增加路外电动自行车停放设施供给，满足市民日常停放需求",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [
+            "会同相关单位"
+          ],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:377-517",
+            "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "摸排、筛选",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "拟建路外电动自行车停车场地块",
+          "type": "城市空间",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:377-517",
+            "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "建设进展情况说明（参考附件格式）、具体联系人",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "建设进展情况说明",
+          "artifact_type": "报告"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:377-517",
+            "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "更新",
+          "concept_id": "action:E09"
+        },
+        "object": {
+          "text": "地块谋划、建设推进等相关情况",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "每月定期向我局更新"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:154-375",
+            "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          },
+          {
+            "text": "相关单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:154-375",
+                "quote": "一、请各区结合电动自行车“入园入企入小区”停放工作，采取国有建设用地短期租赁等方式，针对电动自行车停放的热点区域（地铁站、住宅区、商圈、学校、医院、城中村等），规划建设一批电动自行车停车场，并会同相关单位配套完善充换电设施建设。其中，2026年8月底前，采用国有建设用地短期租赁等方式建设不少于26处，其中宝安区、龙岗区、龙华区完成建设不少于5处，光明区、坪山区完成建设不少于3处，福田区、罗湖区、南山区、盐田区、大鹏新区完成建设不少于1处。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:377-517",
+            "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:377-517",
+                "quote": "二、请各区抓紧摸排、筛选拟建路外电动自行车停车场地块，于5月29日（星期五）10:00时前将建设进展情况说明（参考附件格式）、具体联系人报送我局，并于后续每月定期向我局更新地块谋划、建设推进等相关情况。市交通秩序治理及道路品质提升工作机制办公室将不定期对各区工作推进情况进行调度。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "增加路外电动自行车停放设施供给，满足市民日常停放需求"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "增加路外电动自行车停放设施供给，满足市民日常停放需求"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3",
+          "AC-4",
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "建设进展情况说明|报告",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 5,
+        "actor_scope_count": 3,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 3,
+        "work_item_count": 3,
+        "responsibility_matter_count": 3,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

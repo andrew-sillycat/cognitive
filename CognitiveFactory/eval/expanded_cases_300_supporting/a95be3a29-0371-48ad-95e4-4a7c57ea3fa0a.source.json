@@ -1,0 +1,165 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a",
+  "source_fingerprint": "ee253fec7925e00098a21e111c3869681693553ce403bfa5d6db9ccb39b037e0",
+  "package_fingerprint": "ae0ec2e5e362f4ff463526d3a115ed316da64fcd9bfd975fcdfbd6c19030b476",
+  "document": {
+    "title": "（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函",
+    "sender": "（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "98005dcf551d8b7b73fad8695c9eac5086f28c30fcf7483840617bc10027913c",
+      "path": "验证数据集-300-md/a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a_（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可/深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）起草说明（20260506）.docx.md",
+      "name": "深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）起草说明（20260506）.docx.md",
+      "format": "docx",
+      "size_bytes": 6897,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "fe52c0af36273c365c17fdc33036548d0108d00c07c19917b453fed417b086c3",
+      "path": "验证数据集-300-md/a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a_（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可/深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）（20260506）.docx.md",
+      "name": "深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）（20260506）.docx.md",
+      "format": "docx",
+      "size_bytes": 80274,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8f0c2efa44e3a93dfd8569875cf7c6728b838998482f8e11709ad647e0345bb9",
+      "path": "验证数据集-300-md/a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a_（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可/（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函.docx.md",
+      "name": "（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 842,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案\n\n（2026-2030年）（征求意见稿）》\n\n意见的函\n\n各有关单位：\n\n根据中国21世纪议程管理中心有关要求，为进一步推进深圳市国家可持续发展议程创新示范区建设，我局组织编制了《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）》。现征求各单位意见，请于2026年5月15日（星期五）前将相关意见书面反馈我局，逾期视为无意见。\n\n专此致函。\n\n附件：深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）\n\n深圳市科技创新局\n\n2026年5月6日\n\n|  |\n| --- |\n|  |\n\n（联系人：郭森，电话：88101334）",
+    "primary_text_sha256": "dd01403a50c79c2e0e6952542e1109ed66d379584e42af9209ab4a392e9415f9",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fe52c0af36273c365c17fdc33036548d0108d00c07c19917b453fed417b086c3",
+        "path": "验证数据集-300-md/a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a_（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可/深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）（20260506）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5568-5612",
+            "source_quote": "设立企业创新发展联合基金，引导企业建立研发准备金制度，支持企业牵头参与国家重大科技项目。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5674-5712",
+            "source_quote": "支持企业牵头重大科技攻关，构建产学研深度融合体系，推动重点产业关键技术突破。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15171-15199",
+            "source_quote": "构建儿童服务门户与智慧养老新范式，实现社会救助便捷办理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27706-27737",
+            "source_quote": "完善监督问责机制，对规划实施不力、进展缓慢的单位进行督促整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 4,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fe52c0af36273c365c17fdc33036548d0108d00c07c19917b453fed417b086c3",
+        "path": "验证数据集-300-md/a95be3a29-0371-48ad-95e4-4a7c57ea3fa0a_（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可/深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）（20260506）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:5568-5612",
+            "source_quote": "设立企业创新发展联合基金，引导企业建立研发准备金制度，支持企业牵头参与国家重大科技项目。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5674-5712",
+            "source_quote": "支持企业牵头重大科技攻关，构建产学研深度融合体系，推动重点产业关键技术突破。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15171-15199",
+            "source_quote": "构建儿童服务门户与智慧养老新范式，实现社会救助便捷办理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:27706-27737",
+            "source_quote": "完善监督问责机制，对规划实施不力、进展缓慢的单位进行督促整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）起草说明（20260506）.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "（请市规划和自然资源局收并转市海洋发展局）深圳市科技创新局关于征求《深圳市国家可持续发展议程创新示范区建设方案（2026-2030年）（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

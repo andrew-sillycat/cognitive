@@ -1,0 +1,134 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "6cf7ffd7505fd05ae0a128bd6708973494dfd3c0575a3cf2d7987ffbe727017e",
+    "extraction_context_fingerprint": "35ef6904c73a633f5e3c1c57f6f6a972f62834a7c1488d4f6254966b17a1570a",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "7328e26a2cf2591c71477508ced723c0ce9626f3bd6ad974d25e26887d8b8859"
+  },
+  "packet_digest": "a861b6c179be3bc7172818a663ebd127792cb82951eea5ee7cb1c46cdb56fd46",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a55666725-a8f4-40e9-b999-0e2efeaebdc1a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请予以支持为盼。此函。附件：深圳市高端酒店项目建设及招引情况深圳市文化广电旅游体育局2026年7月6日（联系人：俞欣，何小芳，电话：17677608606、13682389213）",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "高端酒店项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "项目主体信息、品牌业态及工作进展等信息",
+            "type": "信息",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "高端酒店项目建设及招引",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "全面摸清我市高端酒店项目底数",
+        "deliverables": [
+          {
+            "text": "深圳市高端酒店项目建设及招引情况",
+            "artifact_type": "材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": "各单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-359",
+                "quote": "1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请予以支持为盼。此函。附件：深圳市高端酒店项目建设及招引情况深圳市文化广电旅游体育局2026年7月6日（联系人：俞欣，何小芳，电话：17677608606、13682389213）",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": "各区",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-359",
+                "quote": "1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请予以支持为盼。此函。附件：深圳市高端酒店项目建设及招引情况深圳市文化广电旅游体育局2026年7月6日（联系人：俞欣，何小芳，电话：17677608606、13682389213）",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "7月10日（星期五）中午12:00前",
+            "subject": "书面形式反馈我局",
+            "handoff": "市文化广电旅游体育局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-359",
+            "quote": "1关于商请提供深圳市酒店项目有关材料的函各有关单位：为落实省政府工作部署和市政府主要领导对我市高端酒店项目招引统筹工作的批示要求，全面摸清我市高端酒店项目底数，现商请各单位协助更新我市高端酒店项目建设及招引台账（见附件，前期台账请各单位联系我局获取）。请各单位全面梳理管辖范围内高端酒店项目，报送项目主体信息、品牌业态及工作进展等信息，并对原有台账内项目信息进行更新及查漏补缺。请各区转区发改、规划、住建和文化旅游部门，以上材料请于7月10日（星期五）中午12:00前以书面形式反馈我局(可先行通过粤政易反馈电子版)。请予以支持为盼。此函。附件：深圳市高端酒店项目建设及招引情况深圳市文化广电旅游体育局2026年7月6日（联系人：俞欣，何小芳，电话：17677608606、13682389213）",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      }
+    ],
+    "document_deadlines": [
+      "7月10日（星期五）中午12:00前"
+    ],
+    "missing_facts": []
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

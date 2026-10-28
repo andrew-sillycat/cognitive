@@ -155,8 +155,9 @@ type ListLogicsParams struct {
 }
 
 type ListActionsParams struct {
-	Keyword string
-	Status  string
+	ObjectType string
+	Keyword    string
+	Status     string
 }
 
 // --- Service methods ---
@@ -450,6 +451,9 @@ func (s *BusinessMapService) ListActions(ctx context.Context, params ListActions
 
 	items := make([]BusinessMapAction, 0, len(model.Actions))
 	for _, a := range model.Actions {
+		if params.ObjectType != "" && len(a.ChangeReferences(params.ObjectType)) == 0 {
+			continue
+		}
 		if params.Keyword != "" {
 			kw := strings.ToLower(params.Keyword)
 			if !strings.Contains(strings.ToLower(a.Name), kw) && !strings.Contains(strings.ToLower(a.Alias), kw) {

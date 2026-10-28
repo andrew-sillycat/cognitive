@@ -1,5 +1,7 @@
 # 业务资源跨层能力规格
 
+> 2026-10-17 取舍：保留资源契约、真实探测与按资源组织详情；产品入口以 V3 为准。旧 capability_refs 与 CapabilityDef 仅作兼容调查，不扩张为新元模型。 [当前基线](PRODUCT-UX-MAP-V3.md)。
+
 > 状态：active  
 > 适用工程：`cognitive-app`、`cognitive-backend`、`cognitive-ontology`、`cognitive-solutions`  
 > 关联生命周期：[business-resource-lifecycle-spec.md](business-resource-lifecycle-spec.md)

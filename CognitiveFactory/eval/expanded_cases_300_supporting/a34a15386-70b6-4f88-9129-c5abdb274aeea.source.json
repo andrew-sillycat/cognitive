@@ -1,0 +1,179 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a34a15386-70b6-4f88-9129-c5abdb274aeea",
+  "source_fingerprint": "93c4727e90ead76fec443aa77a683521850c7554d761ba870eb88b1ac5a3151b",
+  "package_fingerprint": "effde42c230d49d9c14b9d71d42d16e03061f6857c8f4d9add49c0f7f094c359",
+  "document": {
+    "title": "市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要",
+    "sender": "市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9bdec11bc0ee965bebd9fd04f9026711a9736caedcd3995695ee8ccf6e386797",
+      "path": "验证数据集-300-md/a34a15386-70b6-4f88-9129-c5abdb274aeea_市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要/市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.docx.md",
+      "name": "市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 5915,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b1efe8fe0cb3d9903b309bcf84ff67983cceea683ac4efab4277e9a5e5802e44",
+      "path": "验证数据集-300-md/a34a15386-70b6-4f88-9129-c5abdb274aeea_市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要/市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.ofd.md",
+      "name": "市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5803,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.docx.md\n\n市卫生健康委　　　　　　　　　　　　2026年5月14日\n\n|  |\n| --- |\n\n市爱卫办调研福田区防蚊灭蚊\n\n及爱国卫生工作会议纪要\n\n5月11日，市卫生健康委李创副主任带队到福田区调研防蚊灭蚊工作，现场查看香蜜公园和22号线香蜜湖段建筑工地，并在福田区政府召开调研座谈会。会上，福田区爱卫办汇报了近期防蚊灭蚊及爱国卫生工作，市疾控中心通报了福田区蚊媒防制主要风险点，市、区相关单位作了交流发言。纪要如下：\n\n会议强调，当前正值雨季，叠加气温回升、蚊媒密度明显上升，虫媒传染病防控形势严峻，市、区各相关部门要提高政治站位，深入排查蚊媒传染病上升风险隐患，筑牢疫情防控防线，为经济社会高质量发展营造良好环境。\n\n（一）建立防蚊灭蚊重点场所清单。由福田区爱卫办牵头，梳理辖区防蚊灭蚊重点场所清单，在5月17日前报市爱卫办。重点场所包括2025年发生过疫情的区域、重要活动场所和接待点周边500米以内区域，以及建筑和拆迁工地、花卉和农贸市场、公园绿地、城中村和老旧小区、垃圾收集点和废品堆积区、市政管井和下水道系统、交通场站、学校和托育机构等。\n\n（二）建立监测-处置-查验闭环管理机制。重点场所清单确定后，福田区爱卫办要将清单内的重点场所蚊媒监测、防制责任落实到行业主管部门、单位、街道、社区，并明确具体负责人和联系人。加强社区小区蚊媒防制，将社区小区蚊媒防制工作纳入基层治理网格，实现蚊媒防制网格化管理。对监测发现的蚊媒中高风险点，建立整改台账，明确责任单位、整治措施和完成时限，做到发现一处、清理一处，确保5天内将蚊媒密度降至安全水平以下，实现蚊媒中、高风险点位动态清零。市爱卫办要加强蚊媒监测情况通报，督促各区、各部门、各单位及时落实整改，对中高风险点整改落实情况开展“飞行检查”“回头看”，对工作不力、蚊媒密度连续超标的单位进行全市通报。\n\n（三）制定各类重点场所蚊媒防控指引。由市爱卫办牵头，分场景制定各类重点场所蚊媒防控指引，明确各类重点场所蚊媒防控隐患点，细化防控整治标准，确保指引实用、管用、好用。各有关部门、有关单位要强化环境卫生整洁工作，组织环卫工人、保洁人员等彻底清理垃圾死角，每月或者雨后要对灌木丛、绿化带遮盖区域进行清扫，去除枯枝败叶，彻底消除蚊虫孳生地。要抓住雨后转晴窗口期，组织辖区各单位、各社区小区开展“翻盆倒罐清积水”专项行动，从源头消除孳生环境。\n\n（四）制定消杀技术规范。由市疾控部门牵头，制定蚊媒消杀技术指引，明确药剂选用、消杀频次与作业时机、器械操作标准、个人安全防护及消杀效果评估等技术要点。优先推荐高效低毒、环境友好型卫生杀虫药剂；常态化开展蚊虫抗药性监测，科学指导精准合理用药，提升消杀实效与规范化水平。\n\n（五）组织开展技术培训。市、区爱卫部门组织重点场所负责人、环境卫生整洁人员、消杀工作人员等开展技术培训，指导落实各类重点场所蚊媒防控指引、蚊媒消杀技术指引，提高科学灭蚊水平。\n\n（六）提高蚊媒和疫情监测敏感度。请福田区充分发挥市-区-街道-社区四级疾控体系作用，动员街道公共卫生中心、社康中心（社区疾控中心）参与，加强蚊媒监测力量配置。要督促辖区医疗机构严格落实“逢疑必检”，对所有发热并伴有皮疹和（或）肌肉关节酸痛的病例，以及有境外旅居史的发热病例，开展“双热同检”。督促学校落实晨检、午检制度，督促建筑工地加强工友健康查验，安装防蚊纱窗和蚊帐。要将重大活动场馆工地“白名单”人员纳入每日健康监测。要加强抗原试剂、病毒核酸检测试剂、全自动核酸提取仪、荧光定量PCR仪器等储备，确保疫情早发现、早处置。市、区疾控中心要加强街道公卫中心、医疗机构、社康中心公共卫生技术培训，强化基层网底力量。\n\n（七）加强监督检查和行政处罚力度。由市爱卫办牵头，梳理防蚊灭蚊行政处罚、追责问责情形和依据，指导市、区有关部门加强监督检查，对工作不力、蚊媒密度连续超标的单位进行全市通报，对导致蚊媒疾病传播的部门和个人依法依规追究责任，对未落实防蚊灭蚊主体责任的单位，依法从严处罚。\n\n参会人员：市卫生健康委李创、王建中、朱毅朝，市教育局屈雅鑫，市住房建设局陈学颖，市水务局刘程飞，市文化广电旅游体育局李彦，市市场监管局李旭煌，市城管和综合执法局蒋翊，市疾控中心李晓恒，福田区卫生健康局史蕾，福田区教育局张文卓，福田区住房建设局欧阳朝晖，福田区水务局肖建刚，福田区文化广电旅游体育局李国华，市市场监管局福田局王宏谦，福田区城管和综合执法局刘克宁，福田区疾控中心李学云，福田区香蜜湖街道张驰屏，福田区华富街道蒋善清。\n\n| 分送：福田区政府，市教育局、市住房建设局、市水务局、市文化广电旅游体<br>育局、市市场监管局、市城管和综合执法局。 | 分送：福田区政府，市教育局、市住房建设局、市水务局、市文化广电旅游体<br>育局、市市场监管局、市城管和综合执法局。 |\n| --- | --- |\n| 深圳市卫生健康委员会秘书处 | 2026年5月14日印发 |",
+    "primary_text_sha256": "cf50ecf3f5cc326db9033123a07dd188e5499bf85c7d3b5af804aaa56d795d89",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b1efe8fe0cb3d9903b309bcf84ff67983cceea683ac4efab4277e9a5e5802e44",
+        "path": "验证数据集-300-md/a34a15386-70b6-4f88-9129-c5abdb274aeea_市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要/市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:311-322",
+            "source_quote": "由福田区爱卫办牵头，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:537-566",
+            "source_quote": "落实到行业主管部门、单位、街道、社区，并明确具体负责人和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:624-654",
+            "source_quote": "高风险点，建立整改台账，明确责任单位、整治措施和完成时限，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:712-741",
+            "source_quote": "监测情况通报，督促各区、各部门、各单位及时落实整改，对中",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:741-772",
+            "source_quote": "高风险点整改落实情况开展“飞行检查”“回头看”，对工作不力、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1042-1057",
+            "source_quote": "由市疾控部门牵头，制定蚊媒消",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1593-1603",
+            "source_quote": "由市爱卫办牵头，梳",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 7,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b1efe8fe0cb3d9903b309bcf84ff67983cceea683ac4efab4277e9a5e5802e44",
+        "path": "验证数据集-300-md/a34a15386-70b6-4f88-9129-c5abdb274aeea_市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要/市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:311-322",
+            "source_quote": "由福田区爱卫办牵头，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:537-566",
+            "source_quote": "落实到行业主管部门、单位、街道、社区，并明确具体负责人和",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:624-654",
+            "source_quote": "高风险点，建立整改台账，明确责任单位、整治措施和完成时限，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:712-741",
+            "source_quote": "监测情况通报，督促各区、各部门、各单位及时落实整改，对中",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:741-772",
+            "source_quote": "高风险点整改落实情况开展“飞行检查”“回头看”，对工作不力、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1042-1057",
+            "source_quote": "由市疾控部门牵头，制定蚊媒消",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1593-1603",
+            "source_quote": "由市爱卫办牵头，梳",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市爱卫办调研福田区防蚊灭蚊及爱国卫生工作会议纪要.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

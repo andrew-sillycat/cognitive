@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>对象定义 — Cognitive</title>
+<title>Object Types — Cognitive</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px}.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #FFFFFF}.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}.brand-text{font-size:13px;font-weight:700;color:#2E2E2E}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{background:#FFFFFF;color:#2E2E2E}.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:16px}h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:8px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6E6862}.map-stats span{white-space:nowrap}.map-stats .active{color:#B57A4E;font-weight:700}.map-stats .num{font-weight:700;color:#B57A4E}.subtitle{font-size:13px;color:#6E6862;line-height:1.7;max-width:760px}.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#2E2E2E;font-size:13px}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#6E6862;font-size:12px;cursor:pointer;text-decoration:none}.filter-action.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}.mini-stats{display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:#6E6862}.mini-stats a{color:#6E6862;text-decoration:none}.mini-stats a:hover{color:#B57A4E}.mini-stats .active{color:#B57A4E;font-weight:700}.mini-stats .num{font-weight:700;color:#B57A4E}.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.state-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:baseline;column-gap:10px;row-gap:2px;background:#FFFFFF;border:1px solid #E5DFD7;border-radius:12px;padding:9px 12px}.state-label{grid-column:1/-1;font-size:13px;color:#B57A4E;font-weight:800}.state-label small{margin-left:6px;color:#8A847C;font-size:10px;font-weight:700}.state-value{font-size:20px;font-family:Georgia,serif;color:#B57A4E;line-height:1}.state-copy{font-size:11px;color:#6E6862;line-height:1.35;margin-top:0}.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#8A847C;border-bottom:1px solid #E5DFD7;background:rgba(255,255,255,.03)}td{padding:12px;border-bottom:1px solid #FFFFFF;vertical-align:top}.t-name{font-weight:700;color:#B57A4E}.t-alias{color:#8A847C;font-size:11px;margin-left:6px}.desc{font-size:12px;color:#6E6862;margin-top:4px;line-height:1.5}.tag{display:inline-flex;align-items:center;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(181,122,78,.14);color:#B57A4E;font-weight:700;white-space:nowrap}.tag.exp{background:rgba(166,106,46,.14);color:#A66A2E}.tag.active{background:rgba(181,122,78,.14);color:#B57A4E}.tag.dep{background:rgba(138,132,124,.18);color:#8A847C}.tag.warn{background:rgba(166,106,46,.14);color:#A66A2E}.cap-list,.source-list{display:flex;gap:6px;flex-wrap:wrap}.source-list .tag{background:rgba(166,106,46,.14);color:#A66A2E}.note{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(181,122,78,.08);font-size:12px;color:#6E6862;line-height:1.7}.note b{color:#B57A4E}
+*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#f5f7fa;background-image:radial-gradient(circle at 14% 8%, rgba(37,99,235,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#263248;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#f5f7fa;border-right:1px solid #FFFFFF;color:#263248;padding-top:16px}.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #FFFFFF}.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(37,99,235,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#2563eb}.brand-text{font-size:13px;font-weight:700;color:#263248}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6f7f94;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{background:#FFFFFF;color:#263248}.g-item.active{background:#FFFFFF;color:#2563eb;border-left:2px solid #2563eb}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#94a3b8}.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:16px}h1{font-family:Georgia,serif;font-size:28px;color:#2563eb;margin-bottom:8px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6f7f94}.map-stats span{white-space:nowrap}.map-stats .active{color:#2563eb;font-weight:700}.map-stats .num{font-weight:700;color:#2563eb}.subtitle{font-size:13px;color:#6f7f94;line-height:1.7;max-width:760px}.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #e4e9f0;border-radius:8px;background:#FFFFFF;color:#263248;font-size:13px}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #e4e9f0;border-radius:8px;background:#FFFFFF;color:#6f7f94;font-size:12px;cursor:pointer;text-decoration:none}.filter-action.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}.mini-stats{display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:#6f7f94}.mini-stats a{color:#6f7f94;text-decoration:none}.mini-stats a:hover{color:#2563eb}.mini-stats .active{color:#2563eb;font-weight:700}.mini-stats .num{font-weight:700;color:#2563eb}.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.state-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:baseline;column-gap:10px;row-gap:2px;background:#FFFFFF;border:1px solid #e4e9f0;border-radius:12px;padding:9px 12px}.state-label{grid-column:1/-1;font-size:13px;color:#2563eb;font-weight:800}.state-label small{margin-left:6px;color:#94a3b8;font-size:10px;font-weight:700}.state-value{font-size:20px;font-family:Georgia,serif;color:#2563eb;line-height:1}.state-copy{font-size:11px;color:#6f7f94;line-height:1.35;margin-top:0}.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#94a3b8;border-bottom:1px solid #e4e9f0;background:rgba(255,255,255,.03)}td{padding:12px;border-bottom:1px solid #FFFFFF;vertical-align:top}.t-name{font-weight:700;color:#2563eb}.t-alias{color:#94a3b8;font-size:11px;margin-left:6px}.desc{font-size:12px;color:#6f7f94;margin-top:4px;line-height:1.5}.tag{display:inline-flex;align-items:center;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(37,99,235,.14);color:#2563eb;font-weight:700;white-space:nowrap}.tag.exp{background:rgba(166,106,46,.14);color:#A66A2E}.tag.active{background:rgba(37,99,235,.14);color:#2563eb}.tag.dep{background:rgba(138,132,124,.18);color:#94a3b8}.tag.warn{background:rgba(166,106,46,.14);color:#A66A2E}.cap-list,.source-list{display:flex;gap:6px;flex-wrap:wrap}.source-list .tag{background:rgba(166,106,46,.14);color:#A66A2E}.note{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(37,99,235,.08);font-size:12px;color:#6f7f94;line-height:1.7}.note b{color:#2563eb}
 
-.empty-state{padding:48px 24px;text-align:center}.empty-icon{font-size:30px;color:#8A847C;margin-bottom:10px}.empty-title{font-size:14px;font-weight:700;color:#6E6862;margin-bottom:6px}.empty-copy{font-size:12px;color:#8A847C;line-height:1.7;max-width:420px;margin:0 auto}.empty-copy a{color:#B57A4E;font-weight:700}
+.empty-state{padding:48px 24px;text-align:center}.empty-icon{font-size:30px;color:#94a3b8;margin-bottom:10px}.empty-title{font-size:14px;font-weight:700;color:#6f7f94;margin-bottom:6px}.empty-copy{font-size:12px;color:#94a3b8;line-height:1.7;max-width:420px;margin:0 auto}.empty-copy a{color:#2563eb;font-weight:700}
 
 .pagination{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;font-size:12px}
-.pag-total{color:#6E6862;margin-right:4px}
-.pag-size{padding:5px 8px;border:1px solid #E5DFD7;border-radius:7px;background:#FFFFFF;font-size:12px;color:#2E2E2E;cursor:pointer}
-.pag-btn{min-width:32px;height:30px;padding:0 6px;border:1px solid #E5DFD7;border-radius:7px;background:#FFFFFF;color:#2E2E2E;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s ease}
-.pag-btn:hover{border-color:#B57A4E;color:#B57A4E}
+.pag-total{color:#6f7f94;margin-right:4px}
+.pag-size{padding:5px 8px;border:1px solid #e4e9f0;border-radius:7px;background:#FFFFFF;font-size:12px;color:#263248;cursor:pointer}
+.pag-btn{min-width:32px;height:30px;padding:0 6px;border:1px solid #e4e9f0;border-radius:7px;background:#FFFFFF;color:#263248;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s ease}
+.pag-btn:hover{border-color:#2563eb;color:#2563eb}
 .pag-btn.active{background:#2563eb;color:#FFFFFF;border-color:#2563eb}
 .pag-btn:disabled{opacity:.35;cursor:not-allowed}
-.pag-ellipsis{color:#8A847C;padding:0 2px}
-.pag-jump{display:flex;align-items:center;gap:5px;margin-left:8px;color:#6E6862}
-.pag-jump input{width:48px;height:30px;padding:0 6px;border:1px solid #E5DFD7;border-radius:7px;text-align:center;font-size:12px;outline:none;background:#FFFFFF;color:#2E2E2E}
+.pag-ellipsis{color:#94a3b8;padding:0 2px}
+.pag-jump{display:flex;align-items:center;gap:5px;margin-left:8px;color:#6f7f94}
+.pag-jump input{width:48px;height:30px;padding:0 6px;border:1px solid #e4e9f0;border-radius:7px;text-align:center;font-size:12px;outline:none;background:#FFFFFF;color:#263248}
 
 /* Unified left navigation geometry */
 .g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
@@ -34,7 +34,7 @@
 
 
 /* Unified left navigation placement */
-.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#f5f7fa!important;border-right:1px solid #FFFFFF!important;color:#263248!important}
 .g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
 .main,#main,main,.shell{margin-left:180px!important}
 @media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
@@ -42,8 +42,8 @@
 
 
 /* Unified left navigation typography */
-.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
-.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#263248!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#263248!important}
 
 
 
@@ -60,32 +60,36 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 
 /* Larger group labels */
-.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#94a3b8!important}
 
 
 
-.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
-.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.g-people .gp-name{color:#2E2E2E;font-weight:700}
-.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6f7f94;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(37,99,235,.18);color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#263248;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#94a3b8;font-size:10px}
 
-.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
-.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#2563eb;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(37,99,235,.16)}
 .ws-exit .ws-exit-ico{font-size:13px}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
-.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-.object-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 14px}.object-catalog-head h1{margin:0;color:#2E2E2E;font:800 22px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.object-catalog-kicker{margin-bottom:5px;color:#8A847C;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.object-catalog-copy{max-width:760px;margin:6px 0 0;color:#6E6862;font-size:11px;line-height:1.55}.filter-action.explore{margin-left:auto;border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.filter-action.primary{margin-left:0}.object-table-wrap{overflow-x:auto;border-radius:14px}.object-table-wrap .index-table{min-width:1040px}.index-table thead th:last-child{min-width:144px}.index-table tbody tr{cursor:default}.index-table tbody tr[data-actions-ready="true"]{cursor:pointer}.index-table tbody tr[data-actions-ready="true"]:hover{background:#F7FBFC}.object-actions{min-width:144px;white-space:nowrap}.object-actions button{padding:5px 7px;border:1px solid #D7DEE2;border-radius:5px;background:#FFF;color:#58656D;font-size:9px;font-weight:800;cursor:pointer}.object-actions button+button{margin-left:4px}.object-actions .edit{border-color:#D8C4B2;background:#FFF9F3;color:#9B6238}.object-actions .browse{border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.object-actions button:hover{border-color:#9EABB3}.object-actions button:disabled{opacity:.45;cursor:not-allowed}
-.kos-catalog-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.kos-catalog-context-pending .kos-catalog-context-gate{display:grid}.kos-catalog-context-pending>.g-sidebar,.kos-catalog-context-pending>.main{display:none!important}.kos-catalog-context-card{width:min(620px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.kos-catalog-context-card small{display:block;color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.kos-catalog-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.kos-catalog-context-card p{color:#746D66;font-size:12px;line-height:1.7}.kos-catalog-contract{display:grid;grid-template-columns:118px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.kos-catalog-contract span,.kos-catalog-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.kos-catalog-contract span:nth-child(1),.kos-catalog-contract code:nth-child(2){border-top:0}.kos-catalog-contract span{color:#8A827A;background:#F5F1EC}.kos-catalog-contract code{background:#FFF;color:#39332E;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.kos-catalog-actions{display:flex;gap:8px}.kos-catalog-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.kos-catalog-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.kos-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.kos-fixture-banner[hidden]{display:none}.kos-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#94a3b8;font-weight:600;margin-top:1px}
+.object-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 14px}.object-catalog-head h1{margin:0;color:#263248;font:800 22px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.object-catalog-kicker{margin-bottom:5px;color:#94a3b8;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.object-catalog-copy{max-width:760px;margin:6px 0 0;color:#6f7f94;font-size:11px;line-height:1.55}.filter-action.explore{margin-left:auto;border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.filter-action.primary{margin-left:0}.object-table-wrap{overflow-x:auto;border-radius:14px}.object-table-wrap .index-table{min-width:1040px}.index-table thead th:last-child{min-width:144px}.index-table tbody tr{cursor:default}.index-table tbody tr[data-actions-ready="true"]{cursor:pointer}.index-table tbody tr[data-actions-ready="true"]:hover{background:#F7FBFC}.object-actions{min-width:144px;white-space:nowrap}.object-actions button{padding:5px 7px;border:1px solid #D7DEE2;border-radius:5px;background:#FFF;color:#58656D;font-size:9px;font-weight:800;cursor:pointer}.object-actions button+button{margin-left:4px}.object-actions .edit{border-color:#dce3ec;background:#eff5ff;color:#2563eb}.object-actions .browse{border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.object-actions button:hover{border-color:#9EABB3}.object-actions button:disabled{opacity:.45;cursor:not-allowed}
+.kos-catalog-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#f5f7fa}.kos-catalog-context-pending .kos-catalog-context-gate{display:grid}.kos-catalog-context-pending>.g-sidebar,.kos-catalog-context-pending>.main{display:none!important}.kos-catalog-context-card{width:min(620px,100%);padding:30px;border:1px solid #e4e9f0;border-radius:18px;background:#ffffff;box-shadow:0 24px 70px rgba(58,45,35,.12)}.kos-catalog-context-card small{display:block;color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.kos-catalog-context-card h1{margin:9px 0 7px;color:#263248;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.kos-catalog-context-card p{color:#746D66;font-size:12px;line-height:1.7}.kos-catalog-contract{display:grid;grid-template-columns:118px 1fr;margin:20px 0;border:1px solid #e4e9f0;border-radius:10px;overflow:hidden}.kos-catalog-contract span,.kos-catalog-contract code{padding:9px 11px;border-top:1px solid #edf1f6;font-size:10px}.kos-catalog-contract span:nth-child(1),.kos-catalog-contract code:nth-child(2){border-top:0}.kos-catalog-contract span{color:#8A827A;background:#f0f3f8}.kos-catalog-contract code{background:#FFF;color:#39332E;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.kos-catalog-actions{display:flex;gap:8px}.kos-catalog-actions a{padding:8px 11px;border:1px solid #dce3ec;border-radius:8px;background:#eff5ff;color:#2563eb;text-decoration:none;font-size:10px;font-weight:850}.kos-catalog-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.kos-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.kos-fixture-banner[hidden]{display:none}.kos-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
-<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="asset-groups.css">
+<link rel="stylesheet" href="data-standards.css">
+<script src="asset-groups.js"></script>
+<script src="cognitive-nav.js?rev=20261020-consistency" defer></script>
+<script src="object-type-groups.js" defer></script>
 </head>
 <body class="ontology-pair-page object-relation-page kos-catalog-context-pending">
 <section class="kos-catalog-context-gate" aria-live="polite"><div class="kos-catalog-context-card">
   <small>KOS OBJECT CATALOG</small><h1 id="kosCatalogContextTitle">缺少 KOS Release 上下文</h1>
   <p id="kosCatalogContextMessage">对象目录是某个 KOS Release 的类型投影。直接打开页面时不会预装政务、督办或治理对象。</p>
   <div class="kos-catalog-contract"><span>KOS</span><code id="kosCatalogIdValue">kos_id 未提供</code><span>Release</span><code id="kosCatalogReleaseValue">release_id 未提供</code></div>
-  <div class="kos-catalog-actions"><a class="secondary" href="knowledge-modeling.html">返回企业本体</a></div>
+  <div class="kos-catalog-actions"><a class="secondary" href="ontology-definition-library.html">返回企业本体</a></div>
 </div></section>
 <aside class="g-sidebar">
   <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
@@ -97,14 +101,14 @@ body:has(.local-nav) main{margin-left:300px!important}
     <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
     <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
     <div class="g-section"><span class="g-section-label">知识加工</span></div>
-    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="ontology-definition-library.html"><span class="g-icon">◈</span>知识建模</a>
     <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
-    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">⬡</span>知识工程</a>
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象与事实</a>
-    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ontology-ai-design.html"><span class="g-icon">💬</span>AI 洞察</a>
     <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
-    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+    <a class="g-item" href="business-logic.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
@@ -112,20 +116,20 @@ body:has(.local-nav) main{margin-left:300px!important}
 </aside>
 
 <main class="main">
-<div class="kos-fixture-banner" id="kosCatalogFixtureBanner" hidden><b>UX FIXTURE</b><span>当前 20 个对象及其数量、生命周期和能力标签不是 Repository 数据。</span><code>fixture://government-kos-object-catalog</code></div>
+<div class="kos-fixture-banner" id="kosCatalogFixtureBanner" hidden><b>示例数据</b><span>20 个对象用于交互演示</span><code>fixture://government-kos-object-catalog</code></div>
 <header class="object-catalog-head">
-  <div><div class="object-catalog-kicker">KOS Schema Governance</div><h1>对象定义</h1><p class="object-catalog-copy">治理对象类型的身份、属性、关系和不可变 Schema Revision。点击对象进入定义工作台；已发布实例在“对象浏览”中独立查询。</p></div>
+  <div><h1>Object Types</h1><p class="object-catalog-copy">治理对象类型的身份、属性、关系和不可变 Schema Revision。点击对象进入定义工作台；已发布实例在“对象浏览”中独立查询。</p></div>
 </header>
   <div class="filter-row">
-    <input class="filter-search" id="entitySearch" placeholder="🔍 搜索对象名称..." oninput="renderEntityPage()">
+    <input class="filter-search" id="entitySearch" aria-label="搜索对象名称" placeholder="搜索对象名称…" oninput="renderEntityPage()">
     <select class="filter-select" id="entityDomainFilter" onchange="renderEntityPage()"><option value="">域: 全部</option><option>政务拟办</option><option>督办管理</option><option>治理证据</option><option>审核</option><option>组织</option></select>
     <select class="filter-select" id="entityStateFilter" onchange="renderEntityPage()"><option value="">生命周期: 全部</option><option>Experimental</option><option>Active</option><option>Deprecated</option><option>Draft</option></select>
     <select class="filter-select" id="entityCapabilityFilter" onchange="renderEntityPage()"><option value="">能力供给: 全部</option><option value="供给">已供给</option><option>待补逻辑</option><option>待补行动</option></select>
     <a class="filter-action explore" id="objectExplorerEntry" href="object-view.html">对象浏览</a>
-    <a class="filter-action primary" href="entity-workbench-old.html?mode=create&amp;source=definition-library">+ 创建对象</a>
+    <a class="filter-action primary" href="create-entity.html?fixture=entity-editor-demo&amp;source=definition-library">＋ 新建 Object Type</a>
   </div>
   <div class="object-table-wrap"><table class="index-table" data-contract="GET /api/cognitive/entity-types?page&page_size&sort_by&filter[domain]&filter[lifecycle_state]&filter[capability_status]&q" data-phase="1">
-    <thead><tr><th>对象定义</th><th>域</th><th>生命周期</th><th>属性 / 关系</th><th>供给业务能力</th><th>操作</th></tr></thead>
+    <thead><tr><th>Object Types</th><th>域</th><th>生命周期</th><th>属性 / 关系</th><th>供给业务能力</th><th>操作</th></tr></thead>
     <tbody data-mock-only="true" id="entityTableBody">
       <tr>
         <td><div class="t-name">Position <span class="t-alias">职务</span></div><div class="desc">人员在组织中承担的正式职务及有效期，承接领导、负责人和分管领域。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 6 · 关系 2</td><td><div class="cap-list"><span class="tag">要素提取</span><span class="tag">责任归属</span></div></td>
@@ -250,7 +254,7 @@ body:has(.local-nav) main{margin-left:300px!important}
   if(kosCatalogFixture==='government-kos-object-catalog'){
     document.body.classList.remove('kos-catalog-context-pending');
     document.getElementById('kosCatalogFixtureBanner').hidden=false;
-    document.title='[UX 样例] KOS 对象目录 — Cognitive';
+    document.title='[UX 样例] Object Types — Cognitive';
   }else if(kosCatalogFixture){
     document.getElementById('kosCatalogContextTitle').textContent='无法识别对象目录样例';
     document.getElementById('kosCatalogContextMessage').textContent=`fixture=${kosCatalogFixture} 未注册，页面不会回退到内置对象目录。`;
@@ -271,7 +275,8 @@ body:has(.local-nav) main{margin-left:300px!important}
     const matched=rows.filter(row=>{
       const cells=row.cells,text=row.textContent.toLowerCase();
       const matchesCapability=!capability||(capability==='供给'?!text.includes('待补'):text.includes(capability.toLowerCase()));
-      return (!q||text.includes(q))&&(!domain||cells[1]?.textContent.trim()===domain)&&(!state||cells[2]?.textContent.includes(state))&&matchesCapability;
+      const matchesGroup=!window.CognitiveObjectGroups||window.CognitiveObjectGroups.matchesRow(row);
+      return matchesGroup&&(!q||text.includes(q))&&(!domain||cells[1]?.textContent.trim()===domain)&&(!state||cells[2]?.textContent.includes(state))&&matchesCapability;
     });
     const pages=Math.max(1,Math.ceil(matched.length/entityPageSize));entityPage=Math.max(1,Math.min(entityPage,pages));
     rows.forEach(r=>r.style.display='none');matched.slice((entityPage-1)*entityPageSize,entityPage*entityPageSize).forEach(r=>r.style.display='');
@@ -281,14 +286,15 @@ body:has(.local-nav) main{margin-left:300px!important}
   }
   function showToast(msg){
     let t=document.getElementById('pg-toast');
-    if(!t){t=document.createElement('div');t.id='pg-toast';t.style.cssText='position:fixed;right:20px;bottom:20px;background:#FFFFFF;color:#2E2E2E;border:1px solid #E5DFD7;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;opacity:0;transition:.2s;z-index:99';document.body.appendChild(t);}
+    if(!t){t=document.createElement('div');t.id='pg-toast';t.style.cssText='position:fixed;right:20px;bottom:20px;background:#FFFFFF;color:#263248;border:1px solid #e4e9f0;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;opacity:0;transition:.2s;z-index:99';document.body.appendChild(t);}
     t.textContent=msg;t.style.opacity='1';
     clearTimeout(window.__pgt);window.__pgt=setTimeout(()=>t.style.opacity='0',2000);
   }
   function renderLocalEntityDrafts(){
+    const uxQuery=new URLSearchParams(location.search);if(uxQuery.get('ux_workbench')==='shared'&&uxQuery.get('ux_mode')!=='change')return;
     let drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-kos-object-drafts-v1')||'[]')}catch(_){}
     const tbody=document.getElementById('entityTableBody'),esc=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    drafts.slice().reverse().forEach(draft=>{
+    drafts.filter(draft=>(draft.scope||'project')===(new URLSearchParams(location.search).get('ux_scope')||'project')).slice().reverse().forEach(draft=>{
       if(tbody.querySelector(`[data-local-draft="${CSS.escape(draft.id)}"]`))return;
       const row=document.createElement('tr');row.dataset.localDraft=draft.id;
       row.innerHTML=`<td><div class="t-name">${esc(draft.key)} <span class="t-alias">${esc(draft.name)}</span></div><div class="desc">${esc(draft.description||'本地对象草稿，等待补充属性、关系与验证证据。')}</div></td><td>${esc(draft.domain)}</td><td><span class="tag exp">Draft</span></td><td>主键 ${esc(draft.primary_key?.key)} · 属性待补</td><td><div class="cap-list"><span class="tag warn">本地草稿</span></div></td>`;
@@ -314,11 +320,11 @@ body:has(.local-nav) main{margin-left:300px!important}
         target.searchParams.set('entity_type_ref',`object://${key}`);
       }
       target.searchParams.set('source','object-catalog');
-      location.href=target.href;return;
+      location.href=window.CognitiveWorkspace?CognitiveWorkspace.url(target.href):target.href;return;
     }
     const revision=row?.dataset.schemaRevision;
     if(!revision){
-      const legacy=new URL('entity-workbench-old.html',location.href);legacy.search='';
+      const legacy=new URL('entity-workbench.html',location.href);legacy.search='';
       legacy.searchParams.set('entity_type_ref',`object://${key}`);
       legacy.searchParams.set('source','object-catalog');
       location.href=legacy.href;return;

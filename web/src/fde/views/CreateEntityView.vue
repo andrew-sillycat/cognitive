@@ -1,11 +1,11 @@
 <template>
   <section class="create-entity-page">
     <main class="create-main">
-      <a class="back-link" href="#" @click.prevent="goBackToEntities">← 返回对象列表</a>
+      <a class="back-link" href="#" @click.prevent="goBackToEntities">← 返回 Object Types</a>
 
       <section class="hero-card">
 
-        <h1 class="page-title">创建对象</h1>
+        <h1 class="page-title">新建 Object Type</h1>
         <p class="page-desc">
           先确认它为什么是<strong>独立业务对象</strong>，再建立稳定<strong>主身份</strong>。属性、联邦绑定、对象视图和消费投影进入对象工作台后逐步补齐。
         </p>
@@ -108,7 +108,7 @@
 
       <div class="actions">
         <n-button @click="goBackToEntities">取消</n-button>
-        <n-button type="primary" :loading="creating" @click="handleCreate">创建对象草稿</n-button>
+        <n-button type="primary" :loading="creating" @click="handleCreate">创建草稿</n-button>
       </div>
     </main>
   </section>

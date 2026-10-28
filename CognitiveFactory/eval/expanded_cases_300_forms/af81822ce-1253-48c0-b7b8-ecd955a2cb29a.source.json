@@ -1,0 +1,227 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+  "source_fingerprint": "0687388e48639ab52ddb38c322695a659929e14bfc4c5750713bc0fe26e242e2",
+  "package_fingerprint": "4f9afcc48992e0197f4dbcbc83833fc23726480d6d03d96cdb9487ff8e5cdcae",
+  "document": {
+    "title": "关于市领导督导检查节前安全生产工作的交办事项",
+    "sender": "",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 6,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "86bc044c005e0a06f4df4624d2884d126917ee89a119a96dd1b24c17db655487",
+      "path": "验证数据集-300-md/af81822ce-1253-48c0-b7b8-ecd955a2cb29a_关于市领导督导检查节前安全生产工作的交办事项/关于市领导督导检查节前安全生产工作的交办事项.docx.md",
+      "name": "关于市领导督导检查节前安全生产工作的交办事项.docx.md",
+      "format": "docx",
+      "size_bytes": 6121,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e02c96f5bb18699288ee19149662a658ad060c9b527873cd4d5d20d7733deaec",
+      "path": "验证数据集-300-md/af81822ce-1253-48c0-b7b8-ecd955a2cb29a_关于市领导督导检查节前安全生产工作的交办事项/参加人员名单.pdf.md",
+      "name": "参加人员名单.pdf.md",
+      "format": "pdf",
+      "size_bytes": 647,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3388,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于市领导督导检查节前安全生产工作的交办事项.docx.md\n\n关于市领导督导检查节前安全生产工作\n\n的交办事项\n\n2026年4月30日，覃伟中市长率队先后赴福田区泰然工业区更新项目、宝安区深江铁路项目，现场督导检查安全生产工作，卢文鹏同志和有关单位负责同志参加相关活动。交办事项如下：\n\n一、关于“五一”节日期间安全生产工作\n\n市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：\n\n（一）严格落实提级管理。严格执行节假日危大工程“非必要不施工、施工必管控、管控必提级”要求，督促深江铁路、深大城际等涉危大不停工工程制定安全生产提级管理方案，压紧压实各方责任，严格落实关键岗位在岗带班、靠前指挥，强化风险排查、现场管控与应急处置，同步加密监管巡查、实行提级监管，确保节日施工安全平稳有序。\n\n（二）强化施工现场管理。从严强化基坑、临边孔洞、受限空间、交叉作业等重点部位和起重机械、脚手架、塔吊、盾构机等施工设施安全管理，坚决防止发生机械倾覆、高空坠物、路面或基坑坍塌等安全事故，确保各类风险隐患动态清零。强化施工人员安全教育与培训，严格从业人员资格核查与上岗管理，全面提升安全防范意识和规范操作能力，确保施工队伍专业规范、安全可靠，切实提升施工现场本质安全水平。\n\n（三）加强汛期强降雨应对。加强气象监测预报预警，密切跟踪雨情水情风情变化，健全工程建设期间汛期强降雨防控机制，完善强降雨应急处置预案，强化基坑、边坡、桥梁、隧道等重点施工部位、关键建设设施的巡查防控，提前做好应急物资、施工设备和救援人员储备，确保及时有效应对汛期强降雨引发的各类施工突发情况，保障工程建设安全有序推进。\n\n（四）加强服务指导和检查督促。强化部门协同、市区联动，全面梳理全市“五一”节日期间继续施工项目，加强统筹协调和事前管理，强化服务在前、指导在先，确保安全文明施工各项措施落实到位，依法依规支持重大项目安全有序推进。\n\n二、关于泰然工业区项目\n\n（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。\n\n（二）加快项目开发建设。市住建局会同福田区指导深业集团强化项目全过程精细化管控，严格落实文明施工要求，科学优化施工组织与建设时序，在确保质量和安全的前提下，科学有序加快建设进度，力争早日建成投用、发挥效益；积极推广气膜等绿色低碳新型施工技术应用。\n\n（三）积极推广智能建造应用。市住建局会同各相关单位，全力推动满足条件的新建工程全面实施BIM报建及在工程规划设计、设备采购、施工建设、运维管理等的全过程应用，严格落实政府及国有投资建设项目全面应用国产BIM软件要求，全面提升全过程数字化交付和全生命周期智能化运营水平；加快装配式建筑规模化发展，逐步提高装配式建筑占新建建筑比例，持续提升工程建设工业化、绿色化水平。\n\n三、关于深江铁路项目\n\n（一）加强项目水文地质勘探工作。厦深铁路公司要高度重视深圳段填海软土区、断层、河道等复杂多变的工程地质条件，加密施工沿线水文地质探测，对特殊地段提级管理，在勘探过程中同步布设地下水监测点，实时跟踪地下水动态变化，查明不良地质分布范围，为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据。宝安区政府要落实属地责任，协同做好施工影响范围内的设施“背靠背”监测工作，及时共享监测预警信息，配合建设单位做好风险研判和应急处置工作。\n\n（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。\n\n（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。\n\n以上交办事项，请各相关单位抓好落实。\n\n市政府办公厅\n\n2026年5月4日\n\n（联系人及电话：赵森，13691805690；刘文新，18598258618）",
+    "primary_text_sha256": "416671425f46971130b7ac381480b8b24de7eb581d31aa502de2628800faa595",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 10,
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-1a2e833235b5258daed2",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "lead",
+      "unit": "区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "拟办意见：一、建议请区应急局罗修杰同志牵头，会同区住建局、市交通局福田局、区水务局、区建工署等部门及各街道办，持续抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故",
+      "locator": "chars:802-893",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7cad34cd7a3fe6bbca94",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "二、建议请区住建局李新伟同志牵头，会同区发改局、区科工信局、区商务局、区文广旅体局、区建工署等部门及沙头街道办，认真落实市领导关于泰然工业区项目的指示，统筹做好项目去化、开发建设以及智能建造应用推广等工作",
+      "locator": "chars:894-996",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-449143e31f91f54f5c46",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "拟办意见：一、建议请区应急局罗修杰同志牵头，会同区住建局、市交通局福田局、区水务局、区建工署等部门及各街道办，持续抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故",
+      "locator": "chars:802-893",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6f61ff0871732329c91f",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "拟办意见：一、建议请区应急局罗修杰同志牵头，会同区住建局、市交通局福田局、区水务局、区建工署等部门及各街道办，持续抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故",
+      "locator": "chars:802-893",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-60a92de69d3c6b97c7f4",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "拟办意见：一、建议请区应急局罗修杰同志牵头，会同区住建局、市交通局福田局、区水务局、区建工署等部门及各街道办，持续抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故",
+      "locator": "chars:802-893",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-eef1cf70702efb2e6f5c",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "拟办意见：一、建议请区应急局罗修杰同志牵头，会同区住建局、市交通局福田局、区水务局、区建工署等部门及各街道办，持续抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故",
+      "locator": "chars:802-893",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f90e04b370d1ae4b39d2",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "二、建议请区住建局李新伟同志牵头，会同区发改局、区科工信局、区商务局、区文广旅体局、区建工署等部门及沙头街道办，认真落实市领导关于泰然工业区项目的指示，统筹做好项目去化、开发建设以及智能建造应用推广等工作",
+      "locator": "chars:894-996",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6c48de43480078a2759c",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "二、建议请区住建局李新伟同志牵头，会同区发改局、区科工信局、区商务局、区文广旅体局、区建工署等部门及沙头街道办，认真落实市领导关于泰然工业区项目的指示，统筹做好项目去化、开发建设以及智能建造应用推广等工作",
+      "locator": "chars:894-996",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-038a4b2452a8e943c57d",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "二、建议请区住建局李新伟同志牵头，会同区发改局、区科工信局、区商务局、区文广旅体局、区建工署等部门及沙头街道办，认真落实市领导关于泰然工业区项目的指示，统筹做好项目去化、开发建设以及智能建造应用推广等工作",
+      "locator": "chars:894-996",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-10e0e2423d65d814155a",
+      "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:90c280aec173d72b37ac442b34d09fb635c5e5aa729a4b270a889f5a00525280",
+      "quote": "二、建议请区住建局李新伟同志牵头，会同区发改局、区科工信局、区商务局、区文广旅体局、区建工署等部门及沙头街道办，认真落实市领导关于泰然工业区项目的指示，统筹做好项目去化、开发建设以及智能建造应用推广等工作",
+      "locator": "chars:894-996",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

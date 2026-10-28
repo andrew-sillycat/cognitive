@@ -42,6 +42,8 @@ func (s *server) handleEntityTypes(w http.ResponseWriter, r *http.Request) {
 	}
 
 	switch {
+	case subpath == "capabilities" && r.Method == http.MethodGet:
+		s.handleObjectCapabilities(w, r, entityType)
 	// §3.1 Entity header
 	case subpath == "" && r.Method == http.MethodGet:
 		s.handleEWHeader(w, r, entityType)

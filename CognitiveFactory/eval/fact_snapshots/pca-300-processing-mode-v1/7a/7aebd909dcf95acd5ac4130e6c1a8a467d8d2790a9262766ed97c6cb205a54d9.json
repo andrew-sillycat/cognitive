@@ -1,0 +1,5122 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "86fb529a412566c6ad3fb2849a2349f1531cafcc57ccd40d43cb136bdeba63e1",
+    "extraction_context_fingerprint": "5cdd5e1b6acfed045e4b585521e3e9458a99e7e72b400a08a3673136a1ab88f5",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "7aebd909dcf95acd5ac4130e6c1a8a467d8d2790a9262766ed97c6cb205a54d9"
+  },
+  "packet_digest": "857a1a774383bb6455df62090a10717f3d65d21b7ca489930fbea210e2e3473f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a31381801-63fd-40c3-8f7a-53a8bec9f69ea",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "振兴活动工作方案》印发给你们，请认真贯彻执行。实施情况请径",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "贯彻执行",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市2026年“6·30”助力乡村振兴活动工作方案》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委农村工作领导小组有关成员单位，市直机关工委，市退役军人局、市机关事务管理局，深圳警备区，市红十字会，市慈善会、市教育发展基金会、市关爱行动公益基金会、市社会公益基金会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:157-186",
+                "quote": "市委农村工作领导小组有关成员单位，市直机关工委，市退役军人",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:187-216",
+                "quote": "局、市机关事务管理局，深圳警备区，市红十字会，市慈善会、市",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:217-245",
+                "quote": "教育发展基金会、市关爱行动公益基金会、市社会公益基金会：",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:277-306",
+            "quote": "振兴活动工作方案》印发给你们，请认真贯彻执行。实施情况请径",
+            "source_ref": "seg-012"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振\n兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下\n简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金\n会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐\n赠接收单位）配合]\n1.组织召开“6·30”活动动员电视电话会议。6月上旬，报请",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织召开",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“6·30”活动动员电视电话会议",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市政府办公厅、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1251-1284",
+                "quote": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振",
+                "source_ref": "seg-054"
+              },
+              {
+                "locator": "正文:1285-1314",
+                "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+                "source_ref": "seg-055"
+              }
+            ]
+          },
+          {
+            "text": "各区（含大鹏新区、深汕特别合作区）",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1285-1314",
+                "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+                "source_ref": "seg-055"
+              },
+              {
+                "locator": "正文:1315-1344",
+                "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+                "source_ref": "seg-056"
+              }
+            ]
+          },
+          {
+            "text": "市红十字会，市慈善会、市教育发展基金会、市关爱行动公益基金会、市社会公益基金会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1315-1344",
+                "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+                "source_ref": "seg-056"
+              },
+              {
+                "locator": "正文:1345-1374",
+                "quote": "会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐",
+                "source_ref": "seg-057"
+              },
+              {
+                "locator": "正文:1375-1384",
+                "quote": "赠接收单位）配合]",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1251-1284",
+            "quote": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1285-1314",
+            "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1315-1344",
+            "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1345-1374",
+            "quote": "会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1375-1384",
+            "quote": "赠接收单位）配合]",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1124-1154",
+            "quote": "1.组织召开“6·30”活动动员电视电话会议。6月上旬，报请",
+            "source_ref": "seg-050"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "2.组织召开重点社会组织座谈会。6月，组织召开重点社会组\n高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作\n交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织召开",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重点社会组织座谈会",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市民政局、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1537-1566",
+                "quote": "高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作",
+                "source_ref": "seg-064"
+              },
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1385-1413",
+            "quote": "2.组织召开重点社会组织座谈会。6月，组织召开重点社会组",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1537-1566",
+            "quote": "高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1582-1609",
+            "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+            "source_ref": "seg-066"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "3.组织开展走访活动。5-8月，组织走访企业、社会组织，宣\n参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、\n市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织开展走访活动",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "走访企业、社会组织",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1700-1731",
+                "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市民政局、市国资委、市工商联，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1700-1731",
+                "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+                "source_ref": "seg-070"
+              },
+              {
+                "locator": "正文:1732-1760",
+                "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-071"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1732-1760",
+                "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-071"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1610-1639",
+            "quote": "3.组织开展走访活动。5-8月，组织走访企业、社会组织，宣",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1700-1731",
+            "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1732-1760",
+            "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "4.组织做好活动宣传发布。整合广播电视、报刊、新媒体等各\n参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，\n市级捐赠接收单位按分工落实，各区对照执行）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "组织做好活动宣传发布",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“6·30”活动宣传",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1884-1913",
+                "quote": "参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1914-1935",
+                "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+                "source_ref": "seg-077"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1914-1935",
+                "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+                "source_ref": "seg-077"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1761-1789",
+            "quote": "4.组织做好活动宣传发布。整合广播电视、报刊、新媒体等各",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1884-1913",
+            "quote": "参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1914-1935",
+            "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+            "source_ref": "seg-077"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "5.举行深圳市2026年“6·30”助力乡村振兴会见爱心企业代\n动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传\n部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠\n接收单位配合）\n表活动。拟于6月30日，举行深圳市2026年“6·30”助力乡村",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "举行",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "深圳市2026年“6·30”助力乡村振兴会见爱心企业代表活动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委办公厅、市政府办公厅、市委宣传部、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2103-2132",
+                "quote": "动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传",
+                "source_ref": "seg-084"
+              },
+              {
+                "locator": "正文:2133-2162",
+                "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+                "source_ref": "seg-085"
+              }
+            ]
+          },
+          {
+            "text": "市机关事务管理局，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2133-2162",
+                "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+                "source_ref": "seg-085"
+              },
+              {
+                "locator": "正文:2163-2170",
+                "quote": "接收单位配合）",
+                "source_ref": "seg-086"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1948-1979",
+            "quote": "5.举行深圳市2026年“6·30”助力乡村振兴会见爱心企业代",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2103-2132",
+            "quote": "动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:2133-2162",
+            "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2163-2170",
+            "quote": "接收单位配合）",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1980-2012",
+            "quote": "表活动。拟于6月30日，举行深圳市2026年“6·30”助力乡村",
+            "source_ref": "seg-080"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "6.开展全市干部职工爱心捐赠活动。6月30日前，各市直及中\n捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级\n捐赠接收单位配合，各区对照执行）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全市干部职工爱心捐赠活动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市直机关工委、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2246-2275",
+                "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+                "source_ref": "seg-090"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2246-2275",
+                "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+                "source_ref": "seg-090"
+              },
+              {
+                "locator": "正文:2276-2292",
+                "quote": "捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-091"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2276-2292",
+                "quote": "捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-091"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2171-2200",
+            "quote": "6.开展全市干部职工爱心捐赠活动。6月30日前，各市直及中",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2246-2275",
+            "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2276-2292",
+            "quote": "捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-091"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "7.开展“拥政爱民献爱心”活动。向我市驻军发出倡议，倡议\n命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动\n公益基金会等市级捐赠接收单位配合）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“拥政爱民献爱心”活动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "深圳警备区、市退役军人局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2352-2381",
+                "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+                "source_ref": "seg-094"
+              }
+            ]
+          },
+          {
+            "text": "市关爱行动公益基金会等市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2352-2381",
+                "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+                "source_ref": "seg-094"
+              },
+              {
+                "locator": "正文:2382-2399",
+                "quote": "公益基金会等市级捐赠接收单位配合）",
+                "source_ref": "seg-095"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2293-2321",
+            "quote": "7.开展“拥政爱民献爱心”活动。向我市驻军发出倡议，倡议",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2352-2381",
+            "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+            "source_ref": "seg-094"
+          },
+          {
+            "locator": "正文:2382-2399",
+            "quote": "公益基金会等市级捐赠接收单位配合）",
+            "source_ref": "seg-095"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "8.深化社会帮扶赋能乡村发展。依托“6・30”活动平台，支持\n“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，\n各前方指挥部（工作组），深汕特别合作区配合]",
+        "intent": [
+          {
+            "text": "执行项目",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "深化社会帮扶赋能乡村发展",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "社会帮扶赋能乡村发展",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2593-2623",
+                "quote": "“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，",
+                "source_ref": "seg-103"
+              }
+            ]
+          },
+          {
+            "text": "各前方指挥部（工作组），深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2624-2646",
+                "quote": "各前方指挥部（工作组），深汕特别合作区配合]",
+                "source_ref": "seg-104"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2412-2442",
+            "quote": "8.深化社会帮扶赋能乡村发展。依托“6・30”活动平台，支持",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2593-2623",
+            "quote": "“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2624-2646",
+            "quote": "各前方指挥部（工作组），深汕特别合作区配合]",
+            "source_ref": "seg-104"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "9.助力推进绿美广东生态建设。鼓励社会力量参与村庄绿化活\n绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区\n牵头，各区、市级捐赠接收单位配合）",
+        "intent": [
+          {
+            "text": "执行项目",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "助力推进绿美广东生态建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绿美广东生态建设",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2736-2765",
+                "quote": "绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区",
+                "source_ref": "seg-108"
+              },
+              {
+                "locator": "正文:2766-2783",
+                "quote": "牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-109"
+              }
+            ]
+          },
+          {
+            "text": "各区、市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2766-2783",
+                "quote": "牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-109"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2647-2675",
+            "quote": "9.助力推进绿美广东生态建设。鼓励社会力量参与村庄绿化活",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2736-2765",
+            "quote": "绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2766-2783",
+            "quote": "牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-109"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "10.助力深汕特别合作区典型村建设。围绕“百千万工程”典型\n等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协\n作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+        "intent": [
+          {
+            "text": "执行项目",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "助力深汕特别合作区典型村建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "深汕特别合作区典型村建设",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2921-2950",
+                "quote": "等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协",
+                "source_ref": "seg-115"
+              },
+              {
+                "locator": "正文:2951-2980",
+                "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-116"
+              }
+            ]
+          },
+          {
+            "text": "各区、市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2951-2980",
+                "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-116"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2784-2813",
+            "quote": "10.助力深汕特别合作区典型村建设。围绕“百千万工程”典型",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2921-2950",
+            "quote": "等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协",
+            "source_ref": "seg-115"
+          },
+          {
+            "locator": "正文:2951-2980",
+            "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-116"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-12",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "obligation_text": "11.开展社区募捐“人人6·30”公益行动。充分发挥互联网优\n兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社\n会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展社区募捐“人人6·30”公益行动",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "社区募捐“人人6·30”公益行动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3193",
+                "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市委社会工作部、市委网信办、市民政局，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3193",
+                "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+                "source_ref": "seg-123"
+              },
+              {
+                "locator": "正文:3194-3223",
+                "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+                "source_ref": "seg-124"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3194-3223",
+                "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2981-3011",
+            "quote": "11.开展社区募捐“人人6·30”公益行动。充分发挥互联网优",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:3164-3193",
+            "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3194-3223",
+            "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+            "source_ref": "seg-124"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-13",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "obligation_text": "12.开展消费帮扶系列活动。联动工会系统优先采购帮扶产品，\n采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，\n各区、市直各部门按分工落实）",
+        "intent": [
+          {
+            "text": "组织活动",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展消费帮扶系列活动",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "消费帮扶系列活动",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、市总工会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3381-3411",
+                "quote": "采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，",
+                "source_ref": "seg-130"
+              }
+            ]
+          },
+          {
+            "text": "各区、市直各部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3412-3426",
+                "quote": "各区、市直各部门按分工落实）",
+                "source_ref": "seg-131"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3230-3259",
+            "quote": "12.开展消费帮扶系列活动。联动工会系统优先采购帮扶产品，",
+            "source_ref": "seg-125"
+          },
+          {
+            "locator": "正文:3381-3411",
+            "quote": "采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3412-3426",
+            "quote": "各区、市直各部门按分工落实）",
+            "source_ref": "seg-131"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-14",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-14",
+        "actor_scope_ids": [
+          "AS-14"
+        ],
+        "obligation_text": "13.积极推荐“6·30”活动通报表扬对象。根据省工作部署，\n深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收\n单位按分工落实）",
+        "intent": [
+          {
+            "text": "申报推荐",
+            "concept_id": "intent:L1-05"
+          }
+        ],
+        "actions": [
+          {
+            "text": "积极推荐",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“6·30”活动通报表扬对象",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3543-3572",
+                "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+                "source_ref": "seg-137"
+              }
+            ]
+          },
+          {
+            "text": "各区，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3543-3572",
+                "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+                "source_ref": "seg-137"
+              },
+              {
+                "locator": "正文:3573-3581",
+                "quote": "单位按分工落实）",
+                "source_ref": "seg-138"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3437-3467",
+            "quote": "13.积极推荐“6·30”活动通报表扬对象。根据省工作部署，",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3543-3572",
+            "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3581",
+            "quote": "单位按分工落实）",
+            "source_ref": "seg-138"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-15",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-15",
+        "actor_scope_ids": [
+          "AS-15"
+        ],
+        "obligation_text": "（二）加强统筹部署，明确责任分工。“6·30”助力乡村振兴\n工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、\n各单位要加强领导、精心组织、密切协作，按照2026年活动主题、\n工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要\n认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级\n捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强统筹部署，明确责任分工",
+            "concept_id": "action:E05"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“6·30”助力乡村振兴工作",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3853-3883",
+                "quote": "工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、",
+                "source_ref": "seg-149"
+              },
+              {
+                "locator": "正文:3884-3915",
+                "quote": "各单位要加强领导、精心组织、密切协作，按照2026年活动主题、",
+                "source_ref": "seg-150"
+              }
+            ]
+          },
+          {
+            "text": "各区“6·30”活动牵头部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3916-3947",
+                "quote": "工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要",
+                "source_ref": "seg-151"
+              },
+              {
+                "locator": "正文:3948-3977",
+                "quote": "认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级",
+                "source_ref": "seg-152"
+              }
+            ]
+          },
+          {
+            "text": "各级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3978-4006",
+                "quote": "捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+                "source_ref": "seg-153"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3823-3852",
+            "quote": "（二）加强统筹部署，明确责任分工。“6·30”助力乡村振兴",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3853-3883",
+            "quote": "工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、",
+            "source_ref": "seg-149"
+          },
+          {
+            "locator": "正文:3884-3915",
+            "quote": "各单位要加强领导、精心组织、密切协作，按照2026年活动主题、",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3916-3947",
+            "quote": "工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3948-3977",
+            "quote": "认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3978-4006",
+            "quote": "捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+            "source_ref": "seg-153"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      },
+      {
+        "work_item_id": "wi-016",
+        "source_matter_ref": "M-16",
+        "responsibility_chain_id": "rc-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-16",
+        "actor_scope_ids": [
+          "AS-16"
+        ],
+        "obligation_text": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动\n捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资\n金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴\n活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使\n用人等各方职责。落实“6·30”活动捐赠资金信息公开等相关工作\n要求。建立健全捐赠项目督导机制，确保捐赠项目落地落实、发挥",
+        "intent": [
+          {
+            "text": "督查检查",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "规范资金管理，增强监管实效",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "捐赠资金管理",
+            "type": "资金",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4047-4076",
+                "quote": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动",
+                "source_ref": "seg-156"
+              },
+              {
+                "locator": "正文:4077-4106",
+                "quote": "捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资",
+                "source_ref": "seg-157"
+              },
+              {
+                "locator": "正文:4107-4138",
+                "quote": "金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴",
+                "source_ref": "seg-158"
+              },
+              {
+                "locator": "正文:4139-4168",
+                "quote": "活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使",
+                "source_ref": "seg-159"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4047-4076",
+            "quote": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4077-4106",
+            "quote": "捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4107-4138",
+            "quote": "金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4139-4168",
+            "quote": "活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使",
+            "source_ref": "seg-159"
+          },
+          {
+            "locator": "正文:4184-4215",
+            "quote": "用人等各方职责。落实“6·30”活动捐赠资金信息公开等相关工作",
+            "source_ref": "seg-161"
+          },
+          {
+            "locator": "正文:4216-4245",
+            "quote": "要求。建立健全捐赠项目督导机制，确保捐赠项目落地落实、发挥",
+            "source_ref": "seg-162"
+          }
+        ],
+        "responsibility_matter_id": "rm-016"
+      },
+      {
+        "work_item_id": "wi-017",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "obligation_text": "（四）强化总结提升，健全长效机制。各区、各单位要及时总\n活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展\n及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+        "intent": [
+          {
+            "text": "总结提升",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "强化总结提升，健全长效机制",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“6·30”活动长效机制",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4250-4277",
+                "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+                "source_ref": "seg-163"
+              },
+              {
+                "locator": "正文:4343-4375",
+                "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+                "source_ref": "seg-166"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4250-4277",
+            "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4343-4375",
+            "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4376-4403",
+            "quote": "及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+            "source_ref": "seg-167"
+          }
+        ],
+        "responsibility_matter_id": "rm-017"
+      },
+      {
+        "work_item_id": "wi-018",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "obligation_text": "（四）强化总结提升，健全长效机制。各区、各单位要及时总\n活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展\n及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+        "intent": [
+          {
+            "text": "报送材料",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "书面报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "2026年“6·30”活动阶段性进展及成果",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4250-4277",
+                "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+                "source_ref": "seg-163"
+              },
+              {
+                "locator": "正文:4343-4375",
+                "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+                "source_ref": "seg-166"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4250-4277",
+            "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4343-4375",
+            "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4376-4403",
+            "quote": "及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+            "source_ref": "seg-167"
+          }
+        ],
+        "responsibility_matter_id": "rm-018"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-66",
+        "quote": "## 文件：（正本）中共深圳市委农村工作领导小组关于印发《深圳市2026年“6·30”助力乡村振兴活动工作方案》的通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:68-76",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:78-92",
+        "quote": "中共深圳市委农村工作领导小组",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:93-104",
+        "quote": "深委农〔2026〕1号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:105-123",
+        "quote": "中共深圳市委农村工作领导小组关于印发",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:124-143",
+        "quote": "《深圳市2026年“6·30”助力乡村",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:144-156",
+        "quote": "振兴活动工作方案》的通知",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:157-186",
+        "quote": "市委农村工作领导小组有关成员单位，市直机关工委，市退役军人",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:187-216",
+        "quote": "局、市机关事务管理局，深圳警备区，市红十字会，市慈善会、市",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:217-245",
+        "quote": "教育发展基金会、市关爱行动公益基金会、市社会公益基金会：",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:246-276",
+        "quote": "经市领导同志同意，现将《深圳市2026年“6·30”助力乡村",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:307-341",
+        "quote": "向市乡村振兴和协作交流局反映。联系电话：0755-88100629、",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:342-351",
+        "quote": "88125541。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:353-361",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:363-370",
+        "quote": "（此页无正文）",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:371-385",
+        "quote": "中共深圳市委农村工作领导小组",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:386-396",
+        "quote": "2026年5月25日",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:402-410",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:412-432",
+        "quote": "深圳市2026年“6·30”助力乡村振兴",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:433-439",
+        "quote": "活动工作方案",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:440-469",
+        "quote": "2026年是“十五五”开局之年，做好乡村振兴和帮扶协作工作",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:470-505",
+        "quote": "意义重大。为持续发挥“6·30”助力乡村振兴活动（以下简称“6·30”",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:506-535",
+        "quote": "活动）的品牌作用，深入实施“百千万工程”，助力全国全省乡村",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:536-550",
+        "quote": "全面振兴，现制定本工作方案。",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:551-557",
+        "quote": "一、活动要求",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:558-585",
+        "quote": "坚持以习近平新时代中国特色社会主义思想为指导，深入贯彻",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:586-615",
+        "quote": "党的二十大和二十届历次全会精神，深入学习贯彻习近平总书记关",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:616-645",
+        "quote": "于“三农”工作的重要论述及对广东、深圳系列重要讲话和重要指",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:646-677",
+        "quote": "示精神，认真落实省委“1310”具体部署和市委市政府工作安排，",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:678-707",
+        "quote": "坚持“政府推动、社会参与、自愿无偿、公开透明”原则，广泛发",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:708-739",
+        "quote": "动有意愿有能力的企业、社会组织和个人积极参与“6·30”活动，",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:740-776",
+        "quote": "扎实推进我市2026年“6·30”活动各项工作有序开展，深化“6·30”",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:777-806",
+        "quote": "活动品牌建设，为全国全省乡村全面振兴、城乡区域协调发展、加",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:807-824",
+        "quote": "快实现农业农村现代化贡献深圳力量。",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:825-831",
+        "quote": "二、活动目标",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:832-862",
+        "quote": "全面动员社会各界力量参与2026年“6・30”活动，搭建高效",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:863-893",
+        "quote": "规范、多元参与的社会帮扶平台，落地实施一批特色鲜明、可持续、",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:894-923",
+        "quote": "可复制乡村振兴项目。强化捐赠资金全流程管理，提升资金使用效",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:924-953",
+        "quote": "益与项目实施质效，推动帮扶资源精准投向深汕特别合作区及对口",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:954-983",
+        "quote": "帮扶地区。持续营造全民参与、崇德向善的浓厚社会氛围，健全社",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:989-997",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:999-1028",
+        "quote": "会力量助力乡村振兴长效机制，切实巩固拓展脱贫攻坚成果，为深",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1029-1058",
+        "quote": "入实施“百千万工程”、促进城乡区域协调发展、全面推进乡村振",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1059-1067",
+        "quote": "兴提供坚实支撑。",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1068-1074",
+        "quote": "三、活动主题",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1075-1102",
+        "quote": "聚焦“百千万工程”，巩固拓展脱贫攻坚成果，助力乡村全面",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1107-1113",
+        "quote": "四、活动内容",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1114-1123",
+        "quote": "（一）加强宣传发动",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1155-1186",
+        "quote": "市领导出席并套开省市“6·30”活动动员电视电话会议，宣传党的",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1187-1218",
+        "quote": "二十大和二十届历次全会精神、中央农村工作会议精神，部署2026",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1219-1250",
+        "quote": "年“6·30”活动工作任务，明确工作要求，提高政治站位，动员各",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1414-1445",
+        "quote": "织座谈会，向全市广大社会组织发出参与“6·30”活动倡议，动员",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1446-1475",
+        "quote": "参与“百社联百村——助力‘百千万工程’”专项行动，公开征集",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1476-1506",
+        "quote": "并择优遴选2026年社会组织与深汕特别合作区结对共建助力乡村",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1507-1536",
+        "quote": "振兴项目，有效整合各方优势资源，聚焦常态化帮扶，推动县镇村",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1572-1580",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1640-1669",
+        "quote": "传党的二十大和二十届历次全会精神，宣传社会力量参与乡村振兴",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1670-1699",
+        "quote": "支持政策，听取意见建议，广泛发动有意愿有能力的社会力量积极",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1790-1821",
+        "quote": "类宣传资源，对“6・30”活动实施全周期宣传发动与信息推送。各",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1822-1853",
+        "quote": "区通过“线上+线下”相结合方式，推动“6・30”活动走进商圈、",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1854-1883",
+        "quote": "企业、社会组织、社区以及机关企事业单位，持续营造全社会踊跃",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1936-1947",
+        "quote": "（二）开展系列主题活动",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:2013-2042",
+        "quote": "振兴会见爱心企业代表活动，市领导接见重点爱心企业、社会组织",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2043-2072",
+        "quote": "和爱心人士代表，听取参会代表参与乡村振兴的实践探索与经验做",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2073-2102",
+        "quote": "法。各区可参照市里做法组织开展相关活动，鼓励结合实际创新活",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2201-2230",
+        "quote": "直、省直驻深单位自行组织本单位、本系统干部职工开展自愿爱心",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2236-2244",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2322-2351",
+        "quote": "全市驻军开展自愿爱心捐赠活动，资助我市困难退役军人，支持革",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2400-2411",
+        "quote": "（三）打造系列赋能项目",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2443-2472",
+        "quote": "市慈善会以项目化运作的方式广泛动员引导社会力量深度参与乡村",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2473-2502",
+        "quote": "振兴，结合对口帮扶地区资源禀赋与发展需求，培育打造一批模式",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:2503-2532",
+        "quote": "成熟、可复制推广、具备募资潜力的优质帮扶项目；深化腾讯、平",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:2533-2562",
+        "quote": "安、顺丰、壹基金等企业及社会组织公益帮扶作用，统筹集聚各方",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:2563-2592",
+        "quote": "资源，做强特色优势，补齐发展短板，为社会力量参与乡村振兴与",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:2676-2705",
+        "quote": "动，引导相关资源优先向深汕特别合作区倾斜，持续推进乡村绿化",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2706-2735",
+        "quote": "美化，推进“四旁”、“五边”植绿，打造绿美乡村示范点，助力",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:2814-2843",
+        "quote": "村培育、农村人居环境整治、基础设施建设、乡村产业发展提质、",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:2844-2875",
+        "quote": "公共服务提升等重点领域，优先引导“6·30”活动资源予以倾斜支",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:2881-2889",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:2891-2920",
+        "quote": "持。鼓励爱心企业、社会组织通过项目认捐、结对帮扶、产业共建",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:3012-3041",
+        "quote": "势，聚焦绿美广东、“圳帮扶”资助计划等重点工作和项目，策划",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3042-3071",
+        "quote": "组织系列募捐活动，助力推进全省百县千镇万村高质量发展。深入",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:3072-3101",
+        "quote": "社区开展募捐行动，引导广大社区居民结合自身实际、各尽所能，",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:3102-3133",
+        "quote": "通过志愿服务、爱心捐赠等形式积极参与“6・30”活动，持续营造",
+        "source_ref": "seg-121"
+      },
+      {
+        "locator": "正文:3134-3163",
+        "quote": "全民参与、人人可为的浓厚公益氛围，以全民公益力量助力乡村振",
+        "source_ref": "seg-122"
+      },
+      {
+        "locator": "正文:3260-3290",
+        "quote": "引导工会和广大职工提高消费帮扶力度。深化“媒体+”赋能消费帮",
+        "source_ref": "seg-126"
+      },
+      {
+        "locator": "正文:3291-3320",
+        "quote": "扶，举办营销文创设计大赛，赋能帮扶产品品牌包装、渠道拓展，",
+        "source_ref": "seg-127"
+      },
+      {
+        "locator": "正文:3321-3350",
+        "quote": "提升市场竞争力。结合“广货行天下”部署，开展“新春行动”、",
+        "source_ref": "seg-128"
+      },
+      {
+        "locator": "正文:3351-3380",
+        "quote": "“仲夏行动”、“金秋行动”等产销对接活动，推动全市消费帮扶",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:3427-3436",
+        "quote": "（四）组织申报工作",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:3468-3497",
+        "quote": "认真组织我市爱心企业、社会组织和个人参与省级通报表扬工作，",
+        "source_ref": "seg-134"
+      },
+      {
+        "locator": "正文:3498-3527",
+        "quote": "总结推广经验做法，发挥示范带动效应，为全面推进乡村振兴注入",
+        "source_ref": "seg-135"
+      },
+      {
+        "locator": "正文:3533-3541",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:3582-3588",
+        "quote": "五、工作保障",
+        "source_ref": "seg-139"
+      },
+      {
+        "locator": "正文:3589-3616",
+        "quote": "（一）提高政治站位，统一思想认识。全面贯彻落实党的二十",
+        "source_ref": "seg-140"
+      },
+      {
+        "locator": "正文:3617-3647",
+        "quote": "大和二十届历次全会精神，深刻领会党中央关于全面推进乡村振兴、",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:3648-3679",
+        "quote": "加快建设农业强国的战略部署，聚焦落实省委“1310”具体部署，",
+        "source_ref": "seg-142"
+      },
+      {
+        "locator": "正文:3680-3709",
+        "quote": "按照市委市政府工作安排，深入实施“百千万工程”，全力推进深",
+        "source_ref": "seg-143"
+      },
+      {
+        "locator": "正文:3710-3739",
+        "quote": "汕特别合作区高质量发展。坚持求真务实、真抓实干，坚决纠治形",
+        "source_ref": "seg-144"
+      },
+      {
+        "locator": "正文:3740-3769",
+        "quote": "式主义、官僚主义，切实为基层减负，把更多精力投入到推进乡村",
+        "source_ref": "seg-145"
+      },
+      {
+        "locator": "正文:3770-3801",
+        "quote": "振兴和对口支援协作合作中，以“6·30”活动的扎实开展助推全国",
+        "source_ref": "seg-146"
+      },
+      {
+        "locator": "正文:3802-3822",
+        "quote": "全省城乡区域协调发展，助力乡村全面振兴。",
+        "source_ref": "seg-147"
+      },
+      {
+        "locator": "正文:4007-4038",
+        "quote": "作。“6·30”活动坚持自愿原则，不提硬性要求，不搞强迫摊派，",
+        "source_ref": "seg-154"
+      },
+      {
+        "locator": "正文:4039-4046",
+        "quote": "不定具体标准。",
+        "source_ref": "seg-155"
+      },
+      {
+        "locator": "正文:4174-4182",
+        "quote": "## 第 9 页",
+        "source_ref": "seg-160"
+      },
+      {
+        "locator": "正文:4278-4308",
+        "quote": "结活动中的好经验、好做法，不断优化活动的组织形式、募捐模式、",
+        "source_ref": "seg-164"
+      },
+      {
+        "locator": "正文:4309-4342",
+        "quote": "资源配置方式，健全社会力量参与乡村振兴的长效机制，推动“6·30”",
+        "source_ref": "seg-165"
+      },
+      {
+        "locator": "正文:4404-4425",
+        "quote": "附件：市委农村工作领导小组有关成员单位名单",
+        "source_ref": "seg-168"
+      },
+      {
+        "locator": "正文:4431-4440",
+        "quote": "## 第 10 页",
+        "source_ref": "seg-169"
+      },
+      {
+        "locator": "正文:4445-4463",
+        "quote": "市委农村工作领导小组有关成员单位名单",
+        "source_ref": "seg-170"
+      },
+      {
+        "locator": "正文:4464-4491",
+        "quote": "市委办公厅、市政府办公厅，市委宣传部（市文明办）、市委",
+        "source_ref": "seg-171"
+      },
+      {
+        "locator": "正文:4492-4521",
+        "quote": "社会工作部、市委网信办，市教育局、市民政局、市国资委、市乡",
+        "source_ref": "seg-172"
+      },
+      {
+        "locator": "正文:4522-4551",
+        "quote": "村振兴和协作交流局，市总工会、市工商联，各前方指挥部（工作",
+        "source_ref": "seg-173"
+      },
+      {
+        "locator": "正文:4552-4566",
+        "quote": "组），各区（新区、合作区）。",
+        "source_ref": "seg-174"
+      },
+      {
+        "locator": "正文:4567-4593",
+        "quote": "中共深圳市委农村工作领导小组2026年5月25日印发",
+        "source_ref": "seg-175"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:277-306",
+            "quote": "振兴活动工作方案》印发给你们，请认真贯彻执行。实施情况请径",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "贯彻执行",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "《深圳市2026年“6·30”助力乡村振兴活动工作方案》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1124-1154",
+            "quote": "1.组织召开“6·30”活动动员电视电话会议。6月上旬，报请",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1251-1284",
+            "quote": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1285-1314",
+            "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1315-1344",
+            "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1345-1374",
+            "quote": "会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1375-1384",
+            "quote": "赠接收单位）配合]",
+            "source_ref": "seg-058"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "组织召开",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "“6·30”活动动员电视电话会议",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1385-1413",
+            "quote": "2.组织召开重点社会组织座谈会。6月，组织召开重点社会组",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1537-1566",
+            "quote": "高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1582-1609",
+            "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+            "source_ref": "seg-066"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "组织召开",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "重点社会组织座谈会",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1610-1639",
+            "quote": "3.组织开展走访活动。5-8月，组织走访企业、社会组织，宣",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1700-1731",
+            "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1732-1760",
+            "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "组织开展走访活动",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "走访企业、社会组织",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1761-1789",
+            "quote": "4.组织做好活动宣传发布。整合广播电视、报刊、新媒体等各",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1884-1913",
+            "quote": "参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1914-1935",
+            "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "组织做好活动宣传发布",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "“6·30”活动宣传",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1948-1979",
+            "quote": "5.举行深圳市2026年“6·30”助力乡村振兴会见爱心企业代",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:1980-2012",
+            "quote": "表活动。拟于6月30日，举行深圳市2026年“6·30”助力乡村",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:2103-2132",
+            "quote": "动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:2133-2162",
+            "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2163-2170",
+            "quote": "接收单位配合）",
+            "source_ref": "seg-086"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "举行",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "深圳市2026年“6·30”助力乡村振兴会见爱心企业代表活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:2171-2200",
+            "quote": "6.开展全市干部职工爱心捐赠活动。6月30日前，各市直及中",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2246-2275",
+            "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2276-2292",
+            "quote": "捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-091"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "开展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "全市干部职工爱心捐赠活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2293-2321",
+            "quote": "7.开展“拥政爱民献爱心”活动。向我市驻军发出倡议，倡议",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2352-2381",
+            "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+            "source_ref": "seg-094"
+          },
+          {
+            "locator": "正文:2382-2399",
+            "quote": "公益基金会等市级捐赠接收单位配合）",
+            "source_ref": "seg-095"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "开展",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "“拥政爱民献爱心”活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2412-2442",
+            "quote": "8.深化社会帮扶赋能乡村发展。依托“6・30”活动平台，支持",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2593-2623",
+            "quote": "“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2624-2646",
+            "quote": "各前方指挥部（工作组），深汕特别合作区配合]",
+            "source_ref": "seg-104"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "深化社会帮扶赋能乡村发展",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "社会帮扶赋能乡村发展",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "执行项目",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2647-2675",
+            "quote": "9.助力推进绿美广东生态建设。鼓励社会力量参与村庄绿化活",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2736-2765",
+            "quote": "绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2766-2783",
+            "quote": "牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-109"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "助力推进绿美广东生态建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "绿美广东生态建设",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "执行项目",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:2784-2813",
+            "quote": "10.助力深汕特别合作区典型村建设。围绕“百千万工程”典型",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2921-2950",
+            "quote": "等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协",
+            "source_ref": "seg-115"
+          },
+          {
+            "locator": "正文:2951-2980",
+            "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-116"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "助力深汕特别合作区典型村建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "深汕特别合作区典型村建设",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "执行项目",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:2981-3011",
+            "quote": "11.开展社区募捐“人人6·30”公益行动。充分发挥互联网优",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:3164-3193",
+            "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3194-3223",
+            "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-12",
+        "predicate": {
+          "text": "开展社区募捐“人人6·30”公益行动",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "社区募捐“人人6·30”公益行动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:3230-3259",
+            "quote": "12.开展消费帮扶系列活动。联动工会系统优先采购帮扶产品，",
+            "source_ref": "seg-125"
+          },
+          {
+            "locator": "正文:3381-3411",
+            "quote": "采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3412-3426",
+            "quote": "各区、市直各部门按分工落实）",
+            "source_ref": "seg-131"
+          }
+        ],
+        "actor_scope_id": "AS-13",
+        "predicate": {
+          "text": "开展消费帮扶系列活动",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "消费帮扶系列活动",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "组织活动",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:3437-3467",
+            "quote": "13.积极推荐“6·30”活动通报表扬对象。根据省工作部署，",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3543-3572",
+            "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3581",
+            "quote": "单位按分工落实）",
+            "source_ref": "seg-138"
+          }
+        ],
+        "actor_scope_id": "AS-14",
+        "predicate": {
+          "text": "积极推荐",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "“6·30”活动通报表扬对象",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "申报推荐",
+          "concept_id": "intent:L1-05"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "申报"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-15",
+        "evidence_refs": [
+          {
+            "locator": "正文:3823-3852",
+            "quote": "（二）加强统筹部署，明确责任分工。“6·30”助力乡村振兴",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3853-3883",
+            "quote": "工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、",
+            "source_ref": "seg-149"
+          },
+          {
+            "locator": "正文:3884-3915",
+            "quote": "各单位要加强领导、精心组织、密切协作，按照2026年活动主题、",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3916-3947",
+            "quote": "工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3948-3977",
+            "quote": "认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3978-4006",
+            "quote": "捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+            "source_ref": "seg-153"
+          }
+        ],
+        "actor_scope_id": "AS-15",
+        "predicate": {
+          "text": "加强统筹部署，明确责任分工",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "“6·30”助力乡村振兴工作",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-16",
+        "evidence_refs": [
+          {
+            "locator": "正文:4047-4076",
+            "quote": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4077-4106",
+            "quote": "捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4107-4138",
+            "quote": "金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4139-4168",
+            "quote": "活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使",
+            "source_ref": "seg-159"
+          },
+          {
+            "locator": "正文:4184-4215",
+            "quote": "用人等各方职责。落实“6·30”活动捐赠资金信息公开等相关工作",
+            "source_ref": "seg-161"
+          },
+          {
+            "locator": "正文:4216-4245",
+            "quote": "要求。建立健全捐赠项目督导机制，确保捐赠项目落地落实、发挥",
+            "source_ref": "seg-162"
+          }
+        ],
+        "actor_scope_id": "AS-16",
+        "predicate": {
+          "text": "规范资金管理，增强监管实效",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "捐赠资金管理",
+          "type": "资金",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "督查检查",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:4250-4277",
+            "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4343-4375",
+            "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4376-4403",
+            "quote": "及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+            "source_ref": "seg-167"
+          }
+        ],
+        "actor_scope_id": "AS-17",
+        "predicate": {
+          "text": "强化总结提升，健全长效机制",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "“6·30”活动长效机制",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "总结提升",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:4343-4375",
+            "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4376-4403",
+            "quote": "及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+            "source_ref": "seg-167"
+          }
+        ],
+        "actor_scope_id": "AS-17",
+        "predicate": {
+          "text": "书面报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "2026年“6·30”活动阶段性进展及成果",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "报送材料",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:277-306",
+            "quote": "振兴活动工作方案》印发给你们，请认真贯彻执行。实施情况请径",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委农村工作领导小组有关成员单位，市直机关工委，市退役军人局、市机关事务管理局，深圳警备区，市红十字会，市慈善会、市教育发展基金会、市关爱行动公益基金会、市社会公益基金会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:157-186",
+                "quote": "市委农村工作领导小组有关成员单位，市直机关工委，市退役军人",
+                "source_ref": "seg-008"
+              },
+              {
+                "locator": "正文:187-216",
+                "quote": "局、市机关事务管理局，深圳警备区，市红十字会，市慈善会、市",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:217-245",
+                "quote": "教育发展基金会、市关爱行动公益基金会、市社会公益基金会：",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1251-1284",
+            "quote": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1285-1314",
+            "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1315-1344",
+            "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+            "source_ref": "seg-056"
+          },
+          {
+            "locator": "正文:1345-1374",
+            "quote": "会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1375-1384",
+            "quote": "赠接收单位）配合]",
+            "source_ref": "seg-058"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市政府办公厅、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1251-1284",
+                "quote": "单位扎实开展好2026年“6·30”活动。[市政府办公厅、市乡村振",
+                "source_ref": "seg-054"
+              },
+              {
+                "locator": "正文:1285-1314",
+                "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+                "source_ref": "seg-055"
+              }
+            ]
+          },
+          {
+            "text": "各区（含大鹏新区、深汕特别合作区）",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1285-1314",
+                "quote": "兴和协作交流局牵头，各区（含大鹏新区、深汕特别合作区，以下",
+                "source_ref": "seg-055"
+              },
+              {
+                "locator": "正文:1315-1344",
+                "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+                "source_ref": "seg-056"
+              }
+            ]
+          },
+          {
+            "text": "市红十字会，市慈善会、市教育发展基金会、市关爱行动公益基金会、市社会公益基金会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1315-1344",
+                "quote": "简称各区）按分工落实，市红十字会，市慈善会、市教育发展基金",
+                "source_ref": "seg-056"
+              },
+              {
+                "locator": "正文:1345-1374",
+                "quote": "会、市关爱行动公益基金会、市社会公益基金会（以下简称市级捐",
+                "source_ref": "seg-057"
+              },
+              {
+                "locator": "正文:1375-1384",
+                "quote": "赠接收单位）配合]",
+                "source_ref": "seg-058"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1385-1413",
+            "quote": "2.组织召开重点社会组织座谈会。6月，组织召开重点社会组",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1537-1566",
+            "quote": "高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1582-1609",
+            "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+            "source_ref": "seg-066"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市民政局、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1537-1566",
+                "quote": "高质量发展，构建长效帮扶机制。（市民政局、市乡村振兴和协作",
+                "source_ref": "seg-064"
+              },
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1582-1609",
+                "quote": "交流局牵头，市级捐赠接收单位按分工落实，各区参照执行）",
+                "source_ref": "seg-066"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1610-1639",
+            "quote": "3.组织开展走访活动。5-8月，组织走访企业、社会组织，宣",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1700-1731",
+            "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1732-1760",
+            "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1700-1731",
+                "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市民政局、市国资委、市工商联，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1700-1731",
+                "quote": "参与“6·30”活动。（市乡村振兴和协作交流局牵头，市民政局、",
+                "source_ref": "seg-070"
+              },
+              {
+                "locator": "正文:1732-1760",
+                "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-071"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1732-1760",
+                "quote": "市国资委、市工商联，市级捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-071"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1761-1789",
+            "quote": "4.组织做好活动宣传发布。整合广播电视、报刊、新媒体等各",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1884-1913",
+            "quote": "参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1914-1935",
+            "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委宣传部、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1884-1913",
+                "quote": "参与的浓厚氛围。（市委宣传部、市乡村振兴和协作交流局牵头，",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1914-1935",
+                "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+                "source_ref": "seg-077"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1914-1935",
+                "quote": "市级捐赠接收单位按分工落实，各区对照执行）",
+                "source_ref": "seg-077"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1948-1979",
+            "quote": "5.举行深圳市2026年“6·30”助力乡村振兴会见爱心企业代",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2103-2132",
+            "quote": "动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:2133-2162",
+            "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2163-2170",
+            "quote": "接收单位配合）",
+            "source_ref": "seg-086"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委办公厅、市政府办公厅、市委宣传部、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2103-2132",
+                "quote": "动形式，丰富活动成果。（市委办公厅、市政府办公厅、市委宣传",
+                "source_ref": "seg-084"
+              },
+              {
+                "locator": "正文:2133-2162",
+                "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+                "source_ref": "seg-085"
+              }
+            ]
+          },
+          {
+            "text": "市机关事务管理局，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2133-2162",
+                "quote": "部、市乡村振兴和协作交流局牵头，市机关事务管理局，市级捐赠",
+                "source_ref": "seg-085"
+              },
+              {
+                "locator": "正文:2163-2170",
+                "quote": "接收单位配合）",
+                "source_ref": "seg-086"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:2171-2200",
+            "quote": "6.开展全市干部职工爱心捐赠活动。6月30日前，各市直及中",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2246-2275",
+            "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2276-2292",
+            "quote": "捐赠接收单位配合，各区对照执行）",
+            "source_ref": "seg-091"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市直机关工委、市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2246-2275",
+                "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+                "source_ref": "seg-090"
+              }
+            ]
+          },
+          {
+            "text": "市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2246-2275",
+                "quote": "捐赠活动。（市直机关工委、市乡村振兴和协作交流局牵头，市级",
+                "source_ref": "seg-090"
+              },
+              {
+                "locator": "正文:2276-2292",
+                "quote": "捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-091"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2276-2292",
+                "quote": "捐赠接收单位配合，各区对照执行）",
+                "source_ref": "seg-091"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2293-2321",
+            "quote": "7.开展“拥政爱民献爱心”活动。向我市驻军发出倡议，倡议",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2352-2381",
+            "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+            "source_ref": "seg-094"
+          },
+          {
+            "locator": "正文:2382-2399",
+            "quote": "公益基金会等市级捐赠接收单位配合）",
+            "source_ref": "seg-095"
+          }
+        ],
+        "actors": [
+          {
+            "text": "深圳警备区、市退役军人局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2352-2381",
+                "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+                "source_ref": "seg-094"
+              }
+            ]
+          },
+          {
+            "text": "市关爱行动公益基金会等市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2352-2381",
+                "quote": "命老区乡村振兴。（深圳警备区、市退役军人局牵头，市关爱行动",
+                "source_ref": "seg-094"
+              },
+              {
+                "locator": "正文:2382-2399",
+                "quote": "公益基金会等市级捐赠接收单位配合）",
+                "source_ref": "seg-095"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2412-2442",
+            "quote": "8.深化社会帮扶赋能乡村发展。依托“6・30”活动平台，支持",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2593-2623",
+            "quote": "“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，",
+            "source_ref": "seg-103"
+          },
+          {
+            "locator": "正文:2624-2646",
+            "quote": "各前方指挥部（工作组），深汕特别合作区配合]",
+            "source_ref": "seg-104"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2593-2623",
+                "quote": "“百千万工程”探索可持续路径。[市乡村振兴和协作交流局牵头，",
+                "source_ref": "seg-103"
+              }
+            ]
+          },
+          {
+            "text": "各前方指挥部（工作组），深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2624-2646",
+                "quote": "各前方指挥部（工作组），深汕特别合作区配合]",
+                "source_ref": "seg-104"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2647-2675",
+            "quote": "9.助力推进绿美广东生态建设。鼓励社会力量参与村庄绿化活",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2736-2765",
+            "quote": "绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2766-2783",
+            "quote": "牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-109"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2736-2765",
+                "quote": "绿美广东生态建设。（市乡村振兴和协作交流局、深汕特别合作区",
+                "source_ref": "seg-108"
+              },
+              {
+                "locator": "正文:2766-2783",
+                "quote": "牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-109"
+              }
+            ]
+          },
+          {
+            "text": "各区、市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2766-2783",
+                "quote": "牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-109"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:2784-2813",
+            "quote": "10.助力深汕特别合作区典型村建设。围绕“百千万工程”典型",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2921-2950",
+            "quote": "等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协",
+            "source_ref": "seg-115"
+          },
+          {
+            "locator": "正文:2951-2980",
+            "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+            "source_ref": "seg-116"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、深汕特别合作区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2921-2950",
+                "quote": "等方式，支持深汕特别合作区全域打造典型村。（市乡村振兴和协",
+                "source_ref": "seg-115"
+              },
+              {
+                "locator": "正文:2951-2980",
+                "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-116"
+              }
+            ]
+          },
+          {
+            "text": "各区、市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2951-2980",
+                "quote": "作交流局、深汕特别合作区牵头，各区、市级捐赠接收单位配合）",
+                "source_ref": "seg-116"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-12",
+        "evidence_refs": [
+          {
+            "locator": "正文:2981-3011",
+            "quote": "11.开展社区募捐“人人6·30”公益行动。充分发挥互联网优",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:3164-3193",
+            "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:3194-3223",
+            "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3193",
+                "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市委社会工作部、市委网信办、市民政局，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3193",
+                "quote": "兴和城乡区域协调发展。（市乡村振兴和协作交流局牵头，市委社",
+                "source_ref": "seg-123"
+              },
+              {
+                "locator": "正文:3194-3223",
+                "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+                "source_ref": "seg-124"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3194-3223",
+                "quote": "会工作部、市委网信办、市民政局，市级捐赠接收单位配合，各区",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-13",
+        "evidence_refs": [
+          {
+            "locator": "正文:3230-3259",
+            "quote": "12.开展消费帮扶系列活动。联动工会系统优先采购帮扶产品，",
+            "source_ref": "seg-125"
+          },
+          {
+            "locator": "正文:3381-3411",
+            "quote": "采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，",
+            "source_ref": "seg-130"
+          },
+          {
+            "locator": "正文:3412-3426",
+            "quote": "各区、市直各部门按分工落实）",
+            "source_ref": "seg-131"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局、市总工会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3381-3411",
+                "quote": "采购额超180亿元。（市乡村振兴和协作交流局、市总工会牵头，",
+                "source_ref": "seg-130"
+              }
+            ]
+          },
+          {
+            "text": "各区、市直各部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3412-3426",
+                "quote": "各区、市直各部门按分工落实）",
+                "source_ref": "seg-131"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-14",
+        "evidence_refs": [
+          {
+            "locator": "正文:3437-3467",
+            "quote": "13.积极推荐“6·30”活动通报表扬对象。根据省工作部署，",
+            "source_ref": "seg-133"
+          },
+          {
+            "locator": "正文:3543-3572",
+            "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+            "source_ref": "seg-137"
+          },
+          {
+            "locator": "正文:3573-3581",
+            "quote": "单位按分工落实）",
+            "source_ref": "seg-138"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3543-3572",
+                "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+                "source_ref": "seg-137"
+              }
+            ]
+          },
+          {
+            "text": "各区，市级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3543-3572",
+                "quote": "深圳动能。（市乡村振兴和协作交流局牵头，各区，市级捐赠接收",
+                "source_ref": "seg-137"
+              },
+              {
+                "locator": "正文:3573-3581",
+                "quote": "单位按分工落实）",
+                "source_ref": "seg-138"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-15",
+        "evidence_refs": [
+          {
+            "locator": "正文:3823-3852",
+            "quote": "（二）加强统筹部署，明确责任分工。“6·30”助力乡村振兴",
+            "source_ref": "seg-148"
+          },
+          {
+            "locator": "正文:3853-3883",
+            "quote": "工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、",
+            "source_ref": "seg-149"
+          },
+          {
+            "locator": "正文:3884-3915",
+            "quote": "各单位要加强领导、精心组织、密切协作，按照2026年活动主题、",
+            "source_ref": "seg-150"
+          },
+          {
+            "locator": "正文:3916-3947",
+            "quote": "工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要",
+            "source_ref": "seg-151"
+          },
+          {
+            "locator": "正文:3948-3977",
+            "quote": "认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级",
+            "source_ref": "seg-152"
+          },
+          {
+            "locator": "正文:3978-4006",
+            "quote": "捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+            "source_ref": "seg-153"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3853-3883",
+                "quote": "工作在市委农村工作领导小组的坚强领导和统筹协调下开展。各区、",
+                "source_ref": "seg-149"
+              },
+              {
+                "locator": "正文:3884-3915",
+                "quote": "各单位要加强领导、精心组织、密切协作，按照2026年活动主题、",
+                "source_ref": "seg-150"
+              }
+            ]
+          },
+          {
+            "text": "各区“6·30”活动牵头部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3916-3947",
+                "quote": "工作任务和职责分工切实抓好落实。各区“6·30”活动牵头部门要",
+                "source_ref": "seg-151"
+              },
+              {
+                "locator": "正文:3948-3977",
+                "quote": "认真抓好本地区活动的宣传发动、组织实施及日常事务工作。各级",
+                "source_ref": "seg-152"
+              }
+            ]
+          },
+          {
+            "text": "各级捐赠接收单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3978-4006",
+                "quote": "捐赠接收单位要在同级牵头部门的统一部署下高标准完成各项工",
+                "source_ref": "seg-153"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-16",
+        "evidence_refs": [
+          {
+            "locator": "正文:4047-4076",
+            "quote": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动",
+            "source_ref": "seg-156"
+          },
+          {
+            "locator": "正文:4077-4106",
+            "quote": "捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资",
+            "source_ref": "seg-157"
+          },
+          {
+            "locator": "正文:4107-4138",
+            "quote": "金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴",
+            "source_ref": "seg-158"
+          },
+          {
+            "locator": "正文:4139-4168",
+            "quote": "活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使",
+            "source_ref": "seg-159"
+          },
+          {
+            "locator": "正文:4184-4215",
+            "quote": "用人等各方职责。落实“6·30”活动捐赠资金信息公开等相关工作",
+            "source_ref": "seg-161"
+          },
+          {
+            "locator": "正文:4216-4245",
+            "quote": "要求。建立健全捐赠项目督导机制，确保捐赠项目落地落实、发挥",
+            "source_ref": "seg-162"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4047-4076",
+                "quote": "（三）规范资金管理，增强监管实效。严格遵守“6·30”活动",
+                "source_ref": "seg-156"
+              },
+              {
+                "locator": "正文:4077-4106",
+                "quote": "捐赠管理办法和捐赠财产使用管理意见等规定，加强和规范捐赠资",
+                "source_ref": "seg-157"
+              },
+              {
+                "locator": "正文:4107-4138",
+                "quote": "金管理和使用，按照《关于进一步明确我市“6·30”助力乡村振兴",
+                "source_ref": "seg-158"
+              },
+              {
+                "locator": "正文:4139-4168",
+                "quote": "活动捐赠工作的通知》要求，落实好牵头部门、捐赠接收单位、使",
+                "source_ref": "seg-159"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-17",
+        "evidence_refs": [
+          {
+            "locator": "正文:4250-4277",
+            "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+            "source_ref": "seg-163"
+          },
+          {
+            "locator": "正文:4343-4375",
+            "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+            "source_ref": "seg-166"
+          },
+          {
+            "locator": "正文:4376-4403",
+            "quote": "及成果，于10月1日前书面报送市乡村振兴和协作交流局。",
+            "source_ref": "seg-167"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4250-4277",
+                "quote": "（四）强化总结提升，健全长效机制。各区、各单位要及时总",
+                "source_ref": "seg-163"
+              },
+              {
+                "locator": "正文:4343-4375",
+                "quote": "活动持续走深走实；要认真总结2026年“6·30”活动阶段性进展",
+                "source_ref": "seg-166"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:955e711761215286:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:24a13a7106585883:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:41cbc7a9fd8b8269:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b58bd6bb3d65ddf2:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:39364daf87bd91a6:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:fbf67908ecaeb7ac:None"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:57bd45cc776608d9:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1240d8e3ece4c8af:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:1a2bd17ccba97e4c:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:7ad7f7dca8683be9:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:aa5a551ce3692ccd:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-12",
+        "actor_scope_ids": [
+          "AS-12"
+        ],
+        "source_matter_ref": "M-12",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:3fa0aa4edf1d0a39:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-13",
+        "actor_scope_ids": [
+          "AS-13"
+        ],
+        "source_matter_ref": "M-13",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:0f1ffa9fcc496378:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-14",
+        "actor_scope_ids": [
+          "AS-14"
+        ],
+        "source_matter_ref": "M-14",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:66cdfbf36120673c:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-15",
+        "actor_scope_ids": [
+          "AS-15"
+        ],
+        "source_matter_ref": "M-15",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:f81a75f1ad211265:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-016",
+        "work_item_id": "wi-016",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-16",
+        "actor_scope_ids": [
+          "AS-16"
+        ],
+        "source_matter_ref": "M-16",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:50578593f19a336d:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-017",
+        "work_item_id": "wi-017",
+        "action_claim_ids": [
+          "AC-17"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:9f0d31246a047ca5:0"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-018",
+        "work_item_id": "wi-018",
+        "action_claim_ids": [
+          "AC-18"
+        ],
+        "actor_scope_id": "AS-17",
+        "actor_scope_ids": [
+          "AS-17"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:4c939bd4f2649e6c:None"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [
+      {
+        "actor_scope_id": "AS-17",
+        "matter_ref": "M-1",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18"
+        ],
+        "code": "possible_responsibility_matter_under_split",
+        "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+      }
+    ],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 18,
+        "actor_scope_count": 17,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 18,
+        "work_item_count": 18,
+        "responsibility_matter_count": 18,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [
+      {
+        "status": "accepted_with_remaining_ambiguity",
+        "affected_claim_ids": [
+          "AC-17",
+          "AC-18"
+        ],
+        "before": {
+          "AC-17": "M-17",
+          "AC-18": "M-17"
+        },
+        "after": {
+          "AC-17": "M-1",
+          "AC-18": "M-1"
+        },
+        "work_item_count": 18,
+        "remaining_ambiguities": [
+          {
+            "actor_scope_id": "AS-17",
+            "matter_ref": "M-1",
+            "action_claim_ids": [
+              "AC-17",
+              "AC-18"
+            ],
+            "code": "possible_responsibility_matter_under_split",
+            "detail": "同一责任事项包含多个不同实质对象类型，且没有共同结果或连接关系，需局部复核是否可独立分办和验收"
+          }
+        ],
+        "decision_boundary": "模型只重分组既有ActionClaim，不修改事实、不接触单位知识、不产生角色"
+      }
+    ],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [
+          "贯彻执行"
+        ],
+        "mixed_item_hits": [
+          "分工",
+          "牵头",
+          "配合",
+          "报送"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "一、",
+          "二、",
+          "三、",
+          "四、",
+          "五、",
+          "1.",
+          "2.",
+          "3.",
+          "4.",
+          "5.",
+          "6.",
+          "7.",
+          "8.",
+          "9.",
+          "10.",
+          "11.",
+          "12.",
+          "13."
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

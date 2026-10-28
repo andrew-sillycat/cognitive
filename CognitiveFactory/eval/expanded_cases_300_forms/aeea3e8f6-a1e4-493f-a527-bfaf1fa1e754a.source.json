@@ -1,0 +1,79 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aeea3e8f6-a1e4-493f-a527-bfaf1fa1e754a",
+  "source_fingerprint": "1a0d94086a26da79d5c524f150b6412ef7406f38bc450b2743efede06a98f874",
+  "package_fingerprint": "91415fe312b5d96b2736b8f3abcd679765c84d83a70c1773d2acc26d9cf25aa1",
+  "document": {
+    "title": "市规划和自然资源局关于做好2026年“龙舟水”期间地质灾害、危险边坡和地面坍塌防范相关工作的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "43139ee9214d5ced8d0133d39dc29931eca4224faf13c25ca2aa7a0574bf1a3a",
+      "path": "验证数据集-300-md/aeea3e8f6-a1e4-493f-a527-bfaf1fa1e754a_市规划和自然资源局关于做好2026年“龙舟水”期间地质灾害、危险边坡和地面坍塌防/市规划和自然资源局关于做好2026年“龙舟水”期间地质灾害、危险边坡和地面坍塌防范相关工作的函.ofd.md",
+      "name": "市规划和自然资源局关于做好2026年“龙舟水”期间地质灾害、危险边坡和地面坍塌防范相关工作的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5828,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "c48e6bb814b3751bce6f14672be6ce7988c636b9de17a2428f676d16ddd7f2f3",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 5291,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于做好2026年“龙舟水”期间地质灾害、危险边坡和地面坍塌防范相关工作的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1686号\n市规划和自然资源局关于做好2026年\n“龙舟水”期间地质灾害、危险边坡\n和地面坍塌防范相关工作的函\n各有关单位：\n我市（含深汕特别合作区）现已进入“龙舟水”关键时期，\n根据气象部门预测，2026年我市“龙舟水”降水集中期将延长\n至6月底，降水前少后多、过程偏强、热带系统活跃，预计“龙\n舟水”期间有1-2个台风登陆或者严重影响我省，从5月底开始\n有5轮强降雨过程，特别是6月下旬可能出现连续性暴雨过程,\n地质灾害发生风险急剧攀升，我市坪山、大鹏、深汕三区地质灾\n害风险较高。为深入贯彻习近平总书记关于防灾减灾救灾系列重\n要指示精神，严格落实国家、省、市有关工作部署和要求，现请\n各单位全力做好“龙舟水”期间我市地质灾害、危险边坡和地面\n坍塌防治工作，具体事项如下：\n一、提高政治站位，压实防灾责任\n各区、各部门要切实提高政治站位和思想认识，牢固树立风\n\n## 第 2 页\n\n险意识和底线思维，充分认识“龙舟水”期间地质灾害、危险边\n坡和地面坍塌致灾风险高，做好防范应对工作的重要性和特殊\n性。要坚决克服麻痹松懈思想、厌战情绪、松劲心态和经验主义，\n深刻认识到做好“龙舟水”地质灾害、危险边坡和地面坍塌防范\n工作是践行习近平新时代中国特色社会主义思想、统筹高质量发\n展和高水平安全的政治任务，是树立和践行正确政绩观的重要举\n措。要强化责任担当，时刻绷紧防范安全风险这根弦，压紧压实\n防治责任，切实守护人民群众生命财产安全。\n二、深入排查隐患，强化行业监管\n各区、各部门要强化重要交通干线、铁路沿线、重要能源设\n施周边及沿线、削坡建房、旅游景区、公园绿道、学校、林场、\n度假休闲场所、水库库区、工矿厂区、施工工地、临时工棚和施\n工便道等重点区域的地质灾害隐患点和危险边坡巡查排查与风\n险防范。要依托防御“一张图”，结合地质灾害气象风险预警和\n暴雨预警情况，加大重点防御区的巡查监测力度，发现异常果断\n处置。辖区政府及住建、交通、水务等部门要进一步加强软土和\n岩溶发育地区在建工程监管、巡查排查和专业监测等工作，督促\n建设单位落实施工范围及周边区域的施工风险管控措施，防范施\n工引发地面沉降和岩溶塌陷。要持续开展全市道路地面坍塌隐患\n探地雷达检测，重点检测排水管涵上方以及重要设施周边的车道\n与人行道，提前发现隐患并及时处置，将地面坍塌遏制在萌芽状\n态。\n三、加强监测预警，及时联动响应\n—2—\n\n## 第 3 页\n\n各区、各部门要24小时紧盯雨情、水情及地质灾害和危险\n边坡风险变化，密切关注地质灾害气象风险预警信息，尤其是“高\n考”、“中考”、“端午节”等重点时段，按要求落实各项防御\n工作，及时通过多种渠道向辖区管理人员、群测群防人员和公众\n发布预警信息。各区、各部门要加强对监测数据的分析和研判，\n一旦发现监测数据异常、出现可能发生灾险情的迹象，要及时报\n告并发出预警，紧密结合防御“一张图”提醒周边人员避险，及\n时果断撤离和妥善安置涉险人员，并做好撤离群众引导工作，避\n免撤离群众擅自返回危险区域，形成有预警、有叫应、有行动、\n有反馈的工作闭环。\n四、加快工程治理，动态更新数据\n各区要在确保安全的前提下加快推进地质灾害隐患点和危\n险边坡工程治理进度，督促指导施工单位严格按照施工安全防范\n工作要点等要求，切实做好施工期间现场管理、安全管理、质量\n管理等各项工作。要督促相关责任单位加快将地质灾害隐患点和\n危险边坡的信息录入“深圳市地质灾害防治三维信息系统”，及\n时做好数据汇交和动态更新等工作。降雨期间，要指导施工单位\n在保障安全的前提下做好边坡监测和巡查，发现险情及时上报解\n决，确保工程周边群众和施工人员安全，切实防范安全事故。住\n建、交通、水务部门应根据“三管三必须”的原则，加大工程质\n量审查与处罚力度，严格检查地铁、公路隧道、综合管廊、给排\n水管道、燃气管道以及深基坑等地下建设过程中违反《建设工程\n质量管理条例》（国务院令第279号）的行为，杜绝因施工质量\n—3—\n\n## 第 4 页\n\n问题遗留地面坍塌隐患。\n五、加强值班值守，强化信息报送\n各区、各部门要严守三防工作纪律，严格落实汛期值班制度\n和领导带班制度，及时、准确报告灾情、险情信息。要充分发挥\n驻点专家作用，做好应急处置准备工作，提前落实好人员、车辆\n和装备，保一旦出现灾情险情，可及时赶赴现场进行应急处置。\n要加强基层群测群防人员的安全防护，在巡查值守、抢险救援等\n工作中严格落实安全防护措施，确保人员自身安全。各区、各部\n门要建立完善复盘评估机制，每轮强降雨或“龙舟水”结束后，\n及时复盘评估，总结成功经验，剖析短板不足，及时调整和整改，\n切实做到举一反三、健全机制、堵塞漏洞，不断提升汛期地质灾\n害防御能力。\n市规划和自然资源局\n2026年5月29日\n（联系人：黄倩倩，联系电话：83536274、13428718754）\n公开方式：依申请公开\n—4—",
+    "primary_text_sha256": "5bc4de758e46e263104eb2adbeb948852e9c6593801ebc3b3be181bfebb94a84",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 0,
+      "source_ref": null,
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": [
+      {
+        "code": "no_explicit_assignment_phrase",
+        "detail": "表单没有可定位的牵头/负责/会同/配合责任短语"
+      }
+    ]
+  },
+  "official_form_candidates": []
+}

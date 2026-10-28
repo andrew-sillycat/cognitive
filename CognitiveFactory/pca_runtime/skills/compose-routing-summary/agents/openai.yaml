@@ -1,0 +1,5 @@
+interface:
+  display_name: "拟办摘要生成"
+  short_description: "把已裁决的主办协办结论转成拟办意见文字"
+  default_prompt: "Use $compose-routing-summary to compose the routing summary."
+

@@ -1,0 +1,340 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7543a56d-da56-4fd5-8e83-14daa758768da",
+  "source_fingerprint": "d2aaf21f335071b9db8e1682d2278a0d7ed3118664663e1f0963b8c84306675b",
+  "package_fingerprint": "86c2de4f704fd96901059ab19312244ce3b60b82503e0d4cbebdcc262e7085f0",
+  "document": {
+    "title": "7.8市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函",
+    "sender": "市市场监管局",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "010b3e91fc28c2fcd4ca679f0cdcb0a312c8a2f984f580f7e5e8e25c676faf0f",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 131712,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a324d000c342b528da22c1681d52e1c1b04ffd95b26d39e5da0f7dc87c164cdd",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.doc",
+      "name": "市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.doc",
+      "format": "doc",
+      "size_bytes": 17920,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c0e18d1646fdf82f6bb6092588b652f0a5e5b83645ac9d0a435cd3ec6fbb9d71",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.ofd",
+      "name": "市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 90010,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "1e68bda28ee5cf6c3b528da6cf3b11fa49f318f4a3a59123d8a65127e82c6a04",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/附件1.《深圳市知识产权公共服务机构共性服务事项清单》（第二版）.xls",
+      "name": "附件1.《深圳市知识产权公共服务机构共性服务事项清单》（第二版）.xls",
+      "format": "xls",
+      "size_bytes": 41984,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "8007ae5ecf6b45ff1a25a00ee12ec1a138e3636630a2870fa24be42d9aa34971",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/附件2.深圳市知识产权公共服务事项办事指南（第三版）.wps",
+      "name": "附件2.深圳市知识产权公共服务事项办事指南（第三版）.wps",
+      "format": "wps",
+      "size_bytes": 958464,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d3e5c6f8fec43487b3a2581f4bedb658f4e64013410864f943542cdd0c5c22c6",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/附件3.深圳市知识产权公共服务事项清单（第三版）.doc",
+      "name": "附件3.深圳市知识产权公共服务事项清单（第三版）.doc",
+      "format": "doc",
+      "size_bytes": 168960,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "12adf2bf0431edc5f342abab214a0c9a2244a71684d65a7eb649466eabafa630",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 45993,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9ea12fcf9ff773e19ea1967e26993f537aef7132361b59fd7119f50d4e988208",
+      "path": "a7543a56d-da56-4fd5-8e83-14daa758768da/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4505,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市市场监督管理局市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）、市前海管理局、各有关单位：为贯彻落实《国家知识产权局关于加强知识产权公共服务机构管理高质量开展知识产权公共服务的意见》（国知发服字〔2026〕20号）《国家知识产权局办公室关于推进知识产权公共服务标准化规范化便利化的意见》（国知办发服字〔2024〕31号），进一步完善我市知识产权公共服务体系，规范服务内容，统一办事标准，提升公共服务工作质效，我局编制了《深圳市知识产权公共服务机构共性服务事项清单》（第二版）、《深圳市知识产权公共服务机构办事指南》（第三版）、《深圳市知识产权公共服务事项清单》（第三版）。现征求各有关单位意见，请于2026年7月8日（星期三）16:00前通过OA反馈部门意见，逾期未反馈视为无意见。特此致函。\n\n## 第 2 页\n\n-2-附件：1.《深圳市知识产权公共服务机构共性服务事项清单》（第二版）2.《深圳市知识产权公共服务机构办事指南》（第三版）3.《深圳市知识产权公共服务事项清单》（第三版）深圳市市场监督管理局2026年7月7日（联系人：高楠，联系电话：83070126）",
+    "primary_text_sha256": "fe1ae82efaaafa3347bd9d8f8ba9598b3c402be2c59a782625b2cabd07538c9d",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.ofd",
+      "text_source_path": "a7543a56d-da56-4fd5-8e83-14daa758768da/原文/市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函.ofd",
+      "text_source_sha256": "c0e18d1646fdf82f6bb6092588b652f0a5e5b83645ac9d0a435cd3ec6fbb9d71",
+      "primary_text_chars": 547,
+      "selected_text_chars": 547
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:12adf2bf0431edc5f342abab214a0c9a2244a71684d65a7eb649466eabafa630",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请于2026年7月8日（星期三）16:00前通过OA反馈部门意见，逾期未反馈视为无意见。",
+        "start": 359,
+        "end": 403,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年7月8日（星期三）16:00前",
+        "deadline_texts": [
+          "于2026年7月8日（星期三）16:00前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:359-403",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "请于2026年7月8日（星期三）16:00前通过OA反馈部门意见，逾期未反馈视为无意见。",
+          "actions": [
+            "反馈"
+          ],
+          "object": "部门意见，逾期未反馈视为无意见",
+          "deadline_texts": [
+            "2026年7月8日"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-348",
+          "source_quote": "## 第 1 页 深圳市市场监督管理局市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）、市前海管理局、各有关单位：为贯彻落实《国家知识产权局关于加强知识产权公共服务机构管理高质量开展知识产权公共服务的意见》（国知发服字〔2026〕20号）《国家知识产权局办公室关于推进知识产权公共服务标准化规范化便利化的意见》（国知办发服字〔2024〕31号），进一步完善我市知识产权公共服务体系，规范服务内容，统一办事标准，提升公共服务工作质效，我局编制了《深圳市知识产权公共服务机构共性服务事项清单》（第二版）、《深圳市知识产权公共服务机构办事指南》（第",
+          "actions": [
+            "编制",
+            "推进",
+            "落实",
+            "监管",
+            "完善",
+            "提升",
+            "开展"
+          ],
+          "object": "局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）、市前海管理局、各有关单位：为贯彻落实《国家知识产权局关于加强知识产权公共服务机构管理高质量开展知识产权",
+          "actors": [
+            {
+              "source_actor": "深圳市市场监督管理局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市市场监督管理局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市市场监管局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市监局福田",
+          "source_actor": "深圳市市场监督管理局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:506-516",
+          "source_quote": "-2-附件：1.《深圳市知识产权公共服务机构共性服务事项清单》（第二版）2.《深圳市知识产权公共服务机构办事指南》（第三版）3.《深圳市知识产权公共服务事项清单》（第三版）深圳市市场监督管理局2026年7月7日（联系人：高楠，联系电话：83070126）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月8日（星期三）16:00前",
+      "2026年7月8日"
+    ],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-963d3ab0c709747fbf20",
+      "case_id": "a7543a56d-da56-4fd5-8e83-14daa758768da",
+      "role": "lead",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:12adf2bf0431edc5f342abab214a0c9a2244a71684d65a7eb649466eabafa630",
+      "quote": "转办意见：接市市场监管局关于征求《深圳市知识产权公共服务机构共性服务事项清单》（第二版）等有关文件意见的函，转请市市场监管局福田局牵头研提意见，并于7月8日16:00前将意见反馈市市场监管局",
+      "locator": "chars:135-230",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+  "source_fingerprint": "a2a46f919aa7e987426937ba03ec536958467a731555f517284b182259171116",
+  "package_fingerprint": "48f3db733af1338070d85b2081d0df320a1818991bd35a09b4e75da2aeea637d",
+  "document": {
+    "title": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "42de01f116da4a2ea48458c01770213274113ede86217e859edaa8b165889bb3",
+      "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md",
+      "name": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md",
+      "format": "docx",
+      "size_bytes": 1396,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "cc0ebd9f714cf3b7eebe868937a0e1fcf59e219d220e162732b58ba3a3c52e33",
+      "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+      "name": "附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 6686,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f7518b1d132a2bd69fd85e5d30b80a869a4d8f1a7bada7d17a0cc3469a31baf1",
+      "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.ofd.md",
+      "name": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1485,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md\n\n河套发展署关于征求《国家药品监督管理局\n\n药品审评检查大湾区分中心和医疗器械技术\n\n审评检查大湾区分中心区署协同保障机制\n\n（意见征求稿）》意见的函\n\n福田区人民政府：\n\n为贯彻落实市领导关于国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心各项保障的部署，充分发挥福田区及河套发展署各自资源优势，结合工作实际，我署会同市市场监管局福田局制订《关于国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》（下称《保障机制》），具体内容详见附件，现征求贵单位意见，并报送1名熟悉业务的骨干参与有关工作，加强日常工作对接。下一步将结合反馈意见修订完善，并提请区署联席会研究。\n\n请于5月12日（星期二）12:00前将《保障机制》书面意见及联络表反馈至我署(电子版材料可通过粤政易先行发送至我署联系人。\n\n此函。\n\n附件：国家药品监督管理局药品审评检查大湾区分中心和\n\n医疗器械技术审评检查大湾区分中心区署协同保障\n\n机制（征求意见稿）\n\n河套发展署\n\n2026年5月10日\n\n（联系人：郑宇辰，联系电话：13538137039）",
+    "primary_text_sha256": "5a3a1948f60465f9aa7d33b5f6a8298e8d38425ae6a9e8c4a7fe05534c91222a",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f7518b1d132a2bd69fd85e5d30b80a869a4d8f1a7bada7d17a0cc3469a31baf1",
+        "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:193-222",
+            "source_quote": "实际，我署会同市市场监管局福田局制订《关于国家药品监督管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:282-311",
+            "source_quote": "具体内容详见附件，现征求贵单位意见，并报送1名熟悉业务的",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "cc0ebd9f714cf3b7eebe868937a0e1fcf59e219d220e162732b58ba3a3c52e33",
+        "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:582-639",
+            "source_quote": "其中，市市场监管局福田局有关负责同志任组长，负责牵头统筹对接双中心涉及区属相关职能的需求，协调区有关部门推进落实；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:639-697",
+            "source_quote": "区投促局、河套发展署科技与人才部有关负责同志任副组长，负责协调区署联席会有关事项，统筹督促区、署各部门落实有关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1072-1103",
+            "source_quote": "由署规划建设部会同区住建局、区建工署等单位开展验收及移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1103-1153",
+            "source_quote": "二是双中心搬至永久办公场地（河套科创中心）后，由署园区服务部会同区物业中心跟进与双中心签订租赁合同。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1165-1231",
+            "source_quote": "由市市场监管局福田局牵头对接双中心，定期收集双中心关于保障性住房的需求，通过区委区府办报区领导同意后，请区住建局、区财政局跟进落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1244-1296",
+            "source_quote": "由市市场监管局福田局牵头对接双中心，定期收集有关需求，通过区委区府办报区领导同意后，请区教育局跟进落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1309-1378",
+            "source_quote": "由河套发展署科技与人才部与市市场监管局福田局共同牵头，按河套发展署和区属单位有关职能与双中心对接，收集各项需求，统筹协调相关部门落实保障。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1391-1438",
+            "source_quote": "由署科技与人才部会同区科工局，为园区企业与双中心搭建沟通渠道，开展各项咨询与产业对接有关服务。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1644",
+            "source_quote": "建立区署常态化协同会商机制，实行 “需求收集、快速响应、分工办理、限时办结、结果反馈” 全流程闭环管理，区署联动、部门配合，优先配置资源、优先办理手续、优先保障供给，确保各项保障措施落地落细、精准高效，全面支撑两双中心平稳运行与高质量发展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1824-1924",
+            "source_quote": "双中心向福田区正式发函提交需求→市市场监管局福田局收集来函呈报区委区府办→区委区府办明确相关承办部门→报分管区领导审核→区相关部门办理→反馈市市场监管局福田局（必要时请区投促局统筹推动）→反馈双中心。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2028-2089",
+            "source_quote": "双中心提交日常需求→市市场监管局福田局收集→必要时区投促局汇总并发区、署相关部门办理→反馈市市场监管局福田局→反馈双中心。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 13,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f7518b1d132a2bd69fd85e5d30b80a869a4d8f1a7bada7d17a0cc3469a31baf1",
+        "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:193-222",
+            "source_quote": "实际，我署会同市市场监管局福田局制订《关于国家药品监督管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:282-311",
+            "source_quote": "具体内容详见附件，现征求贵单位意见，并报送1名熟悉业务的",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "cc0ebd9f714cf3b7eebe868937a0e1fcf59e219d220e162732b58ba3a3c52e33",
+        "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:582-639",
+            "source_quote": "其中，市市场监管局福田局有关负责同志任组长，负责牵头统筹对接双中心涉及区属相关职能的需求，协调区有关部门推进落实；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:639-697",
+            "source_quote": "区投促局、河套发展署科技与人才部有关负责同志任副组长，负责协调区署联席会有关事项，统筹督促区、署各部门落实有关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1072-1103",
+            "source_quote": "由署规划建设部会同区住建局、区建工署等单位开展验收及移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1103-1153",
+            "source_quote": "二是双中心搬至永久办公场地（河套科创中心）后，由署园区服务部会同区物业中心跟进与双中心签订租赁合同。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1165-1231",
+            "source_quote": "由市市场监管局福田局牵头对接双中心，定期收集双中心关于保障性住房的需求，通过区委区府办报区领导同意后，请区住建局、区财政局跟进落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1244-1296",
+            "source_quote": "由市市场监管局福田局牵头对接双中心，定期收集有关需求，通过区委区府办报区领导同意后，请区教育局跟进落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1309-1378",
+            "source_quote": "由河套发展署科技与人才部与市市场监管局福田局共同牵头，按河套发展署和区属单位有关职能与双中心对接，收集各项需求，统筹协调相关部门落实保障。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1391-1438",
+            "source_quote": "由署科技与人才部会同区科工局，为园区企业与双中心搭建沟通渠道，开展各项咨询与产业对接有关服务。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1644",
+            "source_quote": "建立区署常态化协同会商机制，实行 “需求收集、快速响应、分工办理、限时办结、结果反馈” 全流程闭环管理，区署联动、部门配合，优先配置资源、优先办理手续、优先保障供给，确保各项保障措施落地落细、精准高效，全面支撑两双中心平稳运行与高质量发展。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1824-1924",
+            "source_quote": "双中心向福田区正式发函提交需求→市市场监管局福田局收集来函呈报区委区府办→区委区府办明确相关承办部门→报分管区领导审核→区相关部门办理→反馈市市场监管局福田局（必要时请区投促局统筹推动）→反馈双中心。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2028-2089",
+            "source_quote": "双中心提交日常需求→市市场监管局福田局收集→必要时区投促局汇总并发区、署相关部门办理→反馈市市场监管局福田局→反馈双中心。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

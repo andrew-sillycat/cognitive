@@ -50,18 +50,32 @@ type AnalysisEvaluationContract struct {
 // FunctionSpec defines a side-effect-free calculation or query contract.
 type FunctionSpec struct {
 	DefinitionEnvelope `yaml:",inline" json:",inline"`
-	Inputs             []FunctionPort `yaml:"inputs,omitempty" json:"inputs,omitempty"`
-	Outputs            []FunctionPort `yaml:"outputs,omitempty" json:"outputs,omitempty"`
-	ImplementationRef  string         `yaml:"implementation_ref,omitempty" json:"implementation_ref,omitempty"`
-	Deterministic      bool           `yaml:"deterministic,omitempty" json:"deterministic,omitempty"`
-	Reads              []string       `yaml:"reads,omitempty" json:"reads,omitempty"`
-	ErrorContract      string         `yaml:"error_contract,omitempty" json:"error_contract,omitempty"`
+	Mode               string              `yaml:"mode,omitempty" json:"mode,omitempty"`
+	OntologyVersion    string              `yaml:"ontology_version,omitempty" json:"ontology_version,omitempty"`
+	AllowedReads       []FunctionReadScope `yaml:"allowed_reads,omitempty" json:"allowed_reads,omitempty"`
+	Inputs             []FunctionPort      `yaml:"inputs,omitempty" json:"inputs,omitempty"`
+	Outputs            []FunctionPort      `yaml:"outputs,omitempty" json:"outputs,omitempty"`
+	ImplementationRef  string              `yaml:"implementation_ref,omitempty" json:"implementation_ref,omitempty"`
+	Deterministic      bool                `yaml:"deterministic,omitempty" json:"deterministic,omitempty"`
+	Reads              []string            `yaml:"reads,omitempty" json:"reads,omitempty"`
+	ErrorContract      string              `yaml:"error_contract,omitempty" json:"error_contract,omitempty"`
+}
+
+// FunctionReadScope declares a read ceiling; it never grants data access.
+type FunctionReadScope struct {
+	ObjectType string   `yaml:"object_type" json:"object_type"`
+	Properties []string `yaml:"properties,omitempty" json:"properties,omitempty"`
+	Links      []string `yaml:"links,omitempty" json:"links,omitempty"`
 }
 
 type FunctionPort struct {
-	Name     string `yaml:"name" json:"name"`
-	Type     string `yaml:"type" json:"type"`
-	Required bool   `yaml:"required,omitempty" json:"required,omitempty"`
+	Kind             string `yaml:"kind,omitempty" json:"kind,omitempty"`
+	ObjectTypeRef    string `yaml:"object_type_ref,omitempty" json:"object_type_ref,omitempty"`
+	ValueTypeRef     string `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`
+	ValueTypeVersion string `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"`
+	Name             string `yaml:"name" json:"name"`
+	Type             string `yaml:"type" json:"type"`
+	Required         bool   `yaml:"required,omitempty" json:"required,omitempty"`
 }
 
 // EvidenceTypeSpec defines the acceptable evidence contract. Evidence itself

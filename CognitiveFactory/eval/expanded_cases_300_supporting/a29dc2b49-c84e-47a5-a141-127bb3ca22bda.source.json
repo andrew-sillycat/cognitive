@@ -1,0 +1,469 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a29dc2b49-c84e-47a5-a141-127bb3ca22bda",
+  "source_fingerprint": "4a4a7aeb74e76b3c77f05298b6a386fad282addda41e7a8405093e38768870a3",
+  "package_fingerprint": "36767201ca42f1290f6d6e6e1e32f527997059d74e22074225e3f2a215f7aa31",
+  "document": {
+    "title": "市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "17fa91da8ad57adaefb1b4024cd29f523d448007e228e2900697a8372f92e69a",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函.docx.md",
+      "name": "市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 2296,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a22b8b8a0356d557be699ac07d04164e65123c3584be83e03382e9f2b8526227",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第一册说明书-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505.pdf.md",
+      "name": "第一册说明书-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505.pdf.md",
+      "format": "pdf",
+      "size_bytes": 778469,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3fac45bde329eef91f26ff6da4b16ad22580d2d0d47585d8a6a867101765751a",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第三册概算-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程260505.pdf.md",
+      "name": "第三册概算-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程260505.pdf.md",
+      "format": "pdf",
+      "size_bytes": 454303,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "382b47656d41e2a5f0e6a0324788efb742a5468cbb2d50c27a14572c4f6650b9",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-1-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_1-90.pdf.md",
+      "name": "第二册图纸-1-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_1-90.pdf.md",
+      "format": "pdf",
+      "size_bytes": 10136,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ac6e9089ae2b7aef5182ff86e76657c0a6230c3c185553e0eb0546fab23eb8e9",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-2-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_91-180.pdf.md",
+      "name": "第二册图纸-2-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_91-180.pdf.md",
+      "format": "pdf",
+      "size_bytes": 35,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "84fe5561f292174b311265e765ba7dd5f059dc70aeee1dccd8d3f6887a74de20",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-3-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_181-270.pdf.md",
+      "name": "第二册图纸-3-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_181-270.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1111,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "cd1daccdfd88d136a04700ec6248b299097b63584c23c098799c1109e6c0ca51",
+      "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-4-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_271-360.pdf.md",
+      "name": "第二册图纸-4-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_271-360.pdf.md",
+      "format": "pdf",
+      "size_bytes": 17345,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函.docx.md\n\n市交通运输局关于征求河套深港科技创新\n\n合作区西面跨河连接桥（深圳段）\n\n建设工程初步设计意见的函\n\n市委港澳办、市发展改革委、市规划和自然资源局、市生态环境局、市水务局、市城管和综合执法局、市口岸办、福田区政府、河套发展署、深圳海关、深圳边检总站、深圳海事局、武警边防深圳二支队、市环境水务集团、深圳供电局、深圳市信息管线有限公司：\n\n河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程位于河套深港科技创新合作区内，地处深港跨境接壤地带，是香港北部都会区与广深港科创走廊的交汇点。项目建成后将实现河套深港科技创新合作区深港两地园区交通直接联系的功能，保障两侧园区的科研人员便利跨境流通，为两地园区跨境企业开发建设提供坚实支撑。\n\n工程起于深圳河北岸落马洲盘桥东南角，采用桥梁跨越深圳河，终于香港园区2#-3#楼北侧临河开放空间处，与港方建设的港侧引桥接顺，路线全长约402.734m。项目采用城市支路标准，其中主桥、引桥（引道）采用机动车道双向2车道规模，设计速度30km/h；地面衔接匝道设计速度20km/h。具体内容包括主桥工程深圳段长127.099m、香港段长100.901m；深圳侧临时接线工程包括引桥（引道）及人行梯道衔接系统、现状盘桥与皇岗口岸临时旅检厅地面衔接匝道、皇岗口岸临时旅检厅改造工程等。\n\n该项目为2026年省、市重点建设项目，按计划需于2026年6月开工建设，目前我局已组织完成初步设计文件编制。为保证项目的有序推进，现就该项目初步设计文件征求你单位意见（详见附件），因时间紧急，请于2026年5月12日前将有关意见书面反馈我局，逾期未反馈视为无意见。请予以大力支持为盼。\n\n此函。\n\n附件：河套深港科技创新合作区西面跨河连接（深圳段）建设工程初步设计（共三册）\n\n市交通运输局\n\n2026年5月9日\n\n（建设单位联系人：巫远辉，联系电话：13751115552；\n\n设计单位联系人：李  敏，联系电话：15001870484）\n\n公开类型：不予公开",
+    "primary_text_sha256": "8a90ca8f6f80cb5d641aefe3803b9a73f14cab54b1ffc8ce44b900e85bba4027",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 7,
+      "input_file_count": 1,
+      "omitted_attachment_count": 6
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a22b8b8a0356d557be699ac07d04164e65123c3584be83e03382e9f2b8526227",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第一册说明书-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:280-296",
+            "source_quote": "设计负责人 李敏、卢 永 成",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:51621-51640",
+            "source_quote": "自设计和建设，费用由深港双方各自负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:52747-52768",
+            "source_quote": "2026年4月15日，完成方案设计核查；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53073-53115",
+            "source_quote": "河套发展署负责统筹推进河套深港科技创新合作区深圳园区建设发展，承担深港科技合作、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53419-53448",
+            "source_quote": "②负责局交通基础设施建设项目的前期和建设一体化管理工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53448-53461",
+            "source_quote": "负责局交通基础设施建设项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53811-53851",
+            "source_quote": "深圳市交通公用设施管理处作为负责全市道路、航道、枢纽、场站的接收、接管、会计核",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54400-54429",
+            "source_quote": "8、深圳河清淤策略复核研究终期报告书（2020.05）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54665-54683",
+            "source_quote": "段）建设工程项目方案设计的核查意见；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54805-54833",
+            "source_quote": "（一）项目涉及未利用地，按规定落实农转用相关办理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54919-54972",
+            "source_quote": "行）》2020版. （深圳段）建设工程项目符合国土空间规划的许可意见，按照意见可免于办理用地预审与选址意",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55086-55111",
+            "source_quote": "取得轨道交通主管部门审查同意后依法办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55191-55210",
+            "source_quote": "交通主管部门审查同意后办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55316-55336",
+            "source_quote": "营单位书面同意意见后依法办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55505-55542",
+            "source_quote": "影响进行论证，并在办理工程规划许可/用地手续前取得相关行业主管部门意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55880-55900",
+            "source_quote": "项要求，研究完善后依规办理相关审批手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:59124-59165",
+            "source_quote": "同意近期衔接的意见，并与你单位牵头开展的新一号通道查验场地做好方案和建设时序衔接。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:60764-60781",
+            "source_quote": "建议复核桥梁的防攀爬设施，降低",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:61954-61977",
+            "source_quote": "13 区人民政府 建议进一步复核项目总投资。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:62481-62527",
+            "source_quote": "部珠江水利委员会申请办理河道管 1、本项目工期紧张，建议建设单位同步启动施工招标事项研究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:68385-68413",
+            "source_quote": "批复、用地批复的红线范围，以及后续临时用地办理工作方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:80846-80915",
+            "source_quote": "序、重点领域、重大项目的衔接，推动设施互联、服务共享、创新协作，积极配合香港科技创新 建“五横六纵”道路网络，推进落马洲大桥和连接线改造。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:82854-82894",
+            "source_quote": "积极配合香港研究北环线支线经落马洲河套地区的香港园区接 桥梁直接连接两地园区”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:83357-83429",
+            "source_quote": "规划要求以提供与国际顶级高品质都市型创新区相匹配的综合交通 对称断面设计，以配合港方引桥设计，下一步由河套发展署、香港土木工程拓展署组织专家论",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3fac45bde329eef91f26ff6da4b16ad22580d2d0d47585d8a6a867101765751a",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第三册概算-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程260505.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:179193-179241",
+            "source_quote": "146 030501022012 从发现、上报、维修到复核 人月 6 18000 108000",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "382b47656d41e2a5f0e6a0324788efb742a5468cbb2d50c27a14572c4f6650b9",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-1-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_1-90.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:279-295",
+            "source_quote": "设计负责人 李敏、卢 永 成",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 26,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a22b8b8a0356d557be699ac07d04164e65123c3584be83e03382e9f2b8526227",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第一册说明书-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:280-296",
+            "source_quote": "设计负责人 李敏、卢 永 成",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:51621-51640",
+            "source_quote": "自设计和建设，费用由深港双方各自负责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:52747-52768",
+            "source_quote": "2026年4月15日，完成方案设计核查；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53073-53115",
+            "source_quote": "河套发展署负责统筹推进河套深港科技创新合作区深圳园区建设发展，承担深港科技合作、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53419-53448",
+            "source_quote": "②负责局交通基础设施建设项目的前期和建设一体化管理工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53448-53461",
+            "source_quote": "负责局交通基础设施建设项",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:53811-53851",
+            "source_quote": "深圳市交通公用设施管理处作为负责全市道路、航道、枢纽、场站的接收、接管、会计核",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54400-54429",
+            "source_quote": "8、深圳河清淤策略复核研究终期报告书（2020.05）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54665-54683",
+            "source_quote": "段）建设工程项目方案设计的核查意见；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54805-54833",
+            "source_quote": "（一）项目涉及未利用地，按规定落实农转用相关办理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54919-54972",
+            "source_quote": "行）》2020版. （深圳段）建设工程项目符合国土空间规划的许可意见，按照意见可免于办理用地预审与选址意",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55086-55111",
+            "source_quote": "取得轨道交通主管部门审查同意后依法办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55191-55210",
+            "source_quote": "交通主管部门审查同意后办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55316-55336",
+            "source_quote": "营单位书面同意意见后依法办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55505-55542",
+            "source_quote": "影响进行论证，并在办理工程规划许可/用地手续前取得相关行业主管部门意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:55880-55900",
+            "source_quote": "项要求，研究完善后依规办理相关审批手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:59124-59165",
+            "source_quote": "同意近期衔接的意见，并与你单位牵头开展的新一号通道查验场地做好方案和建设时序衔接。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:60764-60781",
+            "source_quote": "建议复核桥梁的防攀爬设施，降低",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:61954-61977",
+            "source_quote": "13 区人民政府 建议进一步复核项目总投资。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:62481-62527",
+            "source_quote": "部珠江水利委员会申请办理河道管 1、本项目工期紧张，建议建设单位同步启动施工招标事项研究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:68385-68413",
+            "source_quote": "批复、用地批复的红线范围，以及后续临时用地办理工作方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:80846-80915",
+            "source_quote": "序、重点领域、重大项目的衔接，推动设施互联、服务共享、创新协作，积极配合香港科技创新 建“五横六纵”道路网络，推进落马洲大桥和连接线改造。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:82854-82894",
+            "source_quote": "积极配合香港研究北环线支线经落马洲河套地区的香港园区接 桥梁直接连接两地园区”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:83357-83429",
+            "source_quote": "规划要求以提供与国际顶级高品质都市型创新区相匹配的综合交通 对称断面设计，以配合港方引桥设计，下一步由河套发展署、香港土木工程拓展署组织专家论",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3fac45bde329eef91f26ff6da4b16ad22580d2d0d47585d8a6a867101765751a",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第三册概算-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程260505.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:179193-179241",
+            "source_quote": "146 030501022012 从发现、上报、维修到复核 人月 6 18000 108000",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "382b47656d41e2a5f0e6a0324788efb742a5468cbb2d50c27a14572c4f6650b9",
+        "path": "验证数据集-300-md/a29dc2b49-c84e-47a5-a141-127bb3ca22bda_市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设/第二册图纸-1-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_1-90.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:279-295",
+            "source_quote": "设计负责人 李敏、卢 永 成",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市交通运输局关于征求河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第二册图纸-2-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_91-180.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第二册图纸-3-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_181-270.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "第二册图纸-4-河套深港科技创新合作区西面跨河连接桥（深圳段）建设工程初步设计20260505_271-360.pdf.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

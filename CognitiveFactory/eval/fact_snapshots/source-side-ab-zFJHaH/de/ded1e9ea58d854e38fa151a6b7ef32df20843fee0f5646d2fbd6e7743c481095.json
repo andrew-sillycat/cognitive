@@ -1,0 +1,1263 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "784b0a691b1cf251608d29e9d91f3435324a844f8ae3540c06fe02d925a1d888",
+    "extraction_context_fingerprint": "ed15db499f3a904e4fca76a7e425458583e73eece094e924eae0e56b5d924c5a",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7a3af3b5451e12282b8becc52551b138a61670dc42782352bef47e7feb020066",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "ded1e9ea58d854e38fa151a6b7ef32df20843fee0f5646d2fbd6e7743c481095"
+  },
+  "packet_digest": "a60dacd8703e4098642989153e023900e180c93a5c13fe9b773a95696fbffe99",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "6f2af993-6e15-4fdb-a011-9fd456f19354",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "obligation_text": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强连接",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "市体育中心与周边公园连接",
+            "type": "城市空间",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "加强",
+            "target": "市体育中心与周边公园连接",
+            "change_type": "其他",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "做到相辅相成、相得益彰",
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市城管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "obligation_text": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "片区城市“第六立面”建设",
+            "type": "城市空间",
+            "concept_id": "event:housing-39"
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "高标准开展",
+            "target": "片区城市“第六立面”",
+            "change_type": "改造",
+            "change_dimensions": [
+              "状态",
+              "质量"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市城管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "obligation_text": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "推动升级改造",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "笔架山笔冠峰等观景平台",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "升级改造",
+            "target": "笔架山笔冠峰等观景平台",
+            "change_type": "改造",
+            "change_dimensions": [
+              "功能",
+              "状态"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市城管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3",
+          "AS-4"
+        ],
+        "obligation_text": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "明确",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "盘活",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "改建为",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "周边交通组织流线",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "区域停车资源",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "深业上城北侧三星工业区城市更新单元等地块",
+            "type": "地块",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "明确",
+            "target": "周边交通组织流线",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "全面盘活",
+            "target": "区域停车资源",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          },
+          {
+            "text": "改建为临时停车场",
+            "target": "深业上城北侧三星工业区城市更新单元等地块",
+            "change_type": "改造",
+            "change_dimensions": [
+              "用途"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行",
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市文体局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市交通局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "体产集团",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      }
+    ],
+    "background_items": [],
+    "document_deadlines": [
+      {
+        "text": "2026年7月",
+        "subject": "福田区政府、市文体局、市公安局、市规自局、市交通局、体产集团",
+        "node": "实现“一场一馆”同时运行"
+      }
+    ],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "加强连接",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "市体育中心与周边公园连接",
+          "type": "城市空间",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "加强",
+          "target": "市体育中心与周边公园连接",
+          "change_type": "其他",
+          "change_dimensions": [
+            "功能"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "做到相辅相成、相得益彰",
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "开展建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "片区城市“第六立面”建设",
+          "type": "城市空间",
+          "concept_id": "event:housing-39"
+        },
+        "requested_change": {
+          "text": "高标准开展",
+          "target": "片区城市“第六立面”",
+          "change_type": "改造",
+          "change_dimensions": [
+            "状态",
+            "质量"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "推动升级改造",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "笔架山笔冠峰等观景平台",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "升级改造",
+          "target": "笔架山笔冠峰等观景平台",
+          "change_type": "改造",
+          "change_dimensions": [
+            "功能",
+            "状态"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "明确",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "周边交通组织流线",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "明确",
+          "target": "周边交通组织流线",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行",
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "盘活",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "区域停车资源",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "全面盘活",
+          "target": "区域停车资源",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行",
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "改建为",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "深业上城北侧三星工业区城市更新单元等地块",
+          "type": "地块",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "改建为临时停车场",
+          "target": "深业上城北侧三星工业区城市更新单元等地块",
+          "change_type": "改造",
+          "change_dimensions": [
+            "用途"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行",
+        "modality": "unknown",
+        "process_stage": [],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市城管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:0-117",
+            "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+            "source_ref": "seg-001"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          },
+          {
+            "text": "市城管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:0-117",
+                "quote": "（四）福田区政府会同市规自局、市城管局等单位，加强市体育中心与周边公园连接，借鉴市内外成熟经验，打造岭南特色项目，强化空间联动与动线衔接，做到相辅相成、相得益彰；高标准开展片区城市“第六立面”建设，推动笔架山笔冠峰等观景平台升级改造。",
+                "source_ref": "seg-001"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市文体局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市交通局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "体产集团",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-261",
+            "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "福田区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市文体局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市公安局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市规自局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "市交通局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          },
+          {
+            "text": "体产集团",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-261",
+                "quote": "（五）福田区政府、市文体局会同市公安局、市规自局、市交通局、体产集团等单位，明确周边交通组织流线，全面盘活区域停车资源，依法依规将深业上城北侧三星工业区城市更新单元等地块改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "做到相辅相成、相得益彰"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b90e26af37a00a4e:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:b90e26af37a00a4e:1"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3",
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为市体育中心体育场和体育馆同时开放运营提供必要条件，确保2026年7月实现“一场一馆”同时运行"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 6,
+        "actor_scope_count": 4,
+        "equivalent_actor_scope_collapses": 2,
+        "responsibility_chain_count": 4,
+        "work_item_count": 4,
+        "responsibility_matter_count": 4,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "meeting_or_assignment",
+    "document_processing_mode": "mixed_multi_item_assignment",
+    "document_scene_hints": {
+      "document_scene": "meeting_or_assignment",
+      "processing_mode": "mixed_multi_item_assignment",
+      "extraction_scope": "",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "explicit",
+      "source": "governed_document_metadata",
+      "evidence": {
+        "title_hits": [
+          "交办事项"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "会同"
+        ],
+        "structural_units": [
+          "（四）",
+          "（五）"
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:meeting_or_assignment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

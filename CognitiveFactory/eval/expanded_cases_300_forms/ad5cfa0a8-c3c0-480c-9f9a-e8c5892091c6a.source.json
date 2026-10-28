@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad5cfa0a8-c3c0-480c-9f9a-e8c5892091c6a",
+  "source_fingerprint": "23a24a76827fc078b7cd12ad9fb5ecd3a3b4e0d80ce0204b5d78d145d6dd0cd0",
+  "package_fingerprint": "01fb6ce6f0813c85f538b064f1bbb4c57f237182f0a6927ad97c8fffe3960b2f",
+  "document": {
+    "title": "深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ba0091cc696c3e96e177c4355bbdbf7de6a66e681e867756b580cb6e5bf6067d",
+      "path": "验证数据集-300-md/ad5cfa0a8-c3c0-480c-9f9a-e8c5892091c6a_深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求/深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1118,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "641296d0d3777704c70d0ea39e9f0000d8ec06f5aded92faf6adec80b44161f0",
+      "path": "验证数据集-300-md/ad5cfa0a8-c3c0-480c-9f9a-e8c5892091c6a_深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求/（文件起草阶段，请勿外传）深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）.docx.md",
+      "name": "（文件起草阶段，请勿外传）深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 21271,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "d2b5f680a92598917cab75329558b885f3c6929780e6421c97b7f15546835ee5",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 816,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函\n\n各相关单位：\n\n为深入贯彻落实国家、广东省以及深圳市关于科技创新的决策部署，加快构建国际通行、具有中国特色、符合新时代要求的科技创新开放环境，我局研究制定了《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》（详见附件，以下简称《行动计划》）。\n\n为确保《行动计划》重点布局方向科学合理、贴合我市产业发展实际，现征求贵单位意见。请于2026年5月19日（星期二）下班前将意见建议正式反馈我局，可通过粤政易先行反馈联系人，逾期未反馈视为无意见。\n\n此函。\n\n|  |\n| --- |\n|  |\n\n附件：《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》\n\n（此页无正文）\n\n深圳市科技创新局\n\n2026年5月13日\n\n（联系人：王 健，电话：88101005）",
+    "primary_text_sha256": "c5c544f78aa03cfacbe5d9e1ca40ea24ed48008c432d92885193bbb4e3b477cd",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:d2b5f680a92598917cab75329558b885f3c6929780e6421c97b7f15546835ee5",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-63a5b83b12acc73548af",
+      "case_id": "ad5cfa0a8-c3c0-480c-9f9a-e8c5892091c6a",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d2b5f680a92598917cab75329558b885f3c6929780e6421c97b7f15546835ee5",
+      "quote": "转办意见：接市科技创新局关于征求《深圳市科技创新“十五五”科技创新开放环境行动计划（征求意见稿）》意见的函，转请区科工信局研提意见，并于5月19日下班前将意见反馈市科技创新局",
+      "locator": "chars:143-230",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

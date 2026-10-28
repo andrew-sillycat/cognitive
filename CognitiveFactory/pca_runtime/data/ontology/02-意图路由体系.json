@@ -1,0 +1,87 @@
+{
+  "schema_version": "futian-concept-schema/1.0",
+  "revision": "2026-08-14.no-domain-1",
+  "purpose": "声明概念 ID 前缀、概念类型名、V8 源字段映射与锚点模板。构建器与运行时都读这里，改概念命名或换数据源只动本文件。",
+  "为什么需要": [
+    "概念 ID 前缀（intent:/action:/event:）与类型名是跨抽取、知识和运行时的契约。",
+    "原先这套字面量在 build_concept_layer.py、knowledge_gateway.py、responsibility_ledger.py",
+    "各写一遍，改一处要全仓 grep。源字段名（l2_actions、routes_to、lead_units）同理——",
+    "那是「V8 数据长什么样」的知识，V8 一变构建器就得改代码。"
+  ],
+  "概念类型": {
+    "意图": {
+      "id_prefix": "intent:",
+      "语义角色": "action",
+      "说明": "粗粒度语气分类，判断来文要求的办理性质",
+      "源文件": "intent_action_registry.json",
+      "源集合": "l1_intents",
+      "id_字段": "id",
+      "名称_字段": "name",
+      "定义_字段": "definition",
+      "词面_字段": "cues",
+      "id_格式": "raw"
+    },
+    "动作": {
+      "id_prefix": "action:",
+      "语义角色": "action",
+      "说明": "可判定的办理动作，是责任的核心——没有独立办理动作就不构成承办",
+      "源文件": "intent_action_registry.json",
+      "源集合": "l2_actions",
+      "id_字段": "id",
+      "名称_字段": "name",
+      "词面_字段": "cues",
+      "交付物契约_字段": "output_contract",
+      "意图归属_映射": "allowed_l2_by_l1",
+      "id_格式": "raw"
+    },
+    "事件类型": {
+      "id_prefix": "event:",
+      "语义角色": "scope",
+      "说明": "事件分类，V8 从未读取 event_types.json，这 38 条是现成的路由知识",
+      "源文件": "event_types.json",
+      "源集合": null,
+      "名称_字段": "event_l2",
+      "词面_字段": "keywords",
+      "路由提示_字段": "lead_units",
+      "一级分类_字段": "event_l1_name",
+      "一级编码_字段": "event_l1_code",
+      "风险等级_字段": "risk_level",
+      "序号_字段": "seq",
+      "id_格式": "{event_l1_code}-{seq:02d}"
+    }
+  },
+  "语义角色": {
+    "action": {
+      "说明": "动作维度。召回时要求与 scope 取交集，单独命中无判别力。",
+      "包含类型": [
+        "动作",
+        "意图"
+      ]
+    },
+    "scope": {
+      "说明": "事件维度，用当前事项类型限定动作的适用场景。",
+      "包含类型": [
+        "事件类型"
+      ]
+    }
+  },
+  "透传类型": {
+    "交付物": {
+      "说明": "由抽取阶段从原文识别，L2 里没有对应概念集合。随 matched_concepts 透传到 L4，用于「来文需命中交付物」条件判定。",
+      "有概念集合": false
+    }
+  },
+  "锚点模板": {
+    "意图": "runtime/data/knowledge/03-概念词表.json#l1_intents#{id}",
+    "动作": "runtime/data/knowledge/03-概念词表.json#l2_actions#{id}",
+    "事件类型": "runtime/data/knowledge/03-概念词表.json#seq={seq}"
+  },
+  "词面参数": {
+    "最短词面长度": 2,
+    "最短词面长度_理由": "单字词面噪声太大，任意中文文本几乎必然命中",
+    "概念菜单词面上限": 6,
+    "概念目录词面上限": 8,
+    "词面上限_理由": "喂给模型的概念菜单要控制体积，取前 N 个代表性词面即可"
+  },
+  "路由提示边界": "仅作候选召回信号，不构成角色资格，不得直接作为主办或协办结论"
+}

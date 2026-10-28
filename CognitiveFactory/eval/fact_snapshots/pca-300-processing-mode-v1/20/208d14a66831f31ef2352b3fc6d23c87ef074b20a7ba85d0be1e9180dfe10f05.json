@@ -1,0 +1,1576 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "b7eeece9ff8cf04b1d723759057e15d4ae0ca1912d050e197a849f7d615a3308",
+    "extraction_context_fingerprint": "3177ff61d81f4c5d9a127221e2f4dbd0a41bcb2474c98db55513d7215e4ae79b",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "208d14a66831f31ef2352b3fc6d23c87ef074b20a7ba85d0be1e9180dfe10f05"
+  },
+  "packet_digest": "026d0ee696d2b662a16014e7b5240b46931adb870fbf032030da93d4e24bb50f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "af81822ce-1253-48c0-b7b8-ecd955a2cb29a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+        "intent": [],
+        "actions": [
+          {
+            "text": "抓好",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "排查整治",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重点领域隐患排查整治",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "人员密集场所安全管理",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "安全生产",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:171-335",
+            "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+            "source_ref": "seg-005"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（一）严格落实提级管理。严格执行节假日危大工程“非必要不施工、施工必管控、管控必提级”要求，督促深江铁路、深大城际等涉危大不停工工程制定安全生产提级管理方案，压紧压实各方责任，严格落实关键岗位在岗带班、靠前指挥，强化风险排查、现场管控与应急处置，同步加密监管巡查、实行提级监管，确保节日施工安全平稳有序。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "制定",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "督促",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "安全生产提级管理方案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "危大工程",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保节日施工安全平稳有序",
+        "deliverables": [
+          {
+            "text": "安全生产提级管理方案",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:337-489",
+            "quote": "（一）严格落实提级管理。严格执行节假日危大工程“非必要不施工、施工必管控、管控必提级”要求，督促深江铁路、深大城际等涉危大不停工工程制定安全生产提级管理方案，压紧压实各方责任，严格落实关键岗位在岗带班、靠前指挥，强化风险排查、现场管控与应急处置，同步加密监管巡查、实行提级监管，确保节日施工安全平稳有序。",
+            "source_ref": "seg-006"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（二）强化施工现场管理。从严强化基坑、临边孔洞、受限空间、交叉作业等重点部位和起重机械、脚手架、塔吊、盾构机等施工设施安全管理，坚决防止发生机械倾覆、高空坠物、路面或基坑坍塌等安全事故，确保各类风险隐患动态清零。强化施工人员安全教育与培训，严格从业人员资格核查与上岗管理，全面提升安全防范意识和规范操作能力，确保施工队伍专业规范、安全可靠，切实提升施工现场本质安全水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "防止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "基坑",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "临边孔洞",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "受限空间",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "交叉作业",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "起重机械",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "脚手架",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "塔吊",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "盾构机",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "施工现场",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保各类风险隐患动态清零",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:491-676",
+            "quote": "（二）强化施工现场管理。从严强化基坑、临边孔洞、受限空间、交叉作业等重点部位和起重机械、脚手架、塔吊、盾构机等施工设施安全管理，坚决防止发生机械倾覆、高空坠物、路面或基坑坍塌等安全事故，确保各类风险隐患动态清零。强化施工人员安全教育与培训，严格从业人员资格核查与上岗管理，全面提升安全防范意识和规范操作能力，确保施工队伍专业规范、安全可靠，切实提升施工现场本质安全水平。",
+            "source_ref": "seg-007"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "（三）加强汛期强降雨应对。加强气象监测预报预警，密切跟踪雨情水情风情变化，健全工程建设期间汛期强降雨防控机制，完善强降雨应急处置预案，强化基坑、边坡、桥梁、隧道等重点施工部位、关键建设设施的巡查防控，提前做好应急物资、施工设备和救援人员储备，确保及时有效应对汛期强降雨引发的各类施工突发情况，保障工程建设安全有序推进。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "健全",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "完善",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "气象监测预报预警",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "汛期强降雨防控机制",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "强降雨应急处置预案",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "基坑",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "边坡",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "桥梁",
+            "type": "公共设施",
+            "concept_id": null
+          },
+          {
+            "text": "隧道",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "汛期强降雨",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保及时有效应对汛期强降雨引发的各类施工突发情况",
+        "deliverables": [
+          {
+            "text": "强降雨应急处置预案",
+            "artifact_type": "预案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:678-837",
+            "quote": "（三）加强汛期强降雨应对。加强气象监测预报预警，密切跟踪雨情水情风情变化，健全工程建设期间汛期强降雨防控机制，完善强降雨应急处置预案，强化基坑、边坡、桥梁、隧道等重点施工部位、关键建设设施的巡查防控，提前做好应急物资、施工设备和救援人员储备，确保及时有效应对汛期强降雨引发的各类施工突发情况，保障工程建设安全有序推进。",
+            "source_ref": "seg-008"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "（四）加强服务指导和检查督促。强化部门协同、市区联动，全面梳理全市“五一”节日期间继续施工项目，加强统筹协调和事前管理，强化服务在前、指导在先，确保安全文明施工各项措施落实到位，依法依规支持重大项目安全有序推进。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全市“五一”节日期间继续施工项目",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "安全文明施工",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保安全文明施工各项措施落实到位",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工务署",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:171-335",
+                "quote": "市应急局会同市住建局、市交通运输局、市水务局、市工务署等单位及各区政府，时刻绷紧安全这根弦，从严从细抓好重点领域隐患排查整治和人员密集场所安全管理，坚决防范遏制安全事故，切实保障人民群众生命财产安全和社会大局稳定。特别是，要督促企业严格落实安全生产主体责任，切实做好建筑施工、重大轨道工程等各类工地的安全管理，重点做好以下工作：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:839-945",
+            "quote": "（四）加强服务指导和检查督促。强化部门协同、市区联动，全面梳理全市“五一”节日期间继续施工项目，加强统筹协调和事前管理，强化服务在前、指导在先，确保安全文明施工各项措施落实到位，依法依规支持重大项目安全有序推进。",
+            "source_ref": "seg-009"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指导",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "提前做好",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "招商策划",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "运营统筹",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "新型产业用房及配套商办去化",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "产业升级",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造集约高效、产城融合、高端集聚的产业升级示范项目",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "福田区",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:960-1115",
+                "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市住建局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:960-1115",
+                "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市国资委",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:960-1115",
+                "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市工信局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:960-1115",
+                "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:960-1115",
+                "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+                "source_ref": "seg-011"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:960-1115",
+            "quote": "（一）提前谋划项目去化。福田区会同市住建局、市国资委、市工信局、市商务局等单位，指导深业集团提前做好泰然工业区项目招商策划与运营统筹，充分依托片区区位优越、交通便捷、配套完善的综合优势，精准对接优质市场主体与高端产业资源，高效推进新型产业用房及配套商办去化，打造集约高效、产城融合、高端集聚的产业升级示范项目。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-007",
+        "obligation_text": "（二）加快项目开发建设。市住建局会同福田区指导深业集团强化项目全过程精细化管控，严格落实文明施工要求，科学优化施工组织与建设时序，在确保质量和安全的前提下，科学有序加快建设进度，力争早日建成投用、发挥效益；积极推广气膜等绿色低碳新型施工技术应用。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指导",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "优化",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推广",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "项目全过程精细化管控",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "文明施工",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "施工组织与建设时序",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "气膜等绿色低碳新型施工技术",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "开发建设",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "力争早日建成投用、发挥效益",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市住建局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1117-1240",
+                "quote": "（二）加快项目开发建设。市住建局会同福田区指导深业集团强化项目全过程精细化管控，严格落实文明施工要求，科学优化施工组织与建设时序，在确保质量和安全的前提下，科学有序加快建设进度，力争早日建成投用、发挥效益；积极推广气膜等绿色低碳新型施工技术应用。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1117-1240",
+                "quote": "（二）加快项目开发建设。市住建局会同福田区指导深业集团强化项目全过程精细化管控，严格落实文明施工要求，科学优化施工组织与建设时序，在确保质量和安全的前提下，科学有序加快建设进度，力争早日建成投用、发挥效益；积极推广气膜等绿色低碳新型施工技术应用。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1117-1240",
+            "quote": "（二）加快项目开发建设。市住建局会同福田区指导深业集团强化项目全过程精细化管控，严格落实文明施工要求，科学优化施工组织与建设时序，在确保质量和安全的前提下，科学有序加快建设进度，力争早日建成投用、发挥效益；积极推广气膜等绿色低碳新型施工技术应用。",
+            "source_ref": "seg-012"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-008",
+        "obligation_text": "（三）积极推广智能建造应用。市住建局会同各相关单位，全力推动满足条件的新建工程全面实施BIM报建及在工程规划设计、设备采购、施工建设、运维管理等的全过程应用，严格落实政府及国有投资建设项目全面应用国产BIM软件要求，全面提升全过程数字化交付和全生命周期智能化运营水平；加快装配式建筑规模化发展，逐步提高装配式建筑占新建建筑比例，持续提升工程建设工业化、绿色化水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "实施",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "落实",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "BIM报建",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "国产BIM软件",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "装配式建筑",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "智能建造",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "全面提升全过程数字化交付和全生命周期智能化运营水平",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市住建局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1242-1424",
+                "quote": "（三）积极推广智能建造应用。市住建局会同各相关单位，全力推动满足条件的新建工程全面实施BIM报建及在工程规划设计、设备采购、施工建设、运维管理等的全过程应用，严格落实政府及国有投资建设项目全面应用国产BIM软件要求，全面提升全过程数字化交付和全生命周期智能化运营水平；加快装配式建筑规模化发展，逐步提高装配式建筑占新建建筑比例，持续提升工程建设工业化、绿色化水平。",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各相关单位",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1242-1424",
+                "quote": "（三）积极推广智能建造应用。市住建局会同各相关单位，全力推动满足条件的新建工程全面实施BIM报建及在工程规划设计、设备采购、施工建设、运维管理等的全过程应用，严格落实政府及国有投资建设项目全面应用国产BIM软件要求，全面提升全过程数字化交付和全生命周期智能化运营水平；加快装配式建筑规模化发展，逐步提高装配式建筑占新建建筑比例，持续提升工程建设工业化、绿色化水平。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1242-1424",
+            "quote": "（三）积极推广智能建造应用。市住建局会同各相关单位，全力推动满足条件的新建工程全面实施BIM报建及在工程规划设计、设备采购、施工建设、运维管理等的全过程应用，严格落实政府及国有投资建设项目全面应用国产BIM软件要求，全面提升全过程数字化交付和全生命周期智能化运营水平；加快装配式建筑规模化发展，逐步提高装配式建筑占新建建筑比例，持续提升工程建设工业化、绿色化水平。",
+            "source_ref": "seg-013"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-009",
+        "obligation_text": "（一）加强项目水文地质勘探工作。厦深铁路公司要高度重视深圳段填海软土区、断层、河道等复杂多变的工程地质条件，加密施工沿线水文地质探测，对特殊地段提级管理，在勘探过程中同步布设地下水监测点，实时跟踪地下水动态变化，查明不良地质分布范围，为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据。宝安区政府要落实属地责任，协同做好施工影响范围内的设施“背靠背”监测工作，及时共享监测预警信息，配合建设单位做好风险研判和应急处置工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加密",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "布设",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "跟踪",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "查明",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "水文地质探测",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "地下水监测点",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "地下水动态变化",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "不良地质分布范围",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "水文地质勘探",
+            "concept_id": "event:environment-18"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "厦深铁路公司",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1438-1658",
+                "quote": "（一）加强项目水文地质勘探工作。厦深铁路公司要高度重视深圳段填海软土区、断层、河道等复杂多变的工程地质条件，加密施工沿线水文地质探测，对特殊地段提级管理，在勘探过程中同步布设地下水监测点，实时跟踪地下水动态变化，查明不良地质分布范围，为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据。宝安区政府要落实属地责任，协同做好施工影响范围内的设施“背靠背”监测工作，及时共享监测预警信息，配合建设单位做好风险研判和应急处置工作。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "宝安区政府",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1438-1658",
+                "quote": "（一）加强项目水文地质勘探工作。厦深铁路公司要高度重视深圳段填海软土区、断层、河道等复杂多变的工程地质条件，加密施工沿线水文地质探测，对特殊地段提级管理，在勘探过程中同步布设地下水监测点，实时跟踪地下水动态变化，查明不良地质分布范围，为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据。宝安区政府要落实属地责任，协同做好施工影响范围内的设施“背靠背”监测工作，及时共享监测预警信息，配合建设单位做好风险研判和应急处置工作。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "宝安区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1438-1658",
+            "quote": "（一）加强项目水文地质勘探工作。厦深铁路公司要高度重视深圳段填海软土区、断层、河道等复杂多变的工程地质条件，加密施工沿线水文地质探测，对特殊地段提级管理，在勘探过程中同步布设地下水监测点，实时跟踪地下水动态变化，查明不良地质分布范围，为盾构隧道下穿特殊地段施工方案编制、风险预判等提供精准可靠的地质依据。宝安区政府要落实属地责任，协同做好施工影响范围内的设施“背靠背”监测工作，及时共享监测预警信息，配合建设单位做好风险研判和应急处置工作。",
+            "source_ref": "seg-015"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-010",
+        "obligation_text": "（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格履行",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "督促",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "组建",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "提升",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "业主单位责任",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "专家技术团队",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "业务人员培训",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "现场管理",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "质量、安全管理水平",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "现场安全管控",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "不断提升质量、安全管理水平",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "厦深铁路公司",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1660-1902",
+                "quote": "（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。",
+                "source_ref": "seg-016"
+              }
+            ]
+          },
+          {
+            "text": "中铁集团",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1660-1902",
+                "quote": "（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。",
+                "source_ref": "seg-016"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1660-1902",
+                "quote": "（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "宝安区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1660-1902",
+            "quote": "（二）强化现场安全管控。厦深铁路公司要严格履行业主单位责任，督促各参建单位组建专家技术团队常驻现场，加强业务人员培训和现场管理，不断提升质量、安全管理水平；中铁集团要督促指导中铁四局安排分管领导常驻深圳，深入施工一线、靠前指挥，实地督导施工现场安全管控工作，及时协调解决施工过程中出现的各类问题；市交通运输局要加强与广州铁路监管局的沟通对接，健全路地协同安全管控机制，对照国家、省、市关于隧道工程安全管理的相关要求，加大铁路工程建设现场监督检查力度，共同筑牢铁路工程建设安全管理防线。",
+            "source_ref": "seg-016"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-011",
+        "obligation_text": "（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指导督促",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "完善",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "牵头组织",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "组建",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "纳入",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "开展",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "专项应急预案体系",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "专业化应急救援队伍",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "属地应急救援体系",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "应急培训",
+            "type": "unknown",
+            "concept_id": null
+          },
+          {
+            "text": "应急救援协同演练",
+            "type": "unknown",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "应急救援",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置",
+        "deliverables": [
+          {
+            "text": "专项应急预案体系",
+            "artifact_type": "预案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市应急局",
+            "normalized_unit": "lead",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1904-2052",
+                "quote": "（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "厦深铁路公司",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1904-2052",
+                "quote": "（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。",
+                "source_ref": "seg-017"
+              }
+            ]
+          },
+          {
+            "text": "中铁四局",
+            "normalized_unit": "co",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1904-2052",
+                "quote": "（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。",
+                "source_ref": "seg-017"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "宝安区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1904-2052",
+            "quote": "（三）建立专业应急救援队伍。市应急局要指导督促厦深铁路公司进一步完善专项应急预案体系，牵头组织中铁四局等参建单位统一组建一支专业化应急救援队伍，纳入属地应急救援体系一体化管理，定期开展针对性应急培训，常态化组织应急救援协同演练，不断提升应急处置能力，确保各类突发情况能够得到快速、有效响应和处置。",
+            "source_ref": "seg-017"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-36",
+        "quote": "## 文件：关于市领导督导检查节前安全生产工作的交办事项.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:38-55",
+        "quote": "关于市领导督导检查节前安全生产工作",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:64-149",
+        "quote": "2026年4月30日，覃伟中市长率队先后赴福田区泰然工业区更新项目、宝安区深江铁路项目，现场督导检查安全生产工作，卢文鹏同志和有关单位负责同志参加相关活动。交办事项如下：",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:151-169",
+        "quote": "一、关于“五一”节日期间安全生产工作",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:947-958",
+        "quote": "二、关于泰然工业区项目",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:1426-1436",
+        "quote": "三、关于深江铁路项目",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:2054-2072",
+        "quote": "以上交办事项，请各相关单位抓好落实。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:2074-2080",
+        "quote": "市政府办公厅",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:2082-2091",
+        "quote": "2026年5月4日",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:2093-2132",
+        "quote": "（联系人及电话：赵森，13691805690；刘文新，18598258618）",
+        "source_ref": "seg-021"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "检查"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,376 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "2688af4c9da41db574106dc26ba20460de6dc79a6677a48d567eeeb3ed59aaa6",
+    "extraction_context_fingerprint": "0ffc2dda898ce7d05b46a54e1b8d0a8807c7f5e1f168d277e8ffd11ba8807aa8",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "a8e33d0c5c7d3584aac6fcafef0d3ad777331acb2e20fa1663ed16a1138c39b8"
+  },
+  "packet_digest": "86edeeca66e700860aec255445f60b1d27360ef39817fdec9ef06348689825fc",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a4297f281-d4f0-48ee-9cdb-4d6769bac501a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，\n请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "书面反馈",
+            "target": "意见",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "为保障文件编制的科学性、权威性与可行性",
+        "deliverables": [
+          {
+            "text": "书面反馈意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "贵单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:255-284",
+                "quote": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:285-315",
+                "quote": "请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [
+            "书面反馈"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "征求意见",
+          "书面反馈"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:255-284",
+            "quote": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-315",
+            "quote": "请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-54",
+        "quote": "## 文件：市海洋发展局关于征求《关于推动深海科技安全健康发展的意见（征求意见稿）》+意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:140-166",
+        "quote": "为贯彻落实党中央、国务院有关决策部署，推动深海科技安",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:167-195",
+        "quote": "全健康发展，支撑全球海洋中心城市建设实现新突破、取得新作",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:196-225",
+        "quote": "为。根据2026年市委文件制定计划，我局研究起草了《关于推",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:226-254",
+        "quote": "动深海科技安全健康发展的意见（征求意见稿）》，为保障文件",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:322-334",
+        "quote": "专此函达，请予支持为盼。",
+        "source_ref": "seg-014"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:255-284",
+            "quote": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-315",
+            "quote": "请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "书面反馈",
+          "target": "意见",
+          "change_type": "其他",
+          "change_dimensions": [
+            "信息完整性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {
+          "text": "书面反馈意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": "为保障文件编制的科学性、权威性与可行性",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [
+            "书面反馈"
+          ],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "征求意见",
+          "书面反馈"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:255-284",
+            "quote": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-315",
+            "quote": "请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "贵单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:255-284",
+                "quote": "编制的科学性、权威性与可行性，现就相关材料征求贵单位意见，",
+                "source_ref": "seg-012"
+              },
+              {
+                "locator": "正文:285-315",
+                "quote": "请于2026年5月29日（星期五）下午下班前书面反馈，逾期视",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为保障文件编制的科学性、权威性与可行性"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

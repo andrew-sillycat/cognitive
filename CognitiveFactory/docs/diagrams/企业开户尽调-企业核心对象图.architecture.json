@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "企业开户尽调：以企业为根的对象图与旅程运行时",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1360, 720],
+    "views": [
+      {
+        "id": "enterprise-graph",
+        "label": "企业关系图",
+        "focus": ["enterprise", "identity_graph", "application", "needs", "account"],
+        "note": "企业是身份与关系图根，但开户案件和账户分别拥有自己的生命周期状态。"
+      },
+      {
+        "id": "due-diligence",
+        "label": "开户尽调案件",
+        "focus": ["application", "cdd_case", "evidence", "risk"],
+        "note": "开户尽调是合规工作流程；开户尽调案件是旅程实例的状态载体。"
+      },
+      {
+        "id": "journey-runtime",
+        "label": "旅程推理运行时",
+        "focus": ["cdd_case", "journey", "reasoning", "risk", "account", "events"],
+        "note": "旅程围绕目标组织上下文，多推理实例形成结论，结果事件继续驱动后继旅程。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "enterprise",
+      "type": "backend",
+      "label": "企业",
+      "sublabel": "对象图根｜稳定企业标识",
+      "tag": "主体",
+      "pos": [40, 300],
+      "size": [190, 84]
+    },
+    {
+      "id": "identity_graph",
+      "type": "external",
+      "label": "企业身份与所有权子图",
+      "sublabel": "登记｜法人｜股东｜实际控制人｜高管",
+      "pos": [40, 70],
+      "size": [235, 80]
+    },
+    {
+      "id": "application",
+      "type": "backend",
+      "label": "开户申请",
+      "sublabel": "渠道｜用途｜申请产品｜申请时间",
+      "pos": [300, 300],
+      "size": [215, 80]
+    },
+    {
+      "id": "needs",
+      "type": "frontend",
+      "label": "开户目的与服务需求",
+      "sublabel": "收付｜发薪｜融资｜跨境｜结算",
+      "pos": [300, 530],
+      "size": [215, 80]
+    },
+    {
+      "id": "cdd_case",
+      "type": "backend",
+      "label": "开户尽调案件",
+      "sublabel": "本次办理状态与证据责任载体",
+      "tag": "核心案件",
+      "pos": [560, 300],
+      "size": [220, 84]
+    },
+    {
+      "id": "evidence",
+      "type": "database",
+      "label": "事实与证据集",
+      "sublabel": "材料｜身份｜股权｜实地影像｜来源",
+      "pos": [560, 70],
+      "size": [220, 80]
+    },
+    {
+      "id": "journey",
+      "type": "cloud",
+      "label": "旅程实例",
+      "sublabel": "目标｜阶段｜等待｜记忆｜结果",
+      "tag": "持续责任",
+      "pos": [820, 300],
+      "size": [220, 84]
+    },
+    {
+      "id": "reasoning",
+      "type": "backend",
+      "label": "多推理实例",
+      "sublabel": "身份｜材料｜风险｜意图｜下一步",
+      "pos": [820, 70],
+      "size": [220, 80]
+    },
+    {
+      "id": "risk",
+      "type": "security",
+      "label": "筛查、风险与审批",
+      "sublabel": "名单｜反诈｜风险评级｜审批结论",
+      "pos": [1080, 70],
+      "size": [220, 80]
+    },
+    {
+      "id": "account",
+      "type": "database",
+      "label": "企业账户与服务配置",
+      "sublabel": "账户状态｜渠道｜限额｜产品服务",
+      "pos": [1080, 300],
+      "size": [220, 84]
+    },
+    {
+      "id": "events",
+      "type": "messagebus",
+      "label": "事件、信号与结果回执",
+      "sublabel": "补件｜审批｜开户｜交易｜定期复核",
+      "pos": [1080, 530],
+      "size": [240, 80]
+    }
+  ],
+  "connections": [
+    {
+      "id": "enterprise-identity",
+      "from": "enterprise",
+      "to": "identity_graph",
+      "label": "绑定身份与控制关系",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "identity-evidence",
+      "from": "identity_graph",
+      "to": "evidence",
+      "label": "由权威来源和材料核实"
+    },
+    {
+      "id": "enterprise-application",
+      "from": "enterprise",
+      "to": "application",
+      "label": "提出开户申请",
+      "variant": "emphasis"
+    },
+    {
+      "id": "enterprise-needs",
+      "from": "enterprise",
+      "to": "needs",
+      "label": "表达经营目的与需求"
+    },
+    {
+      "id": "application-case",
+      "from": "application",
+      "to": "cdd_case",
+      "label": "创建本次案件",
+      "variant": "emphasis",
+      "labelDy": 68
+    },
+    {
+      "id": "case-evidence",
+      "from": "cdd_case",
+      "to": "evidence",
+      "label": "要求并汇集证据"
+    },
+    {
+      "id": "case-journey",
+      "from": "cdd_case",
+      "to": "journey",
+      "label": "承载旅程实例状态",
+      "variant": "emphasis",
+      "labelAt": [720, 404]
+    },
+    {
+      "id": "evidence-reasoning",
+      "from": "evidence",
+      "to": "reasoning",
+      "label": "提供带来源输入",
+      "labelAt": [800, 164]
+    },
+    {
+      "id": "journey-reasoning",
+      "from": "journey",
+      "to": "reasoning",
+      "label": "按条件创建和调度"
+    },
+    {
+      "id": "reasoning-risk",
+      "from": "reasoning",
+      "to": "risk",
+      "label": "提交证明与候选结论",
+      "labelAt": [1060, 164]
+    },
+    {
+      "id": "needs-journey",
+      "from": "needs",
+      "to": "journey",
+      "label": "作为需求识别上下文"
+    },
+    {
+      "id": "journey-account",
+      "from": "journey",
+      "to": "account",
+      "label": "合规通过后提出建立与配置",
+      "variant": "security",
+      "labelAt": [1060, 404]
+    },
+    {
+      "id": "risk-account",
+      "from": "risk",
+      "to": "account",
+      "label": "形成准入与审批门禁",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [1190, 218]
+    },
+    {
+      "id": "account-events",
+      "from": "account",
+      "to": "events",
+      "label": "产生状态、交易和监控信号",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "旅程设计",
+      "items": [
+        "主旅程：完成企业账户开立与服务配置",
+        "条件旅程：补齐材料、完成现场核查、完成强化尽调",
+        "后继旅程：完成一次持续尽调复核"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "关键边界",
+      "items": [
+        "企业是关系图根，不是所有状态的唯一所有者",
+        "开户尽调案件保存本次办理状态",
+        "固定合规步骤属于工作流程，不等同于旅程"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "运行闭环",
+      "items": [
+        "条件加载最小上下文",
+        "多个推理实例并行或依赖执行",
+        "动作结果回执成为下一轮事件和证据"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a686a6574-92c6-476b-a4e1-60ac9a27bb1aa",
+  "source_fingerprint": "ab7255a969f53b70def40e2116f2a6e7e159a1049c4a8bf07324265e6838a608",
+  "package_fingerprint": "8fc6f6208afee4302cc34e735557db0b9cf032eae93c6f2198a37a62c3de3514",
+  "document": {
+    "title": "深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "abc3dff89aa9e9007a4338ebb554e0e1c06cf198e99a02e748034319c9f210c8",
+      "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.docx.md",
+      "name": "深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1336,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f96e4e2a608ac8ff56519a5f652e8de0a95b1b47d1f268c81887980fcee8d136",
+      "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/附件1：市域协调均衡一体化发展“十四五”工作总结和“十五五”工作思路（模板）.docx.md",
+      "name": "附件1：市域协调均衡一体化发展“十四五”工作总结和“十五五”工作思路（模板）.docx.md",
+      "format": "docx",
+      "size_bytes": 904,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "9d93e77ce7c6604716cc1e073e082df866be118e7acc327185e7a038bd5beff7",
+      "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/附件2：市域协调均衡一体化发展有关指标完成情况.xlsx.md",
+      "name": "附件2：市域协调均衡一体化发展有关指标完成情况.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 5935,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "88bf178ee8f2d6e917d25c0a6947c70384dda9a5dddb318227402d6ef2f17ff8",
+      "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.ofd.md",
+      "name": "深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1660,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.docx.md\n\n深圳市发展和改革委员会关于商请报送\n市域协调均衡一体化发展有关材料的函\n\n各区（新区、合作区）、各有关单位：\n\n为贯彻落实市委市政府有关部署，全面落实“十五五”时期推进市域协调均衡一体化发展各项任务，系统谋划下一阶段重点工作，请各区、各有关单位认真梳理报送有关材料，具体如下：\n\n一是请各区、各有关单位梳理总结本辖区、本领域推进市域协调均衡一体化发展“十四五”时期进展成效、存在的主要问题，并研究提出“十五五”时期工作思路及有关建议（附件1）。材料应采用拉条式写法，注重定性与定量相结合，提供量化指标、典型案例等，确保表述规范、语言精练、内容翔实、依据充分。\n\n二是请各有关单位根据分工填写指标“十四五”完成情况（附件2）。\n\n请各单位高度重视，有关材料请于2026年5月20日（星期三）前书面反馈我委。\n\n专此致函。\n\n附件：1.市域协调均衡一体化发展“十四五”工作总结和“十五五”工作思路（模板）\n\n2.市域协调均衡一体化发展有关指标完成情况\n\n深圳市发展和改革委员会\n\n2026年5月14日\n\n（联系人及电话：彭钰茹，88127060、19928818963）\n\n20262106",
+    "primary_text_sha256": "56664f64dac60015dfec2ae0a1b905170cdeb4e0e9599f6e62a256ca19b62cc8",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "88bf178ee8f2d6e917d25c0a6947c70384dda9a5dddb318227402d6ef2f17ff8",
+        "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:116-134",
+            "source_quote": "深圳市发展和改革委员会关于商请报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:222-250",
+            "source_quote": "阶段重点工作，请各区、各有关单位认真梳理报送有关材料，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "88bf178ee8f2d6e917d25c0a6947c70384dda9a5dddb318227402d6ef2f17ff8",
+        "path": "验证数据集-300-md/a686a6574-92c6-476b-a4e1-60ac9a27bb1aa_深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函/深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:116-134",
+            "source_quote": "深圳市发展和改革委员会关于商请报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:222-250",
+            "source_quote": "阶段重点工作，请各区、各有关单位认真梳理报送有关材料，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会关于商请报送市域协调均衡一体化发展有关材料的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件1：市域协调均衡一体化发展“十四五”工作总结和“十五五”工作思路（模板）.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2：市域协调均衡一体化发展有关指标完成情况.xlsx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

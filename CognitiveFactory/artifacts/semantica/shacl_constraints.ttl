@@ -1,0 +1,216 @@
+@prefix cognitive: <https://cognitive.ai/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://cognitive.ai/ontology/shape/rule_consistency_recheck> a sh:NodeShape ;
+    rdfs:label "输出一致性回查规则"@zh ;
+    rdfs:comment "拟办意见生成后须做三项闭环回查并在不符时触发重判——①出现\"明确日历日期+反馈动词\"则必须有办理时限且 deadline 非空；②判定为全局性工作则必须使用全局固定科室配置和呈阅顺序；③若输出为普发阅知但来文同时存在\"日历日期+报送动词\"，禁用普发格式并回查是否为全局性工作。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 93 .
+
+<https://cognitive.ai/ontology/shape/rule_consultation_no_task_split> a sh:NodeShape ;
+    rdfs:label "征求意见类不拆任务规则"@zh ;
+    rdfs:comment "征求意见类来文只需概括内容，不拆解具体任务事项。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 88 .
+
+<https://cognitive.ai/ontology/shape/rule_content_truthfulness> a sh:NodeShape ;
+    rdfs:label "内容真实性规则"@zh ;
+    rdfs:comment "拟办意见中引用的内容必须可追溯到原始来文证据。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 99 .
+
+<https://cognitive.ai/ontology/shape/rule_deadline_advance_half_day> a sh:NodeShape ;
+    rdfs:label "时限提前半天规则"@zh ;
+    rdfs:comment "办理时限的日期要比来文要求的日期提前半天或一天。"@zh ;
+    sh:message "Rule: rule_deadline_advance_half_day"@en ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 75 .
+
+<https://cognitive.ai/ontology/shape/rule_deadline_calc_halfday_vs_fullday> a sh:NodeShape ;
+    rdfs:label "时限提前量确定化规则"@zh ;
+    rdfs:comment "将\"提前半天或一天\"确定化为可计算分支——来文要求\"X日下班前\"时提前半天（deadline 取当天、措辞改 12 点前）；来文要求\"X日前\"（无具体时点）时提前一天（deadline 取 X-1 日）。"@zh ;
+    sh:message "Rule: rule_deadline_calc_halfday_vs_fullday"@en ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 76 .
+
+<https://cognitive.ai/ontology/shape/rule_deadline_not_before_doc_date> a sh:NodeShape ;
+    rdfs:label "时限不得早于来文日期规则"@zh ;
+    rdfs:comment "办理时限按提前量计算后，结果不得早于来文文件日期；若提前后早于来文日期，取来文日期或最近合理工作日。"@zh ;
+    sh:message "Rule: rule_deadline_not_before_doc_date"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 96 .
+
+<https://cognitive.ai/ontology/shape/rule_department_order_fixed> a sh:NodeShape ;
+    rdfs:label "科室负责人顺序固定规则"@zh ;
+    rdfs:comment "普发阅知或全局性工作时，科室负责人顺序必须严格按照规定排列。"@zh ;
+    sh:message "Rule: rule_department_order_fixed"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:RoutingPlan ;
+    cognitive:priority 90 .
+
+<https://cognitive.ai/ontology/shape/rule_document_type_classification> a sh:NodeShape ;
+    rdfs:label "来文分类规则"@zh ;
+    rdfs:comment "将来文分类为普发阅知、全局性工作、特定业务或征求意见。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 95 .
+
+<https://cognitive.ai/ontology/shape/rule_evidence_source_span_required> a sh:NodeShape ;
+    rdfs:label "摘录原文形成证据规则"@zh ;
+    rdfs:comment "涉及本单位的具体任务必须摘录原文内容，不进行概括，不遗漏。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 92 .
+
+<https://cognitive.ai/ontology/shape/rule_exclude_vague_relevance> a sh:NodeShape ;
+    rdfs:label "排除模糊关联规则"@zh ;
+    rdfs:comment "仅泛泛提及但未明确责任单位的内容不作为涉及本单位判据。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 82 .
+
+<https://cognitive.ai/ontology/shape/rule_feedback_deadline_calendar_date> a sh:NodeShape ;
+    rdfs:label "明确日期反馈时限规则"@zh ;
+    rdfs:comment "明确日历日期和反馈类动词同时存在时才生成 deadline。"@zh ;
+    sh:message "Rule: rule_feedback_deadline_calendar_date"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 80 .
+
+<https://cognitive.ai/ontology/shape/rule_global_fallback_each_unit> a sh:NodeShape ;
+    rdfs:label "各单位兜底转全局规则"@zh ;
+    rdfs:comment "来文发文对象为\"各单位/各有关单位/全区各单位\"，且为通用报送、统计、填报、调查类事项（不含本单位特定业务关键词）时，兜底按全局性工作处理，转发全局所有科室。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 68 .
+
+<https://cognitive.ai/ontology/shape/rule_global_priority_over_specific> a sh:NodeShape ;
+    rdfs:label "全局性工作优先判定规则"@zh ;
+    rdfs:comment "来文性质判断时，全局性工作的判定优先级高于特定业务；一旦判定为全局性工作，即转全员并跳过特定科室分配。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 92 .
+
+<https://cognitive.ai/ontology/shape/rule_global_work_route_all_departments> a sh:NodeShape ;
+    rdfs:label "全局性工作转所有科室规则"@zh ;
+    rdfs:comment "来文要求各单位完成的通用性工作，必须转发给全局所有科室负责人。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 90 .
+
+<https://cognitive.ai/ontology/shape/rule_keyword_to_department> a sh:NodeShape ;
+    rdfs:label "业务关键词匹配科室规则"@zh ;
+    rdfs:comment "来文内容中的业务关键词匹配到具体科室和负责人。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 80 .
+
+<https://cognitive.ai/ontology/shape/rule_leader_dedup_keep_order> a sh:NodeShape ;
+    rdfs:label "分管领导去重保序规则"@zh ;
+    rdfs:comment "来文涉及多个科室时，汇总各科室分管领导并去重，去重后必须保持单位规定的固定呈阅顺序（缺位不补、不得逆序）。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 75 .
+
+<https://cognitive.ai/ontology/shape/rule_leader_display_name_format> a sh:NodeShape ;
+    rdfs:label "领导姓名显示格式规则"@zh ;
+    rdfs:comment "呈阅部分三字姓名仅显示后两字，两字姓名显示全名；阅处部分使用完整姓名。"@zh ;
+    sh:message "Rule: rule_leader_display_name_format"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 70 .
+
+<https://cognitive.ai/ontology/shape/rule_no_deadline_without_calendar_date> a sh:NodeShape ;
+    rdfs:label "无明确日历日期不生成 deadline 规则"@zh ;
+    rdfs:comment "仅出现\"收到后X日内/X个工作日内\"但无明确日历日期时，不生成 deadline。"@zh ;
+    sh:message "Rule: rule_no_deadline_without_calendar_date"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 95 .
+
+<https://cognitive.ai/ontology/shape/rule_no_invented_task_content> a sh:NodeShape ;
+    rdfs:label "任务内容不得扩展生成规则"@zh ;
+    rdfs:comment "生成的任务内容必须能追溯到来文 source_span，不能由职责清单扩展生成。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 93 .
+
+<https://cognitive.ai/ontology/shape/rule_output_json_format> a sh:NodeShape ;
+    rdfs:label "输出 JSON 格式规则"@zh ;
+    rdfs:comment "拟办意见输出必须为纯 JSON 格式，使用中文双引号，不含 markdown 标记。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 95 .
+
+<https://cognitive.ai/ontology/shape/rule_person_status_logic> a sh:NodeShape ;
+    rdfs:label "人员状态事理规则"@zh ;
+    rdfs:comment "人员离职、调岗、休假、孕期、产假时，产生阻断、提醒或复核标记。"@zh ;
+    sh:message "Rule: rule_person_status_logic"@en ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Person ;
+    cognitive:priority 98 .
+
+<https://cognitive.ai/ontology/shape/rule_persons_fullname_only> a sh:NodeShape ;
+    rdfs:label "persons 字段全名规则"@zh ;
+    rdfs:comment "persons 字段必须使用完整全名，且只含人名、不含科室/部门名称；即使拟办意见呈阅部分用简称，persons 仍用全名。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:DraftingOpinion ;
+    cognitive:priority 94 .
+
+<https://cognitive.ai/ontology/shape/rule_report_time_not_as_task> a sh:NodeShape ;
+    rdfs:label "报送时间不作独立任务规则"@zh ;
+    rdfs:comment "来文中\"请于X月X日前报送/反馈\"等时间要求不得作为独立工作任务条目，必须并入办理时限，任务列表只保留实质工作内容。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 78 .
+
+<https://cognitive.ai/ontology/shape/rule_responsibility_matching> a sh:NodeShape ;
+    rdfs:label "职责匹配规则"@zh ;
+    rdfs:comment "使用职责关键词和实际业务内容召回候选，但只依据来文 source_span 生成任务内容。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 85 .
+
+<https://cognitive.ai/ontology/shape/rule_route_sequence> a sh:NodeShape ;
+    rdfs:label "业务路由顺序规则"@zh ;
+    rdfs:comment "多部门或多人命中时，按图上的 PRECEDES 和 route_sequence 排序。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:RoutingPlan ;
+    cognitive:priority 88 .
+
+<https://cognitive.ai/ontology/shape/rule_sender_must_from_original_document> a sh:NodeShape ;
+    rdfs:label "来文单位真实性规则"@zh ;
+    rdfs:comment "来文单位必须来自原始文件，不得误用转发单位或默认单位。"@zh ;
+    sh:severity sh:Violation ;
+    sh:targetClass cognitive:IncomingDocument ;
+    cognitive:priority 100 .
+
+<https://cognitive.ai/ontology/shape/rule_specific_business_to_department> a sh:NodeShape ;
+    rdfs:label "特定业务分配对应科室规则"@zh ;
+    rdfs:comment "来文明确涉及某个特定业务领域时，分配给对应科室。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 85 .
+
+<https://cognitive.ai/ontology/shape/rule_super_strong_relevance> a sh:NodeShape ;
+    rdfs:label "超强相关业务提取规则"@zh ;
+    rdfs:comment "即使来文未明确点名本单位，只要内容与本单位核心业务领域超级强相关，也必须提取并分配到对应科室。是关键词匹配在无显式关键词时的召回放宽。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:Task ;
+    cognitive:priority 72 .
+
+<https://cognitive.ai/ontology/shape/rule_term_normalization> a sh:NodeShape ;
+    rdfs:label "术语归一化规则"@zh ;
+    rdfs:comment "来文中\"报送/提交/填报/上报/报备/递交/呈报/提供\"等表达统一归一为\"反馈\"；\"X日前/下班前/截至X日/不晚于X日\"等统一识别为明确日历日期，作为时限判断的底层依据。"@zh ;
+    sh:severity sh:Warning ;
+    sh:targetClass cognitive:IncomingDocument ;
+    cognitive:priority 60 .
+

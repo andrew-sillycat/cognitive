@@ -1,0 +1,198 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+  "source_fingerprint": "5fcd9e7bddda0727ca2d8ff20c95f5af593c896fbe399b09801fc4ccdb0e44d2",
+  "package_fingerprint": "6ee1869ef78f4fc5cefd36da5da2c2fccdce1c25e13adbfcdf1e3afba80e4961",
+  "document": {
+    "title": "深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函",
+    "sender": "市市场监督管理局",
+    "weak_scene": "submission",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c77728f47a0f31d13d550834c564af3c225b69311775c146baaf0cc48281a736",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 145950,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3d5a25cacfba5a13776c100fce381e8f216b72ac65aa2dab3aa9b3a1dda82aa2",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 54843,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "205f43cd6b7db64c7d003ae79fc655a0eed8494776d30022988679f72c4a4e8d",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.doc",
+      "name": "深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.doc",
+      "format": "doc",
+      "size_bytes": 43520,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c08322f82158e6ccea6068ed33e4d738a5901ee6d3d7762932766ae4926a4329",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.ofd",
+      "name": "深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.ofd",
+      "format": "ofd",
+      "size_bytes": 116959,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "5fd519c33e91f90b4a3c0636dd40ab079b0e153833c10d1503bc4318254f3da4",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 54131,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "c08e0c83967fcb2844f41e7f9473d8835e0e2bf9ef44bd45d5534fc7e4ef76d9",
+      "path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4725,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业的80.96%，为科技创新和产业高质量发展提供了有力支撑。我局现将2026年1—6月各区知识产权质押融资数据发各区，供各区在工作中参考（详见附件）。此函。附件：2026年1—6月各区专利和商标质押融资情况表深圳市市场监督管理局2026年7月9日（联系人：林维；联系方式：83070929）\n\n## 第 2 页\n\n-2-附件2026年1—6月各区专利和商标质押融资情况表所在辖区质押金额（亿元）质押笔数（笔）惠及企业数（家）普惠型贷款惠及企业数（家）福田区18.27333121罗湖区4.81171613盐田区1.65442南山区126.53299245184宝安区51.20163150134龙岗区34.22180160138龙华区117.18756856坪山区16.17494432光明区28.59746654大鹏新区0.27555深汕特别合作区1.10443合计399.99903793642",
+    "primary_text_sha256": "2a11e12197c44d0a94389a3552d12f84b2974423158458240d2bd3b3dbc524b9",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.ofd",
+      "text_source_path": "ab63ab880-d46e-40b1-8f55-21eaf0805977a/原文/深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函.ofd",
+      "text_source_sha256": "c08322f82158e6ccea6068ed33e4d738a5901ee6d3d7762932766ae4926a4329",
+      "primary_text_chars": 668,
+      "selected_text_chars": 668
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 0,
+      "explicit_routing_directive_count": 1,
+      "explicit_routing_directives": [
+        "建议请市市监局福田局、区科工信局、区金融服务中心阅处"
+      ],
+      "source_ref": null,
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市监局福田",
+          "source_actor": "深圳市市场监督管理局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:373-383",
+          "source_quote": "深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 0,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": [
+      {
+        "code": "no_explicit_assignment_phrase",
+        "detail": "表单没有可定位的牵头/负责/会同/配合责任短语"
+      }
+    ]
+  },
+  "official_form_candidates": []
+}

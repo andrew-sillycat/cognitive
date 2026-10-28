@@ -1,0 +1,141 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a",
+  "source_fingerprint": "245b63d57a18f9aa127a8aef59785768100a42c184974268e3f146721d59ff03",
+  "package_fingerprint": "d9aff40bb4f3586e59de1ad84c29817fb3d92b8992c00423dd53ab281c665c0b",
+  "document": {
+    "title": "市规划和自然资源局关于报送未经批准占用农用地案件信息的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "b8a65edf6acbf6558e09c1ff19f1f67c6703dcc4952d2d9e46b0878e2d46cb10",
+      "path": "验证数据集-300-md/ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a_市规划和自然资源局关于报送未经批准占用农用地案件信息的函/市规划和自然资源局关于报送未经批准占用农用地案件信息的函.ofd.md",
+      "name": "市规划和自然资源局关于报送未经批准占用农用地案件信息的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1925,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "300944c840fc1774c1362bff403c4788b7530f17f1c27a1aa6c1fb45a6cdb05f",
+      "path": "验证数据集-300-md/ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a_市规划和自然资源局关于报送未经批准占用农用地案件信息的函/附件1.国家税务总局深圳市税务局关于商请提供未批准占用农用地相关情况的函.pdf.md",
+      "name": "附件1.国家税务总局深圳市税务局关于商请提供未批准占用农用地相关情况的函.pdf.md",
+      "format": "pdf",
+      "size_bytes": 1386,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b98260f9357919568223fc8049b2ef3ac74c5565dd804f7e8b8a232030f9646a",
+      "path": "验证数据集-300-md/ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a_市规划和自然资源局关于报送未经批准占用农用地案件信息的函/附件2.2025年土地违法案件汇总表.et.md",
+      "name": "附件2.2025年土地违法案件汇总表.et.md",
+      "format": "et",
+      "size_bytes": 27928,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于报送未经批准占用农用地案件信息的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1342号\n市规划和自然资源局关于报送未经批准占用\n农用地案件信息的函\n各区政府（新区、合作区管委会）：\n我局近期收到《国家税务总局深圳税务局关于商请提供未批\n准占用农用地相关情况的函》（详见附件1），要求我局协助提\n供2025年1月至12月的未经批准占用农用地信息。为确保此项\n工作有序推进、落实到位，现就有关信息报送事项通知如下：\n一、报送范围\n经与税务部门沟通明确，请各区全面梳理2025年1月1日\n至2025年12月31日期间，依据《中华人民共和国土地管理法》\n等土地管理类法律、法规、规章，对未经批准占用农用地作出的\n行政处罚决定（含不予处罚决定，下同）相关信息。具体包括：\n违法用地主体、实际占用农用地面积、违法行为具体发生时间、\n决定书正式作出时间、违法地点、所属辖区、整改状态（已复垦\n/已取得批复/未整改）等（详见附件2）。\n二、相关要求\n\n## 第 2 页\n\n该项工作直接关联耕地占用税追缴工作的顺利开展，事关国\n家税收权益和土地管理秩序。请各区高度重视此项工作，全面认\n真核实相关信息，确保报送数据真实、完整、准确，坚决杜绝漏\n报、错报、迟报等情况。如因错报、漏报引发税收欠缴的责任，\n由报送部门承担。\n三、报送时间\n请各区于5月12日前，将梳理汇总后的相关信息以区政府\n名义正式反馈至我局。\n此函。\n附件：1.国家税务总局深圳市税务局关于商请提供未批准占\n用农用地相关情况的函\n2.2025年土地违法案件汇总表\n市规划和自然资源局\n2026年5月8日\n（联系人：李小六，联系电话：83670419、18925232730）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "db2c092d7f852ae5faaceb7863e1435898e8f29c10df0843788dfbd87ac778aa",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "300944c840fc1774c1362bff403c4788b7530f17f1c27a1aa6c1fb45a6cdb05f",
+        "path": "验证数据集-300-md/ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a_市规划和自然资源局关于报送未经批准占用农用地案件信息的函/附件1.国家税务总局深圳市税务局关于商请提供未批准占用农用地相关情况的函.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:311-338",
+            "source_quote": "、占用时间、占用地址、所属辖区、整改状态（已复垦/",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:338-350",
+            "source_quote": "已取得批复/未整改），",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "300944c840fc1774c1362bff403c4788b7530f17f1c27a1aa6c1fb45a6cdb05f",
+        "path": "验证数据集-300-md/ab3ad2740-8ff2-4eb0-ba92-dcc8d15911b6a_市规划和自然资源局关于报送未经批准占用农用地案件信息的函/附件1.国家税务总局深圳市税务局关于商请提供未批准占用农用地相关情况的函.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:311-338",
+            "source_quote": "、占用时间、占用地址、所属辖区、整改状态（已复垦/",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:338-350",
+            "source_quote": "已取得批复/未整改），",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于报送未经批准占用农用地案件信息的函.ofd.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件2.2025年土地违法案件汇总表.et.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+  "source_fingerprint": "ea4c6ac6db6297ad82a73e73a710e79551bf950f4ff945c05c7ee66318c50343",
+  "package_fingerprint": "2eaf3eb746db1b2861a67152121373984f9cfa94b44bac2e71a4494cbeff1067",
+  "document": {
+    "title": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "942cb29b1d9a4765dc78fe4ab69ac7d16b2640fa7c99e49603029d68d7593966",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1802,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "912545811dcda7c10eaefbab3c73c7124c8d46fe4cef985e471060821f2f79fa",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+      "name": "附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 31078,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d915c2e43af00e76825a1ac91a33979bc2b4e070d0e28610b001706a1dadcfec",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+      "name": "附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 12490,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d66c18c2a0cb29c9a54715ec884c7da0e5c5f4ade505b57cb4c2cd2e614bfe61",
+      "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2125,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md\n\n深圳市发展和改革委员会关于再次征求 《深圳都市圈营商环境一体化建设          工作方案（征求意见稿）》意见的函\n\n深圳市各有关单位，东莞市、惠州市发展和改革局：\n\n为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见附件1）。拟提请深圳、东莞、惠州三市市政府审定后，以三市发展改革委（局）文件形式印发实施。现征求贵单位意见，请贵单位针对重点任务研究修改完善意见，并在附件2填写该事项市内牵头单位联系人和联系方式以便后续沟通对接，有关意见及联系人请于5月25日（星期一）前书面反馈我委。\n\n专此致函，请大力支持为盼！\n\n附件：1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）\n\n2.深圳都市圈营商环境一体化建设重点任务联系人表\n\n深圳市发展和改革委员会\n\n2026年5月15日\n\n（联系人：郑家文，0755-88127163，18998912535）\n\n20262140",
+    "primary_text_sha256": "bc7325005d08423fe1e2c220dfee1d8acde131eac330a8f26ba9f31759ecd3a9",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d66c18c2a0cb29c9a54715ec884c7da0e5c5f4ade505b57cb4c2cd2e614bfe61",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:585-612",
+            "source_quote": "2填写该事项市内牵头单位联系人和联系方式以便后续沟通",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "912545811dcda7c10eaefbab3c73c7124c8d46fe4cef985e471060821f2f79fa",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:401-446",
+            "source_quote": "牵头单位：深圳市市场监管局、深圳市政务和数据局，东莞市政务和数据局，惠州市政务和数据局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:928-1045",
+            "source_quote": "支持深圳都市圈城市在政务服务中心设立“跨城通办”窗口，由政务服务管理部门负责异地代收代办事项咨询、收发件、资料流转及异地间沟通联络等事宜，并对社保、公积金、不动产登记等高频“跨城通办”事项及窗口实行表单化动态管理，成熟一批，实施一批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1063-1098",
+            "source_quote": "牵头单位：深圳市政务和数据局，东莞市政务和数据局，惠州市政务和数据局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1098-1148",
+            "source_quote": "责任单位：深圳市各区、各有关单位，东莞市各镇街（园区）、各有关单位，惠州市各县（区）、各有关单位）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1149-1197",
+            "source_quote": "【背景说明】虽然目前许多政务服务都打破了地区限制，实现了全流程网办，但仍有少数业务需要现场办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1483-1559",
+            "source_quote": "牵头单位：深圳市住房建设局、财政局、发展改革委、政务和数据局、深圳交易集团，惠州市住房城乡建设局、财政局、发展改革局、政务和数据局、公共资源交易中心）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2210-2262",
+            "source_quote": "牵头单位：深圳市财政局、深圳交易集团，东莞市财政局、公共资源交易中心，惠州市财政局、公共资源交易中心）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2476-2516",
+            "source_quote": "牵头单位：深圳市市场监管局，东莞市市场监管局、发展和改革局，惠州市市场监管局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2744-2879",
+            "source_quote": "开展跨区域信用修复合作，建立深圳都市圈跨区域信用修复协调机制，对于异地行政机关行政处罚导致的经营主体失信信息公示，且需异地行政机关出具经营主体已履行行政处罚决定书明确的责任义务证明材料的，由两地信用主管部门协调予以办理，架起信用修复“跨市桥”，让异地纠错不再“往返跑”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2897-2930",
+            "source_quote": "牵头单位：深圳市市场监管局，东莞市发展和改革局，惠州市发展改革局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2930-2984",
+            "source_quote": "责任单位：深圳市各区、各行政执法单位，东莞市各镇街（园区）、各行政执法单位，惠州市及各县区各行政执法单位）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3035-3136",
+            "source_quote": "其失信信息最短公示期满，企业申请信用修复的，由深圳信用主管部门受理，若该信用修复申请需出具经营主体已履行政处罚决定书明确的责任义务证明材料，则需由异地行政机关开具，企业自行寻找外地行政机关办理难度较大。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3136-3181",
+            "source_quote": "建立跨市信用修复协调机制，可便利企业办理因异地行政机关行政处罚导致失信信息公示的信用修复。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3375-3426",
+            "source_quote": "牵头单位：深圳市发展改革委、交通运输局，东莞市发展改革局、交通运输局，惠州市发展改革局、交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4035-4070",
+            "source_quote": "牵头单位：深圳市发展改革委，东莞市发展改革局，惠州市能源和重点项目局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4070-4094",
+            "source_quote": "责任单位：深圳供电局，东莞供电局，惠州供电局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4961-4994",
+            "source_quote": "牵头单位：深圳市卫生健康委，东莞市卫生健康局，惠州市卫生健康局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5713-5760",
+            "source_quote": "牵头单位：深圳市科技创新局、发展改革委，东莞市科技局、发展改革局，惠州市科技局、发展改革局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6055-6096",
+            "source_quote": "牵头单位：深圳市工业和信息化局，东莞市工业和信息化局，惠州市人工智和机器人发展局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6096-6154",
+            "source_quote": "责任单位：深圳市通信管理局、前海管理局、国资委、发展改革委、政务和数据局，东莞市国资委、发展改革局、政务和数据局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6456-6604",
+            "source_quote": "引导深圳都市圈银行分行间签署跨区域联合授信合作协议，对深圳都市圈内跨市经营的母子公司进行联合授信，明确主办行（母公司所在地银行）、参与行（子公司所在地银行）的参贷份额与权责分工，实行“双线审批、标准作业、流水运作、限时办结”审批模式，原则上30个工作日内完成业务全流程，破解企业跨市经营融资困境。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6622-6664",
+            "source_quote": "牵头单位：中国人民银行深圳市分行，中国人民银行东莞市分行，中国人民银行惠州市分行）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6873-6939",
+            "source_quote": "协议明确原则上主办行参贷份额不低于贷款总额的50％、参与行参贷份额不高于贷款总额的50％，收益共享、风险共担，确保资金配置均衡合理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6939-6998",
+            "source_quote": "在定价方面，实行主办行牵头定价、统一报价机制，结合产业属性给予FTP（资产转移定价）补贴，充分调动分支机构展业积极性。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d915c2e43af00e76825a1ac91a33979bc2b4e070d0e28610b001706a1dadcfec",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:162-250",
+            "source_quote": "| 序号 | 所属领域 | 重点任务 | 具体内容 | 参与城市 | 牵头单位 | 责任单位 | 深圳市牵头单位联系人 | 东莞市牵头单位联系人 | 惠州市牵头单位联系人 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:475-595",
+            "source_quote": "| 支持深圳都市圈城市在政务服务中心设立“跨城通办”窗口，由政务服务管理部门负责异地代收代办事项咨询、收发件、资料流转及异地间沟通联络等事宜，并对社保、公积金、不动产登记等高频“跨城通办”事项及窗口实行表单化动态管理，成熟一批，实施一批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1481-1619",
+            "source_quote": "| 开展跨区域信用修复合作，建立深圳都市圈跨区域信用修复协调机制，对于异地行政机关行政处罚导致的经营主体失信信息公示，且需异地行政机关出具经营主体已履行行政处罚决定书明确的责任义务证明材料的，由两地信用主管部门协调予以办理，架起信用修复“跨市桥”，让异地纠错不再“往返跑”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2938-3089",
+            "source_quote": "| 引导深圳都市圈银行分行间签署跨区域联合授信合作协议，对深圳都市圈内跨市经营的母子公司进行联合授信，明确主办行（母公司所在地银行）、参与行（子公司所在地银行）的参贷份额与权责分工，实行“双线审批、标准作业、流水运作、限时办结”审批模式，原则上30个工作日内完成业务全流程，破解企业跨市经营融资困境。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3414-3478",
+            "source_quote": "| 开展跨区域拖欠账款问题协同治理，针对本地国有企业在异地的控股公司拖欠账款行为，由本地国资监管部门配合外地清欠部门予以办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4338-4422",
+            "source_quote": "| 推动深圳都市圈城市间的知识产权行政保护技术调查官名录库互通共享，各地市知识产权保护部门可直接通过共享名录库指派技术调查官参与知识产权案件办理，进一步提升办案质效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4591-4648",
+            "source_quote": "对需实地调查的事项，联动深圳都市圈城市知识产权管理部门开展属地核查、线上视频核验，共享企业合规信息，提升预审效率。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 32,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d66c18c2a0cb29c9a54715ec884c7da0e5c5f4ade505b57cb4c2cd2e614bfe61",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:585-612",
+            "source_quote": "2填写该事项市内牵头单位联系人和联系方式以便后续沟通",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "912545811dcda7c10eaefbab3c73c7124c8d46fe4cef985e471060821f2f79fa",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件1.深圳都市圈营商环境一体化建设工作方案（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:401-446",
+            "source_quote": "牵头单位：深圳市市场监管局、深圳市政务和数据局，东莞市政务和数据局，惠州市政务和数据局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:928-1045",
+            "source_quote": "支持深圳都市圈城市在政务服务中心设立“跨城通办”窗口，由政务服务管理部门负责异地代收代办事项咨询、收发件、资料流转及异地间沟通联络等事宜，并对社保、公积金、不动产登记等高频“跨城通办”事项及窗口实行表单化动态管理，成熟一批，实施一批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1063-1098",
+            "source_quote": "牵头单位：深圳市政务和数据局，东莞市政务和数据局，惠州市政务和数据局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1098-1148",
+            "source_quote": "责任单位：深圳市各区、各有关单位，东莞市各镇街（园区）、各有关单位，惠州市各县（区）、各有关单位）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1149-1197",
+            "source_quote": "【背景说明】虽然目前许多政务服务都打破了地区限制，实现了全流程网办，但仍有少数业务需要现场办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1483-1559",
+            "source_quote": "牵头单位：深圳市住房建设局、财政局、发展改革委、政务和数据局、深圳交易集团，惠州市住房城乡建设局、财政局、发展改革局、政务和数据局、公共资源交易中心）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2210-2262",
+            "source_quote": "牵头单位：深圳市财政局、深圳交易集团，东莞市财政局、公共资源交易中心，惠州市财政局、公共资源交易中心）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2476-2516",
+            "source_quote": "牵头单位：深圳市市场监管局，东莞市市场监管局、发展和改革局，惠州市市场监管局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2744-2879",
+            "source_quote": "开展跨区域信用修复合作，建立深圳都市圈跨区域信用修复协调机制，对于异地行政机关行政处罚导致的经营主体失信信息公示，且需异地行政机关出具经营主体已履行行政处罚决定书明确的责任义务证明材料的，由两地信用主管部门协调予以办理，架起信用修复“跨市桥”，让异地纠错不再“往返跑”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2897-2930",
+            "source_quote": "牵头单位：深圳市市场监管局，东莞市发展和改革局，惠州市发展改革局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2930-2984",
+            "source_quote": "责任单位：深圳市各区、各行政执法单位，东莞市各镇街（园区）、各行政执法单位，惠州市及各县区各行政执法单位）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3035-3136",
+            "source_quote": "其失信信息最短公示期满，企业申请信用修复的，由深圳信用主管部门受理，若该信用修复申请需出具经营主体已履行政处罚决定书明确的责任义务证明材料，则需由异地行政机关开具，企业自行寻找外地行政机关办理难度较大。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3136-3181",
+            "source_quote": "建立跨市信用修复协调机制，可便利企业办理因异地行政机关行政处罚导致失信信息公示的信用修复。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3375-3426",
+            "source_quote": "牵头单位：深圳市发展改革委、交通运输局，东莞市发展改革局、交通运输局，惠州市发展改革局、交通运输局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4035-4070",
+            "source_quote": "牵头单位：深圳市发展改革委，东莞市发展改革局，惠州市能源和重点项目局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4070-4094",
+            "source_quote": "责任单位：深圳供电局，东莞供电局，惠州供电局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4961-4994",
+            "source_quote": "牵头单位：深圳市卫生健康委，东莞市卫生健康局，惠州市卫生健康局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5713-5760",
+            "source_quote": "牵头单位：深圳市科技创新局、发展改革委，东莞市科技局、发展改革局，惠州市科技局、发展改革局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6055-6096",
+            "source_quote": "牵头单位：深圳市工业和信息化局，东莞市工业和信息化局，惠州市人工智和机器人发展局；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6096-6154",
+            "source_quote": "责任单位：深圳市通信管理局、前海管理局、国资委、发展改革委、政务和数据局，东莞市国资委、发展改革局、政务和数据局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6456-6604",
+            "source_quote": "引导深圳都市圈银行分行间签署跨区域联合授信合作协议，对深圳都市圈内跨市经营的母子公司进行联合授信，明确主办行（母公司所在地银行）、参与行（子公司所在地银行）的参贷份额与权责分工，实行“双线审批、标准作业、流水运作、限时办结”审批模式，原则上30个工作日内完成业务全流程，破解企业跨市经营融资困境。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6622-6664",
+            "source_quote": "牵头单位：中国人民银行深圳市分行，中国人民银行东莞市分行，中国人民银行惠州市分行）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6873-6939",
+            "source_quote": "协议明确原则上主办行参贷份额不低于贷款总额的50％、参与行参贷份额不高于贷款总额的50％，收益共享、风险共担，确保资金配置均衡合理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6939-6998",
+            "source_quote": "在定价方面，实行主办行牵头定价、统一报价机制，结合产业属性给予FTP（资产转移定价）补贴，充分调动分支机构展业积极性。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d915c2e43af00e76825a1ac91a33979bc2b4e070d0e28610b001706a1dadcfec",
+        "path": "验证数据集-300-md/a393a23c3-ef73-41ac-ab12-57ac6ddfd141a_深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意/附件2.深圳都市圈营商环境一体化建设重点任务联系人表.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:162-250",
+            "source_quote": "| 序号 | 所属领域 | 重点任务 | 具体内容 | 参与城市 | 牵头单位 | 责任单位 | 深圳市牵头单位联系人 | 东莞市牵头单位联系人 | 惠州市牵头单位联系人 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:475-595",
+            "source_quote": "| 支持深圳都市圈城市在政务服务中心设立“跨城通办”窗口，由政务服务管理部门负责异地代收代办事项咨询、收发件、资料流转及异地间沟通联络等事宜，并对社保、公积金、不动产登记等高频“跨城通办”事项及窗口实行表单化动态管理，成熟一批，实施一批。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1481-1619",
+            "source_quote": "| 开展跨区域信用修复合作，建立深圳都市圈跨区域信用修复协调机制，对于异地行政机关行政处罚导致的经营主体失信信息公示，且需异地行政机关出具经营主体已履行行政处罚决定书明确的责任义务证明材料的，由两地信用主管部门协调予以办理，架起信用修复“跨市桥”，让异地纠错不再“往返跑”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2938-3089",
+            "source_quote": "| 引导深圳都市圈银行分行间签署跨区域联合授信合作协议，对深圳都市圈内跨市经营的母子公司进行联合授信，明确主办行（母公司所在地银行）、参与行（子公司所在地银行）的参贷份额与权责分工，实行“双线审批、标准作业、流水运作、限时办结”审批模式，原则上30个工作日内完成业务全流程，破解企业跨市经营融资困境。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3414-3478",
+            "source_quote": "| 开展跨区域拖欠账款问题协同治理，针对本地国有企业在异地的控股公司拖欠账款行为，由本地国资监管部门配合外地清欠部门予以办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4338-4422",
+            "source_quote": "| 推动深圳都市圈城市间的知识产权行政保护技术调查官名录库互通共享，各地市知识产权保护部门可直接通过共享名录库指派技术调查官参与知识产权案件办理，进一步提升办案质效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4591-4648",
+            "source_quote": "对需实地调查的事项，联动深圳都市圈城市知识产权管理部门开展属地核查、线上视频核验，共享企业合规信息，提升预审效率。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

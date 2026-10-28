@@ -1,0 +1,807 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "20261bda37c2c7903e4b03304b773c3b9aac8c4537a840ac067c062c8ca31311",
+    "extraction_context_fingerprint": "0b3061cd248963e68778b53f98208597173fcaa1da90bb5e4f4b68276e9d0d18",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "6af0fd814c71ad5a46bdfd5b44f2643a19d7d4de1a799e75e3645c2534a58d04"
+  },
+  "packet_digest": "e899c81135d9de3830533d9f424a50f6e5a5338cc0b2a3525dd78bcc52b15660",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a157988ca-622f-46bc-93ed-bdc5ad321aaaa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "（一）落实“全面推进”要求，因地制宜发展惠民产业。学习\n## 第 4 页\n借鉴陆河发展嵌入式惠民产业经验做法，在深汕特别合作区及新疆、\n西藏、广西、省内等对口地区全面推进惠民产业发展。在深汕特别\n合作区，重点支持油柑、蜜柚、水产品等“深汕友农”区域公用品\n牌特色产业发展；在新疆喀什，重点支持戈壁苹果、核桃、新梅等\n特色林果产业发展；在西藏察隅，重点支持茶叶、猕猴桃、天麻等\n绿色有机农林产业发展；在广西，重点支持芒果、百香果、火龙果、\n砂糖桔等优质果蔬产业发展；在省内，重点支持汕头狮头鹅、美食，\n河源油茶、紫金禅茶，汕尾晨洲蚝、油占米，潮州单丛茶、旅游等\n特色产业发展。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "学习借鉴",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "全面推进",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "惠民产业",
+            "type": "产业",
+            "concept_id": null
+          },
+          {
+            "text": "深汕特别合作区",
+            "type": "区域",
+            "concept_id": null
+          },
+          {
+            "text": "新疆",
+            "type": "区域",
+            "concept_id": null
+          },
+          {
+            "text": "西藏",
+            "type": "区域",
+            "concept_id": null
+          },
+          {
+            "text": "广西",
+            "type": "区域",
+            "concept_id": null
+          },
+          {
+            "text": "省内",
+            "type": "区域",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "全面推进",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "因地制宜发展惠民产业",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": "unit",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1561-1588",
+                "quote": "我局将围绕“全面推进、树立典型、城乡互促”，学习好运用",
+                "source_ref": "seg-060"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深汕特别合作区及新疆、西藏、广西、省内等对口地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1674-1701",
+            "quote": "（一）落实“全面推进”要求，因地制宜发展惠民产业。学习",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1707-1715",
+            "quote": "## 第 4 页",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1717-1747",
+            "quote": "借鉴陆河发展嵌入式惠民产业经验做法，在深汕特别合作区及新疆、",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1748-1777",
+            "quote": "西藏、广西、省内等对口地区全面推进惠民产业发展。在深汕特别",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1778-1807",
+            "quote": "合作区，重点支持油柑、蜜柚、水产品等“深汕友农”区域公用品",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1808-1837",
+            "quote": "牌特色产业发展；在新疆喀什，重点支持戈壁苹果、核桃、新梅等",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1838-1867",
+            "quote": "特色林果产业发展；在西藏察隅，重点支持茶叶、猕猴桃、天麻等",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1868-1898",
+            "quote": "绿色有机农林产业发展；在广西，重点支持芒果、百香果、火龙果、",
+            "source_ref": "seg-071"
+          },
+          {
+            "locator": "正文:1899-1929",
+            "quote": "砂糖桔等优质果蔬产业发展；在省内，重点支持汕头狮头鹅、美食，",
+            "source_ref": "seg-072"
+          },
+          {
+            "locator": "正文:1930-1959",
+            "quote": "河源油茶、紫金禅茶，汕尾晨洲蚝、油占米，潮州单丛茶、旅游等",
+            "source_ref": "seg-073"
+          },
+          {
+            "locator": "正文:1960-1967",
+            "quote": "特色产业发展。",
+            "source_ref": "seg-074"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "（二）落实“树立典型”要求，打造深圳特色典型案例。在新\n兴产业领域协作上，聚焦低空经济、农业科技、新型能源、国产操作\n系统、人工智能等五大领域，组织协作双方政府部门、行业协会、企\n业开展互动交流、对接洽谈、项目路演等，引导一批惠民产业项目落\n地，推动新兴产业领域协作走在前列。在产业园区共建上，加快推动\n深汕特别合作区汽车城、深哈产业园、深喀产业园、深邕产业园、深\n赣产业园、省内市区两级产业合作园区等深圳市外合作园开发建设，\n持续完善污水处理、智慧设施、教育医疗文体等基础配套，加强招商\n引资信息和重大招商项目全流程跟踪，助力当地产业高质量发展。在\n消费帮扶上，以深圳农场、“圳品”、“消费帮扶好产品”等平台为纽\n带，支持新疆喀什干果、西藏察隅猕猴桃、广西百色芒果、汕头狮\n头鹅、河源蔬菜、汕尾海鲜、潮州茶叶等对口地区特色产品开拓大\n湾区市场，促进当地农户增收。同时，我们将加强惠民产业发展经\n验总结和宣传推广力度，引导各区、各部门之间相互学习借鉴，提\n高发展惠民产业工作水平。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "推动",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "互动交流",
+            "type": "活动",
+            "concept_id": null
+          },
+          {
+            "text": "对接洽谈",
+            "type": "活动",
+            "concept_id": null
+          },
+          {
+            "text": "项目路演",
+            "type": "活动",
+            "concept_id": null
+          },
+          {
+            "text": "惠民产业项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "产业园区",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "基础配套",
+            "type": "设施",
+            "concept_id": null
+          },
+          {
+            "text": "招商引资信息",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "重大招商项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "特色产品",
+            "type": "产品",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "树立典型",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "打造深圳特色典型案例",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": "unit",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1968-1995",
+                "quote": "（二）落实“树立典型”要求，打造深圳特色典型案例。在新",
+                "source_ref": "seg-075"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深汕特别合作区及新疆、西藏、广西、省内等对口地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1968-1995",
+            "quote": "（二）落实“树立典型”要求，打造深圳特色典型案例。在新",
+            "source_ref": "seg-075"
+          },
+          {
+            "locator": "正文:1996-2026",
+            "quote": "兴产业领域协作上，聚焦低空经济、农业科技、新型能源、国产操作",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:2027-2057",
+            "quote": "系统、人工智能等五大领域，组织协作双方政府部门、行业协会、企",
+            "source_ref": "seg-077"
+          },
+          {
+            "locator": "正文:2058-2088",
+            "quote": "业开展互动交流、对接洽谈、项目路演等，引导一批惠民产业项目落",
+            "source_ref": "seg-078"
+          },
+          {
+            "locator": "正文:2089-2119",
+            "quote": "地，推动新兴产业领域协作走在前列。在产业园区共建上，加快推动",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:2120-2150",
+            "quote": "深汕特别合作区汽车城、深哈产业园、深喀产业园、深邕产业园、深",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:2151-2181",
+            "quote": "赣产业园、省内市区两级产业合作园区等深圳市外合作园开发建设，",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:2182-2212",
+            "quote": "持续完善污水处理、智慧设施、教育医疗文体等基础配套，加强招商",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:2213-2243",
+            "quote": "引资信息和重大招商项目全流程跟踪，助力当地产业高质量发展。在",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:2244-2275",
+            "quote": "消费帮扶上，以深圳农场、“圳品”、“消费帮扶好产品”等平台为纽",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:2276-2305",
+            "quote": "带，支持新疆喀什干果、西藏察隅猕猴桃、广西百色芒果、汕头狮",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:2306-2335",
+            "quote": "头鹅、河源蔬菜、汕尾海鲜、潮州茶叶等对口地区特色产品开拓大",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:2336-2365",
+            "quote": "湾区市场，促进当地农户增收。同时，我们将加强惠民产业发展经",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:2366-2395",
+            "quote": "验总结和宣传推广力度，引导各区、各部门之间相互学习借鉴，提",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:2396-2408",
+            "quote": "高发展惠民产业工作水平。",
+            "source_ref": "seg-089"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "（三）落实“城乡互促”要求，推动产业深度嵌入乡村。在深\n汕特别合作区及新疆、西藏、广西、省内等对口地区，积极推广“1\n个中心工厂+N个卫星工厂+X个家庭作坊”经验做法，进一步探索“产\n业嵌入乡土、就业就在家门、产品卖向市场”的富民兴村新路径。\n一方面，创新利益联结机制，健全惠民产业链组织形式，通过订单\n收购、股份合作、保底分红、灵活就业等方式，让农民嵌入产业链。\n比如，积极助力汕头狮头鹅、河源肉鸽、巴马香猪、七百弄鸡、塔\n县牦牛等养殖产业，持续完善链条、拓展业态，提升养殖户参与积\n极性，扩大联农带农效益。另一方面，激活农村资源要素，依法依\n规盘活闲置低效的农村资源，通过土地入股、分红机制保障农民长\n期收益，增加财产性收入。比如，利用广西百色、河池等地镇村闲\n置厂房，打造一批帮扶车间，提供“出家门、进厂门”的一站式服\n务，让农民既可以就业，又可以分红。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推广",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "探索",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "创新",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "健全",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "激活",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "盘活",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "经验做法",
+            "type": "经验",
+            "concept_id": null
+          },
+          {
+            "text": "利益联结机制",
+            "type": "机制",
+            "concept_id": null
+          },
+          {
+            "text": "产业链组织形式",
+            "type": "机制",
+            "concept_id": null
+          },
+          {
+            "text": "农村资源要素",
+            "type": "资源",
+            "concept_id": null
+          },
+          {
+            "text": "闲置低效的农村资源",
+            "type": "资源",
+            "concept_id": null
+          },
+          {
+            "text": "帮扶车间",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "城乡互促",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "推动产业深度嵌入乡村",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市乡村振兴和协作交流局",
+            "normalized_unit": "unit",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2424-2451",
+                "quote": "（三）落实“城乡互促”要求，推动产业深度嵌入乡村。在深",
+                "source_ref": "seg-091"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深汕特别合作区及新疆、西藏、广西、省内等对口地区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2424-2451",
+            "quote": "（三）落实“城乡互促”要求，推动产业深度嵌入乡村。在深",
+            "source_ref": "seg-091"
+          },
+          {
+            "locator": "正文:2452-2482",
+            "quote": "汕特别合作区及新疆、西藏、广西、省内等对口地区，积极推广“1",
+            "source_ref": "seg-092"
+          },
+          {
+            "locator": "正文:2483-2515",
+            "quote": "个中心工厂+N个卫星工厂+X个家庭作坊”经验做法，进一步探索“产",
+            "source_ref": "seg-093"
+          },
+          {
+            "locator": "正文:2516-2545",
+            "quote": "业嵌入乡土、就业就在家门、产品卖向市场”的富民兴村新路径。",
+            "source_ref": "seg-094"
+          },
+          {
+            "locator": "正文:2546-2575",
+            "quote": "一方面，创新利益联结机制，健全惠民产业链组织形式，通过订单",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2576-2606",
+            "quote": "收购、股份合作、保底分红、灵活就业等方式，让农民嵌入产业链。",
+            "source_ref": "seg-096"
+          },
+          {
+            "locator": "正文:2607-2636",
+            "quote": "比如，积极助力汕头狮头鹅、河源肉鸽、巴马香猪、七百弄鸡、塔",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2637-2666",
+            "quote": "县牦牛等养殖产业，持续完善链条、拓展业态，提升养殖户参与积",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2667-2696",
+            "quote": "极性，扩大联农带农效益。另一方面，激活农村资源要素，依法依",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2697-2726",
+            "quote": "规盘活闲置低效的农村资源，通过土地入股、分红机制保障农民长",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2727-2756",
+            "quote": "期收益，增加财产性收入。比如，利用广西百色、河池等地镇村闲",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2757-2786",
+            "quote": "置厂房，打造一批帮扶车间，提供“出家门、进厂门”的一站式服",
+            "source_ref": "seg-102"
+          },
+          {
+            "locator": "正文:2787-2804",
+            "quote": "务，让农民既可以就业，又可以分红。",
+            "source_ref": "seg-103"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-63",
+        "quote": "## 文件：（正本）市乡村振兴和协作交流局关于落实省、市主要领导有关汕尾陆河发展嵌入式惠民产业批示要求的情况报告.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:168-195",
+        "quote": "近日，省委书记黄坤明同志和市委书记靳磊同志分别在《陆河",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:196-226",
+        "quote": "案例研究课题组：发展嵌入式惠民产业破解乡村被忽视的社会问题》",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:227-256",
+        "quote": "上作出批示，体现了省委、市委对“百千万工程”以及发展惠民产",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:257-287",
+        "quote": "业的高度重视。市领导第一时间组织传达学习、研究贯彻落实措施。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:288-299",
+        "quote": "现将有关情况报告如下：",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:300-310",
+        "quote": "一、关于批示落实情况",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:311-324",
+        "quote": "（一）市领导协调推动情况。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:326-334",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:336-364",
+        "quote": "4月11日，王卫副市长批示要求在陆河县召开现场会，组织省",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:365-394",
+        "quote": "内对口帮扶市、县学习借鉴陆河县发展惠民产业经验，促进各地产",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:395-424",
+        "quote": "业发展。市乡村振兴和协作交流局按照市领导要求，迅速前往陆河",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:425-454",
+        "quote": "县现场学习，并组织前方派驻机构以及乡村振兴和协作交流系统干",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:455-484",
+        "quote": "部，深入学习省、市主要领导批示精神及陆河经验做法，共同研究",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:485-493",
+        "quote": "下一步工作举措。",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:494-522",
+        "quote": "4月17日，王卫副市长组织市乡村振兴和协作交流局专题研究",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:523-552",
+        "quote": "惠民产业协作工作，强调要借鉴陆河县发展嵌入式惠民产业经验，",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:553-582",
+        "quote": "加快提速推进“百千万工程”，助力协作地区高质量发展，为全省",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:583-596",
+        "quote": "区域协调发展贡献深圳力量。",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:597-626",
+        "quote": "4月23日，王卫副市长组织市乡村振兴和协作交流局、坪山区、",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:627-656",
+        "quote": "深汕特别合作区，深圳驻汕头、河源、汕尾、潮州指挥部和各驻县",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:657-686",
+        "quote": "工作队，在陆河县水唇富民兴村产业园和零碳电商产业生态服务园",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:687-716",
+        "quote": "调研学习，并召开市帮扶协作惠民产业座谈会，强调要认真贯彻落",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:717-746",
+        "quote": "实省委、市委主要领导关于陆河县发展惠民产业案例的批示要求，",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:747-778",
+        "quote": "借鉴陆河经验，发扬“胆”“识”“谋”，矢志“闯”“创”“干”，",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:779-808",
+        "quote": "以更高水平、更高质量推进实施“百千万工程”和省内对口帮扶协",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:809-838",
+        "quote": "作，统筹用好党政、企业、社会三大力量，着力激活改革、开放、",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:839-869",
+        "quote": "创新三大动力，抓住产业这个根本，推进产业与乡村社会深度嵌合,",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:870-900",
+        "quote": "突出全面推进、树立典型、城乡互促，稳扎稳打推动“百千万工程”",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:901-910",
+        "quote": "取得新的更大突破。",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:911-929",
+        "quote": "（二）各区、各部门发展惠民产业情况。",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:930-957",
+        "quote": "“百千万工程”实施以来，各区、各部门坚持把助力惠民产业",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:958-987",
+        "quote": "发展摆在重要位置，因地制宜发展乡村特色产业，加快发展新产业",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:993-1001",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1003-1032",
+        "quote": "新业态，推动农村一二三产业深度融合，促进农民就地就近就业增",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1033-1062",
+        "quote": "收，取得了扎实成效。比如，在深汕特别合作区，采用“村组提供",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1063-1093",
+        "quote": "土地+国企主导租用、开发建设、招商运营”的模式，盘活云新村新",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1094-1126",
+        "quote": "田坑村民小组、大云坡第一村民小组共约12.84万平方米的留用地，",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1127-1158",
+        "quote": "项目年增加土地租赁收入总额达1250万元，成功打造小漠街道云新",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1159-1190",
+        "quote": "村为全区首个村集体收入“千万村”。在汕尾陆河县，投入4053万",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1191-1222",
+        "quote": "元帮扶资金，撬动当地6755万元资金，布局建设了17个镇村中小",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1223-1253",
+        "quote": "微产业园（其中9个已竣工投入使用；8个建设中），吸引一批大型",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1254-1284",
+        "quote": "制衣工厂落地，为实现“大厂带小厂、小厂连万家”奠定坚实基础。",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1285-1315",
+        "quote": "在河源紫金县，投入超7600万元帮扶资金，通过标准化种植、品",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1316-1344",
+        "quote": "牌化运营、市场化流通及茶旅融合等举措，推动紫金茶叶产值从",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1345-1379",
+        "quote": "2015年的1.5亿元跃升至18.5亿元，解决近2万农村劳动力就业。",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1380-1410",
+        "quote": "在汕头澄海区，支持建成狮头鹅城-隆都项目，构建“养殖+加工+",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1411-1442",
+        "quote": "文旅+销售”全产业链平台，并通过“公司+合作社+农户”模式带动",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1443-1475",
+        "quote": "就业超10万人，2025年全产业链产值突破100亿元。在潮州潮安",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1476-1506",
+        "quote": "区，引入大疆无人机进行潮州凤凰山茶叶运输，运输效率提升80%",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1507-1537",
+        "quote": "以上，缩短鲜叶运输时间、降低损耗，“竹叶香”单丛茶售价从每斤",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1538-1550",
+        "quote": "600元升至1200元。",
+        "source_ref": "seg-058"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "review_decision",
+    "processing_mode_hints": {
+      "processing_mode": "review_decision",
+      "processing_mode_label": "审核论证（审批或提交决策）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "抽取本级当前审核、论证、审批或提交决策义务，区分申请方事项与本级应形成的审查结论。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:review_decision"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -28,4 +28,9 @@ func TestRuntimeEvaluatesExpressionFunction(t *testing.T) {
 	if got.Outputs["rate"] != float64(0.25) {
 		t.Fatalf("outputs = %#v, want rate=0.25", got.Outputs)
 	}
+	// Explicit query contracts cannot bypass the query runner by supplying expr://.
+	_, err = Evaluate(context.Background(), schema.FunctionSpec{Mode: "ontology_query", ImplementationRef: "expr://1"}, nil)
+	if err == nil {
+		t.Fatal("scalar runtime accepted an ontology query")
+	}
 }

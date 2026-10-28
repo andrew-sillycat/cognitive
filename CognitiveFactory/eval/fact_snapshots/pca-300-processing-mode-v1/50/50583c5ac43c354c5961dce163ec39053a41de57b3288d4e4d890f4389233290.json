@@ -1,0 +1,896 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "90370a86ab9e88362a918e9ddda35b162af40e0ae569b4aa466e92cbc8835d9f",
+    "extraction_context_fingerprint": "ad74970662e3e453464089101fcab262bcd37e86d3de428c1c7cc00c80da5c8f",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "50583c5ac43c354c5961dce163ec39053a41de57b3288d4e4d890f4389233290"
+  },
+  "packet_digest": "3d5a9426bb1cd3aca8fb980d2f566d228f9fca8438b88af0ae645fb8d3312c1f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a3ca97e32-2704-4bc4-a4b9-66d90cde6c82a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "严格对照省、市下达任务，倒排工期，抢抓雨季有利时机，\n全面加快造林和抚育补植作业，杜绝因进度滞后错过最佳栽植\n## 第 2 页\n期。同时，严格按照作业设计和相关规范标准进行作业，守住安\n全底线，保障文明施工，顺利推进项目实施。\n坚持造管并重，强化苗木把关、整地栽植、抚育管护全流程\n管控，及时补植补造，确保造一片、活一片、成一片。\n各级林长要靠前指挥、挂点督导，协调解决用地、资金等堵\n点问题，对进度缓慢区域重点督办、限期赶上。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快造林和抚育补植作业",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "守住安全底线",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "保障文明施工",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化苗木把关、整地栽植、抚育管护全流程管控",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "及时补植补造",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "造林和抚育补植作业",
+            "type": "项目",
+            "concept_id": "event:environment-19"
+          },
+          {
+            "text": "苗木",
+            "type": "生态资源",
+            "concept_id": null
+          },
+          {
+            "text": "整地栽植",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "抚育管护",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "春季造林抚育",
+            "concept_id": "event:environment-19"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保造一片、活一片、成一片",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "各级林长",
+            "normalized_unit": "各级林长",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:424-450",
+                "quote": "各级林长要靠前指挥、挂点督导，协调解决用地、资金等堵",
+                "source_ref": "seg-020"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "倒排工期",
+            "抢抓雨季有利时机",
+            "严格按照作业设计和相关规范标准进行作业"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:256-282",
+            "quote": "严格对照省、市下达任务，倒排工期，抢抓雨季有利时机，",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:283-310",
+            "quote": "全面加快造林和抚育补植作业，杜绝因进度滞后错过最佳栽植",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:312-320",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:322-350",
+            "quote": "期。同时，严格按照作业设计和相关规范标准进行作业，守住安",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:351-371",
+            "quote": "全底线，保障文明施工，顺利推进项目实施。",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:372-398",
+            "quote": "坚持造管并重，强化苗木把关、整地栽植、抚育管护全流程",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:399-423",
+            "quote": "管控，及时补植补造，确保造一片、活一片、成一片。",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:424-450",
+            "quote": "各级林长要靠前指挥、挂点督导，协调解决用地、资金等堵",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:451-472",
+            "quote": "点问题，对进度缓慢区域重点督办、限期赶上。",
+            "source_ref": "seg-021"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "按照省管理系统设置，完善各板块信息填报，从绿美广东生\n态建设视角梳理有关台账资料，充分展示我市绿美点建设管理成",
+        "intent": [],
+        "actions": [
+          {
+            "text": "完善各板块信息填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "梳理有关台账资料",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "各板块信息",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "台账资料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "绿美点建设管理",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "充分展示我市绿美点建设管理成效",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "按照省管理系统设置"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:567-593",
+            "quote": "按照省管理系统设置，完善各板块信息填报，从绿美广东生",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:594-622",
+            "quote": "态建设视角梳理有关台账资料，充分展示我市绿美点建设管理成",
+            "source_ref": "seg-027"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "用好绿美点林长挂点机制，定期调度推进，及时解决建设与",
+        "intent": [],
+        "actions": [
+          {
+            "text": "定期调度推进",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "及时解决建设与管护问题",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "建设与管护问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "绿美点建设管理",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "用好绿美点林长挂点机制"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:626-652",
+            "quote": "用好绿美点林长挂点机制，定期调度推进，及时解决建设与",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "规范资金使用管理，尤其是省级财政激励资金项目，按要求\n加快资金拨付与支出。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "规范资金使用管理",
+            "concept_id": "action:E15"
+          },
+          {
+            "text": "加快资金拨付与支出",
+            "concept_id": "action:E15"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资金",
+            "type": "资金",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "绿美点建设管理",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "财政资金"
+          ],
+          "other": [
+            "尤其是省级财政激励资金项目"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:659-685",
+            "quote": "规范资金使用管理，尤其是省级财政激励资金项目，按要求",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:686-696",
+            "quote": "加快资金拨付与支出。",
+            "source_ref": "seg-030"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "指定专人负责国家、省平台信息填报，按要求及时报送春季\n造林、抚育推进情况和绿美点省级财政激励资金项目建设进度情\n况，确保数据准确、完整。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指定专人负责国家、省平台信息填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "及时报送春季造林、抚育推进情况和绿美点省级财政激励资金项目建设进度情况",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "春季造林、抚育推进情况",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "绿美点省级财政激励资金项目建设进度情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "春季造林抚育",
+            "concept_id": "event:environment-19"
+          },
+          {
+            "text": "绿美点建设管理",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保数据准确、完整",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:713-739",
+            "quote": "指定专人负责国家、省平台信息填报，按要求及时报送春季",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:740-768",
+            "quote": "造林、抚育推进情况和绿美点省级财政激励资金项目建设进度情",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:769-781",
+            "quote": "况，确保数据准确、完整。",
+            "source_ref": "seg-034"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "建立调度和通报机制，重大问题及时上报、快速处置，确保",
+        "intent": [],
+        "actions": [
+          {
+            "text": "建立调度和通报机制",
+            "concept_id": "action:E20"
+          },
+          {
+            "text": "重大问题及时上报、快速处置",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "调度和通报机制",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "重大问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "春季造林抚育",
+            "concept_id": "event:environment-19"
+          },
+          {
+            "text": "绿美点建设管理",
+            "concept_id": "event:culture_community-37"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "确保全市春季造林与绿美点建设走在前列、作出示范",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府",
+            "normalized_unit": "各区人民政府",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "新区管委会",
+            "normalized_unit": "新区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "合作区管委会",
+            "normalized_unit": "合作区管委会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:121-141",
+                "quote": "各区人民政府、新区管委会、合作区管委会：",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:782-808",
+            "quote": "建立调度和通报机制，重大问题及时上报、快速处置，确保",
+            "source_ref": "seg-035"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：市规划和自然资源局关于加快推进春季造林抚育、绿美点建设管理的通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:47-55",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:57-70",
+        "quote": "深圳市规划和自然资源局文件",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:71-86",
+        "quote": "深规划资源〔2026〕336号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:87-106",
+        "quote": "市规划和自然资源局关于加快推进春季造林",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:107-120",
+        "quote": "抚育、绿美点建设管理的通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:142-168",
+        "quote": "为深入贯彻绿美广东生态建设部署要求，全面落实省总林长",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:169-197",
+        "quote": "令、省绿美办督办函及省林业局关于绿美点建设管理系列文件精",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:198-226",
+        "quote": "神，现就加快推进春季造林抚育、强化绿美点建设管理的有关工",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:227-233",
+        "quote": "作通知如下：",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:234-255",
+        "quote": "一、紧盯时限挂图作战，全力提速春季造林抚育",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:312-320",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:473-493",
+        "quote": "二、全面规范建设管理，提升绿美点建设质效",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:494-520",
+        "quote": "严格对照省林业局《关于进一步规范绿美点建设管理工作的",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:521-549",
+        "quote": "通知》《关于进一步加强绿美广东生态建设示范点建设管理工作",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:550-566",
+        "quote": "的通知》要求，推进落实以下工作：",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:697-712",
+        "quote": "三、严格信息报送，强化调度协调",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:814-822",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:824-846",
+        "quote": "全市春季造林与绿美点建设走在前列、作出示范。",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:847-873",
+        "quote": "请各区高度重视，紧盯年度目标任务，防止进度滞后、重建",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:874-902",
+        "quote": "设轻管护等问题，以硬措施硬责任确保任务按期高质量完成，为",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:903-926",
+        "quote": "山海连城绿美深圳生态建设工作提供坚实生态支撑。",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:933-942",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:943-953",
+        "quote": "2026年5月21日",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:954-980",
+        "quote": "（联系人：刘晓俊，联系电话：13808850445）",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:986-994",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:996-1006",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1007-1033",
+        "quote": "深圳市规划和自然资源局办公室2026年5月22日印发",
+        "source_ref": "seg-046"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "协调解决"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

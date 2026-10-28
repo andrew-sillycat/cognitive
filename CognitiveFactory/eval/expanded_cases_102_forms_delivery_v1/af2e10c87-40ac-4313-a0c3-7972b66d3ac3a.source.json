@@ -1,0 +1,850 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+  "source_fingerprint": "2394ee36872d8d9a530d9306063bbc930cc035afc9531232bea2a0855cb8213b",
+  "package_fingerprint": "35f0a2d6660735654877ce295a63f9434a9cb5051196131b250969506ea633a9",
+  "document": {
+    "title": "【志东】关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "eb2b6f41152ad7f0fad7f81575f3a81a5ff89d356a92e803eca3e8c65f40cc6c",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.docx",
+      "name": "关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.docx",
+      "format": "docx",
+      "size_bytes": 19205,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b6147aed178dc2a9eed8d259cdab2dd237c1c5620b2cdc0d324081ba252d6b00",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.ofd",
+      "name": "关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.ofd",
+      "format": "ofd",
+      "size_bytes": 108033,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "327f8ec4ddb7723b902edddb123d58d7798b54b38f8ecf52bffd85efdaa23bb7",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 272267,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "61ba9d73df302ed6e73835df7d611f43736ad9bdce5a885845284f2d38f82934",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 73111,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "8f427172f2ab01c5496870010cc21039bcf4bc082852f14271aae7109caf1a35",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 74140,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "51490a3f14e58ec08af0fa09630ff70dd32fb7ab3b0f421adaa1bb6f5effa650",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 90307,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "8f427172f2ab01c5496870010cc21039bcf4bc082852f14271aae7109caf1a35",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/拟文/转办处理表.ofd",
+      "name": "转办处理表.ofd",
+      "format": "ofd",
+      "size_bytes": 74140,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "501affd198893737dfe9fc1b91966654415ae6d443bb3855ad72845f275d3904",
+      "path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 8309,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "source-authority-cover:8f427172f2ab01c5496870010cc21039bcf4bc082852f14271aae7109caf1a35",
+      "path": "验证数据集/af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/版式文件.ofd",
+      "name": "版式文件.ofd",
+      "format": "ofd",
+      "size_bytes": 0,
+      "source_role": "source_authority_cover",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "read_route_bearing_spans",
+      "purpose": "recover approved upstream instruction",
+      "read_mode": "directive_sentences_only",
+      "forward": true
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项2026年7月3日上午，覃伟中市长主持召开会Ā，听取《香蜜湖中区城市设计提升方案》、市体育中心片区与周边联动发展方案和整体运营思路情况汇报。代金涛、卢文鹏同志参加会Ā。交办如下：一、关于香蜜湖中区规划事宜（一）原则同意《香蜜湖中区城市设计提升方案》，市规自局按照会Ā精神进一步修改完善，依法依规开展法定规划调整相关工作。主要修改意见包括但不限于：一是保留中区原“品字形”建筑群空间形态，中区地标建筑可适当向西移位，建筑风格与北区形成互补与呼应并融入现代设计元素。进一步研究论证中区地标建筑功能和商业内容，聚焦打造集艺术潮流体验、高端生活服务于一体的全球顶级消费目的地，对标乃至超越国内外顶级成功案例，引入具有成熟商业运作经验的社会投资主体进行高水平设计、建设和运营。二是统筹考虑香蜜湖北、中、南片区空间衔接，对红荔西路和深南大道跨街廊桥与中区绿廊项目开展一体化规划设计和实施，廊桥设计宽度要科学论证，兼顾功能、实用和美观。三是选取深铁置业大厦、NEO大厦、国交中心、湖香阁和香\n\n## 第 2 页\n\n—2—蜜湖北岸临湖建筑等重要第六立面点位，利用CIM平台多维度模拟强排效果，加强整体布局、建筑风貌、城市天际线等的统筹管控与引导。四是做深地面交通组织研究，充分考虑地铁线路已进场施工等实际情况，统筹安排相关项目建设时序，具备条件的可先行启动建设。（二）福田区政府依法依规、科学有序推动香蜜湖中区相关土地收储工作，包括香蜜湖度假村更新贡献用地、香蜜大街涉及的香蜜湖家属楼部分用地、深投控香蜜湖公交总站用地等，并督促开发主体加快香蜜湖更新项目和香蜜湖度假村家属楼更新项目的实施工作，同时做好各类风险的防控应对预案。二、关于市体育中心周边联动发展事宜（一）市发改委、福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托基金（REITs）项目的前期培育工作。（二）福田区政府、市城管局会同市规自局、深业集团等单位，按照《广东省城市绿化条例》《深圳市公园绿地工程规划建\n\n## 第 3 页\n\n—3—设审批流程》等文件要求，在中心公园、福田河两岸等选取合理点位，科学合理布局儿童游乐设施、商业设施等业态，激活亲水经济、营造亲水环境。（三）福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚。进一步深入研究八卦岭片区中、远期城市更新规划。（四）福田区政府会同市规自局等单位，统筹做好射击馆、体育大厦改造提升等工作，加强网羽中心与周边小区、市体育中心与周边小区、学校、医疗卫生机构以及银湖山郊野公园等的连接，构建“四通八达”的慢行系统，吸引各类人流向市体育中心聚集，推动商贸文旅体深度融合。市政府办公厅2026年7月8日",
+    "primary_text_sha256": "ad302f44737faacaddec0f4e6f47235854c33c37c31c192466ec81f96509131f",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.ofd",
+      "text_source_path": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/关于研究香蜜湖中区规划和市体育中心周边联动发展有关工作的交办事项.ofd",
+      "text_source_sha256": "b6147aed178dc2a9eed8d259cdab2dd237c1c5620b2cdc0d324081ba252d6b00",
+      "primary_text_chars": 1339,
+      "selected_text_chars": 1339
+    },
+    "authority_covers": [
+      {
+        "file_id": "source-authority-cover:8f427172f2ab01c5496870010cc21039bcf4bc082852f14271aae7109caf1a35",
+        "sha256": "8f427172f2ab01c5496870010cc21039bcf4bc082852f14271aae7109caf1a35",
+        "path": "验证数据集/af2e10c87-40ac-4313-a0c3-7972b66d3ac3a/原文/版式文件.ofd",
+        "source_role": "source_authority_cover",
+        "directive_sentences": [
+          "覃伟中2026-07-08此件市领导已批示，请遵照落实"
+        ],
+        "directive_text_sha256": "632a833d4aed8aa700ef5c0753328ed49fc6b9747b53f734b5505abd04ea627e",
+        "provenance": {
+          "origin": "raw_bundle_original_directory",
+          "answer_side": false,
+          "selection_reason": "approved upstream routing instruction"
+        }
+      }
+    ],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:51490a3f14e58ec08af0fa09630ff70dd32fb7ab3b0f421adaa1bb6f5effa650",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "福田区政府依法依规、科学有序推动香蜜湖中区相关土地收储工作，包括香蜜湖度假村更新贡献用地、香蜜大街涉及的香蜜湖家属楼部分用地、深投控香蜜湖公交总站用地等，并督促开发主体加快香蜜湖更新项目和香蜜湖度假村家属楼更新项目的实施工作，同时做好各类风险的防控应对预案。",
+        "start": 621,
+        "end": 750,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托基金（REITs）项目的前期培育工作。",
+        "start": 775,
+        "end": 969,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚。",
+        "start": 1107,
+        "end": 1176,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "福田区政府会同市规自局等单位，统筹做好射击馆、体育大厦改造提升等工作，加强网羽中心与周边小区、市体育中心与周边小区、学校、医疗卫生机构以及银湖山郊野公园等的连接，构建“四通八达”的慢行系统，吸引各类人流向市体育中心聚集，推动商贸文旅体深度融合。",
+        "start": 1202,
+        "end": 1324,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:775-969",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托基金（REITs）项目的前期培育工作。",
+          "actions": [
+            "做好",
+            "明确",
+            "落实",
+            "提升"
+          ],
+          "object": "“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托",
+          "actors": [
+            {
+              "source_actor": "文体局",
+              "canonical_unit": "文体局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1107-1176",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚。",
+          "actions": [
+            "组织",
+            "开展"
+          ],
+          "object": "开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚",
+          "actors": [
+            {
+              "source_actor": "市规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "住建局",
+              "canonical_unit": "住建局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1202-1324",
+          "source_obligation_ids": [
+            "OBL-004"
+          ],
+          "source_quote": "福田区政府会同市规自局等单位，统筹做好射击馆、体育大厦改造提升等工作，加强网羽中心与周边小区、市体育中心与周边小区、学校、医疗卫生机构以及银湖山郊野公园等的连接，构建“四通八达”的慢行系统，吸引各类人流向市体育中心聚集，推动商贸文旅体深度融合。",
+          "actions": [
+            "做好",
+            "提升"
+          ],
+          "object": "射击馆、体育大厦改造提升等工作，加强网羽中心与周边小区、市体育中心与周边小区、学校、医疗卫生机构以及银湖山郊野公园等的连接，构建“四通八达”的慢行系统，吸引各类人流向市体育中心聚集，推动商贸文旅体深度融合",
+          "actors": [
+            {
+              "source_actor": "市规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:969-1104",
+          "source_quote": "（二）福田区政府、市城管局会同市规自局、深业集团等单位，按照《广东省城市绿化条例》《深圳市公园绿地工程规划建 ## 第 3 页 —3—设审批流程》等文件要求，在中心公园、福田河两岸等选取合理点位，科学合理布局儿童游乐设施、商业设施等业态，激活亲水经济、营造亲水环境。",
+          "actors": [
+            {
+              "source_actor": "市城管局",
+              "canonical_unit": "城管局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "规自局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "城管局",
+          "source_actor": "市城管局",
+          "source_type": "explicit_current_task_lead_relation",
+          "source_tier": "E1",
+          "source_locator": "chars:969-1104",
+          "source_quote": "（二）福田区政府、市城管局会同市规自局、深业集团等单位，按照《广东省城市绿化条例》《深圳市公园绿地工程规划建 ## 第 3 页 —3—设审批流程》等文件要求，在中心公园、福田河两岸等选取合理点位，科学合理布局儿童游乐设施、商业设施等业态，激活亲水经济、营造亲水环境。",
+          "role_signal": "explicit_current_task_lead",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": false,
+          "event_ids": [
+            "EV-005"
+          ],
+          "decision_semantics": "explicit current-task lead evidence"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "住建局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、开展、研究、推动",
+            "组织、开展、推动"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "（三）福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚",
+            "福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1104-1175",
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-003",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003",
+            "EV-004",
+            "EV-005"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "obligation_coordinated_actor_instruction",
+            "explicit_unit_action_clause"
+          ],
+          "source_tiers": [
+            "E2",
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市规划和自然资源局",
+            "市规自局",
+            "规自局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor",
+            "explicit_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、开展、研究、推动",
+            "组织、开展、推动",
+            "会同、研究、做好",
+            "推动、做好",
+            "会同"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#市规划和自然资源局福田管理局"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "（三）福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚",
+            "福田区政府会同市规自局、市住建局等单位，坚持有机更新，组织开展八卦岭610栋按工业用地原拆原建，推动市体育中心片区的体育培ÿ资源持续集聚。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1104-1175",
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-003",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1199-1323",
+              "event_ids": [
+                "EV-004"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-004",
+              "source_obligation_ids": [
+                "OBL-004"
+              ],
+              "event_ids": [
+                "EV-004"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:969-1023",
+              "event_ids": [
+                "EV-005"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "文体局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "文体局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实",
+            "落实、做好、纳入"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "二、关于市体育中心周边联动发展事宜（一）市发改委、福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目",
+            "福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托基金（REITs）项目的前期培育工作。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:750-906",
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-002",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "obligation_coordinated_actor_instruction",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "财政局",
+            "市财政局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实",
+            "落实、做好、纳入"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "二、关于市体育中心周边联动发展事宜（一）市发改委、福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规",
+            "福田区政府会同市文体局、市财政局、相关市国企（深投控、深业集团、地铁集团、五洲集团、体产集团）等单位，坚决落实“过紧日子”要求，厘清市体育中心片区各类项目投资主体，进一步明确政府投资、社会投资范围，把市体育中心现有范围内改造提升以及与周边重点节点连接的强关联项目，依法依规按程序纳入市体育中心填平补齐项目范围，并依法依规做好基础设施领域不动产投资信托基金（REITs）项目的前期培育工作。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:750-911",
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-002",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 4,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 4,
+    "source_authority_cover_count": 1,
+    "source_authority_directive_count": 1
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-4d7c75238cb0f4bf7ec1",
+      "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+      "role": "lead",
+      "unit": "冯瑞同志组织区重点片区建设发展中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:51490a3f14e58ec08af0fa09630ff70dd32fb7ab3b0f421adaa1bb6f5effa650",
+      "quote": "请冯瑞同志组织区重点片区建设发展中心做好统筹协调",
+      "locator": "chars:1477-1501",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

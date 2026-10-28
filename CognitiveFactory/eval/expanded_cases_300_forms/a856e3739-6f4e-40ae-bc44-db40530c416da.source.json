@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a856e3739-6f4e-40ae-bc44-db40530c416da",
+  "source_fingerprint": "1d3e3c1da74bd7838693f4610fc95f0fe25fded9fef03aa7a75ff7f58b9a22fa",
+  "package_fingerprint": "73d216639878da3fe5bab4e14511c8495aa4ab6869edb9cfb34835e3349fc9aa",
+  "document": {
+    "title": "深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c349d4b7cdeb69733904f27ae02fd54949ec4c1b2c78aab7e307f0649f044217",
+      "path": "验证数据集-300-md/a856e3739-6f4e-40ae-bc44-db40530c416da_深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）/深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 974,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "11b9a0af0c8769857109a4d52f6b3ad81e74ab133210d584e5c60fd11ef89008",
+      "path": "验证数据集-300-md/a856e3739-6f4e-40ae-bc44-db40530c416da_深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）/附件：深圳市工业母机技术创新“十五五”行动计划（征求意见稿）.docx.md",
+      "name": "附件：深圳市工业母机技术创新“十五五”行动计划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 31269,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "7ad7b27f928ddee194877f4ffce493007a56a2123ece29842664ae225e0d3a0a",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 786,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》意见的函.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《深圳市工业\n\n母机技术创新“十五五”行动计划\n\n（征求意见稿）》意见的函\n\n|  |\n| --- |\n|  |\n\n各相关单位：\n\n为深入贯彻落实深圳市“20+8”战略性新兴产业集群发展部署，抢抓科技创新范式变革机遇，充分发挥我市工业母机产业基础优势，我局牵头编制了《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》（以下简称《行动计划》）。\n\n为确保《行动计划》研判重点布局方向科学合理、贴合我市产业发展实际，现征求贵单位意见及建议。请于5月22日前书面反馈。逾期未反馈的，视为无意见。\n\n专此致函。\n\n附件：《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》\n\n深圳市科技创新局\n\n2026年5月13日\n\n（联系人：王天一，电话：0755-88121607）",
+    "primary_text_sha256": "04c9d15b8d0aca59930bdf67603e3192a8108888ffc503ed4859764f240c0c7f",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:7ad7b27f928ddee194877f4ffce493007a56a2123ece29842664ae225e0d3a0a",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-017af20e821959e78ff1",
+      "case_id": "a856e3739-6f4e-40ae-bc44-db40530c416da",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7ad7b27f928ddee194877f4ffce493007a56a2123ece29842664ae225e0d3a0a",
+      "quote": "转办意见：接市科技创新局关于征求《深圳市工业母机技术创新“十五五”行动计划（征求意见稿）》意见的函，转请区科工信局研提意见，并于5月22日前将意见反馈市科技创新局",
+      "locator": "chars:139-220",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

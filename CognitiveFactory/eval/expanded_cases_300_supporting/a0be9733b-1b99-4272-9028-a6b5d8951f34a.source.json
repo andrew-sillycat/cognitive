@@ -1,0 +1,285 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a0be9733b-1b99-4272-9028-a6b5d8951f34a",
+  "source_fingerprint": "1539f4825050e6e35358b123efae4170eb8bac778d913bc8612e4ad438d9ce3e",
+  "package_fingerprint": "2f986a9f94780150028da25f337680f962a51880ef1ee320669032127e2b2c05",
+  "document": {
+    "title": "市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知",
+    "sender": "市工业和信息化局",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a2b81712078092a6bd703b1835c59ec4f1a40a42017ffe507539ee3f4ef7d132",
+      "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.docx.md",
+      "name": "市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 15349,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "49829f5c3d733644e4388920a054e11f2c44f481247e273661859276c9f25f87",
+      "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/深工信〔2026〕58号附件2（内部版）.docx.md",
+      "name": "深工信〔2026〕58号附件2（内部版）.docx.md",
+      "format": "docx",
+      "size_bytes": 17877,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ddf34419df20469083decf6dc9b6a7d05334ed90f8b0db04a88dde673625c5d4",
+      "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.ofd.md",
+      "name": "市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 15613,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.docx.md\n\n|  |\n| --- |\n|  |\n| 深工信〔2026〕58 号 |\n|  |\n|  |\n\n市工业和信息化局关于印发《深圳市极速宽带\n\n先锋城市2026年行动计划》的通知\n\n各有关单位：\n\n《深圳市极速宽带先锋城市2026年行动计划》已经市政府同意，现予印发，请认真组织实施。\n\n附件：1.深圳市极速宽带先锋城市2026年行动计划\n\n2.任务分工表\n\n深圳市工业和信息化局\n\n2026年5月6日\n\n| 深圳市工业和信息化局办公室 | 2026年5月6日印发 |\n| --- | --- |\n\n附件1\n\n深圳市极速宽带先锋城市2026年行动计划\n\n为加快推进全市新型信息基础设施建设，根据《工业和信息化部办公厅关于开展万兆光网试点工作的通知》（工信厅通信函〔2025〕3号）《算力互联互通行动计划》（工信部信管〔2025〕119号）《关于开展城域“毫秒用算”专项行动的通知》（工信厅通信〔2025〕54号）《关于加强信息通信业能力建设 支撑低空基础设施发展的实施意见》（工信厅联通信〔2026〕4号）《深圳市算力基础设施高质量发展规划（2025-2027年）》（深工信〔2025〕188号）《深圳市物联感知网络建设规划（2025-2027年）》（深工信〔2025〕170号）等文件精神，制定本行动计划。\n\n一、总体要求\n\n（一）指导思想\n\n以习近平新时代中国特色社会主义思想为指导，全面贯彻落实党的二十大和二十届历次全会以及中央经济工作会议精神，深入学习贯彻习近平总书记对广东、深圳系列重要讲话和重要指示精神，坚定落实网络强国、数字中国等国家重大战略部署，认真落实全国工业和信息化工作会议要求，统筹发展和安全，全面升级信息基础设施，为深圳在新时代新征程中走在前列、勇当尖兵奠定坚实的数字基石。\n\n（二）总体目标\n\n持续巩固提升深圳信息通信业竞争优势和领先地位，重点围绕“先进基础网络、高效协同算网、智能物联感知、天地融合通信”，推动网络基础设施向万兆联接、毫秒用算、通感一体、安全可信的智能化方向全面升级演进，构建算力互联互通体系，完善低空通信支撑能力，形成支撑数字经济、低空经济、先进制造业等高质量发展的全要素供给能力，加快打造“万物智联第一城”。\n\n二、主要任务\n\n（一）先进基础网络。\n\n1.建设国家级互联网骨干直联点。全力推进建设深圳国家级互联网骨干直联点并发挥效用，实现三大运营商骨干网高效互联互通，本地网间流量就近交换，与全国主要区域建立直达链路，全面提升互联网整体通信性能和效率。[责任单位：市工业和信息化局、深圳市通信管理局、市前海管理局，各区政府（含大鹏新区管委会、深汕特别合作区管委会，下同)]\n\n2.规模部署万兆光网。在城市核心枢纽部署高速全光运力网络，全年新增50G-PON端口1000个以上，推动万兆宽带网络新增覆盖学校、医院、楼宇、社区2000个以上，深化万兆光网在工业、能源、教育、医疗、文体、低空等领域的融合应用，探索万兆光网与人工智能技术融合，开展无损传输、通感一体等新型技术验证，打造多维度智能化应用场景。（责任单位：市工业和信息化局、深圳市通信管理局，各区政府）\n\n3.提质升级移动通信网络覆盖。开展“鹏城满格 先锋领航”专项行动，持续推进5G-A网络规模部署，重点布局完善低空、电梯、地铁、郊野等高频场景网络信号覆盖，全年新增建设5G-A基站2000个以上；加强空地协同组网、干扰协调、装备融合等低空通信关键技术研究验证，提升“5G+毫米波+卫星”安全网络全域覆盖水平；支持企业申请专网频段建设行业虚拟专网，拓展智慧城市、应急救援、低空物流等5G-A应用场景。（责任单位：市工业和信息化局、深圳市通信管理局、市交通运输局，各区政府）\n\n4.打造高品质无线局域网。聚焦口岸、交通枢纽、体育场馆等高密场景，推进第7代无线局域网新技术规模化应用，提升网络承载能力和用户体验；分批推动重点区域开展国际标准融合服务试点，推动重点场所WLAN从连接平台向智慧空间载体演进，发展“WLAN+感知”“WLAN+物联”等融合能力，探索AI智能调度、绿色低碳、通感一体等功能特性网络建设。（责任单位：各区政府，市工业和信息化局、深圳市通信管理局）\n\n5.建设国内国际数据交换双枢纽。支持前海新型互联网交换中心扩展接入范围与互联带宽，提升网络辐射能级，加强与国际通信设施的协同联动，探索海外节点布局和国际合规数据通道建设，稳步推进数据跨境流动安全有序试点，构建服务高水平对外开放的“数据出入境口岸”；充分发挥前海新型互联网交换中心“公共基座”作用，面向工业互联网、车联网、低空经济等场景提供高质量、低时延专网服务，支撑算力资源跨域调度和数据可信流通。（责任单位：市前海管理局、深圳市通信管理局、市工业和信息化局）\n\n6.升级万兆以太+AI园区。推动产业园区、核心商圈、高等院校、医院等场所规模部署万兆以太（10GE）端口、第7代无线局域网接入设备和零信任网关，提升无线接入、应用保障、资产安全与智能运维水平；推进万兆以太+AI在研发设计、生产制造、仓储物流、管理服务等场景应用，打造100个高品质万兆以太+AI示范园区。（责任单位：市工业和信息化局、深圳市通信管理局、市教育局、市卫生健康委，各区政府）\n\n7.推进量子技术赋能城市基础网络。加快推进量子城域网建设，依托IP承载网络、光传输网络和量子密钥分发（QKD）等通量一体技术赋能城市通信基础设施安全可信，构建覆盖全市的量子安全基础设施底座；探索在金融、能源、医疗等行业部署量子安全专线/专网，构筑抵御网络攻击与破解威胁的安全防线，保障数据安全传输。（责任单位：市工业和信息化局、市政务和数据局、市科技创新局、深圳市通信管理局）\n\n（二）高效协同算网。\n\n8.统筹全市算力基础设施建设。集约整合数据中心建设，强化算力建设顶层设计，落实国家“窗口指导”工作要求，按照“热数据就近，温、冷数据就远”的原则，优先保障高时效、高交互的热数据以及确有本地部署要求的温冷数据在本地建设；推进算力设施与产业、生态空间统筹衔接，推动边缘算力节点与变电站、基站、公共配套通信机房等城市基础设施融合建设，完善算力基础设施配套体系，提升全市算力供给效率与服务保障能力；推动各类数据中心全面部署400GE/800GE高速以太网络，推进设备液冷、网络级负载均衡、在网计算等技术应用，全面提升自主可控能力，支撑算力节点间高速互联。（责任单位：市工业和信息化局、市发展改革委、深圳市通信管理局、市规划和自然资源局、市科技创新局、市政务和数据局，各区政府）\n\n9.构建先进高效的算力供给体系。加快推进全市各类算力基础设施的云化转型与资源池化整合，鼓励数据中心完善云管平台建设，加快推进以本地化算力为核心、跨域协同为补充的一体化算力服务系统研发与建设，强化算力资源统一调度与高效运营，全面提升算力资源汇聚供给与综合服务能力；有序引导“老旧小散”政务及运营商数据中心整合升级，统筹推进鹏城云脑Ⅲ、深圳市城市大数据中心二期等重大先进算力基础设施建设，实时可用智能算力规模达到40EFLOPS。（责任单位：市工业和信息化局、市发展改革委、深圳市通信管理局、市科技创新局、市政务和数据局，各区政府）\n\n10.深入开展城域“毫秒用算”专项行动。推动“算力中心毫秒互连”，加强创新技术落地，完善算力中心间互连网络架构，加快算力中心间高性能网络部署；推动“算力资源毫秒接入”，打造毫秒入算底座，完善重点场所算力接入网络布局，全面开展智能IP广域网（AI WAN）建设；推动“算力应用毫秒可达”，提升应用交互体验，优化算力应用终端到服务器的网络时延，丰富算网融合业务。（责任单位：市工业和信息化局、深圳市通信管理局，各区政府）\n\n11.拓展算力赋能应用生态建设。深化本地云服务商与产业生态的协同对接，拓宽应用场景，全面提升全市算力服务的综合应用效能；持续优化数据中心资源配置效率，着力提升机架上架率，统筹做好本地区现有算力资源的整合消纳；精准对接重点行业与关键应用场景的算力诉求，以智能制造、智能驾驶、金融科技、电子商务等重点领域为核心，深度推进“算力+新兴产业”融合应用；全年打造10个智算赋能标杆示范场景，加速算力资源向产业核心竞争力的全面转化。（责任单位：市工业和信息化局、市发展改革委、深圳市通信管理局、市科技创新局、市政务和数据局，各区政府）\n\n（三）智能物联感知。\n\n12.强化全域感知能力。提升物联感知设施覆盖度，推动物联网跨网融合，加快构建陆海空天一体化感知网络；升级全市物联感知平台，推动各区各部门自建物联感知平台与市级平台全面对接，完善物联感知标准体系；全面推进城市管理、公共安全、生态环境、民生服务、工程建设五大重点领域感知终端数据接入，加快多源感知数据汇聚，实现全域感知终端数据“应接尽接、动态更新”。（责任单位：市政务和数据局、市工业和信息化局，各区政府）\n\n13.推进国产化升级替代。重点推动基于开源鸿蒙/第五代精简指令集芯片（O/R）的感知终端全面部署，在物联感知、先进制造、工业技改等领域，推动形成更多可复制、可推广的O/R工程化落地应用场景，鼓励企业更新使用搭载国产操作系统和软硬件的设备产品。（责任单位：市工业和信息化局、市政务和数据局，各区政府）\n\n（四）天地融合通信。\n\n14.提速卫星通信高质量发展。加快卫星互联网系统建设和应用服务，推动卫星互联网实现高质量发展，综合利用存量卫星资源，促进卫星通信在应急通信等领域的应用；积极推动卫星物联网业务，支持企业积极申报卫星物联网业务商用试验，为偏远地区提供广域物联网连接服务，助力电信普遍服务；持续推动深圳基地航空公司提升商务干线大型飞机空中网络覆盖率，激发商业航天创新活力。（责任单位：市工业和信息化局、市科技创新局、市交通运输局，各区政府）\n\n15.推进低空通信网络覆盖。聚焦低空航路沿线、低空应用热点区域，按需部署5G-A网络、1.4GHz专网等低空通信基础设施，支持民航、交通、公安、气象等监管部门根据需求推进广播式远程识别（RID）设备、监视、气象等设施建设，全面提升低空航空器探测、识别与轨迹追踪管控能力。（责任单位：市工业和信息化局、深圳市通信管理局、市交通运输局、市公安局、市气象局，各区政府）\n\n16.保障低空通信网络安全。落实市、区工业和信息化主管部门权责清单，充实执法力量，开展民用无人驾驶航空器唯一产品识别码专项检查行动，督促民用无人驾驶航空器（自备动力系统的飞行玩具除外）企业落实识别码备案要求；探索围绕低空高密度运行航线建立电磁环境日常监测机制，加强使用过程秩序监管。（责任单位：市工业和信息化局，各区政府）\n\n17.纵深推进北斗规模应用试点城市建设。优化卫星导航定位基准站网络覆盖，增强高精度服务定位导航和授时能力；加快北斗独立定位应用场景推广，在智能穿戴、新能源汽车、公共交通、无人机、通信授时、公共安全等领域深化北斗规模化应用，实现大众消费、工业制造与融合创新三大领域北斗终端部署超800万套。（责任单位：市工业和信息化局、市规划和自然资源局、市交通运输局，各区政府）\n\n（五）支撑保障。\n\n18.强化重大活动通信和无线电保障。聚焦亚太经合组织第三十三次领导人非正式会议（APEC）等重大国际活动，根据省、市总体部署，严格落实各专项保障工作方案，全面完成相关场馆、酒店、交通枢纽的通信网络升级与优化改造等任务；强化网络韧性，实施核心网、数据网、传输网关键节点的双节点备份与多路由保护，全面提升网络容灾抗毁能力与网络安全主动监测、快速处置水平，着力打造“安全、智能、便捷”的国际一流信息通信服务环境；扎实做好国家重要考试、大型会议及活动的无线电安全保障工作，维护空中电波秩序。（责任单位：深圳市通信管理局、市工业和信息化局，各区政府）\n\n19.加强信息通信领域国际交流合作。强化与世界无线局域网应用发展联盟（WAA）、国际星闪无线短距通信联盟（SA）、世界超高清视频产业联盟（UWA）、全球计算联盟（GCC）、全球智慧物联网联盟（GIIC）、全球固定网络创新联盟（NIDA）等国际性产业与标准组织的协同，提升其全球影响力与在深集聚效应；依托金砖国家未来网络研究院中国分院，支持在深举办第七届金砖国家未来网络创新论坛、国际互联网工程组织（IETF）第125届大会、世界无人机大会以及6G、算力等领域高端研讨、论坛、赛事等重要活动，助力深圳企业深度参与国际标准制定、开拓全球市场，提升规则话语权。（责任单位：市工业和信息化局、河套发展署、深圳市通信管理局、市商务局，各区政府）\n\n20.强化应急通信保障能力。完善应急状态下基础电信企业资源共用和协同抢修机制，常态化开展卫星电话等应急通信设备检修维护与实操培训，提升极端场景应急处置效能。稳步推进“堡垒基站”建设。持续开展城中村通信线缆下地整治工作，规范城中村通信线路布局，清理私拉乱接线缆，优化城中村网络基础设施环境，保障极端情况下网络畅通可靠。推动全市通信管道信息数据采集录入，严格落实市区联动技术规范，持续增强通信网络极端环境下的抗毁抗扰韧性。（责任单位：市工业和信息化局、深圳市通信管理局，各区政府，深圳电信、深圳移动、深圳联通、深圳铁塔）",
+    "primary_text_sha256": "8fcc225a1b7c487e3d687d7756efa5a544bfc6dc9cee7dd1437672914c91a3b1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "ddf34419df20469083decf6dc9b6a7d05334ed90f8b0db04a88dde673625c5d4",
+        "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1046-1064",
+            "source_quote": "[责任单位：市工业和信息化局、深圳",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1276-1296",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1525-1541",
+            "source_quote": "（责任单位：市工业和信息化局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1734-1752",
+            "source_quote": "（责任单位：各区政府，市工业和信息",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2175-2203",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通信管理局、市教育",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2372-2401",
+            "source_quote": "（责任单位：市工业和信息化局、市政务和数据局、市科技创新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2706-2729",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3005-3029",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、深",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3504-3530",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3901-3930",
+            "source_quote": "（责任单位：市工业和信息化局、市政务和数据局，各区政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4137-4167",
+            "source_quote": "（责任单位：市工业和信息化局、市科技创新局、市交通运输局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4312-4329",
+            "source_quote": "（责任单位：市工业和信息化局、深",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4989-5014",
+            "source_quote": "（责任单位：深圳市通信管理局、市工业和信息化局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5581-5604",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通信管理",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "49829f5c3d733644e4388920a054e11f2c44f481247e273661859276c9f25f87",
+        "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/深工信〔2026〕58号附件2（内部版）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:79-114",
+            "source_quote": "| 序号 | 工作事项 | 事项内容 | 责任单位 | 落实情况 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 15,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "ddf34419df20469083decf6dc9b6a7d05334ed90f8b0db04a88dde673625c5d4",
+        "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1046-1064",
+            "source_quote": "[责任单位：市工业和信息化局、深圳",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1276-1296",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1525-1541",
+            "source_quote": "（责任单位：市工业和信息化局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1734-1752",
+            "source_quote": "（责任单位：各区政府，市工业和信息",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2175-2203",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通信管理局、市教育",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2372-2401",
+            "source_quote": "（责任单位：市工业和信息化局、市政务和数据局、市科技创新",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2706-2729",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3005-3029",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、深",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3504-3530",
+            "source_quote": "（责任单位：市工业和信息化局、市发展改革委、深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3901-3930",
+            "source_quote": "（责任单位：市工业和信息化局、市政务和数据局，各区政府）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4137-4167",
+            "source_quote": "（责任单位：市工业和信息化局、市科技创新局、市交通运输局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4312-4329",
+            "source_quote": "（责任单位：市工业和信息化局、深",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4989-5014",
+            "source_quote": "（责任单位：深圳市通信管理局、市工业和信息化局，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5581-5604",
+            "source_quote": "（责任单位：市工业和信息化局、深圳市通信管理",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "49829f5c3d733644e4388920a054e11f2c44f481247e273661859276c9f25f87",
+        "path": "验证数据集-300-md/a0be9733b-1b99-4272-9028-a6b5d8951f34a_市工业和信息化局关于印发《深圳市极速宽带 先锋城市2026年行动计划》的通知/深工信〔2026〕58号附件2（内部版）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:79-114",
+            "source_quote": "| 序号 | 工作事项 | 事项内容 | 责任单位 | 落实情况 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市工业和信息化局关于印发《深圳市极速宽带先锋城市2026年行动计划》的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

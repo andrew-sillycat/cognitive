@@ -1,0 +1,391 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9233d97d-5df5-4f61-8477-1a2ea57714f4a",
+  "source_fingerprint": "bbcd62f3a35ab8142b0454183f82471d211e16fb28f9a0716055c8bda5f46b9a",
+  "package_fingerprint": "e77f95e448e2fac6a3c42e40b8bb24facf7e1d57a839f4dfaf5d261e71094e56",
+  "document": {
+    "title": "深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函",
+    "sender": "深圳市政务服务和数据管理局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "284fe18cd1e4978bfb492e87060db1bd2c3eac01fdebd63a3b998882227bf70d",
+      "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+      "name": "深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1464,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0ada03271ae5094e17de70520e0684e41546162a65f5bf415cd0326700410a80",
+      "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件1数字深圳建设“十五五”规划（第二次征求意见稿）.doc.md",
+      "name": "附件1数字深圳建设“十五五”规划（第二次征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 54004,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "dab420ce9e102a20945e2fe5dec8cf77da013445c5440124cf65387048b967dd",
+      "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件2数字深圳建设“十五五”规划指标测算说明.docx.md",
+      "name": "附件2数字深圳建设“十五五”规划指标测算说明.docx.md",
+      "format": "docx",
+      "size_bytes": 8236,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "13cd273ed641f2ef4881585323d1c13b169caee99ffedeb933e80e0ba69942ce",
+      "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件3《数字深圳建设“十五五”规划》第一次征求意见采纳情况表.doc.md",
+      "name": "附件3《数字深圳建设“十五五”规划》第一次征求意见采纳情况表.doc.md",
+      "format": "doc",
+      "size_bytes": 53667,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函.docx.md\n\n深圳市政务服务和数据管理局关于征求\n\n《数字深圳建设“十五五”规划（第二次\n\n征求意见稿）》意见的函\n\n各有关单位：\n\n根据全市“十五五”专项规划编制工作安排，我局组织编制了《数字深圳建设“十五五”规划》（以下简称《规划》），并完成第一次意见征求和修改完善。近期，按照规划编制有关要求，对《规划》进一步完善，形成《规划（第二次征求意见稿）》（附件1）。现再次征求各单位意见并商请补充材料，具体如下：\n\n一、请结合《规划（第二次征求意见稿）》正文及专栏内容研提意见。对于正文篇幅受限的细分领域重大项目及重点任务，请通过专栏补充。“十五五”期间拟实施的重大项目，其内容与任务原则上应在专栏中载明。\n\n二、请就指标数据（包括主要指标、文本量化指标）研提意见，核对各项指标历史值、目标值及测算说明（附件2）。\n\n请于5月12日（星期二）下班前将相关意见反馈我局，无意见也请书面反馈。\n\n此函，请予大力支持为盼。\n\n附件：1.数字深圳建设“十五五”规划（第二次征求意见稿）\n\n2.数字深圳建设“十五五”规划指标测算说明\n\n3.第一次征求意见采纳情况汇总表\n\n深圳市政务服务和数据管理局\n\n2026年5月7日\n\n（联系人：刘江华，联系电话：88127907）",
+    "primary_text_sha256": "09fe94d37f3a5fe89e53fc6f20585d62cc1a650706d39e7065ecbf3632654963",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0ada03271ae5094e17de70520e0684e41546162a65f5bf415cd0326700410a80",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件1数字深圳建设“十五五”规划（第二次征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:9816-9857",
+            "source_quote": "加强社会信用体系建设，拓展信用信息在政务办理、行政监管、融资授信等场景深层次应用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10060-10096",
+            "source_quote": "深化“秒报秒办”“免证办”“免申办”“承诺办”“跨域办”等智慧办理方式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14393-14462",
+            "source_quote": "建设“警情摘要智能生成、标签智能标注、智能指派、智能应答”的智能化接警系统，打造“机器人前端接警-人工后台复核-应急介入”的新型接警模式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15497-15555",
+            "source_quote": "强化深圳都市圈数字合作，推动深莞惠共建算力体系，建立数据资源共享和开发利用协调机制，加快政务服务高频事项同城化办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16600-16632",
+            "source_quote": "出台《深圳经济特区民生诉求办理条例》《深圳市政务服务管理办法》。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17867-17887",
+            "source_quote": "| 02.深圳经济特区民生诉求办理条例。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17887-18009",
+            "source_quote": "从法治层面明确民生诉求服务范围、职责分工、工作规范、协调机制等要求，配套构建包括受理办理、平台管理、事项管理等规范文件的制度体系，为民生诉求服务工作提供全面的制度保障,增强民生诉求工作规范性,提高民生诉求服务质效,深入推动民生诉求综合服务改革。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "dab420ce9e102a20945e2fe5dec8cf77da013445c5440124cf65387048b967dd",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件2数字深圳建设“十五五”规划指标测算说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:28-84",
+            "source_quote": "| 序号 | 指标名称 | 指标解释 | 2025年基数 | 2030年目标数 | 设置依据 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2491-2644",
+            "source_quote": "| 11 | 高效办成一件事场景数（个） | 指通过业务流程再造、数据共享赋能，将多个相关联事项整合为“一件事”实现高效办理的场景总数，是深化政务服务改革，提升企业和群众办事便利度与获得感的关键举措 | [45] | 150 | 市“十五五”规划纲要明确提出到2030年“高效办成一件事”场景数超150个。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "13cd273ed641f2ef4881585323d1c13b169caee99ffedeb933e80e0ba69942ce",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件3《数字深圳建设“十五五”规划》第一次征求意见采纳情况表.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:984-1056",
+            "source_quote": "智能处置是指问题经智能调度系统自动派单至责任单位（街道办、城管部门、市政公司等），并由智能终端自动处置完成闭环，数据以民意速办平台年度统计为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2527-2612",
+            "source_quote": "| 五 | 龙华区 | 10 | 二、建议将规划正文中第74页附件《数字深圳建设“十五五”规划主要发展指标》第9项“数据产业规模年均复合增长率”的责任单位修改为数源单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2612-2712",
+            "source_quote": "根据《中共中央办公厅国务院办公厅印发<关于更加有效发挥统计监督职能作用的意见>》有关要求，不得将统计机构作为完成地方经济社会发展目标的责任单位，市统计局宜作为相关指标的数据来源单位，不宜列为责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6157-6170",
+            "source_quote": "责任单位：市发展改革委”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6170-6192",
+            "source_quote": "建议：修改该指标责任单位为市工业和信息化局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6507-6530",
+            "source_quote": "该事项由市工信局牵头，建议以市工信局意见为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8745-8846",
+            "source_quote": "| 十九 | 市财政局 | 42 | 建议在来文附件1中补充数字财政相关内容：在“十五五”期间，财政数字化建设将紧密配合财政改革的需求，全面推动财政数字化转型，开展新一代智慧财政系统建设，提升管理效能。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9167-9258",
+            "source_quote": "| 二十 | 市人力资源社会保障局 | 44 | 建议调整附件数字深圳建设“十五五”规划主要发展指标中“人工智能产业就业人员数量指标”的责任单位，由行业主管部门作为该指标的责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10330-10511",
+            "source_quote": "理由是：按照自然资源部、国家林草局《支持深圳进一步全面深化自然资源领域改革的若干措施》以及我局相关部署，我局未来重点以实景三维为时空基底，打造涵盖“空中、地面、地下、海洋”的城市四维时空数字底座，2025年11月5日，我局主要负责同志在与贵局主要负责同志会谈时，也特别提出与贵局共同建立“2＋2＋N”CIM平台共建新机制，其中城市四维时空数字底座是重要组成内容。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11282-11364",
+            "source_quote": "<br>理由：一是 AI 审图技术主要是基于二维图纸的人工智能应用，与三维 BIM 技术无直接关联，建议主办单位聚焦强化 BIM模型全过程质量管控研提具体工作举措；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16154-16433",
+            "source_quote": "| 三十四 | 市中级法院 | 77 | 对《规划》第六章 第（二）部分第4点“数智赋能法治建设”部分（第39页）<br> 鉴于“打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助”场景已在人工智能辅助审判系统中实现，为进一步明确“十五五”期间的“拓展人工智能辅助审判应用的广度与深度”具体内容，与数字深圳联合创新中心法院分中心目前探索的实验场景方向相适应，建议将“推动人工智能技术与审判执行、诉讼服务、司法管理和服务社会治理等深度融合，拓展人工智能辅助审判应用的广度与深度，提升诉讼服务全程智能化水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16433-16486",
+            "source_quote": "打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16616-16763",
+            "source_quote": "| 三十五 | 市检察院 | 78 | 建议将《规划》涉及检察机关的第39页第12行“打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助”修改为“打造人工智能辅助检察业务场景，实现智能辅助广泛应用于检察办案监督、司法服务、管理决策等方面”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19962-19997",
+            "source_quote": "| 六十二 | 市政协办公厅 | 114 | 无意见 |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 23,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "0ada03271ae5094e17de70520e0684e41546162a65f5bf415cd0326700410a80",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件1数字深圳建设“十五五”规划（第二次征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:9816-9857",
+            "source_quote": "加强社会信用体系建设，拓展信用信息在政务办理、行政监管、融资授信等场景深层次应用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10060-10096",
+            "source_quote": "深化“秒报秒办”“免证办”“免申办”“承诺办”“跨域办”等智慧办理方式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14393-14462",
+            "source_quote": "建设“警情摘要智能生成、标签智能标注、智能指派、智能应答”的智能化接警系统，打造“机器人前端接警-人工后台复核-应急介入”的新型接警模式。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15497-15555",
+            "source_quote": "强化深圳都市圈数字合作，推动深莞惠共建算力体系，建立数据资源共享和开发利用协调机制，加快政务服务高频事项同城化办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16600-16632",
+            "source_quote": "出台《深圳经济特区民生诉求办理条例》《深圳市政务服务管理办法》。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17867-17887",
+            "source_quote": "| 02.深圳经济特区民生诉求办理条例。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17887-18009",
+            "source_quote": "从法治层面明确民生诉求服务范围、职责分工、工作规范、协调机制等要求，配套构建包括受理办理、平台管理、事项管理等规范文件的制度体系，为民生诉求服务工作提供全面的制度保障,增强民生诉求工作规范性,提高民生诉求服务质效,深入推动民生诉求综合服务改革。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "dab420ce9e102a20945e2fe5dec8cf77da013445c5440124cf65387048b967dd",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件2数字深圳建设“十五五”规划指标测算说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:28-84",
+            "source_quote": "| 序号 | 指标名称 | 指标解释 | 2025年基数 | 2030年目标数 | 设置依据 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2491-2644",
+            "source_quote": "| 11 | 高效办成一件事场景数（个） | 指通过业务流程再造、数据共享赋能，将多个相关联事项整合为“一件事”实现高效办理的场景总数，是深化政务服务改革，提升企业和群众办事便利度与获得感的关键举措 | [45] | 150 | 市“十五五”规划纲要明确提出到2030年“高效办成一件事”场景数超150个。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "13cd273ed641f2ef4881585323d1c13b169caee99ffedeb933e80e0ba69942ce",
+        "path": "验证数据集-300-md/a9233d97d-5df5-4f61-8477-1a2ea57714f4a_深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿/附件3《数字深圳建设“十五五”规划》第一次征求意见采纳情况表.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:984-1056",
+            "source_quote": "智能处置是指问题经智能调度系统自动派单至责任单位（街道办、城管部门、市政公司等），并由智能终端自动处置完成闭环，数据以民意速办平台年度统计为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2527-2612",
+            "source_quote": "| 五 | 龙华区 | 10 | 二、建议将规划正文中第74页附件《数字深圳建设“十五五”规划主要发展指标》第9项“数据产业规模年均复合增长率”的责任单位修改为数源单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2612-2712",
+            "source_quote": "根据《中共中央办公厅国务院办公厅印发<关于更加有效发挥统计监督职能作用的意见>》有关要求，不得将统计机构作为完成地方经济社会发展目标的责任单位，市统计局宜作为相关指标的数据来源单位，不宜列为责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6157-6170",
+            "source_quote": "责任单位：市发展改革委”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6170-6192",
+            "source_quote": "建议：修改该指标责任单位为市工业和信息化局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6507-6530",
+            "source_quote": "该事项由市工信局牵头，建议以市工信局意见为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8745-8846",
+            "source_quote": "| 十九 | 市财政局 | 42 | 建议在来文附件1中补充数字财政相关内容：在“十五五”期间，财政数字化建设将紧密配合财政改革的需求，全面推动财政数字化转型，开展新一代智慧财政系统建设，提升管理效能。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:9167-9258",
+            "source_quote": "| 二十 | 市人力资源社会保障局 | 44 | 建议调整附件数字深圳建设“十五五”规划主要发展指标中“人工智能产业就业人员数量指标”的责任单位，由行业主管部门作为该指标的责任单位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10330-10511",
+            "source_quote": "理由是：按照自然资源部、国家林草局《支持深圳进一步全面深化自然资源领域改革的若干措施》以及我局相关部署，我局未来重点以实景三维为时空基底，打造涵盖“空中、地面、地下、海洋”的城市四维时空数字底座，2025年11月5日，我局主要负责同志在与贵局主要负责同志会谈时，也特别提出与贵局共同建立“2＋2＋N”CIM平台共建新机制，其中城市四维时空数字底座是重要组成内容。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11282-11364",
+            "source_quote": "<br>理由：一是 AI 审图技术主要是基于二维图纸的人工智能应用，与三维 BIM 技术无直接关联，建议主办单位聚焦强化 BIM模型全过程质量管控研提具体工作举措；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16154-16433",
+            "source_quote": "| 三十四 | 市中级法院 | 77 | 对《规划》第六章 第（二）部分第4点“数智赋能法治建设”部分（第39页）<br> 鉴于“打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助”场景已在人工智能辅助审判系统中实现，为进一步明确“十五五”期间的“拓展人工智能辅助审判应用的广度与深度”具体内容，与数字深圳联合创新中心法院分中心目前探索的实验场景方向相适应，建议将“推动人工智能技术与审判执行、诉讼服务、司法管理和服务社会治理等深度融合，拓展人工智能辅助审判应用的广度与深度，提升诉讼服务全程智能化水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16433-16486",
+            "source_quote": "打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16616-16763",
+            "source_quote": "| 三十五 | 市检察院 | 78 | 建议将《规划》涉及检察机关的第39页第12行“打造刑事、民事人工智能辅助办案场景，实现刑事案件从案件受理、初步评估、办理案件、质量评查的全过程智能辅助”修改为“打造人工智能辅助检察业务场景，实现智能辅助广泛应用于检察办案监督、司法服务、管理决策等方面”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19962-19997",
+            "source_quote": "| 六十二 | 市政协办公厅 | 114 | 无意见 |  |  |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "深圳市政务服务和数据管理局关于征求《数字深圳建设“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

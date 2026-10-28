@@ -1,0 +1,368 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "21ffe6dbc30edc8c8c6d936097d38e9f22f26918748f3fc9aeafe45f05aa7f37",
+    "extraction_context_fingerprint": "c46a1acbcf340ae0a3f47f81d797f4f4e8eb7947f49acd86419a57d7ce000590",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "12e9b059430efa96dccdb3a633a752105f0b5afff3f325ca875dc35af4c8e3e6"
+  },
+  "packet_digest": "f1bc8e3fa352e789e00d371ba2aecdc13dff71e0f58efcd2320c1838f3878248",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a54b0b281-c3d6-492e-9ff8-839edc29ce14a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "协助审核并研提修改意见",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市应对气候变化白皮书（2025）（征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "推荐其他相关亮点工作或者典型案例",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效",
+        "deliverables": [],
+        "modality": "unknown",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:114-311",
+                "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:114-311",
+            "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-57",
+        "quote": "## 文件：深圳市生态环境局关于征求《深圳市应对气候变化白皮书（2025）（征求意见稿）》意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:59-98",
+        "quote": "深圳市生态环境局关于征求《深圳市应对气候变化白皮书（2025）（征求意见稿）》",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:106-112",
+        "quote": "各有关单位：",
+        "source_ref": "seg-003"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:114-311",
+            "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "协助审核并研提修改意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《深圳市应对气候变化白皮书（2025）（征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效",
+          "code": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:114-311",
+            "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "推荐其他相关亮点工作或者典型案例",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效",
+          "code": null
+        },
+        "modality": "conditional",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:114-311",
+            "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:114-311",
+                "quote": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效，我局编制了《深圳市应对气候变化白皮书（2025）（征求意见稿）》。现征求各单位意见，请按照段落后分工情况协助审核并研提修改意见，如有推荐其他相关亮点工作或者典型案例的，可一并反馈至我局。上述材料请于6月2日（周二）下班前反馈，电子版可先行通过粤政易发送至联系人明玉洁。",
+                "source_ref": "seg-004"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为贯彻落实积极应对气候变化国家战略，推动经济社会绿色低碳转型，全面总结宣传2025年我市应对气候变化工作的良好经验和具体成效"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

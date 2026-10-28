@@ -1,0 +1,161 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ab32052de-6d4e-4c84-a684-25896d6a281ba",
+  "source_fingerprint": "f159bdead166de6262116708c84d5639ba4f668a996742d25d38d9db63c218f6",
+  "package_fingerprint": "fb736eabcd3475433e371f3aa884ae3de0f885fcd608ddc078dcb7a8bc2558c0",
+  "document": {
+    "title": "深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0d534e7f5a080f74cc7204774fa73592a6edc066ae11c7459712e8c12e452337",
+      "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.docx.md",
+      "name": "深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.docx.md",
+      "format": "docx",
+      "size_bytes": 1062,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "be56780896f9123a2d52aa6018304292d98b499c0487e2a6ef97ed7c383897da",
+      "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/（文件起草阶段，请勿外传）深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）.doc.md",
+      "name": "（文件起草阶段，请勿外传）深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 51695,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "bf6476e9fdf44052ab5d36cdd17fac4d7aedef05d4b94ac55cae36494d2fa8c7",
+      "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.ofd.md",
+      "name": "深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1031,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n|  |\n| --- |\n|  |\n\n深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意见的函\n\n各相关单位：\n\n为深入贯彻落实深圳市“20+8”战略性新兴产业集群与未来产业发展部署，全面激活深圳国家大学科技园创新引擎效能，推动产学研深度融合与科技成果高效转化，我局牵头编制了《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》。\n\n为确保发展目标明确、重点任务务实、保障措施有力，贴合我市科技创新与产业发展实际需求，现征求贵单位意见及建议,请于5月14日（周四）前书面反馈。逾期未反馈，视同无意见。\n\n此函。\n\n附件：深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）\n\n深圳市科技创新局\n\n2026年5月12日\n\n（联系人：张娅，电话：26551941）",
+    "primary_text_sha256": "783234b628fe4f467a6158a07fa067587e698a7c2eca2a69af59c8e8f5a17da9",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "bf6476e9fdf44052ab5d36cdd17fac4d7aedef05d4b94ac55cae36494d2fa8c7",
+        "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:140-169",
+            "source_quote": "动产学研深度融合与科技成果高效转化，我局牵头编制了《深圳",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "be56780896f9123a2d52aa6018304292d98b499c0487e2a6ef97ed7c383897da",
+        "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/（文件起草阶段，请勿外传）深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:6434-6477",
+            "source_quote": "加强创新创业人才培育，配合学校构建卓越工程师共育体系，培育中级技术经理人、卓越工程师。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16839-16904",
+            "source_quote": "积极承办“科学与中国”等高规格科普与学术活动，联动院士联合会等高端智力平台，邀请院士专家走进园区开展成果对接、技术指导与战略咨询。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 3,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "bf6476e9fdf44052ab5d36cdd17fac4d7aedef05d4b94ac55cae36494d2fa8c7",
+        "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:140-169",
+            "source_quote": "动产学研深度融合与科技成果高效转化，我局牵头编制了《深圳",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "be56780896f9123a2d52aa6018304292d98b499c0487e2a6ef97ed7c383897da",
+        "path": "验证数据集-300-md/ab32052de-6d4e-4c84-a684-25896d6a281ba_深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计/（文件起草阶段，请勿外传）深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:6434-6477",
+            "source_quote": "加强创新创业人才培育，配合学校构建卓越工程师共育体系，培育中级技术经理人、卓越工程师。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16839-16904",
+            "source_quote": "积极承办“科学与中国”等高规格科普与学术活动，联动院士联合会等高端智力平台，邀请院士专家走进园区开展成果对接、技术指导与战略咨询。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市科技创新局关于征求《深圳市科技创新“十五五”国家大学科技园高质量发展行动计划（征求意见稿）》意.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

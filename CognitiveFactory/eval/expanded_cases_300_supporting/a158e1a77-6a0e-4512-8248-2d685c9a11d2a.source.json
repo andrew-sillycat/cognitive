@@ -1,0 +1,125 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a158e1a77-6a0e-4512-8248-2d685c9a11d2a",
+  "source_fingerprint": "3c5841332b6e984037b09e44a5429ef1f087b86bf4951400e08305c63e51b3f8",
+  "package_fingerprint": "700182c2583de0f9c2ec0ba73df324b7aa1902dc3978c3dab0145ee54a4e1f57",
+  "document": {
+    "title": "深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）（征求意见稿）》意见的函",
+    "sender": "深圳市气象局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9aa99d1bd62d9b1a5eb8b19ec15388f3afed20a8ce865465f9ffa16f554f5e21",
+      "path": "验证数据集-300-md/a158e1a77-6a0e-4512-8248-2d685c9a11d2a_深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）/深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）（征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1625,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6527819b57a807c77a30977ac443c06942a399200288d06aa3c62268cd0201fe",
+      "path": "验证数据集-300-md/a158e1a77-6a0e-4512-8248-2d685c9a11d2a_深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）/深圳市综合气象观测系统专项发展规划（征求意见稿）.docx.md",
+      "name": "深圳市综合气象观测系统专项发展规划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 81479,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市气象局\n深圳市气象局关于征求《深圳市综合气象观测\n系统专项发展规划（2026—2030年）\n（征求意见稿）》意见的函\n各区政府（大鹏新区、深汕特别合作区管委会）、各有关单位：\n为深入贯彻落实习近平总书记关于气象工作和防灾减灾救\n灾工作的重要指示精神，根据《气象高质量发展纲要（2022—2035\n年）》《深圳市关于加快推进气象高质量发展的若干措施》以及《深\n圳市气象发展“十五五”规划（征求意见稿）》等工作部署，着力\n推进跨行业、跨部门专业气象站共建共享，加强防灾减灾应急气\n象服务，我局组织编制了《深圳市综合气象观测系统专项发展规\n划（2026—2030年）（征求意见稿）》（下称“规划”），现征求各\n单位意见并商请补充有关材料，具体如下：\n1.请各单位结合本部门职能，就《规划》文本内容及各项指\n标数据研提意见。\n2.请各单位根据自有规划和实际需求，明确拟由各区投资建\n设并与气象部门共享数据的设备，并为气象局规划建设设备的选\n址提供宝贵意见。\n请于2026年5月20日（星期三）前将相关意见及材料等通\n过粤政易联系人反馈我局，若无意见也请反馈“无意见”。\n此函，望予大力支持为盼。\n\n## 第 2 页\n\n附件：《深圳市综合气象观测系统专项发展规划（2026\n—2030年）（征求意见稿）》\n深圳市气象局\n2026年5月12日\n（联系人：魏宇晨，联系电话：82511679，15051800328）\n-2-",
+    "primary_text_sha256": "28e07db3b4ccf234921019443716c8125c1aebe57ac5b5a0aed4c846548eb47c",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6527819b57a807c77a30977ac443c06942a399200288d06aa3c62268cd0201fe",
+        "path": "验证数据集-300-md/a158e1a77-6a0e-4512-8248-2d685c9a11d2a_深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）/深圳市综合气象观测系统专项发展规划（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:12381-12468",
+            "source_quote": "健全区级气象观测网建设机制，市气象局负责全市骨干气象网建设，并统一技术标准，强化规划指导，并提升对区级气象站在运行维护、数据质量、设备计量校准、通信传输等方面的技术保障能力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24106-24124",
+            "source_quote": "承办国际会议，吸引顶尖学者驻深研究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6527819b57a807c77a30977ac443c06942a399200288d06aa3c62268cd0201fe",
+        "path": "验证数据集-300-md/a158e1a77-6a0e-4512-8248-2d685c9a11d2a_深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）/深圳市综合气象观测系统专项发展规划（征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:12381-12468",
+            "source_quote": "健全区级气象观测网建设机制，市气象局负责全市骨干气象网建设，并统一技术标准，强化规划指导，并提升对区级气象站在运行维护、数据质量、设备计量校准、通信传输等方面的技术保障能力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24106-24124",
+            "source_quote": "承办国际会议，吸引顶尖学者驻深研究。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市气象局关于征求《深圳市综合气象观测系统专项发展规划（2026—2030年）（征求意见稿）》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

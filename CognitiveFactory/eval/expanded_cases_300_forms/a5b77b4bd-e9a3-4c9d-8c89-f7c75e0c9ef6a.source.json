@@ -1,0 +1,125 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a",
+  "source_fingerprint": "f94b73265936d166bb03f3e9646bbcba9b61b5a24d5556d44c406984d02f0784",
+  "package_fingerprint": "ea54b971ad8ccd0b8d3fdf76cd86291ca39985ec1d0b50d6a8911c1df113e60e",
+  "document": {
+    "title": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）",
+    "sender": "",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7a7aee8d0fad97a1d180c7fccb9842d793782011afabe572f166c2e7604511e6",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md",
+      "name": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md",
+      "format": "docx",
+      "size_bytes": 1003,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e36daa5b262214b39463e0ea735052e9498b8a9dab2e6cbd6758a2cc41177021",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件1：2026年度各区高质量发展综合考核指标体系.et.md",
+      "name": "附件1：2026年度各区高质量发展综合考核指标体系.et.md",
+      "format": "et",
+      "size_bytes": 42176,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a7fd6bc235a5942e37f5b6cdab981418f7a74e5a969c169c748fc77068439002",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件2：2026年综合考核指标各区目标值.xlsx.md",
+      "name": "附件2：2026年综合考核指标各区目标值.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 2991,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "55ff682d77f08e133f2b40f9a4687f1d32a9063b9433a8292c3aaca55b7466c7",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+      "name": "附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+      "format": "wps",
+      "size_bytes": 67724,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a14196eb27580df018953ce8bf59727c52d5a18671b7eac0f594b5919c91c1a2",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1461,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md\n\n〔2026〕351号\n\n关于征求2026年全市高质量发展综合考核\n\n指标体系意见的函\n\n各有关单位：\n\n现就2026年全市高质量发展综合考核指标体系征求贵单位意见，请予以认真研究。各区对指标设置、年度目标分解、评分规则设置等有修改意见的，请于5月15日（星期五）下班前将意见建议反馈至我部和有关市直部门（相关指标牵头考核部门，下同）；有关市直部门对各区提出的建议进行充分研究，提出是否采纳并说明理由，报单位主要领导审定后，与对本部门指标体系的修改意见一并于5月20日（星期三）下班前反馈我部。各区各部门意见建议正式办件反馈我部时，可将电子版通过粤政易先行发送。\n\n此函。\n\n附件：各区各部门2026年度高质量发展综合考核指标体系\n\n中共深圳市委组织部\n\n2026年5月11日\n\n（联系人：谢星星，15900913513；贺妙华，17307382597。粤政易同号）",
+    "primary_text_sha256": "97d572f231e1b63491cdae11c28cc98c7200b60403ac9a9ec8a495d7365f61eb",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:a14196eb27580df018953ce8bf59727c52d5a18671b7eac0f594b5919c91c1a2",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c61a61aa4b6a1f9d2f87",
+      "case_id": "a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a",
+      "role": "lead",
+      "unit": "区委组织部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a14196eb27580df018953ce8bf59727c52d5a18671b7eac0f594b5919c91c1a2",
+      "quote": "拟办意见：建议请区委组织部何东辉同志牵头，将内容分解至相关部门研提意见，并于5月15日（星期五）下班前按程序审批后将意见反馈至市委组织部和有关市直部门",
+      "locator": "chars:321-396",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

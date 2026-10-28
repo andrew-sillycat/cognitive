@@ -1,8 +1,8 @@
 <template>
-  <nav class="definition-path" aria-label="定义库路径">
-    <router-link :to="{ name: 'CognitiveOntologyDefinitionLibrary' }">
+  <nav class="definition-path" aria-label="本体建模路径">
+    <router-link :to="{ name: 'CognitiveOntologyDefinitionLibrary', query: route.query }">
       <span aria-hidden="true">←</span>
-      定义库
+      本体建模
     </router-link>
     <span aria-hidden="true">/</span>
     <strong>{{ current }}</strong>
@@ -10,6 +10,8 @@
 </template>
 
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
+const route = useRoute()
 defineProps<{
   current: string
 }>()
@@ -22,8 +24,8 @@ defineProps<{
   align-items: center;
   gap: 7px;
   margin-bottom: 14px;
-  color: var(--faint, #918980);
-  font-size: 10px;
+  color: var(--faint, #94a3b8);
+  font-size: 12px;
   line-height: 1.4;
 
   a {
@@ -31,17 +33,17 @@ defineProps<{
     align-items: center;
     gap: 5px;
     color: var(--graph, #2563EB);
-    font-weight: 800;
+    font-weight: 500;
     text-decoration: none;
 
-    &:hover { color: #7f4d2c; }
-    &:focus-visible { outline: 2px solid rgba(173, 116, 72, 0.35); outline-offset: 3px; }
+    &:hover { color: #1d4ed8; }
+    &:focus-visible { outline: 2px solid rgba(37, 99, 235, 0.35); outline-offset: 3px; }
   }
 
   strong {
     overflow: hidden;
     color: var(--muted, #6B7280);
-    font-weight: 800;
+    font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
   }

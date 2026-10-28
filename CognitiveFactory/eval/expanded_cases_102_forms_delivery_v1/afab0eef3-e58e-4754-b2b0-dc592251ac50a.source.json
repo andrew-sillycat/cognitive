@@ -1,0 +1,334 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+  "source_fingerprint": "3ef3a35f0e9cab580eeac1f8c049ed98f273291a1b5a2e662db9614fd65314f6",
+  "package_fingerprint": "d369fa7cd0c080781a3e9b0f6b21d71409aa0a6ff92b46d1a9831eb5a1cefdeb",
+  "document": {
+    "title": "7.10深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函",
+    "sender": "市社会信用体系建设统筹联席会议办公室",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e0cae18dd05681a0b3fe495b98815156b25f129116ad13bad864e5860263625a",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 132202,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "0e2e870dd180ff45904dd6c342504b12a80a8e425456b49937ccb955aa557b77",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）》（征求意见稿）意见的函.doc",
+      "name": "深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）》（征求意见稿）意见的函.doc",
+      "format": "doc",
+      "size_bytes": 18432,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "64af2334c90318383eaf1ebed8388305ad59db317dfe625908dc4e21f93b944c",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.doc",
+      "name": "深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.doc",
+      "format": "doc",
+      "size_bytes": 18944,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3f383879e205d442e9ffe356a1e22c3d9da088a76b20c58164c8d90be58b85bf",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.ofd",
+      "name": "深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 106011,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "decd3379efda1fea62c8f69af317898103d9fd9ed51f9512f4b84afa219083d4",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/附件1：广东省公共信用信息目录（2026年版）征求意见稿（深圳）.xls",
+      "name": "附件1：广东省公共信用信息目录（2026年版）征求意见稿（深圳）.xls",
+      "format": "xls",
+      "size_bytes": 46592,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "691fa4f1efb10c306e3773a8503501829622ac2bfbcbbdafc66ae2f1ca064c4e",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/附件2：国家发展改革委中国人民银行关于印发《全国公共信用信息基础目录（2026年版）》和《全国失信惩戒措施基础清单（2026年版）》的通知.pdf",
+      "name": "附件2：国家发展改革委中国人民银行关于印发《全国公共信用信息基础目录（2026年版）》和《全国失信惩戒措施基础清单（2026年版）》的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 4604193,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "3e8a4ee6a39e3df428a8417247fee8d7ec68adc802407e1a02c7dbb3e1cd44c2",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 46593,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e04ea6236b0077d141fac04220a60ce4c39ee36b38d7e058ecf7d5f903f51f30",
+      "path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4502,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市市场监督管理局深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函各有关单位：为贯彻落实国家关于社会信用体系建设决策部署，广东省发展改革委根据《全国公共信用信息基础目录（2026年版）》（附件2），在2025年版省内目录基础上，结合国家和省对于社会信用体系建设工作要求、前期各单位反馈意见以及信用广东平台实际数据归集和使用情况，初步形成《广东省公共信用信息目录（2026年版）（征求意见稿）》，（附件1，以下简称《目录》）。现请相关数源单位结合实际工作情况提出意见，具体情况如下：一、《目录》中新增了3项深圳市负责报送的公共信用信息数据项，调整了43项（一级、二级分类名单、纳入依据），删除了“各地市被执行人信息”、“深圳市纳税人信用报告查询信息”等6项。请各数源单位认真核对“信息基本情况”一栏所列信息是否准确，填报修改意见及情况说明。相关意见请于7月10日前反馈我办，逾期未反馈视为无意见，电子版可先行通过粤政易发送我办联系人。\n\n## 第 2 页\n\n-2-二、各数源单位如有因本单位权力或责任事项可能产生的信息资源应当新增纳入《目录》，可结合本本单位实际，将单位特色信息新增到《目录》中，并完善分类、信息资源名称、主体性质、数据覆盖范围、纳入依据等内容；本单位无相关权责的可提出意见，建议删除相关信息目录。附件：1.广东省公共信用信息目录（2026年版：深圳）2.国家发展改革委中国人民银行关于印发《全国公共信用信息基础目录（2026年版）》和《全国失信惩戒措施基础清单（2026年版）》的通知深圳市社会信用体系建设统筹联席会议办公室(深圳市市场监督管理局代章）2026年7月6日（联系人及电话：市信用办许鹤，83070239）",
+    "primary_text_sha256": "df4b0757651061510a8993098c941b93bf6ef618544859c4a9d0ef88c4603d54",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.ofd",
+      "text_source_path": "afab0eef3-e58e-4754-b2b0-dc592251ac50a/原文/深圳市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函.ofd",
+      "text_source_sha256": "3f383879e205d442e9ffe356a1e22c3d9da088a76b20c58164c8d90be58b85bf",
+      "primary_text_chars": 760,
+      "selected_text_chars": 760
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:3e8a4ee6a39e3df428a8417247fee8d7ec68adc802407e1a02c7dbb3e1cd44c2",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "现请相关数源单位结合实际工作情况提出意见，具体情况如下：一、《目录》中新增了3项深圳市负责报送的公共信用信息数据项，调整了43项（一级、二级分类名单、纳入依据），删除了“各地市被执行人信息”、“深圳市纳税人信用报告查询信息”等6项。",
+        "start": 255,
+        "end": 371,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E02",
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请于7月10日前反馈我办，逾期未反馈视为无意见，电子版可先行通过粤政易发送我办联系人。",
+        "start": 416,
+        "end": 459,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于7月10日前",
+        "deadline_texts": [
+          "于7月10日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各数源单位如有因本单位权力或责任事项可能产生的信息资源应当新增纳入《目录》，可结合本本单位实际，将单位特色信息新增到《目录》中，并完善分类、信息资源名称、主体性质、数据覆盖范围、纳入依据等内容；本单位无相关权责的可提出意见，建议删除相关信息目录。",
+        "start": 476,
+        "end": 599,
+        "subject": null,
+        "intent_candidates": [
+          "L1-02"
+        ],
+        "action_candidates": [
+          "E02"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于7月10日前"
+    ],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-2c83f7b4b9360c1ebeaa",
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3e8a4ee6a39e3df428a8417247fee8d7ec68adc802407e1a02c7dbb3e1cd44c2",
+      "quote": "转办意见：接市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函，转请区发改局牵头研提意见，并于7月10日前反馈市社会信用体系建设统筹联席会议办公室",
+      "locator": "chars:157-259",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8ec9b89e80325dffe01e",
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "role": "lead",
+      "unit": "接市社会",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3e8a4ee6a39e3df428a8417247fee8d7ec68adc802407e1a02c7dbb3e1cd44c2",
+      "quote": "转办意见：接市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函，转请区发改局牵头研提意见，并于7月10日前反馈市社会信用体系建设统筹联席会议办公室",
+      "locator": "chars:157-259",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-cd0672b0ffc3b7d5f2f6",
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "role": "lead",
+      "unit": "并于7月10日前反馈市社会",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3e8a4ee6a39e3df428a8417247fee8d7ec68adc802407e1a02c7dbb3e1cd44c2",
+      "quote": "转办意见：接市社会信用体系建设统筹联席会议办公室关于征求《广东省公共信用信息目录（2026年版）（征求意见稿）》意见的函，转请区发改局牵头研提意见，并于7月10日前反馈市社会信用体系建设统筹联席会议办公室",
+      "locator": "chars:157-259",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

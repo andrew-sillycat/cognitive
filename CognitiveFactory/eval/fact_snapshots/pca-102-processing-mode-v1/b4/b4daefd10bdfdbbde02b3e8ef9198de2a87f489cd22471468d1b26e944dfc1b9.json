@@ -1,0 +1,904 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "60288cbf8ee16b44adb3b26fb2e06b896abe3494bf59a94e724e271e80bccb92",
+    "extraction_context_fingerprint": "bd5d389bb7e6a195f53e53f1e1d20b9a12552d9176ceb49f5af01fb4dde24ebd",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "b4daefd10bdfdbbde02b3e8ef9198de2a87f489cd22471468d1b26e944dfc1b9"
+  },
+  "packet_digest": "10796dc9c55a2b4f4db238b1365992eef81ab60d558533f8bbe2fad1465109d0",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "接下来，按程序将2026年本级财政预算调整方案提请市人大\n常委会审议后，市财政局将督促各区各部门加快债券发行使用进\n度，充分发挥专项债券扩投资、稳增长、惠民生、补短板的作用，\n将债务限额用足、用好、用到位；持续加强专项债券“借、用、\n管、还”全生命周期管理，完善项目建设和运营全过程监督管理\n机制，推动政府债务管理提质增效，助力我市经济社会高质量发",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提请审议",
+            "concept_id": "action:E14"
+          },
+          {
+            "text": "督促",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "2026年本级财政预算调整方案",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "各区各部门",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "专项债券",
+            "type": "资金",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "预算调整",
+            "concept_id": null
+          },
+          {
+            "text": "债务限额分配",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "将债务限额用足、用好、用到位",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": "市财政局",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2434-2462",
+                "quote": "常委会审议后，市财政局将督促各区各部门加快债券发行使用进",
+                "source_ref": "seg-098"
+              }
+            ]
+          },
+          {
+            "text": "各区各部门",
+            "normalized_unit": "各区各部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2434-2462",
+                "quote": "常委会审议后，市财政局将督促各区各部门加快债券发行使用进",
+                "source_ref": "seg-098"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [
+            "专项债"
+          ],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2405-2433",
+            "quote": "接下来，按程序将2026年本级财政预算调整方案提请市人大",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2434-2462",
+            "quote": "常委会审议后，市财政局将督促各区各部门加快债券发行使用进",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2463-2492",
+            "quote": "度，充分发挥专项债券扩投资、稳增长、惠民生、补短板的作用，",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2493-2521",
+            "quote": "将债务限额用足、用好、用到位；持续加强专项债券“借、用、",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2522-2550",
+            "quote": "管、还”全生命周期管理，完善项目建设和运营全过程监督管理",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2551-2579",
+            "quote": "机制，推动政府债务管理提质增效，助力我市经济社会高质量发",
+            "source_ref": "seg-102"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "请市财政局牵头会同各区各相关部门科学统筹、扎实有序做好本级财政预算调整和地方政府债务限额分配各项工作，加快资金拨付和项目建设进度",
+        "intent": [],
+        "actions": [
+          {
+            "text": "科学统筹",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "扎实有序做好",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "本级财政预算调整",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "地方政府债务限额分配",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "资金拨付",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "项目建设进度",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "预算调整",
+            "concept_id": null
+          },
+          {
+            "text": "债务限额分配",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": "市财政局",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3347-3411",
+                "quote": "请市财政局牵头会同各区各相关部门科学统筹、扎实有序做好本级财政预算调整和地方政府债务限额分配各项工作，加快资金拨付和项目建设进度",
+                "source_ref": "seg-122"
+              }
+            ]
+          },
+          {
+            "text": "各区各相关部门",
+            "normalized_unit": "各区各相关部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3347-3411",
+                "quote": "请市财政局牵头会同各区各相关部门科学统筹、扎实有序做好本级财政预算调整和地方政府债务限额分配各项工作，加快资金拨付和项目建设进度",
+                "source_ref": "seg-122"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3347-3411",
+            "quote": "请市财政局牵头会同各区各相关部门科学统筹、扎实有序做好本级财政预算调整和地方政府债务限额分配各项工作，加快资金拨付和项目建设进度",
+            "source_ref": "seg-122"
+          }
+        ]
+      },
+      {
+        "work_item_id": "fallback-003",
+        "obligation_text": "办理建议：呈靳磊同志阅，转市财政局按程序办理",
+        "intent": [],
+        "actions": [
+          {
+            "text": "办理",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [],
+        "modality": null,
+        "process_stage": [],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": "财政局",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "验证数据集/ad54303c5-8028-4dee-a5e4-552add6f9fc2a/原文/版式文件.ofd#directive:2",
+                "quote": "办理建议：呈靳磊同志阅，转市财政局按程序办理"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "当前有效",
+        "source_fact_kind": "upstream_authority_directive",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "验证数据集/ad54303c5-8028-4dee-a5e4-552add6f9fc2a/原文/版式文件.ofd#directive:2",
+            "quote": "办理建议：呈靳磊同志阅，转市财政局按程序办理"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:10-20",
+        "quote": "中共深圳市财政局党组",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:21-34",
+        "quote": "深财党组〔2026〕28号",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:35-42",
+        "quote": "签发人：赵忠良",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:43-65",
+        "quote": "中共深圳市财政局党组关于 2026年本级财政",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:66-75",
+        "quote": "预算调整方案的报告",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:80-107",
+        "quote": "为做好财政部下达我市2026年第二批新增地方政府债务限",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:108-139",
+        "quote": "额471亿元预算调整有关工作，我局编制了2026年本级财政预算",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:140-168",
+        "quote": "调整方案，已经市政府同意，下一步将提请市七届人大常委会第",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:169-191",
+        "quote": "四十八次会议审查批准，现将有关情况报告如下。",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:192-202",
+        "quote": "一、债务限额下达情况",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:203-232",
+        "quote": "财政部共下达我市2026年新增地方政府债务限额 1000亿",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:233-263",
+        "quote": "元，包括一般债务限额15亿元，专项债务限额985亿元，其中：",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:264-293",
+        "quote": "用于项目建设的专项债务限额942亿元，用于补充政府性基金财",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:299-307",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:309-343",
+        "quote": "力的专项债务限额 43亿元。与2025年新增债务限额 781亿元（不",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:344-374",
+        "quote": "含一次性结存限额 182亿元、用于创业投资类政府投资基金债务",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:375-400",
+        "quote": "限额100亿元）相比，增加219亿元，增长28%。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:401-430",
+        "quote": "上述限额已包含我市2026年第一批新增债务限额529亿元，",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:431-461",
+        "quote": "包括一般债务限额9亿元、专项债务限额520亿元。专项债务限额",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:462-492",
+        "quote": "中：我市分配用于项目建设的专项债务限额503.7亿元（保留小",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:493-521",
+        "quote": "数点后一位，具体数据详见附表，下同）、补充政府性基金财力",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:522-554",
+        "quote": "的专项债务限额16.3亿元。2026年第二批新增地方政府债务限额",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:555-586",
+        "quote": "471亿元，包括一般债务限额6亿元，专项债务限额465亿元，其",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:587-617",
+        "quote": "中：用于项目建设的专项债务限额438.3亿元，补充政府性基金",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:618-634",
+        "quote": "财力的专项债务限额26.7亿元。",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:635-664",
+        "quote": "今年新增地方政府债务限额1000亿元中，第一批529亿元发",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:665-693",
+        "quote": "债事项已经市委市政府同意，按程序纳入年初预算草案，报市七",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:694-723",
+        "quote": "届人大七次会议审查通过。本次提请审议的是新增举债规模471",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:724-751",
+        "quote": "亿元，包括一般债务限额6亿元、专项债务限额465亿元。",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:752-769",
+        "quote": "二、深圳市地方政府债务限额余额情况",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:770-802",
+        "quote": "预计截至2026年12月末，我市地方政府债务限额5557.2亿元",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:803-833",
+        "quote": "（已包含本次新增债务限额），其中一般债务限额259.7亿元、",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:834-867",
+        "quote": "专项债务限额5297.5亿元；我市地方政府债务余额为5465.6亿",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:868-901",
+        "quote": "元，其中一般债务余额227.9亿元，专项债务余额5237.7亿元，",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:902-916",
+        "quote": "严格控制在政府债务限额以内。",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:917-943",
+        "quote": "总体来看，我市政府债务风险指标在全国范围内处于较低水",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:949-957",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:959-987",
+        "quote": "平。同时，我市严格落实将专项债券对应到项目，优先使用专项",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:988-1010",
+        "quote": "债券项目收益偿还债券本息，有效控制债务风险。",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1011-1027",
+        "quote": "三、本次地方政府债务限额分配情况",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1028-1042",
+        "quote": "（一）新增一般债务限额6亿元",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1043-1069",
+        "quote": "考虑市本级承担铁路、水利水务等重大项目出资，一般债务",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1070-1097",
+        "quote": "限额6亿元全部分配市本级，用于没有收益的政府投资项目。",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1098-1114",
+        "quote": "（二）新增专项债务限额465亿元",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1115-1138",
+        "quote": "1.用于项目建设的专项债务限额 438.3亿元",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1139-1160",
+        "quote": "（1）分配市本级专项债务限额329.2亿元",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1161-1187",
+        "quote": "根据市本级专项债项目年内剩余资金需求情况，分配市本级",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1188-1218",
+        "quote": "项目 175.6亿元，主要包括：市地铁集团铁路及轨道交通项目",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1219-1249",
+        "quote": "164.2亿元，市卫生健康委市管医院新建、改扩建及设备购置项",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1250-1280",
+        "quote": "目5.6亿元，市机场集团深圳宝安国际机场T2 航站区及配套设",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1281-1310",
+        "quote": "施工程项目2亿元，市水务集团水务项目2.9亿元等；市本级剩",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1311-1341",
+        "quote": "余153.6亿元，结合第三批“双通过”项目和土地储备项目进展",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1342-1353",
+        "quote": "情况再对应至具体项目。",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1354-1375",
+        "quote": "（2） 转贷区级专项债务限额109.1亿元",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1376-1403",
+        "quote": "根据各区反馈2026年剩余资金需求和前两批“双通过”项",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1404-1432",
+        "quote": "目剩余可分配规模，结合专项债支出等情况进行分配，用于项目",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1433-1465",
+        "quote": "建设的专项债务限额 109.1亿元分配：福田区6.2亿元、罗湖区",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1466-1498",
+        "quote": "23亿元、南山区8.6亿元、宝安区 17.8亿元、龙岗区9亿元、",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1499-1532",
+        "quote": "龙华区28.6亿元、深汕特别合作区15.6亿元、前海合作区 0.3",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1538-1546",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1548-1576",
+        "quote": "亿元。盐田区、坪山区、光明区、大鹏新区本批次不安排用于项",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1577-1584",
+        "quote": "目建设的额度。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1585-1611",
+        "quote": "2.用于补充政府性基金财力的专项债务限额26.1亿元",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1612-1639",
+        "quote": "（1）分配区级20亿元。考虑大鹏新区和深汕特别合作区存",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1640-1668",
+        "quote": "量政府投资项目应付未付规模较大，分配大鹏新区和深汕特别合",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1669-1693",
+        "quote": "作区各10亿元，用于符合条件的存量政府投资项目。",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1694-1721",
+        "quote": "（2）分配市本级6.7亿元。考虑后续可能还有风险事项需",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1722-1751",
+        "quote": "整改，剩余6.7亿元先分配市本级，届时根据工作进展情况安排",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1752-1758",
+        "quote": "至具体项目。",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1759-1786",
+        "quote": "进行上述分配后，第二批专项债务限额465亿元，分配市本",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1787-1821",
+        "quote": "级335.9亿元，分配区级129.1亿元，其中：福田区 6.2亿元、",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1822-1855",
+        "quote": "罗湖区 23亿元、南山区 8.6亿元、宝安区17.8亿元、龙岗区9",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1856-1885",
+        "quote": "亿元、龙华区28.6亿元、大鹏新区10亿元、深汕特别合作区",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1886-1905",
+        "quote": "25.6亿元、前海合作区 0.3亿元。",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1906-1918",
+        "quote": "四、拟进行预算调整的事项",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1919-1930",
+        "quote": "（一）市本级拟调整事项",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:1931-1947",
+        "quote": "1.市本级一般公共预算拟调整事项",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1948-1976",
+        "quote": "新增一般债务限额6亿元，列入市本级一般公共预算。2026",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:1977-2005",
+        "quote": "年市本级一般公共预算总收支规模相应调增6亿元。支出安排市",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2006-2014",
+        "quote": "本级项目6亿元。",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2015-2033",
+        "quote": "2. 市本级政府性基金预算拟调整事项",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2034-2061",
+        "quote": "新增专项债务限额465亿元，列入市本级政府性基金预算。",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2067-2075",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2077-2108",
+        "quote": "2026年市本级政府性基金预算总收支规模相应调增465亿元。支",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2109-2137",
+        "quote": "出安排市本级项目335.9亿元，转贷区级129.1亿元。",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2138-2164",
+        "quote": "经上述调整，2026年市本级一般公共预算总收支规模由",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2165-2199",
+        "quote": "3048.8亿元调整为3054.8亿元，调增6亿元；政府性基金预算总",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2200-2233",
+        "quote": "收支规模由1258.5亿元调整为1723.5亿元，调增465亿元。",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2234-2244",
+        "quote": "（二）各区拟调整事项",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2245-2271",
+        "quote": "各区增加举借债务和相应安排的支出，纳入区级财政预算调",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2272-2300",
+        "quote": "整方案，由区政府提请同级人民代表大会常务委员会审查批准。",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2301-2328",
+        "quote": "大鹏新区拟发行使用本次分配的债务限额10亿元、深汕特别",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2329-2359",
+        "quote": "合作区拟发行使用本次分配的债务限额25.6亿元、前海合作区拟",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2360-2389",
+        "quote": "发行使用本次分配的债务限额0.3亿元，一并纳入市本级预算调",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2395-2404",
+        "quote": "五、下一步工作计划",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2594-2602",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2604-2630",
+        "quote": "附件：1.深圳市2026年第二批新增地方政府债务限额",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:2636-2657",
+        "quote": "2.深圳市2026年本级一般公共预算调整表",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:2658-2680",
+        "quote": "3.深圳市2026年本级政府性基金预算调整表",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2681-2704",
+        "quote": "4.深圳市2026年地方政府债务限额调整情况表",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:2705-2730",
+        "quote": "5. 深圳市2026年大鹏新区政府性基金预算调整表",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:2731-2757",
+        "quote": "6. 深圳市2026年深汕特别合作区政府性基金预算调",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:2761-2787",
+        "quote": "7. 深圳市2026年前海合作区政府性基金预算调整表",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:2788-2807",
+        "quote": "8. 市政府七届 216次常务会议纪要",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:2808-2818",
+        "quote": "9.市政府文件处理表",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:2836-2845",
+        "quote": "2026年7幾2日",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:2846-2879",
+        "quote": "（联系人：方丹苗，电话：83938748、13760118207）",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:2880-2890",
+        "quote": "中共深圳市财政局党组",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:2891-2901",
+        "quote": "2026年7月2日印",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:2907-3015",
+        "quote": "【补充路由证据 upstream_authority_directive | 验证数据集/ad54303c5-8028-4dee-a5e4-552add6f9fc2a/原文/版式文件.ofd#directive:1】",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:3016-3103",
+        "quote": "为做好财政部下达我市2026年第二批新增地方政府债务限额471亿元预算调整有关工作，市财政局编制了2026年本级财政预算调整方案，已经市政府七届216次常务会议审议并原则通过",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3105-3213",
+        "quote": "【补充路由证据 upstream_authority_directive | 验证数据集/ad54303c5-8028-4dee-a5e4-552add6f9fc2a/原文/版式文件.ofd#directive:2】",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:3214-3236",
+        "quote": "办理建议：呈靳磊同志阅，转市财政局按程序办理",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:3238-3346",
+        "quote": "【补充路由证据 upstream_authority_directive | 验证数据集/ad54303c5-8028-4dee-a5e4-552add6f9fc2a/原文/版式文件.ofd#directive:3】",
+        "source_ref": "seg-121"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "review_decision",
+    "processing_mode_hints": {
+      "processing_mode": "review_decision",
+      "processing_mode_label": "审核论证（审批或提交决策）",
+      "extraction_scope": "抽取本级当前审核、论证、审批或提交决策义务，区分申请方事项与本级应形成的审查结论。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "提请审议"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:review_decision"
+    },
+    "extraction_receipt": {
+      "governed_source_fact_supplements": [
+        "fallback-003"
+      ]
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

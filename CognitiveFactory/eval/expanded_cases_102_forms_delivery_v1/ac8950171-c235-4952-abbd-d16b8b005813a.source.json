@@ -1,0 +1,340 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+  "source_fingerprint": "da7ab4d0140d21d025af45e375ccd20e91995a547cb2c917be6edbfbe66a2ee3",
+  "package_fingerprint": "e74ff92267870489687af2a8986539bb1893fd2285036c06cef5760a7688b3f9",
+  "document": {
+    "title": "市文化广电旅游体育项目指挥部2026年第3次会议纪要",
+    "sender": "市文化广电旅游体育局",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0d7f5a0e4f6ebb435c3c4bc865d0fd120c4d7ffabb6f2c1905b09781e0308c56",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 142497,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "7e73430f9c0f8d0788af47e829a131107ead1fc8cb2659456122f151fb5bb196",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/市文化广电旅游体育项目指挥部2026年第3次会议纪要.docx",
+      "name": "市文化广电旅游体育项目指挥部2026年第3次会议纪要.docx",
+      "format": "docx",
+      "size_bytes": 27610,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "3d788f642ef1214b76781104e05e680d3aa17873ec0f5ce750d9114c89eccbd8",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/市文化广电旅游体育项目指挥部2026年第3次会议纪要.ofd",
+      "name": "市文化广电旅游体育项目指挥部2026年第3次会议纪要.ofd",
+      "format": "ofd",
+      "size_bytes": 112032,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "326a80e4c5a890790450abc9542afe290c0a608d54b5852ab716712d8e1586d5",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 54743,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 81654,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "82973f3f7b814f42d3b34bb7d8c79cb6fe846a01865909a86fd7b7b2858629d6",
+      "path": "ac8950171-c235-4952-abbd-d16b8b005813a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5808,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—深圳市文化广电旅游体育项目指挥部办公会议纪要（3）市文化广电旅游体育项目指挥部办公室2026年7月16日市文化广电旅游体育项目指挥部会议纪要2026年7月7日上午，张华副市长主持召开市文广旅体领域项目指挥部会议，听取上半年本领域固定资产投资工作情况汇报，研究部署下一步工作，吴筠副秘书长参加会议。纪要如下：会议认为，今年以来，市文广旅体领域项目指挥部各单位凝心聚力、真抓实干，上半年固投进度优于时序要求，工作进展值得肯定。会议要求，各单位要在确保完成年度170亿元固投目标任务的基础上，按照“跳一跳、摸得着”原则，自我加压、争先创优，全力冲刺更高目标，为全市固投止跌回升作出更大贡献。经研究，会议议定：一、关于总体工作要求\n\n## 第 2 页\n\n—2—（一）全力培育有效固投增量。各单位紧抓APEC领导人非正式会议在深举办重大契机，聚焦酒店改造升级、文商旅体业态融合等领域精准发力、加力突破，持续做好项目前瞻性谋划、系统性储备。（二）全速推动建设提质提效。各单位以改革思维、创新举措破解项目建设堵点卡点，用足用好前置审批、容缺受理、并联审批等机制，科学运用工程计划管理工具，全力推动滞后项目迎头赶上。（三）全程做好项目储备增补。指挥部办公室会同各单位，强化项目全周期跟踪管理，动态研判投资支撑不足、受限因素较多、推进变数较大的项目，及时向指挥部报告，同步做好项目增补、梯次培育工作，填补潜在投资缺口，坚决守住年度固投任务底线。（四）全面拓宽资金保障渠道。用好用足地方政府专项债、中央预算内资金等政策性资金支持，持续加大招商引资力度，推动招商成果快速落地、尽快形成实物工作量。市发展改革委统筹做好资金调慢补快调度工作。二、关于重点项目（一）关于深圳金融文化中心、国际演艺中心。福田区会同市建筑工务署，全面梳理、科学统筹审批、施工、运营等安排，加大人力物力投入，提速项目建设，认真梳理开馆运营前工作安排，并报告市政府。\n\n## 第 3 页\n\n—3—（二）关于东部华侨城升级改造。盐田区压紧压实华侨城集团主体责任，督促企业结合云海索道项目审批实际情况，优先推进其余具备条件的子项目建设，确保项目整体建设节奏与投资进度达标。市文广旅体局会同有关单位，对华侨城集团年度固投计划内项目进行全面梳理研判，提请召开华侨城专班会议专题研究。（三）关于中旅开元森泊龙岐湾度假区。大鹏新区督促中旅森泊（深圳）旅游度假有限公司，逐项压实筹备工作，锚定目标，细化任务、倒排工期、挂图作战，全力推动银滩公园营地于8月开工，酒店乐园及公共停车场主体工程于10月开工。（四）关于乐高乐园和金沙湾国际乐园。大鹏新区会同市住房建设局，依法依规研究依托深圳市城开信银投资有限公司共管资产包统筹整体收支，支持解决金沙湾地中海俱乐部酒店资金缺口。（五）关于坝光片区户外运动配套基础设施。大鹏新区提速项目前期工作，推动中央预算资金尽快拨付使用，确保项目早日开工建设。（六）关于深圳歌剧院。市文广旅体局会同南山区深化深圳歌剧院南北区一体化运营方案，尽快按程序报市政府。（七）关于市文化馆新馆。市发展改革委、市财政局做好市文化馆新馆开办费保障工作。三、其他（一）市文广旅体局锚定深圳自然博物馆、前海博物馆既定\n\n## 第 4 页\n\n—4—开馆目标，以“时不我待、只争朝夕”的紧迫感做好各项筹备工作，系统开展压力测试、流程演练、人员实训等工作，全面夯实开馆运营各项基础保障。（二）市文广旅体局会同各区立足我市入境客流持续攀升有利态势，推动文商旅体业态融合发展，创新消费场景，着力提升我市文旅消费客单价和消费频次，推动客流高效转化为消费增量。（三）各单位紧扣主汛期、台风季、暑期文旅旺季安全防控重点，聚焦文旅场馆、旅游景区、在建项目等重点场所，强化防洪排涝、设施设备、人流疏导、应急处置等关键环节隐患排查整治，严格落实值班值守，坚决防范遏制各类安全事故发生。参会人员：市发展改革委李军，市财政局赖凌翔，市文广旅体局何建辉，市建筑工务署裘颖颖，福田区袁英，罗湖区詹辉，盐田区简政，南山区莫士龙，宝安区练聪，龙岗区罗伟南，龙华区李康，坪山区徐兴家，光明区徐位毅，大鹏新区吴波，深汕特别合作区施圣悦。分送：张华副市长、吴筠同志，市发展改革委、市财政局、市文广旅体局、市建筑工务署，各区政府（新区、合作区管委会）市文化广电旅游体育项目指挥部办公室2026年7月16日印发",
+    "primary_text_sha256": "8dd0f479d7d54d04fafcd65ea62d477301260fad37c4ee1722b72f5b06709153",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/市文化广电旅游体育项目指挥部2026年第3次会议纪要.ofd",
+      "text_source_path": "ac8950171-c235-4952-abbd-d16b8b005813a/原文/市文化广电旅游体育项目指挥部2026年第3次会议纪要.ofd",
+      "text_source_sha256": "3d788f642ef1214b76781104e05e680d3aa17873ec0f5ce750d9114c89eccbd8",
+      "primary_text_chars": 1818,
+      "selected_text_chars": 1818
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各单位要在确保完成年度170亿元固投目标任务的基础上，按照“跳一跳、摸得着”原则，自我加压、争先创优，全力冲刺更高目标，为全市固投止跌回升作出更大贡献。",
+        "start": 229,
+        "end": 305,
+        "subject": "各单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "市发展改革委统筹做好资金调慢补快调度工作。",
+        "start": 700,
+        "end": 721,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "市发展改革委、市财政局做好市文化馆新馆开办费保障工作。",
+        "start": 1286,
+        "end": 1313,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "市文广旅体局会同各区立足我市入境客流持续攀升有利态势，推动文商旅体业态融合发展，创新消费场景，着力提升我市文旅消费客单价和消费频次，推动客流高效转化为消费增量。",
+        "start": 1428,
+        "end": 1508,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-4fd5db68b506e732881e",
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "role": "lead",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区发改局、区建工署、区财政局、市规自局福田局等单位，严格落实会议要求，不折不扣完成全年固定资产投资任务",
+      "locator": "chars:666-741",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0b0c33306e1be4125289",
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区发改局、区建工署、区财政局、市规自局福田局等单位，严格落实会议要求，不折不扣完成全年固定资产投资任务",
+      "locator": "chars:666-741",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-42c66dd8985d1f1b3669",
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区发改局、区建工署、区财政局、市规自局福田局等单位，严格落实会议要求，不折不扣完成全年固定资产投资任务",
+      "locator": "chars:666-741",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0bc3442822d88f23d7a0",
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区发改局、区建工署、区财政局、市规自局福田局等单位，严格落实会议要求，不折不扣完成全年固定资产投资任务",
+      "locator": "chars:666-741",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-cc2a17cf41e78331c8bd",
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:d76a9183a2dfc2dbec4670710876f96c5bc327149f2a16c391e1af83ac3df855",
+      "quote": "拟办意见：建议请区文广旅体局陈国龙同志牵头，会同区发改局、区建工署、区财政局、市规自局福田局等单位，严格落实会议要求，不折不扣完成全年固定资产投资任务",
+      "locator": "chars:666-741",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

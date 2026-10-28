@@ -1,0 +1,1790 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e8c493711c2771f9f9757e94e28e7b84a4f5d024640b5038e2829945dc280a07",
+    "extraction_context_fingerprint": "a6610972dfd22ce68ffa17ddb88d8efefe79a2a5abfcef446fd069e56f657d83",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "7adfc9769cac0efbe97ed3f678302699089a50daaacb02b6b269d6a1e85d9237"
+  },
+  "packet_digest": "50db8300e1428c8a6ce5001631c9d22e2cff08aedab0e16271a21fd45ffb0c83",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "请市委社会工作部、各区财政部门指定熟悉情况的工作人员作为本次评价联系人，填写联系人汇总表（附件2），并要求其在评价期间配合评价组开展工作，不得发生影响评价组工作进展的情形。市委社会工作部联系人作为市级评价组成员，积极协调开展评价工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指定",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "填写",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "工作人员",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "联系人汇总表",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保评价期间配合评价组开展工作",
+        "deliverables": [
+          {
+            "text": "联系人汇总表",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市委社会工作部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1415",
+                "quote": "请市委社会工作部、各区财政部门指定熟悉情况的工作人员作为本次评价联系人，填写联系人汇总表（附件2），并要求其在评价期间配合评价组开展工作，不得发生影响评价组工作进展的情形。市委社会工作部联系人作为市级评价组成员，积极协调开展评价工作。",
+                "source_ref": "seg-022"
+              }
+            ]
+          },
+          {
+            "text": "各区财政部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1415",
+                "quote": "请市委社会工作部、各区财政部门指定熟悉情况的工作人员作为本次评价联系人，填写联系人汇总表（附件2），并要求其在评价期间配合评价组开展工作，不得发生影响评价组工作进展的情形。市委社会工作部联系人作为市级评价组成员，积极协调开展评价工作。",
+                "source_ref": "seg-022"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1298-1415",
+            "quote": "请市委社会工作部、各区财政部门指定熟悉情况的工作人员作为本次评价联系人，填写联系人汇总表（附件2），并要求其在评价期间配合评价组开展工作，不得发生影响评价组工作进展的情形。市委社会工作部联系人作为市级评价组成员，积极协调开展评价工作。",
+            "source_ref": "seg-022"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "请市委社会工作部按照资料清单（附件3为第一批资料清单，后续将根据工作需要发送资料清单），全面收集评价所需基础资料数据。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "收集",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "基础资料数据",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "全面收集评价所需基础资料数据",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市委社会工作部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1416-1475",
+                "quote": "请市委社会工作部按照资料清单（附件3为第一批资料清单，后续将根据工作需要发送资料清单），全面收集评价所需基础资料数据。",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1416-1475",
+            "quote": "请市委社会工作部按照资料清单（附件3为第一批资料清单，后续将根据工作需要发送资料清单），全面收集评价所需基础资料数据。",
+            "source_ref": "seg-023"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "市级评价组将根据工作需要，前往市委社会工作部、各区开展绩效评价现场调研、访谈、座谈等工作，请积极配合提供资料、保障必要办公条件等。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "配合",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "现场调研",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "访谈",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "座谈",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "配合提供资料、保障必要办公条件",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委社会工作部",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1520-1585",
+                "quote": "市级评价组将根据工作需要，前往市委社会工作部、各区开展绩效评价现场调研、访谈、座谈等工作，请积极配合提供资料、保障必要办公条件等。",
+                "source_ref": "seg-026"
+              }
+            ]
+          },
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1520-1585",
+                "quote": "市级评价组将根据工作需要，前往市委社会工作部、各区开展绩效评价现场调研、访谈、座谈等工作，请积极配合提供资料、保障必要办公条件等。",
+                "source_ref": "seg-026"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1520-1585",
+            "quote": "市级评价组将根据工作需要，前往市委社会工作部、各区开展绩效评价现场调研、访谈、座谈等工作，请积极配合提供资料、保障必要办公条件等。",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提交",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "统计表",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "绩效评价报告",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "工作底稿",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "具体组织实施本区民生微实事项目资金绩效评价",
+        "deliverables": [
+          {
+            "text": "统计表",
+            "artifact_type": "数据材料"
+          },
+          {
+            "text": "绩效评价报告",
+            "artifact_type": "数据材料"
+          },
+          {
+            "text": "工作底稿",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区级财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1607-1709",
+                "quote": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1607-1709",
+            "quote": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-005",
+        "obligation_text": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提交",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绩效评价报告",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "工作底稿",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "具体组织实施本区民生微实事项目资金绩效评价",
+        "deliverables": [
+          {
+            "text": "绩效评价报告",
+            "artifact_type": "数据材料"
+          },
+          {
+            "text": "工作底稿",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区级财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1607-1709",
+                "quote": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1607-1709",
+            "quote": "各区级财政部门按照统一部署要求，具体组织实施本区民生微实事项目资金绩效评价，于7月31日前提交本区民生微实事项目和资金情况统计表（附件4），于8月31日前提交区级民生微实事项目资金绩效评价报告和工作底稿。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-006",
+        "obligation_text": "1.材料收集（7月中下旬）：各区财政部门根据市级通知要求，按照统一的数据采集与填报模板，组织各街道和社区整理原始材料，按统一模板填报数据交由区级财政部门审核后，汇总至市级评价组。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "审核",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "汇总",
+            "concept_id": "action:E10"
+          }
+        ],
+        "objects": [
+          {
+            "text": "原始材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "数据",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "按照统一模板填报数据交由区级财政部门审核后，汇总至市级评价组",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4200-4289",
+                "quote": "1.材料收集（7月中下旬）：各区财政部门根据市级通知要求，按照统一的数据采集与填报模板，组织各街道和社区整理原始材料，按统一模板填报数据交由区级财政部门审核后，汇总至市级评价组。",
+                "source_ref": "seg-060"
+              }
+            ]
+          },
+          {
+            "text": "各街道和社区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4200-4289",
+                "quote": "1.材料收集（7月中下旬）：各区财政部门根据市级通知要求，按照统一的数据采集与填报模板，组织各街道和社区整理原始材料，按统一模板填报数据交由区级财政部门审核后，汇总至市级评价组。",
+                "source_ref": "seg-060"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4200-4289",
+            "quote": "1.材料收集（7月中下旬）：各区财政部门根据市级通知要求，按照统一的数据采集与填报模板，组织各街道和社区整理原始材料，按统一模板填报数据交由区级财政部门审核后，汇总至市级评价组。",
+            "source_ref": "seg-060"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-007",
+        "obligation_text": "2.评价实施（7月中下旬—8月）：各区财政部门按照市评价组明确的评价重点和绩效评价指标体系，结合本区实际制定各自现场评价工作计划，并报市评价组备案。如若存在问题，市区两级评价组协商解决。各区现场评价工作计划确定后，区级财政部门组织对辖区内民生微实事项目实施全面评价，按要求形成评价底稿和问题清单。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "制定",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "报",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "组织",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "实施",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "形成",
+            "concept_id": "action:E10"
+          }
+        ],
+        "objects": [
+          {
+            "text": "现场评价工作计划",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "评价底稿",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "问题清单",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "结合本区实际制定各自现场评价工作计划，并报市评价组备案",
+        "deliverables": [
+          {
+            "text": "评价底稿",
+            "artifact_type": "数据材料"
+          },
+          {
+            "text": "问题清单",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4290-4438",
+                "quote": "2.评价实施（7月中下旬—8月）：各区财政部门按照市评价组明确的评价重点和绩效评价指标体系，结合本区实际制定各自现场评价工作计划，并报市评价组备案。如若存在问题，市区两级评价组协商解决。各区现场评价工作计划确定后，区级财政部门组织对辖区内民生微实事项目实施全面评价，按要求形成评价底稿和问题清单。",
+                "source_ref": "seg-061"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4290-4438",
+            "quote": "2.评价实施（7月中下旬—8月）：各区财政部门按照市评价组明确的评价重点和绩效评价指标体系，结合本区实际制定各自现场评价工作计划，并报市评价组备案。如若存在问题，市区两级评价组协商解决。各区现场评价工作计划确定后，区级财政部门组织对辖区内民生微实事项目实施全面评价，按要求形成评价底稿和问题清单。",
+            "source_ref": "seg-061"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-008",
+        "obligation_text": "3.提交报告（8月底前）：区级财政部门根据现场评价工作情况和收集的相关材料，按照绩效评价指标体系进行评价，梳理形成绩效评价报告，按流程提交市评价工作组。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "形成",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "提交",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绩效评价报告",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "按照绩效评价指标体系进行评价",
+        "deliverables": [
+          {
+            "text": "绩效评价报告",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "区级财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4523-4599",
+                "quote": "3.提交报告（8月底前）：区级财政部门根据现场评价工作情况和收集的相关材料，按照绩效评价指标体系进行评价，梳理形成绩效评价报告，按流程提交市评价工作组。",
+                "source_ref": "seg-063"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4523-4599",
+            "quote": "3.提交报告（8月底前）：区级财政部门根据现场评价工作情况和收集的相关材料，按照绩效评价指标体系进行评价，梳理形成绩效评价报告，按流程提交市评价工作组。",
+            "source_ref": "seg-063"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-009",
+        "obligation_text": "市财政局牵头组织开展2023—2025年度民生微实事项目资金重点绩效评价。主要包括：统一制定全市民生微实事项目的绩效评价指标体系，下发统一的数据采集与填报模板，确立评价结果应用规则，开展定向抽查与复核，汇总分析与出具总报告，对评价过程中发现的共性问题提出整改建议，持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "制定",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "下发",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "开展",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "汇总",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "出具",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "提出",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "跟踪",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绩效评价指标体系",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "数据采集与填报模板",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "定向抽查",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "复核",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "总报告",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "整改建议",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "统一制定全市民生微实事项目的绩效评价指标体系",
+        "deliverables": [
+          {
+            "text": "总报告",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4761-4917",
+                "quote": "市财政局牵头组织开展2023—2025年度民生微实事项目资金重点绩效评价。主要包括：统一制定全市民生微实事项目的绩效评价指标体系，下发统一的数据采集与填报模板，确立评价结果应用规则，开展定向抽查与复核，汇总分析与出具总报告，对评价过程中发现的共性问题提出整改建议，持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+                "source_ref": "seg-068"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4761-4917",
+            "quote": "市财政局牵头组织开展2023—2025年度民生微实事项目资金重点绩效评价。主要包括：统一制定全市民生微实事项目的绩效评价指标体系，下发统一的数据采集与填报模板，确立评价结果应用规则，开展定向抽查与复核，汇总分析与出具总报告，对评价过程中发现的共性问题提出整改建议，持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+            "source_ref": "seg-068"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-010",
+        "obligation_text": "市委社会工作部充分履行业务和资金主管部门统筹协调职能，全流程会同市财政局做好绩效评价工作。主要包括：收集提供评价基础数据资料，协调区社会工作部全力做好绩效评价工作，研究完善绩效评价指标体系、数据采集与填报模板，参与定向抽查与复核、数据分析和报告撰写等。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "收集",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "提供",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "协调",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "研究",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "完善",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "参与",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "评价基础数据资料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "绩效评价指标体系",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "数据采集与填报模板",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "定向抽查",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "复核",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "数据分析",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "报告撰写",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "全流程会同市财政局做好绩效评价工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市委社会工作部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:4918-5044",
+                "quote": "市委社会工作部充分履行业务和资金主管部门统筹协调职能，全流程会同市财政局做好绩效评价工作。主要包括：收集提供评价基础数据资料，协调区社会工作部全力做好绩效评价工作，研究完善绩效评价指标体系、数据采集与填报模板，参与定向抽查与复核、数据分析和报告撰写等。",
+                "source_ref": "seg-069"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:4918-5044",
+            "quote": "市委社会工作部充分履行业务和资金主管部门统筹协调职能，全流程会同市财政局做好绩效评价工作。主要包括：收集提供评价基础数据资料，协调区社会工作部全力做好绩效评价工作，研究完善绩效评价指标体系、数据采集与填报模板，参与定向抽查与复核、数据分析和报告撰写等。",
+            "source_ref": "seg-069"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-011",
+        "obligation_text": "市民政局协调区级民政部门，负责对接市、区社会工作部资料数据等需求，做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据分别移交至市、区社会工作部汇总。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "协调",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "收集",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "整理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "移交",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资料数据",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "做好民生微实事项目移交前的资料收集整理工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "市民政局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5045-5125",
+                "quote": "市民政局协调区级民政部门，负责对接市、区社会工作部资料数据等需求，做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据分别移交至市、区社会工作部汇总。",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "区级民政部门",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5045-5125",
+                "quote": "市民政局协调区级民政部门，负责对接市、区社会工作部资料数据等需求，做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据分别移交至市、区社会工作部汇总。",
+                "source_ref": "seg-070"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "市级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:5045-5125",
+            "quote": "市民政局协调区级民政部门，负责对接市、区社会工作部资料数据等需求，做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据分别移交至市、区社会工作部汇总。",
+            "source_ref": "seg-070"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-012",
+        "obligation_text": "区级财政部门负责本辖区民生微实事项目绩效评价工作的具体实施。主要包括：组织辖区内所有街道社区开展绩效评价工作，传达市级工作要求；指导街道和社区规范填报数据、准备原始材料，对评价过程进行动态跟踪，及时解答基层在指标理解、数据填报中的疑问；对街道社区提交的自评材料和数据进行严格审核，撰写本区绩效评价报告，相关数据和报告按时提交市财政局；全力配合定向抽查和复核工作，提供必要的协调支持；持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "传达",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "指导",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "审核",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "撰写",
+            "concept_id": "action:E10"
+          },
+          {
+            "text": "提交",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "配合",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "跟踪",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "绩效评价工作",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "市级工作要求",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "街道和社区",
+            "type": "人员",
+            "concept_id": null
+          },
+          {
+            "text": "自评材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "数据",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "本区绩效评价报告",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "定向抽查",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "复核",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "组织辖区内所有街道社区开展绩效评价工作",
+        "deliverables": [
+          {
+            "text": "本区绩效评价报告",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "区级财政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5134-5349",
+                "quote": "区级财政部门负责本辖区民生微实事项目绩效评价工作的具体实施。主要包括：组织辖区内所有街道社区开展绩效评价工作，传达市级工作要求；指导街道和社区规范填报数据、准备原始材料，对评价过程进行动态跟踪，及时解答基层在指标理解、数据填报中的疑问；对街道社区提交的自评材料和数据进行严格审核，撰写本区绩效评价报告，相关数据和报告按时提交市财政局；全力配合定向抽查和复核工作，提供必要的协调支持；持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+                "source_ref": "seg-072"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:5134-5349",
+            "quote": "区级财政部门负责本辖区民生微实事项目绩效评价工作的具体实施。主要包括：组织辖区内所有街道社区开展绩效评价工作，传达市级工作要求；指导街道和社区规范填报数据、准备原始材料，对评价过程进行动态跟踪，及时解答基层在指标理解、数据填报中的疑问；对街道社区提交的自评材料和数据进行严格审核，撰写本区绩效评价报告，相关数据和报告按时提交市财政局；全力配合定向抽查和复核工作，提供必要的协调支持；持续跟踪绩效评价整改落实情况和评价结果应用情况。",
+            "source_ref": "seg-072"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-013",
+        "obligation_text": "区委社会工作部全力配合区级财政部门开展绩效评价工作。主要包括：提供区级项目实施指引、项目资金需求评审以及监督管理等材料；协调区属有关部门共同配合绩效评价工作，统筹安排街道、社区层面的配合与数据提供，确保评价工作顺利推进。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提供",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "协调",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "统筹",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "区级项目实施指引",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "项目资金需求评审",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "监督管理等材料",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "全力配合区级财政部门开展绩效评价工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "区委社会工作部",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5350-5460",
+                "quote": "区委社会工作部全力配合区级财政部门开展绩效评价工作。主要包括：提供区级项目实施指引、项目资金需求评审以及监督管理等材料；协调区属有关部门共同配合绩效评价工作，统筹安排街道、社区层面的配合与数据提供，确保评价工作顺利推进。",
+                "source_ref": "seg-073"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:5350-5460",
+            "quote": "区委社会工作部全力配合区级财政部门开展绩效评价工作。主要包括：提供区级项目实施指引、项目资金需求评审以及监督管理等材料；协调区属有关部门共同配合绩效评价工作，统筹安排街道、社区层面的配合与数据提供，确保评价工作顺利推进。",
+            "source_ref": "seg-073"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-014",
+        "obligation_text": "区级民政部门负责配合做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据移交至区委社会工作部汇总。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "收集",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "整理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "移交",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资料数据",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "配合做好民生微实事项目移交前的资料收集整理工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "区级民政部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5461-5515",
+                "quote": "区级民政部门负责配合做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据移交至区委社会工作部汇总。",
+                "source_ref": "seg-074"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "区级"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:5461-5515",
+            "quote": "区级民政部门负责配合做好民生微实事项目移交前的资料收集整理工作，并按要求将资料数据移交至区委社会工作部汇总。",
+            "source_ref": "seg-074"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-015",
+        "obligation_text": "街道和社区负责按照实施方案要求，配合开展本次重点绩效评价。主要包括：负责整理并提供项目全周期的原始档案，严格按照统一模板如实填报项目数据，确保“一项目一档案”；积极配合区财政部门全面评价以及市级评价工作组的定向抽查和复核，安排专人对接，如实回答访谈提问，协助评价人员开展实地勘察；针对评价过程中发现的资金管理不规范、项目效益未达标等问题，制定具体的整改措施并限期落实，按要求反馈整改情况。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "整理",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "提供",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "配合",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "制定",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "落实",
+            "concept_id": "action:E18"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "原始档案",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "项目数据",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "整改措施",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "针对评价过程中发现的问题制定具体的整改措施并限期落实",
+        "deliverables": [
+          {
+            "text": "整改措施",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "整改"
+        ],
+        "actors": [
+          {
+            "text": "街道和社区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:5525-5719",
+                "quote": "街道和社区负责按照实施方案要求，配合开展本次重点绩效评价。主要包括：负责整理并提供项目全周期的原始档案，严格按照统一模板如实填报项目数据，确保“一项目一档案”；积极配合区财政部门全面评价以及市级评价工作组的定向抽查和复核，安排专人对接，如实回答访谈提问，协助评价人员开展实地勘察；针对评价过程中发现的资金管理不规范、项目效益未达标等问题，制定具体的整改措施并限期落实，按要求反馈整改情况。",
+                "source_ref": "seg-076"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "街道社区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:5525-5719",
+            "quote": "街道和社区负责按照实施方案要求，配合开展本次重点绩效评价。主要包括：负责整理并提供项目全周期的原始档案，严格按照统一模板如实填报项目数据，确保“一项目一档案”；积极配合区财政部门全面评价以及市级评价工作组的定向抽查和复核，安排专人对接，如实回答访谈提问，协助评价人员开展实地勘察；针对评价过程中发现的资金管理不规范、项目效益未达标等问题，制定具体的整改措施并限期落实，按要求反馈整改情况。",
+            "source_ref": "seg-076"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:5-12",
+        "quote": "禁上公共互联网",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:13-27",
+        "quote": "深财预函〔2026〕465号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:29-68",
+        "quote": "深圳市财政局关于开展2023—2025年度民生微实事项目资金重点绩效评价的通知",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:70-120",
+        "quote": "深圳市委社会工作部、深圳市民政局，各区财政局、大鹏新区发展和财政局、深汕特别合作区发展改革和财政局：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:121-245",
+        "quote": "为深入贯彻党中央关于全面实施预算绩效管理的决策部署，持续深化财政科学管理试点，加强市对区转移支付政策管理，推动重点绩效评价提标扩围，压实预算绩效管理主体责任，经研究决定实施2023—2025年度民生微实事项目资金重点绩效评价。现将有关事项通知如下。",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:246-255",
+        "quote": "一、评价对象和范围",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:256-393",
+        "quote": "本次绩效评价对象为市级资金主管部门、区级财政部门和资金主管部门，以及对项目资金负有管理责任的街道、社区。评价范围为2023—2025年期间深圳市、区民生微实事项目全部资金投入，包括各区级民生微实事项目年度预算投入和市级转移支付的财政补助资金，必要时资金范围可延伸至以前年度或",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:394-401",
+        "quote": "其他相关项目。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:402-411",
+        "quote": "二、评价思路和要点",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:412-509",
+        "quote": "本次评价工作以加强市对区转移支付资金管理、强化市区资金统筹协同、提高财政资源配置效率和资金使用效益为目标，坚持市区联动、统一标准、成本控制、科学管理等原则要求，重点围绕以下几个方面实施绩效评价：",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:510-546",
+        "quote": "、监督与协调机制是否健全，以及项目资金的来源结构、分配方式与拨付流程等。",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:547-601",
+        "quote": "二是资金分配结构与政策契合度，通过跨年度、跨区域的横向与纵向对比，全面评估资金投向的合理性、均衡性与精准度。",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:602-699",
+        "quote": "三是项目同质化与服务效益，通过系统梳理全市服务类项目实施情况，识别是否存在同质化造成低效浪费问题，并围绕项目受益群体覆盖度、居民满意度、问题解决率等指标，核实项目是否真正解决了群众急难愁盼问题。",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:700-760",
+        "quote": "四是资产使用运维与投入资金的可持续性，追踪工程类、货物类项目后续的投入使用、日常管理与维护情况，了解资金投入的可持续性。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:761-807",
+        "quote": "五是成本合理性及异常波动，重点开展精细化的成本核算与多维度的比对分析，深度挖掘资金节约空间。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:808-819",
+        "quote": "三、组织分工与时间安排",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:820-1014",
+        "quote": "根据民生微实事项目特点，本次绩效评价工作由市财政局牵头、区财政局具体实施；市委社会工作部充分发挥业务和资金主管部门统筹协调职能，会同区级社会工作部落实预算绩效管理主体责任；市民政局会同区级民政部门，负责民生微实事项目移交前的资料收集，按要求及时分别移交市、区社会工作部；街道与社区按要求全力配合。市财政局和市委社会工作部联合成立市级绩效评价组，区级财政部门根据工作需要成立区级绩效评价组。",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1015-1138",
+        "quote": "本次评价工作分前期准备、联动实施、汇总报告等3个阶段组织实施，期间评价组将根据工作需要灵活安排进点调研，评价结果作为调整预算安排、改进预算管理、优化转移支付政策等的重要依据。评价组人员名单、进点时间另行通知，总体工作计划在2026年9月底前完成。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1139-1145",
+        "quote": "四、工作要求",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1146-1279",
+        "quote": "开展重点绩效评价是优化财政资源配置、强化市区资金协同增效、提高资金使用效益、防控资金管理风险、促进业务持续健康发展的重要举措。各相关单位要进一步提高思想认识，高度重视本次绩效评价工作，切实履行预算绩效管理主体责任，加强沟通协调，积极配合支持评价组工作。具体要求如下：",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1280-1297",
+        "quote": "（一）及时提供联系人名单和所需资料",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1476-1507",
+        "quote": "上述表格或资料请于7月15日前通过粤政易反馈市级评价组联系人。",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:1508-1519",
+        "quote": "（二）配合做好现场评价",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:1586-1606",
+        "quote": "（三）按要求报送区级统计表和绩效评价报告",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:1711-1738",
+        "quote": "附件：1.2023—2025年度民生微实事项目资金重点",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:1739-1749",
+        "quote": "绩效评价工作实施方案",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:1750-1758",
+        "quote": "2.联系人汇总表",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:1759-1777",
+        "quote": "3.市委社会工作部资料清单（第一批）",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:1778-1795",
+        "quote": "4.民生微实事项目和资金情况统计表",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:1796-1808",
+        "quote": "5.预算绩效评价工作纪律",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:1810-1820",
+        "quote": "深圳市财政局",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:1821-1835",
+        "quote": "2026年7月7日",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:1837-1860",
+        "quote": "（联系人:袁小代，联系电话：83938758）",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:1867-1886",
+        "quote": "深圳市2023—2025年度民生微实事",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:1887-1897",
+        "quote": "项目资金重点绩效评价",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:1904-1910",
+        "quote": "一、总体目标",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1911-2171",
+        "quote": "深圳市“民生微实事”政策实施至今已逾十年，作为基层治理的金字招牌，该政策在解决群众身边“小事、急事、难事”方面积累了宝贵经验。然而，随着深圳市在基础设施建设和民生领域的持续高强度投入，社区整体人居环境和公共文化服务体系已得到极大完善，传统的显性民生短板正逐步减少，基层群众的民生诉求也随之发生了深刻的结构性变化，民生诉求逐步呈现出多元化、品质化显著特征。目前民生微实事的政策框架、项目内容以及资金保障模式，逐渐难以适应需求变化，常规微项目的边际效益出现递减，在面对跨社区或专业性强的新型民生痛点时显得灵活性和支撑力不足。",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:2172-2353",
+        "quote": "为全面落实预算绩效管理要求，系统评价全市民生微实事项目资金绩效，强化市区财政协同，提高财政资金使用效益，组织实施2023—2025年度民生微实事项目资金重点绩效评价。通过绩效评价，摸清各区资金分配与使用现状，精准回答项目实施“是否必要、是否有效、是否高效”以及资金保障“是否有力、是否合规、是否精准”六大核心问题，为后续完善民生微实事政策、优化资金配置提供依据。",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:2354-2360",
+        "quote": "二、工作思路",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:2361-2553",
+        "quote": "本次评价工作坚持“问题导向、压实责任、标准统一、数据穿透、结果可用”的原则，根据民生微实事项目特点，由市级（市财政局、市委社会工作部、市民政局）、区级（区财政部门、区委社会工作部、区民政局）、街道社区三个层面构建统筹联动机制，各尽其责，协同实施绩效评价。为确保本次评价结果的公平性和可比性，评价组统一制定评价标准和要求，统一评价指标体系、数据采集模板、重点抽查方法。评价重点具体如下：",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:2554-2568",
+        "quote": "（一）业务及资金管理体制机制",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:2569-2908",
+        "quote": "针对民生微实事项目的管理体制机制，重点评价现行体制机制对项目质量和资金效益的影响，包括：一是业务管理体制机制。重点评价各区项目产生机制的规范性与科学性，社区项目申报程序是否规范，居民需求是否得到真实、充分表达；区委社会工作部及街道层面的统筹机制是否有效，能否对社区申报项目进行合理整合、优先排序和质量把关；市区街道社区四级联动机制是否畅通，各环节权责是否清晰，监督与协调机制是否健全，是否存在信息失真、审批繁琐、落地效率低下等问题。二是资金管理体制机制。重点梳理各区“民生微实事”项目资金的来源结构、分配方式与拨付流程，评价现行市区两级财政分担机制是否合理、是否与项目实际需求相匹配；考察各区资金分配是否存在“撒胡椒面”、平均主义等问题，以及资金拨付效率对项目实施时效性的影响。",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:2909-2926",
+        "quote": "（二）资金分配结构与政策契合度评价",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:2927-3193",
+        "quote": "针对民生微实事项目的资金配置与立项导向，通过跨年度、跨区域的横向与纵向对比，全面评估资金投向的合理性、均衡性与精准度。通过深入比对各区在服务类、货物类与工程类项目上的资金配置比例及历年变化趋势，并重点考察资金是否向城中村、外来人口密集社区等基础薄弱区域进行了有效倾斜，识别各区在统筹资金时是否存在偏离基层治理重点的情况，评价有限的财政资源是否真正用在了“刀刃”上。同时，紧扣政策设立初衷，考察项目立项是否精准锚定群众身边的“小事、急事、难事”，是否存在行政、履职支出使用“民生微实事”项目经费的情况，杜绝资金投向泛化或偏离核心诉求。",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:3194-3209",
+        "quote": "（三）项目同质化与服务效益评价",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:3210-3461",
+        "quote": "针对民生微实事项目的实施质量与效益，重点考察服务类项目的同质化倾向与实际落地成效。通过系统梳理全市及各区历年项目实施情况，对比不同街道、社区的项目类型重合度与服务类项目分布集中程度，识别是否存在因过度依赖成熟标准化项目、忽视居民实际需求差异而导致的同质化问题。通过抽查高频次项目的实际受益人群名单，识别是否存在受益人群覆盖面小且参与人员相对固定等问题。同时，围绕项目受益群体覆盖度、居民满意度、问题解决率三个核心维度，深入核实项目是否真正解决了群众急难愁盼问题，严查是否存在“重立项、轻实效”形式主义。",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:3462-3484",
+        "quote": "（四）资产使用运维与投入资金的可持续影响评价",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:3485-3724",
+        "quote": "针对工程类及货物类项目，重点追踪其后续的投入使用、日常管理与维护情况，了解资金投入的可持续影响。通过实地走访、居民访谈等方式，核实通过民生微实事项目建成的小型社区基础设施、购置的便民服务设备等是否存在“重建设、轻管护”问题，是否存在建成后因责任不清、资金不足导致资产闲置、无法正常使用，造成财政资金浪费的问题。同时，评价现有投入所形成的资产能否长期持续发挥服务效能，能否为社区居民带来长期稳定的民生效益，为后续完善民生微实事项目全生命周期管理、保障资金投入可持续性提供判断依据。",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:3725-3740",
+        "quote": "（五）成本合理性及异常波动评价",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:3741-4032",
+        "quote": "针对民生微实事项目的资金管理，重点开展精细化的成本核算与多维度的比对分析，深度挖掘资金节约空间。通过建立严格的横向与纵向成本对标机制，横向重点比对不同行政区、街道及相邻社区在同类项目（如社区微改造、文体设施购置等）上的实施成本与单价标准，纵向系统梳理连续多年的项目成本演变趋势并剔除市场正常波动的干扰项，精准识别因地域差异导致的合理价差与因管理粗放造成的异常偏离。同时，重点聚焦并严查同类项目实施成本或单价标准的异常波动与非理性上涨情况，深入剖析成本构成要素，核实是否存在预算虚高、重复计价、标准失控等导致资金低效使用的“水分”环节，为提升财政资金的使用效益与配置效率提供坚实保障。",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:4033-4039",
+        "quote": "三、实施步骤",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:4040-4069",
+        "quote": "本次绩效评价项目自2026年7月初启动实施，具体安排如下：",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:4070-4084",
+        "quote": "（一）前期准备阶段（7月初）",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:4085-4183",
+        "quote": "根据工作需要成立市级绩效评价组，制定评价标准，下发工作通知及统一的数据采集与填报模板，建立与各区财政局的沟通联络机制，明确统筹联动的关键节点和要求。市委社会工作部会同市民政局提供有关基础资料数据。",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:4184-4199",
+        "quote": "（二）联动实施阶段（7—8月）",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:4439-4522",
+        "quote": "评价实施期间，市评价组根据工作需要，结合各区现场评价工作时间计划，随机抽取部分街道社区派员参加区级财政部门的现场调研和评价工作，现场调研和评价工作以区级财政部门为主。",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:4600-4615",
+        "quote": "（三）汇总报告阶段（9月底前）",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:4616-4745",
+        "quote": "市级评价组结合现场调研情况，对各区绩效评价报告及评价工作底稿进行汇总分析，从提高资金使用效益，强化市区财政协同、优化民生微实事政策角度，围绕项目实施效益效果，综合分析近三年我市民生微实事项目实施取得的具体成效，以及当前存在问题，提出对策建议，汇总形成总报告。",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:4746-4752",
+        "quote": "四、任务分工",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:4753-4760",
+        "quote": "（一）市级部门",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:5126-5133",
+        "quote": "（二）区级部门",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:5516-5524",
+        "quote": "（三）街道和社区",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:5726-5732",
+        "quote": "联系人汇总表",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:5733-5759",
+        "quote": "单位名称\t责任处室/科室\t姓名\t职务\t电话\t邮箱地址",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:5760-5767",
+        "quote": "移动电话\t座机",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:5809-5826",
+        "quote": "市委社会工作部（市民政局）资料清单",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:5834-5871",
+        "quote": "1.民生微实事项目相关政策文件、管理制度、实施细则、工作指引、操作手册等。",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:5872-5905",
+        "quote": "2.2023—2025年民生微实事项目工作计划、方案、总结类文件。",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:5906-5960",
+        "quote": "3.2023—2025年民生微实事项目相关巡视巡察报告、绩效评价报告、审计报告等，问题台账、问题整改材料等。",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:5961-5998",
+        "quote": "注：民生微实事项目在机构改革职能移交前资料，由市委社会工作部统一汇总报送。",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:6004-6014",
+        "quote": "预算绩效评价工作纪律",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:6016-6071",
+        "quote": "一、不准由被评价单位和个人报销或补贴住宿、餐饮、交通、通讯、医疗等任何费用，或未经批准通过授课等方式获取报酬。",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:6073-6138",
+        "quote": "二、不准收受可能影响公正办理评价业务的礼品、礼金、消费卡和有价证券、股权、其他金融产品等财物，或借用被评价单位钱款、住房、车辆等。",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:6139-6175",
+        "quote": "三、不准接受可能影响公正办理评价业务的宴请、旅游、健身、娱乐等活动安排。",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:6176-6214",
+        "quote": "四、不准隐瞒和私自处置评价业务工作中发现的问题线索，或利用问题线索谋取利益。",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:6215-6258",
+        "quote": "五、不准泄露评价业务工作中知悉的国家秘密、商业秘密和内部信息，或利用有关信息谋取利益。",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:6260-6291",
+        "quote": "六、不准利用评价职权便利向被评价单位提出与评价业务无关的要求。",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:6292-6352",
+        "quote": "七、不准利用评价职权便利干预被评价单位依法管理的资金、资产、资源的审批或分配使用，或违规参与、插手其工作事项以谋取利益。",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:6353-6379",
+        "quote": "八、不准接受被评价单位和个人的请托干预评价业务工作。",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:6381-6401",
+        "quote": "九、不准向被评价单位推销商品或介绍业务。",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:6402-6430",
+        "quote": "十、不准借助评价业务工作便利，从事任何违规违纪违法活动。",
+        "source_ref": "seg-095"
+      }
+    ],
+    "document_deadlines": [
+      "7月15日前",
+      "7月31日前",
+      "8月31日前",
+      "2026年9月底前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "整改落实"
+        ],
+        "mixed_item_hits": [
+          "问题清单"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

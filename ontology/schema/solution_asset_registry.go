@@ -33,12 +33,17 @@ func analysisSpecMetaDef() MetaModelDef {
 func functionSpecMetaDef() MetaModelDef {
 	return solutionAssetMetaDef("function", "函数", "无业务副作用的计算、转换或查询契约", []MetaFieldDef{
 		{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "函数唯一标识"},
+		{Name: "mode", Alias: "执行模式", Type: "enum", Required: false, Description: "纯计算或受控本体查询；旧契约默认 calculation", EnumValues: []string{"calculation", "ontology_query"}, DefaultValue: "calculation"},
+		{Name: "ontology_version", Alias: "本体版本", Type: "string", Required: false, Description: "对象类型与读取声明固定的模型版本，不代表实例数据快照"},
+		{Name: "allowed_reads", Alias: "读取上限", Type: "array", Required: false, Description: "允许读取的对象类型、属性与关系；不授予数据访问权限"},
 		{Name: "inputs", Alias: "输入", Type: "array", Required: false, Description: "类型化输入端口"},
 		{Name: "outputs", Alias: "输出", Type: "array", Required: false, Description: "类型化输出端口"},
-		{Name: "implementation_ref", Alias: "实现引用", Type: "string", Required: false, Description: "JEXL/API/Serverless/MCP 等实现引用"},
+		{Name: "implementation_ref", Alias: "实现引用", Type: "string", Required: false, Description: "受支持表达式或已注册实现的固定引用；不自动授权外部调用"},
 		{Name: "deterministic", Alias: "确定性", Type: "bool", Required: false, Description: "是否为确定性函数"},
 	}, nil, []string{
 		"Function 不直接产生业务副作用",
+		"Calculation 不隐式读取本体；Ontology Query 的读取声明不等于权限授予",
+		"本体版本与实例快照分别固定，不能仅凭 as_of 宣称查询可回放",
 		"运行时实例必须记录输入、输出和错误回执",
 	})
 }

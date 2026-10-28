@@ -1,0 +1,669 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "7320dafd6d07b802f4c1747be6100e8b14ddaa7dc4f4a5a0309bf8b3f55b03e7",
+    "extraction_context_fingerprint": "19c1c97e220cabce5149ac74e065e6b627d635e97472bdf86234629ea6256947",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "c4efd44531a82b775eb96bf49abb2f9fd501c610c25595ae2cc084d6b9b3ab9f"
+  },
+  "packet_digest": "385ba6bd33a47df81db830d4f634fc2b78337a7f093b2269a2b6ddac08962d21",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aec7aa933-bc68-4cdb-8ca9-776e6e782dc8a",
+    "work_items": [
+      {
+        "work_item_id": "1",
+        "obligation_text": "一、请各区（新区）按要求填报审计对接人名单（附件1），于5月28日前通过粤政易发送至指定联系人。\n1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。\n2.请区（新区）于2026年5月28日前将对接人名单通过粤政易提供至审计组联系人（市审计局资环处—钟丽娟）",
+        "intent": [],
+        "actions": [
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "审计对接人名单",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保审计工作顺利进行",
+        "deliverables": [
+          {
+            "text": "审计对接人名单",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（大鹏新区管委会）",
+            "normalized_unit": "各区政府（大鹏新区管委会）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:102-116",
+                "quote": "各区政府（大鹏新区管委会）：",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局各区管理局",
+            "normalized_unit": "市规划和自然资源局各区管理局",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区发展改革部门",
+            "normalized_unit": "区发展改革部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区工业和信息化部门",
+            "normalized_unit": "区工业和信息化部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区住房建设部门",
+            "normalized_unit": "区住房建设部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区科技创新部门",
+            "normalized_unit": "区科技创新部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区商务部门",
+            "normalized_unit": "区商务部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区投资推广部门",
+            "normalized_unit": "区投资推广部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "区文体旅游部门",
+            "normalized_unit": "区文体旅游部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "其他负责产业发展监管的部门",
+            "normalized_unit": "其他负责产业发展监管的部门",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          },
+          {
+            "text": "各街道办事处",
+            "normalized_unit": "各街道办事处",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:681-852",
+                "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+                "source_ref": "seg-025"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（新区）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易发送至指定联系人"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "于5月28日前",
+            "subject": "审计对接人名单",
+            "handoff": "通过粤政易发送至指定联系人"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:220-268",
+            "quote": "一、请各区（新区）按要求填报审计对接人名单（附件1），于5月28日前通过粤政易发送至指定联系人。",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:681-852",
+            "quote": "1.请各区（新区）按以下要求报送对接人名单：与审计组联络的总对接人1名（建议由区委（区政府）、新区党工委（管委会）办公室相关人员担任），市规划和自然资源局各区管理局、区发展改革部门、区工业和信息化部门、区住房建设部门、区科技创新部门、区商务部门、区投资推广部门、区文体旅游部门、其他负责产业发展监管的部门、各街道办事处等单位各报送1名对接人。",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:854-907",
+            "quote": "2.请区（新区）于2026年5月28日前将对接人名单通过粤政易提供至审计组联系人（市审计局资环处—钟丽娟）",
+            "source_ref": "seg-026"
+          }
+        ]
+      },
+      {
+        "work_item_id": "2",
+        "obligation_text": "二、请各区（新区）根据审前调查工作资料清单（附件2）提供资料，于6月1日前通过粤政易发送至指定联系人。\n根据审前调查工作需要，请各区政府（大鹏新区管委会）提供以下资料：\n1.请提供2016年至2026年5月各区（新区）制定的关于产业用地出让及监管方面的政策文件及附件；\n2.请提供2016年至2026年5月各区（新区）关于产业用地供应管理等方面的职责分工文件；\n3.请提供2016年至2026年5月各区政府（新区管委会）关于产业用地的会议纪要及上会材料；\n4.请提供2016年至2025年产业用地产业发展监管协议及补充协议（如有附件一并提供）；\n5.请填报2016年至2026年5月产业用地产业发展监管台账（附件2之附1）；\n6.请提供2016年至2026年5月对产业用地项目开展履约核查的所有核查报告（按项目提供），根据核查报告对违约行为进行处理处罚的相关材料；\n7.请提供2016年至2026年5月产业用地受让方转让股权的备案申请及审批材料、出租申请及备案材料；未按规定转让股权及出租的处理处罚材料；\n8.请提供2016年至2026年5月退地产业用地的遴选方案、产业准入审查意见、投资强度/产出效率/税收承诺等备案文件、区委区政府相关会议纪要、上会材料及附件、退地协议或决定书，如涉及征缴土地闲置费的，同步提供缴交的相关材料。\n9.请提供截至2026年5月产业用地停工项目清单（含宗地号、用地单位、项目名称、停工开始时间，停工时长、停工原因等要素）。\n上述各项资料电子版请注明提供人（经办人）姓名、联系电话，并于6月1日上午10点提供至审计组粤政易（市审计局资环处-谢丽），如有内部或涉密材料，请提前与审计组联系。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提供",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "政策文件及附件",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "职责分工文件",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "会议纪要及上会材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "产业发展监管协议及补充协议",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "产业用地产业发展监管台账",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "核查报告",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "处理处罚的相关材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "备案申请及审批材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "出租申请及备案材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "处理处罚材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "退地产业用地的遴选方案",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "产业准入审查意见",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "备案文件",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "会议纪要",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "上会材料及附件",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "退地协议或决定书",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "缴交的相关材料",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "停工项目清单",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "根据审前调查工作需要",
+        "deliverables": [
+          {
+            "text": "上述各项资料",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（大鹏新区管委会）",
+            "normalized_unit": "各区政府（大鹏新区管委会）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:926-958",
+                "quote": "根据审前调查工作需要，请各区政府（大鹏新区管委会）提供以下资料：",
+                "source_ref": "seg-028"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（新区）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "电子版请注明提供人（经办人）姓名、联系电话",
+            "如有内部或涉密材料，请提前与审计组联系"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "于6月1日前",
+            "subject": "资料",
+            "handoff": "通过粤政易发送至指定联系人"
+          },
+          {
+            "text": "于6月1日上午10点",
+            "subject": "上述各项资料电子版",
+            "handoff": "提供至审计组粤政易（市审计局资环处-谢丽）"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:270-321",
+            "quote": "二、请各区（新区）根据审前调查工作资料清单（附件2）提供资料，于6月1日前通过粤政易发送至指定联系人。",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:926-958",
+            "quote": "根据审前调查工作需要，请各区政府（大鹏新区管委会）提供以下资料：",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:960-1009",
+            "quote": "1.请提供2016年至2026年5月各区（新区）制定的关于产业用地出让及监管方面的政策文件及附件；",
+            "source_ref": "seg-029"
+          },
+          {
+            "locator": "正文:1011-1056",
+            "quote": "2.请提供2016年至2026年5月各区（新区）关于产业用地供应管理等方面的职责分工文件；",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:1058-1104",
+            "quote": "3.请提供2016年至2026年5月各区政府（新区管委会）关于产业用地的会议纪要及上会材料；",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:1106-1150",
+            "quote": "4.请提供2016年至2025年产业用地产业发展监管协议及补充协议（如有附件一并提供）；",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:1152-1191",
+            "quote": "5.请填报2016年至2026年5月产业用地产业发展监管台账（附件2之附1）；",
+            "source_ref": "seg-033"
+          },
+          {
+            "locator": "正文:1193-1262",
+            "quote": "6.请提供2016年至2026年5月对产业用地项目开展履约核查的所有核查报告（按项目提供），根据核查报告对违约行为进行处理处罚的相关材料；",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:1264-1333",
+            "quote": "7.请提供2016年至2026年5月产业用地受让方转让股权的备案申请及审批材料、出租申请及备案材料；未按规定转让股权及出租的处理处罚材料；",
+            "source_ref": "seg-035"
+          },
+          {
+            "locator": "正文:1335-1447",
+            "quote": "8.请提供2016年至2026年5月退地产业用地的遴选方案、产业准入审查意见、投资强度/产出效率/税收承诺等备案文件、区委区政府相关会议纪要、上会材料及附件、退地协议或决定书，如涉及征缴土地闲置费的，同步提供缴交的相关材料。",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:1449-1510",
+            "quote": "9.请提供截至2026年5月产业用地停工项目清单（含宗地号、用地单位、项目名称、停工开始时间，停工时长、停工原因等要素）。",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:1512-1593",
+            "quote": "上述各项资料电子版请注明提供人（经办人）姓名、联系电话，并于6月1日上午10点提供至审计组粤政易（市审计局资环处-谢丽），如有内部或涉密材料，请提前与审计组联系。",
+            "source_ref": "seg-038"
+          }
+        ]
+      },
+      {
+        "work_item_id": "3",
+        "obligation_text": "三、通知本级有关党政部门单位和下辖街道办事处等认真做好相关资料整理等备审工作，并在审计组开展工作时予以配合。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "通知",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "配合",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "本级有关党政部门单位",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "下辖街道办事处",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "认真做好相关资料整理等备审工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区（新区）",
+            "normalized_unit": "各区（新区）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:323-377",
+                "quote": "三、通知本级有关党政部门单位和下辖街道办事处等认真做好相关资料整理等备审工作，并在审计组开展工作时予以配合。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区（新区）"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:323-377",
+            "quote": "三、通知本级有关党政部门单位和下辖街道办事处等认真做好相关资料整理等备审工作，并在审计组开展工作时予以配合。",
+            "source_ref": "seg-008"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-55",
+        "quote": "## 文件：深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查准备工作的通知.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:57-91",
+        "quote": "深圳市审计局关于做好深圳市工业及其他产业用地供应监管情况专项审计调查",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:93-100",
+        "quote": "准备工作的通知",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:118-218",
+        "quote": "根据《审计法》有关规定和审计工作安排，我局将于6月中旬开展深圳市工业及其他产业用地供应监管情况专项审计调查项目。为提前熟悉产业用地供应监管有关情况，确保审计工作顺利进行，请按要求协助做好以下准备工作：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:379-394",
+        "quote": "附件：1.审计工作对接人名单表",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:396-408",
+        "quote": "2.审前调查工作资料清单",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:410-417",
+        "quote": "（此页无正文）",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:419-425",
+        "quote": "深圳市审计局",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:427-437",
+        "quote": "2026年5月27日",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:439-467",
+        "quote": "（联系人：谢丽，      联系电话：88631384）",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:474-491",
+        "quote": "XX区（新区）审计工作对接人名单表",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:493-521",
+        "quote": "| 单位 | 姓名 | 职务 | 办公电话 | 手机 |",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:522-553",
+        "quote": "| --- | --- | --- | --- | --- |",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:554-570",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:571-587",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:588-604",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:605-621",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:622-638",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:639-655",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:656-672",
+        "quote": "|  |  |  |  |  |",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:914-924",
+        "quote": "审前调查工作资料清单",
+        "source_ref": "seg-027"
+      }
+    ],
+    "document_deadlines": [
+      "于5月28日前",
+      "于6月1日前",
+      "于6月1日上午10点"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请填报",
+          "请提供"
+        ],
+        "mixed_item_hits": [
+          "清单"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+  "source_fingerprint": "2000d8b3de617884d12b8359b702b0d0cb1f2f0b5571e533176983277876378f",
+  "package_fingerprint": "02f5330b2095814b68dc2062be8e537d8ae615db25d0b28ba69d7fd89f6ca5f0",
+  "document": {
+    "title": "关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "49d216403eb44a3e1172ca3ac01e4cb278dff4b4b7e65b79a2e691b9d36919c8",
+      "path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/原文/关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要.ofd",
+      "name": "关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要.ofd",
+      "format": "ofd",
+      "size_bytes": 79318,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "bd5fef5a0a74fa60c9bfbbec414bc030af6b2db036d984c7bb964661a5defe71",
+      "path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 146956,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b49aac417459daa21c3262dc938dd3485f6bc76469c18af86a5d019be9eaa432",
+      "path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 71499,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "a97bf3a7fde2f44de88c902ad8327ffac4790992c73af2a36324594f950846f5",
+      "path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5452,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n皇岗口岸片区土地历史遗留问题处理工作专班关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要2026年6月22日下午，广东省交通集团有限公司副总经理职雨风、深圳市规划和自然资源局副局长朱伟华在深圳市规划大厦207会议室共同主持召开皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议，广东省公路建设有限公司、广东粤运交通股份有限公司、广东省汽车运输集团有限公司、深圳市深威驳运有限公司、广深珠高速公路有限公司、广深高速公路改扩建管理处、深圳市发展改革委、深圳市司法局、深圳市财政局、深圳市交通运输局、深圳市口岸办、河套深港科技创新合作区深圳园区发展署、福田区政府、南山区政府负责同志参加会议。会议就皇岗口岸及同乐检查站片区盘活方案基本达成一致意见，并就补偿具体事项议定如下：一是关于同乐互通立交改造费用。会议议定同乐互通立交改造费用不纳入同乐检查站片区盘活项目扣除成本，理由如下：1.按照省政府的部署，广深高速公路正在进行改扩建，深圳市交通运输局与广深珠高速公路有限公司已就广深高速公路改扩建额\n\n## 第 2 页\n\n-2-外增加的满足城市发展功能需求的建设内容及出资方式达成基本共识，并于2024年签订《广深高速改扩建工程深圳段项目深圳出资框架协议》。其中深圳同乐段深圳市提出希望将该路段的路基改为高架桥，按协议约定，深圳市额外提出的满足城市发展功能需求的建设内容（含新增互通立交、新增路基改桥、互通立交重构等）及由此引起的邻避措施投资费用，由深圳市承担。2.同乐互通立交拟北移至宝安区创业二路，不在同乐检查站片区用地范围内，且互通立交属于广深高速公路改扩建工程的组成部分，不属于同乐检查站片区开发的配套改造。二是关于政策性计提比例和分成收益支付路径问题。就这两个问题已咨询省财政厅，结合省财政厅意见会议议定两项目政策性计提比例都按50%进行扣减；分成收益按《广东省人民政府办公厅关于印发推进省管高速公路沿线土地资源盘活利用工作方案的通知》（粤办函〔2021〕221号）的要求，补偿至省交通集团，由省交通集团将有关收益上缴省财政。三是关于深威公司地块收回补偿问题。会议议定待深圳市政府党组会审议通过皇岗口岸片区土地和同乐检查站片区盘活补偿方案后5个工作日内，深威公司与福田区土地整备部门签订深威地块的土地整备补偿协议，并按协议约定办理土地移交手续。四是关于后续工作。会议商谈双方根据会议达成的共识，各自按程序推进后续方案报批。会议议定省交通集团协调有关单位，积极配合加快推进土地整备工作。\n\n## 第 3 页\n\n-3-参会人员：广东省交通集团有限公司敖道朝、陈万里，广东省公路建设有限公司苏志东、任华，广东粤运交通股份有限公司许东鹏，广深珠高速公路有限公司宋从军、林文彬，广深高速公路改扩建管理处吴玲正，广东省汽车运输集团有限公司廖伟，深圳市深威驳运有限公司曹海蓝，深圳市规划和自然资源局庄达宇、韦亚芬、郭欣、陈晓、施鸿杰、王欣、伦银娟，河套深港科技创新合作区深圳园区发展署刘媛，市财政局吴贵华、市司法局李任湘，市口岸办张钧，市发展改革委程姝菲，市交通运输局袁隽，福田区住房和建设局刘向国、任志峰，南山区城市更新和土地整备局罗建平，南山区大湾区发展促进中心尹然、张国武。分送：局领导、参会各单位。深圳市规划和自然资源局办公室2026年7月14日印发",
+    "primary_text_sha256": "e5d753d62a7e7393d9c82aba03e800512a04c46935d4961f7b84e9c45b47cbab",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/原文/关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要.ofd",
+      "text_source_path": "a4546b3c6-f40e-4a37-b98b-aef44286e269a/原文/关于皇岗口岸片区土地历史遗留问题处理工作专班第五次会议暨同乐检查站片区盘活会议纪要.ofd",
+      "text_source_sha256": "49d216403eb44a3e1172ca3ac01e4cb278dff4b4b7e65b79a2e691b9d36919c8",
+      "primary_text_chars": 1411,
+      "selected_text_chars": 1411
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 1,
+      "explicit_routing_directives": [
+        "建议请区住建局李新伟同志牵头，会同市规自局福田局阅"
+      ],
+      "source_ref": "form:sha256:b49aac417459daa21c3262dc938dd3485f6bc76469c18af86a5d019be9eaa432",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "福田区土地整备部门签订深威地块的土地整备补偿协议，并按协议约定办理土地移交手续。",
+        "start": 971,
+        "end": 1011,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:971-1011",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "福田区土地整备部门签订深威地块的土地整备补偿协议，并按协议约定办理土地移交手续。",
+          "actions": [
+            "办理"
+          ],
+          "object": "土地移交手续",
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:1385-1396",
+          "source_quote": "-3-参会人员：广东省交通集团有限公司敖道朝、陈万里，广东省公路建设有限公司苏志东、任华，广东粤运交通股份有限公司许东鹏，广深珠高速公路有限公司宋从军、林文彬，广深高速公路改扩建管理处吴玲正，广东省汽车运输集团有限公司廖伟，深圳市深威驳运有限公司曹海蓝，深圳市规划和自然资源局庄达宇、韦亚芬、郭欣、陈晓、施鸿杰、王欣、伦银娟，河套深港科技创新合作区深圳园区发展署刘媛，市财政局吴贵华、市司法局李任湘，市口岸办张钧，市发展改革委程姝菲，市交通运输局袁隽，福田区住房和建设局刘向国、任志峰，南山区城市更新和土地整备局罗建平，",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-33eb1062ac0d312170b4",
+      "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:b49aac417459daa21c3262dc938dd3485f6bc76469c18af86a5d019be9eaa432",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同市规自局福田局阅研，跟进落实皇岗口岸及同乐检查站片区土地整备、补偿协议签订等后续工作",
+      "locator": "chars:628-692",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-920a105f746168150396",
+      "case_id": "a4546b3c6-f40e-4a37-b98b-aef44286e269a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:b49aac417459daa21c3262dc938dd3485f6bc76469c18af86a5d019be9eaa432",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同市规自局福田局阅研，跟进落实皇岗口岸及同乐检查站片区土地整备、补偿协议签订等后续工作",
+      "locator": "chars:628-692",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

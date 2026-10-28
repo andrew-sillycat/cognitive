@@ -1,0 +1,823 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1c1defa6-4437-40d1-a367-d62f387db2d0a",
+  "source_fingerprint": "993f20e6a3e921fa825a2fe41145e57c77a670aeedd591027bf72ba2242b7fc4",
+  "package_fingerprint": "81432ec9616da911f1c3b0b9f4a2fbed0afe2ce82770c24b016bf84ea4b8704f",
+  "document": {
+    "title": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函",
+    "sender": "深圳市民政局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "def8547292f008a98ba6d1f1e299804683b106c16653427b3920ea09575a128a",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+      "name": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 36211,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "39ba56500c1f0d7176e37298eb3d3151a7d9f1c4da4c0b8108b9ccc3cfd7ed56",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md",
+      "name": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md",
+      "format": "docx",
+      "size_bytes": 1461,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "0a49cbdb8f835ff74529dd4763c71dbb352688d92abbbfa97eaf4b53a418a49f",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+      "name": "附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 18950,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "476511f537608c015bcd974556c0e31d9c08a568572886a908f5f3ca004e1543",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+      "name": "附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+      "format": "docx",
+      "size_bytes": 9220,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "83c006d019e46e99126dd75f7c34dc76c7c50c1ca9af36349a82ed69751e317f",
+      "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+      "name": "附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+      "format": "docx",
+      "size_bytes": 5701,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md\n\n深圳市民政局关于征求《深圳市社区养老服务\n\n设施“四同步”办法（修订征求\n\n意见稿）》\n\n的函\n\n市规划和自然资源局、市住房建设局，各区人民政府大鹏新区管委会：\n\n为积极应对人口老龄化，贯彻落实《中共中央 国务院关于深化养老服务改革发展的意见》《深圳经济特区养老服务条例》等法规和文件要求，结合我市实际，我局对《深圳市社区养老服务设施“四同步”暂行办法》进行修订，形成了《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》。\n\n鉴于《深圳市社区养老服务设施“四同步”暂行办法》（深民规〔2023〕7号）将于2026年11月30日到期，为确保政策顺利衔接和有效实施，现向各单位征求意见。请结合工作实际研提意见，于2026年5月25日（星期一）1800前将有关意见书面反馈我局，无意见也请书面反馈。\n\n此函，请予以支持为盼。\n\n附件：1.深圳市社区养老服务设施“四同步”办法（修订\n\n征求意见稿）\n\n2.《深圳市社区养老服务设施“四同步”办法（修\n\n订征求意见稿）》修改内容对照表\n\n3.《深圳市社区养老服务设施“四同步”办法（修\n\n订征求意见稿）》起草说明\n\n深圳市民政局\n\n2026年5月日\n\n（联系人：张胡斌，联系电话：25834035、18651397656）\n\n公开方式：不予公开",
+    "primary_text_sha256": "957bc6549255cd59846960deecbb35195cdaa0a2e355b6e6858e29b8139736f6",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 5,
+      "input_file_count": 1,
+      "omitted_attachment_count": 4
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "def8547292f008a98ba6d1f1e299804683b106c16653427b3920ea09575a128a",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:992-1017",
+            "source_quote": "第四条各区人民政府（含新区管委会，下同）负责本辖",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1136-1162",
+            "source_quote": "市民政部门负责统筹协调、指导监督全市养老服务工作，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1193-1218",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1274-1302",
+            "source_quote": "见并参与验收，负责社区养老服务设施统筹管理，指导街道办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1314-1340",
+            "source_quote": "市规划和自然资源部门负责在国土空间规划编制时加强养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1480-1508",
+            "source_quote": "负责工程建设项目配建社区养老服务设施的规划审查工作，确",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1550",
+            "source_quote": "市住房建设部门负责统筹建设工程施工许可证核发、工程",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1578-1606",
+            "source_quote": "监管权限负责社区养老服务设施相关建设工程的施工许可证核",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1687-1715",
+            "source_quote": "管理部门，负责组织区民政部门对社区养老服务设施的规划设",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1715-1744",
+            "source_quote": "计方案、验收工作提出意见，负责社区养老服务设施移交接收、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4248-4273",
+            "source_quote": "第十三条在办理住房预售审批阶段，住房建设部门应对",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4556-4576",
+            "source_quote": "的，区政府物业管理部门不予办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4780-4808",
+            "source_quote": "区政府物业管理部门提出整改意见，原则上要求建设单位整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4815-4836",
+            "source_quote": "整改后仍不符合移交要求的，要求建设单位在",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4938-4962",
+            "source_quote": "给区政府物业管理部门，并协助办理不动产登记手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5286-5305",
+            "source_quote": "收后，应与区民政部门办理委托管理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6173-6198",
+            "source_quote": "消防安全等承担主体责任，其主要负责人是第一责任人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6230-6258",
+            "source_quote": "运营单位应配合相关部门的安全检查工作，对照安全管理有关",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6396-6424",
+            "source_quote": "务分工和监管要求，加强配合和协调，及时监管并依法处理不",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6521-6539",
+            "source_quote": "配合完成社区养老服务设施的移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6539-6549",
+            "source_quote": "对不配合移交社区养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6609-6637",
+            "source_quote": "的，区民政部门或街道办事处会同区政府物业管理部门责令其",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6684-6713",
+            "source_quote": "相应付所在地街道办事处、民政部门、政府物业管理部门核查的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6900-6922",
+            "source_quote": "不按规定限期整改、搬迁或交回养老服务设施的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "0a49cbdb8f835ff74529dd4763c71dbb352688d92abbbfa97eaf4b53a418a49f",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:421-495",
+            "source_quote": "第四条  各区人民政府（含新区管委会，下同）负责本辖区养老工作的统筹协调和组织实施，建立健全社区养老服务设施配建的组织管理、投入保障、监督考核机制。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:553-608",
+            "source_quote": "市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:608-724",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:726-783",
+            "source_quote": "市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:870-928",
+            "source_quote": "市规划和自然资源主管部门派出机构负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:930-970",
+            "source_quote": "市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:970-1047",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1049-1147",
+            "source_quote": "各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3561-3664",
+            "source_quote": "第十三条  在办理住房预售审批阶段，住房建设部门应对配建社区养老服务设施进行严格把关，对于未分期开发建设的项目，其独立占地的社区养老服务设施应完成封顶，非独立占地的社区养老服务设施应与主体工程保持同一进度；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3838-3868",
+            "source_quote": "对不符合规划设计要求的，区政府物业管理部门不予办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4059-4103",
+            "source_quote": "对不符合移交要求的，区政府物业管理部门提出整改意见，原则上要求建设单位整改合格后再移交。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4103-4142",
+            "source_quote": "整改后仍不符合移交要求的，要求建设单位在项目范围内置换符合移交使用要求的用房。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4144-4249",
+            "source_quote": "第十六条  建设单位应当自签订实物移交确认书之日起30个工作日内，将配建社区养老服务设施及社区养老服务设施用地资料、报建图纸资料、建筑施工图纸以及验收文件全部移交给区政府物业管理部门，并协助办理不动产登记手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4531-4576",
+            "source_quote": "第十八条  区政府物业管理部门完成社区养老服务设施接收后，应与区民政部门办理委托管理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5391-5443",
+            "source_quote": "第二十四条  运营单位对履约服务、质量安全、应急管理、消防安全等承担主体责任，其主要负责人是第一责任人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5473-5530",
+            "source_quote": "运营单位应配合相关部门的安全检查工作，对照安全管理有关规定进行自查、自改、自报备案，并对存在的问题按要求落实整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5543-5692",
+            "source_quote": "第二十五条  各区要加强社区养老服务设施的组织领导，建立健全工作机制，民政、规划和自然资源、住房建设等相关部门要认真履行职责，结合本辖区实际细化具体办法，明确任务分工和监管要求，加强配合和协调，及时监管并依法处理不按有关要求规划、设计、建设、移交、使用社区养老服务设施的行为，确保各项工作落到实处。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5694-5765",
+            "source_quote": "第二十六条  区政府物业管理部门在社区养老服务设施接收过程中，应充分利用各种行政或法律等手段，督促建设单位配合完成社区养老服务设施的移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5765-5807",
+            "source_quote": "对不配合移交社区养老服务设施的建设单位，区政府物业管理部门应移送各职能部门依法处理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5809-5883",
+            "source_quote": "第二十七条  社区养老服务设施运营单位有下列行为之一的，区民政部门或街道办事处会同区政府物业管理部门责令其限期改正，并根据协议依法追究其违约责任：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5884-5938",
+            "source_quote": "（一）弄虚作假、隐瞒不报养老服务设施资产，阻挠或变相应付所在地街道办事处、民政部门、政府物业管理部门核查的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6084-6131",
+            "source_quote": "（六）不服从区政府物业管理部门或民政部门统筹调配，不按规定限期整改、搬迁或交回养老服务设施的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6332-6391",
+            "source_quote": "第二十九条  本办法由市民政局会同市规划和自然资源局、市住房建设局负责解释，自2026年12月1日起施行，有效期5年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "476511f537608c015bcd974556c0e31d9c08a568572886a908f5f3ca004e1543",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:538-597",
+            "source_quote": "<br>市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:597-713",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:713-774",
+            "source_quote": "<br>市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:861-933",
+            "source_quote": "市规划和自然资源主管部门派出机构、各区城市更新和土地整备部门负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:933-977",
+            "source_quote": "<br>市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:977-1054",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1054-1156",
+            "source_quote": "<br>各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1212-1271",
+            "source_quote": "<br>市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1271-1387",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1387-1448",
+            "source_quote": "<br>市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1535-1593",
+            "source_quote": "市规划和自然资源主管部门派出机构负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1593-1637",
+            "source_quote": "<br>市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1637-1714",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1714-1816",
+            "source_quote": "<br>各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3076-3137",
+            "source_quote": "| 第二十九条 本办法由市民政局会同市规划和自然资源局、市住房和建设局负责解释，自2023年12月1日起施行，有效期3年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3137-3199",
+            "source_quote": "| 第二十九条 本办法由市民政局会同市规划和自然资源局、市住房和建设局负责解释，自2026年12月1日起施行，有效期5年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "83c006d019e46e99126dd75f7c34dc76c7c50c1ca9af36349a82ed69751e317f",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:888-958",
+            "source_quote": "为进一步精简职能表述、厘清权责边界，明确由规划和自然资源部门派出机构统筹负责配建养老服务设施规划审查相关工作，是适配机构职能调整的现实需要。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 64,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "def8547292f008a98ba6d1f1e299804683b106c16653427b3920ea09575a128a",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:992-1017",
+            "source_quote": "第四条各区人民政府（含新区管委会，下同）负责本辖",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1136-1162",
+            "source_quote": "市民政部门负责统筹协调、指导监督全市养老服务工作，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1193-1218",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1274-1302",
+            "source_quote": "见并参与验收，负责社区养老服务设施统筹管理，指导街道办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1314-1340",
+            "source_quote": "市规划和自然资源部门负责在国土空间规划编制时加强养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1480-1508",
+            "source_quote": "负责工程建设项目配建社区养老服务设施的规划审查工作，确",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1550",
+            "source_quote": "市住房建设部门负责统筹建设工程施工许可证核发、工程",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1578-1606",
+            "source_quote": "监管权限负责社区养老服务设施相关建设工程的施工许可证核",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1687-1715",
+            "source_quote": "管理部门，负责组织区民政部门对社区养老服务设施的规划设",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1715-1744",
+            "source_quote": "计方案、验收工作提出意见，负责社区养老服务设施移交接收、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4248-4273",
+            "source_quote": "第十三条在办理住房预售审批阶段，住房建设部门应对",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4556-4576",
+            "source_quote": "的，区政府物业管理部门不予办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4780-4808",
+            "source_quote": "区政府物业管理部门提出整改意见，原则上要求建设单位整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4815-4836",
+            "source_quote": "整改后仍不符合移交要求的，要求建设单位在",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4938-4962",
+            "source_quote": "给区政府物业管理部门，并协助办理不动产登记手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5286-5305",
+            "source_quote": "收后，应与区民政部门办理委托管理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6173-6198",
+            "source_quote": "消防安全等承担主体责任，其主要负责人是第一责任人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6230-6258",
+            "source_quote": "运营单位应配合相关部门的安全检查工作，对照安全管理有关",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6396-6424",
+            "source_quote": "务分工和监管要求，加强配合和协调，及时监管并依法处理不",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6521-6539",
+            "source_quote": "配合完成社区养老服务设施的移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6539-6549",
+            "source_quote": "对不配合移交社区养",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6609-6637",
+            "source_quote": "的，区民政部门或街道办事处会同区政府物业管理部门责令其",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6684-6713",
+            "source_quote": "相应付所在地街道办事处、民政部门、政府物业管理部门核查的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6900-6922",
+            "source_quote": "不按规定限期整改、搬迁或交回养老服务设施的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "0a49cbdb8f835ff74529dd4763c71dbb352688d92abbbfa97eaf4b53a418a49f",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件1：深圳市社区养老服务设施“四同步”办法（修订征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:421-495",
+            "source_quote": "第四条  各区人民政府（含新区管委会，下同）负责本辖区养老工作的统筹协调和组织实施，建立健全社区养老服务设施配建的组织管理、投入保障、监督考核机制。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:553-608",
+            "source_quote": "市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:608-724",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:726-783",
+            "source_quote": "市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:870-928",
+            "source_quote": "市规划和自然资源主管部门派出机构负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:930-970",
+            "source_quote": "市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:970-1047",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1049-1147",
+            "source_quote": "各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3561-3664",
+            "source_quote": "第十三条  在办理住房预售审批阶段，住房建设部门应对配建社区养老服务设施进行严格把关，对于未分期开发建设的项目，其独立占地的社区养老服务设施应完成封顶，非独立占地的社区养老服务设施应与主体工程保持同一进度；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3838-3868",
+            "source_quote": "对不符合规划设计要求的，区政府物业管理部门不予办理相关手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4059-4103",
+            "source_quote": "对不符合移交要求的，区政府物业管理部门提出整改意见，原则上要求建设单位整改合格后再移交。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4103-4142",
+            "source_quote": "整改后仍不符合移交要求的，要求建设单位在项目范围内置换符合移交使用要求的用房。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4144-4249",
+            "source_quote": "第十六条  建设单位应当自签订实物移交确认书之日起30个工作日内，将配建社区养老服务设施及社区养老服务设施用地资料、报建图纸资料、建筑施工图纸以及验收文件全部移交给区政府物业管理部门，并协助办理不动产登记手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4531-4576",
+            "source_quote": "第十八条  区政府物业管理部门完成社区养老服务设施接收后，应与区民政部门办理委托管理手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5391-5443",
+            "source_quote": "第二十四条  运营单位对履约服务、质量安全、应急管理、消防安全等承担主体责任，其主要负责人是第一责任人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5473-5530",
+            "source_quote": "运营单位应配合相关部门的安全检查工作，对照安全管理有关规定进行自查、自改、自报备案，并对存在的问题按要求落实整改。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5543-5692",
+            "source_quote": "第二十五条  各区要加强社区养老服务设施的组织领导，建立健全工作机制，民政、规划和自然资源、住房建设等相关部门要认真履行职责，结合本辖区实际细化具体办法，明确任务分工和监管要求，加强配合和协调，及时监管并依法处理不按有关要求规划、设计、建设、移交、使用社区养老服务设施的行为，确保各项工作落到实处。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5694-5765",
+            "source_quote": "第二十六条  区政府物业管理部门在社区养老服务设施接收过程中，应充分利用各种行政或法律等手段，督促建设单位配合完成社区养老服务设施的移交工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5765-5807",
+            "source_quote": "对不配合移交社区养老服务设施的建设单位，区政府物业管理部门应移送各职能部门依法处理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5809-5883",
+            "source_quote": "第二十七条  社区养老服务设施运营单位有下列行为之一的，区民政部门或街道办事处会同区政府物业管理部门责令其限期改正，并根据协议依法追究其违约责任：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5884-5938",
+            "source_quote": "（一）弄虚作假、隐瞒不报养老服务设施资产，阻挠或变相应付所在地街道办事处、民政部门、政府物业管理部门核查的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6084-6131",
+            "source_quote": "（六）不服从区政府物业管理部门或民政部门统筹调配，不按规定限期整改、搬迁或交回养老服务设施的；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6332-6391",
+            "source_quote": "第二十九条  本办法由市民政局会同市规划和自然资源局、市住房建设局负责解释，自2026年12月1日起施行，有效期5年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "476511f537608c015bcd974556c0e31d9c08a568572886a908f5f3ca004e1543",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件2：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》修改内容对照表.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:538-597",
+            "source_quote": "<br>市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:597-713",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:713-774",
+            "source_quote": "<br>市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:861-933",
+            "source_quote": "市规划和自然资源主管部门派出机构、各区城市更新和土地整备部门负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:933-977",
+            "source_quote": "<br>市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:977-1054",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1054-1156",
+            "source_quote": "<br>各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1212-1271",
+            "source_quote": "<br>市民政部门负责统筹协调、指导监督全市养老服务工作，督促各区（含新区，下同）按要求落实社区养老服务设施配建工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1271-1387",
+            "source_quote": "各区民政部门负责辖区养老服务工作，按照辖区社区养老服务设施规划，提出社区养老服务设施的布点、规模和建设需求，对社区养老服务设施的建筑设计方案和装修图纸出具意见并参与验收，负责社区养老服务设施统筹管理，指导街道办事处落实相关工作要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1387-1448",
+            "source_quote": "<br>市规划和自然资源部门负责在国土空间规划编制时加强养老服务设施用地保障，在各级规划中，分级分类落实各级养老服务设施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1535-1593",
+            "source_quote": "市规划和自然资源主管部门派出机构负责工程建设项目配建社区养老服务设施的规划审查工作，确保社区养老服务设施按规划配建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1593-1637",
+            "source_quote": "<br>市住房建设部门负责统筹建设工程施工许可证核发、工程质量监督、竣工联合验收等环节。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1637-1714",
+            "source_quote": "各区住房建设部门依照审批监管权限负责社区养老服务设施相关建设工程的施工许可证核发、工程质量监督、竣工联合验收，加强对社区养老服务设施施工、验收的监管落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1714-1816",
+            "source_quote": "<br>各区政府物业管理部门是社区养老服务设施的产权主体和管理部门，负责组织区民政部门对社区养老服务设施的规划设计方案、验收工作提出意见，负责社区养老服务设施移交接收、委托管理、产权登记、监督管理等工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3076-3137",
+            "source_quote": "| 第二十九条 本办法由市民政局会同市规划和自然资源局、市住房和建设局负责解释，自2023年12月1日起施行，有效期3年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3137-3199",
+            "source_quote": "| 第二十九条 本办法由市民政局会同市规划和自然资源局、市住房和建设局负责解释，自2026年12月1日起施行，有效期5年。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "83c006d019e46e99126dd75f7c34dc76c7c50c1ca9af36349a82ed69751e317f",
+        "path": "验证数据集-300-md/a1c1defa6-4437-40d1-a367-d62f387db2d0a_深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的/附件3：《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》起草说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:888-958",
+            "source_quote": "为进一步精简职能表述、厘清权责边界，明确由规划和自然资源部门派出机构统筹负责配建养老服务设施规划审查相关工作，是适配机构职能调整的现实需要。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市民政局关于征求《深圳市社区养老服务设施“四同步”办法（修订征求意见稿）》的函MFW202601545.docx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2376 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "acfb948918782390c3c697b07550ba38d2d6c3cd5ff2f9c849ab707d8ef5e84a",
+    "extraction_context_fingerprint": "ee2e1608e29fe3fb4459f2fe5ace759882af1966bc610fd6ac765b27153a4e28",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "d3cc30799d0384256bea94e0cbccbdbb5309e62d34fed5ad2ed12cb7929e010b"
+  },
+  "packet_digest": "0ad9e4501a4d413596fc4a49b3a5a00c76c2e51a6aff9766aa8cc0b16f50d082",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a9042f572-c425-49ab-9bf4-ca2b51a79383a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+        "intent": [
+          {
+            "text": "梳理并形成任务清单",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "全面梳理",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "明确涉及的中央部委、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责",
+            "target": "全流程事项",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保皇岗口岸如期顺利开通",
+        "deliverables": [
+          {
+            "text": "任务清单",
+            "artifact_type": "清单"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市皇岗口岸重建指挥部办公室",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:578-759",
+                "quote": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:578-759",
+            "quote": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+        "intent": [
+          {
+            "text": "协商并推动协议签署",
+            "concept_id": "intent:L1-06"
+          },
+          {
+            "text": "上报市政府",
+            "concept_id": "intent:L1-09"
+          }
+        ],
+        "actions": [
+          {
+            "text": "对接协商",
+            "concept_id": "action:E19"
+          },
+          {
+            "text": "上报",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "香港特区政府保安局",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "市政府",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见",
+            "target": "各专项协议签署主体、程序",
+            "change_type": "其他",
+            "change_dimensions": [
+              "其他"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "加快推动“一地两检”各专项协议签署工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:760-854",
+                "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:760-854",
+            "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+        "intent": [
+          {
+            "text": "沟通确认并推动审查",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "沟通确认",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "司法部",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认",
+            "target": "合法性审查程序、办理时限",
+            "change_type": "其他",
+            "change_dimensions": [
+              "其他"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "推动审查工作加快完成",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市司法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:855-924",
+                "quote": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:855-924",
+            "quote": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+        "intent": [
+          {
+            "text": "沟通协调推动立法",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "沟通协调",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "香港特区政府相关部门",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作",
+            "target": "香港口岸区本地立法工作",
+            "change_type": "其他",
+            "change_dimensions": [
+              "其他"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "推动香港方面以最快时间完成香港口岸区本地立法工作",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市委港澳办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:925-1004",
+                "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市司法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:925-1004",
+                "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+                "source_ref": "seg-011"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:925-1004",
+            "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+        "intent": [
+          {
+            "text": "推进项目建设",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强对接协调",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "落马洲大桥旧桥段加装围网事宜",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "优化施工组织，加快工程进度",
+            "target": "落马洲大桥旧桥段加装围网工程",
+            "change_type": "其他",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "确保项目按期保质完成",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "市建筑工务署",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+        "intent": [
+          {
+            "text": "跟踪督办",
+            "concept_id": "intent:L1-07"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加强全过程跟踪督办",
+            "concept_id": "action:E20"
+          }
+        ],
+        "objects": [
+          {
+            "text": "落马洲大桥旧桥段加装围网工程",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保项目按期保质完成",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市皇岗口岸重建指挥部办公室",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+        "intent": [
+          {
+            "text": "沟通协调",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "沟通",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "香港特区政府相关部门",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "推动尽快明确港方牵头单位",
+            "target": "港方牵头单位",
+            "change_type": "其他",
+            "change_dimensions": [
+              "其他"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "推动尽快明确港方牵头单位",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市委港澳办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+        "intent": [
+          {
+            "text": "确定安排",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "确定",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "前置拦截区核辐射监测处置“执法协作”相关安排",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排",
+            "target": "前置拦截区核辐射监测处置“执法协作”相关安排",
+            "change_type": "其他",
+            "change_dimensions": [
+              "其他"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": "推动尽快明确港方牵头单位",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "深圳海关",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+        "intent": [
+          {
+            "text": "建设并移交",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "完成选址、必要改造并移交",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "海关大巴车扣车场",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "完成海关大巴车扣车场选址、必要改造并移交深圳海关",
+            "target": "海关大巴车扣车场",
+            "change_type": "新增",
+            "change_dimensions": [
+              "状态"
+            ],
+            "normalization_status": "unmapped"
+          }
+        ],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市河套发展署",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+        "intent": [
+          {
+            "text": "报送需求",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "补充查验单位现场辅助执法人员需求",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "研究办理补充查验单位现场辅助执法人员问题",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "深圳海关",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "深圳边检总站",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+        "intent": [
+          {
+            "text": "研究办理",
+            "concept_id": "intent:L1-06"
+          }
+        ],
+        "actions": [
+          {
+            "text": "研究办理",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "补充查验单位现场辅助执法人员问题",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-31",
+        "quote": "## 文件：皇岗口岸重建指挥部会议纪要（17）.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:33-46",
+        "quote": "皇岗口岸重建指挥部会议纪要",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:52-94",
+        "quote": "皇岗口岸重建指挥部                        2026年5月9日",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:96-185",
+        "quote": "2026年4月23日下午，受罗晃浩副市长委托，吴坤生副秘书长主持召开皇岗口岸重建指挥部第十七次会议，听取皇岗口岸联检大楼开通工作总体进展情况汇报，研究口岸验收有关问题。纪要如下：",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:186-415",
+        "quote": "会议指出，皇岗口岸重建工程是深化深港互联互通、服务粤港澳大湾区高质量发展的重要支撑项目，当前已进入全面攻坚、冲刺收官的关键时期。各相关单位要切实增强使命感和紧迫感，坚持全市“一盘棋”统筹理念，强化系统谋划和协同联动，凝聚多方合力，高效推进各项工作。会议强调，要坚决贯彻落实省委主要领导关于皇岗口岸开通工作的指示要求，进一步压实主体责任，细化任务台账，紧盯关键节点，加强过程管控，确保各项建设任务高标准、高质量、高效率推进，全力保障皇岗口岸如期建成、顺利启用。",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:416-438",
+        "quote": "一、关于皇岗口岸“一地两检”法律授权相关工作",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:439-577",
+        "quote": "会议要求，对皇岗口岸“一地两检”法律授权相关工作进行全面复盘，深入查摆问题，深刻吸取教训，系统梳理后续各项工作环节，科学倒排工期，明确时间节点和责任分工，统筹调动全市资源力量，进一步强化与中央有关部委及香港特区政府的沟通协调，形成工作合力，确保皇岗口岸如期顺利开通。会议议定：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:1005-1026",
+        "quote": "二、 关于皇岗口岸联检大楼有关项目",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:1161-1178",
+        "quote": "三、 关于口岸验收有关事宜",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:1505-1670",
+        "quote": "参会人员：市皇岗口岸重建指挥部办公室胡汝林，福田区冯瑞、刘向国，市委港澳办甘娈娈，市发展改革委杨晟，市司法局葛俊、周竞聪，市财政局黄奕，市规划和自然资源局曹长杰，市交通运输局李水仓、陈西安，市口岸办贺里尧、齐港、巫师统，市建筑工务署陈平宇、杨威，市河套发展署姜雪，深圳海关何军，深圳边检总站林琪博、杨溢，深圳供电局龚旭伟、邓智华。",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:1676-1699",
+        "quote": "分送：伟中、永欣、金涛、晃浩、文鹏、坤生同志；",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1700-1787",
+        "quote": "市政府办公厅、市委港澳办、市发展改革委、市司法局、市财政局、市规划和自然资源局、市交通运输局、市口岸办、市建筑工务署、市河套发展署、福田区、深圳海关、深圳边检总站、深圳供电局",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1789-1830",
+        "quote": "深圳市皇岗口岸重建指挥部办公室               2026年5月9日印发",
+        "source_ref": "seg-019"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:578-759",
+            "quote": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "全面梳理",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "明确涉及的中央部委、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责",
+          "target": "全流程事项",
+          "change_type": "其他",
+          "change_dimensions": [
+            "信息完整性"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {
+          "text": "任务清单",
+          "artifact_type": "清单"
+        },
+        "intent": {
+          "text": "梳理并形成任务清单",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保皇岗口岸如期顺利开通",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:760-854",
+            "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "对接协商",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "香港特区政府保安局",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见",
+          "target": "各专项协议签署主体、程序",
+          "change_type": "其他",
+          "change_dimensions": [
+            "其他"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "协商并推动协议签署",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": "加快推动“一地两检”各专项协议签署工作",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:760-854",
+            "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "上报",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "市政府",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "上报市政府",
+          "concept_id": "intent:L1-09"
+        },
+        "scopes": [],
+        "purpose": "加快推动“一地两检”各专项协议签署工作",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:855-924",
+            "quote": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "沟通确认",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "司法部",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认",
+          "target": "合法性审查程序、办理时限",
+          "change_type": "其他",
+          "change_dimensions": [
+            "其他"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "沟通确认并推动审查",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": "推动审查工作加快完成",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:925-1004",
+            "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "沟通协调",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "香港特区政府相关部门",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作",
+          "target": "香港口岸区本地立法工作",
+          "change_type": "其他",
+          "change_dimensions": [
+            "其他"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "沟通协调推动立法",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": "推动香港方面以最快时间完成香港口岸区本地立法工作",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "加强对接协调",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "落马洲大桥旧桥段加装围网事宜",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "优化施工组织，加快工程进度",
+          "target": "落马洲大桥旧桥段加装围网工程",
+          "change_type": "其他",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "推进项目建设",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "确保项目按期保质完成",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "加强全过程跟踪督办",
+          "concept_id": "action:E20"
+        },
+        "object": {
+          "text": "落马洲大桥旧桥段加装围网工程",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "跟踪督办",
+          "concept_id": "intent:L1-07"
+        },
+        "scopes": [],
+        "purpose": "确保项目按期保质完成",
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "沟通",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "香港特区政府相关部门",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "推动尽快明确港方牵头单位",
+          "target": "港方牵头单位",
+          "change_type": "其他",
+          "change_dimensions": [
+            "其他"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "沟通协调",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": "推动尽快明确港方牵头单位",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "确定",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "前置拦截区核辐射监测处置“执法协作”相关安排",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排",
+          "target": "前置拦截区核辐射监测处置“执法协作”相关安排",
+          "change_type": "其他",
+          "change_dimensions": [
+            "其他"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "确定安排",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": "推动尽快明确港方牵头单位",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "完成选址、必要改造并移交",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "海关大巴车扣车场",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "完成海关大巴车扣车场选址、必要改造并移交深圳海关",
+          "target": "海关大巴车扣车场",
+          "change_type": "新增",
+          "change_dimensions": [
+            "状态"
+          ],
+          "normalization_status": "unmapped"
+        },
+        "deliverable": {},
+        "intent": {
+          "text": "建设并移交",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "补充查验单位现场辅助执法人员需求",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "报送需求",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": "研究办理补充查验单位现场辅助执法人员问题",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "研究办理",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "补充查验单位现场辅助执法人员问题",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "研究办理",
+          "concept_id": "intent:L1-06"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:578-759",
+            "quote": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市皇岗口岸重建指挥部办公室",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:578-759",
+                "quote": "（一） 请市皇岗口岸重建指挥部办公室牵头，全面梳理皇岗口岸实施“一地两检”所需履行的国家层面法律授权、政策审批及协议签署等全流程事项，明确涉及的中央部委（如全国人大常委会、司法部、国家发展改革委、海关总署、国家移民管理局等）、广东省相关部门及香港特区政府对应机构，结合实际工作进展，倒排时间计划，细化各环节节点目标，明确我市各责任单位职责，形成任务清单。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:760-854",
+            "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:760-854",
+                "quote": "（二） 请市口岸办对接香港特区政府保安局，就皇岗口岸“一地两检”涉及的各专项协议签署主体、程序等进行协商，达成一致意见后，按程序上报市政府，加快推动“一地两检”各专项协议签署工作。",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:855-924",
+            "quote": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市司法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:855-924",
+                "quote": "（三） 请市司法局对接司法部，就“一地两检”方案的合法性审查程序、办理时限等进行沟通确认，积极争取上级支持，推动审查工作加快完成。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:925-1004",
+            "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委港澳办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:925-1004",
+                "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "市司法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:925-1004",
+                "quote": "（四） 请市委港澳办、市司法局加强与香港特区政府相关部门的沟通协调，推动在全国人大常委会授权法律管辖后，香港方面以最快时间完成香港口岸区本地立法工作。",
+                "source_ref": "seg-011"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "市建筑工务署",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1027-1160",
+            "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市皇岗口岸重建指挥部办公室",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1027-1160",
+                "quote": "会议强调，各相关单位要锚定既定目标任务，严格按照时间节点，高效协同推进皇岗口岸各项建设工作。关于落马洲大桥旧桥段加装围网事宜，请市交通运输局、市建筑工务署加强对接协调，优化施工组织，加快工程进度，确保项目按期保质完成；请市皇岗口岸重建指挥部办公室加强全过程跟踪督办。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市委港澳办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actors": [
+          {
+            "text": "深圳海关",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市河套发展署",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "福田区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actors": [
+          {
+            "text": "深圳海关",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "深圳边检总站",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:1179-1496",
+            "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+            "source_ref": "seg-015"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市口岸办",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "市财政局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1179-1496",
+                "quote": "会议指出，口岸验收已进入关键阶段，各相关单位要进一步提高工作精细化水平，压实责任、主动作为，对具备条件的事项要尽快明确、加快推进。关于入境前置拦截区核辐射监测处置“执法协作”安排，请市委港澳办会同市口岸办，抓紧与香港特区政府相关部门沟通，推动尽快明确港方牵头单位；在此基础上，由深圳海关与港方牵头部门确定前置拦截区核辐射监测处置“执法协作”相关安排。关于海关大巴扣车场地选址及建设事宜，请市河套发展署牵头，福田区配合，于6月15日前完成海关大巴车扣车场选址、必要改造并移交深圳海关。关于补充查验单位现场辅助执法人员问题，请深圳海关、深圳边检总站将相关需求报送市口岸办；请市口岸办牵头，会同市财政局结合现有辅助执法人员保障机制研究办理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保皇岗口岸如期顺利开通"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "加快推动“一地两检”各专项协议签署工作"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动审查工作加快完成"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动香港方面以最快时间完成香港口岸区本地立法工作"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保项目按期保质完成"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保项目按期保质完成"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动尽快明确港方牵头单位"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动尽快明确港方牵头单位"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-10"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:c8e69af1ae4f4181:3"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-11"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "研究办理补充查验单位现场辅助执法人员问题"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:c8e69af1ae4f4181:5"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 12,
+        "actor_scope_count": 11,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 11,
+        "work_item_count": 11,
+        "responsibility_matter_count": 11,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "会议纪要"
+        ],
+        "body_hits": [
+          "会议要求",
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "分工",
+          "牵头",
+          "会同",
+          "配合",
+          "报送",
+          "时限"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（四）",
+          "一、",
+          "二、",
+          "三、"
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

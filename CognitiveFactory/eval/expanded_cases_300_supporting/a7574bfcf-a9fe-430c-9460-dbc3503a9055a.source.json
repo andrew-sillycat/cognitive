@@ -1,0 +1,483 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7574bfcf-a9fe-430c-9460-dbc3503a9055a",
+  "source_fingerprint": "0a58a396744a7d9807fd5e4bba6d9e386bd2f8147c6c171a24bef9dccd7dff31",
+  "package_fingerprint": "fc7a94ac4aa29842a56d567221b48177c05aa84b89d33f9dcddbcc23867d65d1",
+  "document": {
+    "title": "深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告",
+    "sender": "深圳市财政局",
+    "weak_scene": "report",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 7,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/关于建立地方财政补贴负面清单管理机制的通知.pdf.md",
+      "name": "关于建立地方财政补贴负面清单管理机制的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/地方财政补贴负面清单（2026年版）.pdf.md",
+      "name": "地方财政补贴负面清单（2026年版）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "254a238e3ae93138125d9e4c457d5d1939f38726457922d717bc3338719e1c0e",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.docx.md",
+      "name": "深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.docx.md",
+      "format": "docx",
+      "size_bytes": 6382,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/附件1.国务院办公厅关于建立地方财政补贴负面清单管理机制的通知（国办发〔2026〕12号）.pdf.md",
+      "name": "附件1.国务院办公厅关于建立地方财政补贴负面清单管理机制的通知（国办发〔2026〕12号）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/附件2.财政部国家发展改革委工业和信息化部商务部海关总署税务总局市场监管总局关于印发《地方财政补贴负面清单（2026年版）》的通知（财综〔20.pdf.md",
+      "name": "附件2.财政部国家发展改革委工业和信息化部商务部海关总署税务总局市场监管总局关于印发《地方财政补贴负面清单（2026年版）》的通知（财综〔20.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "8ce215e6c506a12995c5b57a2da92b49644d56d3622d50a21f02696e5b1dcca0",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/附件3.财政部党组书记、部长蓝佛安在建立地方财政补贴负面清单管理机制全国动员部署视频会议上的讲话（财政部根据录音整理）.pdf.md",
+      "name": "附件3.财政部党组书记、部长蓝佛安在建立地方财政补贴负面清单管理机制全国动员部署视频会议上的讲话（财政部根据录音整理）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 13447,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "dc16f65bf8bd6b59eb781e18b5d28cf25f16f62e12401a74a131c4e7ba16e3a3",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.ofd.md",
+      "name": "深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.ofd.md",
+      "format": "ofd",
+      "size_bytes": 19680,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "2e46eb7a18c02e40063a8aa78c3cafd539d4d3ff13fcabf75e8b367101b304fb",
+      "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/版式文件.pdf.md",
+      "name": "版式文件.pdf.md",
+      "format": "pdf",
+      "size_bytes": 5122,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.docx.md\n\n深财产〔2026〕9号                        签发人：赵忠良\n\n深圳市财政局关于建立地方财政补贴负面清单\n\n管理机制全国动员部署视频会议情况的报告\n\n市政府：\n\n为纵深推进全国统一大市场建设，着力整治地方招商引资乱象，建立健全规范的财政补贴政策体系，4月23日下午，财政部会同国家发展改革委、工业和信息化部、商务部、海关总署、税务总局、市场监管总局等7部门，召开了建立地方财政补贴负面清单管理机制全国动员部署视频会议。财政部党组书记、部长蓝佛安出席会议并讲话。\n\n市委常委、常务副市长陶永欣同志在我市主会场参会。市财政、发展改革、工信、商务、市场监管、海关、税务等部门按要求参会，现就有关情况报告如下。\n\n一、会议主要精神\n\n会议围绕贯彻落实《国务院办公厅关于建立地方财政补贴负面清单管理机制的通知》（国办发〔2026〕12号，以下简称《通知》）、《财政部 国家发展改革委 工业和信息化部 商务部 海关总署 税务总局 市场监管总局关于印发〈地方财政补贴负面清单（2026年版）〉的通知》（财综〔2026〕16号，以下简称《负面清单》）作出具体部署。安排国家发展改革委、工业和信息化部、商务部、海关总署、税务总局、市场监管总局等6部门表态发言。会上，蓝佛安部长做了工作部署。\n\n蓝佛安部长从战略高度出发，系统阐述了建立地方财政补贴负面清单管理机制的重要意义，全面解读了核心要义与重点任务，并对下一步组织保障提出明确要求。\n\n（一）深刻认识建立负面清单管理机制的重大意义\n\n一是纵深推进全国统一大市场建设、提升资源配置效率的关键举措。二是规范地方政府经济行为、加快转变发展方式的必然要求。三是主动对接国际高标准经贸规则、推动高水平对外开放的重要抓手。\n\n（二）准确把握机制建设的核心要义与重点任务\n\n坚持“积极稳慎”工作原则，统筹力度与节奏，确保改革平稳有序推进。\n\n一是坚决杜绝违规增量，筑牢源头防线。自《通知》印发之日起，所有列入《负面清单》的财政补贴，地方各级政府一律不得再行批准设立，从源头上遏制新增违规行为。对《负面清单》之外确需设立的补贴，必须依法依规履行合法性审查、公平竞争审查、财政承受能力评估、绩效评价等程序。\n\n二是分类规范违规存量，确保平稳有序。对法律法规明确禁止的违规补贴，自《通知》印发之日起，依法依规稳妥处置并停止执行。对合同或文件约定的其他违规补贴，可结合实际情况设置合理过渡期，到期后停止执行。在过渡期内，地方政府应兑未兑的补贴，到期后仍须继续兑付，防止引发社会矛盾。\n\n三是建立健全长效机制，夯实规范基础。财政部已部署依托预算管理一体化系统，建立全国统一的财政补贴数据统计机制。各级财政部门须按时上报2025、2026年度补贴数据，自2027年预算编制起实现补贴项目全流程、嵌入式管理，做到实时生成、可溯可查。各级财政部门要在预算系统中增设监测模块，常态化开展预警分析。各业务主管部门要加强本领域数据核查，推动信息共享，及时发现并处置违规线索。\n\n（三）加强组织领导，凝聚攻坚合力\n\n一是各地要建立由地方政府负责同志牵头、财政部门统筹协调、相关部门分工负责的工作机制，确保政策落地无死角。\n\n二是要构建多层次、全链条监督体系，财政部门将政策落实情况纳入财会监督重点，各业务主管部门加强常态化监管，审计部门加大监督检查力度。\n\n二、我市贯彻落实措施\n\n会后，永欣常务提出相关工作部署，一是要求各业务主管部门尽快吃透《通知》和《负面清单》文件内容，深刻领会本次会议精神；二是要求市财政局牵头，组织召开全市规范财政补贴专题会议；三是要求各业务主管部门、各区按要求规范存量政策，坚决杜绝违规补贴增量。\n\n（一）召开全市规范财政补贴专题会议\n\n由分管市领导出席、市财政局牵头组织，市发展改革、工信、商务、市场监管、海关、税务等部门配合，召开全市规范财政补贴专题会议。全面传达建立地方财政补贴负面清单管理机制全国动员部署视频会议精神，统筹部署我市贯彻落实举措。\n\n（二）分类规范违规补贴存量政策\n\n市财政局做好统筹协调，各业务主管部门、各区严格按照“谁制定、谁清理、谁主管、谁规范”的原则要求，对照《负面清单》所列5大类15项违规情形，对现行有效的财政补贴政策开展全面梳理自查和规范工作，分类规范违规补贴存量。\n\n（三）坚决杜绝违规补贴增量\n\n市财政局会同市司法局、市发展改革委、市商务局、市市场监管局等部门，对于新增财政补贴政策，按照职责分工，加强对补贴项目的合法性审查、宏观政策取向一致性评估、贸易政策合规评估、公平竞争审查、财政承受能力评估及绩效评价。各业务主管部门、各区要落实主体责任，对新增财政补贴政策严格履行上述审查。凡列入负面清单的财政补贴，一律不得再行批准设立。\n\n以上情况，我局已另文同步报市委。\n\n专此报告。\n\n附件：1.国务院办公厅关于建立地方财政补贴负面清单管理\n\n机制的通知（国办发〔2026〕12号）\n\n2.财政部 国家发展改革委 工业和信息化部 商务部\n\n海关总署 税务总局 市场监管总局关于印发《地\n\n方财政补贴负面清单（2026年版）》的通知（财综\n\n〔2026〕16号）\n\n3.财政部党组书记、部长蓝佛安在建立地方财政补 贴负面清单管理机制全国动员部署视频会议上的讲话\n\n深圳市财政局\n\n2026年4月29日\n\n（联系人：罗军涛，电话：83938686、13603054836）\n\n信息公开选项：不予公开\n\n| 深圳市财政局办公室 2026年4月29日印发 |\n| --- |",
+    "primary_text_sha256": "6579ecf4de997f9822f82911f934d15d05027a2c4dc1b110c6b0b5687f50696e",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 6,
+      "input_file_count": 1,
+      "omitted_attachment_count": 5
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "dc16f65bf8bd6b59eb781e18b5d28cf25f16f62e12401a74a131c4e7ba16e3a3",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:131-160",
+            "source_quote": "部会同国家发展改革委、工业和信息化部、商务部、海关总署、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1240-1262",
+            "source_quote": "各业务主管部门要加强本领域数据核查，推动信",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1296-1323",
+            "source_quote": "一是各地要建立由地方政府负责同志牵头、财政部门统筹协",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1323-1349",
+            "source_quote": "调、相关部门分工负责的工作机制，确保政策落地无死角。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1504-1529",
+            "source_quote": "二是要求市财政局牵头，组织召开全市规范财政补贴专",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1588-1616",
+            "source_quote": "由分管市领导出席、市财政局牵头组织，市发展改革、工信、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1616-1645",
+            "source_quote": "商务、市场监管、海关、税务等部门配合，召开全市规范财政补",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1839-1866",
+            "source_quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4299-4326",
+            "source_quote": "企业对我国市场规则的稳定预期，树立我负责任大国形象，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5612-5635",
+            "source_quote": "各级财政部门要切实发挥牵头作用，按时汇总上报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5812-5839",
+            "source_quote": "疑数据，全面核查违规线索，加强数据信息共享，及时通报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5940-5967",
+            "source_quote": "一步，财政部将会同国家发改委、工信部、商务部、海关总",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6425-6452",
+            "source_quote": "各级政府要按照《通知》要求，建立由地方政府有关负责同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6452-6480",
+            "source_quote": "志牵头、财政部门统筹协调、相关部门分工负责的工作机制，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "2e46eb7a18c02e40063a8aa78c3cafd539d4d3ff13fcabf75e8b367101b304fb",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:276-312",
+            "source_quote": "市财政局来文：4 月 23 日下午，财政部会同国家发改委、工信部、商",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:379-403",
+            "source_quote": "永欣同志及相关单位负责同志在我市视频分会场参会。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:618-651",
+            "source_quote": "各地要建立由地佚政府负责同志牵头、财政部门统筹协调、相关部门分工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:651-673",
+            "source_quote": "负责的工作机制，构建多层次、全链条监督体系。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:918-950",
+            "source_quote": "拟办意见：一、请市财政局牵头，会同市发改委、市工信局、市商务",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8ce215e6c506a12995c5b57a2da92b49644d56d3622d50a21f02696e5b1dcca0",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/附件3.财政部党组书记、部长蓝佛安在建立地方财政补贴负面清单管理机制全国动员部署视频会议上的讲话（财政部根据录音整理）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2057-2084",
+            "source_quote": "企业对我国市场规则的稳定预期，树立我负责任大国形象，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3431-3459",
+            "source_quote": "各级财政部门要切实发挥牵头作用，按时汇总上报 2025",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3648-3675",
+            "source_quote": "疑数据，全面核查违规线索，加强数据信息共享，及时通报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3783-3810",
+            "source_quote": "一步，财政部将会同国家发改委、工信部、商务部、海关总",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4292-4319",
+            "source_quote": "各级政府要按照《通知》要求，建立由地方政府有关负责同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4320-4348",
+            "source_quote": "志牵头、财政部门统筹协调、相关部门分工负责的工作机制，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 25,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "dc16f65bf8bd6b59eb781e18b5d28cf25f16f62e12401a74a131c4e7ba16e3a3",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:131-160",
+            "source_quote": "部会同国家发展改革委、工业和信息化部、商务部、海关总署、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1240-1262",
+            "source_quote": "各业务主管部门要加强本领域数据核查，推动信",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1296-1323",
+            "source_quote": "一是各地要建立由地方政府负责同志牵头、财政部门统筹协",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1323-1349",
+            "source_quote": "调、相关部门分工负责的工作机制，确保政策落地无死角。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1504-1529",
+            "source_quote": "二是要求市财政局牵头，组织召开全市规范财政补贴专",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1588-1616",
+            "source_quote": "由分管市领导出席、市财政局牵头组织，市发展改革、工信、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1616-1645",
+            "source_quote": "商务、市场监管、海关、税务等部门配合，召开全市规范财政补",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1839-1866",
+            "source_quote": "市财政局会同市司法局、市发展改革委、市商务局、市市场",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4299-4326",
+            "source_quote": "企业对我国市场规则的稳定预期，树立我负责任大国形象，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5612-5635",
+            "source_quote": "各级财政部门要切实发挥牵头作用，按时汇总上报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5812-5839",
+            "source_quote": "疑数据，全面核查违规线索，加强数据信息共享，及时通报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5940-5967",
+            "source_quote": "一步，财政部将会同国家发改委、工信部、商务部、海关总",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6425-6452",
+            "source_quote": "各级政府要按照《通知》要求，建立由地方政府有关负责同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6452-6480",
+            "source_quote": "志牵头、财政部门统筹协调、相关部门分工负责的工作机制，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "2e46eb7a18c02e40063a8aa78c3cafd539d4d3ff13fcabf75e8b367101b304fb",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/版式文件.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:276-312",
+            "source_quote": "市财政局来文：4 月 23 日下午，财政部会同国家发改委、工信部、商",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:379-403",
+            "source_quote": "永欣同志及相关单位负责同志在我市视频分会场参会。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:618-651",
+            "source_quote": "各地要建立由地佚政府负责同志牵头、财政部门统筹协调、相关部门分工",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:651-673",
+            "source_quote": "负责的工作机制，构建多层次、全链条监督体系。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:918-950",
+            "source_quote": "拟办意见：一、请市财政局牵头，会同市发改委、市工信局、市商务",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "8ce215e6c506a12995c5b57a2da92b49644d56d3622d50a21f02696e5b1dcca0",
+        "path": "验证数据集-300-md/a7574bfcf-a9fe-430c-9460-dbc3503a9055a_深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告/附件3.财政部党组书记、部长蓝佛安在建立地方财政补贴负面清单管理机制全国动员部署视频会议上的讲话（财政部根据录音整理）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2057-2084",
+            "source_quote": "企业对我国市场规则的稳定预期，树立我负责任大国形象，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3431-3459",
+            "source_quote": "各级财政部门要切实发挥牵头作用，按时汇总上报 2025",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3648-3675",
+            "source_quote": "疑数据，全面核查违规线索，加强数据信息共享，及时通报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3783-3810",
+            "source_quote": "一步，财政部将会同国家发改委、工信部、商务部、海关总",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4292-4319",
+            "source_quote": "各级政府要按照《通知》要求，建立由地方政府有关负责同",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4320-4348",
+            "source_quote": "志牵头、财政部门统筹协调、相关部门分工负责的工作机制，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "关于建立地方财政补贴负面清单管理机制的通知.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "地方财政补贴负面清单（2026年版）.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市委办转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市府办转办处理表.pdf.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市财政局关于建立地方财政补贴负面清单管理机制全国动员部署视频会议情况的报告.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件1.国务院办公厅关于建立地方财政补贴负面清单管理机制的通知（国办发〔2026〕12号）.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2.财政部国家发展改革委工业和信息化部商务部海关总署税务总局市场监管总局关于印发《地方财政补贴负面清单（2026年版）》的通知（财综〔20.pdf.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

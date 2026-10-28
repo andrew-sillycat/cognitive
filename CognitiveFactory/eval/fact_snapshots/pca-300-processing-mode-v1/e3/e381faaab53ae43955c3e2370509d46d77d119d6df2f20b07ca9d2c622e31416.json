@@ -1,0 +1,527 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "145a3f95c45024315c2f458441b2e55475aff4e2f37afb923c77be64d3094699",
+    "extraction_context_fingerprint": "f1a876e5f30ab08d19c3d21e95de5ce77f6db3e381fdaaafa5ecaf7ddc591297",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "e381faaab53ae43955c3e2370509d46d77d119d6df2f20b07ca9d2c622e31416"
+  },
+  "packet_digest": "3ee9b94036845b51e6ffcec70dd661ca6b1b056e38e5e8a9ef70946bfbaf048d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a48376d64-6419-48b7-82b0-eacff42b24bba",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "市民政局、市水务局、市商务局、市国资委、福田区政府、罗湖区政府、盐田区政府、南山区政府、宝安区政府、龙岗区政府、龙华区政府、坪山区政府、光明区政府、大鹏新区政府、深汕特别合作区政府、前海管理局、河套发展署：\n为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。\n请各相关单位于5月29日前通过粤政易反馈至陈志鹏。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "协助开展调研",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "评估",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "提出意见与建议",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "扩大跨境支付通业务场景调研",
+            "type": "调研",
+            "concept_id": null
+          },
+          {
+            "text": "上述场景在本辖区内的实际需求",
+            "type": "需求",
+            "concept_id": null
+          },
+          {
+            "text": "潜在合作模式",
+            "type": "意见",
+            "concept_id": null
+          },
+          {
+            "text": "意见与建议",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议",
+        "deliverables": [
+          {
+            "text": "意见与建议",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "调研",
+          "反馈"
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:618-694",
+                "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "本辖区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易反馈至陈志鹏"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:101-204",
+            "quote": "市民政局、市水务局、市商务局、市国资委、福田区政府、罗湖区政府、盐田区政府、南山区政府、宝安区政府、龙岗区政府、龙华区政府、坪山区政府、光明区政府、大鹏新区政府、深汕特别合作区政府、前海管理局、河套发展署：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:618-694",
+            "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:696-721",
+            "quote": "请各相关单位于5月29日前通过粤政易反馈至陈志鹏。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:206-477",
+        "quote": "为深入贯彻落实党中央、国务院关于深化内地与香港金融合作的战略部署，持续提升跨境支付服务便利化水平，在中国人民银行和香港金融管理局的共同推动下，跨境支付通于2025年6月正式上线，覆盖薪酬发放、学费缴纳等场景，依托免费、实时等特点逐渐成为深港两地跨境资金结算的重要途径。2025年8月以来，我行依托跨境支付通创新拓展离境退税场景，全国首次实现退税资金实时到账至香港银行账户、香港电子钱包，社会反响良好。截至2026年4月，深圳地区跨境支付通累计交易174.65万笔、金额68.78亿元，业务量占全国总量的近三成，显示出良好的应用基础和拓展潜力。",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:479-505",
+        "quote": "在中国人民银行总行的指导下，我行拟进一步推动跨境支付",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:507-535",
+        "quote": "通在政务场景（含补贴发放）、公共事业缴费等场景的应用，切",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:537-616",
+        "quote": "实提升跨境支付服务的覆盖面与便利性，更好满足香港居民补贴直接发放至香港账户、以及通过香港账户缴纳深圳地区公共事业费用等需求，进一步便利民生、推动湾区融合发展。",
+        "source_ref": "seg-009"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:618-694",
+            "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "协助开展调研",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "扩大跨境支付通业务场景调研",
+          "type": "调研",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议",
+          "concept_id": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "调研"
+        ],
+        "jurisdiction": [
+          "本辖区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:618-694",
+            "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "评估",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "上述场景在本辖区内的实际需求",
+          "type": "需求",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议",
+          "concept_id": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "调研"
+        ],
+        "jurisdiction": [
+          "本辖区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:618-694",
+            "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "提出意见与建议",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "潜在合作模式",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见与建议",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议",
+          "concept_id": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "反馈"
+        ],
+        "jurisdiction": [
+          "本辖区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:696-721",
+            "quote": "请各相关单位于5月29日前通过粤政易反馈至陈志鹏。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见与建议",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见与建议",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议",
+          "concept_id": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "反馈"
+        ],
+        "jurisdiction": [
+          "本辖区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易反馈至陈志鹏"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:101-204",
+            "quote": "市民政局、市水务局、市商务局、市国资委、福田区政府、罗湖区政府、盐田区政府、南山区政府、宝安区政府、龙岗区政府、龙华区政府、坪山区政府、光明区政府、大鹏新区政府、深汕特别合作区政府、前海管理局、河套发展署：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:618-694",
+            "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:696-721",
+            "quote": "请各相关单位于5月29日前通过粤政易反馈至陈志鹏。",
+            "source_ref": "seg-011"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各相关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:618-694",
+                "quote": "为此，诚请各相关单位协助开展相关调研工作，评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议。如存在其他可拓展的合作场景，也欢迎共同探讨。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见与建议|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "评估上述场景在本辖区内的实际需求，并就潜在合作模式提出意见与建议"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 4,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "提出意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

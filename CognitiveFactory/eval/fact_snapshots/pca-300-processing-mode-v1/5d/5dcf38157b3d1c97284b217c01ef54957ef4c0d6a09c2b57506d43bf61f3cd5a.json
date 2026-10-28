@@ -1,0 +1,946 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "50cfa4f24df06ebb719c9491417bb75b669260514d779e544cf86e076578a40e",
+    "extraction_context_fingerprint": "6e8a5189ffd1f3733053b22fce59c430589ad28e8b5f1d65ca54b647d9095b94",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "5dcf38157b3d1c97284b217c01ef54957ef4c0d6a09c2b57506d43bf61f3cd5a"
+  },
+  "packet_digest": "d6e9e6fef3ee0de5f9c9121933c7cefa3dee96fbc7af73afb0d93f21f01f0e5e",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a8e349f76-39a4-4db2-819e-180c32734a63a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "福田区、盐田区、坪山区政府，市前海管理局，河套发展署：\n根据市政府工作安排，为深入贯彻落实《国务院办公厅转发\n海关总署〈关于促进综合保税区扩能提质的若干措施〉的通知》\n（国办函〔2026〕40 号，附件 1），我委拟联合深圳海关等部门\n于近期召开专题宣讲会（会议安排另行通知）,结合我市实际，\n逐一分析讲解措施要点，帮助企业用足用好，推动见行见效。\n为准确掌握企业所需所盼，提高宣讲的针对性、实效性，现\n商请各有关单位动员并收集区内企业有关情况（附件 2），请于\n5 月 21 日（星期四）下班前通过粤政易反馈我局联系人。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "动员并收集",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "区内企业有关情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "企业情况收集",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为准确掌握企业所需所盼，提高宣讲的针对性、实效性",
+        "deliverables": [
+          {
+            "text": "企业情况表",
+            "artifact_type": "表格"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "福田区、盐田区、坪山区政府，市前海管理局，河套发展署",
+            "normalized_unit": "福田区、盐田区、坪山区政府，市前海管理局，河套发展署",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:79-106",
+                "quote": "福田区、盐田区、坪山区政府，市前海管理局，河套发展署：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "深圳市保税区管理委员会",
+            "normalized_unit": "深圳市保税区管理委员会",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:50-67",
+                "quote": "深圳市保税区管理委员会关于商请提供",
+                "source_ref": "seg-003"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区、盐田区、坪山区，前海管理局，河套发展署"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易反馈我局联系人"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5 月 21 日（星期四）下班前",
+            "subject": "反馈企业情况",
+            "handoff": "粤政易反馈我局联系人"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:79-106",
+            "quote": "福田区、盐田区、坪山区政府，市前海管理局，河套发展署：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:107-134",
+            "quote": "根据市政府工作安排，为深入贯彻落实《国务院办公厅转发",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:135-163",
+            "quote": "海关总署〈关于促进综合保税区扩能提质的若干措施〉的通知》",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:164-197",
+            "quote": "（国办函〔2026〕40 号，附件 1），我委拟联合深圳海关等部门",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:198-226",
+            "quote": "于近期召开专题宣讲会（会议安排另行通知）,结合我市实际，",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:227-254",
+            "quote": "逐一分析讲解措施要点，帮助企业用足用好，推动见行见效。",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:255-282",
+            "quote": "为准确掌握企业所需所盼，提高宣讲的针对性、实效性，现",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:283-312",
+            "quote": "商请各有关单位动员并收集区内企业有关情况（附件 2），请于",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:313-342",
+            "quote": "5 月 21 日（星期四）下班前通过粤政易反馈我局联系人。",
+            "source_ref": "seg-013"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-38",
+        "quote": "## 文件：深圳市保税区管理委员会关于商请提供相关企业情况的函.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:40-48",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:50-67",
+        "quote": "深圳市保税区管理委员会关于商请提供",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:68-77",
+        "quote": "相关企业情况的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:107-134",
+        "quote": "根据市政府工作安排，为深入贯彻落实《国务院办公厅转发",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:135-163",
+        "quote": "海关总署〈关于促进综合保税区扩能提质的若干措施〉的通知》",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:164-197",
+        "quote": "（国办函〔2026〕40 号，附件 1），我委拟联合深圳海关等部门",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:198-226",
+        "quote": "于近期召开专题宣讲会（会议安排另行通知）,结合我市实际，",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:227-254",
+        "quote": "逐一分析讲解措施要点，帮助企业用足用好，推动见行见效。",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:350-378",
+        "quote": "附件：1.国务院办公厅转发海关总署《关于促进综合保税区",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:379-407",
+        "quote": "扩能提质的若干措施》的通知（国办〔2026〕40 号）",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:418-430",
+        "quote": "深圳市保税区管理委员会",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:431-447",
+        "quote": "2026 年 5 月 20 日",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:450-474",
+        "quote": "（联系人：刘德彬，联系方式：88107135）",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:484-492",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:502-522",
+        "quote": "国务院办公厅转发海关总署《关于促进综合保",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:523-539",
+        "quote": "税区扩能提质的若干措施》的通知",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:540-553",
+        "quote": "国办〔2026〕40 号",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:556-584",
+        "quote": "各省、自治区、直辖市人民政府，国务院各部委、各直属机构：",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:585-612",
+        "quote": "海关总署《关于促进综合保税区扩能提质的若干措施》已经",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:613-634",
+        "quote": "国务院同意，现转发给你们，请认真贯彻落实。",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:637-644",
+        "quote": "国务院办公厅",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:645-661",
+        "quote": "2026 年 4 月 14 日",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:662-669",
+        "quote": "（本文有删减）",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:681-689",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:691-709",
+        "quote": "关于促进综合保税区扩能提质的若干措施",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:718-745",
+        "quote": "为充分发挥综合保税区连接国内国际两个市场、两种资源的",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:746-774",
+        "quote": "独特功能和政策集成优势，进一步提升综合保税区发展能级、促",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:775-790",
+        "quote": "进高质量发展，现提出如下措施。",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:791-806",
+        "quote": "一、提升新业态新模式发展能级",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:807-834",
+        "quote": "（一）促进保税维修发展。允许国内加工制造的出口产品及",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:835-863",
+        "quote": "其零配件自境外进入综合保税区维修后复运出境，不受综合保税",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:864-892",
+        "quote": "区维修产品目录及禁止进口的旧机电产品目录限制，支持企业完",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:893-921",
+        "quote": "善售后服务体系。允许在综合保税区内（以下简称区内）完成保",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:922-950",
+        "quote": "税维修的成品用于以直接离境出口为目的的区内生产加工。探索",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:951-978",
+        "quote": "实施综合保税区保税维修产品负面清单管理。在总结评估基础",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:979-1007",
+        "quote": "上，逐步推进允许综合保税区进境保税维修成品转内销，内销时",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1008-1020",
+        "quote": "按现行进口管理规定执行。",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:1021-1048",
+        "quote": "（二）支持保税检测发展。完善综合保税区保税检测管理制",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:1049-1077",
+        "quote": "度，鼓励区内企业开展高技术、高附加值的保税检测业务。进口",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:1078-1106",
+        "quote": "用于检测的消耗性材料可根据实际检测耗用核销。探索实施保税",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:1107-1135",
+        "quote": "检测正面清单管理，支持国内加工制造的出口产品及其零配件自",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1136-1164",
+        "quote": "境外进入综合保税区开展检测，不受禁止进口的旧机电产品目录",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1169-1196",
+        "quote": "（三）拓展再制造范围。积极拓展综合保税区“两头在外”",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1197-1225",
+        "quote": "保税再制造产品范围。支持区内企业对境外再制造产品开展“两",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1237-1245",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1247-1275",
+        "quote": "头在外”的国际物流分拨业务，相关产品自境外进入综合保税区",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1276-1297",
+        "quote": "时不适用我国禁止或限制旧品进口的相关措施。",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1298-1325",
+        "quote": "（四）促进跨境电商发展。允许跨境电商出口商品退回综合",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1326-1350",
+        "quote": "保税区，与区内货物同仓存储、分拣、合包后再出口。",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1351-1378",
+        "quote": "（五）扩大保税培训业务。支持区内企业利用进口飞行模拟",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1379-1399",
+        "quote": "器、大型医疗器械等免税设备开展培训业务。",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1400-1427",
+        "quote": "（六）强化生物医药科研联动发展。对符合条件的区外生物",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1428-1456",
+        "quote": "医药研发企业，试点赋予综合保税区海关注册编码；除法律法规",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1457-1485",
+        "quote": "另有规定外，允许区外赋码企业自境外进口用于研发的料件免于",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1486-1514",
+        "quote": "提交许可证件，实施保税监管，可根据实际研发耗用核销；进口",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1515-1543",
+        "quote": "料件仅限区外赋码企业研发使用，如果流通至其他企业需按规定",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1544-1572",
+        "quote": "补缴进口关税、进口环节增值税和消费税，国内环节增值税、消",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1573-1580",
+        "quote": "费税照章征收。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1581-1608",
+        "quote": "（七）创新生物医药监管。优化综合保税区生物医药领域监",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1609-1637",
+        "quote": "管机制，支持地方政府建立进境出境血液等人体组织、病原微生",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1638-1666",
+        "quote": "物、生物制品等关系公共卫生安全的货物、物品联合监管机制。",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1667-1695",
+        "quote": "对经联合监管机制风险评估符合条件的货物、物品，优化卫生检",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1696-1702",
+        "quote": "疫审批流程。",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1703-1719",
+        "quote": "二、保障产业链供应链韧性和安全",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1720-1747",
+        "quote": "（八）服务国家战略需求。支持地方依托综合保税区建设大",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1748-1776",
+        "quote": "宗商品集疏和储运基地，开展能源、矿产品等大宗商品存储分拨",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1777-1805",
+        "quote": "业务。允许区内企业以保税物流方式开展金属矿产品的物理混配",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1820-1828",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1830-1856",
+        "quote": "（九）实施重大技术装备产业链异地监管。对区内企业进出",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1857-1885",
+        "quote": "口用于融资租赁的重大技术装备及其零配件，实际入区确有困难",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1886-1914",
+        "quote": "的，允许实行海关异地委托监管，降低企业物流成本。对区内飞",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1915-1943",
+        "quote": "机及航空发动机生产企业，按企业实际业务布局，允许开展异地",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:1944-1953",
+        "quote": "完工、试飞、交付。",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1954-1981",
+        "quote": "（十）优化重点商品管理。加工贸易企业生产过程中使用的",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:1982-2010",
+        "quote": "境外保税进口商品，涉及实施关税配额管理，贸易救济措施，中",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2011-2039",
+        "quote": "止关税减让义务、加征关税措施，为征收报复性关税而实施加征",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2040-2068",
+        "quote": "关税措施的，产生的边角料和符合条件的残次品、副产品可以内",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2072-2100",
+        "quote": "（十一）实施差异化合格评定。支持区内企业开展人工智能、",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2101-2129",
+        "quote": "集成电路、工业母机、医疗装备、仪器仪表、先进材料、基础软",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2130-2158",
+        "quote": "件和工业软件等关键核心技术攻关，对企业进口的有关设备、试",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2159-2184",
+        "quote": "剂、耗材，根据国家法定检验要求实施差异化合格评定。",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2185-2198",
+        "quote": "三、促进内外贸一体化发展",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2199-2226",
+        "quote": "（十二）支持综合保税区和口岸联动发展。在具备条件的综",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2227-2255",
+        "quote": "合保税区设立航空前置货站，建设中欧班列集结中心、国际公路",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2256-2284",
+        "quote": "运输集结中心的联动作业设施和配套服务设施，进一步提升国际",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2285-2293",
+        "quote": "运输便利化水平。",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2294-2321",
+        "quote": "（十三）支持出口产品转内销。对涉及强制性产品认证的综",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2322-2350",
+        "quote": "合保税区出口转内销产品，减免认证费用、简化认证程序，允许",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2351-2379",
+        "quote": "采信国际组织合格评定体系评价结果，减少重复检测认证。加强",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2380-2399",
+        "quote": "综合服务，支持区内企业内外贸融合发展。",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2411-2419",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2421-2447",
+        "quote": "（十四）支持特定货物便捷出区。区内企业生产的属于受控",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:2448-2476",
+        "quote": "消耗臭氧层物质的产品，内销时免予申领进口许可证件；生产的",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2477-2505",
+        "quote": "已取得境内上市药品批准证明文件的药品，内销时免予申领进口",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:2506-2534",
+        "quote": "药品通关单；生产的已取得兽药产品批准文号的兽药，内销时免",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:2535-2546",
+        "quote": "予申领进口兽药通关单。",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:2547-2574",
+        "quote": "（十五）优化委托加工监管。区内加工制造企业承接区外企",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:2575-2603",
+        "quote": "业委托开展加工业务，不使用保税料件且制成品返回区外的，相",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2604-2624",
+        "quote": "关料件和制成品进出区时免予申领许可证件。",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:2625-2652",
+        "quote": "（十六）简化设备出区手续。区内企业进口免税设备及其零",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:2653-2681",
+        "quote": "配件属于进口许可证件管理的，出区时可凭与其入境时状态一致",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2682-2710",
+        "quote": "的进口许可证件向海关办理验放手续；出区前已提交进口许可证",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:2711-2736",
+        "quote": "件的设备及其零配件，监管年限届满后出区时无需报关。",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:2737-2764",
+        "quote": "（十七）扩大信息互通互认。支持在综合保税区引入商品条",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:2765-2794",
+        "quote": "码标识，探索实施跨境贸易产品及交易主体数字身份、电子信息、",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:2795-2815",
+        "quote": "电子单证在线验证，推动电子签名跨境互认。",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:2816-2843",
+        "quote": "（十八）优化跨境资金结算。深化跨境贸易投资高水平开放",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:2844-2872",
+        "quote": "试点，支持符合条件的区内企业享受贸易外汇收支便利化政策。",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:2873-2900",
+        "quote": "鼓励区内企业在跨境贸易投资中使用人民币，便利跨境资金结",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:2904-2920",
+        "quote": "四、提高智慧监管和协同共治效能",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:2921-2948",
+        "quote": "（十九）建设智慧监管体系。加强人工智能、物联网、数字",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:2949-2977",
+        "quote": "孪生、区块链等技术在海关监管中的应用，探索实施嵌入式联网",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:2978-3006",
+        "quote": "监管模式，实施智能化、差异化、精准化监管，加强与地方政府",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3017-3025",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:3027-3055",
+        "quote": "智慧监管联动，构建与区内企业生产经营相适配的海关智慧监管",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:3060-3087",
+        "quote": "（二十）完善全生命周期管理。坚持严格设立、科学评价、",
+        "source_ref": "seg-121"
+      },
+      {
+        "locator": "正文:3088-3117",
+        "quote": "有进有出，优化完善综合保税区预先评审、申请设立、规划调整、",
+        "source_ref": "seg-122"
+      },
+      {
+        "locator": "正文:3118-3143",
+        "quote": "建设验收、绩效评估、区域退出等全生命周期管理制度。",
+        "source_ref": "seg-123"
+      },
+      {
+        "locator": "正文:3144-3171",
+        "quote": "（二十一）加大守信联合激励力度。在风险可控的前提下，",
+        "source_ref": "seg-124"
+      },
+      {
+        "locator": "正文:3172-3199",
+        "quote": "允许区内海关高级认证企业向海关申请开展外发加工、出区检",
+        "source_ref": "seg-125"
+      },
+      {
+        "locator": "正文:3200-3228",
+        "quote": "测、出区维修、分送集报等业务时，免除相关担保。对区内海关",
+        "source_ref": "seg-126"
+      },
+      {
+        "locator": "正文:3229-3256",
+        "quote": "高级认证企业、纳税信用高等级企业和诚信合规的贸易收支企",
+        "source_ref": "seg-127"
+      },
+      {
+        "locator": "正文:3257-3272",
+        "quote": "业，给予更大力度金融信贷支持。",
+        "source_ref": "seg-128"
+      },
+      {
+        "locator": "正文:3273-3300",
+        "quote": "（二十二）提升配套管理服务水平。支持综合保税区管理机",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:3301-3329",
+        "quote": "构按需设立生产性配套服务设施，便利区外的非报关基建物资、",
+        "source_ref": "seg-130"
+      },
+      {
+        "locator": "正文:3330-3358",
+        "quote": "办公用品、生活消费品、劳保用品等进出综合保税区。推动综合",
+        "source_ref": "seg-131"
+      },
+      {
+        "locator": "正文:3359-3386",
+        "quote": "保税区改善营商环境、产城融合发展和区内外公共交通设施联",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:3390-3417",
+        "quote": "（二十三）建设综合服务管理平台。鼓励各地区结合数字政",
+        "source_ref": "seg-133"
+      },
+      {
+        "locator": "正文:3418-3446",
+        "quote": "府建设，构建综合保税区综合服务管理平台，为区内企业提供政",
+        "source_ref": "seg-134"
+      },
+      {
+        "locator": "正文:3447-3476",
+        "quote": "策咨询、市场开拓、标准认证、人才培训等服务，推动跨境物流、",
+        "source_ref": "seg-135"
+      },
+      {
+        "locator": "正文:3477-3505",
+        "quote": "加工仓储、终端消费等各类数据汇聚融合，实现数据共享共治。",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:3506-3533",
+        "quote": "（二十四）强化风险联防联控。守牢安全底线，完善综合保",
+        "source_ref": "seg-137"
+      },
+      {
+        "locator": "正文:3534-3562",
+        "quote": "税区监管风险防控制度，加强信息共享和风险评估预警，联合打",
+        "source_ref": "seg-138"
+      },
+      {
+        "locator": "正文:3563-3591",
+        "quote": "击治理虚假贸易、骗取出口退税、走私等违法违规行为，促进综",
+        "source_ref": "seg-139"
+      },
+      {
+        "locator": "正文:3592-3606",
+        "quote": "合保税区规范运作、健康发展。",
+        "source_ref": "seg-140"
+      },
+      {
+        "locator": "正文:3618-3626",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:3628-3654",
+        "quote": "各省（自治区、直辖市）人民政府要切实履行综合保税区建",
+        "source_ref": "seg-142"
+      },
+      {
+        "locator": "正文:3655-3683",
+        "quote": "设发展和安全生产主体责任，立足区位条件、资源禀赋、产业基",
+        "source_ref": "seg-143"
+      },
+      {
+        "locator": "正文:3684-3712",
+        "quote": "础等比较优势，推动差异化发展，做好规划和入区项目筛选，加",
+        "source_ref": "seg-144"
+      },
+      {
+        "locator": "正文:3713-3741",
+        "quote": "大资源保障和要素投入。海关总署要发挥牵头作用，加强统筹协",
+        "source_ref": "seg-145"
+      },
+      {
+        "locator": "正文:3742-3771",
+        "quote": "调，国务院各有关部门要强化协作配合，及时完善有关制度措施，",
+        "source_ref": "seg-146"
+      },
+      {
+        "locator": "正文:3772-3800",
+        "quote": "充分发挥综合保税区开放引领作用，切实推动综合保税区转型升",
+        "source_ref": "seg-147"
+      },
+      {
+        "locator": "正文:3801-3808",
+        "quote": "级高质量发展。",
+        "source_ref": "seg-148"
+      },
+      {
+        "locator": "正文:3820-3828",
+        "quote": "## 第 9 页",
+        "source_ref": "seg-149"
+      },
+      {
+        "locator": "正文:3841-3854",
+        "quote": "XX 综保区（保税区）：",
+        "source_ref": "seg-150"
+      },
+      {
+        "locator": "正文:3855-3876",
+        "quote": "企业对于《关于促进综 企业对于《关于促进",
+        "source_ref": "seg-151"
+      },
+      {
+        "locator": "正文:3877-3907",
+        "quote": "序 企业 合保税区扩能提质的 综合保税区扩能提质 企业联系人",
+        "source_ref": "seg-152"
+      },
+      {
+        "locator": "正文:3914-3942",
+        "quote": "号 名称 若干措施》重点 的若干措施》具体 （联系方式）",
+        "source_ref": "seg-153"
+      },
+      {
+        "locator": "正文:3943-3956",
+        "quote": "关注章节 诉求及推进安排",
+        "source_ref": "seg-154"
+      },
+      {
+        "locator": "正文:3960-3978",
+        "quote": "例 XXXX XXXX 第 XX 条",
+        "source_ref": "seg-155"
+      }
+    ],
+    "document_deadlines": [
+      "5 月 21 日（星期四）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [
+          "清单"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

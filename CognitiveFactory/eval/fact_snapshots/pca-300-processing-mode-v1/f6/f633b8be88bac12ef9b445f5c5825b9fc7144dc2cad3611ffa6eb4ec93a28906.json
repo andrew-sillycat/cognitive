@@ -1,0 +1,407 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "d697d71907c7b85d179134b21303a9e679acb0af51a0a35201388c6a24757be1",
+    "extraction_context_fingerprint": "37b450ee6c12f3ac7aed1b618a3fd6d898e928e7bf3de9332dffa3d4613ffa96",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "f633b8be88bac12ef9b445f5c5825b9fc7144dc2cad3611ffa6eb4ec93a28906"
+  },
+  "packet_digest": "fc37cfe4fd0805f42ddde4295290f70d6952cf2ccdd85cbdc7a4c100a6d425f3",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a57af3610-cd6c-485f-99ef-ea2b7ecb5e63a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各地级以上市人民政府：\n意见稿）》，现发送你们征求意见。请认真研究，并将相关意见\n于 5 月 15 日前以书面形式反馈我厅。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "认真研究",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《关于进一步做好重大项目自然资源要素保障的通知（征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "相关意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "书面形式反馈意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:177-188",
+                "quote": "各地级以上市人民政府：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:177-188",
+            "quote": "各地级以上市人民政府：",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:309-337",
+            "quote": "意见稿）》，现发送你们征求意见。请认真研究，并将相关意见",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:338-359",
+            "quote": "于 5 月 15 日前以书面形式反馈我厅。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-73",
+        "quote": "## 文件：广东省自然资源厅关于征求《关于进一步做好重大项目自然资源要素保障的通知（征求意见稿）》意见的函2026-5-814_40.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:189-217",
+        "quote": "为切实做好“十五五”时期重大项目自然资源要素保障工作，",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:218-246",
+        "quote": "根据《自然资源部 国家林业和草原局关于进一步做好自然资源",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:247-279",
+        "quote": "要素保障的通知》（自然资发〔2026〕38 号）要求，我厅研究起",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:280-308",
+        "quote": "草了《关于进一步做好重大项目自然资源要素保障的通知（征求",
+        "source_ref": "seg-012"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:309-337",
+            "quote": "意见稿）》，现发送你们征求意见。请认真研究，并将相关意见",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:338-359",
+            "quote": "于 5 月 15 日前以书面形式反馈我厅。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "认真研究",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《关于进一步做好重大项目自然资源要素保障的通知（征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:309-337",
+            "quote": "意见稿）》，现发送你们征求意见。请认真研究，并将相关意见",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:338-359",
+            "quote": "于 5 月 15 日前以书面形式反馈我厅。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "相关意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "书面形式反馈意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地级以上市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:177-188",
+            "quote": "各地级以上市人民政府：",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:309-337",
+            "quote": "意见稿）》，现发送你们征求意见。请认真研究，并将相关意见",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:338-359",
+            "quote": "于 5 月 15 日前以书面形式反馈我厅。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地级以上市人民政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:177-188",
+                "quote": "各地级以上市人民政府：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "书面形式反馈意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

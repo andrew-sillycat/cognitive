@@ -3,6 +3,7 @@ package logic
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -34,6 +35,34 @@ func EvalExpression(expr string, facts map[string]any) (any, error) {
 		return nil, fmt.Errorf("expression: 多余的记号 %q", p.tokens[p.pos].text)
 	}
 	return v, nil
+}
+
+// AnalyzeExpression validates the same grammar as execution without evaluating
+// values (for example a denominator may be zero only for some inputs).
+func AnalyzeExpression(expr string) ([]string, error) {
+	if len(expr) > 8192 {
+		return nil, fmt.Errorf("expression: expression too long")
+	}
+	tokens, err := lexExpr(expr)
+	if err != nil {
+		return nil, err
+	}
+	if len(tokens) > 1024 {
+		return nil, fmt.Errorf("expression: too many tokens")
+	}
+	p := &exprParser{tokens: tokens, analyze: true, references: map[string]bool{}}
+	if _, err := p.parseExpression(); err != nil {
+		return nil, err
+	}
+	if p.pos != len(tokens) {
+		return nil, fmt.Errorf("expression: unexpected token %q", tokens[p.pos].text)
+	}
+	refs := make([]string, 0, len(p.references))
+	for ref := range p.references {
+		refs = append(refs, ref)
+	}
+	sort.Strings(refs)
+	return refs, nil
 }
 
 // --- 词法 ---
@@ -138,9 +167,11 @@ func matchOp(s string) string {
 // 优先级（低→高）：|| < && < 比较 < 加减 < 乘除模 < 一元 < primary。
 
 type exprParser struct {
-	tokens []exprToken
-	pos    int
-	facts  map[string]any
+	tokens     []exprToken
+	pos        int
+	facts      map[string]any
+	analyze    bool
+	references map[string]bool
 }
 
 func (p *exprParser) peek() (exprToken, bool) {
@@ -173,6 +204,10 @@ func (p *exprParser) parseOr() (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if p.analyze {
+			left = nil
+			continue
+		}
 		lb, err1 := toBool(left)
 		rb, err2 := toBool(right)
 		if err1 != nil || err2 != nil {
@@ -196,6 +231,10 @@ func (p *exprParser) parseAnd() (any, error) {
 		right, err := p.parseComparison()
 		if err != nil {
 			return nil, err
+		}
+		if p.analyze {
+			left = nil
+			continue
 		}
 		lb, err1 := toBool(left)
 		rb, err2 := toBool(right)
@@ -222,6 +261,9 @@ func (p *exprParser) parseComparison() (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if p.analyze {
+			return nil, nil
+		}
 		return compareValues(t.text, left, right)
 	}
 	return left, nil
@@ -242,9 +284,17 @@ func (p *exprParser) parseAdditive() (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if p.analyze {
+			left = nil
+			continue
+		}
 		// "+" 支持字符串拼接（任一为字符串）。
 		if t.text == "+" && (isString(left) || isString(right)) {
-			left = toStr(left) + toStr(right)
+			l, r := toStr(left), toStr(right)
+			if len(l)+len(r) > 65536 {
+				return nil, fmt.Errorf("expression: 字符串计算结果过长")
+			}
+			left = l + r
 			continue
 		}
 		lf, err1 := toFloat(left)
@@ -274,6 +324,10 @@ func (p *exprParser) parseMultiplicative() (any, error) {
 		right, err := p.parseUnary()
 		if err != nil {
 			return nil, err
+		}
+		if p.analyze {
+			left = nil
+			continue
 		}
 		lf, err1 := toFloat(left)
 		rf, err2 := toFloat(right)
@@ -305,6 +359,9 @@ func (p *exprParser) parseUnary() (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if p.analyze {
+			return nil, nil
+		}
 		b, err := toBool(v)
 		if err != nil {
 			return nil, fmt.Errorf("expression: ! 需要布尔操作数")
@@ -316,6 +373,9 @@ func (p *exprParser) parseUnary() (any, error) {
 		v, err := p.parseUnary()
 		if err != nil {
 			return nil, err
+		}
+		if p.analyze {
+			return nil, nil
 		}
 		f, err := toFloat(v)
 		if err != nil {
@@ -366,6 +426,10 @@ func (p *exprParser) parsePrimary() (any, error) {
 		case "false":
 			return false, nil
 		}
+		if p.analyze {
+			p.references[t.text] = true
+			return nil, nil
+		}
 		// 字段引用
 		v, ok := p.facts[t.text]
 		if !ok {
@@ -404,6 +468,23 @@ func (p *exprParser) parseCall(name string) (any, error) {
 			}
 			return nil, fmt.Errorf("expression: 函数 %s 参数分隔错误", name)
 		}
+	}
+	if p.analyze {
+		valid := false
+		switch name {
+		case "min", "max":
+			valid = len(args) > 0
+		case "abs", "len":
+			valid = len(args) == 1
+		case "round":
+			valid = len(args) >= 1 && len(args) <= 2
+		case "date_diff":
+			valid = len(args) == 2
+		}
+		if !valid {
+			return nil, fmt.Errorf("expression: unsupported function or argument count: %s", name)
+		}
+		return nil, nil
 	}
 	return callWhitelistFn(name, args)
 }

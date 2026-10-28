@@ -1,0 +1,1981 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+  "source_fingerprint": "4f3e5a255436e8480f9b1b305b0d0ac546f4af5949ee82afb2416e74c0c3d92f",
+  "package_fingerprint": "e8fe8cdb3ff2216ba67994fc8c335491632fcd3c740651af51c40cc6918c80b1",
+  "document": {
+    "title": "2026年第22次市政府党组会议纪要",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0844be2398e71b179177714019946c1fe53255e7d327a66b7034f7f96358617c",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/2026年第22次市政府党组会议纪要.docx",
+      "name": "2026年第22次市政府党组会议纪要.docx",
+      "format": "docx",
+      "size_bytes": 34667,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "526f4cd3dea01c03a9c86abe95938fa545c933ce426ecb1c0642277cddeb45e5",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/2026年第22次市政府党组会议纪要.ofd",
+      "name": "2026年第22次市政府党组会议纪要.ofd",
+      "format": "ofd",
+      "size_bytes": 245091,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "a5af69696f74b1d02d4247a9604af778a13479cbaa96af26366bd65f96e770fc",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 183999,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "128082ee4cedabc5a214154e367325a2f5387bdb383721106e0284d85c8ec6cf",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 76239,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 93468,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "98c4bd9a4f0d585c8b5476d2888abd9757763b1309866aa41d4cf3c7a367e2bf",
+      "path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 11257,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—（22）深圳市人民政府办公厅2026年7月3日2026年6月29日上午，市政府党组书记、市长覃伟中主持召开2026年第22次市政府党组会议，传达学习习近平总书记对常态化做好东西部协作工作作出的重要指示精神，传达学习习近平总书记给新华社老党员张连生的重要回信精神，研究市政府系统贯彻落实意见；会议研究部署了近期市政府重点工作。纪要如下：一、会议传达学习习近平总书记对常态化做好东西部协作工作作出的重要指示精神，研究市政府系统贯彻落实意见会议强调，要深入学习贯彻习近平总书记对常态化做好东西部协作工作作出的重要指示精神，认真落实全国东西部协作工作会议部署要求和省委主要领导关于持续深入推进“百千万工程”的批示要求，学习借鉴闽宁协作等有益经验，始终怀着感恩改革开放、回报全国人民的情怀，全力做好东西部协作工作，以更大!\"#$%&'()\n\n## 第 2 页\n\n—2—力度、更实举措纵深推进省“百千万工程”不断取得新突破新成效，为增强区域发展协调性、推动全体人民共同富裕作出深圳更大贡献。会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴。要扎实推进援疆援藏、对口合作、省内对口帮扶协作以及支持河源龙川新城规划建设等工作,拓展“协作+能源”“协作+旅游”等产业合作方向，支持我市电力、能源、高端装备、低空经济、智慧工地、市政规划建设、生态环保等领域企业，组团式全场景参与雅下水电工程、川藏铁路、藏粤直流等国家重大战略工程，更好实现优势互补、互利共赢、共同发展。二、会议传达学习习近平总书记给新华社老党员张连生的重要回信精神，研究市政府系统贯彻落实意见会议强调，要深入学习贯彻习近平党建思想，认真学习领会习近平总书记给新华社老党员张连生的重要回信精神，继承好发扬好革命传统，扎实开展树立和践行正确政绩观学习教育，扎根岗位锤炼坚强党性，把对党忠诚转化为实干担当的实际行动，努\n\n## 第 3 页\n\n—3—力创造不负前辈、不负后人的新业绩，在推进中国式现代化的新征程上书写优异答卷。会议要求，市委组织部（市委老干部局）、市委宣传部要会同各区各有关单位，始终牢记老一辈共产党人作出的突出贡献、建立的不朽功勋，用好本土红色资源，创新形式讲好党的历史、革命故事和英雄事迹。要用心用情做好老党员、老同志服务保障工作，扎实组织开展“七一”走访慰问，带着感情带着责任帮助解决实际困难，及时传递组织的温暖和关怀。要加强宣传舆论阵地建设，牢牢把握新闻舆论工作的正确政治方向，深度挖掘深圳改革开放、科技创新、产业升级、超大城市治理、APEC会议等鲜活素材，生动讲好中国故事、大湾区故事、深圳故事。三、会议研究部署了近期市政府重点工作（一）认真落实中央和国家系列政策法规文件1．市口岸办要会同深圳海关、深圳边检总站、市港澳办、市司法局、福田区政府、河套发展署等有关单位，认真落实全国人大常委会会议表决通过的《关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定》要求，强化统筹协调，做好配套保障，抓紧完成工程建设和设备安装调试，对接港方开展内部试运行、实操测试等工作，加快“一地两检”措施落地，确保顺利通过国家口岸办验收、尽快开通运行。2．市教育局要会同市科技创新局、市工业和信息化局与各区各有关单位，认真落实国务院印发的《教育发展“十五五”规\n\n## 第 4 页\n\n—4—划》（国发〔2026〕19号）要求，坚持教育优先发展，一体推进教育科技人才发展，完善适应学龄人口变化的教育资源前瞻布局，培养造就高水平教师队伍，全面提升教育公共服务质量和水平，支持有关高校“双一流”建设，培育符合国家战略需求和城市产业发展需要的优势学科、前沿学科，加强科技自主创新和人才自主培养，更好服务全市高质量发展大局。3．市交通运输局、市工业和信息化局（市人工智能产业办）要会同各区各有关单位，认真落实交通运输部等部门联合印发的《“人工智能+交通运输”典型应用场景创新行动方案》（交科技发〔2026〕60号）要求，坚持市场主导、政府支持、多方参与、协同推进，结合巩固壮大我市汽车产业“三电”“三智”领域优势，持续提升全市交通领域数字化、智慧化管理水平，助力交通运输一体化融合、安全化提升、数智化升级、绿色化转型。4．市生态环境局要会同各区各有关单位，认真落实生态环境部等部门联合印发的《美丽中国建设全民行动促进计划（2026—2030年）》（环宣教〔2026〕35号）要求，深入贯彻全国生态环境保护大会精神，持续完善全民行动体系，激发全社会共同呵护生态环境的内生动力，引导践行绿色低碳生活方式，为建设美丽中国、推进人与自然和谐共生的现代化作出深圳更大贡献。5．市市场监管局要会同各区各有关单位，认真落实市场监管总局等部门联合印发的《关于大力促进新时代广告产业高质量发展的意见》（国市监广发〔2026〕72号）要求，坚持优化布局、\n\n## 第 5 页\n\n—5—推动创新、深化融合、扩大开放，持续净化广告市场环境，依职责抓好广告内容监管，充分发挥广告产业的赋能作用，助力经济社会高质量发展。6．市委金融办、市人力资源保障局、市妇联要会同人民银行深圳市分行、深圳金融监管局等有关单位，认真落实中国人民银行、金融监管总局、全国妇联联合印发的《关于进一步加强金融支持妇女就业发展的实施意见》要求，进一步优化金融资源配置、完善金融服务体系，撬动更多金融资源精准有力支持妇女就业发展。7．市商务局（市投资促进局）要会同各区各有关单位，认真落实商务部、国家发展改革委、财政部联合印发的《利用外资固稳促优行动方案》（商资发〔2026〕97号）要求，围绕扩大市场准入、提升外商投资便利度、提高投资促进水平、健全外商投资服务保障体系、优化外资管理等方面，多措并举做好稳外资工作，推动利用外资固稳促优，吸引更多重大外资项目落地。8．市工业和信息化局要会同市财政局、市委金融办、深圳金融监管局和各区各有关单位，认真落实工业和信息化部办公厅、财政部办公厅、金融监管总局办公厅联合印发的《关于组织实施2026年首台（套）重大技术装备保险补偿政策的通知》（工信厅联重装函〔2026〕285号）要求，聚焦国家重点支持领域，推动首台（套）重大技术装备创新发展和推广应用。（二）认真落实省携手共进“十五五”·台资企业座谈会精\n\n## 第 6 页\n\n—6—神。市台办要会同市发展改革委、市工业和信息化局、市商务局和各区各有关单位，按照省委省政府部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，为台资台企投资深圳、布局深圳、扎根深圳提供一流营商环境，携手实现新的更大发展。（三）全力抓好经济运行和形势分析工作。市统计局、市发展改革委、市工业和信息化局、市商务局、市住房建设局要会同各区各有关单位，落细落实近期市委市政府工作部署，认真抓好上半年经济运行和形势分析工作，同时紧盯重点企业、重大项目、重要指标，针对固投、消费、房地产业等短板拿出务实管用的举措，提早谋划、尽快行动抓好下半年经济工作，持续扩大内需、优化供给，做优增量、盘活存量，确保完成全年经济社会发展目标任务。市商务局、市发展改革委要会同各区各有关单位，用好用足第三批超长期特别国债支持消费品以旧换新资金，合理把握工作节奏，均衡支出使用补贴资金，规范高效做好审核兑付，强化全链条闭环管理，聚力激发高频次、重复型消费需求，努力破除“补贴依赖”惯性，持续释放我市消费潜力、激活内生动力。（四）扎实推进深圳机场国际航空枢纽建设。市交通运输局、机场集团要会同市发展改革委、市规划和自然资源局、宝安区政府、前海管理局等有关单位，抢抓承办APEC会议机遇，乘势而上、认真落实新获批复的《深圳宝安国际机场总体规划（2026年版）》，\n\n## 第 7 页\n\n—7—系统做好机场周边铁路、公路、城市轨道交通、码头、航空煤油管线等规划衔接，加快推进T2航站楼、机场东枢纽和A、B航站楼拆除等项目，积极推进东莞立沙岛—深圳宝安机场输油管道项目，尽快完成北货运区项目用海审批，用好机场三跑道功能，积极争取机场高峰小时容量提升，持续新开和加密国际及地区客货运航线，进一步提升国际航空枢纽能级。（五）加快构建清洁低碳、安全高效的新型能源体系。市发展改革委要会同深圳供电局、市工业和信息化局、市生态环境局、市住房建设局、市交通运输局和各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法》（国家发展改革委、工业和信息化部、住房城乡建设部、交通运输部令第42号）、国家能源局综合司印发的《关于组织推进非公共电网可再生能源发电项目绿证核发的通知》（国能综通资质〔2026〕60号）等文件要求，全面提升电力系统互补互济和安全韧性水平，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，大力推动重点行业节能降碳改造，加快算电协同一体化发展，完善提升光储充放一张网和虚拟电厂平台，扎实推进车网互动规模化应用试点，扎实推动“兆瓦闪充”“重卡超充”“重卡换电”等示范应用，加快新能源电力设备等深圳优势技术应用和示范推广，持续打造数字能源先\n\n## 第 8 页\n\n—8—锋城市和“超充之城2.0”，不断提升新能源市场“含深度”。（六）激发汽车流通消费潜能。市商务局、市工业和信息化局（市新能源汽车产业办）、市交通运输局要会同各区各有关单位，落实好商务部办公厅等部门联合印发的《关于开展汽车流通消费改革试点工作的通知》（商办消费函〔2025〕14号）、商务部等部门联合印发的《关于培育壮大汽车后市场消费若干措施的通知》（商消费函2026年第145号）、商务部办公厅等部门联合印发的《关于开展报废机动车非法回收拆解专项整治行动的通知》（商办消费函2026年第346号）等文件要求，结合深圳实际，聚焦新车、二手车、报废车、汽车后市场等各环节，多措并举畅通汽车流通循环，优化汽车限购和使用环境,积极探索自动驾驶技术多场景应用,持续深化智能网联汽车“车路云一体化”应用试点，支持培育打造汽车后市场服务消费场景，打通新能源汽车出海堵点，尽快形成一批汽车流通消费领域可复制推广的改革创新经验做法，促进汽车市场高质量发展。（七）进一步做好人工智能训力基础设施建设。市科技创新局、市发展改革委、市工业和信息化局（市人工智能产业办）、市国资委要会同深圳超算中心、鹏城实验室、深智城集团等有关单位，继续推进“灵晟”超算系统底层调优、技术迭代与应用适配等工作，加快签订深圳超算二期项目运营协议，规范算力调度与运维保障，支持鹏城实验室尽快推动鹏城云脑Ⅲ已建算力试运行，实现对外开放共享，加快构建超智协同、异构融合、训推一\n\n## 第 9 页\n\n—9—体、普惠泛在的可持续算力供给体系。（八）扎实办好近期系列展会、赛事、演艺活动。市文化广电旅游体育局、市商务局要会同市公安局和各区各有关单位，认真做好近期我市系列展会赛事演艺活动筹备保障[包括但不限于：2026深圳国际渔业博览会、2026全球高端食品及优质农产品（深圳）博览会、2026中国（深圳）国际春季茶产业博览会、“粤BA”深圳赛区主场赛事、粤超深圳赛区主场赛事、系列演唱会等]，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量。福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。主持：覃伟中。出席：陶永欣、陈清、代金涛、罗晃浩、王卫、卢文鹏。请假：郑泽晖。列席：副市长张华，市政府副秘书长产耀东、吴晶、邢继盛、吴筠、吴坤生、朱武，市纪委监委机关王琨，市委组织部（市委老干部局)邓晓俊，市委宣传部（市政府新闻办）苏荣才，市委\n\n## 第 10 页\n\n—10—改革办孙华明，市委编办向晖，市直机关工委胡芸，市政府办公厅邓凌、许琳、许伟明、刘国海，市发展改革委郭子平，市司法局袁中毅，市财政局刘伟，市审计局赖武，市政府研究室韩荡。议题一至三：市委金融办时卫干，市发展改革委（市医药和医疗器械产业办）刘楚文，市教育局郑秀玉，市科技创新局张林，市工业和信息化局（市新能源汽车产业办、市人工智能产业办）黄强、林毅、唐上兴，市公安局孙艺明，市民政局黄哲，市人力资源保障局王楚宏，市规划和自然资源局徐松明，市生态环境局李水生，市住房建设局朱恩平，市交通运输局（市轨道办）韩立清，市水务局黄海涛，市商务局张非梦，市文化广电旅游体育局刘蕾，市卫生健康委吴红艳，市退役军人局商澎涛，市应急管理局郑雪峰，市国资委杨军，市市场监管局蔡英权，市政务和数据局周剑明，市统计局郭驰，市医保局单友亮，市城管和综合执法局张国宏，市口岸办刘卫翔，市乡村振兴和协作交流局顾东忠，市信访局张宗武，市海洋发展局陈华平，市投资促进局李萌，市外办曹赛先，市港澳办姜力琨，市台办曾无非，市中小企业服务局吕哲，市城市更新局赵亮，市机关事务管理局吴晶（重），市建筑工务署李卓，市气象局兰红平，市公安局交通管理局王继军，福田区政府周江涛，罗湖区政府左金平，盐田区政府邓飞波，南山区政府蔡淡宏，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，河套发展署钟\n\n## 第 11 页\n\n—11—海，深圳证券交易所李鸣钟，深圳供电局何光军，投控公司刘苏华，深业集团王昱文，地铁集团黄力平，机场集团林小龙，深圳港集团胡朝阳，能源集团李英峰，环水集团方琳，深农投集团黄伟，深智城集团张晓春，体产集团王鹏程，市低空产业公司沈坚。\n\n## 第 12 页\n\n—12—分送：市委书记，市政府党组成员，副市长，市政府秘书长、副秘书长，各有关单位。深圳市人民政府办公厅2026年7月6日印发",
+    "primary_text_sha256": "f52f7cd680ac16ae13b5692b3b181e74b7e1c48630abf44e7c0897ed08e56d1a",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/2026年第22次市政府党组会议纪要.ofd",
+      "text_source_path": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a/原文/2026年第22次市政府党组会议纪要.ofd",
+      "text_source_sha256": "526f4cd3dea01c03a9c86abe95938fa545c933ce426ecb1c0642277cddeb45e5",
+      "primary_text_chars": 5999,
+      "selected_text_chars": 5999
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 15,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴。",
+        "start": 457,
+        "end": 636,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "市口岸办要会同深圳海关、深圳边检总站、市港澳办、市司法局、福田区政府、河套发展署等有关单位，认真落实全国人大常委会会议表决通过的《关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定》要求，强化统筹协调，做好配套保障，抓紧完成工程建设和设备安装调试，对接港方开展内部试运行、实操测试等工作，加快“一地两检”措施落地，确保顺利通过国家口岸办验收、尽快开通运行。",
+        "start": 1292,
+        "end": 1479,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "市教育局要会同市科技创新局、市工业和信息化局与各区各有关单位，认真落实国务院印发的《教育发展“十五五”规\n\n## 第 4 页\n\n—4—划》（国发〔2026〕19号）要求，坚持教育优先发展，一体推进教育科技人才发展，完善适应学龄人口变化的教育资源前瞻布局，培养造就高水平教师队伍，全面提升教育公共服务质量和水平，支持有关高校“双一流”建设，培育符合国家战略需求和城市产业发展需要的优势学科、前沿学科，加强科技自主创新和人才自主培养，更好服务全市高质量发展大局。",
+        "start": 1481,
+        "end": 1710,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各区各有关单位，认真落实交通运输部等部门联合印发的《“人工智能+交通运输”典型应用场景创新行动方案》（交科技发〔2026〕60号）要求，坚持市场主导、政府支持、多方参与、协同推进，结合巩固壮大我市汽车产业“三电”“三智”领域优势，持续提升全市交通领域数字化、智慧化管理水平，助力交通运输一体化融合、安全化提升、数智化升级、绿色化转型。",
+        "start": 1740,
+        "end": 1907,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "市生态环境局要会同各区各有关单位，认真落实生态环境部等部门联合印发的《美丽中国建设全民行动促进计划（2026—2030年）》（环宣教〔2026〕35号）要求，深入贯彻全国生态环境保护大会精神，持续完善全民行动体系，激发全社会共同呵护生态环境的内生动力，引导践行绿色低碳生活方式，为建设美丽中国、推进人与自然和谐共生的现代化作出深圳更大贡献。",
+        "start": 1909,
+        "end": 2079,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "市市场监管局要会同各区各有关单位，认真落实市场监管总局等部门联合印发的《关于大力促进新时代广告产业高质量发展的意见》（国市监广发〔2026〕72号）要求，坚持优化布局、\n\n## 第 5 页\n\n—5—推动创新、深化融合、扩大开放，持续净化广告市场环境，依职责抓好广告内容监管，充分发挥广告产业的赋能作用，助力经济社会高质量发展。",
+        "start": 2081,
+        "end": 2244,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-007",
+        "source": "main",
+        "quote": "各区各有关单位，认真落实商务部、国家发展改革委、财政部联合印发的《利用外资固稳促优行动方案》（商资发〔2026〕97号）要求，围绕扩大市场准入、提升外商投资便利度、提高投资促进水平、健全外商投资服务保障体系、优化外资管理等方面，多措并举做好稳外资工作，推动利用外资固稳促优，吸引更多重大外资项目落地。",
+        "start": 2403,
+        "end": 2553,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-008",
+        "source": "main",
+        "quote": "市工业和信息化局要会同市财政局、市委金融办、深圳金融监管局和各区各有关单位，认真落实工业和信息化部办公厅、财政部办公厅、金融监管总局办公厅联合印发的《关于组织实施2026年首台（套）重大技术装备保险补偿政策的通知》（工信厅联重装函〔2026〕285号）要求，聚焦国家重点支持领域，推动首台（套）重大技术装备创新发展和推广应用。",
+        "start": 2555,
+        "end": 2718,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-009",
+        "source": "main",
+        "quote": "市台办要会同市发展改革委、市工业和信息化局、市商务局和各区各有关单位，按照省委省政府部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，为台资台企投资深圳、布局深圳、扎根深圳提供一流营商环境，携手实现新的更大发展。",
+        "start": 2761,
+        "end": 2902,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E06",
+          "E09"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-010",
+        "source": "main",
+        "quote": "市统计局、市发展改革委、市工业和信息化局、市商务局、市住房建设局要会同各区各有关单位，落细落实近期市委市政府工作部署，认真抓好上半年经济运行和形势分析工作，同时紧盯重点企业、重大项目、重要指标，针对固投、消费、房地产业等短板拿出务实管用的举措，提早谋划、尽快行动抓好下半年经济工作，持续扩大内需、优化供给，做优增量、盘活存量，确保完成全年经济社会发展目标任务。",
+        "start": 2921,
+        "end": 3101,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-011",
+        "source": "main",
+        "quote": "市商务局、市发展改革委要会同各区各有关单位，用好用足第三批超长期特别国债支持消费品以旧换新资金，合理把握工作节奏，均衡支出使用补贴资金，规范高效做好审核兑付，强化全链条闭环管理，聚力激发高频次、重复型消费需求，努力破除“补贴依赖”惯性，持续释放我市消费潜力、激活内生动力。",
+        "start": 3101,
+        "end": 3237,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-012",
+        "source": "main",
+        "quote": "市发展改革委要会同深圳供电局、市工业和信息化局、市生态环境局、市住房建设局、市交通运输局和各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法》（国家发展改革委、工业和信息化部、住房城乡建设部、交通运输部令第42号）、国家能源局综合司印发的《关于组织推进非公共电网可再生能源发电项目绿证核发的通知》（国能综通资质〔2026〕60号）等文件要求，全面提升电力系统互补互济和安全韧性水平，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，大力推动重点行业节能降碳改造，加快算电协同一体化发展，完善提升光储充放一张网和虚拟电厂平台，扎实推进车网互动规模化应用试点，扎实推动“兆瓦闪充”“重卡超充”“重卡换电”等示范应用，加快新能源电力设备等深圳优势技术应用和示范推广，持续打造数字能源先\n\n## 第 8 页\n\n—8—锋城市和“超充之城2.0”，不断提升新能源市场“含深度”。",
+        "start": 3553,
+        "end": 4028,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-013",
+        "source": "main",
+        "quote": "市工业和信息化局（市新能源汽车产业办）、市交通运输局要会同各区各有关单位，落实好商务部办公厅等部门联合印发的《关于开展汽车流通消费改革试点工作的通知》（商办消费函〔2025〕14号）、商务部等部门联合印发的《关于培育壮大汽车后市场消费若干措施的通知》（商消费函2026年第145号）、商务部办公厅等部门联合印发的《关于开展报废机动车非法回收拆解专项整治行动的通知》（商办消费函2026年第346号）等文件要求，结合深圳实际，聚焦新车、二手车、报废车、汽车后市场等各环节，多措并举畅通汽车流通循环，优化汽车限购和使用环境,积极探索自动驾驶技术多场景应用,持续深化智能网联汽车“车路云一体化”应用试点，支持培育打造汽车后市场服务消费场景，打通新能源汽车出海堵点，尽快形成一批汽车流通消费领域可复制推广的改革创新经验做法，促进汽车市场高质量发展。",
+        "start": 4047,
+        "end": 4417,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-014",
+        "source": "main",
+        "quote": "市科技创新局、市发展改革委、市工业和信息化局（市人工智能产业办）、市国资委要会同深圳超算中心、鹏城实验室、深智城集团等有关单位，继续推进“灵晟”超算系统底层调优、技术迭代与应用适配等工作，加快签订深圳超算二期项目运营协议，规范算力调度与运维保障，支持鹏城实验室尽快推动鹏城云脑Ⅲ已建算力试运行，实现对外开放共享，加快构建超智协同、异构融合、训推一\n\n## 第 9 页\n\n—9—体、普惠泛在的可持续算力供给体系。",
+        "start": 4438,
+        "end": 4643,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-015",
+        "source": "main",
+        "quote": "市文化广电旅游体育局、市商务局要会同市公安局和各区各有关单位，认真做好近期我市系列展会赛事演艺活动筹备保障[包括但不限于：2026深圳国际渔业博览会、2026全球高端食品及优质农产品（深圳）博览会、2026中国（深圳）国际春季茶产业博览会、“粤BA”深圳赛区主场赛事、粤超深圳赛区主场赛事、系列演唱会等]，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量。",
+        "start": 4665,
+        "end": 4878,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-016",
+        "source": "main",
+        "quote": "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。",
+        "start": 4878,
+        "end": 5038,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:529-636",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴。",
+          "actions": [
+            "做好"
+          ],
+          "object": "深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1504-1710",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各区各有关单位，认真落实国务院印发的《教育发展“十五五”规 ## 第 4 页 —4—划》（国发〔2026〕19号）要求，坚持教育优先发展，一体推进教育科技人才发展，完善适应学龄人口变化的教育资源前瞻布局，培养造就高水平教师队伍，全面提升教育公共服务质量和水平，支持有关高校“双一流”建设，培育符合国家战略需求和城市产业发展需要的优势学科、前沿学科，加强科技自主创新和人才自主培养，更好服务全市高质量发展大局。",
+          "actions": [
+            "推进",
+            "落实",
+            "完善",
+            "提升"
+          ],
+          "object": "国务院印发的《教育发展“十五五”规",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1918-2079",
+          "source_obligation_ids": [
+            "OBL-004"
+          ],
+          "source_quote": "各区各有关单位，认真落实生态环境部等部门联合印发的《美丽中国建设全民行动促进计划（2026—2030年）》（环宣教〔2026〕35号）要求，深入贯彻全国生态环境保护大会精神，持续完善全民行动体系，激发全社会共同呵护生态环境的内生动力，引导践行绿色低碳生活方式，为建设美丽中国、推进人与自然和谐共生的现代化作出深圳更大贡献。",
+          "actions": [
+            "推进",
+            "落实",
+            "完善"
+          ],
+          "object": "生态环境部等部门联合印发的《美丽中国建设全民行动促进计划（2026—2030年）》（环宣教〔2026〕35号）要求，深入贯彻全国生态环境保护大会精神，持续完善全民行动体系，激发全社会共同呵护生态环境的内生动力，引导践行绿色低碳生活方式，为建",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "联合"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-007",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2585-2718",
+          "source_obligation_ids": [
+            "OBL-007"
+          ],
+          "source_quote": "各区各有关单位，认真落实工业和信息化部办公厅、财政部办公厅、金融监管总局办公厅联合印发的《关于组织实施2026年首台（套）重大技术装备保险补偿政策的通知》（工信厅联重装函〔2026〕285号）要求，聚焦国家重点支持领域，推动首台（套）重大技术装备创新发展和推广应用。",
+          "actions": [
+            "落实",
+            "监管",
+            "组织"
+          ],
+          "object": "工业和信息化部办公厅、财政部办公厅、金融监管总局办公厅联合印发的《关于组织实施2026年首台（套）重大技术装备保险补偿政策的通知》（工信厅联重装函〔2026〕285号）要求，聚焦国家重点支持领域，推动首台（套）重大技术装备创新发展和推广应用",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "联合",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-008",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:3598-4028",
+          "source_obligation_ids": [
+            "OBL-008"
+          ],
+          "source_quote": "各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法》（国家发展改革委、工业和信息化部、住房城乡建设部、交通运输部令第42号）、国家能源局综合司印发的《关于组织推进非公共电网可再生能源发电项目绿证核发的通知》（国能综通资质〔2026〕60号）等文件要求，全面提升电力系统互补互济和安全韧性水平，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，大力推动重点行业节能降碳改造，加快算电协同一体化发展，完善提升光储充放一张网和虚拟电厂平台，扎实推进车网互动规模化",
+          "actions": [
+            "推进",
+            "落实",
+            "组织",
+            "完善",
+            "提升"
+          ],
+          "object": "国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法》（国家发展改革委、工业和信息化部、住房",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "联合",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-010",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:4688-4878",
+          "source_obligation_ids": [
+            "OBL-010"
+          ],
+          "source_quote": "各区各有关单位，认真做好近期我市系列展会赛事演艺活动筹备保障[包括但不限于：2026深圳国际渔业博览会、2026全球高端食品及优质农产品（深圳）博览会、2026中国（深圳）国际春季茶产业博览会、“粤BA”深圳赛区主场赛事、粤超深圳赛区主场赛事、系列演唱会等]，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量。",
+          "actions": [
+            "做好",
+            "落实",
+            "组织",
+            "保障"
+          ],
+          "object": "近期我市系列展会赛事演艺活动筹备保障[包括但不限于：2026深圳国际渔业博览会、2026全球高端食品及优质农产品（深圳）博览会、2026中国（深圳）国际春季茶产业博览会、“粤BA”深圳赛区主场赛事、粤超深圳赛区主场赛事、系列演唱会等]，落细",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-011",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:4878-5038",
+          "source_obligation_ids": [
+            "OBL-011"
+          ],
+          "source_quote": "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。",
+          "actions": [
+            "做好",
+            "推进",
+            "完善",
+            "提升"
+          ],
+          "object": "物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力",
+          "actors": [
+            {
+              "source_actor": "商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市文化广电旅游体育局",
+              "canonical_unit": "文体局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市规划和自然资源局",
+              "canonical_unit": "市规局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市城管和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市国资委",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-012",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1004-1096",
+          "source_quote": "会议要求，市委组织部（市委老干部局）、市委宣传部要会同各区各有关单位，始终牢记老一辈共产党人作出的突出贡献、建立的不朽功勋，用好本土红色资源，创新形式讲好党的历史、革命故事和英雄事迹。",
+          "actions": [
+            "组织"
+          ],
+          "object": "部（市委老干部局）、市委宣传部要会同各区各有关单位，始终牢记老一辈共产党人作出的突出贡献、建立的不朽功勋，用好本土红色资源，创新形式讲好党的历史、革命故事和英雄事迹",
+          "actors": [
+            {
+              "source_actor": "组织部",
+              "canonical_unit": "组织部",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市委组织部",
+              "canonical_unit": "组织部",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市委宣传部",
+              "canonical_unit": "宣传部",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-013",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1252-1479",
+          "source_quote": "三、会议研究部署了近期市政府重点工作（一）认真落实中央和国家系列政策法规文件1．市口岸办要会同深圳海关、深圳边检总站、市港澳办、市司法局、福田区政府、河套发展署等有关单位，认真落实全国人大常委会会议表决通过的《关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定》要求，强化统筹协调，做好配套保障，抓紧完成工程建设和设备安装调试，对接港方开展内部试运行、实操测试等工作，加快“一地两检”措施落地，确保顺利通过国家口岸办验收、尽快开通运行。",
+          "actions": [
+            "做好",
+            "落实",
+            "验收",
+            "研究",
+            "保障",
+            "开展"
+          ],
+          "object": "部署了近期市政府重点工作（一）认真落实中央和国家系列政策法规文件1．市口岸办要会同深圳海关、深圳边检总站、市港澳办、市司法局、福田区政府、河套发展署等有关单位，认真落实全国人大常委会会议表决通过的《关于授权香港特别行政区对皇岗口岸港方口岸区",
+          "actors": [
+            {
+              "source_actor": "司法局",
+              "canonical_unit": "司法局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市司法局",
+              "canonical_unit": "司法局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "福田区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-014",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:2761-2902",
+          "source_quote": "市台办要会同市发展改革委、市工业和信息化局、市商务局和各区各有关单位，按照省委省政府部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，为台资台企投资深圳、布局深圳、扎根深圳提供一流营商环境，携手实现新的更大发展。",
+          "actions": [
+            "做好",
+            "落实",
+            "保障"
+          ],
+          "object": "惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，为台资台企投资深圳、布局深圳、扎根深圳提供一流营商环境，携手实现新的更大发展",
+          "actors": [
+            {
+              "source_actor": "商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市工业和信息化局",
+              "canonical_unit": "科工局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市商务局",
+              "canonical_unit": "商务局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "会同"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-008"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市住房建设局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、做好",
+            "会同、落实"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作",
+            "市发展改革委要会同深圳供电局、市工业和信息化局、市生态环境局、市住房建设局、市交通运输局和各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-632",
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:3553-3710",
+              "event_ids": [
+                "EV-008"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-010"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市公安局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、保障、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市文化广电旅游体育局、市商务局要会同市公安局和各区各有关单位，认真做好近期我市系列展会赛事演艺活动筹备保障[包括但不限于：2026深圳国际渔业博览会、2026全球高端食品及优质农产品（深圳）博览会、2026中国（深圳）国际春季茶产业博览会、“粤BA”深圳赛区主场赛事、粤超深圳赛区主场"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:4665-4807",
+              "event_ids": [
+                "EV-010"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "司法局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-013"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "司法局",
+            "市司法局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实、实施"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "三、会议研究部署了近期市政府重点工作（一）认真落实中央和国家系列政策法规文件1．市口岸办要会同深圳海关、深圳边检总站、市港澳办、市司法局、福田区政府、河套发展署等有关单位，认真落实全国人大常委会会议表决通过的《关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定》要求，强化统筹协调，做好配套保障，抓紧完成工程建设和设备安装调试，对接港方开展内部试运行、实操测"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1252-1440",
+              "event_ids": [
+                "EV-013"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "商务局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-014"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "商务局",
+            "市商务局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实、保障、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市台办要会同市发展改革委、市工业和信息化局、市商务局和各区各有关单位，按照省委省政府部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，为台资台企投资深圳、布局深圳、扎根深圳提供一流营商环境，携手实现新的更大发展"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2761-2901",
+              "event_ids": [
+                "EV-014"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-011"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市城市管理和综合执法局",
+            "市城管和综合执法局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、执法、推动、做好",
+            "推动、做好"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/departments.json#深圳市福田区城市管理和综合执法局"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力",
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:4878-5037",
+              "event_ids": [
+                "EV-011"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-011",
+              "source_obligation_ids": [
+                "OBL-011"
+              ],
+              "event_ids": [
+                "EV-011"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "宣传部",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-012"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "宣传部",
+            "市委宣传部"
+          ],
+          "relation_types": [
+            "explicit_grouped_actor_action"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、宣传"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市委组织部（市委老干部局）、市委宣传部要会同各区各有关单位，始终牢记老一辈共产党人作出的突出贡献、建立的不朽功勋，用好本土红色资源，创新形式讲好党的历史、革命故事和英雄事迹"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1004-1095",
+              "event_ids": [
+                "EV-012"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市交通局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-008"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "district_function_actor_resolution",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市交通运输局",
+            "交通运输"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、做好",
+            "落实",
+            "组织、实施",
+            "组织、推动"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学",
+            "市发展改革委要会同深圳供电局、市工业和信息化局、市生态环境局、市住房建设局、市交通运输局和各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权重制度实施办法》（国家发展改"
+          ],
+          "include_rules": [
+            "AR-01",
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-625",
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:3553-3717",
+              "event_ids": [
+                "EV-008"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-008",
+              "source_obligation_ids": [
+                "OBL-008"
+              ],
+              "event_ids": [
+                "EV-008"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市生态局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-008",
+            "EV-004"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "district_function_actor_resolution",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市生态环境局",
+            "生态环境"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、落实",
+            "共同"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "生态环境"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区生态环境监管",
+            "has_territorial_data": true,
+            "territorial_execution_actions": [
+              "污染源排查",
+              "环境执法",
+              "隐患整治",
+              "辖区环境数据报送"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市发展改革委要会同深圳供电局、市工业和信息化局、市生态环境局、市住房建设局、市交通运输局和各区各有关单位，认真落实国家发展改革委、国家能源局印发的《新型能源体系建设“十五五”规划》（发改能源〔2026〕884号）以及国家发展改革委等部门联合印发的《可再生能源消费最低比重目标和可再生能源电力消纳责任权",
+            "各区各有关单位，认真落实生态环境部等部门联合印发的《美丽中国建设全民行动促进计划（2026—2030年）》（环宣教〔2026〕35号）要求，深入贯彻全国生态环境保护大会精神，持续完善全民行动体系，激发全社会共同呵护生态环境的内生动力，引导践行绿色低碳生活方式，为建设美丽中国、推进人与自然和谐共生的现代化作出深圳更大贡献。"
+          ],
+          "include_rules": [
+            "AR-01",
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:3553-3703",
+              "event_ids": [
+                "EV-008"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-004",
+              "source_obligation_ids": [
+                "OBL-004"
+              ],
+              "event_ids": [
+                "EV-004"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-011"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市规划和自然资源局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、执法、推动、做好",
+            "执法、推动、做好"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#市规划和自然资源局福田管理局"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力",
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:4878-5037",
+              "event_ids": [
+                "EV-011"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-011",
+              "source_obligation_ids": [
+                "OBL-011"
+              ],
+              "event_ids": [
+                "EV-011"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "文体局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-011"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "obligation_actor_predicate_duty"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市文化广电旅游体育局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "做好",
+            "会同、执法、推动、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴",
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-635",
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-011",
+              "source_obligation_ids": [
+                "OBL-011"
+              ],
+              "event_ids": [
+                "EV-011"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "科工局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-008",
+            "EV-014"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市工业和信息化局",
+            "市科技创新局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、做好",
+            "会同、落实",
+            "会同、落实、保障、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员",
+            "2．市教育局要会同市科技创新局、市工业和信息化局与各区各有关单位，认真落实国务院印发的《教育发展“十五五”规"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-618",
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1479-1533",
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:3553-3696",
+              "event_ids": [
+                "EV-008"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2761-2901",
+              "event_ids": [
+                "EV-014"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-011",
+            "EV-007"
+          ],
+          "source_types": [
+            "city_district_counterpart",
+            "obligation_coordinated_actor_instruction",
+            "explicit_unit_action_clause"
+          ],
+          "source_tiers": [
+            "E2",
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate",
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市国资委",
+            "财政局",
+            "市财政局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "做好",
+            "会同、执法、推动、做好",
+            "推动、做好",
+            "会同、联合、组织、落实、实施、监管"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市乡村振兴和协作交流局、市“百千万工程”指挥办要会同市发展改革委、市工业和信息化局、市交通运输局、市住房建设局、市文化广电旅游体育局、市国资委和各区各有关单位，全力做好深圳与广西南宁、桂林、百色、河池等地协作工作，持续巩固拓展脱贫攻坚成果、助力乡村全面振兴，深化拓展产业、科技、文旅等领域双向合作，进一步推动产业互补、人员互动、技术互学、观念互通、作风互鉴",
+            "福田区政府、市商务局、市文化广电旅游体育局要会同市发展改革委、市规划和自然资源局、市城管和综合执法局、市国资委和各有关单位，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，完善配套体系，实现业态、人流、空间有机融合与效能倍增，全面提升片区整体商业能级与消费活力"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:452-635",
+              "event_ids": [
+                "EV-001"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:4878-5037",
+              "event_ids": [
+                "EV-011"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-011",
+              "source_obligation_ids": [
+                "OBL-011"
+              ],
+              "event_ids": [
+                "EV-011"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2553-2690",
+              "event_ids": [
+                "EV-007"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 16,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 10,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 12,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-88b570c708933be98947",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "lead",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "四、关于议题三（八），建议请袁英同志牵头，区文广旅体局陈国龙同志、区商务局王汉伟同志牵头，会同市交通局福田局、福田交警大队、福田公安分局等相关单位，认真做好近期我区系列展会赛事演艺活动筹备保障，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量",
+      "locator": "chars:891-1047",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4e3810948d0ef0e8afe6",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "四、关于议题三（八），建议请袁英同志牵头，区文广旅体局陈国龙同志、区商务局王汉伟同志牵头，会同市交通局福田局、福田交警大队、福田公安分局等相关单位，认真做好近期我区系列展会赛事演艺活动筹备保障，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量",
+      "locator": "chars:891-1047",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2f8fd7fc7bddf8273411",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "lead",
+      "unit": "区委统战部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "拟办意见：一、关于议题三（二），建议请立萍同志牵头，区委统战部田报同志具体负责，会同区发改局、区科工信局、区商务局等相关单位，按照省、市部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，吸引更多台资台企投资福田",
+      "locator": "chars:427-567",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e8e2c833d08ff949f933",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "二、关于议题三（三），建议请志东同志牵头，区发改局庞勤同志具体负责，会同区统计局、区科工信局、区商务局、区住建局等相关单位，落细落实近期市委市政府工作部署，认真抓好上半年经济运行和形势分析工作，紧盯重点企业、重大项目、重要指标，针对固投、消费、房地产业等短板拿出务实管用的举措，提早谋划、尽快行动抓好下半年经济工作，确保完成全年经济社会发展目标任务",
+      "locator": "chars:568-742",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-c5d8edfeab352b370072",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "lead",
+      "unit": "乐活新城工作机制办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "请乐活新城工作机制办统筹，指挥部机制各成员单位依职责负责，扎实推动市体育中心与周边关键节点互联互通，做好物业、商业一体化管理运营，统筹谋划推进周边设施改造提升工作，全面提升片区整体商业能级与消费活力",
+      "locator": "chars:1048-1147",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3f6de3d4bc3c553726c2",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "拟办意见：一、关于议题三（二），建议请立萍同志牵头，区委统战部田报同志具体负责，会同区发改局、区科工信局、区商务局等相关单位，按照省、市部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，吸引更多台资台企投资福田",
+      "locator": "chars:427-567",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-39a7f46200a3eb2be5f8",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "拟办意见：一、关于议题三（二），建议请立萍同志牵头，区委统战部田报同志具体负责，会同区发改局、区科工信局、区商务局等相关单位，按照省、市部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，吸引更多台资台企投资福田",
+      "locator": "chars:427-567",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-90a4e16f82e0039607ec",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "拟办意见：一、关于议题三（二），建议请立萍同志牵头，区委统战部田报同志具体负责，会同区发改局、区科工信局、区商务局等相关单位，按照省、市部署要求，着力深化粤台各领域交流交往，落细落实惠台暖企政策措施，更加细致做好台资企业服务保障工作，及时回应台胞台企诉求，吸引更多台资台企投资福田",
+      "locator": "chars:427-567",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2bd5ede8059551a20565",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "区统计局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "二、关于议题三（三），建议请志东同志牵头，区发改局庞勤同志具体负责，会同区统计局、区科工信局、区商务局、区住建局等相关单位，落细落实近期市委市政府工作部署，认真抓好上半年经济运行和形势分析工作，紧盯重点企业、重大项目、重要指标，针对固投、消费、房地产业等短板拿出务实管用的举措，提早谋划、尽快行动抓好下半年经济工作，确保完成全年经济社会发展目标任务",
+      "locator": "chars:568-742",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4eaae77f6546744a2bcf",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "二、关于议题三（三），建议请志东同志牵头，区发改局庞勤同志具体负责，会同区统计局、区科工信局、区商务局、区住建局等相关单位，落细落实近期市委市政府工作部署，认真抓好上半年经济运行和形势分析工作，紧盯重点企业、重大项目、重要指标，针对固投、消费、房地产业等短板拿出务实管用的举措，提早谋划、尽快行动抓好下半年经济工作，确保完成全年经济社会发展目标任务",
+      "locator": "chars:568-742",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ef25bd7c5b3a222eaa74",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "福田供电局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "三、关于议题三（五），建议请志东同志牵头，区发改局庞勤同志具体负责，会同福田供电局、区科工信局、市生态局福田局、区住建局、市交通局福田局等相关单位，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，加快新能源电力设备应用和示范推广，持续助力深圳打造数字能源先锋城市和“超充之城2.0”",
+      "locator": "chars:743-890",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-14fb5c049b3159515f9c",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "市生态局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "三、关于议题三（五），建议请志东同志牵头，区发改局庞勤同志具体负责，会同福田供电局、区科工信局、市生态局福田局、区住建局、市交通局福田局等相关单位，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，加快新能源电力设备应用和示范推广，持续助力深圳打造数字能源先锋城市和“超充之城2.0”",
+      "locator": "chars:743-890",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-694d2f4b15dcc68bc1da",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "三、关于议题三（五），建议请志东同志牵头，区发改局庞勤同志具体负责，会同福田供电局、区科工信局、市生态局福田局、区住建局、市交通局福田局等相关单位，大力发展清洁能源、可再生能源，健全绿色低碳循环发展经济体系，加快新能源电力设备应用和示范推广，持续助力深圳打造数字能源先锋城市和“超充之城2.0”",
+      "locator": "chars:743-890",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-46751f904e0e1f850204",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "福田交警大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "四、关于议题三（八），建议请袁英同志牵头，区文广旅体局陈国龙同志、区商务局王汉伟同志牵头，会同市交通局福田局、福田交警大队、福田公安分局等相关单位，认真做好近期我区系列展会赛事演艺活动筹备保障，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量",
+      "locator": "chars:891-1047",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6aea1f5cbe1a35667ea5",
+      "case_id": "a87b43b53-9ee4-4813-8dce-d0b73a3f8909a",
+      "role": "co",
+      "unit": "福田公安分局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:1733ff28a737f29fffb0ccd67ec7613567f173008f382be7ee52963092e65ad5",
+      "quote": "四、关于议题三（八），建议请袁英同志牵头，区文广旅体局陈国龙同志、区商务局王汉伟同志牵头，会同市交通局福田局、福田交警大队、福田公安分局等相关单位，认真做好近期我区系列展会赛事演艺活动筹备保障，落细落实交通组织、餐饮住宿、安全保卫等各项工作，创新打造更多暑期消费“热点”“爆点”，努力把“人气流量”转化为消费增量",
+      "locator": "chars:891-1047",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

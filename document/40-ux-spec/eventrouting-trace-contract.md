@@ -1,5 +1,7 @@
 # EventRouting 追溯接入 Cognitive：首期契约
 
+> 2026-10-17 取舍：项目接入样例：可复用运行回流和评测隔离机制；EventRouting 字段和流程不自动升级为通用元模型。 [当前基线](PRODUCT-UX-MAP-V3.md)。
+
 ## 1. 目标
 
 首期不迁移 EventRouting 的执行器，也不要求 Claw 与 Cognitive 部署在同一位置。Cognitive 只接收应用产生的可观察运行事实，并把这些事实组织成可查询、可比较、可进入知识实验的追溯对象。

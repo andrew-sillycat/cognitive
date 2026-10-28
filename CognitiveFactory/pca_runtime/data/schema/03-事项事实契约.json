@@ -1,0 +1,66 @@
+{
+  "schema_version": "futian-work-item-fact-contract/2.0",
+  "revision": "2026-08-18.proof-v2-shadow-1",
+  "status": "shadow",
+  "purpose": "定义权责证明链消费的当前事项事实。该契约不包含候选单位、职责知识、角色答案、分数或Gold。",
+  "required_fields": [
+    "事项ID",
+    "当前义务",
+    "核心对象或要求结果",
+    "原文证据"
+  ],
+  "conditional_fields": {
+    "程序阶段": "原文存在规划、申报、审核、实施、监管、验收、整改、报送等程序语义时必须填写",
+    "动作": "原文存在可独立执行动作时填写；不得为了满足契约编造推进、落实、加强等动作",
+    "明示主体": "原文明确点名当前责任主体时填写，并保留原词面、关系和证据位置"
+  },
+  "optional_fields": [
+    "动作",
+    "交付成果",
+    "时限",
+    "明示主体",
+    "辖域",
+    "排除事实"
+  ],
+  "object_shape": {
+    "事项ID": "string",
+    "processing_mode": "circulation|consultation|deployment|collect_report|review_decision|coordinate_response|inspect_rectify|formal_response|null",
+    "当前义务": "boolean",
+    "核心对象": [
+      {
+        "原文词面": "string",
+        "对象ID": "object:*|null",
+        "映射依据": "已发布词面|已发布上下位关系|待复核|null"
+      }
+    ],
+    "程序阶段": ["string"],
+    "要求结果": ["string"],
+    "动作": ["string"],
+    "明示主体": [
+      {
+        "单位": "string|null",
+        "原文词面": "string",
+        "责任关系": "lead|joint|co|unknown",
+        "证据位置": "string"
+      }
+    ],
+    "辖域": ["string"],
+    "排除事实": ["string"],
+    "原文证据": [
+      {
+        "source_ref": "string",
+        "locator": "string",
+        "quote": "string"
+      }
+    ]
+  },
+  "invariants": [
+    "当前义务为false时不得生成角色证明",
+    "核心对象和要求结果至少存在一个",
+    "对象映射不得根据预期部门、候选单位或Gold反推",
+    "原文证据必须可回到冻结输入，quote不得改写",
+    "动作为空是合法状态",
+    "事项事实不得携带主办、协办、候选分数和历史答案"
+  ],
+  "failure_action": "事实不完整时标记review，不得以RAG候选补齐事实"
+}

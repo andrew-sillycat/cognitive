@@ -1,0 +1,400 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "667cf9e6e196d7601dc299bc6c4cc9c1d5a3f58b9b26a89d442e39300502b612",
+    "extraction_context_fingerprint": "f68e6611689c4996a21368536debe1f0501661aab4af3ee1dbd6e412b0ddc53c",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "b65ede145b801b19d137bd310ff798be4eaef9a5753b986cbe5af0f927d44eeb"
+  },
+  "packet_digest": "452241c218906411fc66f3090500c324c582ff862d5e0cfba43e3c318a0bc046",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a486b9aa4-b489-4d37-8fdd-066fb0a936b6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖\n区政府、前海管理局、深汕特别合作区管委会：\n现征求相关部门意见，由于此项工作任务时间紧迫，请于2026\n年5月29日前反馈我局。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖区政府、前海管理局、深汕特别合作区管委会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:136-164",
+                "quote": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:165-186",
+                "quote": "区政府、前海管理局、深汕特别合作区管委会：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:136-164",
+            "quote": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:165-186",
+            "quote": "区政府、前海管理局、深汕特别合作区管委会：",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:360-389",
+            "quote": "现征求相关部门意见，由于此项工作任务时间紧迫，请于2026",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:390-402",
+            "quote": "年5月29日前反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-50",
+        "quote": "## 文件：市规划和自然资源局关于征求《深圳市工业区块线跨区占补平衡工作指引》意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:62-73",
+        "quote": "深圳市规划和自然资源局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:74-91",
+        "quote": "深规划资源函〔2026〕1664号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:92-111",
+        "quote": "市规划和自然资源局关于征求《深圳市工业",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:112-130",
+        "quote": "区块线跨区占补平衡工作指引（试行）》",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:187-212",
+        "quote": "为落实市政府关于加快制定工业用地跨区平衡的制度文件",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:213-241",
+        "quote": "的工作部署，规范统筹全市工业区块线管理，科学保障建设项目",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:242-270",
+        "quote": "用地需求，我局会同相关部门和各区政府制定了《工业区块线跨",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:271-300",
+        "quote": "区占补平衡工作指引（试行）》（下称《工作指引》）。2026",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:301-330",
+        "quote": "年5月28日上午，市政府已召开会议审议通过该《工作指引》，",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:331-359",
+        "quote": "并要求我局会同市工业和信息化局尽快于6月2日前印发实施。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:410-418",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-017"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:360-389",
+            "quote": "现征求相关部门意见，由于此项工作任务时间紧迫，请于2026",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:390-402",
+            "quote": "年5月29日前反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:136-164",
+            "quote": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:165-186",
+            "quote": "区政府、前海管理局、深汕特别合作区管委会：",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:360-389",
+            "quote": "现征求相关部门意见，由于此项工作任务时间紧迫，请于2026",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:390-402",
+            "quote": "年5月29日前反馈我局。",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖区政府、前海管理局、深汕特别合作区管委会",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:136-164",
+                "quote": "市财政局、市工业和信息化局、福田区政府、南山区政府、罗湖",
+                "source_ref": "seg-007"
+              },
+              {
+                "locator": "正文:165-186",
+                "quote": "区政府、前海管理局、深汕特别合作区管委会：",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

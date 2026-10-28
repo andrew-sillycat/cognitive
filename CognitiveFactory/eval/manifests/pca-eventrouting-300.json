@@ -1,0 +1,13 @@
+{
+  "schema_version": "cognitive-dataset-manifest/1.0",
+  "dataset_id": "pca-eventrouting-source-300",
+  "revision": "2026-08-31.300-b1158c017a4c",
+  "kind": "evaluation",
+  "status": "sealed",
+  "description": "EventRouting 300 source cases; provisional Gold remains outside the runtime.",
+  "source_refs": ["/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases"],
+  "splits": {"selected": 300},
+  "labels": ["eventrouting", "pca", "provisional-reference"],
+  "input_boundary": {"source_only": true, "gold_visible_to_runtime": false, "raw_source_embedded_in_artifact": false},
+  "content_digest": "sha256:e8f628e94ca7617b49a9baa9fcb32c25798f542c9748ca875c39b1158c017a4c"
+}

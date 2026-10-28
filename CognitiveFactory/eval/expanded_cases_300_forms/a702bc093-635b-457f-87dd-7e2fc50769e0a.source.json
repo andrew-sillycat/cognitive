@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a702bc093-635b-457f-87dd-7e2fc50769e0a",
+  "source_fingerprint": "20074679a1e24b570e84574efb3e60e1e0f30b7e6c20d83f33a33d45ddafda30",
+  "package_fingerprint": "cc4b04d49ed6d00426654f53c46190d10be134839eee54a9eb94c70fb9dfdad3",
+  "document": {
+    "title": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函",
+    "sender": "深圳市消防救援局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c695d9e0fa80583467cfbd698fc6a9adb6011e98519d8061608f1635a4875618",
+      "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "name": "深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 750,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f6492928e13c1a9a7ab092f2839d6b64415a576392f5cf470f1733b7a3201501",
+      "path": "验证数据集-300-md/a702bc093-635b-457f-87dd-7e2fc50769e0a_深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函/附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+      "name": "附件：深圳市消防发展“十五五”规划（征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 93873,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "92f96a09819bbd63753f3c35cddce1a3453536e897ca304b14a8d7e828f47739",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 922,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函.docx.md\n\n深圳市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函\n\n各有关单位：\n\n根据《深圳市“十五五”专项规划编制计划》要求，我局牵头编制了《深圳市消防发展“十五五”规划（征求意见稿）》（详见附件）。现征求贵单位意见，请结合自身职能职责与工作实际研提修改建议，并于5月22日（星期五）下班前将书面意见反馈至我局，电子版可通过粤政易先行发送至联系人。\n\n专此致函，望予支持为盼。\n\n附件：深圳市消防发展“十五五”规划（征求意见稿）\n\n深圳市消防救援局\n\n2026年5月18日\n\n（联系人：吴文伟，联系电话：18819011119）",
+    "primary_text_sha256": "d63c4f43cb469b83a359cfbc62746f6d174db72e4cd0f7e3f58a5f78e905f002",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:92f96a09819bbd63753f3c35cddce1a3453536e897ca304b14a8d7e828f47739",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-490fbf345174a0ebeef1",
+      "case_id": "a702bc093-635b-457f-87dd-7e2fc50769e0a",
+      "role": "lead",
+      "unit": "福田消防救援大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92f96a09819bbd63753f3c35cddce1a3453536e897ca304b14a8d7e828f47739",
+      "quote": "转办意见：接市消防救援局关于征求《深圳市消防发展“十五五”规划（征求意见稿）》意见的函，转请福田消防救援大队牵头，会同各街道办研提意见",
+      "locator": "chars:133-200",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

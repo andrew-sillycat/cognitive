@@ -1,0 +1,168 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "7000c2db871aed024b645238019d8e0a58a193e25ff17e81e4e0f4f096f589ad",
+    "extraction_context_fingerprint": "03a9e8711ad9403a9b367562119d1dfef2e7686e46fbff5c1f1614f890ba6678",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "efc16b1e1660bd117ba02c168562ec84873e07e0c5107d56e56404e732e1f96a"
+  },
+  "packet_digest": "3b3c54569af4b7e4830f8612c4092f61c071723490d679e1a87e7f82c8f1e060",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a2b401aa8-ce9a-4cec-9ce2-c43c2df87049a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改专题民主生活会，现重点围绕“政治建设和思想建设、履职尽责和担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，征求贵单位对河套发展署领导班子及班子成员的意见。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "政治建设和思想建设",
+            "concept_id": null
+          },
+          {
+            "text": "履职尽责和担当作为",
+            "concept_id": null
+          },
+          {
+            "text": "作风建设和廉洁自律",
+            "concept_id": null
+          },
+          {
+            "text": "落实整改主体责任",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "开好我署党组巡察整改专题民主生活会",
+        "deliverables": [
+          {
+            "text": "意见",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "河套发展署",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:78-187",
+                "quote": "为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改专题民主生活会，现重点围绕“政治建设和思想建设、履职尽责和担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，征求贵单位对河套发展署领导班子及班子成员的意见。",
+                "source_ref": "seg-004"
+              }
+            ]
+          },
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:70-76",
+                "quote": "各有关单位：",
+                "source_ref": "seg-003"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:78-187",
+            "quote": "为深入贯彻市委巡察整改工作要求，开好我署党组巡察整改专题民主生活会，现重点围绕“政治建设和思想建设、履职尽责和担当作为、作风建设和廉洁自律、落实整改主体责任”等4个方面，征求贵单位对河套发展署领导班子及班子成员的意见。",
+            "source_ref": "seg-004"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-40",
+        "quote": "## 文件：河套发展署关于巡察整改专题民主生活会会前征求意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:42-68",
+        "quote": "河套发展署关于巡察整改专题民主生活会会前征求意见的函",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:233-243",
+        "quote": "2026年5月11日",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:245-271",
+        "quote": "（联系人：许丽君，联系电话：18822874954）",
+        "source_ref": "seg-007"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月15日（星期五）前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "inspect_rectify",
+    "processing_mode_hints": {
+      "processing_mode": "inspect_rectify",
+      "processing_mode_label": "督查整改（核查问题并闭环）",
+      "extraction_scope": "抽取核查、整改、复核、销号和闭环报送等当前义务，并保留问题、责任单位、期限和验收依据。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "整改"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:inspect_rectify"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

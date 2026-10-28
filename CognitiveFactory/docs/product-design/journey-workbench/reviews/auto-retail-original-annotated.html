@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2B车零售AI Native：受授权约束的Journey编排系统</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e4e4e7;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  .hero { padding: 48px 0 32px; text-align: center; border-bottom: 1px solid rgba(94,234,212,0.15); }
+  .hero-tag {
+    display: inline-block;
+    padding: 4px 16px;
+    background: rgba(94,234,212,0.08);
+    border: 1px solid rgba(94,234,212,0.25);
+    border-radius: 20px;
+    color: #5eead4;
+    font-size: 12px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff 30%, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: #a1a1aa;
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .hero-meta { margin-top: 16px; font-size: 12px; color: #71717a; }
+
+  .chapter { padding: 32px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .chapter-num {
+    font-size: 11px;
+    color: #5eead4;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .chapter h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .chapter h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: #5eead4;
+  }
+  .chapter p { margin-bottom: 12px; color: #d4d4d8; }
+  .chapter strong { color: #fff; }
+
+  .thesis-card {
+    background: linear-gradient(135deg, rgba(94,234,212,0.06), rgba(56,189,248,0.04));
+    border: 1px solid rgba(94,234,212,0.2);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .thesis-label {
+    font-size: 11px;
+    color: #5eead4;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .thesis-text { font-size: 14px; line-height: 1.8; color: #e4e4e7; }
+  .thesis-text p { margin-bottom: 8px; }
+  .thesis-text p:last-child { margin-bottom: 0; }
+
+  .correction {
+    background: rgba(251,191,36,0.05);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-left: 3px solid #fbbf24;
+    border-radius: 0 8px 8px 0;
+    padding: 14px;
+    margin: 14px 0;
+  }
+  .correction-label {
+    font-size: 11px;
+    color: #fbbf24;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .correction-text { font-size: 13px; line-height: 1.7; color: #fde68a; }
+
+  .domain-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .domain-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(94,234,212,0.1);
+    border: 1px solid #5eead4;
+    color: #5eead4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .domain-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+  }
+  .domain-desc { font-size: 12px; color: #a1a1aa; margin-bottom: 10px; line-height: 1.6; }
+  .domain-journeys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .domain-journey-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(94,234,212,0.08);
+    color: #99f6e4;
+    border: 1px solid rgba(94,234,212,0.15);
+  }
+
+  .run-chain {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .chain-step {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .chain-step:last-child { border-bottom: none; }
+  .chain-step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5eead4, #38bdf8);
+    color: #0a0a0f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+  .chain-step-content { flex: 1; }
+  .chain-step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .chain-step-desc {
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.6;
+  }
+  .chain-step-desc strong { color: #5eead4; }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 12px;
+  }
+  .compare-table th {
+    background: rgba(94,234,212,0.08);
+    color: #5eead4;
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(94,234,212,0.2);
+  }
+  .compare-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: #d4d4d8;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .note {
+    background: rgba(251,191,36,0.08);
+    border-left: 3px solid #fbbf24;
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #fde68a;
+    line-height: 1.7;
+  }
+  .note-cyan {
+    background: rgba(94,234,212,0.08);
+    border-left: 3px solid #5eead4;
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #99f6e4;
+    line-height: 1.7;
+  }
+
+  .source-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .source-research { background: rgba(94,234,212,0.1); color: #5eead4; border: 1px solid rgba(94,234,212,0.2); }
+  .source-pilot { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+  .source-estimate { background: rgba(168,85,247,0.1); color: #c084fc; border: 1px solid rgba(168,85,247,0.2); }
+  .source-tbd { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+  .pain-island {
+    background: rgba(248,113,113,0.03);
+    border: 1px solid rgba(248,113,113,0.15);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+  .pain-island-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 60px;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(248,113,113,0.08);
+  }
+  .pain-island-row:last-child { border-bottom: none; }
+  .pain-island-name { font-size: 11px; font-weight: 700; color: #f87171; }
+  .pain-island-systems { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pain-island-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(248,113,113,0.1);
+    color: #fca5a5;
+    border: 1px solid rgba(248,113,113,0.2);
+  }
+  .pain-island-data { font-size: 10px; color: #71717a; text-align: right; }
+  .pain-break {
+    text-align: center;
+    padding: 3px 0;
+    color: #f87171;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .pain-break::before { content: "✕ 数据断裂 ✕"; }
+
+  .ending {
+    padding: 36px 0;
+    text-align: center;
+  }
+  .ending h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ending p {
+    font-size: 13px;
+    color: #a1a1aa;
+    max-width: 540px;
+    margin: 0 auto 16px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 19px; }
+    .pain-island-row { grid-template-columns: 70px 1fr 50px; }
+  }
+</style>
+
+<!-- REVIEW-ADDITION-START -->
+<style id="review-styles">
+.review-toolbar{position:sticky;top:0;z-index:20;background:#17171ff5;border-bottom:1px solid #62605a;padding:10px 16px;backdrop-filter:blur(12px)}
+.review-toolbar-inner{max-width:920px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#ddd}
+.review-toolbar strong{color:#f5cd84;margin-right:auto}.review-toolbar button{font:inherit;color:#eee;background:#25252e;border:1px solid #555360;padding:5px 10px;border-radius:5px;cursor:pointer}.review-toolbar a{color:#f5cd84;text-decoration:underline;text-underline-offset:3px}
+.review-intro{margin:24px 0 0;padding:16px 18px;background:#1c1b20;border:1px solid #716147;border-radius:8px;text-align:left;font-size:13px;color:#d4d4d8}.review-intro b{color:#f5cd84}.review-intro p{margin-top:7px}.review-intro small{display:block;margin-top:9px;color:#a1a1aa}
+.review-annotation{margin:15px 0 20px;text-align:left;border:1px solid #756044;border-left:3px solid #e5b86f;border-radius:5px;background:#1e1c21;font-size:13px;scroll-margin-top:85px;overflow-wrap:anywhere}
+.review-annotation summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:9px;padding:12px 13px;color:#f4d197;font-weight:600;line-height:1.6}.review-annotation summary::-webkit-details-marker{display:none}.review-annotation summary:after{content:'＋';margin-left:auto}.review-annotation[open] summary:after{content:'−'}.review-number{font:12px/1.6 monospace;color:#e5b86f}.review-annotation summary small{font-size:10px;color:#b2a99e;white-space:nowrap;font-weight:400}
+.review-body{padding:0 15px 15px}.review-body blockquote{font-size:12px;color:#b5aaa0;border-left:2px solid #6c6053;padding-left:11px;margin:2px 0 12px}.review-body p{font-size:13px!important;color:#d4d4d8!important;margin:9px 0 0!important}.review-body b{color:#f4d197}.review-body .review-replacement{background:#29262a;padding:12px;border-radius:4px}
+body.review-hidden .review-annotation{display:none}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #f5cd84;outline-offset:3px}
+@media(max-width:480px){.review-annotation summary{flex-wrap:wrap;gap:5px 8px}.review-annotation summary>span:nth-child(2){flex:1;min-width:0}.review-annotation summary small{width:100%;padding-left:24px;order:4}.review-toolbar-inner{gap:7px}.review-toolbar strong{width:100%}.compare-table{overflow-wrap:anywhere}}
+@media print{.review-toolbar{display:none}.review-annotation{break-inside:avoid}.review-intro{margin-top:0}}
+</style>
+<!-- REVIEW-ADDITION-END -->
+</head>
+<body>
+<!-- REVIEW-ADDITION-START -->
+<nav class="review-toolbar" aria-label="原文批注控制"><div class="review-toolbar-inner"><strong>原文逐处批注 · 21 处</strong><button id="review-toggle" aria-pressed="false">隐藏批注</button><button id="review-expand">展开全部</button><button id="review-collapse">收起全部</button><a href="#review-01">第一处批注 ↓</a></div></nav>
+<!-- REVIEW-ADDITION-END -->
+
+
+<div class="container">
+<!-- REVIEW-ADDITION-START -->
+<aside class="review-intro"><b>保留原文，只指出哪里需要改。</b><p>“九座孤岛”、六个汽车业务能力域、线索响应、试驾、报价成交和基盘增换购均完整保留，章节顺序与原有图表不变。</p><p>琥珀色框是本次批注：展开即可看修改理由与建议文字。原句暂不替换，你可以沿原文逐处审阅。“通用平台上开发各种 Journey”的方向保留。</p><small>来源：index (19).html · 外部数字及厂商说法未独立核验；保留原句便于对照，不表示认可其中全部结论。</small></aside>
+<!-- REVIEW-ADDITION-END -->
+
+
+  <div class="hero">
+    <div class="hero-tag">AI Native 产品架构 · 2B车零售</div>
+    <h1>受授权约束的Journey编排系统<br>2B车零售AI Native的正确打开方式</h1>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-01">
+<summary><span class="review-number">01</span><span>标题先说汽车业务价值，架构定位放副标题</span><small>表达建议</small></summary>
+<div class="review-body"><blockquote>原句：受授权约束的Journey编排系统／2B车零售AI Native的正确打开方式</blockquote><p><b>修改理由：</b>标题过于技术化，后文真正有价值的是线索不漏接、跟进不断档、销售经验可沉淀。这些汽车痛点应该成为入口。“2B”也容易被理解为只做企业车队销售。</p><p class="review-replacement"><b>建议文字：</b>主标题可改为：让线索有人接、跟进不断档、老客户持续经营。副标题：面向汽车品牌与经销商的 Journey 平台，把企业 SOP 和销售经验变成可运行的业务应用。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+    <p class="hero-sub">
+      核心不是"AI主动成交"——那是待验证的业务效果。<br>
+      核心是<strong style="color:#5eead4;">建设一个以客户目标与业务事件为基础、受授权和规则约束的Journey编排系统</strong>：发现值得推进的业务机会，提供可审查的下一步建议，在获得许可后执行，并用真实结果验证增量价值。
+    </p>
+    <div class="hero-meta">2026-09-17 · 产品架构设计（经架构审查修正版）</div>
+  </div>
+
+  <!-- 核心主张修正 -->
+  <div class="chapter">
+    <div class="chapter-num">核心修正</div>
+    <h2>从"主动成交引擎"到"受授权约束的Journey编排系统"</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 定位修正</div>
+      <div class="correction-text">
+        <p><strong>之前的表述：</strong>"AI主动成交，不是AI辅助接待"——把"主动成交"写成了系统已经具备的能力。</p>
+        <p><strong>修正为：</strong>"主动成交"是后续要验证的<strong>业务效果</strong>，不是系统已经具备的能力。系统的核心能力是<strong>受授权约束的Journey编排</strong>——发现机会、提供建议、许可后执行、用结果验证。</p>
+        <p><strong>建设顺序：</strong>先验证"该启动哪个目标、需要哪些事实、允许做什么、凭什么算完成"，等这些契约成立，再通过Harness实现长期等待、工具执行与回执闭环。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">系统的正确定义</div>
+      <div class="thesis-text">
+        <p>建设一个以<strong>客户目标与业务事件</strong>为基础、受<strong>授权和规则约束</strong>的Journey编排系统：</p>
+        <p>1. 发现值得推进的业务机会（信号→候选）</p>
+        <p>2. 提供可审查的下一步建议（资格检查→动作提案）</p>
+        <p>3. 在获得许可后执行（授权→执行→回执）</p>
+        <p>4. 用真实结果验证增量价值（结果判定→因果评估）</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 旧流程痛点 -->
+  <div class="chapter">
+    <div class="chapter-num">为什么需要</div>
+    <h2>旧流程的痛点：九座孤岛</h2>
+
+    <p>车厂零售的九个环节，每个环节用不同的系统、各录各的数据、各认各的客户。</p>
+
+    <div class="pain-island">
+      <div class="pain-island-row">
+        <div class="pain-island-name">1.获客</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">官网/小程序</span>
+          <span class="pain-island-tag">抖音/快手</span>
+          <span class="pain-island-tag">垂媒</span>
+          <span class="pain-island-tag">CDP</span>
+        </div>
+        <div class="pain-island-data">线索数据</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">2.分发</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">DOSS</span>
+          <span class="pain-island-tag">评级模型</span>
+        </div>
+        <div class="pain-island-data">评级分配</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">3.外呼</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">DCC</span>
+          <span class="pain-island-tag">AI外呼</span>
+        </div>
+        <div class="pain-island-data">通话记录</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">4.SCRM</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">企微</span>
+          <span class="pain-island-tag">SCRM</span>
+          <span class="pain-island-tag">内容库</span>
+        </div>
+        <div class="pain-island-data">聊天标签</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">5.接待</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">DMS</span>
+          <span class="pain-island-tag">录音工具</span>
+        </div>
+        <div class="pain-island-data">接待记录</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">6.试驾</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">试驾系统</span>
+          <span class="pain-island-tag">电子协议</span>
+        </div>
+        <div class="pain-island-data">协议车辆</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">7.成交</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">DMS订单</span>
+          <span class="pain-island-tag">报价系统</span>
+        </div>
+        <div class="pain-island-data">订单合同</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">8.交付</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">DMS交付</span>
+          <span class="pain-island-tag">PDI</span>
+        </div>
+        <div class="pain-island-data">车辆交付</div>
+      </div>
+      <div class="pain-break"></div>
+      <div class="pain-island-row">
+        <div class="pain-island-name">9.售后</div>
+        <div class="pain-island-systems">
+          <span class="pain-island-tag">售后DMS</span>
+          <span class="pain-island-tag">车主App</span>
+        </div>
+        <div class="pain-island-data">维修保养</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>九座孤岛，至少15套系统。</strong>每套系统都有自己的客户ID、数据格式、权限体系。
+      但需要注意：部分"重复确认"（如重复审验驾照、重复签试驾协议）可能来自不同车辆、驾驶人、时间和协议范围，本来就应该发生——不能简单归因于数据孤岛。
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-02" open>
+<summary><span class="review-number">02</span><span>九座孤岛整段保留，只限定系统数量的范围</span><small>保留并补证</small></summary>
+<div class="review-body"><blockquote>原句：九座孤岛，至少15套系统。</blockquote><p><b>修改理由：</b>这张图解释了为什么要做平台，应当保留。问题只在“至少15套”像全行业统一事实；如来自某个客户，应注明调研范围。还可补一句业务后果，让读者理解系统分散为什么会丢生意。</p><p class="review-replacement"><b>建议文字：</b>可改为：以上是一种典型系统分布示意，具体数量以企业现状为准。需要排查的业务断点包括：外呼问过的需求到店后重新问，试驾顾虑没有传给报价销售，报价后无人持续跟进，售后发现的置换需求没有交给新车团队。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+  </div>
+
+  <!-- Journey定义 -->
+  <div class="chapter">
+    <div class="chapter-num">Journey定义</div>
+    <h2>什么是Journey：从"给人看的SOP"到"能被AI执行的业务设计"</h2>
+
+    <h3>第一步：先看你熟悉的东西——传统销售SOP</h3>
+    <p>每个4S店都有销售SOP：</p>
+    <p><strong>传统流程是这样的：</strong></p>
+    <p>第一步：客户留资 → 第二步：5分钟内回电 → 第三步：确认需求 → 第四步：邀约到店 → 第五步：到店接待 → 第六步：产品介绍 → 第七步：试驾 → 第八步：报价 → 第九步：谈判 → 第十步：成交</p>
+    <p>这是<strong>给人看的SOP</strong>——写死的步骤、固定的顺序、人来执行。</p>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-03">
+<summary><span class="review-number">03</span><span>销售不按剧本走的痛点保留，别把所有 SOP 都说成线性</span><small>逻辑修正</small></summary>
+<div class="review-body"><blockquote>原句：给人看的SOP——写死的步骤、固定的顺序、人来执行。</blockquote><p><b>修改理由：</b>原文列出的跳步骤、培训慢、执行不一致都值得保留。但成熟 SOP 也可以包含分支和例外；问题是这些要求没有被接入实际执行。</p><p class="review-replacement"><b>建议文字：</b>可替换为：许多销售 SOP 主要靠文档、培训和销售个人记忆落地。即使写了分支和例外，客户换渠道、换销售后，需求和下一步动作仍可能接不上。Journey 要把这些业务要求变成系统能持续跟进的定义。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="note">
+      <strong>传统SOP的问题：</strong><br>
+      1. 客户不按剧本走——留资后不接电话、到店后直接问价格、试驾完就消失<br>
+      2. 流程是线性的，但客户是跳跃的——可能跳过试驾直接报价，也可能报价后又回去试驾<br>
+      3. 改起来慢——市场政策变了、车型更新了，SOP要重新培训<br>
+      4. AI看不懂——SOP是自然语言写的，大模型能"理解"但不能"可靠执行"
+    </div>
+
+    <h3>第二步：Journey不是流程，是"目标+上下文+护栏"</h3>
+
+    <div class="thesis-card">
+      <div class="thesis-label">Journey的定义</div>
+      <div class="thesis-text">
+        <p><strong>Journey是一个能被AI执行的业务设计单元：</strong>定义一个明确的业务目标，以及AI在追求这个目标时需要知道什么（上下文）、不能做什么（护栏）、什么算完成（证据）。</p>
+        <p>不是"第一步做什么、第二步做什么"，而是<strong>"目标是什么、什么条件触发、需要什么上下文、有什么约束、什么算完成"</strong>。</p>
+        <p>AI根据当前状态动态选择下一步，而不是按固定剧本走。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-04">
+<summary><span class="review-number">04</span><span>保留目标驱动，补上“只能在允许的范围内选下一步”</span><small>逻辑修正</small></summary>
+<div class="review-body"><blockquote>原句：Journey不是流程，是“目标+上下文+护栏”；AI根据当前状态动态选择下一步。</blockquote><p><b>修改理由：</b>目标驱动与流程不冲突。试驾前审验、优惠审批等仍有必须遵守的顺序，不能留给模型自由决定。后文“声明式 vs 命令式”和“一句话理解”也应同步收窄。</p><p class="review-replacement"><b>建议文字：</b>可替换为：Journey 围绕一个业务目标，定义当前状态、可选动作、所需上下文、必须遵守的规则和完成证据。AI 可根据客户情况在允许的路径中选择下一步；必要审批和操作顺序仍由系统强制执行。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <p><strong>举个例子："完成一次试驾预约"这个Journey</strong></p>
+    <table class="compare-table">
+      <tr>
+        <th style="width:25%">要素</th>
+        <th>传统SOP怎么写</th>
+        <th>Journey怎么定义</th>
+      </tr>
+      <tr>
+        <td><strong>目标</strong></td>
+        <td>"第三步：邀约客户到店试驾"</td>
+        <td>客户确认了具体的试驾日期、时间和车型</td>
+      </tr>
+      <tr>
+        <td><strong>触发</strong></td>
+        <td>"客户留资后24小时内"</td>
+        <td>客户表达了试驾意向，或浏览车型页3次以上，或试驾后7天未下单</td>
+      </tr>
+      <tr>
+        <td><strong>上下文</strong></td>
+        <td>（没有，销售自己记）</td>
+        <td>客户关注的车型、历史沟通记录、可预约时段、试驾车辆库存、驾照审验状态</td>
+      </tr>
+      <tr>
+        <td><strong>护栏</strong></td>
+        <td>"不能承诺优惠"</td>
+        <td>不能在免打扰时间联系、不能超过每周1次频控、不能承诺具体优惠、必须先审验驾照</td>
+      </tr>
+      <tr>
+        <td><strong>退出</strong></td>
+        <td>（没有，销售自己判断）</td>
+        <td>客户明确拒绝、3次联系未接通、客户已在其他门店预约</td>
+      </tr>
+      <tr>
+        <td><strong>证据</strong></td>
+        <td>"客户说到店了"</td>
+        <td>试驾系统中创建了预约记录，客户收到确认短信，状态为"已确认"</td>
+      </tr>
+    </table>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-05" open>
+<summary><span class="review-number">05</span><span>试驾案例保留，修改触发、驾照要求和完成证据</span><small>逻辑修正</small></summary>
+<div class="review-body"><blockquote>原句：浏览车型页3次以上／必须先审验驾照／客户收到确认短信，状态为“已确认”。</blockquote><p><b>修改理由：</b>浏览是兴趣信号，不能直接当作客户提出预约。实际驾驶前须满足资格要求，但预约时是否必须审验应由门店政策决定。短信送达也不能证明客户确认了时段。</p><p class="review-replacement"><b>建议文字：</b>表格三处建议改为：①浏览行为先形成邀约候选，客户明确同意后进入预约；②实际试驾前完成资格审验，预约阶段按门店政策办理；③客户确认门店、车型与时段，且试驾系统返回一致的有效预约记录，才算完成。另补一句：时段被占用时重新提供选项，不直接确认。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <h3>第三步：Journey的七个核心要素</h3>
+
+    <div class="thesis-card">
+      <div class="thesis-label">每个Journey必须定义这七件事</div>
+      <div class="thesis-text">
+        <p><strong>1. 对象（Object）：</strong>这个Journey操作什么业务对象？——线索、试驾预约、报价单、订单、车辆、保养记录。对象是状态的载体。</p>
+        <p><strong>2. 目标（Goal）：</strong>什么算完成？——必须是可验证的，不是"客户满意"这种模糊说法。例如"试驾系统中创建了已确认的预约记录"。</p>
+        <p><strong>3. 触发（Trigger）：</strong>什么信号启动这个Journey？——客户行为、业务状态变化、时间事件。信号只是"发生了什么"，不代表"该做什么"。</p>
+        <p><strong>4. 上下文（Context）：</strong>AI需要知道什么？——客户身份、历史记录、产品信息、业务规则、知识库、术语表。运行时动态加载，不是全量塞给AI。</p>
+        <p><strong>5. 护栏（Guardrails）：</strong>AI不能做什么？——权限边界、审批要求、频控、免打扰时间、合规规则。Action Guard在运行时强制执行。</p>
+        <p><strong>6. 退出（Exit）：</strong>什么条件结束或暂停？——目标达成、客户拒绝、超时、冲突。退出后对象状态保留，不覆盖。</p>
+        <p><strong>7. 证据（Evidence）：</strong>完成的依据是什么？——系统回执、客户确认、状态变更。不能靠AI"觉得"完成了。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-06">
+<summary><span class="review-number">06</span><span>七要素保留作业务入口，再补责任与行为</span><small>补充定义</small></summary>
+<div class="review-body"><blockquote>原句：每个Journey必须定义这七件事。</blockquote><p><b>修改理由：</b>后文已经出现“责任”，但这里没有；还缺少状态和允许动作。知道“要预约试驾”不够，还要知道谁接手、缺信息时等什么、失败时怎么办。</p><p class="review-replacement"><b>建议文字：</b>可将“必须定义这七件事”改为“先确认这七项业务信息，运行前再补齐责任人、状态和允许动作”。例如：邀约专员负责；状态为待确认→待预订→已确认；时段冲突重新邀约，超时交给指定销售。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <h3>第四步：为什么Journey能被AI执行，而SOP不能</h3>
+
+    <div class="thesis-card">
+      <div class="thesis-label">三个关键区别</div>
+      <div class="thesis-text">
+        <p><strong>1. 声明式 vs 命令式：</strong>SOP是命令式的——"第一步做A，第二步做B"。Journey是声明式的——"目标是X，约束是Y，你自己决定怎么达到X"。AI擅长在约束下动态规划路径。</p>
+        <p><strong>2. 上下文动态加载 vs 固定信息：</strong>SOP假设销售已经知道客户情况。Journey定义了"需要什么上下文"，运行时由Context Engine自动加载——客户历史、产品规则、当前状态，每次都有正确的信息。</p>
+        <p><strong>3. 护栏强制执行 vs 靠人自觉：</strong>SOP写了"不能承诺优惠"，但销售可能违规。Journey的护栏由Action Guard在运行时强制执行——AI想越权时被系统拦住，每个动作都有审计记录。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-07">
+<summary><span class="review-number">07</span><span>上下文动态加载有价值，但不能保证数据永远正确</span><small>收窄承诺</small></summary>
+<div class="review-body"><blockquote>原句：每次都有正确的信息。</blockquote><p><b>修改理由：</b>DMS 库存可能延迟，销售录音可能没有转写，客户身份也可能关联错。Context Engine 需要把这些缺口暴露出来。后文“所有Journey复用、不用重新接数据”也有同样问题。</p><p class="review-replacement"><b>建议文字：</b>可替换为：运行时加载当前业务所需的客户记录、车型政策和系统状态，并标明来源、更新时间和缺失项。已接通的信息可复用；遇到新系统、新字段或政策变化，仍需补充接入和确认。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="note-cyan">
+      <strong>一句话理解Journey：</strong><br>
+      SOP是"告诉人怎么做"，Journey是"告诉AI目标是什么、边界在哪里、什么算完成"。<br>
+      人按SOP执行，AI按Journey执行——但AI能处理客户不按剧本走的情况，因为它有目标、有上下文、有护栏，能动态调整路径。
+    </div>
+
+    <h3>第五步：业务能力域 vs 实际Journey</h3>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 粒度说明</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>把销售阶段直接当成Journey，粒度不一致。"线索捕获、试驾、交付"有明确对象和结束条件；"基盘运营"却包含保养、关怀、增换购、转介绍和流失挽回，是一个持续经营领域。</p>
+        <p><strong>修正为：</strong>先定义<strong>业务能力域</strong>（旅程地图，回答"我们经营哪些业务领域"），再在每个域下开发<strong>实际Journey</strong>（可执行单元，回答"这个具体目标怎么完成"）。</p>
+      </div>
+    </div>
+
+    <p><strong>业务能力域是地图，实际Journey是地图上的具体路线。</strong></p>
+    <p>例如"试驾域"是一个能力域，下面有三条具体路线：完成一次试驾预约、完成一次合规试驾、完成一次试驾反馈收集。每条路线都有自己的对象、目标、触发、上下文、护栏、退出和证据。</p>
+
+    <h3>六个业务能力域</h3>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-08">
+<summary><span class="review-number">08</span><span>六个汽车能力域保留，标签不必全部升级为独立 Journey</span><small>粒度建议</small></summary>
+<div class="review-body"><blockquote>原句：完成一次内容触达／生成一次报价方案／处理一次流失预警。</blockquote><p><b>修改理由：</b>这套分类能帮助业务理解平台，不需要删除或重做。但发一条消息、生成一份草稿可能只是动作。每项都独立建 Journey，会让运营维护变复杂。</p><p class="review-replacement"><b>建议文字：</b>建议在此加一句：以下是各能力域下的候选业务任务，是否独立建 Journey，取决于是否有独立目标、责任人、等待和结束条件。例如“报价申请到审批确认”可以是 Journey，“生成报价草稿”可以是其中一步。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">1</div>
+        <div class="domain-title">线索获取与清洗域</div>
+      </div>
+      <div class="domain-desc">从多渠道获取线索，确认需求和意向，分配给合适的销售。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">完成一次线索响应</span>
+        <span class="domain-journey-tag">完成一次需求确认</span>
+        <span class="domain-journey-tag">完成一次线索分配</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">2</div>
+        <div class="domain-title">线索孵化与邀约域</div>
+      </div>
+      <div class="domain-desc">对低意向线索进行内容培育，识别"准备好到店"的信号，邀约到店。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">完成一次内容触达</span>
+        <span class="domain-journey-tag">完成一次到店邀约</span>
+        <span class="domain-journey-tag">处理一次客户拒绝</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">3</div>
+        <div class="domain-title">到店接待与产品体验域</div>
+      </div>
+      <div class="domain-desc">客户到店后的接待、需求挖掘、产品介绍、竞品应对。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">完成一次到店接待</span>
+        <span class="domain-journey-tag">完成一次产品推荐</span>
+        <span class="domain-journey-tag">处理一次竞品异议</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">4</div>
+        <div class="domain-title">试驾域</div>
+      </div>
+      <div class="domain-desc">试驾预约、合规审验、试驾执行、试驾后反馈。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">完成一次试驾预约</span>
+        <span class="domain-journey-tag">完成一次合规试驾</span>
+        <span class="domain-journey-tag">完成一次试驾反馈收集</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">5</div>
+        <div class="domain-title">报价与成交域</div>
+      </div>
+      <div class="domain-desc">报价、金融方案、谈判、审批、下订、合同。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">生成一次报价方案</span>
+        <span class="domain-journey-tag">处理一次价格异议</span>
+        <span class="domain-journey-tag">完成一次下订审批</span>
+      </div>
+    </div>
+
+    <div class="domain-card">
+      <div class="domain-header">
+        <div class="domain-num">6</div>
+        <div class="domain-title">交付与基盘运营域</div>
+      </div>
+      <div class="domain-desc">车辆交付、保养服务、客户关怀、增换购识别、转介绍。注意：这是一个持续经营领域，包含多个独立Journey。</div>
+      <div class="domain-journeys">
+        <span class="domain-journey-tag">完成一次交付</span>
+        <span class="domain-journey-tag">完成一次保养预约</span>
+        <span class="domain-journey-tag">处理一次置换咨询</span>
+        <span class="domain-journey-tag">完成一次转介绍奖励</span>
+        <span class="domain-journey-tag">处理一次流失预警</span>
+      </div>
+    </div>
+
+    <div class="note-cyan">
+      <strong>每个实际Journey必须定义七要素：</strong>对象、目标、触发、上下文、护栏、退出、证据。
+      不能把"基盘运营"这种持续领域当成一个Journey——它是一个能力域，下面有多个独立Journey。
+    </div>
+  </div>
+
+  <!-- 状态模型 -->
+  <div class="chapter">
+    <div class="chapter-num">状态模型</div>
+    <h2>客户不是只有一个current_journey，是同时有多个Journey实例</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 状态模型修正</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>"客户永远在某个Journey中"——这会造成错误的状态模型。同一客户可以同时为旧车预约保养、为新车申请报价、与家人安排试驾。客户也可以明确拒绝联系，或暂时没有任何活动目标。</p>
+        <p><strong>修正为：</strong>客户/家庭/企业 → 多个业务对象 → 多个独立Journey实例。"回到孵化"不应覆盖已经发生的报价、试驾与订单状态，可以结束本次跟进任务或建立培育任务，同时保留原业务事实。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">正确的状态模型</div>
+      <div class="thesis-text">
+        <p><strong>第一层：主体</strong> — 客户/家庭/企业（一个主体可以有多个联系人）</p>
+        <p><strong>第二层：业务对象</strong> — 线索、试驾预约、报价单、订单、车辆、保养记录、置换申请（每个对象有独立状态）</p>
+        <p><strong>第三层：Journey实例</strong> — 每个业务对象可以有一个或多个Journey实例在运行，实例之间独立，不互相覆盖</p>
+        <p><strong>第四层：活动任务</strong> — Journey实例产生的具体待办（打电话、发资料、预约），有负责人和截止时间</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>关键原则：</strong>业务事实一旦发生就不可覆盖。报价了就是报价了，试驾了就是试驾了，不能因为"回到孵化"就把这些事实抹掉。
+      可以结束本次跟进任务、建立新的培育任务，但原业务对象的状态必须保留。
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-09">
+<summary><span class="review-number">09</span><span>保留历史不等于冻结报价、订单的当前状态</span><small>逻辑修正</small></summary>
+<div class="review-body"><blockquote>原句：原业务对象的状态必须保留。</blockquote><p><b>修改理由：</b>原意是防止“回到孵化”抹掉经历，这个判断正确。但报价可以过期、预约可以取消，当前状态需要随实际业务改变。</p><p class="review-replacement"><b>建议文字：</b>只改这句：原业务对象的历史记录必须保留，当前状态随真实事件更新。例如保留“曾报价”的记录，同时把当前报价状态更新为“已过期”。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+  </div>
+
+  <!-- 运行链 -->
+  <div class="chapter">
+    <div class="chapter-num">运行链</div>
+    <h2>六步运行链：信号→候选→资格检查→执行→回执→结果判定</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 运行链补全</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>把触发信号、行动许可、完成证据混在一起。例如"浏览配置页三次→立即触达"——兴趣信号不证明愿意被联系；"高意向但未试驾→启动试驾"——高意向不代表接受试驾。</p>
+        <p><strong>修正为：</strong>最基本的运行链是六步：信号 → 候选目标/动作 → 资格与许可检查 → 执行 → 回执 → 结果判定。每一步都有明确的输入输出和判断标准。</p>
+      </div>
+    </div>
+
+    <div class="run-chain">
+      <div class="chain-step">
+        <div class="chain-step-num">1</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">信号（Signal）</div>
+          <div class="chain-step-desc">客户行为或业务状态变化。例如：浏览配置页3次、试驾后3天无消息、车龄满3年、订单状态变更。<strong>信号只是"发生了什么"，不代表"该做什么"。</strong></div>
+        </div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-step-num">2</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">候选目标/动作（Candidate）</div>
+          <div class="chain-step-desc">基于信号，AI生成可能的业务目标或动作建议。例如："该客户可能对SUV感兴趣，建议推送SUV对比视频"。<strong>候选只是建议，不是决定。</strong></div>
+        </div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-step-num">3</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">资格与许可检查（Eligibility & Permission）</div>
+          <div class="chain-step-desc">检查：客户是否授权被联系？是否在免打扰时间？是否超过频控上限？这个动作是否在AI权限内？是否需要人工审批？<strong>不通过就不执行，可以降级或等待。</strong></div>
+        </div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-step-num">4</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">执行（Execution）</div>
+          <div class="chain-step-desc">通过检查后执行动作：发消息、打电话、创建任务、生成报价。<strong>执行必须绑定具体的对象、参数和版本，不能执行时换了另一套参数。</strong></div>
+        </div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-step-num">5</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">回执（Receipt）</div>
+          <div class="chain-step-desc">执行业务系统返回结果：成功/失败/超时/部分成功。<strong>系统没有返回不等于操作没有执行，必须有对账和补偿机制。</strong></div>
+        </div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-step-num">6</div>
+        <div class="chain-step-content">
+          <div class="chain-step-title">结果判定（Outcome）</div>
+          <div class="chain-step-desc">判断Journey是否达到目标：客户是否回复？预约是否确认？订单是否创建？<strong>结果必须有可验证的证据，不能靠AI"觉得"完成了。</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>几个容易混淆的例子</h3>
+    <table class="compare-table">
+      <tr>
+        <th>信号</th>
+        <th>不能直接做的</th>
+        <th>正确的做法</th>
+      </tr>
+      <tr>
+        <td>浏览配置页3次</td>
+        <td>立即触达</td>
+        <td>产生候选建议→检查授权/频控/时机→通过后才触达</td>
+      </tr>
+      <tr>
+        <td>高意向但未试驾</td>
+        <td>启动试驾</td>
+        <td>建议邀约→客户确认后才建立预约</td>
+      </tr>
+      <tr>
+        <td>确认到店预约</td>
+        <td>启动到店接待</td>
+        <td>预约确认与签到事件分开，实际到店才启动接待</td>
+      </tr>
+      <tr>
+        <td>下订</td>
+        <td>自动交付</td>
+        <td>启动交付准备，实际交付仍需车辆/款项/文件条件齐备</td>
+      </tr>
+      <tr>
+        <td>保养临近</td>
+        <td>自动预约</td>
+        <td>先提出可预约方案，客户确认后创建预约</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 触达优化目标 -->
+  <div class="chapter">
+    <div class="chapter-num">触达优化</div>
+    <h2>不是"成交概率最高"，是"触达相比不触达增加多少净价值"</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 优化目标修正</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>按"成交概率最高"排序触达对象。但最容易成交的人，可能不联系也会买；流失风险最高的人，可能已明确不愿再联系。按这两个分数排序，可能浪费资源，甚至增加反感。</p>
+        <p><strong>修正为：</strong>真正要判断的是——这次触达，相比不触达，预计增加多少净业务价值？要考虑增量成交、毛利、折扣成本、触达成本及退订/投诉影响。还需要保留"不联系"选项。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">增量净价值公式（概念性）</div>
+      <div class="thesis-text">
+        <p><strong>增量价值 = （触达后的成交概率 - 不触达的成交概率）× 预期毛利</strong></p>
+        <p><strong>净价值 = 增量价值 - 折扣成本 - 触达成本 - 退订/投诉风险成本</strong></p>
+        <p>只有净价值 > 0 且通过授权/频控检查，才执行触达。</p>
+        <p><strong>关键：</strong>必须通过留出对照组或合理实验验证增量，不能只看触达后的成交率——那会把"本来就会买的人"算成触达的功劳。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-10">
+<summary><span class="review-number">10</span><span>保留“联系谁能多卖”，修正成本口径和适用范围</span><small>计算修正</small></summary>
+<div class="review-body"><blockquote>原句：概率差×预期毛利，再减折扣成本；只有净价值&gt;0才执行触达。</blockquote><p><b>修改理由：</b>折扣会改变毛利，若毛利已经扣过折扣，再减一次就重复。营销选择也不能决定是否履行客户已预约的通知、必要安全提醒等服务。</p><p class="review-replacement"><b>建议文字：</b>可替换为：比较相同观察期内，“采用这套营销策略”与“不采用或沿用现有策略”的预期贡献利润差，再扣除尚未计入的新增执行成本。折扣和履约成本只算一次。该判断用于可选营销；必要服务按服务规则执行。是否真的多卖，需要对照实验验证。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="note">
+      <strong>因果漏洞：</strong>文章之前把"预测谁会买"写成了"知道联系谁能多卖"，这是最重要的因果漏洞。
+      预测模型只能告诉你"谁可能买"，不能告诉你"联系谁能多卖"。后者需要因果推断和实验验证。
+    </div>
+  </div>
+
+  <!-- 统一触达控制层 -->
+  <div class="chapter">
+    <div class="chapter-num">统一控制</div>
+    <h2>跨Journey的统一触达控制层</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 新增控制层</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>每个Journey单独看都合理，叠加后可能变成：DCC电话、销售企微、金融短信、保养提醒、活动邀请同一天到达。</p>
+        <p><strong>修正为：</strong>在所有Journey上方设置统一触达控制层。"客户永远不会掉出系统"应改为：每个活动目标都有明确去向，也允许客户退出。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">统一触达控制层必须包含</div>
+      <div class="thesis-text">
+        <p><strong>1. 联系授权：</strong>客户是否授权被联系？通过什么渠道？是否可以撤回？</p>
+        <p><strong>2. 免打扰时间：</strong>什么时间段不能联系？节假日是否暂停？</p>
+        <p><strong>3. 跨渠道频率上限：</strong>同一客户每周最多被联系几次？不同渠道是否合并计算？</p>
+        <p><strong>4. 客户归属与任务认领：</strong>多门店、多销售之间，客户归谁？任务谁认领？</p>
+        <p><strong>5. 多任务优先级与冲突处理：</strong>同一天有多个触达任务，先执行哪个？是否合并？</p>
+        <p><strong>6. 拒绝/投诉/失联后的暂停与终止：</strong>客户明确拒绝后，哪些Journey必须暂停？多久后可以重新尝试？</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-11">
+<summary><span class="review-number">11</span><span>保留“同一天被多方轰炸”的汽车痛点，补目的和并发控制</span><small>补充规则</small></summary>
+<div class="review-body"><blockquote>原句：客户是否授权被联系？／同一客户每周最多被联系几次？</blockquote><p><b>修改理由：</b>保养预约通知和新车促销并非同一种联系；同意一次咨询也不等于同意长期营销。DCC 和销售若同时检查“还能联系一次”，仍可能一起发出。</p><p class="review-replacement"><b>建议文字：</b>建议补充：联系规则按业务目的、渠道和负责组织区分。多个任务共用同一联系额度，执行前统一占用并复核；客户撤回后及时停止相应营销。拒绝营销、投诉和暂时未接通分别处理。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+  </div>
+
+  <!-- 技术架构 -->
+  <div class="chapter">
+    <div class="chapter-num">技术架构</div>
+    <h2>三层架构：OneID（严谨版）+ Journey编排层 + Action Guard（完整版）</h2>
+
+    <h3>OneID：不是看到相同手机号就归为一个人</h3>
+    <div class="correction">
+      <div class="correction-label">CORRECTION · OneID修正</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>OneID被写得过于简单。手机号可能共享、换号；车牌对应车辆，不直接等于驾驶人；购车人、付款人、实际用车人可能不同。多门店和主机厂也未必能共享全部客户信息。</p>
+        <p><strong>修正为：</strong>OneID应保留身份关联依据、置信度、有效期、可撤销合并和组织权限。不能看到相同手机号或车牌就强制归为一个人。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">LAYER 01 · 数据层（OneID + OneGraph，严谨版）</div>
+      <div class="thesis-text">
+        <p><strong>OneID：</strong>手机号/企微/车牌/人脸/到店记录的关联，但每条关联必须有：依据（什么证据关联的）、置信度（多确定）、有效期（多久需要重新验证）、可撤销（发现错误可以拆分）、组织权限（哪些门店/部门能看到）。</p>
+        <p><strong>OneGraph：</strong>客户的所有关系和状态统一建模，但要区分：购车人/付款人/实际用车人/驾驶人可能是不同的人。</p>
+        <p><strong>系统集成：</strong>"在系统上面加一层"仍需要接口、事件、主数据、冲突裁决、权限和回写。它能减少替换范围，不能消除集成成本。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">LAYER 02 · Journey编排层（六步运行链 + 统一触达控制）</div>
+      <div class="thesis-text">
+        <p><strong>Journey定义：</strong>每个Journey有对象、目标、触发、责任、退出、证据。</p>
+        <p><strong>六步运行链：</strong>信号→候选→资格检查→执行→回执→结果判定。</p>
+        <p><strong>统一触达控制：</strong>授权、频控、冲突、退出，在所有Journey之上统一执行。</p>
+        <p><strong>上下文引擎：</strong>根据Journey阶段动态加载相关上下文，不是把所有信息都塞给AI。</p>
+      </div>
+    </div>
+
+    <h3>Action Guard：不只是"高风险找人审批"</h3>
+    <div class="correction">
+      <div class="correction-label">CORRECTION · Action Guard修正</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>Action Guard被简化成"高风险找人审批"。但即使某个折扣在额度内，也要检查活动有效期、适用车型、客户资格、库存、金融产品条件和报价版本。</p>
+        <p><strong>修正为：</strong>审批必须绑定对象、参数、金额、版本和有效期。不能审批了一个方案，执行时换了另一套参数。合同签署、支付、库存锁定发生部分成功时，也需要对账和补偿。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">LAYER 03 · 执行层（Action Guard完整版 + 实时副驾）</div>
+      <div class="thesis-text">
+        <p><strong>Action Guard完整检查：</strong>活动有效期、适用车型、客户资格、库存可用性、金融产品条件、报价版本、权限额度、人工审批要求。</p>
+        <p><strong>审批绑定：</strong>每次审批绑定具体的对象、参数、金额、版本和有效期，执行时必须与审批一致。</p>
+        <p><strong>对账与补偿：</strong>部分成功（如合同签了但支付失败）时，必须有对账机制和补偿流程。超时（系统没返回）不等于没执行，必须有确认机制。</p>
+        <p><strong>职责分离：</strong>Context Engine给出有依据的上下文、判断和动作提案；执行宿主与业务系统负责可信授权、调用和回执。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 产品形态 -->
+  <div class="chapter">
+    <div class="chapter-num">产品形态</div>
+    <h2>不是"帮你做10个Journey"，是"给你一个Journey编排平台"</h2>
+
+    <div class="correction">
+      <div class="correction-label">POSITIONING · 产品定位</div>
+      <div class="correction-text">
+        <p><strong>项目制定位：</strong>"我帮你做10个Journey"——定制化、6个月上线、做完就结束、改起来要排期。</p>
+        <p><strong>平台制定位：</strong>"我给你一个Journey编排平台，你的业务人员自己就能快速搭、快速上线、运行时持续优化"——可复制、几天上线、越用越有价值。</p>
+        <p><strong>客户真正想买的是平台，不是项目。</strong>这就是 Sierra 的 Ghostwriter + Agent Studio 模式——卖平台，不是卖项目。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-12" open>
+<summary><span class="review-number">12</span><span>平台方向保留，修改对所有客户和 Sierra 的推断</span><small>定位修正</small></summary>
+<div class="review-body"><blockquote>原句：客户真正想买的是平台，不是项目。这就是 Sierra 的 Ghostwriter + Agent Studio 模式。</blockquote><p><b>修改理由：</b>通用工作台上开发多种 Journey，符合你的产品目标。需要修改的是“所有客户都想买平台”的断言，以及由厂商工具推断其实际合同和交付模式。无需因此把产品改回定制项目。</p><p class="review-replacement"><b>建议文字：</b>可替换为：我们交付的是通用 Journey 平台，支持客户持续开发线索跟进、试驾邀约、报价审批和基盘运营等应用。首批应用可以协助客户建设，后续由业务团队在已有工具与权限范围内维护。Ghostwriter 可作为构建体验的参考，其商业交付模式需另行核实。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <h3>平台的六大核心能力</h3>
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 01 · Journey设计器</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>声明式/可视化定义Journey——对象、目标、触发、上下文加载规则、动作、退出条件、完成证据。不是写代码，是配置。</p>
+        <p><strong>客户价值：</strong>业务人员（运营/产品/销售管理）自己就能搭Journey，不用排期等工程师。新业务场景几天就能上线，不是几个月。</p>
+        <p><strong>类比：</strong>Sierra的Ghostwriter——"构建Agent的Agent"，让非工程师也能快速构建Journey。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-13" open>
+<summary><span class="review-number">13</span><span>这里缺少你最核心的“材料变 Journey”入口</span><small>关键补充</small></summary>
+<div class="review-body"><blockquote>原句：声明式/可视化定义Journey……不是写代码，是配置。</blockquote><p><b>修改理由：</b>这段把工作台写成了配置编辑器，没有充分体现 PLM 和业务专家把 SOP、讨论稿、录音、截图放进去形成应用的主张。这是应补强的产品差异，而非删掉汽车案例。</p><p class="review-replacement"><b>建议文字：</b>建议改为：PLM 或业务专家上传企业 SOP、讨论稿、优秀销售录音和业务截图，系统提炼候选 Journey，并标出来源、冲突与待补信息。业务专家确认后，绑定已有规则和工具，经过验证形成线索邀约、试驾预约、报价跟进等应用；新接口由技术人员接入。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 02 · 上下文引擎（Context Engine）</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>运行时根据当前Journey和客户状态，动态加载相关上下文——OneID客户身份、OneGraph关系图谱、业务规则、知识库、历史记忆、术语表。</p>
+        <p><strong>客户价值：</strong>每个Journey自动获得正确的上下文，不用每个场景重新接数据、重新写规则。上下文一次建模，所有Journey复用。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 03 · Action Guard（执行护栏）</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>运行时执行护栏——权限检查、审批流程、版本绑定、活动有效期、客户资格、库存校验、对账补偿、超时处理。</p>
+        <p><strong>客户价值：</strong>敢让AI执行高风险动作（改价格、批贷款、承诺交付），不会"替行长乱批额度"。每个动作都有迹可循、可审计、可回滚。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-14">
+<summary><span class="review-number">14</span><span>保留报价、金融、交付场景，收回“自动批贷、全部可回滚”</span><small>执行修正</small></summary>
+<div class="review-body"><blockquote>原句：敢让AI执行高风险动作（改价格、批贷款、承诺交付）……每个动作可回滚。</blockquote><p><b>修改理由：</b>这些是很好的汽车业务案例，但系统校验不能替银行授予审批权。已发出的承诺或已签署的合同，也不能像撤销一条草稿那样回滚。</p><p class="review-replacement"><b>建议文字：</b>可替换为：AI 可在批准的范围内生成或执行报价，提交金融申请并读取有权系统的审批结果，根据已确认的库存与交付计划答复客户。每次操作保留记录；可撤销的操作按规则撤销，不可直接撤销的进入更正、补偿或人工处理。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 04 · 统一触达控制</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>跨Journey的统一触达管理层——联系授权、免打扰时间、跨渠道频控、客户归属与任务认领、多任务优先级与冲突处理、拒绝/投诉后的暂停终止。</p>
+        <p><strong>客户价值：</strong>不会出现DCC电话+销售企微+金融短信+保养提醒同一天轰炸客户。每个客户的触达体验是统一的、受控制的。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 05 · 运行时监控与优化</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>每个Journey的实时监控——转化率、流失点、平均时长、增量价值、A/B实验对比、异常告警。</p>
+        <p><strong>客户价值：</strong>上线后能看到效果，持续优化，不是交付完就不管了。哪个Journey效果好就加大投入，哪个有问题就快速调整。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">能力 06 · 连接器（Connectors）</div>
+      <div class="thesis-text">
+        <p><strong>是什么：</strong>预构建的系统连接器——DMS、DCC、SCRM、试驾系统、CDP、企微、短信、电话。开箱即用，不用每个客户从头对接。</p>
+        <p><strong>客户价值：</strong>不替换现有系统，在上面加一层。第一个客户对接过的系统，第二个客户直接复用，边际成本递减。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-15">
+<summary><span class="review-number">15</span><span>“不替换现有系统”保留，“开箱即用”要有范围</span><small>收窄承诺</small></summary>
+<div class="review-body"><blockquote>原句：开箱即用／第一个客户对接过的系统，第二个客户直接复用。</blockquote><p><b>修改理由：</b>同名 DMS 也可能有不同厂商版本、字段和租户权限。已有连接器能减少重复开发，但不能自动消除这些差异。</p><p class="review-replacement"><b>建议文字：</b>可替换为：为已支持的 DMS、DCC、SCRM、企微等提供连接器，复用通用接口与处理逻辑。接入新客户时仍需确认系统版本、字段映射、权限和回写规则；复用成效通过实际适配工时衡量。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <h3>平台制 vs 项目制</h3>
+    <table class="compare-table">
+      <tr>
+        <th style="width:25%">维度</th>
+        <th style="width:35%">项目制（做10个Journey）</th>
+        <th style="width:40%">平台制（Journey编排平台）</th>
+      </tr>
+      <tr>
+        <td><strong>交付物</strong></td>
+        <td>10个定制Journey</td>
+        <td>一个平台 + 最佳实践模板 + 持续运营能力</td>
+      </tr>
+      <tr>
+        <td><strong>上线周期</strong></td>
+        <td>6-12个月</td>
+        <td>第一个Journey几天，平台整体几周</td>
+      </tr>
+      <tr>
+        <td><strong>谁来搭</strong></td>
+        <td>供应商工程师</td>
+        <td>客户业务人员自己搭</td>
+      </tr>
+      <tr>
+        <td><strong>新场景</strong></td>
+        <td>重新立项、排期、开发</td>
+        <td>业务人员自己配置，几天上线</td>
+      </tr>
+      <tr>
+        <td><strong>可复制性</strong></td>
+        <td>每个客户从头做</td>
+        <td>第一个客户的Journey模板，第二个客户复用80%</td>
+      </tr>
+      <tr>
+        <td><strong>商业模式</strong></td>
+        <td>项目费 + 维护费</td>
+        <td>平台订阅费 + 按使用量/效果计费</td>
+      </tr>
+      <tr>
+        <td><strong>客户粘性</strong></td>
+        <td>项目结束关系就弱了</td>
+        <td>越用越有价值，数据和Journey沉淀在平台上</td>
+      </tr>
+      <tr>
+        <td><strong>边际成本</strong></td>
+        <td>每个客户都是100%定制</td>
+        <td>连接器和模板复用，边际成本递减</td>
+      </tr>
+    </table>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-16">
+<summary><span class="review-number">16</span><span>保留平台与项目的比较，调整没有依据的数字和绝对词</span><small>承诺修正</small></summary>
+<div class="review-body"><blockquote>原句：第一个Journey几天，平台整体几周／复用80%／每个客户都是100%定制。</blockquote><p><b>修改理由：</b>比较应采用相同范围；平台首建与成熟模板配置也不是同一件事。项目也能复用，平台也需要实施。后面的“一句话定位”沿用了这些承诺，应同步修改。</p><p class="review-replacement"><b>建议文字：</b>表格建议改为：上线周期＝按数据接入、政策确认、配置测试和试运行分别估算；谁来搭＝业务专家定义，技术团队接入，双方验证；可复制性＝复用模板和连接器，调整客户政策；商业模式＝平台授权可叠加用量及实施服务。复用比例和上线天数待实测后填写。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="note-cyan">
+      <strong>一句话定位：</strong><br>
+      <strong>Journey编排平台：让业务人员在几天内搭建、上线并优化一个受授权约束的客户Journey，而不是等工程师6个月做一套定制系统。</strong>
+      <br><br>
+      客户买到的不是"10个Journey"，是"快速构建任意Journey的能力"。
+      第一个Journey是示范，后面的Journey客户自己就能做——这才是平台的价值。
+    </div>
+  </div>
+
+  <!-- 系统难点 -->
+  <div class="chapter">
+    <div class="chapter-num">系统难点</div>
+    <h2>模型只解决20%，剩下80%是模型解决不了的</h2>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-17">
+<summary><span class="review-number">17</span><span>保留“难点不只在模型”，删除无口径的占比</span><small>证据修正</small></summary>
+<div class="review-body"><blockquote>原句：模型只解决20%，剩下80%是模型解决不了的。</blockquote><p><b>修改理由：</b>没有衡量口径，20/80 只是修辞。表中“Journey设计模型不能做”又与前文材料生成 Journey 的方向冲突；模型可以辅助，业务责任不能交给模型。下文“90%失败”同样需要来源。</p><p class="review-replacement"><b>建议文字：</b>标题可改为：模型之外，还要打通汽车业务的数据、执行和组织。表格“模型能做吗”可改为“模型能辅助什么、谁负责确认”：模型辅助识别、整理和建议；业务专家确认政策，工程系统保障接入与权限。删除没有来源的20%、80%和90%。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <table class="compare-table">
+      <tr>
+        <th style="width:18%">维度</th>
+        <th style="width:42%">真正的难点</th>
+        <th style="width:40%">模型能做吗</th>
+      </tr>
+      <tr>
+        <td><strong>客户身份</strong></td>
+        <td>OneID统一——15套系统各有各的客户ID，关联需要置信度和可撤销</td>
+        <td style="color:#f87171;">不能，这是数据工程</td>
+      </tr>
+      <tr>
+        <td><strong>数据质量</strong></td>
+        <td>客户信息分散、缺失、冲突，模型喂进去的是垃圾</td>
+        <td style="color:#f87171;">不能，垃圾进垃圾出</td>
+      </tr>
+      <tr>
+        <td><strong>Journey设计</strong></td>
+        <td>能力域怎么拆、实际Journey的对象/目标/触发/退出/证据怎么定义</td>
+        <td style="color:#f87171;">不能，这是业务架构</td>
+      </tr>
+      <tr>
+        <td><strong>触达优化</strong></td>
+        <td>增量净价值计算、因果推断、实验设计</td>
+        <td style="color:#fbbf24;">部分能，但核心是统计方法+实验</td>
+      </tr>
+      <tr>
+        <td><strong>执行权限</strong></td>
+        <td>Action Guard完整检查、审批绑定、对账补偿</td>
+        <td style="color:#f87171;">不能，这是工程+合规</td>
+      </tr>
+      <tr>
+        <td><strong>系统集成</strong></td>
+        <td>15套系统打通，事件驱动，冲突裁决，回写</td>
+        <td style="color:#f87171;">不能，这是系统工程</td>
+      </tr>
+      <tr>
+        <td><strong>组织变革</strong></td>
+        <td>销售愿不愿意用、流程要不要改、KPI怎么变</td>
+        <td style="color:#f87171;">不能，这是管理问题</td>
+      </tr>
+    </table>
+
+    <div class="note-cyan">
+      <strong>模型是"引擎"，Journey编排是"变速箱和方向盘"，Action Guard是"刹车和安全带"。</strong>
+      引擎再强，没有方向盘和刹车也不能上路。90%的企业AI项目失败，不是因为模型不够强，是因为数据、流程和治理没打通<span class="source-tag source-tbd">待验证</span>。
+    </div>
+  </div>
+
+  <!-- 被动挽留vs主动触达 -->
+  <div class="chapter">
+    <div class="chapter-num">深度对比</div>
+    <h2>被动挽留 vs 主动触达：范围不同，难度不能简单比较</h2>
+
+    <div class="correction">
+      <div class="correction-label">CORRECTION · 对比修正</div>
+      <div class="correction-text">
+        <p><strong>之前的问题：</strong>把单次订阅挽留与汽车销售全生命周期比较，范围不对等；也未经证明就假设订阅数据完整、无需复杂审批、效果即时可见。客户当场接受降级，并不证明长期留存或净收入改善。</p>
+        <p><strong>修正为：</strong>主动营销额外增加了触达对象选择、联系许可、资源分配和长周期归因问题；具体难度仍取决于业务范围、系统条件和风险。</p>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <tr>
+        <th style="width:25%">维度</th>
+        <th style="width:35%">被动挽留（订阅取消场景）</th>
+        <th style="width:40%">主动触达（汽车零售）</th>
+      </tr>
+      <tr>
+        <td><strong>触发</strong></td>
+        <td>客户主动发起，信号明确</td>
+        <td>需要从海量数据中识别信号，信号模糊</td>
+      </tr>
+      <tr>
+        <td><strong>联系许可</strong></td>
+        <td>客户已在对话中，无需额外许可</td>
+        <td>需要检查授权、频控、免打扰时间</td>
+      </tr>
+      <tr>
+        <td><strong>目标</strong></td>
+        <td>相对单一：留住客户</td>
+        <td>多元：邀约/试驾/报价/成交/增换购，不同阶段目标不同</td>
+      </tr>
+      <tr>
+        <td><strong>执行复杂度</strong></td>
+        <td>改套餐是标准化操作</td>
+        <td>报价/优惠/金融涉及权限、审批、版本绑定</td>
+      </tr>
+      <tr>
+        <td><strong>效果评估</strong></td>
+        <td>当场可见是否挽留，但长期留存仍需跟踪</td>
+        <td>长周期，从触达到成交可能隔数月，需因果推断</td>
+      </tr>
+      <tr>
+        <td><strong>人的角色</strong></td>
+        <td>低风险场景可全自动</td>
+        <td>人是核心决策者，AI是副驾</td>
+      </tr>
+    </table>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-18">
+<summary><span class="review-number">18</span><span>保留汽车主动经营的差异，避免简化订阅挽留</span><small>比较修正</small></summary>
+<div class="review-body"><blockquote>原句：客户已在对话中，无需额外许可／改套餐是标准化操作。</blockquote><p><b>修改理由：</b>客户发起服务对话，不代表授权后续促销和跨渠道联系。改套餐也可能有账期、资格、客户确认和计费一致性要求。</p><p class="review-replacement"><b>建议文字：</b>对应两格改为：①可围绕客户当前请求提供服务，新增营销或跨渠道联系另行检查；②套餐变更仍需满足资格、确认与计费规则，复杂度取决于具体产品。汽车主动触达额外面临找人、找时机和长周期评估的问题，这条主线保留。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="note">
+      <strong>严谨表述：</strong>主动触达相比被动挽留，额外增加了触达对象选择、联系许可管理、资源分配和长周期归因问题。
+      但具体难度差异取决于业务范围、系统条件和风险控制，不能简单说"一个容易一个难"。
+      两者都需要长期结果和因果评估——客户当场接受降级不证明长期留存改善，折扣也可能给本来不会取消的人造成收入损失。
+    </div>
+  </div>
+
+  <!-- 客户价值 -->
+  <div class="chapter">
+    <div class="chapter-num">客户价值</div>
+    <h2>什么能打动客户：受授权约束的Journey编排，不是"AI主动成交"</h2>
+
+    <p>以下亮点中的数字均标注来源类型，未经验证的数字不能直接对客户讲。</p>
+
+    <div class="thesis-card">
+      <div class="thesis-label">亮点 01 · 线索不浪费：每个客户都被及时响应</div>
+      <div class="thesis-text">
+        <p><strong>价值：</strong>线索留资后快速响应，自动确认需求和意向，高意向自动分配销售，低意向自动进入培育。</p>
+        <p><strong>数字：</strong>"5分钟内联系比30分钟后接通率高10倍"<span class="source-tag source-research">行业研究</span>——需标注具体研究来源和样本。</p>
+        <p><strong>注意：</strong>"一个AI顶3个DCC"<span class="source-tag source-tbd">待验证</span>——不能直接对客户讲，需要试点数据支撑。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-19">
+<summary><span class="review-number">19</span><span>线索响应痛点和客户价值保留，数字补证</span><small>证据修正</small></summary>
+<div class="review-body"><blockquote>原句：5分钟内联系比30分钟后接通率高10倍（行业研究）。</blockquote><p><b>修改理由：</b>尚无原始研究出处，不能先标为“行业研究”；接通、线索确认、成交也可能是不同指标。这里应修改数字表达，而不是把线索浪费这一痛点删掉。</p><p class="review-replacement"><b>建议文字：</b>可替换为：缩短留资后的首次响应时间，减少无人跟进和转交遗漏。试点记录首次响应时长、有效联系率、需求确认率和邀约率。原“10倍”在找到适用研究及口径前标为待核验；“一个AI顶3个DCC”同样不能作为承诺。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="thesis-card">
+      <div class="thesis-label">亮点 02 · 销售能力沉淀：最佳实践可复制</div>
+      <div class="thesis-text">
+        <p><strong>价值：</strong>把优秀销售的话术、判断、跟进策略沉淀成Journey和上下文规则，新人也能按标准流程执行。</p>
+        <p><strong>注意：</strong>"复制金牌销售"存在选择偏差——业绩可能来自客源、资历、价格权限与门店条件，不能只抽取话术就认定复制了能力。"新人达到金牌销售80%"<span class="source-tag source-tbd">待验证</span>。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">亮点 03 · 全旅程可视化：每个环节流失点透明</div>
+      <div class="thesis-text">
+        <p><strong>价值：</strong>从线索到成交，每个环节的转化率、流失点、改进建议一目了然。销售管理从"拍脑袋"变成"看数据"。</p>
+        <p><strong>前提：</strong>需要各系统数据打通，OneID关联准确，否则可视化的是错误数据。</p>
+      </div>
+    </div>
+
+    <div class="thesis-card">
+      <div class="thesis-label">亮点 04 · 基盘客户主动经营：增换购机会不流失</div>
+      <div class="thesis-text">
+        <p><strong>价值：</strong>AI主动识别换车信号（车龄/里程/浏览新车/咨询置换），推动增换购。基盘客户从"被动保养"变成"主动经营"。</p>
+        <p><strong>数字：</strong>"增换购率从5%到10%"<span class="source-tag source-estimate">情景测算</span>——需要说明假设条件和验证方法，不能直接承诺。</p>
+      </div>
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-20">
+<summary><span class="review-number">20</span><span>基盘主动经营保留，测算要写清分母与时间</span><small>证据修正</small></summary>
+<div class="review-body"><blockquote>原句：增换购率从5%到10%（情景测算）。</blockquote><p><b>修改理由：</b>这个业务目标有意义，但必须说明是哪些车主、观察多久、如何识别真正增量。本文后面又把同一数字标为“待验证”，口径不一致。</p><p class="review-replacement"><b>建议文字：</b>建议改为：在有联系依据的基盘客户中识别置换咨询、车龄和用车变化等信号，交给明确负责人跟进。若保留5%→10%，注明“假设示例，非试点结果”，并写清客户范围、观察期、基线与对照方法；证据说明处同步。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+
+    <div class="thesis-card">
+      <div class="thesis-label">亮点 05 · 低风险上线：不替换现有系统</div>
+      <div class="thesis-text">
+        <p><strong>价值：</strong>Journey编排层架在现有系统上面，通过API打通，不替换DMS/DCC/SCRM。</p>
+        <p><strong>数字：</strong>"3个月上线见效"<span class="source-tag source-tbd">待验证</span>——必须写清门店范围、已接通系统和验收口径。"加一层"仍需要接口、事件、主数据、冲突裁决、权限和回写，不能消除集成成本。</p>
+      </div>
+    </div>
+
+    <div class="note-cyan">
+      <strong>对客户讲的核心：</strong>不是"AI帮你主动成交"（那是待验证的效果），而是<strong>"帮你建一套受授权约束的Journey编排系统，让每个业务机会都被发现、每个建议都可审查、每次执行都有回执、每个结果都能验证增量价值"</strong>。
+    </div>
+<!-- REVIEW-ADDITION-START -->
+<details class="review-annotation" id="review-21">
+<summary><span class="review-number">21</span><span>把结尾落回汽车业务痛点，去掉“每个都能”的绝对承诺</span><small>表达建议</small></summary>
+<div class="review-body"><blockquote>原句：每个业务机会都被发现……每个结果都能验证增量价值。</blockquote><p><b>修改理由：</b>系统不可能保证发现所有机会，单个成交也不能直接证明营销增量。这里应讲清客户得到什么，保留原文五项价值。末尾“先建契约”可继续作为建设顺序。</p><p class="review-replacement"><b>建议文字：</b>可替换为：帮助车企和经销商减少线索漏接、跟进断档和重复打扰，让试驾顾虑传到报价环节，让售后发现的增换购机会有人接手；把优秀销售经验沉淀为可持续改进的 Journey 应用。运营看得到推进过程，管理能用试点数据判断效果。</p></div></details>
+<!-- REVIEW-ADDITION-END -->
+
+  </div>
+
+  <!-- 数字来源说明 -->
+  <div class="chapter">
+    <div class="chapter-num">证据说明</div>
+    <h2>本文数字的来源分级</h2>
+
+    <table class="compare-table">
+      <tr>
+        <th>标记</th>
+        <th>含义</th>
+        <th>使用要求</th>
+      </tr>
+      <tr>
+        <td><span class="source-tag source-research">行业研究</span></td>
+        <td>有公开研究来源的结论</td>
+        <td>需标注具体研究机构、报告名称、发布时间和样本</td>
+      </tr>
+      <tr>
+        <td><span class="source-tag source-pilot">试点结果</span></td>
+        <td>来自实际试点项目的数据</td>
+        <td>需说明试点范围、时间、样本量和统计方法</td>
+      </tr>
+      <tr>
+        <td><span class="source-tag source-estimate">情景测算</span></td>
+        <td>基于假设的推算</td>
+        <td>需说明假设条件、计算公式和适用边界</td>
+      </tr>
+      <tr>
+        <td><span class="source-tag source-tbd">待验证</span></td>
+        <td>尚未有数据支撑的目标或说法</td>
+        <td>不能直接对客户讲，需先验证</td>
+      </tr>
+    </table>
+
+    <div class="note">
+      <strong>本文中待验证的数字：</strong>"模型只解决20%"、"90%企业AI项目失败"、"一个AI顶3个DCC"、"新人达到金牌销售80%"、"增换购率从5%到10%"、"3个月上线见效"。
+      这些在获得数据支撑前，只能作为内部目标或情景假设，不能作为对客户的承诺。
+    </div>
+  </div>
+
+  <!-- 结语 -->
+  <div class="ending">
+    <h2>先建契约，再谈主动成交</h2>
+    <p>
+      2B车零售AI Native的核心不是"AI主动成交"——那是后续要验证的业务效果。
+    </p>
+    <p>
+      核心是<strong>建设一个以客户目标与业务事件为基础、受授权和规则约束的Journey编排系统</strong>：
+      发现值得推进的业务机会，提供可审查的下一步建议，在获得许可后执行，并用真实结果验证增量价值。
+    </p>
+    <p>
+      先验证"该启动哪个目标、需要哪些事实、允许做什么、凭什么算完成"，
+      等这些契约成立，再通过Harness实现长期等待、工具执行与回执闭环。
+    </p>
+    <p style="color:#5eead4;font-weight:600;margin-top:16px;">
+      "主动成交"是终点，不是起点。<br>
+      起点是把Journey的契约建对、把运行链走通、把授权和证据管严。
+    </p>
+  </div>
+
+</div>
+
+
+<!-- REVIEW-ADDITION-START -->
+<script id="review-controls">
+const notes=[...document.querySelectorAll('.review-annotation')];
+const toggle=document.getElementById('review-toggle');
+toggle.onclick=()=>{const hidden=document.body.classList.toggle('review-hidden');toggle.textContent=hidden?'显示批注':'隐藏批注';toggle.setAttribute('aria-pressed',String(hidden));};
+document.getElementById('review-expand').onclick=()=>{document.body.classList.remove('review-hidden');toggle.textContent='隐藏批注';toggle.setAttribute('aria-pressed','false');notes.forEach(n=>n.open=true);};
+document.getElementById('review-collapse').onclick=()=>notes.forEach(n=>n.open=false);
+function showLinkedNote(){const id=location.hash.slice(1);if(!/^review-\d+$/.test(id))return;const note=document.getElementById(id);if(note){document.body.classList.remove('review-hidden');toggle.textContent='隐藏批注';toggle.setAttribute('aria-pressed','false');note.open=true;note.scrollIntoView();}}
+window.addEventListener('hashchange',showLinkedNote);showLinkedNote();
+</script>
+<!-- REVIEW-ADDITION-END -->
+</body>
+</html>

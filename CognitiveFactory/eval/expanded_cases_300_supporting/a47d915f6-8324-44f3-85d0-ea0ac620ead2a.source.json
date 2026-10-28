@@ -1,0 +1,663 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a47d915f6-8324-44f3-85d0-ea0ac620ead2a",
+  "source_fingerprint": "68e82cc42ad4f592b6753350baf2ac629bc81b4ad77cc7a0d9c6ef6c2343a6c7",
+  "package_fingerprint": "ccd8c5863036ad5e55c0197ef2e5449f3e14302fed539c598804189521a0eb2b",
+  "document": {
+    "title": "市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "8c244da8f952070cb6f812249b771b8f88b4aa3e15d874aa3c1b883b1c0ceb7f",
+      "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.docx.md",
+      "name": "市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 750,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e3f83a3e307d8f2205e53d596db2a6af5292d5a3f491dff00480041456a92e50",
+      "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第一册.pdf.md",
+      "name": "香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第一册.pdf.md",
+      "format": "pdf",
+      "size_bytes": 430431,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6ad12d8ffd20ebfa7c1206f4e699be02ad8751222f2f6f161d4bb8247c991ee5",
+      "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第三册.pdf.md",
+      "name": "香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第三册.pdf.md",
+      "format": "pdf",
+      "size_bytes": 647283,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第二册.pdf.md",
+      "name": "香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第二册.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "fe1fe40695c81e60edf56f33c716e8595f192045bc58c62fba143c7780f744cc",
+      "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.ofd.md",
+      "name": "市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 895,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.docx.md\n\n市交通运输局关于征求《香港北环线支线\n\n接入新皇岗口岸配套工程可行性研究\n\n报告（征求意见稿）》意见的函\n\n各相关单位：\n\n根据市委市政府工作部署，我局负责香港北环线支线接入新皇岗口岸配套工程建设前期工作，目前已形成项目工程可行性研究报告（征求意见稿）。现征求各相关单位意见，请各单位于5月18日前将书面意见反馈我局，若无意见也请书面反馈。\n\n此函。\n\n附件：香港北环线支线接入新皇岗口岸配套工程可行性\n\n研究报告（征求意见稿）\n\n市交通运输局\n\n2026年5月8日\n\n（联系人：欧阳丽君，联系电话：82769967，13410452842）\n\n公开类型：依申请公开",
+    "primary_text_sha256": "39d1c2266b677df7cf73bf15153593cf478187a224ba05d52158decb80e367cc",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fe1fe40695c81e60edf56f33c716e8595f192045bc58c62fba143c7780f744cc",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:177-204",
+            "source_quote": "根据市委市政府工作部署，我局负责香港北环线支线接入新",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e3f83a3e307d8f2205e53d596db2a6af5292d5a3f491dff00480041456a92e50",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第一册.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:29299-29346",
+            "source_quote": "4）《香港铁路标准》（香港路政署 2026 年 2 月） 指挥部办公室）负责本项目建设工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29472-29518",
+            "source_quote": "7）其它相关规范、标准 负责交通运输（道路、枢纽、场站、港口、航道、空港、道路交通、道路",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29587-29596",
+            "source_quote": "负责拟订交通运输",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29627-29640",
+            "source_quote": "牵头开展保障城市道路交通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29677-29706",
+            "source_quote": "负责交通运输工程的建设管理，道路管理，港口的岸线、陆域、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29746-29772",
+            "source_quote": "负责道路运输、城市公共汽电车、城市轨道交通、出租小",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29855-29864",
+            "source_quote": "负责交通运输综合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29879-29902",
+            "source_quote": "负责交通运输的综合协调、统筹全市智慧交通工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29905-29971",
+            "source_quote": "本项目工程范围为香港北环线支线延伸至深圳境内的部分，起自河套 物流与供应链产业发展工作，负责研究制定促进交通运输和物流事业发展、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30096-30130",
+            "source_quote": "深圳市交通运输局，是深圳市政府负责统筹、协调和管理城市轨道交通规",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:39594-39628",
+            "source_quote": "单位，铁四院作为分包单位之一牵头负责北环线支线（深圳段）的工可及",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:39661-39684",
+            "source_quote": "（Binnies）牵头协调联系深港两地设计。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:40441-40460",
+            "source_quote": "行复核落实，提交了北环线支线更新方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47247-47313",
+            "source_quote": "“通道”作用，联合香港园区建设国际一流的科研实验设施集群，集聚全 衔接，推动设施互联、服务共享、创新协作，积极配合香港科技创新发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:48341-48391",
+            "source_quote": "积极配合香港研究北环线支线经河套地区 大项目、国家重点研发计划，共同参与国际大科学计划和大科学工程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120630-120652",
+            "source_quote": "地核查，并减少或避免线路与相关管控因素冲突。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120652-120696",
+            "source_quote": "重点核查并协调线路及 生产性建设活动，在符合现行法律法规前提下，除国家重大战略项目外，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120862-120878",
+            "source_quote": "9.1.1 与三区三线关系核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121171-121236",
+            "source_quote": "通、水利、军事设施等 6 类重点建设项目选址确实难以避让永久基本农 经核查，全线线、站位等均不涉及生态保护红线，不存在空间冲突，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121358-121423",
+            "source_quote": "经核查，全线线、站位等均不涉及永久基本农田，对农田耕种使用无 内，但目前城市开发边界（三区）尚未有针集中建设区、弹性发展区以及",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121738-121802",
+            "source_quote": "经核查，全线线、站位等均位于城镇开发边界以内，符合三区三线 林业部门审批后办理相关行政许可，保证在做好污染防治措施的条件下，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121826-121872",
+            "source_quote": "9.1.2 城市“四线”符合性 经核查，全线线、站位等均不涉及一级水源保护区、二级水源保护",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121907-121957",
+            "source_quote": "展全局有影响的、城市规划中确定的、必须控制的城市绿地、各级文物保 9.1.4 与自然保护地关系核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122278-122302",
+            "source_quote": "经核查，本线不涉及紫线，符合城市紫线管理规定。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6ad12d8ffd20ebfa7c1206f4e699be02ad8751222f2f6f161d4bb8247c991ee5",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第三册.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:17016-17059",
+            "source_quote": "该法特点为： 用于深度<10m 的基坑，配合锚索、微型桩等形成复合土钉后，其围护深度",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:42337-42354",
+            "source_quote": "土刮削下来，达到配合破岩的效果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:45023-45048",
+            "source_quote": "做好冻结和开挖的配合工作，根据开挖后冻结帷幕变形",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:46204-46270",
+            "source_quote": "散、车辆检修，在区间隧道行车方向左侧设置纵向疏散平台、行车方向右 前尚缺河床冲刷标高相关资料，因此建议下阶段根据冲刷标高复核隧道覆",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:50441-50508",
+            "source_quote": "2）地下结构的防水设计，应根据气候条件、工程地质和水文地质状况、 配合比、最大水胶比和单方混凝土的胶凝材料最小用量等，应符合耐久性",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54977-55038",
+            "source_quote": "少至最小程度，同时各系统设计中应协调配合，限制杂散电流向地铁外部 8）增加钢弹簧浮置板轨下净空，隔振器盖板顶面增设橡胶层。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:71038-71065",
+            "source_quote": "分线端子接线至电动二通阀及风机盘管（均由动照负责）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:76722-76767",
+            "source_quote": "加强车站布局配合、优化车站内部设备用房的合理布置与风道关系： 平均能效系数（TCOP）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:76768-76808",
+            "source_quote": "可以通过与建筑配合，尽量将车站中各区域使用功能、环境控制参数要 （5）设备节能",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:84031-84114",
+            "source_quote": "车站消防泵组的负责范围为 1 站半区间（深圳 6L/min · m2 ， 采 用 快 速 响 应 喷 头 ， 最 不 利 点 喷 头 的 工 作 压 力 不 小 于",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:89845-89864",
+            "source_quote": "需有建筑、环控专业配合保证空间密闭",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:90073-90098",
+            "source_quote": "消防器材的选型应严格按照国家相关规范、规定办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:92646-92685",
+            "source_quote": "切除三级负荷，由另一台 10/0.4kV 配电变压器负责向全所供电范围内的",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94025-94088",
+            "source_quote": "二级负荷的供电要求：由低压一、二级负荷母线馈出一路电源供电， 9）在车站两端环控负荷集中处设置环控电控室，负责环控设备的供",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94596-94628",
+            "source_quote": "12）智能环控系统（大系统、小系统）由环控二级负荷柜负责配电。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94629-94687",
+            "source_quote": "2）动力配电采用以放射式为主，放射式和树干式相结合的供电方 智能环控系统（水系统）由变电所三级负荷低压柜负责配电",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:96075-96134",
+            "source_quote": "3）照明总箱负责向设备区、公共区、站台板下的正常照明供电， 5 车站站台（地下站） 150 15 5 5.5 地面",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:96135-96194",
+            "source_quote": "EPS 电源装置负责向设备区、公共区的备用照明及应急导向供电，后备时 6 车站控制室 300 300 1 8 工作面",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:106159-106227",
+            "source_quote": "中心子系统主要负责外部信息流的采集、播出版式的编辑、视频流的 根据港铁技术标准，在车站设置乘客 Wi-Fi 系统，由运营商自行建设，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:111586-111615",
+            "source_quote": "制设备协同配合，为列车提供连续的自动控制服务，如下图所示。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:111998-112020",
+            "source_quote": "互配合，控制中心对线路上的列车进行集中管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:118205-118238",
+            "source_quote": "列车司机负责对车载 ATP/ATO 设备的状态行驶进行监督， 门。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122229-122289",
+            "source_quote": "根据运营需要还可办理员工票、纪念票、乘次票、旅游 令，使某个车站、部分车站或全部集中管理车站的 AFC 系统处于降级运",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122891-122931",
+            "source_quote": "修由 AFC 维修班组人员和 AFC 车间巡检人员负责，车间维修由 AFC 车",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 49,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fe1fe40695c81e60edf56f33c716e8595f192045bc58c62fba143c7780f744cc",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:177-204",
+            "source_quote": "根据市委市政府工作部署，我局负责香港北环线支线接入新",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e3f83a3e307d8f2205e53d596db2a6af5292d5a3f491dff00480041456a92e50",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第一册.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:29299-29346",
+            "source_quote": "4）《香港铁路标准》（香港路政署 2026 年 2 月） 指挥部办公室）负责本项目建设工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29472-29518",
+            "source_quote": "7）其它相关规范、标准 负责交通运输（道路、枢纽、场站、港口、航道、空港、道路交通、道路",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29587-29596",
+            "source_quote": "负责拟订交通运输",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29627-29640",
+            "source_quote": "牵头开展保障城市道路交通",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29677-29706",
+            "source_quote": "负责交通运输工程的建设管理，道路管理，港口的岸线、陆域、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29746-29772",
+            "source_quote": "负责道路运输、城市公共汽电车、城市轨道交通、出租小",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29855-29864",
+            "source_quote": "负责交通运输综合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29879-29902",
+            "source_quote": "负责交通运输的综合协调、统筹全市智慧交通工作；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:29905-29971",
+            "source_quote": "本项目工程范围为香港北环线支线延伸至深圳境内的部分，起自河套 物流与供应链产业发展工作，负责研究制定促进交通运输和物流事业发展、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30096-30130",
+            "source_quote": "深圳市交通运输局，是深圳市政府负责统筹、协调和管理城市轨道交通规",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:39594-39628",
+            "source_quote": "单位，铁四院作为分包单位之一牵头负责北环线支线（深圳段）的工可及",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:39661-39684",
+            "source_quote": "（Binnies）牵头协调联系深港两地设计。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:40441-40460",
+            "source_quote": "行复核落实，提交了北环线支线更新方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47247-47313",
+            "source_quote": "“通道”作用，联合香港园区建设国际一流的科研实验设施集群，集聚全 衔接，推动设施互联、服务共享、创新协作，积极配合香港科技创新发展",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:48341-48391",
+            "source_quote": "积极配合香港研究北环线支线经河套地区 大项目、国家重点研发计划，共同参与国际大科学计划和大科学工程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120630-120652",
+            "source_quote": "地核查，并减少或避免线路与相关管控因素冲突。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120652-120696",
+            "source_quote": "重点核查并协调线路及 生产性建设活动，在符合现行法律法规前提下，除国家重大战略项目外，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:120862-120878",
+            "source_quote": "9.1.1 与三区三线关系核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121171-121236",
+            "source_quote": "通、水利、军事设施等 6 类重点建设项目选址确实难以避让永久基本农 经核查，全线线、站位等均不涉及生态保护红线，不存在空间冲突，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121358-121423",
+            "source_quote": "经核查，全线线、站位等均不涉及永久基本农田，对农田耕种使用无 内，但目前城市开发边界（三区）尚未有针集中建设区、弹性发展区以及",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121738-121802",
+            "source_quote": "经核查，全线线、站位等均位于城镇开发边界以内，符合三区三线 林业部门审批后办理相关行政许可，保证在做好污染防治措施的条件下，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121826-121872",
+            "source_quote": "9.1.2 城市“四线”符合性 经核查，全线线、站位等均不涉及一级水源保护区、二级水源保护",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:121907-121957",
+            "source_quote": "展全局有影响的、城市规划中确定的、必须控制的城市绿地、各级文物保 9.1.4 与自然保护地关系核查",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122278-122302",
+            "source_quote": "经核查，本线不涉及紫线，符合城市紫线管理规定。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6ad12d8ffd20ebfa7c1206f4e699be02ad8751222f2f6f161d4bb8247c991ee5",
+        "path": "验证数据集-300-md/a47d915f6-8324-44f3-85d0-ea0ac620ead2a_市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意/香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第三册.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:17016-17059",
+            "source_quote": "该法特点为： 用于深度<10m 的基坑，配合锚索、微型桩等形成复合土钉后，其围护深度",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:42337-42354",
+            "source_quote": "土刮削下来，达到配合破岩的效果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:45023-45048",
+            "source_quote": "做好冻结和开挖的配合工作，根据开挖后冻结帷幕变形",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:46204-46270",
+            "source_quote": "散、车辆检修，在区间隧道行车方向左侧设置纵向疏散平台、行车方向右 前尚缺河床冲刷标高相关资料，因此建议下阶段根据冲刷标高复核隧道覆",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:50441-50508",
+            "source_quote": "2）地下结构的防水设计，应根据气候条件、工程地质和水文地质状况、 配合比、最大水胶比和单方混凝土的胶凝材料最小用量等，应符合耐久性",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54977-55038",
+            "source_quote": "少至最小程度，同时各系统设计中应协调配合，限制杂散电流向地铁外部 8）增加钢弹簧浮置板轨下净空，隔振器盖板顶面增设橡胶层。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:71038-71065",
+            "source_quote": "分线端子接线至电动二通阀及风机盘管（均由动照负责）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:76722-76767",
+            "source_quote": "加强车站布局配合、优化车站内部设备用房的合理布置与风道关系： 平均能效系数（TCOP）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:76768-76808",
+            "source_quote": "可以通过与建筑配合，尽量将车站中各区域使用功能、环境控制参数要 （5）设备节能",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:84031-84114",
+            "source_quote": "车站消防泵组的负责范围为 1 站半区间（深圳 6L/min · m2 ， 采 用 快 速 响 应 喷 头 ， 最 不 利 点 喷 头 的 工 作 压 力 不 小 于",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:89845-89864",
+            "source_quote": "需有建筑、环控专业配合保证空间密闭",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:90073-90098",
+            "source_quote": "消防器材的选型应严格按照国家相关规范、规定办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:92646-92685",
+            "source_quote": "切除三级负荷，由另一台 10/0.4kV 配电变压器负责向全所供电范围内的",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94025-94088",
+            "source_quote": "二级负荷的供电要求：由低压一、二级负荷母线馈出一路电源供电， 9）在车站两端环控负荷集中处设置环控电控室，负责环控设备的供",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94596-94628",
+            "source_quote": "12）智能环控系统（大系统、小系统）由环控二级负荷柜负责配电。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:94629-94687",
+            "source_quote": "2）动力配电采用以放射式为主，放射式和树干式相结合的供电方 智能环控系统（水系统）由变电所三级负荷低压柜负责配电",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:96075-96134",
+            "source_quote": "3）照明总箱负责向设备区、公共区、站台板下的正常照明供电， 5 车站站台（地下站） 150 15 5 5.5 地面",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:96135-96194",
+            "source_quote": "EPS 电源装置负责向设备区、公共区的备用照明及应急导向供电，后备时 6 车站控制室 300 300 1 8 工作面",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:106159-106227",
+            "source_quote": "中心子系统主要负责外部信息流的采集、播出版式的编辑、视频流的 根据港铁技术标准，在车站设置乘客 Wi-Fi 系统，由运营商自行建设，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:111586-111615",
+            "source_quote": "制设备协同配合，为列车提供连续的自动控制服务，如下图所示。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:111998-112020",
+            "source_quote": "互配合，控制中心对线路上的列车进行集中管理；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:118205-118238",
+            "source_quote": "列车司机负责对车载 ATP/ATO 设备的状态行驶进行监督， 门。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122229-122289",
+            "source_quote": "根据运营需要还可办理员工票、纪念票、乘次票、旅游 令，使某个车站、部分车站或全部集中管理车站的 AFC 系统处于降级运",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:122891-122931",
+            "source_quote": "修由 AFC 维修班组人员和 AFC 车间巡检人员负责，车间维修由 AFC 车",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于征求《香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "香港北环线支线接入新皇岗口岸配套工程可行性研究报告（征求意见稿）技術_第二册.pdf.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

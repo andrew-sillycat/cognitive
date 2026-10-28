@@ -267,6 +267,35 @@ class CheckLayoutRegressionTest(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
+    def test_action_pkg_import_rejected(self):
+        errors = self.run_check({"platform/transport/h.go": 'package t\nimport "dintal.io/harvest/aip/action"\n'})
+        self.assertTrue(any("aip/action" in e for e in errors), errors)
+
+    def test_action_pkg_import_old_argue_archive_not_scanned(self):
+        files = {
+            "old_argue/closures/legacy-action/aip/action/block_executor.go": 'package action\nimport "dintal.io/harvest/aip/action"\n',
+            "platform/transport/h.go": 'package t\n',
+        }
+        self.assertEqual(self.run_check(files), [])
+
+    def test_action_retired_frontend_identifier_rejected(self):
+        errors = self.run_check({"web/src/fde/api/a.ts": "export function runOrchestration() {}\n"})
+        self.assertTrue(any("retired orchestration" in e and "runOrchestration" in e for e in errors), errors)
+
+    def test_action_retired_frontend_view_identifier_rejected(self):
+        errors = self.run_check({"web/src/fde/views/v.vue": "<script>CapabilityOrchestrationView</script>\n"})
+        self.assertTrue(any("retired orchestration" in e and "CapabilityOrchestrationView" in e for e in errors), errors)
+
+    def test_active_capability_word_not_false_positive(self):
+        # The active platform/capability OAG availability list and capability
+        # runtime are not retired orchestration symbols; a bare "capability"
+        # word must not trip the orchestration guard.
+        files = {
+            "platform/capability/service.go": "package capability\nfunc List() {}\n",
+            "web/src/fde/api/a.ts": "export function getCapabilityProviders() {}\n",
+        }
+        self.assertEqual(self.run_check(files), [])
+
     def test_fde_retired_frontend_identifier_rejected(self):
         errors = self.run_check({"web/src/fde/api/a.ts": "export function runFactoryWorkspaceRelease() {}\n"})
         self.assertTrue(any("retired fde runtime" in e and "runFactoryWorkspaceRelease" in e for e in errors), errors)

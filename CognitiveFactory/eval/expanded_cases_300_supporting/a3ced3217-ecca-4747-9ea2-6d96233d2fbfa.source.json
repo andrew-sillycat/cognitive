@@ -1,0 +1,463 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a3ced3217-ecca-4747-9ea2-6d96233d2fbfa",
+  "source_fingerprint": "bd80b4a0e09aa60d00c99c926778a4d3603d8824405c5b313c673ec62ff739f6",
+  "package_fingerprint": "bcbe6116054620fbae93cd9b50105f519fed60a59a038f94cb7457d9b1f037ba",
+  "document": {
+    "title": "河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条例&gt;的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "0621f9c9b6c09b544b6ae234ea06a48520a7aef931a23994a7064fd7951ee958",
+      "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.docx.md",
+      "name": "河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.docx.md",
+      "format": "docx",
+      "size_bytes": 1522,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a3517ad42d80ac8cef7d55e0e894c438813c24d912e52e1a9817a9dac76ad8bb",
+      "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件1：关于落实《河套深港科技创新合作区深圳园区条例》的工作方案.docx.md",
+      "name": "附件1：关于落实《河套深港科技创新合作区深圳园区条例》的工作方案.docx.md",
+      "format": "docx",
+      "size_bytes": 6297,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f67113fb8fbafe3f77ee86deac21ee82104d121cdeec5cb4a8dbe960896c840b",
+      "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件2：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作要点.doc.md",
+      "name": "附件2：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作要点.doc.md",
+      "format": "doc",
+      "size_bytes": 10160,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "fe49e62c932b3f8d9b4bda6832404526206bef26b14a43048f48eecb0256c1fd",
+      "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件3：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作调度台账.et.md",
+      "name": "附件3：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作调度台账.et.md",
+      "format": "et",
+      "size_bytes": 34768,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "fa4e61f688b8273aa9377897c85497195ffea5ec1dc6994ac6994399c47bb938",
+      "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.ofd.md",
+      "name": "河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1617,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.docx.md\n\n河套发展署关于征求落实《深圳经济特区河套深港科技创新合作区深圳园区条例》\n\n工作方案意见的函\n\n各有关单位：\n\n《深圳经济特区河套深港科技创新合作区深圳园区条例》（以下简称《条例》）已于3月1日正式实施。为推动《条例》各项规定落实到位，高质量、高标准、高水平建设河套深圳园区，配合市人大常委会法工委做好《条例》立法评估检查工作，我署起草了落实《条例》有关工作方案（详见附件1）、工作要点（详见附件2）及工作调度台账(详见附件3），进一步细化工作举措、明确责任分工。\n\n为确保该《工作方案》、《工作要点》和《工作调度台账》科学合理、切实可行，充分凝聚工作合力，现征求贵单位的意见建议。请贵单位认真研究，有关意见请于5月29日周五下班前通过OA书面反馈我署，有关意见可通过粤政易先行反馈。逾期则视为无意见。\n\n专此函达。\n\n附件：1.关于落实《深圳经济特区河套深港科技创新合作区深圳园区条例》的工作方案（征求意见稿）\n\n2.贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作要点（征求意见稿）\n\n3.贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作调度台账（征求意见稿）\n\n河套发展署\n\n2026年5月26日\n\n（联系人：张济川，电话：13510685223）",
+    "primary_text_sha256": "9b3a4e5e4d98c21c2cd73f0662a96100392820147a7e1e6c736d89ec25e23fad",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fa4e61f688b8273aa9377897c85497195ffea5ec1dc6994ac6994399c47bb938",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:168-197",
+            "source_quote": "配合市人大常委会法工委做好《条例》立法评估检查工作，我署",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "a3517ad42d80ac8cef7d55e0e894c438813c24d912e52e1a9817a9dac76ad8bb",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件1：关于落实《河套深港科技创新合作区深圳园区条例》的工作方案.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:440-492",
+            "source_quote": "完善深圳园区建设发展协调机制，形成河套发展署、辖区政府及有关市直部门协同配合机制，确保依法依规高效行权。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:997-1021",
+            "source_quote": "推动科研开办资金跨境便捷流动，优化外汇办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1736-1874",
+            "source_quote": "建立市建设河套领导小组办公室统筹协调、市人大常委会法工委业务指导、全市各相关单位分工配合的《条例》实施工作机制，明确各方职责边界与协同流程，定期召开协调会议，及时研究解决《条例》实施中的重点难点问题，形成上下贯通、左右协同、齐抓共管的工作格局，确保各项任务高效推进、落地见效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1896-2016",
+            "source_quote": "坚持系统谋划、分步实施，按照《条例》规定与园区发展实际，逐年制定印发《条例》实施年度工作要点，细化年度目标、重点任务、责任单位与完成时限，实行清单化管理、项目化推进、节点化落实，以年度任务落地保障《条例》长期稳定实施，持续巩固制度实施成效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f67113fb8fbafe3f77ee86deac21ee82104d121cdeec5cb4a8dbe960896c840b",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件2：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作要点.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:137-178",
+            "source_quote": "（责任单位：河套发展署、市委组织部、市委编办、市财政局、市人力资源和社会保障局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:220-239",
+            "source_quote": "（责任部门：市委港澳办、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:279-299",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:339-357",
+            "source_quote": "（责任单位：河套发展署、市财政局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:440-460",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:504-521",
+            "source_quote": "（责任单位：福田区、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:575-628",
+            "source_quote": "（责任单位：福田区、河套发展署、市规划和自然资源局、市住房建设局、市口岸办、深圳边检总站、深港科创公司）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:690-749",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市司法局、市规划和自然资源局、市交通运输局、市口岸办、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:789-809",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:863-897",
+            "source_quote": "（责任单位：福田区、深港科创公司、市规划和自然资源局、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:954-979",
+            "source_quote": "（责任单位：河套发展署、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1016-1074",
+            "source_quote": "支持深圳园区符合条件的科研人员及在香港园区工作的外籍人才申请办理口岸签证入境和申请入境后的长周期多次签证或居留许可。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1074-1104",
+            "source_quote": "（责任单位：市公安局、市科技创新局、市口岸办、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1151-1222",
+            "source_quote": "（责任单位：市财政局、市发展改革委、市工业和信息化局、市民政局、市卫生健康委、市市场监管局、河套发展署、深圳海关、国家税务总局深圳市税务局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1281-1365",
+            "source_quote": "（责任单位：河套发展署、市委港澳办、市委网信办、市发展改革委、市科技创新局、市卫生健康委、市市场监管局、市政务和数据局、福田区、市通信管理局、市国家安全局、深圳海关）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1399-1429",
+            "source_quote": "（责任单位：河套发展署、市公安局、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1580",
+            "source_quote": "（责任单位：国家外汇管理局深圳市分局、市委金融办、市发展改革委、市商务局、河套发展署、中国人民银行深圳市分行）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1634-1653",
+            "source_quote": "（责任单位：河套发展署、市委网信办）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1705-1734",
+            "source_quote": "（责任单位：河套发展署、市工业和信息化局、市通信管理局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1820-1852",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市科技创新局、市财政局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1889-1914",
+            "source_quote": "（责任单位：河套发展署、市教育局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1941-1961",
+            "source_quote": "（责任单位：河套发展署、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2000-2040",
+            "source_quote": "（责任单位：河套发展署、福田区、市发展改革委、市工业和信息化局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2094-2130",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市工业和信息化局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 29,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fa4e61f688b8273aa9377897c85497195ffea5ec1dc6994ac6994399c47bb938",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:168-197",
+            "source_quote": "配合市人大常委会法工委做好《条例》立法评估检查工作，我署",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "a3517ad42d80ac8cef7d55e0e894c438813c24d912e52e1a9817a9dac76ad8bb",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件1：关于落实《河套深港科技创新合作区深圳园区条例》的工作方案.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:440-492",
+            "source_quote": "完善深圳园区建设发展协调机制，形成河套发展署、辖区政府及有关市直部门协同配合机制，确保依法依规高效行权。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:997-1021",
+            "source_quote": "推动科研开办资金跨境便捷流动，优化外汇办理流程。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1736-1874",
+            "source_quote": "建立市建设河套领导小组办公室统筹协调、市人大常委会法工委业务指导、全市各相关单位分工配合的《条例》实施工作机制，明确各方职责边界与协同流程，定期召开协调会议，及时研究解决《条例》实施中的重点难点问题，形成上下贯通、左右协同、齐抓共管的工作格局，确保各项任务高效推进、落地见效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1896-2016",
+            "source_quote": "坚持系统谋划、分步实施，按照《条例》规定与园区发展实际，逐年制定印发《条例》实施年度工作要点，细化年度目标、重点任务、责任单位与完成时限，实行清单化管理、项目化推进、节点化落实，以年度任务落地保障《条例》长期稳定实施，持续巩固制度实施成效。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f67113fb8fbafe3f77ee86deac21ee82104d121cdeec5cb4a8dbe960896c840b",
+        "path": "验证数据集-300-md/a3ced3217-ecca-4747-9ea2-6d96233d2fbfa_河套发展署关于征求《关于落实&lt;深圳经济特区河套深港科技创新合作区深圳园区条/附件2：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作要点.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:137-178",
+            "source_quote": "（责任单位：河套发展署、市委组织部、市委编办、市财政局、市人力资源和社会保障局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:220-239",
+            "source_quote": "（责任部门：市委港澳办、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:279-299",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:339-357",
+            "source_quote": "（责任单位：河套发展署、市财政局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:440-460",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:504-521",
+            "source_quote": "（责任单位：福田区、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:575-628",
+            "source_quote": "（责任单位：福田区、河套发展署、市规划和自然资源局、市住房建设局、市口岸办、深圳边检总站、深港科创公司）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:690-749",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市司法局、市规划和自然资源局、市交通运输局、市口岸办、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:789-809",
+            "source_quote": "（责任单位：河套发展署、市发展改革委）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:863-897",
+            "source_quote": "（责任单位：福田区、深港科创公司、市规划和自然资源局、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:954-979",
+            "source_quote": "（责任单位：河套发展署、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1016-1074",
+            "source_quote": "支持深圳园区符合条件的科研人员及在香港园区工作的外籍人才申请办理口岸签证入境和申请入境后的长周期多次签证或居留许可。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1074-1104",
+            "source_quote": "（责任单位：市公安局、市科技创新局、市口岸办、河套发展署）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1151-1222",
+            "source_quote": "（责任单位：市财政局、市发展改革委、市工业和信息化局、市民政局、市卫生健康委、市市场监管局、河套发展署、深圳海关、国家税务总局深圳市税务局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1281-1365",
+            "source_quote": "（责任单位：河套发展署、市委港澳办、市委网信办、市发展改革委、市科技创新局、市卫生健康委、市市场监管局、市政务和数据局、福田区、市通信管理局、市国家安全局、深圳海关）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1399-1429",
+            "source_quote": "（责任单位：河套发展署、市公安局、深圳海关、深圳边检总站）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1524-1580",
+            "source_quote": "（责任单位：国家外汇管理局深圳市分局、市委金融办、市发展改革委、市商务局、河套发展署、中国人民银行深圳市分行）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1634-1653",
+            "source_quote": "（责任单位：河套发展署、市委网信办）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1705-1734",
+            "source_quote": "（责任单位：河套发展署、市工业和信息化局、市通信管理局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1820-1852",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市科技创新局、市财政局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1889-1914",
+            "source_quote": "（责任单位：河套发展署、市教育局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1941-1961",
+            "source_quote": "（责任单位：河套发展署、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2000-2040",
+            "source_quote": "（责任单位：河套发展署、福田区、市发展改革委、市工业和信息化局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2094-2130",
+            "source_quote": "（责任单位：河套发展署、市发展改革委、市工业和信息化局、市科技创新局）",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "河套发展署关于征求《关于落实_深圳经济特区河套深港科技创新合作区深圳园区条例_的工作方案（征求意见稿）》意见的函（请市委组织部收并代转市人才工作局）.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件3：贯彻实施《深圳经济特区河套深港科技创新合作区深圳园区条例》重点工作调度台账.et.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

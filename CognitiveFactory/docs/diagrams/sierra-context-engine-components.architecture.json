@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "企业上下文引擎组件设计（认知工厂实现）",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 750]
+  },
+  "components": [
+    {
+      "id": "factory",
+      "type": "backend",
+      "label": "认知工厂",
+      "sublabel": "校验 · 构建 · 仿真 · 发布",
+      "pos": [55, 70],
+      "size": [185, 70]
+    },
+    {
+      "id": "package",
+      "type": "database",
+      "label": "运行时语义包",
+      "sublabel": "不可变语义与规则快照",
+      "pos": [310, 70],
+      "size": [190, 70]
+    },
+    {
+      "id": "intent",
+      "type": "external",
+      "label": "事件 / 意图",
+      "sublabel": "目标、主体、渠道、预算",
+      "pos": [55, 270],
+      "size": [175, 72]
+    },
+    {
+      "id": "entity",
+      "type": "backend",
+      "label": "身份与主客体解析",
+      "sublabel": "身份合并 · 主客体绑定",
+      "pos": [280, 270],
+      "size": [205, 72]
+    },
+    {
+      "id": "journey",
+      "type": "backend",
+      "label": "旅程解析器",
+      "sublabel": "已有案件 · 触发 · 实例化",
+      "pos": [535, 270],
+      "size": [210, 72]
+    },
+    {
+      "id": "semantic_context",
+      "type": "database",
+      "label": "语义投影与上下文块",
+      "sublabel": "本体 · 事实 · 记忆 · 信号",
+      "pos": [535, 105],
+      "size": [230, 84]
+    },
+    {
+      "id": "selector",
+      "type": "security",
+      "label": "条件与政策选择器",
+      "sublabel": "条件 · 权限 · 披露级别",
+      "pos": [825, 270],
+      "size": [220, 76]
+    },
+    {
+      "id": "assembler",
+      "type": "backend",
+      "label": "上下文组装器",
+      "sublabel": "最小相关集 · 预算 · 遗漏追踪",
+      "pos": [1100, 270],
+      "size": [220, 76]
+    },
+    {
+      "id": "reasoning",
+      "type": "backend",
+      "label": "推理与证明",
+      "sublabel": "规则裁决 · 证据闭包 · 解释",
+      "pos": [1100, 420],
+      "size": [220, 76]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "动作守卫",
+      "sublabel": "权限 · 证据 · 幂等 · 审批",
+      "pos": [825, 540],
+      "size": [220, 76]
+    },
+    {
+      "id": "harness",
+      "type": "external",
+      "label": "智能体执行框架 / 工具网关",
+      "sublabel": "模型、审批、工具调度、外部执行",
+      "pos": [1150, 540],
+      "size": [220, 76]
+    },
+    {
+      "id": "trace",
+      "type": "messagebus",
+      "label": "追踪 / 结果 / 回放",
+      "sublabel": "运行证据、结果回流、回归样本",
+      "pos": [405, 600],
+      "size": [230, 76]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "设计时控制面",
+      "wraps": ["factory", "package"],
+      "pad": 22
+    },
+    {
+      "kind": "security-group",
+      "label": "认知运行时确定性语义边界",
+      "wraps": ["entity", "journey", "semantic_context", "selector", "assembler", "reasoning", "guard"],
+      "pad": 30
+    }
+  ],
+  "connections": [
+    {"id": "factory_package", "from": "factory", "to": "package", "label": "发布"},
+    {"id": "package_context", "from": "package", "to": "semantic_context", "variant": "dashed"},
+    {"id": "intent_entity", "from": "intent", "to": "entity", "label": "候选实体", "variant": "emphasis"},
+    {"id": "entity_journey", "from": "entity", "to": "journey", "label": "绑定", "labelDy": 60},
+    {"id": "journey_selector", "from": "journey", "to": "selector"},
+    {"id": "semantic_selector", "from": "semantic_context", "to": "selector", "label": "事实 · 信号 · 子图", "labelAt": [683, 252]},
+    {"id": "selector_assembler", "from": "selector", "to": "assembler", "variant": "security"},
+    {"id": "assembler_reasoning", "from": "assembler", "to": "reasoning", "label": "上下文封装", "labelDy": 24},
+    {"id": "reasoning_guard", "from": "reasoning", "to": "guard", "label": "证明 + 动作提案", "variant": "security", "labelAt": [1073, 515]},
+    {"id": "guard_harness", "from": "guard", "to": "harness", "label": "允许 / 审批 / 拒绝", "variant": "security", "labelAt": [1200, 520]},
+    {"id": "harness_trace", "from": "harness", "to": "trace", "label": "回执 / 结果", "variant": "dashed", "labelAt": [1125, 700]},
+    {"id": "reasoning_trace", "from": "reasoning", "to": "trace", "label": "证明 / 追踪", "variant": "dashed"},
+    {"id": "trace_factory", "from": "trace", "to": "factory", "label": "回放 · 评测 · 新版本", "variant": "dashed", "via": [[25, 638], [25, 105]]}
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "cognitivefactory-abox-example/1.0",
+  "graph_status": "dataset_projection_not_runtime_state",
+  "description": "从福田拟办验证数据集 A01 投影出的示例 ABox；不代表 package 中已持久化的在线运行状态。",
+  "source_case": {
+    "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+    "title": "广东省安全生产委员会办公室关于印发安全生产考核巡查反馈意见的通知",
+    "dataset": "验证数据集-102",
+    "metadata_path": "/Users/andredw/workspace/CognitiveSolution/福田拟办/dataset/验证数据集-102/evaluation-metadata.json",
+    "knowledge_path": "/Users/andredw/workspace/CognitiveSolution/福田拟办/dataset/验证数据集-102/a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a/知识.md"
+  },
+  "instances": [
+    {
+      "id": "case:a01aa4dc7",
+      "type": "RoutingCase",
+      "assertion_status": "authoritative_input",
+      "properties": {
+        "case_id": "a01aa4dc7-e7d4-4193-a77b-ddaa6085c868a",
+        "trigger": "document.received",
+        "online_state": "not_loaded_in_package",
+        "title": "安全生产考核整改"
+      }
+    },
+    {
+      "id": "document:粤安办函-2026-85",
+      "type": "SourceDocument",
+      "assertion_status": "authoritative_input",
+      "properties": {
+        "sender": "市府办（转发）",
+        "original_issuer": "广东省安全生产委员会办公室",
+        "file_role": "source_candidate",
+        "file": "原文/（深圳市）粤安办函〔2026〕85号...通知.pdf"
+      }
+    },
+    {
+      "id": "matter:安全生产整改",
+      "type": "ResponsibilityMatter",
+      "assertion_status": "derived_candidate",
+      "properties": {
+        "business_object": "问题隐患清单",
+        "requested_action": "逐项整改并闭环管理",
+        "domain": "安全生产",
+        "deadline": "印发后1个月内书面报送"
+      }
+    },
+    {
+      "id": "workitem:综合整改",
+      "type": "WorkItem",
+      "assertion_status": "derived_candidate",
+      "properties": {
+        "label": "综合考核整改",
+        "scope": "消防、燃气、建筑施工、特种设备、工贸、危险化学品等",
+        "decision_status": "candidate_not_adjudicated"
+      }
+    },
+    {
+      "id": "organization:区应急局",
+      "type": "OrganizationUnit",
+      "assertion_status": "approved_reference_candidate",
+      "properties": {
+        "name": "区应急局（区安委办）",
+        "role_candidate": "牵头",
+        "reason": "安全生产领域对口 + 当前整改责任证据"
+      }
+    },
+    {
+      "id": "evidence:a01-source-pdf",
+      "type": "EvidenceRef",
+      "assertion_status": "authoritative_input",
+      "properties": {
+        "source_role": "source_candidate",
+        "label": "安全生产考核巡查反馈意见 PDF",
+        "supports": "综合考核整改与属地隐患范围"
+      }
+    },
+    {
+      "id": "proposal:a01-reference",
+      "type": "PCAProposal",
+      "assertion_status": "approved_reference_candidate",
+      "properties": {
+        "status": "reference_only",
+        "unit_route": "区应急局（区安委办）牵头；安委会成员单位和各街道办协同",
+        "not_production_write": true
+      }
+    }
+  ],
+  "relations": [
+    { "from": "case:a01aa4dc7", "predicate": "hasSourceDocument", "to": "document:粤安办函-2026-85" },
+    { "from": "case:a01aa4dc7", "predicate": "hasResponsibilityMatter", "to": "matter:安全生产整改" },
+    { "from": "matter:安全生产整改", "predicate": "decomposesTo", "to": "workitem:综合整改" },
+    { "from": "workitem:综合整改", "predicate": "candidateLead", "to": "organization:区应急局" },
+    { "from": "document:粤安办函-2026-85", "predicate": "isSupportedBy", "to": "evidence:a01-source-pdf" },
+    { "from": "workitem:综合整改", "predicate": "requiresEvidence", "to": "evidence:a01-source-pdf" },
+    { "from": "case:a01aa4dc7", "predicate": "hasProposal", "to": "proposal:a01-reference" },
+    { "from": "proposal:a01-reference", "predicate": "targetsWorkItem", "to": "workitem:综合整改" }
+  ]
+}

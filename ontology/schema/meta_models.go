@@ -221,21 +221,22 @@ const (
 // ActionDef §6.7 修复意图元模型
 // Action 只表达本体语义下的改进意图；Skill 运行时、prompt、tool chain、model routing 归外部 runtime 管理。
 type ActionDef struct {
-	ID            string            `yaml:"id"`
-	Name          string            `yaml:"name"`
-	Version       string            `yaml:"version,omitempty"`
-	Status        string            `yaml:"status,omitempty"`
-	Domain        string            `yaml:"domain,omitempty"`
-	Alias         string            `yaml:"alias"`
-	Description   string            `yaml:"description,omitempty"`
-	SkillRef      SkillRefDef       `yaml:"skill_ref"`
-	TargetEntity  string            `yaml:"target_entity"`
-	Parameters    []ActionParamDef  `yaml:"parameters,omitempty"`
-	Preconditions []string          `yaml:"preconditions,omitempty"`
-	Effects       []ActionEffectDef `yaml:"effects,omitempty"`
-	Governance    ActionGovernance  `yaml:"governance,omitempty"`
-	Instruction   string            `yaml:"instruction,omitempty"` // [可选] llm block 的 markdown 方法论正文 — 执行态由 dsl2skill 渲进 skill 指令
-	IO            *ActionIODef      `yaml:"io,omitempty"`          // block I/O 契约 — 供编排串接（output→input）；nil 表示非编排 block
+	ID               string                     `yaml:"id"`
+	Name             string                     `yaml:"name"`
+	Version          string                     `yaml:"version,omitempty"`
+	Status           string                     `yaml:"status,omitempty"`
+	Domain           string                     `yaml:"domain,omitempty"`
+	Alias            string                     `yaml:"alias"`
+	Description      string                     `yaml:"description,omitempty"`
+	SkillRef         SkillRefDef                `yaml:"skill_ref"`
+	TargetEntity     string                     `yaml:"target_entity"`
+	Parameters       []ActionParamDef           `yaml:"parameters,omitempty"`
+	Preconditions    []string                   `yaml:"preconditions,omitempty"`
+	Effects          []ActionEffectDef          `yaml:"effects,omitempty"`
+	StateTransitions []ActionStateTransitionDef `yaml:"state_transitions,omitempty"`
+	Governance       ActionGovernance           `yaml:"governance,omitempty"`
+	Instruction      string                     `yaml:"instruction,omitempty"` // [可选] llm block 的 markdown 方法论正文 — 执行态由 dsl2skill 渲进 skill 指令
+	IO               *ActionIODef               `yaml:"io,omitempty"`          // block I/O 契约 — 供编排串接（output→input）；nil 表示非编排 block
 
 	// ── Action—Logic 关系（改造一期）──
 	// 显式声明该动作执行时必须应用哪些校验、计算和决策规则。
@@ -307,6 +308,15 @@ type ActionEffectDef struct {
 	EffectType string `yaml:"effect_type"`
 	Target     string `yaml:"target"`
 	Expression string `yaml:"expression,omitempty"`
+}
+
+// ActionStateTransitionDef is an explicit modeling declaration, not an
+// execution grant. Runtime preconditions and effects remain authoritative.
+type ActionStateTransitionDef struct {
+	ObjectType string `yaml:"object_type" json:"object_type"`
+	Property   string `yaml:"property" json:"property"`
+	From       string `yaml:"from" json:"from"`
+	To         string `yaml:"to" json:"to"`
 }
 
 type ActionGovernance struct {

@@ -1,0 +1,3301 @@
+{
+  "schema_version": "pca-context-engine-eval/1.0",
+  "generated_at": "2026-09-01T15:04:35+08:00",
+  "engine": {
+    "engine_id": "pca-context-engine",
+    "capability_revision": "pca-runtime/2026-09-01.3",
+    "runtime_bundle_sha256": "a59b5b490ff6fbe635d04823b9945bf6cd19b9967b05755d139255d011879455",
+    "knowledge_fingerprint": "e7c052f7cc83e5dddd1ba04d5c7b3f8fefa9045f2953b218d3ee7adc192325a7",
+    "knowledge_revisions": {
+      "权威原文库": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "组织元数据": "",
+      "组织关系": "2026-08-18.1",
+      "协调机制知识": "2026-08-19.1",
+      "概念层": "2026-08-13.2.no-domain-1",
+      "职责证据字典": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "判别规则": "2026-08-15.structure-cleanup-1",
+      "任务拆分与场景规则": "2026-08-15.structure-cleanup-1",
+      "拟文生成规则": "2026-08-05.1",
+      "权责函数索引": "7c6fd058c9ae46b1fe9ae30b434726ddd4f135d0fe1002a82fedce02c14e7d1d",
+      "责任求解规则": "2026-08-23.co-release-v1"
+    },
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3",
+    "artifact_digest": "05785b1e52a02ad377f8336905b64bbe0cd460046d9a6d09e598c4b686258afc"
+  },
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-102",
+    "revision": "2026-08-31.51-29f1e379c341",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting source cases executed by the migrated PCA ContextEngine; provisional Gold remains external.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/source_cases"
+    ],
+    "splits": {
+      "selected": 51
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:19344e0f0911107759dc16aafd9c69999f51ffdb8669a8b3f5f829f1e379c341",
+    "parent_revision": null,
+    "redaction": "source-controlled",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "pca-eval/1.0",
+    "metadata": {
+      "hidden_reference_visible_to_runtime": false,
+      "offset": 51,
+      "rows": [
+        {
+          "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+          "source_fingerprint": "a50cdaff088388edd8aae55e19e5b63c4af98ace89fb2df9587ed9bfc309e77d",
+          "source_sha256": "67e9edbc35a9542f1ab33758667584f3517656f88eedccfbdc7e27a2b9e2b2da"
+        },
+        {
+          "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+          "source_fingerprint": "3079ec1c07a9dc7b32088e5157645fae1e9e16975c29e0949c94f4f63832310e",
+          "source_sha256": "3645467c11da39dbd3ebdf82c2db3ba2e8e1bb90d6661bbdaf8fb7529324ec80"
+        },
+        {
+          "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+          "source_fingerprint": "72e6cae63b39ac4a78e052e20a75d0a8d43062a88cb9ad009b220014db9b3b29",
+          "source_sha256": "8206504eabbf3c7be8b89aa89073601b59b26875b0ad1424cbf4fb6953249475"
+        },
+        {
+          "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+          "source_fingerprint": "5d96bd981d0e350698c84cb546f7cec454e682d9e661036d4a5670cd3bffd8ce",
+          "source_sha256": "e195e6e734a67ab68284f852908a7b02ca380d2c7630c65216a4fd7089485644"
+        },
+        {
+          "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+          "source_fingerprint": "9a4317eae8252fe1f1640cc1c8c42b7cf8a591c538f6de9686c155c39bdd5b89",
+          "source_sha256": "6db73edc28ff7e726c3ae97e4274d852651e8d89df673b34e4b9964fd928c413"
+        },
+        {
+          "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+          "source_fingerprint": "39ab78e598e048d9cce249e10355e010440590cccb8e86464da0db319664af57",
+          "source_sha256": "44060db2af1a29f6039b0cb21a9eca8213a15a2678f2d835c81016d82a5089ec"
+        },
+        {
+          "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+          "source_fingerprint": "44befb92e48e64d73add00b7e587ea2e2d39137fb08f0fb0a5381057b60fd1f7",
+          "source_sha256": "2d296e67b53ff9bc6cdebca6a5710187fb0379a126e6a3ca8036a5a75355e49f"
+        },
+        {
+          "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+          "source_fingerprint": "9c37ff9d140e31da574ab845620e3bcccbf931ea3ff1410f8b1d4d959cbdb29c",
+          "source_sha256": "7213ec634ed3a31df9773b421b120832b28b7995ff74c0cd7e0fb0ea3f65cbcc"
+        },
+        {
+          "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+          "source_fingerprint": "c7f1e1f11e8936d19fdc3d15ceb841a7a742bcc90e5745bfe035e3a215e99ad2",
+          "source_sha256": "9480ace4195b6594f66deb45e92a95e6561d3f47ef3af4ec1a8d522802f1a15c"
+        },
+        {
+          "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+          "source_fingerprint": "8cba03bf9884cfecb978705e13b0e4f55ca18ccea43cdedafb805b605d2f847f",
+          "source_sha256": "87d09dbcca6f6a46128d6ad47b4d1c896972e7dd66f3b380bdc41dbaf1e7bc94"
+        },
+        {
+          "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+          "source_fingerprint": "31b93f84447851bc7131212ad7298d278bd3de1d0d3ee574994cf5d356f4c2c4",
+          "source_sha256": "80e4591e99aee37a03064f37a2966da82df6ff8957d90ff5f1eeb641c95baa2e"
+        },
+        {
+          "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+          "source_fingerprint": "0906a3f8095e69328cebf3332c10679e329ec71af45d2ada1ac2efe78f434d75",
+          "source_sha256": "58125b1b839e82ee236d34907f627a6c4f26a6b3e7d1bc5a45eec973d54fb816"
+        },
+        {
+          "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+          "source_fingerprint": "59e1f36225348dca2c5baa978f83628e461a6f2d2ac23afad52b766e0047692f",
+          "source_sha256": "ab8a2ae64e80fac3f81c374eb89b1fbb140d27a637f2c41683f063170e31b00a"
+        },
+        {
+          "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+          "source_fingerprint": "3eb06b75bc34f4ea783362718ad8b0c8d09923056708c28c03071cac908cd190",
+          "source_sha256": "9e96b83410c4940d02444a8f569b3a28dd1d89ecc303ac050e00f0b7ad622d5d"
+        },
+        {
+          "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+          "source_fingerprint": "c8f9c0b8cfa2f87f011510d0f808ccf6f4fa538c0585bd8b52392b507168803a",
+          "source_sha256": "3efe6d9a84bfe14179730a82bcce966bc106abbc7c26eaddd2fb7b2c4c6a4659"
+        },
+        {
+          "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+          "source_fingerprint": "5de603efd46873eb43b1b386e72f399974a727e373efea5ca6c6854283d0555c",
+          "source_sha256": "76c488e32728117ad8d8ef0409ff0c47c2cc8a972a563dbe2c44aee16e4ef480"
+        },
+        {
+          "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+          "source_fingerprint": "532be0533eaccd0e5d6f8e9a63350b712ed2a1ae9b172f1891dfaadac4f256c0",
+          "source_sha256": "a6308778a5a97af9604e93d4d670a1ccffeb137bdab5e26e8ba9c479de5a9191"
+        },
+        {
+          "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+          "source_fingerprint": "6d889121e4b6fcef4639e0650181a6716ff65ddd0f9a2b2393a5b6d6ddb2a462",
+          "source_sha256": "883f34e5c9ded16b1ff190c4f03e9775bc1cd1dc81d73c7c361cd6694d2ee5b4"
+        },
+        {
+          "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+          "source_fingerprint": "5fcd9e7bddda0727ca2d8ff20c95f5af593c896fbe399b09801fc4ccdb0e44d2",
+          "source_sha256": "4955a643b54aed8aed86bf5ed8e73b89f5b1af41d7b79de6539c533456e90992"
+        },
+        {
+          "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+          "source_fingerprint": "a99428638537ed71cca43c817b9a263bf273d6357088a3f20862e915107e1175",
+          "source_sha256": "9e56978852a5da0e9f37fc8930058aad6de8b53cfdf5da1a9ab9392f90ec7fb2"
+        },
+        {
+          "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+          "source_fingerprint": "ed2021df82daead07fbacf6290c66531865a4a5813a1d760ca30b96411ba5487",
+          "source_sha256": "a32c32e717a49216f66dbeed4828fc809e16df8c989202b2e0e248441926ec4b"
+        },
+        {
+          "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+          "source_fingerprint": "05618bc6f09c81b3766425cec9c189e914766eb2c1313ffb16fe2b46d206e27a",
+          "source_sha256": "9856a97f31aad84d33c7f72a281e2f0df9de756d6ec6497785a9d9b914196201"
+        },
+        {
+          "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+          "source_fingerprint": "fc21e57922ba2ef6c13ad1ca5d653713b98819d70501b5edd4bc041ea9c24ec7",
+          "source_sha256": "494cac738e5d9a4f4ed6c3035d5e70dc0e31249b2b118572770862198ad689ad"
+        },
+        {
+          "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+          "source_fingerprint": "a32e8797061d735fa44177cff222f750b36cb3d223760ecc6aee1dc746c5642e",
+          "source_sha256": "ebd9bc29df5fc916503c45db5f7379c8829ffd71042eb95ac997470b136e8618"
+        },
+        {
+          "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+          "source_fingerprint": "bde948bb47d5927e21ae6f1132a74831c237384a2505396ae4ccb64ab393a817",
+          "source_sha256": "b1acf6dd34ccd6dd758bf1e97afa02a6ac0406e73635938ddc5b543896eee042"
+        },
+        {
+          "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+          "source_fingerprint": "da7ab4d0140d21d025af45e375ccd20e91995a547cb2c917be6edbfbe66a2ee3",
+          "source_sha256": "8b282c4591d8f097fbc26bc1a56c2d1843b40378af925d831b6b029bcf8c143b"
+        },
+        {
+          "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+          "source_fingerprint": "77e421cf24efeb2176b20b20426ef9a5d0ff40e4ffb1dc12edf9b3b14cd4961e",
+          "source_sha256": "b147f29b8ea88ef5224abccaa24c7db52c97d88d25481fb4bcba77e4fa8ee39e"
+        },
+        {
+          "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+          "source_fingerprint": "a8d9f99f2f590acc2452d3a7eefab2d629925e8edd4a288de35f2aeeda403cff",
+          "source_sha256": "d7072def6948a1ac6dd1f85e1240f7d3b27f45f6b3c1ba1e7fe309fc96c1a2ce"
+        },
+        {
+          "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+          "source_fingerprint": "5d26b36e684101cfd5eea924b2d141f6909e588d32904d6a221ad2c65a28d297",
+          "source_sha256": "f568fbca3b8302c2c42008ebf2b652176706fe5261e173bac5f8366dfd8adb55"
+        },
+        {
+          "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+          "source_fingerprint": "a7e78229ec59023c895b9a82c993650bdf08668da91424cde1a114567e8c88a9",
+          "source_sha256": "62f1a74cc8d822c9ecf5e79a938e94258525b5dc6d118dc04be958220a1b5e94"
+        },
+        {
+          "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+          "source_fingerprint": "f74cab58c986b28c1a3472ac314da6760e1ac67afd86a2020594f48884200a15",
+          "source_sha256": "e28c650965aa8809afa3149839ba7d4692e84ceba03701c72cbf1e79e04097a4"
+        },
+        {
+          "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+          "source_fingerprint": "c465be271e54c84e1fd0246be7fa032a0f6580eabeb18dced865d749986daa5f",
+          "source_sha256": "e10d720f080b9c825ca424322f9f927472217c516e80bdb84ef155aa56521cac"
+        },
+        {
+          "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+          "source_fingerprint": "459391b6c45c75eec178fb03c219de170489825e019ca85c3d5f6bd2104a9758",
+          "source_sha256": "1ded2eb8112f6887f56feecf965d63c6b28c987aceb9bf9f61f7fe438d73dd84"
+        },
+        {
+          "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+          "source_fingerprint": "66bf8d278afd8d060f0995ad1e8ff8704ac2216318d3faa08d4e82c29320f012",
+          "source_sha256": "e4935a62bb010a7146e8a5bdc53ad192e5f29977ecb0fdfd362578a2b70eaa6e"
+        },
+        {
+          "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+          "source_fingerprint": "14380a071709b02602a29a85137fa51df8463b67870a3df196bfad02534ef809",
+          "source_sha256": "2d126a6f1982e9994fd9c0bdd03e957e35e1be47d8d91f464afc14cc519c4704"
+        },
+        {
+          "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+          "source_fingerprint": "f3c3993141a61df7bb0687cebeaedac35ae554077a2119f80c112d0431286c1b",
+          "source_sha256": "e3c7ba3bf5969c790040e84d27d2ed65d017f6e9f1a38f070929c61ddc9d5745"
+        },
+        {
+          "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+          "source_fingerprint": "05b1d1afb90f6ffedebdf25664124a380fcac1cd55ee7ab7c13f9e4cb2a3e1cf",
+          "source_sha256": "08cdcaac94abe4428f95fd0d3f9594e718afc17d7e715ef25d573daad5da0b04"
+        },
+        {
+          "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+          "source_fingerprint": "a098031a24016989be0929ad5cf09d46423dbf14ca1b5642d39f4dd7eb107da7",
+          "source_sha256": "851909358bdf9d3c43c8abf3be85fca1d791fef8b86a6d8ed0231b0f4b4defde"
+        },
+        {
+          "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+          "source_fingerprint": "6d600a6dad03618e3fc0106185b71002dfe92091b7b08f083ead57d5c2c17ea1",
+          "source_sha256": "731e79b435b05f0edd283e1679db40e3ee96c48940c789e385a029a5535efa3c"
+        },
+        {
+          "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+          "source_fingerprint": "de21a570d0f12a61459db7a48e4854501bda31646b38cf254048843bfdd93657",
+          "source_sha256": "e1b9a35b64fb23f267e2e0bc330cdd57a4ec6d164a728f7d5434f3ba834b7acd"
+        },
+        {
+          "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+          "source_fingerprint": "ce04babbbc50d2205a904443c33ef5f4c9ec0b9282067a5a4d79f6344305f20c",
+          "source_sha256": "01a12ec431c4e717204be26ae495323c7cecb33822b530cba3b1f09822c6928d"
+        },
+        {
+          "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+          "source_fingerprint": "5736abc9068bdcc0a04c156c74bf95ebd00effd70e28aa0417cf4c82d8e724dd",
+          "source_sha256": "8c8b552694fd05f57dbf6580d2bd3d767ff3861908f168c7222a3b3c7a8f03d9"
+        },
+        {
+          "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+          "source_fingerprint": "f0159652fd5d8799d55ee6001d7f61fa3f549fd252daae48a8afb6b89aabb9e4",
+          "source_sha256": "125eff46bc4094c34c97c66447c3127e9593aca9c07282f1b99ab21a2f072413"
+        },
+        {
+          "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+          "source_fingerprint": "2394ee36872d8d9a530d9306063bbc930cc035afc9531232bea2a0855cb8213b",
+          "source_sha256": "ddf9007fa508891e188ac1a39307aeff8241c6fd246817f0c4db341636748626"
+        },
+        {
+          "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+          "source_fingerprint": "3234907c2cb28471c9bbb99429b07de180334cdedb7f2de2e260ab3e4805149d",
+          "source_sha256": "b5e5b78ab6369d84d574bd41616aa90d372bb5f6bc9f02db18ae81daa03231cb"
+        },
+        {
+          "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+          "source_fingerprint": "2c50e06cc88aa2b17f31fc5a079fac459de7473b7d5bf5f9d32f8a04953c7c79",
+          "source_sha256": "c6e2b8663fb6bf42b66a085b00983a760240cfbd900f860863b43df460a0ac58"
+        },
+        {
+          "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+          "source_fingerprint": "eaf610e04be32029f017cdbe7294b23e1bf333b8798dc675e69d7f92c63faf39",
+          "source_sha256": "21e3d99b70d252d1520df611ee51f71936bc911a80060d5cb575ec047c322cdc"
+        },
+        {
+          "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+          "source_fingerprint": "3ef3a35f0e9cab580eeac1f8c049ed98f273291a1b5a2e662db9614fd65314f6",
+          "source_sha256": "c2778917145654d414f3fe201484fd8b52a730a878eaf9b01638e6bc91c5db44"
+        },
+        {
+          "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+          "source_fingerprint": "77b515c3edf1e0f566476c9b2bf2f137d31589f70c87d359a0a6e1f22c2ba289",
+          "source_sha256": "24f62a6233ea88d3905aa2218f5ddaadaecb6a2df1d89a2cc0f8482932bd004a"
+        },
+        {
+          "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+          "source_fingerprint": "d3396a2cf2911c55cc579bdb79334b5cc021a48327188dcf0d1b0c7d72888a4e",
+          "source_sha256": "22d3a6d727529b1446594c322a8ba934897b01bac4acead5d1149da951e09660"
+        },
+        {
+          "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+          "source_fingerprint": "6e1e7c56e6de955f0aa3df0d35f296fc65629dd2abd89272170e296ef9ec7fbb",
+          "source_sha256": "4a42dd876c6bf0bfb812b99b97934bb54b90a860c9a59febea1bdc7c06df2e72"
+        }
+      ],
+      "source_case_count": 51,
+      "suite": "102"
+    },
+    "created_at": "2026-09-01T06:33:49.064921+00:00",
+    "manifest_digest": "sha256:17f567bace40080cc13524a2c25251a09475daad1a5c93dff5e7028c7a0d2235"
+  },
+  "shard": {
+    "suite": "102",
+    "offset": 51,
+    "limit": 51
+  },
+  "input_boundary": {
+    "source_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/source_cases",
+    "gold_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases/hidden_gold",
+    "hidden_reference_visible_to_runtime": false,
+    "raw_source_embedded_in_artifact": false
+  },
+  "model": {
+    "provider": "sensenova",
+    "model": "deepseek-v4-flash",
+    "co_model": "deepseek-v4-flash"
+  },
+  "experiment": {
+    "procedure_qualifier_mode": "shadow",
+    "same_whole_artifact": true,
+    "catalog_injected_into_prompt": false,
+    "fact_snapshot_mode": "reuse_or_create",
+    "fact_snapshot_dir": "/private/tmp/pca-eval-102-snapshots"
+  },
+  "contract_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "contract",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "case_id": "pca-context-engine:contract",
+        "issue_count": 0,
+        "passed": true,
+        "validation_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd"
+      }
+    ],
+    "mode": "contract",
+    "dataset_id": "pca-eventrouting-source-102",
+    "dataset_revision": "2026-08-31.51-29f1e379c341",
+    "dataset_digest": "sha256:19344e0f0911107759dc16aafd9c69999f51ffdb8669a8b3f5f829f1e379c341",
+    "report_digest": "63b8229d348938f4758172568a54c92f782976784eed1f6161e3ef1111a606c5"
+  },
+  "evaluation_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3",
+    "passed": true,
+    "case_count": 51,
+    "cases": [
+      {
+        "business_exact": false,
+        "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": false,
+        "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": true,
+        "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": null,
+        "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+        "passed": true,
+        "score_status": "not_scorable"
+      },
+      {
+        "business_exact": true,
+        "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+        "passed": true,
+        "score_status": "provisional_scored"
+      },
+      {
+        "business_exact": false,
+        "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+        "passed": true,
+        "score_status": "provisional_scored"
+      }
+    ],
+    "mode": "migrated_pca_runtime",
+    "dataset_id": "pca-eventrouting-source-102",
+    "dataset_revision": "2026-08-31.51-29f1e379c341",
+    "dataset_digest": "sha256:19344e0f0911107759dc16aafd9c69999f51ffdb8669a8b3f5f829f1e379c341",
+    "report_digest": "61b3609cb5af5152e8046791be62968a73bb0aee3d5713e33fa81dfc9c06151b"
+  },
+  "summary": {
+    "selected_cases": 51,
+    "completed_cases": 51,
+    "execution_error_cases": 0,
+    "provisional_scored_cases": 39,
+    "lead_exact_count": 35,
+    "co_exact_count": 12,
+    "business_exact_count": 12,
+    "evaluation_gate": true,
+    "procedure_qualifier_modes": [
+      "shadow"
+    ],
+    "procedure_qualified_work_items": 39,
+    "procedure_stage_injected_work_items": 0,
+    "candidate_count": 7042,
+    "eligible_lead_candidate_count": 495,
+    "eligible_co_candidate_count": 263,
+    "authority_proof_count": 7,
+    "closed_authority_proof_count": 4,
+    "total_tokens": 4451235,
+    "review_required_cases": 37,
+    "avg_candidate_count": 138.078,
+    "avg_closed_authority_proof_count": 0.078,
+    "avg_total_tokens": 87279.118,
+    "catalog_injected_into_prompt": false
+  },
+  "results": [
+    {
+      "case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 5,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 141077,
+        "completion_tokens": 9119,
+        "total_tokens": 150196
+      },
+      "latency_seconds": 57.999,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 1,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 201,
+        "eligible_lead_candidate_count": 23,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 150196,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 22,
+        "handling_object_count": 22,
+        "responsibility_matter_count": 14,
+        "work_item_count": 14,
+        "routing_case_id": "a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a8f5b41f1-66e1-4990-8134-2af48dfe290da",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 5,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 570201,
+        "completion_tokens": 6616,
+        "total_tokens": 576817
+      },
+      "latency_seconds": 60.929,
+      "validation_violation_count": 8,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 2,
+        "procedure_qualified_pre_scope_work_items": 5,
+        "procedure_ambiguous_work_items": 4,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 363,
+        "eligible_lead_candidate_count": 55,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 576817,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 6,
+        "handling_object_count": 6,
+        "responsibility_matter_count": 16,
+        "work_item_count": 9,
+        "routing_case_id": "a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a8fb91bf9-3041-4cd0-913f-c57c4005fc3fa",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 27070,
+        "completion_tokens": 1432,
+        "total_tokens": 28502
+      },
+      "latency_seconds": 10.807,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 59,
+        "eligible_lead_candidate_count": 11,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 28502,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 4,
+        "responsibility_matter_count": 2,
+        "work_item_count": 2,
+        "routing_case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8154,
+        "completion_tokens": 765,
+        "total_tokens": 8919
+      },
+      "latency_seconds": 5.018,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 3,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 57,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 3,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 8919,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 3,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a926f71c2-bf82-4e11-83a5-c4d720b5b350a",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 61621,
+        "completion_tokens": 2628,
+        "total_tokens": 64249
+      },
+      "latency_seconds": 19.445,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 63,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 4,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 64249,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 4,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 23394,
+        "completion_tokens": 455,
+        "total_tokens": 23849
+      },
+      "latency_seconds": 4.287,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 6,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 23849,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "a93850623-db31-4e41-a0c9-e2d024fabd14a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a93850623-db31-4e41-a0c9-e2d024fabd14a",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6670,
+        "completion_tokens": 428,
+        "total_tokens": 7098
+      },
+      "latency_seconds": 3.317,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 16,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 7098,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 3,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a9a297329-38dd-409f-b32b-41cbe8ce80e0a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 65100,
+        "completion_tokens": 1381,
+        "total_tokens": 66481
+      },
+      "latency_seconds": 11.191,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 94,
+        "eligible_lead_candidate_count": 6,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 66481,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 5,
+        "handling_object_count": 5,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:a9d8436af-a26e-4d64-9274-cba6bc75a4a3a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7662,
+        "completion_tokens": 332,
+        "total_tokens": 7994
+      },
+      "latency_seconds": 2.347,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 16,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 7994,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "aa1440a84-247d-4310-a6c2-570d0368bbdca",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aa1440a84-247d-4310-a6c2-570d0368bbdca",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 3,
+      "co_count": 0,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 75524,
+        "completion_tokens": 4252,
+        "total_tokens": 79776
+      },
+      "latency_seconds": 29.943,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 6,
+        "procedure_qualified_pre_scope_work_items": 6,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 211,
+        "eligible_lead_candidate_count": 10,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 79776,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 12,
+        "handling_object_count": 11,
+        "responsibility_matter_count": 6,
+        "work_item_count": 6,
+        "routing_case_id": "aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:aa2bfd50e-a130-4d32-b68b-f928f23f582ea",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 19144,
+        "completion_tokens": 461,
+        "total_tokens": 19605
+      },
+      "latency_seconds": 5.195,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 17,
+        "eligible_lead_candidate_count": 2,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 19605,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aa746dde1-f3c4-42e8-833e-93bdd777d823a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 15108,
+        "completion_tokens": 1272,
+        "total_tokens": 16380
+      },
+      "latency_seconds": 8.229,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 3,
+        "procedure_qualified_pre_scope_work_items": 3,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 30,
+        "eligible_lead_candidate_count": 0,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 16380,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 3,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "aa81d55b7-a09e-4909-bf31-2964a373bedea",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:aa81d55b7-a09e-4909-bf31-2964a373bedea",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 32734,
+        "completion_tokens": 1458,
+        "total_tokens": 34192
+      },
+      "latency_seconds": 10.516,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 5,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 87,
+        "eligible_lead_candidate_count": 6,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 34192,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 6,
+        "handling_object_count": 5,
+        "responsibility_matter_count": 5,
+        "work_item_count": 5,
+        "routing_case_id": "aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aaa33ef70-09e9-4767-a9a1-68b30747bf4ba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 3,
+      "co_count": 8,
+      "usage": {
+        "calls": 13,
+        "prompt_tokens": 248299,
+        "completion_tokens": 10536,
+        "total_tokens": 258835
+      },
+      "latency_seconds": 71.255,
+      "validation_violation_count": 30,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 1,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 419,
+        "eligible_lead_candidate_count": 25,
+        "eligible_co_candidate_count": 26,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 258835,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 26,
+        "handling_object_count": 23,
+        "responsibility_matter_count": 11,
+        "work_item_count": 11,
+        "routing_case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+        "route_id": "route:implement-resolution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 24999,
+        "completion_tokens": 1305,
+        "total_tokens": 26304
+      },
+      "latency_seconds": 9.872,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 1,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 13,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 26304,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 141114,
+        "completion_tokens": 7492,
+        "total_tokens": 148606
+      },
+      "latency_seconds": 48.392,
+      "validation_violation_count": 29,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 263,
+        "eligible_lead_candidate_count": 10,
+        "eligible_co_candidate_count": 32,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 148606,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 12,
+        "handling_object_count": 12,
+        "responsibility_matter_count": 10,
+        "work_item_count": 10,
+        "routing_case_id": "aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aafe1adb1-b4f4-477a-b558-1c2281e6f155a",
+        "route_id": "route:read-circulate"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 27094,
+        "completion_tokens": 1574,
+        "total_tokens": 28668
+      },
+      "latency_seconds": 9.728,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 60,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 28668,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 4,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ab2a0febe-bcf0-4b71-b1c6-3e160529aa4ca",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 33533,
+        "completion_tokens": 857,
+        "total_tokens": 34390
+      },
+      "latency_seconds": 9.419,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 8,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 34390,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ab39d0ae5-c512-473f-b786-efc6ba4b595ca",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 39626,
+        "completion_tokens": 622,
+        "total_tokens": 40248
+      },
+      "latency_seconds": 8.764,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 8,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 40248,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 0,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 0,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 13642,
+        "completion_tokens": 606,
+        "total_tokens": 14248
+      },
+      "latency_seconds": 5.539,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 13,
+        "eligible_lead_candidate_count": 0,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 14248,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ab82b01d0-a1bb-49ff-add0-99ccdb8ef20ba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 3,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 143763,
+        "completion_tokens": 6353,
+        "total_tokens": 150116
+      },
+      "latency_seconds": 49.674,
+      "validation_violation_count": 7,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 3,
+        "procedure_qualified_pre_scope_work_items": 3,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 383,
+        "eligible_lead_candidate_count": 21,
+        "eligible_co_candidate_count": 11,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 150116,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 29,
+        "handling_object_count": 27,
+        "responsibility_matter_count": 13,
+        "work_item_count": 13,
+        "routing_case_id": "ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ab9f66d28-86e1-45ba-a5aa-9c7a59a77477a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 6633,
+        "completion_tokens": 427,
+        "total_tokens": 7060
+      },
+      "latency_seconds": 3.191,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 18,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 7060,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:abcad80b3-94fb-4fff-b253-eecfb5b0ee8aa",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 64654,
+        "completion_tokens": 3493,
+        "total_tokens": 68147
+      },
+      "latency_seconds": 26.303,
+      "validation_violation_count": 5,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 90,
+        "eligible_lead_candidate_count": 7,
+        "eligible_co_candidate_count": 10,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 68147,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 17,
+        "handling_object_count": 17,
+        "responsibility_matter_count": 5,
+        "work_item_count": 5,
+        "routing_case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:abfb2b884-a33d-4040-b185-59b114112450a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 42823,
+        "completion_tokens": 796,
+        "total_tokens": 43619
+      },
+      "latency_seconds": 8.685,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 21,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 43619,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 10,
+        "handling_object_count": 10,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ac468cb46-a32e-47b4-bdb1-b73592225365a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ac468cb46-a32e-47b4-bdb1-b73592225365a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 193896,
+        "completion_tokens": 12617,
+        "total_tokens": 206513
+      },
+      "latency_seconds": 110.671,
+      "validation_violation_count": 3,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 2,
+        "procedure_qualified_pre_scope_work_items": 2,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 667,
+        "eligible_lead_candidate_count": 43,
+        "eligible_co_candidate_count": 21,
+        "authority_proof_count": 2,
+        "closed_authority_proof_count": 2,
+        "review_required": true,
+        "total_tokens": 206513,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 31,
+        "handling_object_count": 26,
+        "responsibility_matter_count": 21,
+        "work_item_count": 21,
+        "routing_case_id": "ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ac4e77c5f-59e6-4c2f-b54c-b4deaf9e940aa",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 4,
+      "usage": {
+        "calls": 14,
+        "prompt_tokens": 369079,
+        "completion_tokens": 14400,
+        "total_tokens": 383479
+      },
+      "latency_seconds": 120.587,
+      "validation_violation_count": 8,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 7,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 884,
+        "eligible_lead_candidate_count": 89,
+        "eligible_co_candidate_count": 23,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 383479,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 39,
+        "handling_object_count": 39,
+        "responsibility_matter_count": 20,
+        "work_item_count": 20,
+        "routing_case_id": "ac8950171-c235-4952-abbd-d16b8b005813a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ac8950171-c235-4952-abbd-d16b8b005813a",
+        "route_id": "route:implement-resolution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 13834,
+        "completion_tokens": 626,
+        "total_tokens": 14460
+      },
+      "latency_seconds": 101.709,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 16,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 14460,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 6,
+        "handling_object_count": 6,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:acd7546ba-b574-4f00-88d3-89eb159e1b2ba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 8403,
+        "completion_tokens": 1910,
+        "total_tokens": 10313
+      },
+      "latency_seconds": 9.369,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 131,
+        "eligible_lead_candidate_count": 4,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 10313,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 9,
+        "handling_object_count": 9,
+        "responsibility_matter_count": 4,
+        "work_item_count": 4,
+        "routing_case_id": "acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:acfacd75d-77f9-45a8-8da6-9be0e94ce163a",
+        "route_id": "route:implement-resolution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 25208,
+        "completion_tokens": 856,
+        "total_tokens": 26064
+      },
+      "latency_seconds": 7.935,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 35,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 26064,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 3,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ad02c15cb-9751-4162-ab8a-ab22199582cba",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ad02c15cb-9751-4162-ab8a-ab22199582cba",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 13561,
+        "completion_tokens": 506,
+        "total_tokens": 14067
+      },
+      "latency_seconds": 5.28,
+      "validation_violation_count": 4,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 11,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 14067,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ad1fb289e-5d95-450c-b859-8934c98508d6a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ad1fb289e-5d95-450c-b859-8934c98508d6a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 56118,
+        "completion_tokens": 1831,
+        "total_tokens": 57949
+      },
+      "latency_seconds": 12.481,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 59,
+        "eligible_lead_candidate_count": 4,
+        "eligible_co_candidate_count": 3,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 57949,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 4,
+        "responsibility_matter_count": 4,
+        "work_item_count": 4,
+        "routing_case_id": "ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ad382b4b5-e8c8-4b88-a7cf-fb33b1ac61faa",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 36398,
+        "completion_tokens": 867,
+        "total_tokens": 37265
+      },
+      "latency_seconds": 7.836,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 2,
+        "procedure_qualified_pre_scope_work_items": 2,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 43,
+        "eligible_lead_candidate_count": 2,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 37265,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 2,
+        "work_item_count": 2,
+        "routing_case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 50134,
+        "completion_tokens": 1220,
+        "total_tokens": 51354
+      },
+      "latency_seconds": 22.144,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 30,
+        "eligible_lead_candidate_count": 2,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 1,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 51354,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 4,
+        "responsibility_matter_count": 2,
+        "work_item_count": 2,
+        "routing_case_id": "ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ad54303c5-8028-4dee-a5e4-552add6f9fc2a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 57352,
+        "completion_tokens": 2211,
+        "total_tokens": 59563
+      },
+      "latency_seconds": 13.904,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 297,
+        "eligible_lead_candidate_count": 12,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 59563,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 8,
+        "handling_object_count": 7,
+        "responsibility_matter_count": 6,
+        "work_item_count": 6,
+        "routing_case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 1,
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 80004,
+        "completion_tokens": 1741,
+        "total_tokens": 81745
+      },
+      "latency_seconds": 31.833,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 56,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 6,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 81745,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 2,
+        "work_item_count": 2,
+        "routing_case_id": "ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:ad94ed9ce-40b4-4644-9e08-6124e0fce3f4a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 63234,
+        "completion_tokens": 2020,
+        "total_tokens": 65254
+      },
+      "latency_seconds": 16.92,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 75,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 3,
+        "closed_authority_proof_count": 1,
+        "review_required": true,
+        "total_tokens": 65254,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 3,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ae02a902f-9612-4b2c-b6e1-60c74a2dc627a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 4,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 39571,
+        "completion_tokens": 1580,
+        "total_tokens": 41151
+      },
+      "latency_seconds": 10.102,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 44,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 4,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 41151,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 4,
+        "handling_object_count": 3,
+        "responsibility_matter_count": 3,
+        "work_item_count": 3,
+        "routing_case_id": "ae347a503-295e-4523-9b9f-fb066906d075a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ae347a503-295e-4523-9b9f-fb066906d075a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 4,
+        "prompt_tokens": 73572,
+        "completion_tokens": 2111,
+        "total_tokens": 75683
+      },
+      "latency_seconds": 11.513,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 200,
+        "eligible_lead_candidate_count": 8,
+        "eligible_co_candidate_count": 4,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 75683,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 7,
+        "handling_object_count": 7,
+        "responsibility_matter_count": 5,
+        "work_item_count": 5,
+        "routing_case_id": "ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ae4554457-6076-4ee3-b7e0-7061e619f4d6a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 41394,
+        "completion_tokens": 1000,
+        "total_tokens": 42394
+      },
+      "latency_seconds": 9.404,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 24,
+        "eligible_lead_candidate_count": 5,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 42394,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 6,
+        "handling_object_count": 6,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:ae9dadb62-4caa-4311-b65a-7289ad07259ba",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 37682,
+        "completion_tokens": 631,
+        "total_tokens": 38313
+      },
+      "latency_seconds": 6.958,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 24,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 38313,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aeb557abd-05b4-4a32-bf1f-7977e210aa57a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 235836,
+        "completion_tokens": 8254,
+        "total_tokens": 244090
+      },
+      "latency_seconds": 54.973,
+      "validation_violation_count": 37,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 405,
+        "eligible_lead_candidate_count": 25,
+        "eligible_co_candidate_count": 48,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 244090,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 15,
+        "handling_object_count": 15,
+        "responsibility_matter_count": 14,
+        "work_item_count": 14,
+        "routing_case_id": "aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:aeef45e4b-f9d3-459d-9720-4dbd74bedbdfa",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 191313,
+        "completion_tokens": 5645,
+        "total_tokens": 196958
+      },
+      "latency_seconds": 35.362,
+      "validation_violation_count": 2,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 210,
+        "eligible_lead_candidate_count": 17,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 196958,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 42,
+        "handling_object_count": 40,
+        "responsibility_matter_count": 17,
+        "work_item_count": 17,
+        "routing_case_id": "aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:aefbf17a3-2b9f-47f5-a0ff-ab7316d74d74a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 22083,
+        "completion_tokens": 697,
+        "total_tokens": 22780
+      },
+      "latency_seconds": 6.119,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 34,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 22780,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:af1af0713-8aec-4b3f-8e28-6622deda89a1a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 2,
+      "co_count": 2,
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 241319,
+        "completion_tokens": 9242,
+        "total_tokens": 250561
+      },
+      "latency_seconds": 56.943,
+      "validation_violation_count": 38,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 402,
+        "eligible_lead_candidate_count": 33,
+        "eligible_co_candidate_count": 24,
+        "authority_proof_count": 1,
+        "closed_authority_proof_count": 1,
+        "review_required": true,
+        "total_tokens": 250561,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 15,
+        "handling_object_count": 15,
+        "responsibility_matter_count": 9,
+        "work_item_count": 9,
+        "routing_case_id": "af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:af2e10c87-40ac-4313-a0c3-7972b66d3ac3a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": false,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 93052,
+        "completion_tokens": 6602,
+        "total_tokens": 99654
+      },
+      "latency_seconds": 21.602,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 26,
+        "eligible_lead_candidate_count": 2,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 99654,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:af40724a0-bbf5-4bbe-aa41-44a2a6c6cf31a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 7,
+      "usage": {
+        "calls": 11,
+        "prompt_tokens": 245400,
+        "completion_tokens": 14062,
+        "total_tokens": 259462
+      },
+      "latency_seconds": 87.127,
+      "validation_violation_count": 25,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 432,
+        "eligible_lead_candidate_count": 19,
+        "eligible_co_candidate_count": 13,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 259462,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 15,
+        "handling_object_count": 15,
+        "responsibility_matter_count": 17,
+        "work_item_count": 17,
+        "routing_case_id": "af6824d19-4513-448b-afc2-1fe643618d82a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 26,
+        "pca_proposal_id": "proposal:af6824d19-4513-448b-afc2-1fe643618d82a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 39664,
+        "completion_tokens": 646,
+        "total_tokens": 40310
+      },
+      "latency_seconds": 5.269,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 18,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 2,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 40310,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    },
+    {
+      "case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+      "status": "confirmed",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 7642,
+        "completion_tokens": 330,
+        "total_tokens": 7972
+      },
+      "latency_seconds": 2.326,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 16,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 0,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": false,
+        "total_tokens": 7972,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 1,
+        "handling_object_count": 1,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+        "routing_case_state": "proposed",
+        "routing_case_status": "proposed",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:afab0eef3-e58e-4754-b2b0-dc592251ac50a",
+        "route_id": "route:reply-consultation"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 0,
+      "usage": {
+        "calls": 3,
+        "prompt_tokens": 28783,
+        "completion_tokens": 1005,
+        "total_tokens": 29788
+      },
+      "latency_seconds": 10.367,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 1,
+        "procedure_qualified_pre_scope_work_items": 1,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 25,
+        "eligible_lead_candidate_count": 3,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 29788,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:afc4791d3-1a9c-47f3-903c-fafac67fc112a",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "not_scorable",
+      "official_accuracy_eligible": false
+    },
+    {
+      "case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 1,
+      "usage": {
+        "calls": 2,
+        "prompt_tokens": 19741,
+        "completion_tokens": 796,
+        "total_tokens": 20537
+      },
+      "latency_seconds": 7.053,
+      "validation_violation_count": 0,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 0,
+        "procedure_qualified_pre_scope_work_items": 0,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 19,
+        "eligible_lead_candidate_count": 1,
+        "eligible_co_candidate_count": 1,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 20537,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 2,
+        "handling_object_count": 2,
+        "responsibility_matter_count": 1,
+        "work_item_count": 1,
+        "routing_case_id": "afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:afe7c05a2-9169-475f-a3b0-264d6a73e438a",
+        "route_id": "route:submit-material"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": true,
+      "business_exact": true
+    },
+    {
+      "case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+      "status": "pending",
+      "prediction_view": "recommendation",
+      "lead_count": 1,
+      "co_count": 2,
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 162732,
+        "completion_tokens": 6525,
+        "total_tokens": 169257
+      },
+      "latency_seconds": 53.519,
+      "validation_violation_count": 1,
+      "runtime_metrics": {
+        "procedure_qualifier_mode": "shadow",
+        "procedure_qualified_work_items": 9,
+        "procedure_qualified_pre_scope_work_items": 9,
+        "procedure_ambiguous_work_items": 0,
+        "procedure_evidence_missing_work_items": 0,
+        "procedure_stage_injected_work_items": 0,
+        "candidate_count": 343,
+        "eligible_lead_candidate_count": 15,
+        "eligible_co_candidate_count": 9,
+        "authority_proof_count": 0,
+        "closed_authority_proof_count": 0,
+        "review_required": true,
+        "total_tokens": 169257,
+        "catalog_injected_into_prompt": false
+      },
+      "standard_model": {
+        "entity_mention_count": 41,
+        "handling_object_count": 34,
+        "responsibility_matter_count": 14,
+        "work_item_count": 14,
+        "routing_case_id": "d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+        "routing_case_state": "review_required",
+        "routing_case_status": "review_required",
+        "routing_case_event_count": 24,
+        "pca_proposal_id": "proposal:d06fcc69-e8b8-4c29-affd-a4c1ca551106",
+        "route_id": "route:assign-execution"
+      },
+      "execution_ok": true,
+      "score_status": "provisional_scored",
+      "official_accuracy_eligible": false,
+      "reference_normalization_complete": true,
+      "reference_unresolved_count": 0,
+      "lead_exact": true,
+      "co_exact": false,
+      "business_exact": false
+    }
+  ],
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3",
+    "eligible": true,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": true,
+      "validation": true
+    },
+    "failures": [],
+    "validation_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd",
+    "test_digest": "61b3609cb5af5152e8046791be62968a73bb0aee3d5713e33fa81dfc9c06151b",
+    "simulation_digest": "",
+    "report_digest": "55617649a3beef25ef9281fc80ca87e98b2caa4b18499918d51e93db588a51f0"
+  },
+  "release": {
+    "schema_version": "contextengine-release-snapshot/1.0",
+    "snapshot_id": "release:artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3:staging",
+    "pack_id": "pca-context-engine",
+    "revision": "2026-09-01.3",
+    "context_block_ids": [
+      "block:pca:case",
+      "block:pca:glossary",
+      "block:pca:knowledge",
+      "block:pca:policy",
+      "block:pca:response",
+      "block:pca:tool",
+      "block:pca:workflow"
+    ],
+    "policy_revision": "policy:34c7e65ea0f39be8",
+    "knowledge_revision": "knowledge:pca-context-engine:2026-09-01.3",
+    "simulation_suite_id": "",
+    "status": "staging",
+    "parent_id": null,
+    "created_at": "2026-09-01T07:04:35.122349+00:00",
+    "metadata": {
+      "artifact_id": "artifact:pca-context-engine:2026-09-01.3:05785b1e52a02ad3",
+      "artifact_digest": "05785b1e52a02ad377f8336905b64bbe0cd460046d9a6d09e598c4b686258afc",
+      "verification_digest": "55617649a3beef25ef9281fc80ca87e98b2caa4b18499918d51e93db588a51f0",
+      "actor": "pca-context-engine-migration",
+      "protocol_version": "cognitive-reasoning/2.0"
+    },
+    "artifact_digest": "05785b1e52a02ad377f8336905b64bbe0cd460046d9a6d09e598c4b686258afc",
+    "validation_report_digest": "4f320819c1915c2b6e61aa91e3b96bab3acdac7ec590babacfc04cb8fa1285bd",
+    "test_report_digest": "61b3609cb5af5152e8046791be62968a73bb0aee3d5713e33fa81dfc9c06151b",
+    "simulation_report_digest": "",
+    "compiler_version": "cognitive-engine-factory/0.1.0"
+  }
+}

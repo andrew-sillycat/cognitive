@@ -1,0 +1,6364 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "0a2c048b2dd29ddc475fb9bbbad7c43ecb95179669f3fea5f0b5503d56a3cc23",
+    "extraction_context_fingerprint": "852ce12b5543ff9b9500017707559b7daba292df49885d371cb3be50695255c3",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "94803265cf9d2f47e77439c3e46f335173868f0588354a959430978da6b6c8ba"
+  },
+  "packet_digest": "5275b78acbf395c50539bbaf75e982d4323640f802281bdd5afdbb51cbbf0538",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a17acd8f8-47cf-4401-b905-f187bca43090a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综\n合执法局、市科技创新局、市工业和信息化局、市交通运输局、\n市市场监管局）\n供选型适配、落地部署、运维保障、安全管控等标准化操作指\n导。依托行业协会推动标准预研，编制发布道路清扫机器人技\n术要求、使用维护操作规程等团体标准。开展政策实施效果评\n估，总结推广落地经验，针对问题优化调整，形成“政策制定",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "编制发布",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "开展政策实施效果评估",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "道路清扫机器人技术要求、使用维护操作规程等团体标准",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "政策实施效果",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "形成“政策制定—落地实施—评估优化”的闭环机制",
+        "deliverables": [
+          {
+            "text": "团体标准",
+            "artifact_type": "标准"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施",
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:835-863",
+                "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+                "source_ref": "seg-043"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市市场监管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:893-900",
+                "quote": "市市场监管局）",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:835-863",
+            "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:864-892",
+            "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:893-900",
+            "quote": "市市场监管局）",
+            "source_ref": "seg-045"
+          },
+          {
+            "locator": "正文:723-750",
+            "quote": "供选型适配、落地部署、运维保障、安全管控等标准化操作指",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:751-778",
+            "quote": "导。依托行业协会推动标准预研，编制发布道路清扫机器人技",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:779-806",
+            "quote": "术要求、使用维护操作规程等团体标准。开展政策实施效果评",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:807-834",
+            "quote": "估，总结推广落地经验，针对问题优化调整，形成“政策制定",
+            "source_ref": "seg-042"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-3",
+          "AC-4",
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工\n业和信息化局、市交通运输局、市公安交管局、各区政府<含新\n聚焦城市机动车道标准化作业场景，在确保道路交通安全\n的前提下，推广应用中大型环卫机器人开展普扫作业，充分发\n挥其清扫功能强、作业效率高的优势。经行业主管部门以及公\n安交管部门许可，鼓励企业加强机动车道智能环卫装备研发投\n放，按照许可的路线及道路养护作业规定，开展道路清扫、冲\n洗、垃圾收运等无人化作业。加大基础设施规划建设力度，鼓\n励利用现有市政基础设施，因地制宜复合建设补给点、轻量化",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "推广应用中大型环卫机器人开展普扫作业",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "鼓励企业加强机动车道智能环卫装备研发投放",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加大基础设施规划建设力度",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "因地制宜复合建设补给点、轻量化驿站、综合智慧驿站",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "中大型环卫机器人",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "机动车道智能环卫装备",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "基础设施",
+            "type": "基础设施",
+            "concept_id": null
+          },
+          {
+            "text": "补给点、轻量化驿站、综合智慧驿站",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "推进机动车道规模化集群应用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市公安交管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1141-1169",
+                "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:918-943",
+            "quote": "聚焦城市机动车道标准化作业场景，在确保道路交通安全",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:944-971",
+            "quote": "的前提下，推广应用中大型环卫机器人开展普扫作业，充分发",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:972-999",
+            "quote": "挥其清扫功能强、作业效率高的优势。经行业主管部门以及公",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1000-1027",
+            "quote": "安交管部门许可，鼓励企业加强机动车道智能环卫装备研发投",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1028-1055",
+            "quote": "放，按照许可的路线及道路养护作业规定，开展道路清扫、冲",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1056-1083",
+            "quote": "洗、垃圾收运等无人化作业。加大基础设施规划建设力度，鼓",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1084-1111",
+            "quote": "励利用现有市政基础设施，因地制宜复合建设补给点、轻量化",
+            "source_ref": "seg-053"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-7",
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交\n通运输局、各区政府）\n间、多障碍场景的小型化、灵活化智能设备，实现智能装备与\n人工保洁高效互补，提升复杂场景智能环卫作业能力。探索实\n践人机协同、机机协同、智慧协作等多样化模式，探索建立“实\n践一总结一改进一提高”的应用路径，实现应用效能螺旋式上",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "探索实践人机协同、机机协同、智慧协作等多样化模式",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "探索建立“实践—总结—改进—提高”的应用路径",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "人机协同、机机协同、智慧协作等多样化模式",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "“实践—总结—改进—提高”的应用路径",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "提升复杂场景智能环卫作业能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1326-1336",
+                "quote": "通运输局、各区政府）",
+                "source_ref": "seg-062"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1298-1325",
+            "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1326-1336",
+            "quote": "通运输局、各区政府）",
+            "source_ref": "seg-062"
+          },
+          {
+            "locator": "正文:1185-1212",
+            "quote": "间、多障碍场景的小型化、灵活化智能设备，实现智能装备与",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1213-1240",
+            "quote": "人工保洁高效互补，提升复杂场景智能环卫作业能力。探索实",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1241-1269",
+            "quote": "践人机协同、机机协同、智慧协作等多样化模式，探索建立“实",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1270-1297",
+            "quote": "践一总结一改进一提高”的应用路径，实现应用效能螺旋式上",
+            "source_ref": "seg-060"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-9",
+          "AC-10",
+          "AC-11",
+          "AC-12",
+          "AC-13",
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "（责任单位：市科技创新局、市工业和信息化局、市城管和综\n合执法局、各区政府）\n搭建产学研用协同创新平台，引导高校、科研院所、龙头\n企业联合开展技术攻关，推动政府研发和企业研发有机融合。\n加快AI芯片、MCU等国产核心零部件适配，促进交互系统、控制\n系统鸿蒙化应用，鼓励环卫企业优先采购鸿蒙化设备。统筹推\n进激光雷达、机器视觉、多传感器融合等技术路线并行发展，\n提升环卫机器人自主感知、动态決策、智能交互、自适应能力。",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "搭建产学研用协同创新平台",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "引导高校、科研院所、龙头企业联合开展技术攻关",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快AI芯片、MCU等国产核心零部件适配",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "促进交互系统、控制系统鸿蒙化应用",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "鼓励环卫企业优先采购鸿蒙化设备",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "统筹推进激光雷达、机器视觉、多传感器融合等技术路线并行发展",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "产学研用协同创新平台",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "技术攻关",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "AI芯片、MCU等国产核心零部件",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "交互系统、控制系统",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "环卫企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "激光雷达、机器视觉、多传感器融合等技术路线",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1554-1564",
+                "quote": "合执法局、各区政府）",
+                "source_ref": "seg-071"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          },
+          {
+            "locator": "正文:1356-1381",
+            "quote": "搭建产学研用协同创新平台，引导高校、科研院所、龙头",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1382-1409",
+            "quote": "企业联合开展技术攻关，推动政府研发和企业研发有机融合。",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1410-1440",
+            "quote": "加快AI芯片、MCU等国产核心零部件适配，促进交互系统、控制",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1441-1468",
+            "quote": "系统鸿蒙化应用，鼓励环卫企业优先采购鸿蒙化设备。统筹推",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1469-1496",
+            "quote": "进激光雷达、机器视觉、多传感器融合等技术路线并行发展，",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "提升环卫机器人自主感知、动态決策、智能交互、自适应能力。",
+            "source_ref": "seg-069"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、\n市交通运输局、市政务和数据局、各区政府）\n市区两级联合建设上下贯通、数据共享的智慧监管平台，",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "市区两级联合建设上下贯通、数据共享的智慧监管平台",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "智慧监管平台",
+            "type": "基础设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "实现“全域感知—智能调度—高效处置—及时反馈”的全流程作业闭环",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市政务和数据局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1684-1704",
+                "quote": "市交通运输局、市政务和数据局、各区政府）",
+                "source_ref": "seg-077"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1654-1683",
+            "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1684-1704",
+            "quote": "市交通运输局、市政务和数据局、各区政府）",
+            "source_ref": "seg-077"
+          },
+          {
+            "locator": "正文:1584-1609",
+            "quote": "市区两级联合建设上下贯通、数据共享的智慧监管平台，",
+            "source_ref": "seg-073"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-16",
+          "AC-17",
+          "AC-18",
+          "AC-19",
+          "AC-20",
+          "AC-21",
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和\n综合执法局、市科技创新局、市工业和信息化局、市中小企业\n服务局、各区政府）\n加大对从事环卫智能技术研发、装备制造与运营服务企业\n的培育扶持力度，支持企业开展技术改造、产品研发和模式创\n新。开展环卫人工智能产业精准招商，择优引进符合产业导向、\n具备核心技术与发展潜力的优质企业，对达到相应条件的企业\n按规定给予项目落地支持。鼓励传统环卫企业向智能化转型，\n引导人工智能企业布局环卫领域。培育一批集装备研发、生产\n制造、运营服务于一体的复合型龙头企业，扶持一批专精特新",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "加大对从事环卫智能技术研发、装备制造与运营服务企业的培育扶持力度",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "支持企业开展技术改造、产品研发和模式创新",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "开展环卫人工智能产业精准招商",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "择优引进符合产业导向、具备核心技术与发展潜力的优质企业",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "鼓励传统环卫企业向智能化转型",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "培育一批集装备研发、生产制造、运营服务于一体的复合型龙头企业",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "扶持一批专精特新中小企业",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "从事环卫智能技术研发、装备制造与运营服务企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "环卫人工智能产业",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "优质企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "传统环卫企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "复合型龙头企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "专精特新中小企业",
+            "type": "企业",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1919-1946",
+                "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+                "source_ref": "seg-086"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "市中小企业服务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1975-1984",
+                "quote": "服务局、各区政府）",
+                "source_ref": "seg-088"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          },
+          {
+            "locator": "正文:1724-1749",
+            "quote": "加大对从事环卫智能技术研发、装备制造与运营服务企业",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:1750-1777",
+            "quote": "的培育扶持力度，支持企业开展技术改造、产品研发和模式创",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:1778-1806",
+            "quote": "新。开展环卫人工智能产业精准招商，择优引进符合产业导向、",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:1807-1834",
+            "quote": "具备核心技术与发展潜力的优质企业，对达到相应条件的企业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:1835-1862",
+            "quote": "按规定给予项目落地支持。鼓励传统环卫企业向智能化转型，",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:1863-1890",
+            "quote": "引导人工智能企业布局环卫领域。培育一批集装备研发、生产",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:1891-1918",
+            "quote": "制造、运营服务于一体的复合型龙头企业，扶持一批专精特新",
+            "source_ref": "seg-085"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-7",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-23",
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "obligation_text": "信息化局、市城管和综合执法局、各区政府）\n规划建设环卫人工智能产业园区或特色产业集聚区，在场\n地租购、人才引进、生活配套等方面给予政策性倾斜，吸引上",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "规划建设环卫人工智能产业园区或特色产业集聚区",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "在场地租购、人才引进、生活配套等方面给予政策性倾斜",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "环卫人工智能产业园区或特色产业集聚区",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "场地租购、人才引进、生活配套",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "引导促进环卫人工智能产业集聚升级",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2076-2096",
+            "quote": "信息化局、市城管和综合执法局、各区政府）",
+            "source_ref": "seg-093"
+          },
+          {
+            "locator": "正文:2005-2030",
+            "quote": "规划建设环卫人工智能产业园区或特色产业集聚区，在场",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2031-2058",
+            "quote": "地租购、人才引进、生活配套等方面给予政策性倾斜，吸引上",
+            "source_ref": "seg-091"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-8",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-25",
+          "AC-26",
+          "AC-27",
+          "AC-28",
+          "AC-29"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "obligation_text": "提升产业国际影响力。（责任单位：市城管和综合执法局、市\n工业和信息化局、市交通运输局、市商务局、市贸促会、各区\n立足本地市场需求，完善环卫人工智能装备推广应用政策，\n推动政府购买服务向智能环卫项目倾斜。鼓励企业参与国内其\n他城市智能环卫项目招投标，拓展壮大国内市场。支持企业对\n标国际标准，研发适销对路的智能环卫产品，开拓“一带一路”\n沿线及海外重点市场。借助全球人工智能终端展、市容环境产\n业展、国内外政府部门考察调研等契机，积极推介深圳企业，",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "完善环卫人工智能装备推广应用政策",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "推动政府购买服务向智能环卫项目倾斜",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "鼓励企业参与国内其他城市智能环卫项目招投标",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "支持企业对标国际标准，研发适销对路的智能环卫产品",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "借助全球人工智能终端展、市容环境产业展、国内外政府部门考察调研等契机，积极推介深圳企业",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "环卫人工智能装备推广应用政策",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "政府购买服务",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "智能环卫产品",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "深圳企业",
+            "type": "企业",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          },
+          {
+            "text": "市贸促会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          },
+          {
+            "locator": "正文:2114-2140",
+            "quote": "立足本地市场需求，完善环卫人工智能装备推广应用政策，",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2141-2168",
+            "quote": "推动政府购买服务向智能环卫项目倾斜。鼓励企业参与国内其",
+            "source_ref": "seg-096"
+          },
+          {
+            "locator": "正文:2169-2196",
+            "quote": "他城市智能环卫项目招投标，拓展壮大国内市场。支持企业对",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2197-2225",
+            "quote": "标国际标准，研发适销对路的智能环卫产品，开拓“一带一路”",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2226-2253",
+            "quote": "沿线及海外重点市场。借助全球人工智能终端展、市容环境产",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2254-2281",
+            "quote": "业展、国内外政府部门考察调研等契机，积极推介深圳企业，",
+            "source_ref": "seg-100"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-9",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-30",
+          "AC-31",
+          "AC-32",
+          "AC-33",
+          "AC-34",
+          "AC-35",
+          "AC-36"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "obligation_text": "任单位：市发展改革委、市科技创新局、市工业和信息化局、\n市地方金融管理局、市城管和综合执法局、市中小企业服务局，\n深圳市税务局）\n开展优质新产品路演推介活动，推动将符合条件的产品纳\n入《深圳市创新产品推广应用目录》。向符合条件的智能环卫\n企业发放“算力券”“训力券”，降低租用智能算力成本。为\n“揭榜挂帅”基础研究与技术攻关争取专项资助，对符合条件\n的企业，落实高新技术企业减按15%税率征收企业所得税、增值\n的企业挂牌上市。探索建立环卫人工智能装备运营保险制度，\n推出专属保险产品，分散运营风险，增强企业投入信心。（贵",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "开展优质新产品路演推介活动",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "推动将符合条件的产品纳入《深圳市创新产品推广应用目录》",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "向符合条件的智能环卫企业发放“算力券”“训力券”",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "为“揭榜挂帅”基础研究与技术攻关争取专项资助",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "落实高新技术企业减按15%税率征收企业所得税、增值税",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "探索建立环卫人工智能装备运营保险制度",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "推出专属保险产品",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "优质新产品",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "符合条件的产品",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "智能环卫企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "专项资助",
+            "type": "资金",
+            "concept_id": null
+          },
+          {
+            "text": "高新技术企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "环卫人工智能装备运营保险制度",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "专属保险产品",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市地方金融管理局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "市中小企业服务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "深圳市税务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2628-2635",
+                "quote": "深圳市税务局）",
+                "source_ref": "seg-114"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          },
+          {
+            "locator": "正文:2360-2385",
+            "quote": "开展优质新产品路演推介活动，推动将符合条件的产品纳",
+            "source_ref": "seg-104"
+          },
+          {
+            "locator": "正文:2386-2413",
+            "quote": "入《深圳市创新产品推广应用目录》。向符合条件的智能环卫",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2414-2441",
+            "quote": "企业发放“算力券”“训力券”，降低租用智能算力成本。为",
+            "source_ref": "seg-106"
+          },
+          {
+            "locator": "正文:2442-2469",
+            "quote": "“揭榜挂帅”基础研究与技术攻关争取专项资助，对符合条件",
+            "source_ref": "seg-107"
+          },
+          {
+            "locator": "正文:2470-2499",
+            "quote": "的企业，落实高新技术企业减按15%税率征收企业所得税、增值",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2515-2542",
+            "quote": "的企业挂牌上市。探索建立环卫人工智能装备运营保险制度，",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2543-2570",
+            "quote": "推出专属保险产品，分散运营风险，增强企业投入信心。（贵",
+            "source_ref": "seg-111"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-10",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-37",
+          "AC-38",
+          "AC-39",
+          "AC-40",
+          "AC-41",
+          "AC-42",
+          "AC-43",
+          "AC-44"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "obligation_text": "任单位：市城管和综合执法局、市工业和信息化局、市交通运\n输局、市市场监管局）\n强化知识产权保护，鼓励企业开展专利、商标等知识产权\n布局，严厉打击侵权假冒行为。推动行业绿色低碳发展，研发\n节能降耗型智能环卫装备，实现产业发展与生态保护协同推进。\n推动模型算法、数据资源、应用系统等安全能力建设，防范模\n型黑箱、幻觉、算法歧视等带来的风险。建立健全技术监测、\n风险预警、安全监管、应急响应体系，强化政府引导、部门监\n管、行业自律，推动人工智能应用合规、透明、可信赖。（贵",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "强化知识产权保护",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "鼓励企业开展专利、商标等知识产权布局",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "严厉打击侵权假冒行为",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "推动行业绿色低碳发展",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "研发节能降耗型智能环卫装备",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推动模型算法、数据资源、应用系统等安全能力建设",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "建立健全技术监测、风险预警、安全监管、应急响应体系",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "强化政府引导、部门监管、行业自律",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "知识产权",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "企业",
+            "type": "企业",
+            "concept_id": null
+          },
+          {
+            "text": "侵权假冒行为",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "行业",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "节能降耗型智能环卫装备",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "模型算法、数据资源、应用系统等安全能力",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "技术监测、风险预警、安全监管、应急响应体系",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "政府引导、部门监管、行业自律",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市市场监管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2880-2890",
+                "quote": "输局、市市场监管局）",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          },
+          {
+            "locator": "正文:2657-2682",
+            "quote": "强化知识产权保护，鼓励企业开展专利、商标等知识产权",
+            "source_ref": "seg-116"
+          },
+          {
+            "locator": "正文:2683-2710",
+            "quote": "布局，严厉打击侵权假冒行为。推动行业绿色低碳发展，研发",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:2711-2739",
+            "quote": "节能降耗型智能环卫装备，实现产业发展与生态保护协同推进。",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2740-2767",
+            "quote": "推动模型算法、数据资源、应用系统等安全能力建设，防范模",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:2768-2795",
+            "quote": "型黑箱、幻觉、算法歧视等带来的风险。建立健全技术监测、",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:2796-2823",
+            "quote": "风险预警、安全监管、应急响应体系，强化政府引导、部门监",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:2824-2851",
+            "quote": "管、行业自律，推动人工智能应用合规、透明、可信赖。（贵",
+            "source_ref": "seg-122"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-11",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-45"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "obligation_text": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财\n政情况，统筹资金保障，支持人工智能环卫机器人应用。优化",
+        "intent": [
+          {
+            "text": "部署落实",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "统筹资金保障",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "资金",
+            "type": "资金",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "支持人工智能环卫机器人应用",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3191",
+                "quote": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财",
+                "source_ref": "seg-138"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:3164-3191",
+            "quote": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财",
+            "source_ref": "seg-138"
+          },
+          {
+            "locator": "正文:3192-3219",
+            "quote": "政情况，统筹资金保障，支持人工智能环卫机器人应用。优化",
+            "source_ref": "seg-139"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:12-22",
+        "quote": "深圳市工业和信息化局",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:23-31",
+        "quote": "深圳市交通运输局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:32-42",
+        "quote": "深圳市中小企业服务局",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:43-54",
+        "quote": "深圳市公安局交通管理局",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:55-68",
+        "quote": "深城管〔2026〕105号",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:69-88",
+        "quote": "关于印发《深化人工智能环卫机器人规模化",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:89-114",
+        "quote": "高水平应用行动方案（2026-2028年）》的通知",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:115-143",
+        "quote": "各区人民政府（大鹏新区、深汕特别合作区管委会），市有关单",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:152-160",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:162-175",
+        "quote": "深圳市城市管理和综合执法局",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:176-184",
+        "quote": "深圳市科技创新局",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:189-199",
+        "quote": "深圳帝工业和信息化局",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:200-208",
+        "quote": "深圳乖交通运输局",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:219-225",
+        "quote": "深圳市中小金",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:231-242",
+        "quote": "深圳筛公安局交通管理局",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:243-252",
+        "quote": "2026年7月25",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:253-265",
+        "quote": "Koso42a7010%",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:266-289",
+        "quote": "（联系人：董晓磊；联系方式：82170248）",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:296-304",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:306-333",
+        "quote": "应用，加快推动环卫行业现代化、智能化转型升级，结合深圳",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:334-344",
+        "quote": "市实际，制定本方案。",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:345-351",
+        "quote": "一、工作目标",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:352-377",
+        "quote": "全面贯彻国家和省、市关于发展新质生产力、实施“人工",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:378-406",
+        "quote": "智能＋”行动的工作部署，充分发挥我市数据资源丰富、产业体",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:407-434",
+        "quote": "系完备、应用场景广阔等优势，以人工智能技术与环卫作业深",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:435-463",
+        "quote": "度融合为核心，以降强度、提效率、优资源、兴产业、促转型、",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:464-491",
+        "quote": "拓市场为导向，强化前瞻谋划、系统布局、同向发力、精准施",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:492-519",
+        "quote": "策，通过三年计划系统推进，构建政策保障有力、市场机制完",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:520-547",
+        "quote": "善、产业健康可持续的环卫人工智能发展新图景，全面提升环",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:548-559",
+        "quote": "境卫生治理现代化水平。",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:560-589",
+        "quote": "到2028年，全市投放使用环卫机器人总量超1200台，实现",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:590-619",
+        "quote": "全市域覆盖，环卫机器人在环卫设备中占比超20%，作业总面积",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:620-652",
+        "quote": "达4500万平方米，作业覆盖率达25%，作业完成率达95%。我市",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:653-680",
+        "quote": "建设成为全国领先的人工智能环卫机器人应用示范与产业集聚",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:681-699",
+        "quote": "城市，构建“AI+环卫”发展新格局。",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:700-706",
+        "quote": "二、工作任务",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:713-721",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:901-917",
+        "quote": "（二）推进机动车道规模化集群应用",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1175-1183",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1337-1355",
+        "quote": "（四）强化技术研发创新和关键技术突破",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1565-1583",
+        "quote": "（五）建设完善智慧环卫监管和运行平台",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1705-1723",
+        "quote": "（六）培育壮大专业化环卫人工智能企业",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:1985-2004",
+        "quote": "（七）引导促进环卫人工智能产业集聚升级",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2097-2113",
+        "quote": "（八）拓展环卫人工智能国内外市场",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2342-2359",
+        "quote": "（九）加大政策性金融和保险供给支持",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2505-2513",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:2636-2656",
+        "quote": "（十）保障环卫人工智能产业健康可持续发展",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:2891-2897",
+        "quote": "三、工作要求",
+        "source_ref": "seg-125"
+      },
+      {
+        "locator": "正文:2898-2907",
+        "quote": "（一）深化沟通协作",
+        "source_ref": "seg-126"
+      },
+      {
+        "locator": "正文:2915-2923",
+        "quote": "## 第 9 页",
+        "source_ref": "seg-127"
+      },
+      {
+        "locator": "正文:2925-2934",
+        "quote": "（二）提升协同效能",
+        "source_ref": "seg-128"
+      },
+      {
+        "locator": "正文:2935-2960",
+        "quote": "搭建环卫人工智能行业交流合作平台，定期举办技术研讨",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:2961-2989",
+        "quote": "会、市容环境产业展、项目对接会等活动，促进政企、产学研、",
+        "source_ref": "seg-130"
+      },
+      {
+        "locator": "正文:2990-3017",
+        "quote": "跨区域间的交流合作。加强与国内先进城市、知名企业、科研",
+        "source_ref": "seg-131"
+      },
+      {
+        "locator": "正文:3018-3045",
+        "quote": "院所的合作，引进先进技术、管理经验和高端人才。发挥行业",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:3046-3073",
+        "quote": "协会组织桥梁纽带作用，反映企业诉求，规范行业行为，推动",
+        "source_ref": "seg-133"
+      },
+      {
+        "locator": "正文:3074-3098",
+        "quote": "行业自律，营造开放包容、协同创新的良好发展氛围。",
+        "source_ref": "seg-134"
+      },
+      {
+        "locator": "正文:3099-3108",
+        "quote": "（三）强化资金保障",
+        "source_ref": "seg-135"
+      },
+      {
+        "locator": "正文:3109-3134",
+        "quote": "充分发挥财政资金作用，运用好产业发展等专项资金、人",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:3135-3163",
+        "quote": "工智能和具身机器人产业基金等各类基金，重点支持技术研发、",
+        "source_ref": "seg-137"
+      },
+      {
+        "locator": "正文:3220-3247",
+        "quote": "资金使用方式，采取以奖代补、项目补助、贷款贴息等形式，",
+        "source_ref": "seg-140"
+      },
+      {
+        "locator": "正文:3248-3275",
+        "quote": "提高资金使用效益。鼓励社会资本参与环卫人工智能项目建设",
+        "source_ref": "seg-141"
+      },
+      {
+        "locator": "正文:3276-3303",
+        "quote": "运营，形成政府引导、社会参与、多元投入的资金保障机制。",
+        "source_ref": "seg-142"
+      },
+      {
+        "locator": "正文:3309-3318",
+        "quote": "## 第 10 页",
+        "source_ref": "seg-143"
+      },
+      {
+        "locator": "正文:3320-3336",
+        "quote": "深圳市城市管理和综合执法局办公室",
+        "source_ref": "seg-144"
+      },
+      {
+        "locator": "正文:3337-3348",
+        "quote": "2026年7月7日印发",
+        "source_ref": "seg-145"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:723-750",
+            "quote": "供选型适配、落地部署、运维保障、安全管控等标准化操作指",
+            "source_ref": "seg-039"
+          },
+          {
+            "locator": "正文:751-778",
+            "quote": "导。依托行业协会推动标准预研，编制发布道路清扫机器人技",
+            "source_ref": "seg-040"
+          },
+          {
+            "locator": "正文:779-806",
+            "quote": "术要求、使用维护操作规程等团体标准。开展政策实施效果评",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:807-834",
+            "quote": "估，总结推广落地经验，针对问题优化调整，形成“政策制定",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:835-863",
+            "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:864-892",
+            "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:893-900",
+            "quote": "市市场监管局）",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "编制发布",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "道路清扫机器人技术要求、使用维护操作规程等团体标准",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "团体标准",
+          "artifact_type": "标准"
+        },
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "形成“政策制定—落地实施—评估优化”的闭环机制",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:779-806",
+            "quote": "术要求、使用维护操作规程等团体标准。开展政策实施效果评",
+            "source_ref": "seg-041"
+          },
+          {
+            "locator": "正文:807-834",
+            "quote": "估，总结推广落地经验，针对问题优化调整，形成“政策制定",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:835-863",
+            "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:864-892",
+            "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:893-900",
+            "quote": "市市场监管局）",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "开展政策实施效果评估",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "政策实施效果",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "形成“政策制定—落地实施—评估优化”的闭环机制",
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:918-943",
+            "quote": "聚焦城市机动车道标准化作业场景，在确保道路交通安全",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:944-971",
+            "quote": "的前提下，推广应用中大型环卫机器人开展普扫作业，充分发",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:972-999",
+            "quote": "挥其清扫功能强、作业效率高的优势。经行业主管部门以及公",
+            "source_ref": "seg-049"
+          },
+          {
+            "locator": "正文:1000-1027",
+            "quote": "安交管部门许可，鼓励企业加强机动车道智能环卫装备研发投",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1028-1055",
+            "quote": "放，按照许可的路线及道路养护作业规定，开展道路清扫、冲",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1056-1083",
+            "quote": "洗、垃圾收运等无人化作业。加大基础设施规划建设力度，鼓",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1084-1111",
+            "quote": "励利用现有市政基础设施，因地制宜复合建设补给点、轻量化",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "推广应用中大型环卫机器人开展普扫作业",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "中大型环卫机器人",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "推进机动车道规模化集群应用",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1000-1027",
+            "quote": "安交管部门许可，鼓励企业加强机动车道智能环卫装备研发投",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1028-1055",
+            "quote": "放，按照许可的路线及道路养护作业规定，开展道路清扫、冲",
+            "source_ref": "seg-051"
+          },
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "鼓励企业加强机动车道智能环卫装备研发投放",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "机动车道智能环卫装备",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "推进机动车道规模化集群应用",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1056-1083",
+            "quote": "洗、垃圾收运等无人化作业。加大基础设施规划建设力度，鼓",
+            "source_ref": "seg-052"
+          },
+          {
+            "locator": "正文:1084-1111",
+            "quote": "励利用现有市政基础设施，因地制宜复合建设补给点、轻量化",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "加大基础设施规划建设力度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "基础设施",
+          "type": "基础设施",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "推进机动车道规模化集群应用",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1084-1111",
+            "quote": "励利用现有市政基础设施，因地制宜复合建设补给点、轻量化",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "因地制宜复合建设补给点、轻量化驿站、综合智慧驿站",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "补给点、轻量化驿站、综合智慧驿站",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "推进机动车道规模化集群应用",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1185-1212",
+            "quote": "间、多障碍场景的小型化、灵活化智能设备，实现智能装备与",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1213-1240",
+            "quote": "人工保洁高效互补，提升复杂场景智能环卫作业能力。探索实",
+            "source_ref": "seg-058"
+          },
+          {
+            "locator": "正文:1241-1269",
+            "quote": "践人机协同、机机协同、智慧协作等多样化模式，探索建立“实",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1270-1297",
+            "quote": "践一总结一改进一提高”的应用路径，实现应用效能螺旋式上",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1298-1325",
+            "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1326-1336",
+            "quote": "通运输局、各区政府）",
+            "source_ref": "seg-062"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "探索实践人机协同、机机协同、智慧协作等多样化模式",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "人机协同、机机协同、智慧协作等多样化模式",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "提升复杂场景智能环卫作业能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1241-1269",
+            "quote": "践人机协同、机机协同、智慧协作等多样化模式，探索建立“实",
+            "source_ref": "seg-059"
+          },
+          {
+            "locator": "正文:1270-1297",
+            "quote": "践一总结一改进一提高”的应用路径，实现应用效能螺旋式上",
+            "source_ref": "seg-060"
+          },
+          {
+            "locator": "正文:1298-1325",
+            "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1326-1336",
+            "quote": "通运输局、各区政府）",
+            "source_ref": "seg-062"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "探索建立“实践—总结—改进—提高”的应用路径",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "“实践—总结—改进—提高”的应用路径",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "提升复杂场景智能环卫作业能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1356-1381",
+            "quote": "搭建产学研用协同创新平台，引导高校、科研院所、龙头",
+            "source_ref": "seg-064"
+          },
+          {
+            "locator": "正文:1382-1409",
+            "quote": "企业联合开展技术攻关，推动政府研发和企业研发有机融合。",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1410-1440",
+            "quote": "加快AI芯片、MCU等国产核心零部件适配，促进交互系统、控制",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1441-1468",
+            "quote": "系统鸿蒙化应用，鼓励环卫企业优先采购鸿蒙化设备。统筹推",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1469-1496",
+            "quote": "进激光雷达、机器视觉、多传感器融合等技术路线并行发展，",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1497-1525",
+            "quote": "提升环卫机器人自主感知、动态決策、智能交互、自适应能力。",
+            "source_ref": "seg-069"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "搭建产学研用协同创新平台",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "产学研用协同创新平台",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1382-1409",
+            "quote": "企业联合开展技术攻关，推动政府研发和企业研发有机融合。",
+            "source_ref": "seg-065"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "引导高校、科研院所、龙头企业联合开展技术攻关",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "技术攻关",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1410-1440",
+            "quote": "加快AI芯片、MCU等国产核心零部件适配，促进交互系统、控制",
+            "source_ref": "seg-066"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "加快AI芯片、MCU等国产核心零部件适配",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "AI芯片、MCU等国产核心零部件",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1441-1468",
+            "quote": "系统鸿蒙化应用，鼓励环卫企业优先采购鸿蒙化设备。统筹推",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "促进交互系统、控制系统鸿蒙化应用",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "交互系统、控制系统",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1441-1468",
+            "quote": "系统鸿蒙化应用，鼓励环卫企业优先采购鸿蒙化设备。统筹推",
+            "source_ref": "seg-067"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "鼓励环卫企业优先采购鸿蒙化设备",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "环卫企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1469-1496",
+            "quote": "进激光雷达、机器视觉、多传感器融合等技术路线并行发展，",
+            "source_ref": "seg-068"
+          },
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "统筹推进激光雷达、机器视觉、多传感器融合等技术路线并行发展",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "激光雷达、机器视觉、多传感器融合等技术路线",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "强化技术研发创新和关键技术突破",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1584-1609",
+            "quote": "市区两级联合建设上下贯通、数据共享的智慧监管平台，",
+            "source_ref": "seg-073"
+          },
+          {
+            "locator": "正文:1654-1683",
+            "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1684-1704",
+            "quote": "市交通运输局、市政务和数据局、各区政府）",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "市区两级联合建设上下贯通、数据共享的智慧监管平台",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "智慧监管平台",
+          "type": "基础设施",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "实现“全域感知—智能调度—高效处置—及时反馈”的全流程作业闭环",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1724-1749",
+            "quote": "加大对从事环卫智能技术研发、装备制造与运营服务企业",
+            "source_ref": "seg-079"
+          },
+          {
+            "locator": "正文:1750-1777",
+            "quote": "的培育扶持力度，支持企业开展技术改造、产品研发和模式创",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:1778-1806",
+            "quote": "新。开展环卫人工智能产业精准招商，择优引进符合产业导向、",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:1807-1834",
+            "quote": "具备核心技术与发展潜力的优质企业，对达到相应条件的企业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:1835-1862",
+            "quote": "按规定给予项目落地支持。鼓励传统环卫企业向智能化转型，",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:1863-1890",
+            "quote": "引导人工智能企业布局环卫领域。培育一批集装备研发、生产",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:1891-1918",
+            "quote": "制造、运营服务于一体的复合型龙头企业，扶持一批专精特新",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "加大对从事环卫智能技术研发、装备制造与运营服务企业的培育扶持力度",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "从事环卫智能技术研发、装备制造与运营服务企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1750-1777",
+            "quote": "的培育扶持力度，支持企业开展技术改造、产品研发和模式创",
+            "source_ref": "seg-080"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "支持企业开展技术改造、产品研发和模式创新",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1778-1806",
+            "quote": "新。开展环卫人工智能产业精准招商，择优引进符合产业导向、",
+            "source_ref": "seg-081"
+          },
+          {
+            "locator": "正文:1807-1834",
+            "quote": "具备核心技术与发展潜力的优质企业，对达到相应条件的企业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "开展环卫人工智能产业精准招商",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "环卫人工智能产业",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1807-1834",
+            "quote": "具备核心技术与发展潜力的优质企业，对达到相应条件的企业",
+            "source_ref": "seg-082"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "择优引进符合产业导向、具备核心技术与发展潜力的优质企业",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "优质企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-20",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1835-1862",
+            "quote": "按规定给予项目落地支持。鼓励传统环卫企业向智能化转型，",
+            "source_ref": "seg-083"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "鼓励传统环卫企业向智能化转型",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "传统环卫企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-21",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1863-1890",
+            "quote": "引导人工智能企业布局环卫领域。培育一批集装备研发、生产",
+            "source_ref": "seg-084"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "培育一批集装备研发、生产制造、运营服务于一体的复合型龙头企业",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "复合型龙头企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-22",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1891-1918",
+            "quote": "制造、运营服务于一体的复合型龙头企业，扶持一批专精特新",
+            "source_ref": "seg-085"
+          },
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "扶持一批专精特新中小企业",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "专精特新中小企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "培育壮大专业化环卫人工智能企业",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-23",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:2005-2030",
+            "quote": "规划建设环卫人工智能产业园区或特色产业集聚区，在场",
+            "source_ref": "seg-090"
+          },
+          {
+            "locator": "正文:2031-2058",
+            "quote": "地租购、人才引进、生活配套等方面给予政策性倾斜，吸引上",
+            "source_ref": "seg-091"
+          },
+          {
+            "locator": "正文:2076-2096",
+            "quote": "信息化局、市城管和综合执法局、各区政府）",
+            "source_ref": "seg-093"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "规划建设环卫人工智能产业园区或特色产业集聚区",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "环卫人工智能产业园区或特色产业集聚区",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "引导促进环卫人工智能产业集聚升级",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-24",
+        "matter_ref": "M-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:2031-2058",
+            "quote": "地租购、人才引进、生活配套等方面给予政策性倾斜，吸引上",
+            "source_ref": "seg-091"
+          },
+          {
+            "locator": "正文:2076-2096",
+            "quote": "信息化局、市城管和综合执法局、各区政府）",
+            "source_ref": "seg-093"
+          }
+        ],
+        "actor_scope_id": "AS-7",
+        "predicate": {
+          "text": "在场地租购、人才引进、生活配套等方面给予政策性倾斜",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "场地租购、人才引进、生活配套",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "引导促进环卫人工智能产业集聚升级",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-25",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2114-2140",
+            "quote": "立足本地市场需求，完善环卫人工智能装备推广应用政策，",
+            "source_ref": "seg-095"
+          },
+          {
+            "locator": "正文:2141-2168",
+            "quote": "推动政府购买服务向智能环卫项目倾斜。鼓励企业参与国内其",
+            "source_ref": "seg-096"
+          },
+          {
+            "locator": "正文:2169-2196",
+            "quote": "他城市智能环卫项目招投标，拓展壮大国内市场。支持企业对",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2197-2225",
+            "quote": "标国际标准，研发适销对路的智能环卫产品，开拓“一带一路”",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2226-2253",
+            "quote": "沿线及海外重点市场。借助全球人工智能终端展、市容环境产",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2254-2281",
+            "quote": "业展、国内外政府部门考察调研等契机，积极推介深圳企业，",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "完善环卫人工智能装备推广应用政策",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "环卫人工智能装备推广应用政策",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-26",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2141-2168",
+            "quote": "推动政府购买服务向智能环卫项目倾斜。鼓励企业参与国内其",
+            "source_ref": "seg-096"
+          },
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "推动政府购买服务向智能环卫项目倾斜",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "政府购买服务",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-27",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2169-2196",
+            "quote": "他城市智能环卫项目招投标，拓展壮大国内市场。支持企业对",
+            "source_ref": "seg-097"
+          },
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "鼓励企业参与国内其他城市智能环卫项目招投标",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-28",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2197-2225",
+            "quote": "标国际标准，研发适销对路的智能环卫产品，开拓“一带一路”",
+            "source_ref": "seg-098"
+          },
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "支持企业对标国际标准，研发适销对路的智能环卫产品",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "智能环卫产品",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-29",
+        "matter_ref": "M-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2226-2253",
+            "quote": "沿线及海外重点市场。借助全球人工智能终端展、市容环境产",
+            "source_ref": "seg-099"
+          },
+          {
+            "locator": "正文:2254-2281",
+            "quote": "业展、国内外政府部门考察调研等契机，积极推介深圳企业，",
+            "source_ref": "seg-100"
+          },
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actor_scope_id": "AS-8",
+        "predicate": {
+          "text": "借助全球人工智能终端展、市容环境产业展、国内外政府部门考察调研等契机，积极推介深圳企业",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "深圳企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "拓展环卫人工智能国内外市场",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-30",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2360-2385",
+            "quote": "开展优质新产品路演推介活动，推动将符合条件的产品纳",
+            "source_ref": "seg-104"
+          },
+          {
+            "locator": "正文:2386-2413",
+            "quote": "入《深圳市创新产品推广应用目录》。向符合条件的智能环卫",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2414-2441",
+            "quote": "企业发放“算力券”“训力券”，降低租用智能算力成本。为",
+            "source_ref": "seg-106"
+          },
+          {
+            "locator": "正文:2442-2469",
+            "quote": "“揭榜挂帅”基础研究与技术攻关争取专项资助，对符合条件",
+            "source_ref": "seg-107"
+          },
+          {
+            "locator": "正文:2470-2499",
+            "quote": "的企业，落实高新技术企业减按15%税率征收企业所得税、增值",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2515-2542",
+            "quote": "的企业挂牌上市。探索建立环卫人工智能装备运营保险制度，",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2543-2570",
+            "quote": "推出专属保险产品，分散运营风险，增强企业投入信心。（贵",
+            "source_ref": "seg-111"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "开展优质新产品路演推介活动",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "优质新产品",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-31",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2386-2413",
+            "quote": "入《深圳市创新产品推广应用目录》。向符合条件的智能环卫",
+            "source_ref": "seg-105"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "推动将符合条件的产品纳入《深圳市创新产品推广应用目录》",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "符合条件的产品",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-32",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2414-2441",
+            "quote": "企业发放“算力券”“训力券”，降低租用智能算力成本。为",
+            "source_ref": "seg-106"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "向符合条件的智能环卫企业发放“算力券”“训力券”",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "智能环卫企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-33",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2442-2469",
+            "quote": "“揭榜挂帅”基础研究与技术攻关争取专项资助，对符合条件",
+            "source_ref": "seg-107"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "为“揭榜挂帅”基础研究与技术攻关争取专项资助",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "专项资助",
+          "type": "资金",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-34",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2470-2499",
+            "quote": "的企业，落实高新技术企业减按15%税率征收企业所得税、增值",
+            "source_ref": "seg-108"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "落实高新技术企业减按15%税率征收企业所得税、增值税",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "高新技术企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-35",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2515-2542",
+            "quote": "的企业挂牌上市。探索建立环卫人工智能装备运营保险制度，",
+            "source_ref": "seg-110"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "探索建立环卫人工智能装备运营保险制度",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "环卫人工智能装备运营保险制度",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-36",
+        "matter_ref": "M-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2543-2570",
+            "quote": "推出专属保险产品，分散运营风险，增强企业投入信心。（贵",
+            "source_ref": "seg-111"
+          },
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actor_scope_id": "AS-9",
+        "predicate": {
+          "text": "推出专属保险产品",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "专属保险产品",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "加大政策性金融和保险供给支持",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-37",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2657-2682",
+            "quote": "强化知识产权保护，鼓励企业开展专利、商标等知识产权",
+            "source_ref": "seg-116"
+          },
+          {
+            "locator": "正文:2683-2710",
+            "quote": "布局，严厉打击侵权假冒行为。推动行业绿色低碳发展，研发",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:2711-2739",
+            "quote": "节能降耗型智能环卫装备，实现产业发展与生态保护协同推进。",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2740-2767",
+            "quote": "推动模型算法、数据资源、应用系统等安全能力建设，防范模",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:2768-2795",
+            "quote": "型黑箱、幻觉、算法歧视等带来的风险。建立健全技术监测、",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:2796-2823",
+            "quote": "风险预警、安全监管、应急响应体系，强化政府引导、部门监",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:2824-2851",
+            "quote": "管、行业自律，推动人工智能应用合规、透明、可信赖。（贵",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "强化知识产权保护",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "知识产权",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-38",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2657-2682",
+            "quote": "强化知识产权保护，鼓励企业开展专利、商标等知识产权",
+            "source_ref": "seg-116"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "鼓励企业开展专利、商标等知识产权布局",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-39",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2683-2710",
+            "quote": "布局，严厉打击侵权假冒行为。推动行业绿色低碳发展，研发",
+            "source_ref": "seg-117"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "严厉打击侵权假冒行为",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "侵权假冒行为",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-40",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2711-2739",
+            "quote": "节能降耗型智能环卫装备，实现产业发展与生态保护协同推进。",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "推动行业绿色低碳发展",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "行业",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-41",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2711-2739",
+            "quote": "节能降耗型智能环卫装备，实现产业发展与生态保护协同推进。",
+            "source_ref": "seg-118"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "研发节能降耗型智能环卫装备",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "节能降耗型智能环卫装备",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-42",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2740-2767",
+            "quote": "推动模型算法、数据资源、应用系统等安全能力建设，防范模",
+            "source_ref": "seg-119"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "推动模型算法、数据资源、应用系统等安全能力建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "模型算法、数据资源、应用系统等安全能力",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-43",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2768-2795",
+            "quote": "型黑箱、幻觉、算法歧视等带来的风险。建立健全技术监测、",
+            "source_ref": "seg-120"
+          },
+          {
+            "locator": "正文:2796-2823",
+            "quote": "风险预警、安全监管、应急响应体系，强化政府引导、部门监",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "建立健全技术监测、风险预警、安全监管、应急响应体系",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "技术监测、风险预警、安全监管、应急响应体系",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-44",
+        "matter_ref": "M-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2796-2823",
+            "quote": "风险预警、安全监管、应急响应体系，强化政府引导、部门监",
+            "source_ref": "seg-121"
+          },
+          {
+            "locator": "正文:2824-2851",
+            "quote": "管、行业自律，推动人工智能应用合规、透明、可信赖。（贵",
+            "source_ref": "seg-122"
+          },
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actor_scope_id": "AS-10",
+        "predicate": {
+          "text": "强化政府引导、部门监管、行业自律",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "政府引导、部门监管、行业自律",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "保障环卫人工智能产业健康可持续发展",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-45",
+        "matter_ref": "M-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:3164-3191",
+            "quote": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财",
+            "source_ref": "seg-138"
+          },
+          {
+            "locator": "正文:3192-3219",
+            "quote": "政情况，统筹资金保障，支持人工智能环卫机器人应用。优化",
+            "source_ref": "seg-139"
+          }
+        ],
+        "actor_scope_id": "AS-11",
+        "predicate": {
+          "text": "统筹资金保障",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "资金",
+          "type": "资金",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "部署落实",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "支持人工智能环卫机器人应用",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:835-863",
+            "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:864-892",
+            "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:893-900",
+            "quote": "市市场监管局）",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:835-863",
+                "quote": "一落地实施一评估优化”的闭环机制。（责任单位：市城管和综",
+                "source_ref": "seg-043"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:864-892",
+                "quote": "合执法局、市科技创新局、市工业和信息化局、市交通运输局、",
+                "source_ref": "seg-044"
+              }
+            ]
+          },
+          {
+            "text": "市市场监管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:893-900",
+                "quote": "市市场监管局）",
+                "source_ref": "seg-045"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:1112-1140",
+            "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+            "source_ref": "seg-054"
+          },
+          {
+            "locator": "正文:1141-1169",
+            "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "市公安交管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1112-1140",
+                "quote": "驿站、综合智慧驿站。（贵任单位：市城管和综合执法局、市工",
+                "source_ref": "seg-054"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1141-1169",
+                "quote": "业和信息化局、市交通运输局、市公安交管局、各区政府<含新",
+                "source_ref": "seg-055"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1298-1325",
+            "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+            "source_ref": "seg-061"
+          },
+          {
+            "locator": "正文:1326-1336",
+            "quote": "通运输局、各区政府）",
+            "source_ref": "seg-062"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1298-1325",
+                "quote": "升。（贵任单位：市城管和综合执法局、市科技创新局、市交",
+                "source_ref": "seg-061"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1326-1336",
+                "quote": "通运输局、各区政府）",
+                "source_ref": "seg-062"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1526-1553",
+            "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+            "source_ref": "seg-070"
+          },
+          {
+            "locator": "正文:1554-1564",
+            "quote": "合执法局、各区政府）",
+            "source_ref": "seg-071"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1526-1553",
+                "quote": "（责任单位：市科技创新局、市工业和信息化局、市城管和综",
+                "source_ref": "seg-070"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1554-1564",
+                "quote": "合执法局、各区政府）",
+                "source_ref": "seg-071"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1654-1683",
+            "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+            "source_ref": "seg-076"
+          },
+          {
+            "locator": "正文:1684-1704",
+            "quote": "市交通运输局、市政务和数据局、各区政府）",
+            "source_ref": "seg-077"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "市政务和数据局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1654-1683",
+                "quote": "时反馈”的全流程作业闭环。（责任单位：市城管和综合执法局、",
+                "source_ref": "seg-076"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1684-1704",
+                "quote": "市交通运输局、市政务和数据局、各区政府）",
+                "source_ref": "seg-077"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1919-1946",
+            "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+            "source_ref": "seg-086"
+          },
+          {
+            "locator": "正文:1947-1974",
+            "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+            "source_ref": "seg-087"
+          },
+          {
+            "locator": "正文:1975-1984",
+            "quote": "服务局、各区政府）",
+            "source_ref": "seg-088"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1919-1946",
+                "quote": "中小企业，形成梯次发展的企业集群。（贵任单位：市城管和",
+                "source_ref": "seg-086"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "市中小企业服务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1947-1974",
+                "quote": "综合执法局、市科技创新局、市工业和信息化局、市中小企业",
+                "source_ref": "seg-087"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1975-1984",
+                "quote": "服务局、各区政府）",
+                "source_ref": "seg-088"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-7",
+        "evidence_refs": [
+          {
+            "locator": "正文:2076-2096",
+            "quote": "信息化局、市城管和综合执法局、各区政府）",
+            "source_ref": "seg-093"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2076-2096",
+                "quote": "信息化局、市城管和综合执法局、各区政府）",
+                "source_ref": "seg-093"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-8",
+        "evidence_refs": [
+          {
+            "locator": "正文:2282-2309",
+            "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+            "source_ref": "seg-101"
+          },
+          {
+            "locator": "正文:2310-2337",
+            "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+            "source_ref": "seg-102"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2282-2309",
+                "quote": "提升产业国际影响力。（责任单位：市城管和综合执法局、市",
+                "source_ref": "seg-101"
+              }
+            ]
+          },
+          {
+            "text": "市商务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          },
+          {
+            "text": "市贸促会",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2310-2337",
+                "quote": "工业和信息化局、市交通运输局、市商务局、市贸促会、各区",
+                "source_ref": "seg-102"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-9",
+        "evidence_refs": [
+          {
+            "locator": "正文:2571-2598",
+            "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+            "source_ref": "seg-112"
+          },
+          {
+            "locator": "正文:2599-2627",
+            "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+            "source_ref": "seg-113"
+          },
+          {
+            "locator": "正文:2628-2635",
+            "quote": "深圳市税务局）",
+            "source_ref": "seg-114"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市科技创新局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2571-2598",
+                "quote": "任单位：市发展改革委、市科技创新局、市工业和信息化局、",
+                "source_ref": "seg-112"
+              }
+            ]
+          },
+          {
+            "text": "市地方金融管理局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "市中小企业服务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2599-2627",
+                "quote": "市地方金融管理局、市城管和综合执法局、市中小企业服务局，",
+                "source_ref": "seg-113"
+              }
+            ]
+          },
+          {
+            "text": "深圳市税务局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2628-2635",
+                "quote": "深圳市税务局）",
+                "source_ref": "seg-114"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-10",
+        "evidence_refs": [
+          {
+            "locator": "正文:2852-2879",
+            "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+            "source_ref": "seg-123"
+          },
+          {
+            "locator": "正文:2880-2890",
+            "quote": "输局、市市场监管局）",
+            "source_ref": "seg-124"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2852-2879",
+                "quote": "任单位：市城管和综合执法局、市工业和信息化局、市交通运",
+                "source_ref": "seg-123"
+              }
+            ]
+          },
+          {
+            "text": "市市场监管局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:2880-2890",
+                "quote": "输局、市市场监管局）",
+                "source_ref": "seg-124"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-11",
+        "evidence_refs": [
+          {
+            "locator": "正文:3164-3191",
+            "quote": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财",
+            "source_ref": "seg-138"
+          },
+          {
+            "locator": "正文:3192-3219",
+            "quote": "政情况，统筹资金保障，支持人工智能环卫机器人应用。优化",
+            "source_ref": "seg-139"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:3164-3191",
+                "quote": "示范项目建设、企业培育、市场拓展等工作。各区根据实际财",
+                "source_ref": "seg-138"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "团体标准|标准",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "形成“政策制定—落地实施—评估优化”的闭环机制"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-3",
+          "AC-4",
+          "AC-5",
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推进机动车道规模化集群应用"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-7",
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升复杂场景智能环卫作业能力"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-9",
+          "AC-10",
+          "AC-11",
+          "AC-12",
+          "AC-13",
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "强化技术研发创新和关键技术突破"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "实现“全域感知—智能调度—高效处置—及时反馈”的全流程作业闭环"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-16",
+          "AC-17",
+          "AC-18",
+          "AC-19",
+          "AC-20",
+          "AC-21",
+          "AC-22"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "培育壮大专业化环卫人工智能企业"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-23",
+          "AC-24"
+        ],
+        "actor_scope_id": "AS-7",
+        "actor_scope_ids": [
+          "AS-7"
+        ],
+        "source_matter_ref": "M-7",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "引导促进环卫人工智能产业集聚升级"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-25",
+          "AC-26",
+          "AC-27",
+          "AC-28",
+          "AC-29"
+        ],
+        "actor_scope_id": "AS-8",
+        "actor_scope_ids": [
+          "AS-8"
+        ],
+        "source_matter_ref": "M-8",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "拓展环卫人工智能国内外市场"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-30",
+          "AC-31",
+          "AC-32",
+          "AC-33",
+          "AC-34",
+          "AC-35",
+          "AC-36"
+        ],
+        "actor_scope_id": "AS-9",
+        "actor_scope_ids": [
+          "AS-9"
+        ],
+        "source_matter_ref": "M-9",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "加大政策性金融和保险供给支持"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-37",
+          "AC-38",
+          "AC-39",
+          "AC-40",
+          "AC-41",
+          "AC-42",
+          "AC-43",
+          "AC-44"
+        ],
+        "actor_scope_id": "AS-10",
+        "actor_scope_ids": [
+          "AS-10"
+        ],
+        "source_matter_ref": "M-10",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "保障环卫人工智能产业健康可持续发展"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-45"
+        ],
+        "actor_scope_id": "AS-11",
+        "actor_scope_ids": [
+          "AS-11"
+        ],
+        "source_matter_ref": "M-11",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "支持人工智能环卫机器人应用"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 45,
+        "actor_scope_count": 11,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 11,
+        "work_item_count": 11,
+        "responsibility_matter_count": 11,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "关于印发",
+          "印发《"
+        ],
+        "body_hits": [
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "反馈"
+        ],
+        "structural_units": [
+          "（二）",
+          "（四）",
+          "（五）",
+          "（六）",
+          "（七）",
+          "（八）",
+          "（九）",
+          "（十）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "一、",
+          "二、",
+          "三、"
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

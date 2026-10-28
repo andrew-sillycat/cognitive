@@ -1,0 +1,1759 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+  "source_fingerprint": "c465be271e54c84e1fd0246be7fa032a0f6580eabeb18dced865d749986daa5f",
+  "package_fingerprint": "43182c83a9b78d2b1e66b9e7e49a06f30d1933b300c0c14f4e97776a9c2fa2c7",
+  "document": {
+    "title": "7.9深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知",
+    "sender": "市发展和改革委员会",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "17cd673f50af876a472bad3c48fc42494f040328e658bd4ce0140fd97a2e0bee",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.docx",
+      "name": "【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.docx",
+      "format": "docx",
+      "size_bytes": 21046,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "985cb43eaec3939fde08eb45434de69973799ff5f5ff1703856cdb688662e56c",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.ofd",
+      "name": "【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 175370,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "751144cd99a29792d5823b84df0cb83bf4cb0ea39ccaba658b7b57d4f513daef",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 127605,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "72433a8abe23d395179a55c5ae32936fe78ddc95011a4bdc20735c285357c74a",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/附件：1-2.wps",
+      "name": "附件：1-2.wps",
+      "format": "wps",
+      "size_bytes": 51712,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 53719,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "6b1279205fb86fa05d44dbb149b526b19ff4df7d7edee48c13c8c9943349ca13",
+      "path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 7162,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知各有关单位：为进一步加快推进人工智能和千行百业深度融合，培育壮大新质生产力，塑造智能经济和智能社会新形态，国家发展改革委面向全国组织开展“人工智能+”典型案例征集工作，总结各地区各领域在政策创新、应用拓展、能力建设等方面经验做法，强化典型案例的示范带动作用。按照《国家发展改革委办公厅关于征集“人工智能+”典型案例的通知》要求，为充分展示我市“人工智能+”应用成效，请你单位结合工作职责组织相关领域主体积极申报，具体事项通知如下。一、征集方向（一）方向1：政策创新围绕“人工智能+”行业规模化应用，为破解卡点堵点难题，激活市场创新活力，探索新模式新业态，出台的创新型、精准性、差异化政策措施。如场景开放、要素联动、新业态培育、人才培养、财税金融保障、投融资支持、审批监管创新、标准体系建设等。!\"#$%&'()*+\n\n## 第 2 页\n\n2（二）方向2：应用拓展紧扣“人工智能+”行动部署:1.“人工智能+”科学技术，包括但不限于：人工智能驱动的科研范式探索、人工智能赋能基础研究、技术研发协同创新、哲学社会科学智能化研究等案例。2.“人工智能+”产业发展，包括但不限于：智能原生新模式新业态培育、工业全流程全要素智能化改造、工业软件与智能装备研发设计、智慧农业与智能农机装备应用、现代服务业智能化升级、产业供应链智能协同等案例。3.“人工智能+”消费提质，包括但不限于：智能服务消费新场景拓展、新一代智能终端产品创新、智能家居与全场景智能交互、个性化体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能力1.模型和智能体，包括但不限于：行业专用大模型及智\n\n## 第 3 页\n\n3能体开发、行业模型评测等案例。2.语料数据，包括但不限于：人工智能语料和高质量数据集建设、行业语料数据标注与合成技术、语料数据流通使用等案例。3.智算设施，包括但不限于：国产软硬件适配优化、场景应用一体化高效部署等案例。4.创新平台，包括但不限于：应用中试基地建设运营、共性服务平台建设运营、创新型空间建设运营等案例。5.开源生态，包括但不限于：开源社区建设运营、开源项目孵化推广、模型和数据开源共享、开源生态规则制定等案例。6.安全体系，包括但不限于：体系化安全能力建设、安全合规伦理审查机制创新、应用风险识别与动态防控等案例。二、案例要求（一）务必真实。案例须已落地实施或完成规模化验证，相关数据、成果真实可查，不存在知识产权纠纷。（二）体现创新。在技术应用、产品服务、商业模式或机制设计上有显著创新突破，能够体现范式变革。（三）突出实效。有明确的增量效益，能用量化指标体现效率提升、成本下降、效益增长、安全提升或服务优化等。（四）示范引领。符合国家战略发展方向，具备跨领域、跨区域推广价值，模式可复制、经验可借鉴。（五）具体指标。科学技术类重点实现从无到有的原始\n\n## 第 4 页\n\n4创新或研究实现重大提升，产业发展类原则上效率提升不低于20%，消费提质类原则上营收增长不低于10%，民生福祉类服务用户不少于10万人次，治理能力类能够带来明显治理效能提升，全球合作类实现与不少于1个国家落地合作。支撑能力方向的案例，以具体支撑的应用成效指标，评估支撑效果。三、工作程序（一）组织报送。各区政府（新区、合作区管委会）、市有关部门和单位（以下简称“推荐单位”）组织本辖区、本领域内的企业、高校、科研院所、产业园区等各类市场主体和创新主体积极报送，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书并盖章。（二）报送要求。推荐单位对案例报送材料进行核实和筛选，重点核实用户量、影响力、带动性等，按推荐优先级排序，确保案例合规、真实、材料完整。推荐单位填写《“人工智能+”典型案例报送汇总表》（附件2）并盖章，将相关材料一并报送。报送材料时，需同时提交电子版（盖章扫描件PDF+可编辑文本Word）及纸质版（一式三份，加盖公章），电子版可发市发展改革委战略性新兴产业一处邮箱gjsc@fgw.sz.gov.cn，纸质版材料请递交至深圳市发展改革委战略性新兴产业一处（市民中心C3089）。涉密案例应标记密级，通过合规渠道报送。本批案例报送截止时间为2026年7月9日（周四）18:00。（三）审核报送。市发展改革委将会同行业部门，共同\n\n## 第 5 页\n\n5组织专家对案例进行综合评估，对符合条件的典型案例按程序上报国家发展改革委。（四）遴选发布。国家发展改革委将会同行业部门，共同组织专家，对案例进行综合评估，并以公告、案例集等多种方式发布。入选典型案例较多的行业或地方，研究加大支持和推广力度。特此通知。附件：1.“人工智能+”典型案例报送书（模板）2.“人工智能+”典型案例报送汇总表深圳市发展和改革委员会2026年7月4日（联系人及电话：袁宇翔，88127562、15927352370）",
+    "primary_text_sha256": "6e745e1848eaedf5077acd48e5ffafce5d2dce415df106ccbdee1d1bf5102a4e",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.ofd",
+      "text_source_path": "ad49e116d-b841-4882-930a-a8daf68b6aa4a/原文/【请规自局收并转海洋局；商务局收并转投促局】深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知.ofd",
+      "text_source_sha256": "985cb43eaec3939fde08eb45434de69973799ff5f5ff1703856cdb688662e56c",
+      "primary_text_chars": 2328,
+      "selected_text_chars": 2328
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 12,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各地区各领域在政策创新、应用拓展、能力建设等方面经验做法，强化典型案例的示范带动作用。",
+        "start": 125,
+        "end": 168,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "请你单位结合工作职责组织相关领域主体积极申报，具体事项通知如下。",
+        "start": 222,
+        "end": 254,
+        "subject": null,
+        "intent_candidates": [
+          "L1-05",
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09",
+          "E12"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各区政府（新区、合作区管委会）、市有关部门和单位（以下简称“推荐单位”）组织本辖区、本领域内的企业、高校、科研院所、产业园区等各类市场主体和创新主体积极报送，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书并盖章。",
+        "start": 1668,
+        "end": 1783,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "推荐单位对案例报送材料进行核实和筛选，重点核实用户量、影响力、带动性等，按推荐优先级排序，确保案例合规、真实、材料完整。",
+        "start": 1791,
+        "end": 1851,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "推荐单位填写《“人工智能+”典型案例报送汇总表》（附件2）并盖章，将相关材料一并报送。",
+        "start": 1851,
+        "end": 1894,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E10",
+          "E11"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:125-168",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各地区各领域在政策创新、应用拓展、能力建设等方面经验做法，强化典型案例的示范带动作用。",
+          "collective_scope_terms": [
+            "各地区"
+          ],
+          "territory_terms": [
+            "各地区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1668-1783",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "各区政府（新区、合作区管委会）、市有关部门和单位（以下简称“推荐单位”）组织本辖区、本领域内的企业、高校、科研院所、产业园区等各类市场主体和创新主体积极报送，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书并盖章。",
+          "actions": [
+            "报送",
+            "组织"
+          ],
+          "object": "本辖区、本领域内的企业、高校、科研院所、产业园区等各类市场主体和创新主体积极报送，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书并盖章",
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "relation_cues": [
+            "组织"
+          ],
+          "territory_terms": [
+            "辖区",
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "发改局",
+          "source_actor": "市发展和改革委员会",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:2277-2286",
+          "source_quote": "5组织专家对案例进行综合评估，对符合条件的典型案例按程序上报国家发展改革委。（四）遴选发布。国家发展改革委将会同行业部门，共同组织专家，对案例进行综合评估，并以公告、案例集等多种方式发布。入选典型案例较多的行业或地方，研究加大支持和推广力度。特此通知。附件：1.“人工智能+”典型案例报送书（模板）2.“人工智能+”典型案例报送汇总表深圳市发展和改革委员会2026年7月4日（联系人及电话：袁宇翔，88127562、15927352370）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-003"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "公共安全",
+            "公共安全智能防控"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "公共安全",
+            "公共安全智能防控"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能力1.模型",
+            "智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能力1.模型和智能体"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:883-887",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:883-891",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "区委网信办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "网络空间治理"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "网络空间治理"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能力1.模型和智能体，包括但不限于：行业专用大模型及智 ##"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:906-912",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "卫健局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "智慧医疗",
+            "健康服务"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "智慧医疗",
+            "健康服务"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "场景智能交互、个性化体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等",
+            "互、个性化体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6."
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:809-813",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:814-818",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "商务局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_file_routing_directive",
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "file_route_receiver",
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "商务局",
+            "消费提质",
+            "智能服务消费"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "file_receive_and_forward",
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按文件名显式指令接收并转送至投促局",
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "消费提质",
+            "智能服务消费"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json",
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "商务局收并转投促局",
+            "科学技术类重点实现从无到有的原始 ## 第 4 页 4创新或研究实现重大提升，产业发展类原则上效率提升不低于20%，消费提质类原则上营收增长不低于10%，民生福祉类服务用户不少于10万人次，治理能力类能够带来明显治理效能提升，全球合作类实现与不少于1个国家落地合作。支撑能力方向的案例，以具体支撑的应用成效指标，评估支撑效果"
+          ],
+          "include_rules": [
+            "file.explicit_routing_directive",
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "985cb43eaec3939fde08eb45434de69973799ff5f5ff1703856cdb688662e56c",
+              "source_locator": "filename:directive:2",
+              "event_ids": [
+                "EV-001",
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1549-1553",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:707-711",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:719-725",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "城市治理"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "城市治理"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:873-877",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "市生态局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "生态环境治理"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "生态环境治理"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {
+            "domains": [
+              "生态环境"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区生态环境监管",
+            "has_territorial_data": true,
+            "territorial_execution_actions": [
+              "污染源排查",
+              "环境执法",
+              "隐患整治",
+              "辖区环境数据报送"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能力1.模型和智能体，包括但不限于"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:892-898",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_file_routing_directive",
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "file_route_receiver",
+            "file_route_target",
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "规自局",
+            "海洋局",
+            "城市治理"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "file_receive_and_forward",
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按文件名显式指令接收并转送至海洋局",
+            "承接由规自局转送的当前事项",
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "城市治理"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#市规划和自然资源局福田管理局",
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请规自局收并转海洋局",
+            "与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向"
+          ],
+          "include_rules": [
+            "file.explicit_routing_directive",
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "985cb43eaec3939fde08eb45434de69973799ff5f5ff1703856cdb688662e56c",
+              "source_locator": "filename:directive:1",
+              "event_ids": [
+                "EV-001",
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:873-877",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "投促局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-003"
+          ],
+          "source_types": [
+            "explicit_file_routing_directive",
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "file_route_target",
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "投促局",
+            "产业发展"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "file_receive_and_forward",
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "承接由商务局转送的当前事项",
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "产业发展"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json",
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "商务局收并转投促局",
+            "式可复制、经验可借鉴。（五）具体指标。科学技术类重点实现从无到有的原始 ## 第 4 页 4创新或研究实现重大提升，产业发展类原则上效率提升不低于20%，消费提质类原则上营收增长不低于10%，民生福祉类服务用户不少于10万人次，治理能力类能够带来明显治理效能提升，全球合作类实现与不少于1个国家落地合作。支撑能力方向的案例，"
+          ],
+          "include_rules": [
+            "file.explicit_routing_directive",
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "985cb43eaec3939fde08eb45434de69973799ff5f5ff1703856cdb688662e56c",
+              "source_locator": "filename:directive:2",
+              "event_ids": [
+                "EV-001",
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1530-1534",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:607-611",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "政数局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "政务服务"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "政务服务"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同创新、国际标准与治理规则共建、人工智能应用普惠合作等案例。（三）方向3：支撑能"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:878-882",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "教育局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "智能教育",
+            "教育教学应用"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "智能教育",
+            "教育教学应用"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "创新、智能家居与全场景智能交互、个性化体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治",
+            "、智能家居与全场景智能交互、个性化体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:800-804",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:802-808",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "文体局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "文化内容",
+            "全民健身"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "文化内容",
+            "全民健身"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "体验式智能消费等案例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能",
+            "民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不限于：全球技术协同"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:819-823",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:839-843",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "残联",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "助残"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "助残"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括但不"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:832-834",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "民政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "养老托育"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "养老托育"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "例。4.“人工智能+\"民生福祉，包括但不限于：人机协同工作模式、智能教育教学应用、智慧医疗与健康服务、文化内容智能创作、养老托育助残智能服务、全民健身智能化服务等案例。5.“人工智能+”治理能力，包括但不限于：城市治理、政务服务、公共安全智能防控、生态环境治理、乡村普惠治理、网络空间治理等案例。6.“人工智能+”全球合作，包括"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:828-832",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        },
+        {
+          "candidate_unit": "科工局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-003"
+          ],
+          "source_types": [
+            "governed_domain_solicitation_dispatch"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "domain_solicitation_owner"
+          ],
+          "source_actors": [
+            "语料数据",
+            "智算设施",
+            "创新平台",
+            "开源生态",
+            "科学技术",
+            "技术研发协同创新",
+            "模型和智能体"
+          ],
+          "current_contribution_statuses": [
+            "current_domain_solicitation_contributor"
+          ],
+          "local_execution_burdens": [
+            "direct_domain_organization_and_reporting"
+          ],
+          "selection_bases": [
+            "approved_domain_dispatch+current_territory_solicitation+explicit_organize_submit_action"
+          ],
+          "relation_types": [
+            "domain_owner_must_organize_submission"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "组织本领域主体申报并汇总报送"
+          ],
+          "object_overlap_terms": [
+            "语料数据",
+            "智算设施",
+            "创新平台",
+            "开源生态",
+            "科学技术",
+            "技术研发协同创新",
+            "模型和智能体"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/domain_tree.json"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "：支撑能力1.模型和智能体，包括但不限于：行业专用大模型及智 ## 第 3 页 3能体开发、行业模型评测等案例。2.语料数据，包括但不限于：人工智能语料和高质量数据集建设、行业语料数据标注与合成技术、语料数据流通使用等案例。3.智算设施，包括但不限于：国产软硬件适配优化、场景应用一体化高效部署等案例。4.创新平台，包括但不",
+            "## 第 3 页 3能体开发、行业模型评测等案例。2.语料数据，包括但不限于：人工智能语料和高质量数据集建设、行业语料数据标注与合成技术、语料数据流通使用等案例。3.智算设施，包括但不限于：国产软硬件适配优化、场景应用一体化高效部署等案例。4.创新平台，包括但不限于：应用中试基地建设运营、共性服务平台建设运营、创新型空间"
+          ],
+          "include_rules": [
+            "assist.domain_solicitation_dispatch"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1038-1042",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1068-1072",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1080-1084",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1094-1098",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1133-1137",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1182-1186",
+              "source_obligation_ids": [
+                "OBL-003"
+              ],
+              "event_ids": [
+                "EV-003"
+              ]
+            }
+          ],
+          "metadata_profile_ref": "META-01"
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 5,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 14,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-ee38cd63add37afda02a",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e3ef56179d5e0a33093c",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5441395422ee4d520c15",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区投促局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-948af955985eab1e0144",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-70c54d0090a730b959a5",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d63528c9185a613a0d4e",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-161d0de0a0a49243e424",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区民政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d79728b6a437b003fb74",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-76c30026b1f949f0b415",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6123187316022a8f5571",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1bb1c624147f5a7e1159",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "区人工智能产业办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-218af896c14280c1060b",
+      "case_id": "ad49e116d-b841-4882-930a-a8daf68b6aa4a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3b221161bc241529ef907a1e44c42b93aabd9092e106deacde00ef12e7529972",
+      "quote": "转办意见：接市发展和改革委员会《深圳市发展和改革委员会关于征集“人工智能+”典型案例的通知》，转请区发改局牵头，会同区科工信局、区投促局、区教育局、区城管和综合执法局、区卫健局、区民政局、区文广旅体局、区政数局、区商务局、区人工智能产业办、市规自局福田局开展征集工作，按照《“人工智能+”典型案例报送书（模板）》（附件1）编写报送书",
+      "locator": "chars:121-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "开展征集工作"
+    }
+  ]
+}

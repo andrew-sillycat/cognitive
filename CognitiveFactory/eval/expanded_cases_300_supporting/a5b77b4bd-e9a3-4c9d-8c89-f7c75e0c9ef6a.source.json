@@ -1,0 +1,367 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a",
+  "source_fingerprint": "f94b73265936d166bb03f3e9646bbcba9b61b5a24d5556d44c406984d02f0784",
+  "package_fingerprint": "ea54b971ad8ccd0b8d3fdf76cd86291ca39985ec1d0b50d6a8911c1df113e60e",
+  "document": {
+    "title": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）",
+    "sender": "",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7a7aee8d0fad97a1d180c7fccb9842d793782011afabe572f166c2e7604511e6",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md",
+      "name": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md",
+      "format": "docx",
+      "size_bytes": 1003,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e36daa5b262214b39463e0ea735052e9498b8a9dab2e6cbd6758a2cc41177021",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件1：2026年度各区高质量发展综合考核指标体系.et.md",
+      "name": "附件1：2026年度各区高质量发展综合考核指标体系.et.md",
+      "format": "et",
+      "size_bytes": 42176,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a7fd6bc235a5942e37f5b6cdab981418f7a74e5a969c169c748fc77068439002",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件2：2026年综合考核指标各区目标值.xlsx.md",
+      "name": "附件2：2026年综合考核指标各区目标值.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 2991,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "55ff682d77f08e133f2b40f9a4687f1d32a9063b9433a8292c3aaca55b7466c7",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+      "name": "附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+      "format": "wps",
+      "size_bytes": 67724,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e7e008099f6172fb06c6dbd376cc29d826d8577bb5e13ae538bb4b62e82b20cf",
+      "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.ofd.md",
+      "name": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1016,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md\n\n〔2026〕351号\n\n关于征求2026年全市高质量发展综合考核\n\n指标体系意见的函\n\n各有关单位：\n\n现就2026年全市高质量发展综合考核指标体系征求贵单位意见，请予以认真研究。各区对指标设置、年度目标分解、评分规则设置等有修改意见的，请于5月15日（星期五）下班前将意见建议反馈至我部和有关市直部门（相关指标牵头考核部门，下同）；有关市直部门对各区提出的建议进行充分研究，提出是否采纳并说明理由，报单位主要领导审定后，与对本部门指标体系的修改意见一并于5月20日（星期三）下班前反馈我部。各区各部门意见建议正式办件反馈我部时，可将电子版通过粤政易先行发送。\n\n此函。\n\n附件：各区各部门2026年度高质量发展综合考核指标体系\n\n中共深圳市委组织部\n\n2026年5月11日\n\n（联系人：谢星星，15900913513；贺妙华，17307382597。粤政易同号）",
+    "primary_text_sha256": "97d572f231e1b63491cdae11c28cc98c7200b60403ac9a9ec8a495d7365f61eb",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e7e008099f6172fb06c6dbd376cc29d826d8577bb5e13ae538bb4b62e82b20cf",
+        "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:147-176",
+            "source_quote": "议反馈至我部和有关市直部门（相关指标牵头考核部门，下同）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "55ff682d77f08e133f2b40f9a4687f1d32a9063b9433a8292c3aaca55b7466c7",
+        "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7164-7191",
+            "source_quote": "配合市财政局开展跨区域资产盘活项目的，每个项目得5分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12694-12722",
+            "source_quote": "实际利用外资相关数据需通过“外商投资综合管理系统”报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15552-15642",
+            "source_quote": "3.加分项（C）：评估各区承办“百万英才汇南粤”招聘活动及动员企业情况，包括承接我市“百万英才汇南粤”2026年N城联动春、秋季赴省外招聘活动的，每次得0.8分（累计不超过2分）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18992-19098",
+            "source_quote": "国家信访局集中交办信访事项和集中督办件审核化解率得分计算规则：国家信访局集中督办属本区受理办理不规范申诉求决类信访事项审核化解率×0.5+“深化源头治理 化解信访矛盾”专项工作集中交办信访事项审核通过率×0.5",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19784-19814",
+            "source_quote": "1.本辖区排查发现的重大事故隐患全部按期完成整改，得20%；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20002-20039",
+            "source_quote": "2.按时限要求完成火灾隐患重点地区和重大火灾隐患单位整改工作的，得15%。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20309-20374",
+            "source_quote": "各区提供获得党中央、国务院或省委、省政府通报表扬的相关佐证材料，由市综合考核机构会同各相关市直部门研究确定具体加分情形和加分分值。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21239-21320",
+            "source_quote": "（三）发生1起重特大涉政敏感案事件（由市委政法委评估认定）或1起重特大群体性事件（以国家、省关于群体性事件有关规定为准）的，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21369-21472",
+            "source_quote": "1.防范和打击非法金融活动工作：防范和打击非法金融活动机制不完善、人员队伍建设不足、未及时发现、报告、打击本地区非法金融活动的、线索核查不深不实、主要嫌疑人潜逃、工作要求落实不到位的，每项（次）扣0.1分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21472-21552",
+            "source_quote": "风险处置不力（核查不深入、处置方式不当、未按照要求及时开展行刑衔接、未落实打早打小要求）被中央、省、市通报的，按照层级每项（次）扣0.3分、0.2分、0.1分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21554-21673",
+            "source_quote": "2.非法金融活动重大案事件：在国家、省、市交办的案件、线索核查处置中被通报、提醒、约谈、督办的，或发生非法金融活动引发大规模到市赴省进京聚集事件的，或产生负面舆情并造成重大不良影响的，其中按照层级每项（次）扣0.3分、0.2分、0.1分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22326-22371",
+            "source_quote": "凡符合下列情形之一的，为重大突发环境事件，发生1起，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22582-22629",
+            "source_quote": "凡符合下列情形之一的，为特别重大突发环境事件，发生1起，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22865-22962",
+            "source_quote": "区域内食品药品安全有关工作被国家、省、市有关部门挂牌督办、约谈、责令整改、通报问题的，或发生食品药品安全事故未及时组织协调有关部门开展有效处置应对，造成严重不良影响或重大损失的，每次减0.3分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24964-25006",
+            "source_quote": "发生国家、省、市转来相关线索不及时核查处理的，扣0.2分，经核查属实的，扣0.2分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25008-25038",
+            "source_quote": "发生被国务院大督查实地调研发现问题并要求整改的，扣0.2分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26130-26161",
+            "source_quote": "未按要求及时反馈线下核查情况和舆情应对情况的，每次扣0.2分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26351-26384",
+            "source_quote": "发生1起重大公共安全事件的，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26517-26573",
+            "source_quote": "由市委督查室会同市政府督查室及其他相关市直部门根据市委市政府重点任务完成情况等，研究确定具体扣分情形和扣分分值。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 20,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e7e008099f6172fb06c6dbd376cc29d826d8577bb5e13ae538bb4b62e82b20cf",
+        "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:147-176",
+            "source_quote": "议反馈至我部和有关市直部门（相关指标牵头考核部门，下同）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "55ff682d77f08e133f2b40f9a4687f1d32a9063b9433a8292c3aaca55b7466c7",
+        "path": "验证数据集-300-md/a5b77b4bd-e9a3-4c9d-8c89-f7c75e0c9ef6a_〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福/附件3.2026年度各区高质量发展综合考核指标评分规则.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7164-7191",
+            "source_quote": "配合市财政局开展跨区域资产盘活项目的，每个项目得5分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12694-12722",
+            "source_quote": "实际利用外资相关数据需通过“外商投资综合管理系统”报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15552-15642",
+            "source_quote": "3.加分项（C）：评估各区承办“百万英才汇南粤”招聘活动及动员企业情况，包括承接我市“百万英才汇南粤”2026年N城联动春、秋季赴省外招聘活动的，每次得0.8分（累计不超过2分）；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18992-19098",
+            "source_quote": "国家信访局集中交办信访事项和集中督办件审核化解率得分计算规则：国家信访局集中督办属本区受理办理不规范申诉求决类信访事项审核化解率×0.5+“深化源头治理 化解信访矛盾”专项工作集中交办信访事项审核通过率×0.5",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19784-19814",
+            "source_quote": "1.本辖区排查发现的重大事故隐患全部按期完成整改，得20%；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20002-20039",
+            "source_quote": "2.按时限要求完成火灾隐患重点地区和重大火灾隐患单位整改工作的，得15%。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20309-20374",
+            "source_quote": "各区提供获得党中央、国务院或省委、省政府通报表扬的相关佐证材料，由市综合考核机构会同各相关市直部门研究确定具体加分情形和加分分值。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21239-21320",
+            "source_quote": "（三）发生1起重特大涉政敏感案事件（由市委政法委评估认定）或1起重特大群体性事件（以国家、省关于群体性事件有关规定为准）的，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21369-21472",
+            "source_quote": "1.防范和打击非法金融活动工作：防范和打击非法金融活动机制不完善、人员队伍建设不足、未及时发现、报告、打击本地区非法金融活动的、线索核查不深不实、主要嫌疑人潜逃、工作要求落实不到位的，每项（次）扣0.1分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21472-21552",
+            "source_quote": "风险处置不力（核查不深入、处置方式不当、未按照要求及时开展行刑衔接、未落实打早打小要求）被中央、省、市通报的，按照层级每项（次）扣0.3分、0.2分、0.1分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21554-21673",
+            "source_quote": "2.非法金融活动重大案事件：在国家、省、市交办的案件、线索核查处置中被通报、提醒、约谈、督办的，或发生非法金融活动引发大规模到市赴省进京聚集事件的，或产生负面舆情并造成重大不良影响的，其中按照层级每项（次）扣0.3分、0.2分、0.1分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22326-22371",
+            "source_quote": "凡符合下列情形之一的，为重大突发环境事件，发生1起，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22582-22629",
+            "source_quote": "凡符合下列情形之一的，为特别重大突发环境事件，发生1起，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22865-22962",
+            "source_quote": "区域内食品药品安全有关工作被国家、省、市有关部门挂牌督办、约谈、责令整改、通报问题的，或发生食品药品安全事故未及时组织协调有关部门开展有效处置应对，造成严重不良影响或重大损失的，每次减0.3分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:24964-25006",
+            "source_quote": "发生国家、省、市转来相关线索不及时核查处理的，扣0.2分，经核查属实的，扣0.2分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25008-25038",
+            "source_quote": "发生被国务院大督查实地调研发现问题并要求整改的，扣0.2分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26130-26161",
+            "source_quote": "未按要求及时反馈线下核查情况和舆情应对情况的，每次扣0.2分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26351-26384",
+            "source_quote": "发生1起重大公共安全事件的，主要责任单位年度综合考核结果为D等次。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26517-26573",
+            "source_quote": "由市委督查室会同市政府督查室及其他相关市直部门根据市委市政府重点任务完成情况等，研究确定具体扣分情形和扣分分值。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "〔2026〕351号关于征求2026年全市高质量发展综合考核指标体系意见的函（福田）.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "附件1：2026年度各区高质量发展综合考核指标体系.et.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件2：2026年综合考核指标各区目标值.xlsx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "1514c66f90000810637b31cad4ea71c9dc679bdd4e0d4c7b29ab2f1d5a11108d",
+    "extraction_context_fingerprint": "f873d13fe41c5d178b496b09f8adea8f91a1a6810dc1854ad4de765e7fb3444b",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "ead6dc4b43df575d9e1fb522c3d6f2bc3d497c76511290f57e69289181243e31"
+  },
+  "packet_digest": "06b699601c48896bb9ab33089b7fe5c2291ca69fbc72f90eaeffadb9db90a54b",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "aa2df7420-5cf1-4608-b7e7-dfcd64aa18d6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "请各区高度重视，切实履行属地管理主体责任，立即对本辖\n区地面坍塌信息报送工作展开全链条自查，重点核查信息初报时\n## 第 2 页\n效性、信息准确性情况，深入排查“发现—核实—研判—报送—\n处置”各环节存在的迟报漏报风险。请各区于2026年5月31日\n前将相关自查情况报送我局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "自查",
+            "concept_id": "action:E17"
+          },
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "地面坍塌信息报送工作",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "自查情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "地面坍塌信息报送",
+            "concept_id": "event:environment-19"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "全面梳理报送流程，完善信息报送机制",
+        "deliverables": [
+          {
+            "text": "自查情况",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府（新区、合作区管委会）",
+            "normalized_unit": "各区人民政府（新区、合作区管委会）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:125-143",
+                "quote": "各区人民政府（新区、合作区管委会）：",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "我局",
+            "normalized_unit": "市规划和自然资源局",
+            "relation_hint": "recipient_only",
+            "identity_only": true,
+            "evidence_refs": [
+              {
+                "locator": "正文:499-512",
+                "quote": "前将相关自查情况报送我局。",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年5月31日前",
+            "subject": "自查情况",
+            "handoff": "报送我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:372-398",
+            "quote": "请各区高度重视，切实履行属地管理主体责任，立即对本辖",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:399-427",
+            "quote": "区地面坍塌信息报送工作展开全链条自查，重点核查信息初报时",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:429-437",
+            "quote": "## 第 2 页",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:439-467",
+            "quote": "效性、信息准确性情况，深入排查“发现—核实—研判—报送—",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:468-498",
+            "quote": "处置”各环节存在的迟报漏报风险。请各区于2026年5月31日",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:499-512",
+            "quote": "前将相关自查情况报送我局。",
+            "source_ref": "seg-021"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "各区须严格按照既定文件要求，落实落细信息报送责任。针\n对辖区内发生的所有地面坍塌事故或事件，务必坚持“实事求是、\n及时准确”的原则，加强初报、续报和终报的全过程管理。要坚\n决杜绝信息倒灌、研判滞后等现象，确保一旦发生险情，能够第\n一时间按规定程序如实上报，严防因报送不及时、不到位影响调\n查处置工作。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "落实落细",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "信息报送责任",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "初报、续报和终报的全过程管理",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "地面坍塌事故信息报送",
+            "concept_id": "event:environment-19"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "严格执行标准，确保信息及时准确",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区人民政府（新区、合作区管委会）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:531-557",
+                "quote": "各区须严格按照既定文件要求，落实落细信息报送责任。针",
+                "source_ref": "seg-023"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:531-557",
+            "quote": "各区须严格按照既定文件要求，落实落细信息报送责任。针",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:558-587",
+            "quote": "对辖区内发生的所有地面坍塌事故或事件，务必坚持“实事求是、",
+            "source_ref": "seg-024"
+          },
+          {
+            "locator": "正文:588-616",
+            "quote": "及时准确”的原则，加强初报、续报和终报的全过程管理。要坚",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:617-645",
+            "quote": "决杜绝信息倒灌、研判滞后等现象，确保一旦发生险情，能够第",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:646-674",
+            "quote": "一时间按规定程序如实上报，严防因报送不及时、不到位影响调",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:675-681",
+            "quote": "查处置工作。",
+            "source_ref": "seg-028"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "当前我市正处于汛期，地面坍塌风险较高。各区要切实增强\n责任感和紧迫感，举一反三，加强对重点区域、重点路段的巡排\n查。要强化值班值守，确保信息渠道24小时畅通，全面提升应\n对突发地面坍塌事故的处置能力，确保人民群众生命财产安全。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "强化",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "重点区域、重点路段的巡排查",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "值班值守",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "汛期地面坍塌防范",
+            "concept_id": "event:environment-19"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "强化底线思维，扎实做好汛期防范",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": "各区人民政府（新区、合作区管委会）",
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:700-726",
+                "quote": "当前我市正处于汛期，地面坍塌风险较高。各区要切实增强",
+                "source_ref": "seg-030"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:700-726",
+            "quote": "当前我市正处于汛期，地面坍塌风险较高。各区要切实增强",
+            "source_ref": "seg-030"
+          },
+          {
+            "locator": "正文:727-755",
+            "quote": "责任感和紧迫感，举一反三，加强对重点区域、重点路段的巡排",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:756-784",
+            "quote": "查。要强化值班值守，确保信息渠道24小时畅通，全面提升应",
+            "source_ref": "seg-032"
+          },
+          {
+            "locator": "正文:785-813",
+            "quote": "对突发地面坍塌事故的处置能力，确保人民群众生命财产安全。",
+            "source_ref": "seg-033"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-47",
+        "quote": "## 文件：市规划和自然资源局关于进一步加强地面坍塌信息报送及防范工作的紧急通知.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:49-57",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:59-72",
+        "quote": "深圳市规划和自然资源局文件",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:73-88",
+        "quote": "深规划资源〔2026〕341号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:89-109",
+        "quote": "市规划和自然资源局关于进一步加强地面坍塌",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:110-124",
+        "quote": "信息报送及防范工作的紧急通知",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:125-143",
+        "quote": "各区人民政府（新区、合作区管委会）：",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:144-170",
+        "quote": "近期，深圳市某主干路旁绿化带发生了一起地面塌陷。该事",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:171-200",
+        "quote": "件经市领导批示转办后，我局核查发现，该起险情目前仅作为“隐",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:201-229",
+        "quote": "患”进行了报告，尚未按“事故”完成正式信息报送。按照《深",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:230-264",
+        "quote": "圳市地面坍塌防治2026年度实施方案》（深规划资源〔2026〕157",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:265-293",
+        "quote": "号）及《市地面坍塌防治工作领导小组办公室关于严格落实地面",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:294-324",
+        "quote": "坍塌事故信息报告的通知》（深地防办〔2022〕6号）要求，为",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:325-351",
+        "quote": "严格规范地面坍塌信息报送工作，现就有关事项通知如下：",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:352-371",
+        "quote": "一、全面梳理报送流程，完善信息报送机制",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:513-530",
+        "quote": "二、严格执行标准，确保信息及时准确",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:682-699",
+        "quote": "三、强化底线思维，扎实做好汛期防范",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:820-829",
+        "quote": "市规划和自然资源局",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:830-840",
+        "quote": "2026年5月25日",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:841-875",
+        "quote": "（联系人：张军，联系电话：83949451、13544068115）",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:876-886",
+        "quote": "公开方式：依申请公开",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:887-913",
+        "quote": "深圳市规划和自然资源局办公室2026年5月26日印发",
+        "source_ref": "seg-038"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月31日前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "报送"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

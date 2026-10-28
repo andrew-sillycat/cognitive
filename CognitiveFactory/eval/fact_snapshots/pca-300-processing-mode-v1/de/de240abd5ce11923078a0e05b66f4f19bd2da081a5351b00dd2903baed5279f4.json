@@ -1,0 +1,1389 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "cbc1b6ca96d0e493f001255ab18f220bed7d073e2e393af575cf340f3b917638",
+    "extraction_context_fingerprint": "1797b815a9824c2466a0719940bbf2f23bb5f7dea08bf0f9e8e920eec9cfedfc",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "de240abd5ce11923078a0e05b66f4f19bd2da081a5351b00dd2903baed5279f4"
+  },
+  "packet_digest": "64524c7d8a15a69b9878193fc1c440004bbdfb15d4b48ba891d99add76374677",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "abf74e588-0bae-4cc7-98f5-0c18a929b623a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外）",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "高考备考期间（6月4日至6月6日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:347-611",
+            "quote": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "高考备考期间（6月4日至6月6日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:347-611",
+            "quote": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-003",
+        "obligation_text": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严禁",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "高考备考期间（6月4日至6月6日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:347-611",
+            "quote": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-004",
+        "obligation_text": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "机动车鸣笛等各类产生噪声污染的行为",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "高考备考期间（6月4日至6月6日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:347-611",
+            "quote": "在高考备考期间（6月4日至6月6日）,高中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内;中考备考期间（6月23日至6月25日），初中学校与噪声敏感建筑物集中区（居住区）周围直线距离300米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声污染的施工作业（抢修、抢险、应急作业等除外），禁止商业经营活动使用高音广播喇叭及其它可能产生噪声污染的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声污染的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声污染的行为。",
+            "source_ref": "seg-010"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-009",
+        "obligation_text": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中考、高考考试期间（6月7日至6月9日、6月26日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:613-815",
+            "quote": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-010",
+        "obligation_text": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中考、高考考试期间（6月7日至6月9日、6月26日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:613-815",
+            "quote": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-011",
+        "obligation_text": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严禁",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中考、高考考试期间（6月7日至6月9日、6月26日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:613-815",
+            "quote": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-012",
+        "obligation_text": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "机动车鸣笛等各类产生噪声的行为",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中考、高考考试期间（6月7日至6月9日、6月26日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:613-815",
+            "quote": "二、在中考、高考考试期间（6月7日至6月9日、6月26日至6月28日），考点和噪声敏感建筑物集中区（居住区）周围直线距离500米范围内，禁止所有在建工程（建筑施工、道路施工、室内装修作业等）进行产生噪声的施工作业，禁止商业经营活动使用高音广播喇叭及其它可能产生噪声的音响器材，严禁在夜间（22:00至次日7:00）从事广场舞、麻将、卡拉OK等产生噪声的娱乐及商业活动，禁止机动车鸣笛等各类产生噪声的行为。",
+            "source_ref": "seg-011"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-013",
+        "obligation_text": "三、在备考和考试期间（6月4日至6月9日、6月23日至6月28日），中午（12:00至14:00）和夜间（22:00至次日7:00）时段全市范围内禁止产生噪声的施工作业，生态环境部门不予办理准许中午或者夜间施工作业证明。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "禁止",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "产生噪声的施工作业",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "备考和考试期间（6月4日至6月9日、6月23日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "全市范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "中午（12:00至14:00）和夜间（22:00至次日7:00）时段"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:817-927",
+            "quote": "三、在备考和考试期间（6月4日至6月9日、6月23日至6月28日），中午（12:00至14:00）和夜间（22:00至次日7:00）时段全市范围内禁止产生噪声的施工作业，生态环境部门不予办理准许中午或者夜间施工作业证明。",
+            "source_ref": "seg-012"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-014",
+        "obligation_text": "三、在备考和考试期间（6月4日至6月9日、6月23日至6月28日），中午（12:00至14:00）和夜间（22:00至次日7:00）时段全市范围内禁止产生噪声的施工作业，生态环境部门不予办理准许中午或者夜间施工作业证明。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "不予办理",
+            "concept_id": "action:E12"
+          }
+        ],
+        "objects": [
+          {
+            "text": "准许中午或者夜间施工作业证明",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "备考和考试期间（6月4日至6月9日、6月23日至6月28日）",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "审批"
+        ],
+        "actors": [
+          {
+            "text": "生态环境部门",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:817-927",
+                "quote": "三、在备考和考试期间（6月4日至6月9日、6月23日至6月28日），中午（12:00至14:00）和夜间（22:00至次日7:00）时段全市范围内禁止产生噪声的施工作业，生态环境部门不予办理准许中午或者夜间施工作业证明。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市范围内"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:817-927",
+            "quote": "三、在备考和考试期间（6月4日至6月9日、6月23日至6月28日），中午（12:00至14:00）和夜间（22:00至次日7:00）时段全市范围内禁止产生噪声的施工作业，生态环境部门不予办理准许中午或者夜间施工作业证明。",
+            "source_ref": "seg-012"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-015",
+        "obligation_text": "四、在备考和考试期间，全市应严格管控影响考生学习、休息、考试的各类产生噪声的活动，除需严格遵守上述限制性规定外，其余时段产生的噪声应符合国家或地方法律法规规定的排放限值。倡导全社会共同参与噪声管控，为全市中、高考考生营造一个宁静和谐的备考、应考环境。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格管控",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "影响考生学习、休息、考试的各类产生噪声的活动",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "备考和考试期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "除需严格遵守上述限制性规定外，其余时段产生的噪声应符合国家或地方法律法规规定的排放限值"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:929-1054",
+            "quote": "四、在备考和考试期间，全市应严格管控影响考生学习、休息、考试的各类产生噪声的活动，除需严格遵守上述限制性规定外，其余时段产生的噪声应符合国家或地方法律法规规定的排放限值。倡导全社会共同参与噪声管控，为全市中、高考考生营造一个宁静和谐的备考、应考环境。",
+            "source_ref": "seg-013"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-016",
+        "obligation_text": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "预先评估",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "对考试的影响程度",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "抢修、抢险、应急作业",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1056-1155",
+            "quote": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+            "source_ref": "seg-014"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-017",
+        "obligation_text": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "采取合理措施严格控制噪声排放",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "噪声排放",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "抢修、抢险、应急作业",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1056-1155",
+            "quote": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+            "source_ref": "seg-014"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-018",
+        "obligation_text": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "及时向受影响的考点预警、预告",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "受影响的考点",
+            "type": "学校",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "抢修、抢险、应急作业",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1056-1155",
+            "quote": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+            "source_ref": "seg-014"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-019",
+        "obligation_text": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "非必要禁止在考场周边鸣笛、报警",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "警车、消防车、救护车、工程救险车等特种车辆",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "考试期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [],
+        "jurisdiction": [
+          "考场周边"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1056-1155",
+            "quote": "五、抢修、抢险、应急作业应预先评估对考试的影响程度，采取合理措施严格控制噪声排放，并及时向受影响的考点预警、预告；警车、消防车、救护车、工程救险车等特种车辆在考试期间非必要禁止在考场周边鸣笛、报警。",
+            "source_ref": "seg-014"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-020",
+        "obligation_text": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "严格遵守",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "本通告规定",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中、高考期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各单位及个人",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1157-1275",
+                "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1157-1275",
+            "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+            "source_ref": "seg-015"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-021",
+        "obligation_text": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "积极配合做好",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "中、高考期间环境噪声防治工作",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中、高考期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各单位及个人",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1157-1275",
+                "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1157-1275",
+            "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+            "source_ref": "seg-015"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-022",
+        "obligation_text": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加强监管执法",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "施工工地和其他各类噪声污染源",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "特别管控期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局和其他依法行使环境噪声监督管理职责的部门",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1157-1275",
+                "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1157-1275",
+            "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+            "source_ref": "seg-015"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-023",
+        "obligation_text": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "依法从严处理",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "违反本通告规定的单位和个人",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "特别管控期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "市生态环境局和其他依法行使环境噪声监督管理职责的部门",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1157-1275",
+                "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+                "source_ref": "seg-015"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1157-1275",
+            "quote": "各单位及个人需严格遵守本通告规定，积极配合做好中、高考期间环境噪声防治工作。特别管控期间，市生态环境局和其他依法行使环境噪声监督管理职责的部门将加强对施工工地和其他各类噪声污染源的监管执法，对违反本通告规定的单位和个人，将依法从严处理。",
+            "source_ref": "seg-015"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-024",
+        "obligation_text": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "设立24小时举报电话",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "举报电话",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中、高考期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为加强中、高考期间环境噪声管控",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市生态环境、市交通运输局、市公安局",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1277-1432",
+                "quote": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1277-1432",
+            "quote": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+            "source_ref": "seg-016"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-025",
+        "obligation_text": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "统一受理并按职责分流处置",
+            "concept_id": "action:E16"
+          }
+        ],
+        "objects": [
+          {
+            "text": "投诉或举报",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "中、高考期间",
+            "concept_id": "event:environment-15"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为了确保投诉或举报响应及时、精准处置",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "后台",
+            "normalized_unit": "unit",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1277-1432",
+                "quote": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1277-1432",
+            "quote": "为加强中、高考期间环境噪声管控，市生态环境、市交通运输局、市公安局均在各区设立24小时举报电话，广大市民如发现违反法律法规和本通告规定的行为，可拨打以下电话进行投诉或举报。为了确保投诉或举报响应及时、精准处置，现列举常见噪声扰民情形，请市民朋友根据受理范围拨打相关部门举报电话，后台将统一受理并按职责分流处置。",
+            "source_ref": "seg-016"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-41",
+        "quote": "## 文件：深圳市生态环境局关于加强中、高考期间噪声污染管控的通告.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:43-50",
+        "quote": "|  |  |",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:51-64",
+        "quote": "| --- | --- |",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:65-72",
+        "quote": "|  |  |",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:73-80",
+        "quote": "|  |  |",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:81-112",
+        "quote": "| 深环〔2026〕107号 | 深环〔2026〕107号 |",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:114-132",
+        "quote": "深圳市生态环境局关于加强中、高考期间",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:134-143",
+        "quote": "噪声污染管控的通告",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:145-345",
+        "quote": "2026年6月我市将相继举行多项重要的国家教育统一考试。6月7日至9日期间举行普通高考，6月26日至28日期间举行中考和初二学业水平考试。为给全市广大考生营造宁静和谐的备考和应考环境，保障考试顺利进行，按照《深圳经济特区环境噪声污染防治条例》第六十九条规定，中、高考期间，生态环境部门将会同公安、住建、交通、城管等依法行使环境噪声监督管理职责的部门，对环境噪声实施特别管控措施。现将有关事项通告如下：",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:1434-1495",
+        "quote": "| 序号 | 所在区 | 生态环境部门<br>举报电话 | 交通运输部门<br>举报电话 | 公安部门<br>举报电话 |",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1496-1527",
+        "quote": "| --- | --- | --- | --- | --- |",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1528-1615",
+        "quote": "| 1 | 福田区 | 18128805871<br>0755-82918342 | 13226929289<br>0755-83709639 | 110报警<br>电话 |",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1616-1688",
+        "quote": "| 2 | 罗湖区 | 18098930182<br>0755-25663906 | 0755-25191116 | 110报警<br>电话 |",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1689-1776",
+        "quote": "| 3 | 盐田区 | 13632628631<br>0755-22351066 | 13925207990<br>0755-66878808 | 110报警<br>电话 |",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1777-1849",
+        "quote": "| 4 | 南山区 | 18665380415<br>0755-26560940 | 0755-83706066 | 110报警<br>电话 |",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:1850-1922",
+        "quote": "| 5 | 宝安区 | 15012562010<br>0755-27871009 | 0755-27755666 | 110报警<br>电话 |",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:1923-2010",
+        "quote": "| 6 | 龙岗区 | 17722691189<br>0755-28932901 | 19925263378<br>0755-28922895 | 110报警<br>电话 |",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:2011-2083",
+        "quote": "| 7 | 龙华区 | 18148518862<br>0755-23336699 | 0755-23330123 | 110报警<br>电话 |",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:2084-2171",
+        "quote": "| 8 | 坪山区 | 15017924863<br>0755-84637902 | 14775886834<br>0755-22691020 | 110报警<br>电话 |",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:2172-2259",
+        "quote": "| 9 | 光明区 | 13172496419<br>0755-88212009 | 18664302652<br>0755-27400347 | 110报警<br>电话 |",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:2260-2349",
+        "quote": "| 10 | 大鹏新区 | 18126242369<br>0755-84203809 | 19168928472<br>0755-22691018 | 110报警<br>电话 |",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:2350-2431",
+        "quote": "| 11 | 深汕特别<br>合作区 | 18127018626<br>0755-22101717 | 0755-22691047 | 110报警<br>电话 |",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:2437-2485",
+        "quote": "1.本通告所称噪声，是指在工业生产、建筑施工、交通运输和社会生活中产生的干扰周围生活环境的声音。",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:2487-2544",
+        "quote": "2.本通告所称噪声污染，是指超过噪声排放标准或者未依法采取防控措施产生噪声，并干扰他人正常生活、工作和学习的现象。",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:2546-2560",
+        "quote": "3.受理范围（部分常见情形）",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:2562-2675",
+        "quote": "生态环境部门：（1）建筑施工噪声，如超时施工，打桩机、切割机、雾炮机等设备产生的噪声等；（2）工业噪声，如空调、发动机等设备产生的噪声等；（3）商业经营活动、营业性文化娱乐活动产生的社会生活噪声，如剁肉、KTV音响设备噪声等。",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:2677-2706",
+        "quote": "交通运输部门：道路、城市轨道、城市公共交通设施等交通噪声。",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:2708-2772",
+        "quote": "公安部门：（1）机动车噪声，如机动车违规鸣喇叭等；（2）非营业性社会生活噪声，如顾客吵闹喧哗、广场舞、室内装修扰民、邻里喧哗等。",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:2774-2782",
+        "quote": "深圳市生态环境局",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:2784-2794",
+        "quote": "2026年5月21日",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:2796-2805",
+        "quote": "公开方式：主动公开",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:2807-2837",
+        "quote": "| 深圳市生态环境局办公室 | 2026年5月21日印发 |",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:2838-2851",
+        "quote": "| --- | --- |",
+        "source_ref": "seg-040"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_default_processing_mode",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

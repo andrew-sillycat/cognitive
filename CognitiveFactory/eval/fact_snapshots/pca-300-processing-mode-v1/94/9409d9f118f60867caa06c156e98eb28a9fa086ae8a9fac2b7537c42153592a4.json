@@ -1,0 +1,324 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "38fd320fee8d1da0e16821d883fddc65a82dc6f4bd5b83be7dd8e758ab70ae5b",
+    "extraction_context_fingerprint": "9c526c43eb3c1500156b1543593b830ca274ef110df6b4d0b6ee78e08010a473",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "9409d9f118f60867caa06c156e98eb28a9fa086ae8a9fac2b7537c42153592a4"
+  },
+  "packet_digest": "0b7cd609362e60ce6c8c66007c62f5dedbd78d6488498d93c7265bfcc676dbf6",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a98e20dfb-1416-46ee-a127-d812c27d0cbba",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心：\n为了进一步优化国有土地出让收入分配体制，按照市领导批示精神，我局起草了《深圳市财政局关于第七轮国有土地出让收入分配体制实施方案的请示》（详见附件），现征求你单位意见，请于2026年6月5日前书面反馈。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "书面意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式答复"
+        ],
+        "actors": [
+          {
+            "text": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:97-140",
+                "quote": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:97-140",
+            "quote": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:142-242",
+            "quote": "为了进一步优化国有土地出让收入分配体制，按照市领导批示精神，我局起草了《深圳市财政局关于第七轮国有土地出让收入分配体制实施方案的请示》（详见附件），现征求你单位意见，请于2026年6月5日前书面反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-45",
+        "quote": "## 文件：深圳市财政局关于征求第七轮国有土地出让收入分配实施方案意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:53-60",
+        "quote": "禁上公共互联网",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:62-81",
+        "quote": "深圳市财政局关于征求第七轮国有土地出让",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:83-95",
+        "quote": "收入分配实施方案意见的函",
+        "source_ref": "seg-004"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:142-242",
+            "quote": "为了进一步优化国有土地出让收入分配体制，按照市领导批示精神，我局起草了《深圳市财政局关于第七轮国有土地出让收入分配体制实施方案的请示》（详见附件），现征求你单位意见，请于2026年6月5日前书面反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "书面意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式答复"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:97-140",
+            "quote": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心：",
+            "source_ref": "seg-005"
+          },
+          {
+            "locator": "正文:142-242",
+            "quote": "为了进一步优化国有土地出让收入分配体制，按照市领导批示精神，我局起草了《深圳市财政局关于第七轮国有土地出让收入分配体制实施方案的请示》（详见附件），现征求你单位意见，请于2026年6月5日前书面反馈。",
+            "source_ref": "seg-006"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:97-140",
+                "quote": "各区政府、大鹏管委会、深汕管委会，前海管理局、市规划和自然资源局、市政府发展研究中心：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "书面意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

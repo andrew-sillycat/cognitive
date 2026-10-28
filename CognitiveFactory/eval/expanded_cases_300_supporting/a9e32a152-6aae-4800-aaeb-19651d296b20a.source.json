@@ -1,0 +1,141 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9e32a152-6aae-4800-aaeb-19651d296b20a",
+  "source_fingerprint": "90cf17219c83ad18cbab69df6c3a7d50b030c1811ef797e722c1d22ddd185357",
+  "package_fingerprint": "92fab538f21c77fd386df46646269d2ab48daf1d4d4435f891b9806f39665e68",
+  "document": {
+    "title": "市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4428e28cb14edf51222563ce1ac066a9b2c6b45ea7f75cc7088b3f1fb53c2630",
+      "path": "验证数据集-300-md/a9e32a152-6aae-4800-aaeb-19651d296b20a_市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作/市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作的函.ofd.md",
+      "name": "市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 999,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f138ff8606c0e6e4f32e4b882fb42e98f0375ef536e0d8804e81f0b79bd5cfbe",
+      "path": "验证数据集-300-md/a9e32a152-6aae-4800-aaeb-19651d296b20a_市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作/附件1.地块位置.wps.md",
+      "name": "附件1.地块位置.wps.md",
+      "format": "wps",
+      "size_bytes": 95,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a843e9c0d7840a9dd80980b1c4b6ed1d0beec13b04c1aa62528c315276d42f6c",
+      "path": "验证数据集-300-md/a9e32a152-6aae-4800-aaeb-19651d296b20a_市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作/附件2.倒排工作计划.wps.md",
+      "name": "附件2.倒排工作计划.wps.md",
+      "format": "wps",
+      "size_bytes": 818,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1327号\n市规划和自然资源局关于加快推进安托山\n10-6地块和深政加油站地块\n土地出让前期工作的函\n福田区人民政府:\n根据市政府工作部署，安托山10-6地块和深政加油站地块\n已列入2026年度居住用地出让计划，地块位置详见附件1，其\n中安托山10-6地块需于6月30日前发布挂牌公告，深政加油站\n地块需于8月30日前发布挂牌出让公告。\n现我局已梳理并倒排有关工作计划（详见附件2），请贵区\n按照倒排工作计划时间如期完成土地土壤污染状况调查评估和\n土地收储入库、考古评估、树木迁移等前期工作并全程做好社会\n稳定保障工作。\n专此函达。\n附件：1.地块位置\n\n## 第 2 页\n\n2.倒排工作计划\n市规划和自然资源局\n2026年5月7日\n（联系人：陈周慧，联系电话：83139038、15521042763）\n公开方式：主动公开\n—2—",
+    "primary_text_sha256": "bd6c2578177be42b9e16e936587ade6577fe4af0f49dd847c20a5cdc105f2060",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a843e9c0d7840a9dd80980b1c4b6ed1d0beec13b04c1aa62528c315276d42f6c",
+        "path": "验证数据集-300-md/a9e32a152-6aae-4800-aaeb-19651d296b20a_市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作/附件2.倒排工作计划.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:30-62",
+            "source_quote": "| 工作事项 | 工作事项 | 计划完成时间 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:247-279",
+            "source_quote": "| 工作事项 | 工作事项 | 计划完成时间 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a843e9c0d7840a9dd80980b1c4b6ed1d0beec13b04c1aa62528c315276d42f6c",
+        "path": "验证数据集-300-md/a9e32a152-6aae-4800-aaeb-19651d296b20a_市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作/附件2.倒排工作计划.wps.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:30-62",
+            "source_quote": "| 工作事项 | 工作事项 | 计划完成时间 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:247-279",
+            "source_quote": "| 工作事项 | 工作事项 | 计划完成时间 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市规划和自然资源局关于加快推进安托山10-6地块和深政加油站地块土地出让前期工作的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件1.地块位置.wps.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a42046688-f4fb-4991-8bbf-49a484006654a",
+  "source_fingerprint": "79745f4ac8f85a5104d312754070a589e722a9dcec6071b9feb1c6039e58624d",
+  "package_fingerprint": "f9e0067dbe09cf39b467ada731a6626b33056d4d1f8ca2e61963275d310832a7",
+  "document": {
+    "title": "7.7深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函",
+    "sender": "市生态环境局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ab9d84cff263826a1ca9bb1a5e51e65a8e89acd1d35ff9620da105c1a69a48de",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 128394,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "7c0e9edb71dd443fcb862d5dd2efba3cf2ebe0dc0433c9e4bd9c1abcae447595",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.docx",
+      "name": "深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.docx",
+      "format": "docx",
+      "size_bytes": 23119,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "90608928965775345e2d2a2dede0041966e1268fc97332db661aba4c649e0442",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.ofd",
+      "name": "深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 105084,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "649f3ba3f969c0ec9994264761305412ba26177c87c9360a6972e4c2538b6724",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/附件1：深圳市环境空气质量功能区划（2026年修订）（再次征求意见稿）.docx",
+      "name": "附件1：深圳市环境空气质量功能区划（2026年修订）（再次征求意见稿）.docx",
+      "format": "docx",
+      "size_bytes": 180612,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "c2441bf1a6daf5cd17b070d8281e8fb0ebc4cc7d95285e08dfa73bb42ea20184",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/附件2：深圳市环境空气质量功能区划（2026年修订）（再次征求意见稿）（编制说明）.docx",
+      "name": "附件2：深圳市环境空气质量功能区划（2026年修订）（再次征求意见稿）（编制说明）.docx",
+      "format": "docx",
+      "size_bytes": 318339,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "72da0fd0bafb3490cad442cb959780dfcf0bf976bfb7e1bef0152baedc3f0958",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/附件3：《深圳市环境空气质量功能区划分（2026年修订）（征求意见稿）》征求意见采纳情况汇总表.xlsx",
+      "name": "附件3：《深圳市环境空气质量功能区划分（2026年修订）（征求意见稿）》征求意见采纳情况汇总表.xlsx",
+      "format": "xlsx",
+      "size_bytes": 13936,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "411a4684111541ee45c052492a88da0ec97a801c3f535814ed3554e65d2f4925",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 44868,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "ded4f9deb62b69cad520592770c01db41238465a5b93429bb526b5efeba2672d",
+      "path": "a42046688-f4fb-4991-8bbf-49a484006654a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5430,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函各有关单位：为适应经济社会发展和生态环境保护需要，结合我市实际情况，我局对《深圳市环境空气质量功能区划分》（深府〔2008〕98号）进行了修订，并于前期广泛征求了各单位意见。经认真研究吸纳相关反馈意见，并严格依据新版《环境空气质量标准（GB3095—2026）》相关规定，进行了修改完善，形成了《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》。此外，此次征求意见稿对功能区范围进行了调整，其中部分一类区范围有所扩大，请辖区政府结合辖区实际，对现有涉气污染源是否符合相关法规及标准的情况进行进一步核查。现再次征求贵单位意见，请于2026年7月7日前将意见反馈我局，电子版请同步发至我局联系人粤政易，无意见也请反馈。此函。附件：1.深圳市环境空气质量功能区划（2026年）（再次征求意见稿）—1—深生态环局\n\n## 第 2 页\n\n—2—2.深圳市环境空气质量功能区划（2026年）（再次征求意见稿）编制说明3.征求意见采纳情况汇总表深圳市生态环境局2026年7月3日（联系人：何礼，电话：23601703）",
+    "primary_text_sha256": "ce6030715bf1e49fe0f28648eb61c375ac69e65d8a6a067340abd35578d121b9",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.ofd",
+      "text_source_path": "a42046688-f4fb-4991-8bbf-49a484006654a/原文/深圳市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函.ofd",
+      "text_source_sha256": "90608928965775345e2d2a2dede0041966e1268fc97332db661aba4c649e0442",
+      "primary_text_chars": 518,
+      "selected_text_chars": 518
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:411a4684111541ee45c052492a88da0ec97a801c3f535814ed3554e65d2f4925",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请于2026年7月7日前将意见反馈我局，电子版请同步发至我局联系人粤政易，无意见也请反馈。",
+        "start": 328,
+        "end": 373,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11"
+        ],
+        "deadline_text": "于2026年7月7日前",
+        "deadline_texts": [
+          "于2026年7月7日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市生态局福田",
+          "source_actor": "市生态环境局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:483-489",
+          "source_quote": "—2—2.深圳市环境空气质量功能区划（2026年）（再次征求意见稿）编制说明3.征求意见采纳情况汇总表深圳市生态环境局2026年7月3日（联系人：何礼，电话：23601703）",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于2026年7月7日前"
+    ],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-7cca6baafb233cd1890a",
+      "case_id": "a42046688-f4fb-4991-8bbf-49a484006654a",
+      "role": "lead",
+      "unit": "市生态环境局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:411a4684111541ee45c052492a88da0ec97a801c3f535814ed3554e65d2f4925",
+      "quote": "转办意见：接市生态环境局关于征求《深圳市环境空气质量功能区划（2026年）（再次征求意见稿）》意见的函，转请市生态环境局福田局研提意见，并于7月7日前将意见反馈市生态环境局",
+      "locator": "chars:135-221",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "08fb3c34ed41d0233799cf0caf786d413c92767e75843ab3e09387675e0b5e89",
+    "extraction_context_fingerprint": "84a71f251bff479e4476e6ee32462c5761031f6dfbf83a94d930db9e54169eb7",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "3d61741b9206a4d8f7ce4b55579cc57b20d598f299e664e85d411ba832420cd5"
+  },
+  "packet_digest": "b622506533b283318b7e1ef8eef0bc6e647abd937c2fc58fcb73c0ca23ba5de4",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a9fa87b67-58c9-492a-bd23-f6515681008ca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "根据国家消防救援局《关于开展〈中华人民共和国消防法〉\n修订书面调研工作的通知》及省消防救援局工作部署，我局拟在\n全市范围内开展专题调研工作。请各区政府、各有关单位立足现\n行《消防法》实施实际，聚焦当前消防工作面临的新形势、新问\n题，参考调研提纲（附件1）提出具体的法律条文修改建议。请\n于2026年5月30日前将修改意见（附件2）反馈我局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "提出",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "法律条文修改建议",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "修改意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "消防工作",
+            "concept_id": "event:security-33"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "提出具体的法律条文修改建议",
+        "deliverables": [
+          {
+            "text": "修改意见",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": "各区政府",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:186-214",
+                "quote": "全市范围内开展专题调研工作。请各区政府、各有关单位立足现",
+                "source_ref": "seg-009"
+              }
+            ]
+          },
+          {
+            "text": "各有关单位",
+            "normalized_unit": "各有关单位",
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:186-214",
+                "quote": "全市范围内开展专题调研工作。请各区政府、各有关单位立足现",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "2026年5月30日前",
+            "subject": "修改意见",
+            "handoff": "反馈我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:130-156",
+            "quote": "根据国家消防救援局《关于开展〈中华人民共和国消防法〉",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:157-185",
+            "quote": "修订书面调研工作的通知》及省消防救援局工作部署，我局拟在",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:186-214",
+            "quote": "全市范围内开展专题调研工作。请各区政府、各有关单位立足现",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:215-243",
+            "quote": "行《消防法》实施实际，聚焦当前消防工作面临的新形势、新问",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:244-272",
+            "quote": "题，参考调研提纲（附件1）提出具体的法律条文修改建议。请",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:273-300",
+            "quote": "于2026年5月30日前将修改意见（附件2）反馈我局。",
+            "source_ref": "seg-012"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-61",
+        "quote": "## 文件：（以此为准，仅修改反馈日期）深圳市消防救援局关于商请提供《中华人民共和国消防法》立法调研材料的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:63-71",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:78-86",
+        "quote": "深圳市消防救援局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:87-106",
+        "quote": "深圳市消防救援局关于商请提供《中华人民",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:107-122",
+        "quote": "共和国消防法》立法调研材料的函",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:123-129",
+        "quote": "各有关单位：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:301-310",
+        "quote": "附件：1.调研提纲",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:311-322",
+        "quote": "2.具体条文修改意见表",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:323-331",
+        "quote": "深圳市消防救援局",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:332-341",
+        "quote": "2026年5月6日",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:342-368",
+        "quote": "（联系人：谭永久，联系电话：18565866580）",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:370-378",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:389-400",
+        "quote": "一、消防安全责任制专题",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:401-426",
+        "quote": "（一）如何在《消防法》中贯彻落实习近平总书记提出的",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:427-453",
+        "quote": "“党政同责、一岗双责，齐抓共管”“管行业必须管安全、",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:454-479",
+        "quote": "管业务必须管安全、管生产经营必须管安全”“坚持人民",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:480-499",
+        "quote": "至上、生命至上”等一系列重要指示精神。",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:500-524",
+        "quote": "（二）现有《消防法》中消防监督管理的主体及适用范",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:525-550",
+        "quote": "围是否需要调整，协助监督管理的主体和范围是否需要优",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:554-579",
+        "quote": "（三）关于进一步明晰地方各级政府、政府部门、各类社",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:580-605",
+        "quote": "会主体以及消防救援机构的消防工作职责和法律责任等相",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:611-632",
+        "quote": "（四）关于优化消防科研、信息化建设的建议。",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:633-657",
+        "quote": "（五）关于消防宣传教育工作职责、宣传内容、保障机",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:658-677",
+        "quote": "制以及全民消防安全宣传体系构建的建议。",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:678-686",
+        "quote": "二、火灾预防专题",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:687-712",
+        "quote": "（六）关于加强消防安全布局、消防救援站、消防装备、",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:713-728",
+        "quote": "公共消防设施等基础保障的建议。",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:729-748",
+        "quote": "（七）消防行政许可实施情况及相关建议。",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:754-762",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:764-788",
+        "quote": "（八）关于优化多产权单位、物业服务企业、易燃易爆",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:789-808",
+        "quote": "危险品等领域消防管理工作的意见和建议。",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:809-833",
+        "quote": "（九）关于消防产品监督管理、信息化等保障的建议。",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:834-844",
+        "quote": "三、消防组织建设专题",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:845-871",
+        "quote": "（十）关于优化国家综合性消防救援队、政府专职消防队、",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:872-899",
+        "quote": "单位专职消防队、志愿消防队（微型消防站）等各种形式消防",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:900-914",
+        "quote": "组织建设、管理、保障的建议。",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:915-940",
+        "quote": "（十一）关于强化乡镇（街道）、村（居）委会消防工作",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:941-952",
+        "quote": "职能作用的意见和建议。",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:953-978",
+        "quote": "（十二）加强消防科研机构、消防技术服务机构、消防志",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:979-1001",
+        "quote": "愿服务组织和消防院校等方面建设的意见和建议。",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1002-1027",
+        "quote": "（十三）火灾责任险在实践中存在哪些问题，如何调整完",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1028-1049",
+        "quote": "善保险、金融等社会力量在消防工作中的作用。",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1050-1058",
+        "quote": "四、应急救援专题",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1059-1084",
+        "quote": "（十四）如何适应“全灾种、大应急”职能定位，优化国",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1085-1111",
+        "quote": "家综合性消防救援队伍等消防力量灭火救援职能定位的意见",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1117-1142",
+        "quote": "（十五）关于灭火和应急救援力量体系、现场指挥及联动",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1143-1169",
+        "quote": "协同机制、综合战勤保障等方面需明确的相关法律规定的建",
+        "source_ref": "seg-053"
+      },
+      {
+        "locator": "正文:1173-1196",
+        "quote": "（十六）关于国家综合性消防救援队伍在灭火救援中",
+        "source_ref": "seg-054"
+      },
+      {
+        "locator": "正文:1197-1212",
+        "quote": "的紧急处置权的相关意见和建议。",
+        "source_ref": "seg-055"
+      },
+      {
+        "locator": "正文:1218-1226",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1228-1252",
+        "quote": "（十七）关于火灾及其他重大灾害事故预警监测、预案",
+        "source_ref": "seg-057"
+      },
+      {
+        "locator": "正文:1253-1269",
+        "quote": "编制和应急准备的相关意见和建议。",
+        "source_ref": "seg-058"
+      },
+      {
+        "locator": "正文:1270-1293",
+        "quote": "（十八）关于火灾事故调查工作机制方面的意见和建",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1297-1307",
+        "quote": "五、消防监督管理专题",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1308-1331",
+        "quote": "（十九）关于完善消防监督检查工作机制的意见和建",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1335-1359",
+        "quote": "（二十）关于优化调整乡镇人民政府、公安派出所等基",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1360-1376",
+        "quote": "层消防监督管理工作的意见和建议。",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1377-1401",
+        "quote": "（二十一）关于进一步加强消防技术服务活动及其从业",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1402-1413",
+        "quote": "人员管理的意见和建议。",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1414-1439",
+        "quote": "（二十二）关于运用物联网、大数据等科技手段创新监管",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1440-1465",
+        "quote": "方式方面，法律需提供的支撑保障与制度依据的意见和建",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1469-1477",
+        "quote": "六、法律责任专题",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1478-1503",
+        "quote": "（二十三）关于调整和优化消防安全违法行为处罚事项、",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1504-1517",
+        "quote": "加强执法效能的意见和建议。",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1518-1543",
+        "quote": "（二十四）消防行政处罚种类和罚款额度的设定如何与新",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1544-1560",
+        "quote": "形势、新要求相适应的意见和建议。",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1561-1586",
+        "quote": "（二十五）关于信用监管、“行刑衔接”等方面的意见和",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1591-1597",
+        "quote": "七、其他方面",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:1603-1611",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:1613-1637",
+        "quote": "（二十六）本领域可推广复制或希望通过立法固化的消",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:1638-1644",
+        "quote": "防工作经验。",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:1645-1666",
+        "quote": "（二十七）各单位认为有必要提供的其他建议。",
+        "source_ref": "seg-078"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月30日前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请提供"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

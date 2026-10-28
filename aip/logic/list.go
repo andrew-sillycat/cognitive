@@ -43,29 +43,34 @@ type LogicListSummary struct {
 }
 
 type LogicListItem struct {
-	ID                   string              `json:"id"`
-	Name                 string              `json:"name"`
-	Intent               string              `json:"intent"`
-	IntentRevision       string              `json:"intent_revision"`
-	LogicType            string              `json:"logic_type"`
-	LogicTypeLabel       string              `json:"logic_type_label"`
-	Deprecated           bool                `json:"deprecated"`
-	AbilityRef           *LogicAbilityRef    `json:"ability_ref"`
-	Scenario             string              `json:"scenario"`
-	AppliesTo            []LogicAppliesEntry `json:"applies_to"`
-	Status               string              `json:"status"`
-	StatusLabel          string              `json:"status_label"`
-	Strength             string              `json:"strength"`
-	StrengthLabel        string              `json:"strength_label"`
-	Supply               LogicSupplyInfo     `json:"supply"`
-	Scope                string              `json:"scope"`
-	Reads                []string            `json:"reads"`
-	Writes               []string            `json:"writes"`
-	EvidenceRequirements []string            `json:"evidence_requirements"`
-	Priority             int                 `json:"priority"`
-	OnConflict           string              `json:"on_conflict"`
-	SampleInput          string              `json:"sample_input"`
-	Hint                 string              `json:"hint"`
+	Version              string                    `json:"version"`
+	PublicationStatus    string                    `json:"publication_status"`
+	Inputs               []schema.LogicPortDef     `json:"inputs"`
+	Output               *schema.LogicPortDef      `json:"output"`
+	Condition            *schema.LogicConditionDef `json:"condition"`
+	ID                   string                    `json:"id"`
+	Name                 string                    `json:"name"`
+	Intent               string                    `json:"intent"`
+	IntentRevision       string                    `json:"intent_revision"`
+	LogicType            string                    `json:"logic_type"`
+	LogicTypeLabel       string                    `json:"logic_type_label"`
+	Deprecated           bool                      `json:"deprecated"`
+	AbilityRef           *LogicAbilityRef          `json:"ability_ref"`
+	Scenario             string                    `json:"scenario"`
+	AppliesTo            []LogicAppliesEntry       `json:"applies_to"`
+	Status               string                    `json:"status"`
+	StatusLabel          string                    `json:"status_label"`
+	Strength             string                    `json:"strength"`
+	StrengthLabel        string                    `json:"strength_label"`
+	Supply               LogicSupplyInfo           `json:"supply"`
+	Scope                string                    `json:"scope"`
+	Reads                []string                  `json:"reads"`
+	Writes               []string                  `json:"writes"`
+	EvidenceRequirements []string                  `json:"evidence_requirements"`
+	Priority             int                       `json:"priority"`
+	OnConflict           string                    `json:"on_conflict"`
+	SampleInput          string                    `json:"sample_input"`
+	Hint                 string                    `json:"hint"`
 
 	// ── 负向下界与召回态 —— 与元模型 LogicDef 同名字段一一对位 ──
 	Prohibitions  []string           `json:"prohibitions"`
@@ -341,6 +346,11 @@ func buildLogicItem(l schema.LogicDef, model *schema.OntologyModel, capByLogic m
 	}
 
 	return LogicListItem{
+		Version:              l.Version,
+		PublicationStatus:    l.Status,
+		Inputs:               l.Inputs,
+		Output:               l.Output,
+		Condition:            l.Condition,
 		ID:                   l.ID,
 		Name:                 l.Name,
 		Intent:               l.Intent,

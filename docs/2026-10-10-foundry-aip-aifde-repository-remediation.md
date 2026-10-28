@@ -8,6 +8,8 @@
 >
 > **命名硬规则：** `backend` 不得作为 Cognitive 的目录、Go module、领域包、服务名或产品概念。本文迁移矩阵中出现的 `backend/...` 只表示历史来源位置；它不是目标路径，也不允许在新代码或新文档中继续扩散。外部 Onto-Model 自带的 `tools/onto-model/backend/` 属于第三方工具边界，单独例外。
 
+**2026-10-13 代码核对：** `foundry/pipeline/` 的契约与运行编排、`foundry/factingestion/` 的 IngestService 与知识入图、`fde/factory/` 的 AI Workbench、`foundry/businessmap/` 与 `foundry/instances/` 的读模型族已经迁移。drafting 族已退役，governance Handler 已直接引用 `foundry/governance/`，`cmd/cognitive/` 和 `platform/transport/` 已不再导入 `cognitive/`。兼容包及其存量测试尚待后续收敛。
+
 ---
 
 ## 1. 先确定三块分别是什么

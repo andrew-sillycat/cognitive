@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9eca6738-0710-4df9-83b7-48fdcb36b0e6a",
+  "source_fingerprint": "e8fe6e71cc2094ae9934c61b40d04af58a445562d24b40716933375fcdee41ed",
+  "package_fingerprint": "c8e03bd4b8e5db6035c30ca60bc337d07ecee6f05055a8b84d3eb488dfa3af70",
+  "document": {
+    "title": "深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函",
+    "sender": "深圳市商务局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f61b9c2450b027a4152559538498118c87bee879a234b9ba56aa7d9f515ed689",
+      "path": "验证数据集-300-md/a9eca6738-0710-4df9-83b7-48fdcb36b0e6a_深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函/“购在中国2026深圳之夏消费季暨服务消费季”（6-8月）活动征集表.xlsx.md",
+      "name": "“购在中国2026深圳之夏消费季暨服务消费季”（6-8月）活动征集表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 602,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "1034a59faf1cd0136cbab87431a3191c9523a67dc5a669027b5b9d0d9bbe4219",
+      "path": "验证数据集-300-md/a9eca6738-0710-4df9-83b7-48fdcb36b0e6a_深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函/深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函.docx.md",
+      "name": "深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函.docx.md",
+      "format": "docx",
+      "size_bytes": 2333,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "afe9bbae89e54dcaac342daf3a5acd8e13e186fff50b6ccaba6dfc0fdc509642",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 813,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函.docx.md\n\n深商务函〔2026〕885号\n\n深圳市商务局关于征集“购在中国2026深圳\n\n之夏消费季暨服务消费季”系列活动的函\n\n各有关单位：\n\n为全面贯彻国家扩大内需、促进消费的战略部署，深入落实“购在中国”品牌建设要求，加速推动深圳市国际消费中心城市建设，抢抓2026年深圳APEC峰会等重大历史机遇，进一步加强市区联动、政企联动,我局现组织开展“购在中国2026深圳之夏消费季暨服务消费季”活动征集工作并形成重点活动目录,加强活动实施推动。现就有关事项通知如下:\n\n一、活动时间\n\n2026年6月至8月。\n\n二、活动主题\n\n结合行业重点活动及消费热点,覆盖“暑期消费、首发经济、AI消费、以旧换新、低空经济、服务消费、数字消费、绿色消费、健康消费、智能家居、文娱旅游、体育赛事、国货潮品”等方向开展的促消费活动。\n\n三、征集范围\n\n请报送在2026年6-8月开展的各项促消费活动,征集方向包括:\n\n（一）全市（全行业）联动的大型促消费活动。请各单位提供市级大型活动策划和执行方案。\n\n（二）重点龙头企业、重点商圈举办具有较大影响力的活动。\n\n请各重点品牌企业和知名线上线下商超企业提供各类促消费活动方案。\n\n（三）重点商业银行及支付机构举办各类促销活动。请各商业银行及支付机构积极参与各类促消费活动,提供刷卡优惠补贴、消费券优惠、满减优惠、数字人民币活动等各类主题营销活动方案。\n\n（四）平台企业在深圳举办的促消费活动。包括但不限于京东、淘宝、抖音、美团、饿了么、朴朴、叮咚买菜、腾讯视频号、苏宁易购等平台企业。\n\n四、报送须知\n\n请各单位于5月18日（星期一）下班前填报《“深圳之夏”消费季暨暑期促消费活动征集表》（详见附件）并附上具体活动方案（如有）通过粤政易反馈至我局联系人温馨，市商务局将遴选优秀活动并进行统筹宣传。\n\n专此致函。\n\n附件:“购在中国2026深圳之夏消费季暨服务消费季”（6-8月）活动征集表\n\n深圳市商务局\n\n2026年5月13日\n\n（联系人：林潇俊、温馨，联系电话：13662673291）",
+    "primary_text_sha256": "326695ebb736e1ae8f849b949b5de49521ea9158e1a499e73196da9abb4259ff",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:afe9bbae89e54dcaac342daf3a5acd8e13e186fff50b6ccaba6dfc0fdc509642",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-20231412955a3cfaa96b",
+      "case_id": "a9eca6738-0710-4df9-83b7-48fdcb36b0e6a",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:afe9bbae89e54dcaac342daf3a5acd8e13e186fff50b6ccaba6dfc0fdc509642",
+      "quote": "转办意见：接市商务局《深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函》，转请区商务局牵头，根据来文要求报送在2026年6-8月开展的各项促消费活动，填报附件，于5月18日前反馈市商务局",
+      "locator": "chars:131-239",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

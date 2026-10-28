@@ -1,0 +1,299 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "abdd63baeae9db718365020cbef3f5747e0e0932ae8404bae5a43722aa079508",
+    "extraction_context_fingerprint": "a4aae1d65d446c52deec8124e20b497e40e91f7caafb3c7280ced61006d96c5c",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "ee1a4109c2b8c77e99bcce4636a673f86ba2ed49680786adc25ac608b221195a"
+  },
+  "packet_digest": "5f449d0c4e6ead544693bc237c797a131d8bf91d0a5fe20fcddaa83692d16eb4",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a393a23c3-ef73-41ac-ab12-57ac6ddfd141a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "深圳市各有关单位，东莞市、惠州市发展和改革局：\n为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见",
+        "intent": [],
+        "actions": [
+          {
+            "text": "征求并研究吸纳意见",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "推动深圳都市圈营商环境区域一体化发展",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "深圳市各有关单位，东莞市、惠州市发展和改革局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:125-148",
+                "quote": "深圳市各有关单位，东莞市、惠州市发展和改革局：",
+                "source_ref": "seg-003"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市各有关单位，东莞市、惠州市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:125-148",
+            "quote": "深圳市各有关单位，东莞市、惠州市发展和改革局：",
+            "source_ref": "seg-003"
+          },
+          {
+            "locator": "正文:150-442",
+            "quote": "为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见",
+            "source_ref": "seg-004"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-62",
+        "quote": "## 文件：深圳市发展和改革委员会关于再次征求《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》意见的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:64-123",
+        "quote": "深圳市发展和改革委员会关于再次征求 《深圳都市圈营商环境一体化建设          工作方案（征求意见稿）》意见的函",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:150-442",
+            "quote": "为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求并研究吸纳意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "推动深圳都市圈营商环境区域一体化发展",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "深圳市各有关单位，东莞市、惠州市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:125-148",
+            "quote": "深圳市各有关单位，东莞市、惠州市发展和改革局：",
+            "source_ref": "seg-003"
+          },
+          {
+            "locator": "正文:150-442",
+            "quote": "为贯彻落实《深圳都市圈发展规划》关于“共同打造国际一流营商环境，推进都市圈效率、服务、标准和信用体系全面提升”，以及《深圳都市圈建设三年行动方案（2024—2026年）》关于“强化区域协作联动，完善区域一体化发展机制，构建跨行政区合作发展新机制，营造统一开放、规范高效的市场环境”有关要求，推动深圳都市圈营商环境区域一体化发展，我委经赴市各有关单位、行业协会和企业广泛调研，学习借鉴长三角、京津冀营商环境区域一体化有关经验做法，征求并研究吸纳深圳市各有关单位，东莞市、惠州市发展和改革局意见，编制形成了《深圳都市圈营商环境一体化建设工作方案（征求意见稿）》（以下简称《工作方案》，详见",
+            "source_ref": "seg-004"
+          }
+        ],
+        "actors": [
+          {
+            "text": "深圳市各有关单位，东莞市、惠州市发展和改革局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:125-148",
+                "quote": "深圳市各有关单位，东莞市、惠州市发展和改革局：",
+                "source_ref": "seg-003"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动深圳都市圈营商环境区域一体化发展"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "现征求"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

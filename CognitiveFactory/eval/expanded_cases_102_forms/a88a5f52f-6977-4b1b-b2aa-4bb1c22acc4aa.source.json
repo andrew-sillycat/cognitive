@@ -1,0 +1,650 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+  "source_fingerprint": "cfbd65c28eefb2f82d2a64525656969fb8b3378787749f6fe8cf69eed25c7ca1",
+  "package_fingerprint": "dac3804e63e20642d978df077b37ca54b622c6bba443a701a783fefff9b3b85a",
+  "document": {
+    "title": "广东省防汛防旱防风总指挥部办公室关于进一步做好后汛期三防工作的通知",
+    "sender": "市府办",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4d0481e4dd258e26a2c31e27dbb8807e0c33284f22dec3a3bbdd517c60c22e3f",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 182967,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e082c3c67f0a9acf8c7c95c1f6a62646a630994fc5953fce58cc5ef326ca0830",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/广东省防汛防旱防风总指挥部办公室关于进一步做好后汛期三防工作的通知.pdf",
+      "name": "广东省防汛防旱防风总指挥部办公室关于进一步做好后汛期三防工作的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 130926,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "a7145827bede97512d6dcf361656489c1cc36a089b2ee4c2e70fbfd4c4e54c8a",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 54252,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9f91def0fc154468d322ce161510cfade55f0536503e1618a1101f42e39b9ebc",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/版式文件.pdf",
+      "name": "版式文件.pdf",
+      "format": "pdf",
+      "size_bytes": 109395,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "7e011b86d61f7e9d6d1590cafd3ad5b36e869707c9263d0d1e0b132232096613",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 63641,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9f91def0fc154468d322ce161510cfade55f0536503e1618a1101f42e39b9ebc",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/拟文/转办处理表.pdf",
+      "name": "转办处理表.pdf",
+      "format": "pdf",
+      "size_bytes": 109395,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "0b0995b90b721998cc8f2b5ee0f0263eec5c0086384dd92f589f9d476f403c56",
+      "path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5352,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n广东省防汛防旱防风总指挥部办公室\n粤防办函〔2026〕6号\n广东省防汛防旱防风总指挥部办公室关于\n进步做好后汛期三防工作的通知\n各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防\n旱防风防冻联合指挥部，省防总各成员单位：\n为深入学习贯彻习近平总书记关于防汛救灾工作的重要指\n示精神，认真落实《中共中央办公厅、国务院办公厅关于全力做\n好防汛抗旱工作的通知》要求，扎实做好后汛期防风防汛各项工\n作，全力以赴保障人民群众生命安全和全省平安稳定大局，结合\n我省实际，现就有关事项通知如下。\n一、进一步压实三防责任。各地各部门要坚持把责任落实作\n为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责\n任、行业部门监管责任以及有关企事业单位主要负责人防洪保安\n全第一责任人责任。各级三防指挥部指挥长汛期离开辖区要向上\n级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指\n挥不脱节。强降雨、台风影响期间，各级三防指挥部要组织各级\n各类三防责任人迅速上岗到位，履职尽责，坚决杜绝责任悬空、\n工作不落实。\n\n## 第 2 页\n\n二、进一步完善三防预案和工作机制。各地各部门要结合前\n期防汛防风工作实际，全面检查修订三防应急预案、工作指引以\n及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、\n会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调\n配、信息报送和舆情应对等各项工作机制，提升针对性和可操作\n性，确保实用管用。\n三、进一步强化风险隐患排查治理。各地各部门要按照“汛\n期不过、排查不停、整改不止”要求，持续深入开展行业部门主\n导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分\n级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。\n要拉网式排查江河湖库堤防、穿堤建筑物、险工险段、溢洪道、\n泄洪道等水利工程，及时做好泄洪道、溢洪道清淤除杂，确保行\n洪排水畅通。要加强交通设施高边坡、高填方、急弯陡坡、临水\n临河路段，以及城市低洼场站、地下管网、老旧管线等重点部位\n排查，特别关注地铁、地下车库、地下商场、下穿隧道等地下空\n间防涝，逐点落实排水、挡水、封控和人员疏散措施，严防人员\n被困。\n四、进一步加强临灾应对。各地各部门要紧盯每一轮强降雨、\n台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会\n商研判，及时启动应急响应，扎实做好防御工作。要加强对山洪\n沟口、狭窄河道、临坡临崖、低洼易涝区，以及施工工地、民宿、\n旅游景区、养老机构、学校、医院等重点区域和人员密集场所的\n安全管控，严格落实临灾预警“叫应”、转移避险“四个一律”等硬\n一2—\n\n## 第 3 页\n\n性措施，坚决、提前、果断、彻底转移危险区域人员。\n五、进一步强化应急处置。各地各部门要严格执行汛期24\n小时值班值守和领导带班制度，加强关键岗位值班力量，确保指\n挥调度高效顺畅。要加强消防救援、专业抢险和社会救援等力量，\n以及抢险物资、装备的统筹调度和预置布防，健全应急物资快速\n响应、调拨和运输机制，提升断路、断网、断电等极端情况下的\n应急保障能力。要做好受灾群众安置、医疗救治、生活救助和灾\n后恢复，加强宣传引导和舆情应对，及时回应社会关切。重要险\n情灾情要第一时间报告省三防办、省应急管理厅（省应急管理厅\n值班电话：020-83137111，传真：020-83137222）。\n请各地各部门结合实际，细化工作措施，抓好贯彻落实，并\n于8月14日前将工作落实情况反馈省三防办。\n广东省防：\n注防旱\n挥部办公室\n203年公室12日\n公开方式：依申请公开\n—3—",
+    "primary_text_sha256": "d347feac28ddfe9e53a734ae1f69a8930ef0990b76a0c12dceb505073b58d55c",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/广东省防汛防旱防风总指挥部办公室关于进一步做好后汛期三防工作的通知.pdf",
+      "text_source_path": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa/原文/广东省防汛防旱防风总指挥部办公室关于进一步做好后汛期三防工作的通知.pdf",
+      "text_source_sha256": "e082c3c67f0a9acf8c7c95c1f6a62646a630994fc5953fce58cc5ef326ca0830",
+      "primary_text_chars": 1495,
+      "selected_text_chars": 1495
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:7e011b86d61f7e9d6d1590cafd3ad5b36e869707c9263d0d1e0b132232096613",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各地各部门要坚持把责任落实作\n为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责\n任、行业部门监管责任以及有关企事业单位主要负责人防洪保安\n全第一责任人责任。",
+        "start": 266,
+        "end": 348,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各级三防指挥部指挥长汛期离开辖区要向上\n级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指\n挥不脱节。",
+        "start": 348,
+        "end": 404,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各地各部门要结合前\n期防汛防风工作实际，全面检查修订三防应急预案、工作指引以\n及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、\n会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调\n配、信息报送和舆情应对等各项工作机制，提升针对性和可操作\n性，确保实用管用。",
+        "start": 492,
+        "end": 628,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-06",
+          "L1-07",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E11",
+          "E17",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各地各部门要按照“汛\n期不过、排查不停、整改不止”要求，持续深入开展行业部门主\n导的专业排查，全面梳理完善风险隐患台账，并按照风险程度分\n级落实管控和整治责任，做到排查、管控、整治、销号管理闭环。",
+        "start": 645,
+        "end": 743,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "各地各部门要紧盯每一轮强降雨、\n台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会\n商研判，及时启动应急响应，扎实做好防御工作。",
+        "start": 934,
+        "end": 1001,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并\n于8月14日前将工作落实情况反馈省三防办。",
+        "start": 1405,
+        "end": 1453,
+        "subject": null,
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-03",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E11"
+        ],
+        "deadline_text": "于8月14日前",
+        "deadline_texts": [
+          "于8月14日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:266-348",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各地各部门要坚持把责任落实作 为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责 任、行业部门监管责任以及有关企事业单位主要负责人防洪保安 全第一责任人责任。",
+          "actions": [
+            "做好",
+            "落实",
+            "监管"
+          ],
+          "object": "作",
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:348-404",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各级三防指挥部指挥长汛期离开辖区要向上 级三防指挥部报备，严格落实 AB 角制度，确保责任不断档、指 挥不脱节。",
+          "actions": [
+            "落实"
+          ],
+          "object": "AB 角制度，确保责任不断档、指",
+          "territory_terms": [
+            "辖区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-003",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:492-628",
+          "source_obligation_ids": [
+            "OBL-003"
+          ],
+          "source_quote": "各地各部门要结合前 期防汛防风工作实际，全面检查修订三防应急预案、工作指引以 及《防汛防台风应急响应操作手册和指挥流程》，完善监测预警、 会商研判、响应启动、指挥调度、人员转移、工程抢险、物资调 配、信息报送和舆情应对等各项工作机制，提升针对性和可操作 性，确保实用管用。",
+          "actions": [
+            "报送",
+            "调度",
+            "检查",
+            "完善",
+            "提升"
+          ],
+          "object": "修订三防应急预案、工作指引以",
+          "relation_cues": [
+            "调度"
+          ],
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:934-1001",
+          "source_obligation_ids": [
+            "OBL-005"
+          ],
+          "source_quote": "各地各部门要紧盯每一轮强降雨、 台风过程，密切关注雨情、水情、风情、汛情变化，加强滚动会 商研判，及时启动应急响应，扎实做好防御工作。",
+          "actions": [
+            "做好"
+          ],
+          "object": "防御工作",
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-006",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1405-1453",
+          "source_obligation_ids": [
+            "OBL-006"
+          ],
+          "source_quote": "请各地各部门结合实际，细化工作措施，抓好贯彻落实，并 于8月14日前将工作落实情况反馈省三防办。",
+          "actions": [
+            "反馈",
+            "落实"
+          ],
+          "object": "并",
+          "deadline_texts": [
+            "8月14日前"
+          ],
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "各成员单位",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-005",
+            "EV-006"
+          ],
+          "source_types": [
+            "governed_collective_mechanism"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "collective_mechanism_executor"
+          ],
+          "contribution_types": [
+            "current_mechanism_execution"
+          ],
+          "contribution_reason_codes": [
+            "MECHANISM-CURRENT-EVENT",
+            "MECHANISM-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按区级三防机制职责落实防汛防风、排查整改、值守和信息报送任务"
+          ],
+          "applicability_overrides": [
+            "governed_mechanism_current_execution"
+          ],
+          "mechanism_ids": [
+            "futian-three-defense-command"
+          ],
+          "mechanism_versions": [
+            "current-governed-collective-v1"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各地各部门要坚持把责任落实作 为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责 任、行业部门监管责任以及有关企事业单位主要负责人防洪保安 全第一责任人责任。"
+          ],
+          "include_rules": [
+            "CM-01"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:266-348",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001",
+                "EV-002",
+                "EV-003",
+                "EV-005",
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002",
+            "EV-003",
+            "EV-005",
+            "EV-006"
+          ],
+          "source_types": [
+            "governed_collective_mechanism"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "collective_mechanism_executor"
+          ],
+          "contribution_types": [
+            "current_mechanism_execution"
+          ],
+          "contribution_reason_codes": [
+            "MECHANISM-CURRENT-EVENT",
+            "MECHANISM-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按区级三防机制职责落实防汛防风、排查整改、值守和信息报送任务"
+          ],
+          "applicability_overrides": [
+            "governed_mechanism_current_execution"
+          ],
+          "mechanism_ids": [
+            "futian-three-defense-command"
+          ],
+          "mechanism_versions": [
+            "current-governed-collective-v1"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各地各部门要坚持把责任落实作 为做好后汛期三防工作的关键，压紧压实地方党委和政府主体责 任、行业部门监管责任以及有关企事业单位主要负责人防洪保安 全第一责任人责任。"
+          ],
+          "include_rules": [
+            "CM-01"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:266-348",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001",
+                "EV-002",
+                "EV-003",
+                "EV-005",
+                "EV-006"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "于8月14日前",
+      "8月14日前"
+    ],
+    "obligation_count": 6,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 5,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b1315a7b2feb32a9812f",
+      "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+      "role": "lead",
+      "unit": "区三防办（区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7e011b86d61f7e9d6d1590cafd3ad5b36e869707c9263d0d1e0b132232096613",
+      "quote": "拟办意见：建议请区三防办（区应急局）黄思睿同志牵头，会同区三防指挥部各成员单位、各街道办，严格落实《通知》要求，认真开展防风防汛风险隐患排查和闭环整治，健全完善三防工作机制，细化落实临灾预警“叫应”和人员转移措施，强化值班值守及应急物资预置，确保后汛期安全形势平稳",
+      "locator": "chars:346-478",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9d67071bcbc82218e0be",
+      "case_id": "a88a5f52f-6977-4b1b-b2aa-4bb1c22acc4aa",
+      "role": "co",
+      "unit": "区三防指挥部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7e011b86d61f7e9d6d1590cafd3ad5b36e869707c9263d0d1e0b132232096613",
+      "quote": "拟办意见：建议请区三防办（区应急局）黄思睿同志牵头，会同区三防指挥部各成员单位、各街道办，严格落实《通知》要求，认真开展防风防汛风险隐患排查和闭环整治，健全完善三防工作机制，细化落实临灾预警“叫应”和人员转移措施，强化值班值守及应急物资预置，确保后汛期安全形势平稳",
+      "locator": "chars:346-478",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

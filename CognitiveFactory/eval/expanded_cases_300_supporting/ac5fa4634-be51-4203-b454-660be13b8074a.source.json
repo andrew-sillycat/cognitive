@@ -1,0 +1,149 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ac5fa4634-be51-4203-b454-660be13b8074a",
+  "source_fingerprint": "bc2b98f7089bee8168501e0d71f17c93421bf3f55c1663cc488f6e3223469501",
+  "package_fingerprint": "c64b3b8d305387e8835b1f89bcd57aa122cfd06cc6dbb99e8a664508df7a388d",
+  "document": {
+    "title": "市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函",
+    "sender": "市文化广电旅游体育局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "86b7812b49e15de9f5fd78ac4c70cb5ce1657bb4d89fd0579f4a3791954d16b1",
+      "path": "验证数据集-300-md/ac5fa4634-be51-4203-b454-660be13b8074a_市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函/市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.ofd.md",
+      "name": "市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3911,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "65c460d89e884b128a7535cab07ebc2ef1a036c582cfb34981af8369fdc7918a",
+      "path": "验证数据集-300-md/ac5fa4634-be51-4203-b454-660be13b8074a_市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函/附件2：深圳市深投控体育赛事发展有限公司关于启动2026深圳马拉松赛事筹备工作的请示.pdf.md",
+      "name": "附件2：深圳市深投控体育赛事发展有限公司关于启动2026深圳马拉松赛事筹备工作的请示.pdf.md",
+      "format": "pdf",
+      "size_bytes": 13100,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.ofd.md\n\n## 第 1 页\n\n市文化广电旅游体育局关于征求2026深圳\n马拉松有关事项意见的函\n各有关单位：\n2026深圳马拉松拟于12月6日举办，赛事仅设全程马拉松\n（42.195公里）。为更好地推进2026深圳马拉松赛事筹备工作,\n现就有关事项征求贵单位意见。\n一、基本情况\n赛事名称：2026深圳马拉松\n赛事时间：2026年12月6日\n赛事规模：30000人\n赛事主题：“新时代、新深马”\n二、赛事路线\n赛事路线的稳定性，有助于参赛选手提前规划训练、熟悉赛\n道节奏，提升参赛体验与竞技发挥。鉴于2025深圳马拉松赛道\n已经过充分论证与实践验证，且赛道设置符合国家体育总局、中\n国田径协会关于马拉松赛事最新要求，同时考虑到今年赛事仍计\n划维持3万人参赛规模，深圳湾公园路段通行空间较窄，不利于\n大规模选手集中通过，且存在较高医疗救援风险，因此2026深\n圳马拉松拟延续2025深圳马拉松赛道（详见附件1），保留“城\n-1-\n\n## 第 2 页\n\n市核心地标+滨海风光”的路线特色，具体路线为从市民中心出\n发，沿深南大道前行，经沙河西路折返后再进入前海，最终跑向\n宝安。\n三、赛事时间\n（一）关于开赛日期。根据市政府有关工作要求，深圳马拉\n松拟于2026年12月第1周周日，即12月6日开赛。该开赛时\n间较广州马拉松提前两周，既有利于吸引高水平选手,尤其是珠\n三角区域的马拉松爱好者参赛；同时又与上海马拉松同日举办，\n形成赛事之间的良性对标。\n（二）关于发令时间。近两年，为应对高温天气、降低对市\n民生活的干扰，将赛事发令时间提前已成为越来越多马拉松赛事\n的通行做法。比如香港马拉松多届均为5：30发令，上海马拉松\n近两年全程马拉松均为7：00发令；长沙马拉松、杭州马拉松、\n广州马拉松也均为7：00发令。2026柳州马拉松为应对高温天\n气，更是将发令时间从原计划7：00提前至6：15。参考往年情\n况，2026深圳马拉松举办的时间段气温相对偏高（近10年平均\n最低气温15.7摄氏度、最高21.9摄氏度）。结合气候特点，为\n进一步提升参赛体验感，同时降低赛事对赛道周边居民日常出行\n的干扰，拟将2026深圳马拉松发令时间由往年的7：30调整至\n7：00。\n根据世界田联的赛历安排，目前国内各大赛事的办赛时间已\n确认，需明确相关事项并尽快报请市政府审定，以便预留充足时\n-2-\n\n## 第 3 页\n\n间启动赛事认证，开展报名招募、供应商对接、赛事招商及宣传\n预热等相关工作。现商请各相关单位就2026深圳马拉松有关事\n项研提宝贵意见建议，并于5月11日前书面反馈我局。\n此函，请予大力支持为盼！\n附件：1.2026深圳马拉松路线图\n2.深圳市深投控体育赛事发展有限公司关于启动\n2026深圳马拉松赛事筹备工作的请示\n市文化广电旅游体育局\n2026年5月7日\n（联系人：文熙，联系电话：88101605、18566298577）\n-3-\n\n## 第 4 页\n\n附件1\n2026深圳马拉松路线图\n（同2025深马路线）\n比赛路线：深圳市民中心(起点)-深南大道(北侧西行)-沙河\n西路(西侧南行)-望海路(西侧南行)-望海路(深圳湾运动公园，\n折返)-望海路(东侧北行)-沙河西路(东侧北行)-沙河西路(金铜\n沙河西立交附近，折返)-沙河西路(西侧南行)-深南大道(北侧西\n行)-宝安大道(北侧西行)-湖滨西路(南侧西行，逆行)－梦海大\n道（东侧南行，逆行）－前海大道（南侧西行，前海石公园折返，\n逆行）－前海大道（北侧东行，逆行）－梦海大道（西侧北行，\n逆行）-湖滨西路（北侧西行）-海秀路（东侧北行）－海滨广场\n（终点）\n-4-",
+    "primary_text_sha256": "42b7497e8944448f68580f18b0394678e62bbdfcb7e3704aaed4ea27fdcfc1e0",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "65c460d89e884b128a7535cab07ebc2ef1a036c582cfb34981af8369fdc7918a",
+        "path": "验证数据集-300-md/ac5fa4634-be51-4203-b454-660be13b8074a_市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函/附件2：深圳市深投控体育赛事发展有限公司关于启动2026深圳马拉松赛事筹备工作的请示.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:152-180",
+            "source_quote": "职能部门协同配合，提前启动赛事筹备工作，共同保障赛事顺",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2173-2200",
+            "source_quote": "按照“统一指挥、分级负责、扁平高效、快速响应”原则",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2572-2600",
+            "source_quote": "报送与应急联动机制，确保赛事指挥顺畅、处置高效、安全有",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3502-3530",
+            "source_quote": "设“深圳领航员”岗位，负责在博览会及起终点区域提供赛道",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 4,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "65c460d89e884b128a7535cab07ebc2ef1a036c582cfb34981af8369fdc7918a",
+        "path": "验证数据集-300-md/ac5fa4634-be51-4203-b454-660be13b8074a_市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函/附件2：深圳市深投控体育赛事发展有限公司关于启动2026深圳马拉松赛事筹备工作的请示.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:152-180",
+            "source_quote": "职能部门协同配合，提前启动赛事筹备工作，共同保障赛事顺",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2173-2200",
+            "source_quote": "按照“统一指挥、分级负责、扁平高效、快速响应”原则",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2572-2600",
+            "source_quote": "报送与应急联动机制，确保赛事指挥顺畅、处置高效、安全有",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3502-3530",
+            "source_quote": "设“深圳领航员”岗位，负责在博览会及起终点区域提供赛道",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.doc.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

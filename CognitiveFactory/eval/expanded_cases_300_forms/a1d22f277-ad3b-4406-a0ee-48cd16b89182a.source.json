@@ -1,0 +1,117 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1d22f277-ad3b-4406-a0ee-48cd16b89182a",
+  "source_fingerprint": "4f7b023ff1d5451f7bc838f5be255bf083deea48473528f906442add268523eb",
+  "package_fingerprint": "cfa021925ce44a41cbcadd3986b3cdea4b5ef7e8252762047f3905b4443a3a9f",
+  "document": {
+    "title": "广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发关于加强2026年汛期地质灾害防范应对工作的通知",
+    "sender": "广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "103e002326e4c8013e752afd909b0ebd4c847d13dc6f8c13c2d014961e1b73ba",
+      "path": "验证数据集-300-md/a1d22f277-ad3b-4406-a0ee-48cd16b89182a_广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发关于加强2026年汛期/粤减灾办〔2026〕7号广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发关于加强2026年汛期地质灾害防范应对工作的通知.pdf.md",
+      "name": "粤减灾办〔2026〕7号广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发关于加强2026年汛期地质灾害防范应对工作的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 5027,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4e6955a4a506d85f4e275d977d4e43537d5bd7ffe9fc7d870ef080201abe6852",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2091,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：粤减灾办〔2026〕7号广东省减灾委员会办公室广东省自然资源厅广东省应急管理厅转发关于加强2026年汛期地质灾害防范应对工作的通知.pdf.md\n\n## 第 1 页\n\n广东省减灾委员会办公室\n广 东 省 自 然 资 源 厅 文件\n广 东 省 应 急 管 理 厅\n 粤减灾办〔2026〕7 号\n\n\n\n\n广东省减灾委员会办公室 广东省自然资源厅\n 广东省应急管理厅转发关于加强 2026 年\n 汛期地质灾害防范应对工作的通知\n\n各地级以上市减灾委员会，省减灾委员会有关成员单位，各地级\n以上市自然资源、应急管理主管部门：\n 近期，我省部分地区遭遇强降雨，落区与前期降雨集中区域\n高度重叠，同时“龙舟水”即将到来，地质灾害风险持续攀升。\n为深入贯彻习近平总书记关于防灾减灾救灾的重要指示批示精\n神，认真落实党中央、国务院和省委、省政府有关工作部署，全\n力做好 2026 年汛期地质灾害防范应对工作，切实保障人民群众\n生命财产安全，现将《国家防灾减灾救灾委员会办公室 自然资\n — 1 —\n\n## 第 2 页\n\n源部 应急管理部关于加强 2026 年汛期地质灾害防范应对工作的\n （国防减救办发〔2026〕4 号）转发给你们，并提出以下工\n通知》\n作要求，请一并抓好落实。\n 一、压紧压实地质灾害防范责任。近年来，各地极端天气多\n发频发，强降雨引发的崩塌、滑坡、泥石流等地质灾害风险显著\n升高。我省 2019 年发生河源“6·10”“6·12”、2024 年发生韶\n关“4·20”和梅州“6·16”等严重自然灾害事件，造成重大人\n员伤亡和经济损失。各地各部门必须警醒起来，坚持人民至上、\n生命至上，深刻汲取灾害教训，举一反三，牢固树立底线思维和\n风险意识，把保护人民群众生命财产安全作为最根本的政绩，督\n促指导地方各级政府落实地质灾害防范应对主体责任。要强化各\n级自然资源主管部门组织协调指导监督职责，落实矿山、交通运\n输、水利水电、住房城乡建设、文化旅游、教育、民政等行业主\n管部门的监管责任，压实工程建设单位和矿业权人等生产经营主\n体防灾责任，把各项地质灾害防范应对工作抓紧抓细抓实抓好。\n 二、强化行业领域地质灾害风险隐患排查整治。教育、民政、\n人社、住建、交通、水利、文旅、卫健、铁路、能源电力、林业\n等行业管理部门要加强大中小学、职业学校、削坡建房、交通沿\n线、水利设施周边、旅游景区、养老机构、医院、铁路沿线、能\n源电力设施沿线、自然保护地等行业地质灾害风险点巡查排查，\n对排查出的隐患要第一时间采取有效防范措施，果断处置、立行\n立改、尽早消除。\n 三、加强叫应联动与监测预警。各地各有关部门要建立协调\n\n— 2 —\n\n## 第 3 页\n\n联动工作机制和信息实时共享机制，健全地质灾害气象风险预\n警、专业监测预警和基层群测群防结合的“人防+技防”工作体\n系，24 小时紧盯雨情、水情和地质灾害风险变化，加强联合会商\n研判，及时发布地质灾害预警信息，严格落实直达基层责任人预\n警“叫应”机制，形成有预警、有叫应、有行动、有检查、有反\n馈的工作闭环。地质灾害重点防御区接到预警信息和提醒短信\n后，要因地制宜利用广播喇叭、鸣锣吹哨、逐户通知等方式，将\n预警信息及时传递给受地质灾害威胁群众，确保预警信息不漏一\n户、不落一人。各级自然资源主管部门要在新增重大地质灾害点\n和高风险区及时新建监测设施，对现有专业监测站点持续维护，\n对功能薄弱站点实施升级改造。\n 四、强化临灾转移避险和应急处置。各地各有关部门要按照\n“三避让”“三个紧急撤离”的要求，及时组织转移预警区域范\n围内地质灾害重点防御区受威胁群众，做到应转尽转、应转早转、\n应转快转。要时刻保持应急状态，加强 24 小时应急值守，及时\n上报灾情信息。要充分发挥地质工程师“驻镇包村”等工作机制\n作用，提前在重点时段、重点区域预置技术力量和救援物资，确\n保一旦发生灾情险情或发现灾害前兆，专家队伍能够立即赶赴现\n场，全力支撑做好抢险救援和应急调查处置等工作。同时，要做\n好避险避灾典型案例的收集、报送和宣传工作，及时总结推广基\n层有效做法，加强正面宣传引导，提升群众主动避险意识和自救\n互救能力。\n\n\n\n — 3 —\n\n## 第 4 页\n\n附件：国家防灾减灾救灾委员会办公室 自然资源部 应急管\n 理部关于加强 2026 年汛期地质灾害防范应对工作的\n 通知\n\n\n\n\n公开方式：依申请公开\n\n\n广东省减灾委员会办公室 2026 年 5 月 19 日印发\n\n\n— 4 —\n\n## 第 5 页\n\n附件\n\n\n\n\n — 5 —\n\n## 第 6 页\n\n— 6 —\n\n## 第 7 页\n\n— 7 —\n\n## 第 8 页\n\n— 8 —\n\n## 第 9 页\n\n— 9 —\n\n## 第 10 页\n\n— 10 —",
+    "primary_text_sha256": "72947bd331ecd64d43a185815cbe86e912a0476260c02203f03042d38aa3aa39",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:4e6955a4a506d85f4e275d977d4e43537d5bd7ffe9fc7d870ef080201abe6852",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-0ee587a0b1ab28341644",
+      "case_id": "a1d22f277-ad3b-4406-a0ee-48cd16b89182a",
+      "role": "lead",
+      "unit": "区减灾办（区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4e6955a4a506d85f4e275d977d4e43537d5bd7ffe9fc7d870ef080201abe6852",
+      "quote": "拟办意见：建议请区减灾办（区应急局）罗修杰同志牵头，会同市规自局福田局、区水务局等减灾委成员单位及各街道办，按照国家和省、市要求，结合我区实际认真贯彻落实，持续提升防范应对汛期地质灾害能力，切实维护人民群众生命财产安全",
+      "locator": "chars:484-593",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-d354b88ccbdd18c07f8b",
+      "case_id": "a1d22f277-ad3b-4406-a0ee-48cd16b89182a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4e6955a4a506d85f4e275d977d4e43537d5bd7ffe9fc7d870ef080201abe6852",
+      "quote": "拟办意见：建议请区减灾办（区应急局）罗修杰同志牵头，会同市规自局福田局、区水务局等减灾委成员单位及各街道办，按照国家和省、市要求，结合我区实际认真贯彻落实，持续提升防范应对汛期地质灾害能力，切实维护人民群众生命财产安全",
+      "locator": "chars:484-593",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e37e5c5050b2ada45904",
+      "case_id": "a1d22f277-ad3b-4406-a0ee-48cd16b89182a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4e6955a4a506d85f4e275d977d4e43537d5bd7ffe9fc7d870ef080201abe6852",
+      "quote": "拟办意见：建议请区减灾办（区应急局）罗修杰同志牵头，会同市规自局福田局、区水务局等减灾委成员单位及各街道办，按照国家和省、市要求，结合我区实际认真贯彻落实，持续提升防范应对汛期地质灾害能力，切实维护人民群众生命财产安全",
+      "locator": "chars:484-593",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

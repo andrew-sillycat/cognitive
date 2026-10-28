@@ -1,0 +1,477 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+  "source_fingerprint": "fc21e57922ba2ef6c13ad1ca5d653713b98819d70501b5edd4bc041ea9c24ec7",
+  "package_fingerprint": "2a0f4920bba31e6c819d5f001fc1ccbbd688f6341039af158cdc995ffb3c71bb",
+  "document": {
+    "title": "广东省防汛防旱防风总指挥部办公室关于做好台风“巴威”防御工作的通知",
+    "sender": "市府办",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "d49e89493ea6acddcf575c799f3b4d5cbe100b1389327e23d5893b5c7388059f",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 162663,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "63416f8837ff258f4875d32e0923fdab0fc736b000886dcc915292a790d11f3f",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/广东省防汛防旱防风总指挥部办公室关于做好台风“巴威”防御工作的通知.pdf",
+      "name": "广东省防汛防旱防风总指挥部办公室关于做好台风“巴威”防御工作的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 685786,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "0ce4da3cc64b1de5b179eab8e987a38ae2fb36c346613468b48fe1b9d7c8c0ff",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 54491,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "bcfa62c9ae339f28db74577fd39e6cc844d78d81dce54215c02558dc414171ad",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/版式文件.pdf",
+      "name": "版式文件.pdf",
+      "format": "pdf",
+      "size_bytes": 109424,
+      "source_role": "supporting_layout",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "bd0e79195b172c39d34b9f59402bd77d897793adfa67f840851a0e90b19a1e9d",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 64432,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "bcfa62c9ae339f28db74577fd39e6cc844d78d81dce54215c02558dc414171ad",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/拟文/转办处理表.pdf",
+      "name": "转办处理表.pdf",
+      "format": "pdf",
+      "size_bytes": 109424,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": true,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "57f06e3f9c99c1cd08cefe05291c2f4a88c84118baf4c673941d339587fe0e51",
+      "path": "abfb2b884-a33d-4040-b185-59b114112450a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6128,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n广东省防汛防旱防风总指挥部办公室文件\n粵防办〔2026〕24号\n广东省防汛防早防风总指挥部办公室关于\n做好台风“巴威”防御工作的通知\n各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防\n旱防风防冻联合指挥部，省防总各成员单位：\n据气象部门监测预报，今年第9号台风“巴威”正在逐渐趋\n向台湾岛东北部沿海。受其环流影响，7月10日至11日，我省\n粤东海面、南海东北部海面风力将逐渐增大至 7-9级阵风9一\n11级，11日梅州及粤东市县阵风6—9级，伴雷雨天气。为认真\n落实省委、省政府工作部署，全力确保人民群众生命财产安全，\n现就做好当前台风防御工作通知如下：\n一、高度重视当前台风防御工作。各地各部门要深入学习贯\n彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民\n一1—\n\n## 第 2 页\n\n至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹\n思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保”\n的三防责任，各司其职、各负其责，加强风险研判，针对性落实\n防风各项措施，全力保障人民群众生命财产安全。\n二、强化监测预报预警。气象、海洋等预测预报单位要跟踪\n台风最新动态，实时监测风情、雨情、潮情变化，加强滚动会商\n研判，及时发布预警信息。有关地区和部门要严格落实临灾预警\n“叫应”及跟踪反馈机制，督促基层及时落实防御措施，并广泛\n发布台风预警和防御提醒，引导群众主动防灾避险。各级防指要\n加强综合会商和检查调度，及时果断启动应急响应。\n三、有序组织海上防风避险。农业农村、海洋综合执法、海\n事等部门和各沿海地市要加强风险研判，实时掌握海上各类船只\n动态，提前组织渔船、商船及时避开可能受影响海域，强化无动\n力船舶、危化品船、挖沙船、运沙船、客滚船等重点船舶的安全\n管理。经综合会商决定，深圳（含）以东海域于7月9日18时\n前落实防台风“六个百分百”措施，所有海上作业渔船全部回港\n避风，所有渔排养殖和海洋牧场人员全部上岸避险，海上风电施\n工平台人员全部撤离，海钓船、潜水等休闲船艇和乡镇船艇等禁\n止出海；滨海景区、跨海航线根据情况适时关停。深圳以西海城\n密切关注台风路径变化和台风外围风力影响，严格落实海上安全\n生产各项措施，无法确保安全的坚決提前撤离。在浙江、福建附\n近海域作业渔船就近进港避风，按照当地防风指令落实防风措\n施。\n-2-\n\n## 第 3 页\n\n四、做好陆上安全防范。各有关地区要强化以行业部门为主\n导的专业排查，紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、\n玻璃幕墙等防风隐患，以及中小河流洪水、山洪、地质灾害、城\n乡肉涝、雷暴大风等安全风险，严格落实各项防御措施，坚决、\n提前、果断、彻底转移危险区域人员。特别要紧盯假期旅游风险\n和人员密集场所安全风险，加强滨海旅游景区、山区旅游景区、\n漂流娱乐设施、非开放的自然保护区、林场、网红打卡点和工地、\n养老院、福利院、医院及医养结合机构等重点区域安全管控，针\n对孤寡老人、留守儿童、残疾人等特殊群体要落实“一对一”转\n移避险措施。\n五、强化值班值守和应急处置。各地各部门要严格落实24\n小时值班和领导带班制度，按照有关规定及时掌握和报告灾情、\n险情信息，严禁迟报、瞒报、谎报、漏报。要提前向重点区域预\n置应急力量和装备，提前检查手摇报警器、乡村大喇叭、卫星电\n话、对讲机等设备，确保正常使用，充分做好应对突发事件的准\n备。要密切关注网络舆情，及时回应社会关切，强化防灾避险宣\n传和案例警示，营造全民防灾抗灾良好氛围。重要险情灾情要第\n一时间报告省三防办、省应急管理厅（省应急管理厅值班电话：\n020-83137111，传真：020-83137222）。\n广东省防池衍旱\n风\n浑部办公室\n嚇每室8日\n\n## 第 4 页\n\n公开方式：依申请公开\n广东省防汛防旱防风总指挥部办公室\n2026年7月8日印发",
+    "primary_text_sha256": "f879f170546c080e47d110cd6a17f6859979ad7ce335fa89c48e3f64f930a8fd",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/广东省防汛防旱防风总指挥部办公室关于做好台风“巴威”防御工作的通知.pdf",
+      "text_source_path": "abfb2b884-a33d-4040-b185-59b114112450a/原文/广东省防汛防旱防风总指挥部办公室关于做好台风“巴威”防御工作的通知.pdf",
+      "text_source_sha256": "63416f8837ff258f4875d32e0923fdab0fc736b000886dcc915292a790d11f3f",
+      "primary_text_chars": 1604,
+      "selected_text_chars": 1604
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:bd0e79195b172c39d34b9f59402bd77d897793adfa67f840851a0e90b19a1e9d",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各地各部门要深入学习贯\n彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民\n一1—\n\n## 第 2 页\n\n至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹\n思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保”\n的三防责任，各司其职、各负其责，加强风险研判，针对性落实\n防风各项措施，全力保障人民群众生命财产安全。",
+        "start": 307,
+        "end": 472,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各有关地区要强化以行业部门为主\n导的专业排查，紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、\n玻璃幕墙等防风隐患，以及中小河流洪水、山洪、地质灾害、城\n乡肉涝、雷暴大风等安全风险，严格落实各项防御措施，坚决、\n提前、果断、彻底转移危险区域人员。",
+        "start": 1014,
+        "end": 1134,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各地各部门要严格落实24\n小时值班和领导带班制度，按照有关规定及时掌握和报告灾情、\n险情信息，严禁迟报、瞒报、谎报、漏报。",
+        "start": 1284,
+        "end": 1345,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:307-472",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "各地各部门要深入学习贯 彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民 一1— ## 第 2 页 至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹 思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保” 的三防责任，各司其职、各负其责，加强风险研判，针对性落实 防风各项措施，全力保障人民群众生命财产安全。",
+          "actions": [
+            "落实",
+            "保障"
+          ],
+          "object": "“党政共管、逐级包保”",
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1014-1134",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各有关地区要强化以行业部门为主 导的专业排查，紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、 玻璃幕墙等防风隐患，以及中小河流洪水、山洪、地质灾害、城 乡肉涝、雷暴大风等安全风险，严格落实各项防御措施，坚决、 提前、果断、彻底转移危险区域人员。",
+          "actions": [
+            "排查",
+            "落实"
+          ],
+          "object": "紧盯工棚、铁皮屋、在建工地、塔吊、广告牌、",
+          "applicability_status": "source_level_plan_requires_delegation_evidence",
+          "applicability_reason": "future plan has no visible delegation or current-office actor",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "各成员单位",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "governed_collective_mechanism"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "collective_mechanism_executor"
+          ],
+          "contribution_types": [
+            "current_mechanism_execution"
+          ],
+          "contribution_reason_codes": [
+            "MECHANISM-CURRENT-EVENT",
+            "MECHANISM-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按区级三防机制职责落实防汛防风、排查整改、值守和信息报送任务"
+          ],
+          "applicability_overrides": [
+            "governed_mechanism_current_execution"
+          ],
+          "mechanism_ids": [
+            "futian-three-defense-command"
+          ],
+          "mechanism_versions": [
+            "current-governed-collective-v1"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各地各部门要深入学习贯 彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民 一1— ## 第 2 页 至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹 思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保” 的三防责任，各司其职、各负其责，加强风险研判，针对性落实 防风各项措施，全力保障人民群众生命财产安全。"
+          ],
+          "include_rules": [
+            "CM-01"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:307-472",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "各街道办",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "governed_collective_mechanism"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "collective_mechanism_executor"
+          ],
+          "contribution_types": [
+            "current_mechanism_execution"
+          ],
+          "contribution_reason_codes": [
+            "MECHANISM-CURRENT-EVENT",
+            "MECHANISM-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "按区级三防机制职责落实防汛防风、排查整改、值守和信息报送任务"
+          ],
+          "applicability_overrides": [
+            "governed_mechanism_current_execution"
+          ],
+          "mechanism_ids": [
+            "futian-three-defense-command"
+          ],
+          "mechanism_versions": [
+            "current-governed-collective-v1"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#三防类文件"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "各地各部门要深入学习贯 彻习近平总书记关于防汛救灾工作重要指示精神，始终坚持人民 一1— ## 第 2 页 至上、生命至上，牢固树立底线思维、极限思维，坚决克服麻痹 思想、侥幸心理和厌战情绪，严格落实“党政共管、逐级包保” 的三防责任，各司其职、各负其责，加强风险研判，针对性落实 防风各项措施，全力保障人民群众生命财产安全。"
+          ],
+          "include_rules": [
+            "CM-01"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:307-472",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 3,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-5ee586a8d45873a2a545",
+      "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+      "role": "lead",
+      "unit": "区三防办（区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd0e79195b172c39d34b9f59402bd77d897793adfa67f840851a0e90b19a1e9d",
+      "quote": "拟办意见：建议请区三防办（区应急局）黄思睿同志牵头，会同区三防指挥部各成员单位及各街道办，严格落实台风“巴威”防御工作，加强台风路径动态监测预警，加强重点部位防风防汛隐患排查，强化抢险救援准备，严格落实值班值守制度，重要情况及时报告",
+      "locator": "chars:306-422",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-92bd360412cfd997f4d4",
+      "case_id": "abfb2b884-a33d-4040-b185-59b114112450a",
+      "role": "co",
+      "unit": "区三防指挥部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:bd0e79195b172c39d34b9f59402bd77d897793adfa67f840851a0e90b19a1e9d",
+      "quote": "拟办意见：建议请区三防办（区应急局）黄思睿同志牵头，会同区三防指挥部各成员单位及各街道办，严格落实台风“巴威”防御工作，加强台风路径动态监测预警，加强重点部位防风防汛隐患排查，强化抢险救援准备，严格落实值班值守制度，重要情况及时报告",
+      "locator": "chars:306-422",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

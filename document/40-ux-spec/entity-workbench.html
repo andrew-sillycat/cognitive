@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>对象定义 · Task — Cognitive</title>
+<title>Object Type · Task — Cognitive</title>
 <style>
 :root{
-  --canvas:#F3F6F5;
+  --canvas:#F5F7FA;
   --surface:#FFFFFF;
   --surface-soft:#F7F9F8;
   --ink:#17211F;
@@ -14,8 +14,8 @@
   --faint:#82908C;
   --line:#DCE4E1;
   --line-strong:#C9D5D1;
-  --primary:#116A61;
-  --primary-soft:#E8F3F1;
+  --primary:#2563EB;
+  --primary-soft:#EFF5FF;
   --blue:#245EA8;
   --blue-soft:#EAF1FA;
   --amber:#A15C07;
@@ -94,12 +94,12 @@ a{color:inherit}
 .status-live{color:var(--primary)!important}
 
 .definition-shell{display:grid;grid-template-columns:188px minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}
-.section-rail{position:sticky;top:14px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#EAF0EE}
+.section-rail{position:sticky;top:14px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#F8FAFC}
 .rail-label{padding:3px 8px 9px;color:var(--faint);font-size:9px;font-weight:900;letter-spacing:.08em}
 .section-link{width:100%;min-height:42px;display:grid;grid-template-columns:22px minmax(0,1fr) 12px;align-items:center;gap:7px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:11px;font-weight:750;text-align:left;cursor:pointer}
 .section-link:hover{background:rgba(255,255,255,.66);color:var(--ink)}
 .section-link.active{border-color:#C3D5D1;background:#FFF;color:var(--primary);box-shadow:0 4px 12px rgba(34,70,62,.06)}
-.section-index{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#D8E2DF;color:#536762;font-size:9px;font-weight:850}
+.section-index{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#E8EDF4;color:#536762;font-size:9px;font-weight:850}
 .section-link.active .section-index{background:var(--primary);color:#FFF}
 .section-state{width:7px;height:7px;border-radius:50%;background:#6BA99F}
 .section-state.warn{background:#D58A27}
@@ -338,7 +338,9 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
 }
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
-<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="object-capabilities.css?rev=20261020-consistency">
+<script src="object-capabilities.js?rev=20261020-consistency" defer></script>
+<script src="cognitive-nav.js?rev=20261020-consistency" defer></script>
 </head>
 <body class="entity-context-pending">
 
@@ -351,7 +353,7 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
       <span>对象类型引用</span><code id="entityTypeRefValue">entity_type_ref 未提供</code>
       <span>Schema 修订</span><code id="entitySchemaRevisionValue">schema_revision 未提供</code>
     </div>
-    <div class="entity-context-actions"><a class="btn" href="business-map-entity.html">返回对象定义</a></div>
+    <div class="entity-context-actions"><a class="btn" href="business-map-entity.html">返回 Object Types</a></div>
   </div>
 </section>
 
@@ -359,12 +361,12 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
   <div class="brand"><span class="brand-mark">C</span><span>Cognitive<small>知识工作台</small></span></div>
   <nav>
     <div class="g-label">企业本体</div>
-    <a class="g-item" href="glossary.html">术语管理</a>
-    <a class="g-item" href="business-map-data-standard.html">数据标准</a>
-    <a class="g-item active" href="business-map-entity.html">对象定义</a>
-    <a class="g-item" href="business-map-relation.html">关系定义</a>
-    <a class="g-item" href="business-map-logic.html">逻辑定义</a>
-    <a class="g-item" href="business-map-action.html">行动定义</a>
+    <a class="g-item" href="glossary.html">Terminology</a>
+    <a class="g-item" href="business-map-data-standard.html">Value Types</a>
+    <a class="g-item active" href="business-map-entity.html">Object Types</a>
+    <a class="g-item" href="business-map-relation.html">Link Types</a>
+    <a class="g-item" href="business-map-logic.html">Logic</a>
+    <a class="g-item" href="business-map-action.html">Action Types</a>
     <a class="g-item" href="object-view.html">对象浏览</a>
     <a class="g-item" href="instance-graph.html">事实图谱</a>
     <a class="g-item" href="permission-governance.html">权限治理</a>
@@ -372,10 +374,10 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
 </aside>
 
 <main class="main">
-  <div class="fixture-banner" id="entityFixtureBanner" hidden><b>UX FIXTURE</b><span>Task 对象契约、属性、绑定、视图和投影均为可编辑样例；保存只修改当前页面内存。</span><code>fixture://task-entity-workbench</code></div>
+  <div class="fixture-banner" id="entityFixtureBanner" hidden><b>UX FIXTURE</b><span>Task 对象契约、属性、绑定、视图和投影均为可编辑样例；保存写入浏览器内按范围隔离的草稿，不修改共享批准版本。</span><code>fixture://task-entity-workbench</code></div>
 
   <div class="topline">
-    <a class="back-link" href="business-map-entity.html">← 返回对象定义目录</a>
+    <a class="back-link" href="business-map-entity.html">← 返回 Object Types</a>
     <div class="top-actions">
       <button class="btn" type="button" onclick="saveDraft()">保存草稿</button>
       <a class="btn" id="browseEntityInstances" href="object-view.html?type=Task">浏览对象实例 ↗</a>
@@ -404,10 +406,13 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
     <div class="meta-item"><span>线上修订</span><code>task@7</code></div>
   </div>
 
+  <div id="objectCapabilities"></div>
+  <div id="objectSchemaPanel" role="tabpanel" aria-labelledby="oc-tab-schema">
   <select class="mobile-stage" id="mobileStage" aria-label="对象定义工作区" onchange="switchSection(this.value)">
     <option value="boundary">01 对象边界</option>
     <option value="identity">02 身份契约</option>
-    <option value="features">03 属性定义</option>
+    <option value="features">03 Properties</option>
+    <option value="relations">Link Types</option>
     <option value="bindings">04 联邦绑定</option>
     <option value="views">05 对象视图</option>
     <option value="projections">06 消费投影</option>
@@ -419,7 +424,8 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
       <div class="rail-label">定义顺序</div>
       <button class="section-link active" type="button" data-section="boundary" onclick="switchSection('boundary',this)"><span class="section-index">01</span><span>对象边界</span><i class="section-state"></i></button>
       <button class="section-link" type="button" data-section="identity" onclick="switchSection('identity',this)"><span class="section-index">02</span><span>身份契约</span><i class="section-state"></i></button>
-      <button class="section-link" type="button" data-section="features" onclick="switchSection('features',this)"><span class="section-index">03</span><span>属性定义</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="features" onclick="switchSection('features',this)"><span class="section-index">03</span><span>Properties</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="relations" onclick="switchSection('relations')"><span>↗</span><span>Link Types</span></button>
       <button class="section-link" type="button" data-section="bindings" onclick="switchSection('bindings',this)"><span class="section-index">04</span><span>联邦绑定</span><i class="section-state"></i></button>
       <button class="section-link" type="button" data-section="views" onclick="switchSection('views',this)"><span class="section-index">05</span><span>对象视图</span><i class="section-state warn"></i></button>
       <button class="section-link" type="button" data-section="projections" onclick="switchSection('projections',this)"><span class="section-index">06</span><span>消费投影</span><i class="section-state"></i></button>
@@ -427,6 +433,7 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
     </nav>
 
     <section class="workbench">
+      <div class="pane" id="pane-relations"><header class="stage-head"><div><div class="stage-kicker">SCHEMA / LINKS</div><h2>Link Types</h2></div><a class="btn" href="business-map-relation.html">打开关系列表 ↗</a></header><div id="objectRelations"></div></div>
       <div class="pane active" id="pane-boundary">
         <header class="stage-head">
           <div><div class="stage-kicker">01 · BUSINESS BOUNDARY</div><h2>对象边界</h2><p>先确认 Task 是一个需要独立治理的业务对象，再决定哪些内容属于它的属性，哪些内容应成为独立对象。</p></div>
@@ -490,7 +497,7 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
 
       <div class="pane" id="pane-features">
         <header class="stage-head">
-          <div><div class="stage-kicker">03 · FEATURE DEFINITIONS</div><h2>属性定义</h2><p>界面沿用“属性”称呼；发布契约按 FeatureDef 表达类型与模态、基数、时态、承载、供给和消费用途。</p></div>
+          <div><div class="stage-kicker">03 · FEATURE DEFINITIONS</div><h2>Properties</h2><p>界面沿用“属性”称呼；发布契约按 FeatureDef 表达类型与模态、基数、时态、承载、供给和消费用途。</p></div>
           <div class="stage-actions"><button class="btn primary" type="button" onclick="openFeatureDrawer()">＋ 新增属性</button></div>
         </header>
         <div class="toolbar">
@@ -647,21 +654,22 @@ code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
         <div class="section-block">
           <div class="section-title"><div><h3>外部定义引用</h3><p>对象工作台不重复编辑这些资产，发布检查只锁定其不可变引用。</p></div></div>
           <div class="dependency-links">
-            <a class="dependency-link" href="business-map-relation.html">关系定义 · 5 个引用 ↗</a>
-            <a class="dependency-link" href="business-map-logic.html">逻辑定义 · 3 个引用 ↗</a>
-            <a class="dependency-link" href="business-map-action.html">行动定义 · 2 个引用 ↗</a>
+            <a class="dependency-link" href="business-map-relation.html">Link Types · 5 个引用 ↗</a>
+            <a class="dependency-link" href="business-map-logic.html">Logic · 3 个引用 ↗</a>
+            <a class="dependency-link" href="business-map-action.html">Action Types · 2 个引用 ↗</a>
             <a class="dependency-link" href="permission-governance.html">权限治理 · 1 项待办 ↗</a>
           </div>
         </div>
       </div>
     </section>
   </div>
+  </div>
 </main>
 
 <div class="drawer-mask" id="featureDrawer" role="dialog" aria-modal="true" aria-labelledby="featureDrawerTitle" onclick="if(event.target===this)closeFeatureDrawer()">
   <form class="drawer" onsubmit="saveFeature(event)">
     <header class="drawer-head">
-      <div><small>FEATURE DEFINITION</small><h2 id="featureDrawerTitle">新增属性</h2><p>业务界面称“属性”，保存时形成 FeatureDef 草稿。</p></div>
+      <div><small>FEATURE DEFINITION</small><h2 id="featureDrawerTitle">新增 Property</h2><p>业务界面称“属性”，保存时形成 FeatureDef 草稿。</p></div>
       <button class="icon-btn" type="button" title="关闭" aria-label="关闭" onclick="closeFeatureDrawer()">×</button>
     </header>
     <div class="drawer-body">
@@ -732,7 +740,7 @@ document.getElementById('entitySchemaRevisionValue').textContent=entitySchemaRev
 if(entityFixture==='task-entity-workbench'){
   document.body.classList.remove('entity-context-pending');
   document.getElementById('entityFixtureBanner').hidden=false;
-  document.title='[UX 样例] Task 对象定义 — Cognitive';
+  document.title='[UX 样例] Task · Object Type — Cognitive';
 }else if(entityFixture){
   document.getElementById('entityContextTitle').textContent='无法识别对象工作台样例';
   document.getElementById('entityContextMessage').textContent=`fixture=${entityFixture} 未注册。页面不会回退到 Task 样例。`;
@@ -744,8 +752,10 @@ if(entityFixture==='task-entity-workbench'){
   document.getElementById('entityContextMessage').textContent='必须同时提供 entity_type_ref 与 schema_revision，避免把不同修订的属性、绑定、视图和投影混在一起。';
 }
 
-const allowedSections=['boundary','identity','features','bindings','views','projections','release'];
+const allowedSections=['boundary','identity','features','relations','bindings','views','projections','release'];
 function switchSection(id){
+  document.getElementById('objectSchemaPanel').hidden=false;
+  document.querySelector('[data-oc-tab="schema"]')?.click();
   if(!allowedSections.includes(id))id='boundary';
   document.querySelectorAll('.pane').forEach(pane=>pane.classList.toggle('active',pane.id===`pane-${id}`));
   document.querySelectorAll('.section-link').forEach(link=>link.classList.toggle('active',link.dataset.section===id));
@@ -760,12 +770,33 @@ function notice(message){
   const item=document.createElement('div');item.className='local-notice';item.textContent=message;region.append(item);
   setTimeout(()=>item.remove(),2600);
 }
-function saveSection(name){notice(`${name}已保存到 task@8-draft`)}
-function saveDraft(){
-  const saved={entity_type_ref:'object://Task',schema_revision:'task@8-draft',saved_at:new Date().toISOString()};
-  try{localStorage.setItem('cognitive-entity-workbench-draft-v1',JSON.stringify(saved))}catch(_){}
-  notice('对象定义草稿已保存');
+function entityDraftStorageKey(){return 'cognitive-original-entity-draft-v2:'+ (window.CognitiveWorkspace?.scope||'project')+':'+(entityContextQuery.get('draft_id')||'Task')}
+function entityFormFields(){return [...document.querySelectorAll('.pane input,.pane textarea,.pane select')]}
+function entityDefinition(){
+ const boundary=document.querySelector('#pane-boundary textarea'),owner=document.querySelector('#pane-boundary select');
+ return {entity_type_ref:entityTypeRef||'object://Task',business_definition:boundary?.value,owner:owner?.value,properties:[...document.querySelectorAll('#featureTable tbody tr')].map(row=>({key:row.querySelector('.feature-name code')?.textContent,name:row.querySelector('.feature-name b')?.textContent,type:row.cells[1]?.textContent,cardinality_temporality:row.cells[2]?.textContent,carrier:row.cells[3]?.textContent,purposes:row.cells[4]?.textContent}))};
 }
+let entityBaseline;
+function collectEntityDraft(){return {definition:entityDefinition(),fields:entityFormFields().map(el=>({value:el.value,checked:el.checked})),features:document.querySelector('#featureTable tbody').innerHTML,saved_at:new Date().toISOString()}}
+function saveSection(name){saveDraft(name)}
+function saveDraft(section='对象完整契约'){
+  const saved=collectEntityDraft();
+  if(window.CognitiveWorkspace&&!CognitiveWorkspace.recordDraft('object:'+saved.definition.entity_type_ref,section,'Object',saved.definition,entityBaseline))return;
+  try{localStorage.setItem(entityDraftStorageKey(),JSON.stringify(saved))}catch(_){notice('浏览器未能保存草稿');return}
+  notice('已保存到当前范围的本地草稿；共享批准版本保持固定');
+}
+function restoreEntityDraft(){
+  entityBaseline=entityDefinition();
+  if(window.CognitiveWorkspace?.readOnly){document.querySelector('.revision-pill').textContent='task@7 · 已发布';return}
+  let saved;try{saved=JSON.parse(localStorage.getItem(entityDraftStorageKey())||'null')}catch(_){}
+  if(!saved||window.CognitiveWorkspace?.readOnly)return;
+  const fields=entityFormFields();saved.fields?.forEach((value,index)=>{const el=fields[index];if(el){el.value=value.value;if(el.type==='checkbox'||el.type==='radio')el.checked=value.checked}});
+  if(saved.features)document.querySelector('#featureTable tbody').innerHTML=saved.features;
+  document.querySelectorAll('#featureTable tbody tr').forEach(row=>{const key=row.querySelector('.feature-name code')?.textContent;const button=row.querySelector('.row-action');if(button)button.onclick=event=>openFeatureDetail(event,key)});
+  filterFeatures();
+}
+document.addEventListener('DOMContentLoaded',restoreEntityDraft);
+
 function openIdentityDraft(){notice('来源身份草稿已创建，等待填写字段组合与作用域')}
 
 let activeFeatureFilter='all';
@@ -866,5 +897,32 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFeature
 const initialSection=entityContextQuery.get('section');
 if(allowedSections.includes(initialSection))switchSection(initialSection);
 </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search),scope=q.get('ux_scope')||'project',workspace=q.get('workspace_id')||'demo-supervision';
+ const schema=document.getElementById('objectSchemaPanel');
+ window.CognitiveObjectCapabilities.mount(document.getElementById('objectCapabilities'),{
+  objectType:entityTypeKey,ontologyVersion:entitySchemaRevision||'',demo:entityFixture==='task-entity-workbench',scope:{scope,...(scope==='enterprise'?{}:{workspace_id:workspace})},initialTab:q.get('tab')||'schema',
+  onTab(tab){schema.hidden=tab!=='schema'},
+  onTabChange(tab){const u=new URL(location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u)},
+  onData(data){
+   if(entityFixture==='task-entity-workbench'){document.getElementById('objectRelations').innerHTML=window.CognitiveObjectCapabilities.relations(data.relations);return}
+   const e=escapeHtml,info=data.schema;
+   document.body.classList.remove('entity-context-pending');document.title=entityTypeKey+' · Object Type';
+   document.querySelector('.object-title h1').textContent=entityTypeKey+' · '+(info.name||'');
+   document.querySelector('.revision-pill').textContent=data.ontology_version+' · 当前本体快照';
+   const desc=document.querySelector('.object-desc,.object-header .dn-help p');if(desc)desc.textContent=info.description||'';const help=document.querySelector('.object-header .dn-help summary');if(help)help.title=info.description||'';
+   document.querySelector('.readiness').hidden=true;
+   document.querySelector('.object-meta').innerHTML='<div class="meta-item"><span>对象引用</span><code>'+e(entityTypeKey)+'</code></div><div class="meta-item"><span>所属领域</span><b>'+e(info.domain||'未声明')+'</b></div><div class="meta-item"><span>主身份</span><code>'+e((info.identity_fields||[]).join(', ')||'未声明')+'</code></div>';
+   document.querySelectorAll('.top-actions button').forEach(b=>b.hidden=true);
+   schema.innerHTML='<div class="oc-panel"><header><div><small>SCHEMA / '+e(entityTypeKey)+'</small><h2>Properties</h2><p>当前本体快照的只读定义。</p></div></header><div class="oc-table-scroll"><table><thead><tr><th>Property</th><th>类型</th><th>业务定义</th></tr></thead><tbody>'+Object.entries(info.properties||{}).sort().map(([id,p])=>'<tr><td><code>'+e(id)+'</code></td><td>'+e(p.type)+'</td><td>'+e(p.description)+'</td></tr>').join('')+'</tbody></table></div></div><div class="oc-panel"><header><h2>Link Types</h2></header>'+window.CognitiveObjectCapabilities.relations(data.relations)+'</div>';
+  },
+  onNavigate(tab,item){const pages={actions:'business-map-action.html',queries:'functions.html',logics:'business-map-logic.html'},u=new URL(pages[tab],location.href);for(const key of ['ux_workbench','ux_scope','ux_mode','workspace_id','ux_demo'])if(q.has(key))u.searchParams.set(key,q.get(key));u.searchParams.set('object_type',entityTypeKey);if(tab==='actions'&&entityFixture)u.searchParams.set('fixture','government-kos-action-catalog');if(item&&tab==='queries'){u.searchParams.set('function_id',item.id);u.searchParams.set('version',item.version)}location.href=u.href}
+ });
+});
+</script>
+
 </body>
 </html>

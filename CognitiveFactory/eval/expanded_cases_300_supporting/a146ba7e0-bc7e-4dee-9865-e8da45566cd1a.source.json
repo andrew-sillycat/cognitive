@@ -1,0 +1,725 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a146ba7e0-bc7e-4dee-9865-e8da45566cd1a",
+  "source_fingerprint": "4deca0b2ff36ebe5c155011f5b687c8a5a8e1b45d2a09fc7b1241b9acbd312bf",
+  "package_fingerprint": "473c546363502a861c25ecbcff9475c96e1db570db970967722c9ae50f698da2",
+  "document": {
+    "title": "广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知",
+    "sender": "广东省人民政府办公厅",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 6,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知.pdf.md",
+      "name": "广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d11fc0a3b363335d0b78133fcd100327125ebc4b1ed69d986ade4a1af06ee28f",
+      "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.docx.md",
+      "name": "深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.docx.md",
+      "format": "docx",
+      "size_bytes": 10599,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "23978cefdb141c924e1b836074db6c3bcd43a5d77a83f7aa6f6028c08eb19df5",
+      "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.ofd.md",
+      "name": "深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 10910,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "69e1ae426f724e38801d389a8f8cdaa1cd789dc085e5ab0ff4fef521f1d63602",
+      "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3375,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知.pdf.md\n\n[PDF 没有可提取的文本层，可能是扫描件；需要 OCR 后再补录。]",
+    "primary_text_sha256": "6d44dc4b2ed61831fde8d74eb705d4dfa3501fbd2bbfb7a74ca308677b6726db",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d11fc0a3b363335d0b78133fcd100327125ebc4b1ed69d986ade4a1af06ee28f",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:0-20",
+            "source_quote": "深圳市消防救援局关于报送省挂牌重大火灾",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21-34",
+            "source_quote": "隐患单位港丽豪园小区整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:137-165",
+            "source_quote": "现将该小区重大火灾隐患整改进展及验收有关情况报送如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:176-271",
+            "source_quote": "港丽豪园小区位于深圳市福田区福田街道福山社区海田路2号，于2003年投入使用，共有3栋建筑及2栋附属建筑，由龙城城市运营服务集团有限公司金城第二分公司负责提供物业服务管理，共有业主296户。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:864-924",
+            "source_quote": "2025年12月31日，省消安委办验收组对港丽豪园开展核查验收，上述六至八项问题已完全整改完毕，其余问题未完全整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:924-956",
+            "source_quote": "省验收组认为不符合摘牌标准，要求继续整改其余隐患（详见附件1）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:958-969",
+            "source_quote": "三、隐患整改推进情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:970-1059",
+            "source_quote": "自该小区被挂牌督办以来，市消防救援局联合福田区政府第一时间部署整改工作，统筹消防、应急、住建、街道等多部门联动，常态化对接小区业委会及物业服务企业会商研判，全程跟踪督促隐患整治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1059-1087",
+            "source_quote": "市消防救援局每月下沉现场实地指导，倒逼整改工作落地落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1089-1138",
+            "source_quote": "因本次隐患整改涉及项目多、工程量大，需动用小区住宅专项维修资金，部分整改内容需入户检测及设备更换；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1138-1172",
+            "source_quote": "加之小区香港籍业主占比高、常住率低，业主较多不愿配合，整改进度受阻。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1172-1292",
+            "source_quote": "经多部门多方协调，小区通过业主大会投票表决，同意由物业动用住宅专项维修资金398万元实施消防设施升级改造，项目于2025年7月正式进场施工，2025年12月底已完成第六至八项问题隐患的整改，第一、二、四、五项基本完成整改还在全面调试过程中。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1294-1327",
+            "source_quote": "仅第三项“喷淋系统公区支管无水、楼层信号阀关闭”隐患尚未整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1373-1447",
+            "source_quote": "受小区大量香港籍业主长期异地居住、入户检测抵触情绪较大等因素影响，仅完成二十余户通气测试，该项整改工作陷入停滞，直接导致省验收组认定不符合摘牌标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1449-1478",
+            "source_quote": "目前，除喷淋系统专项隐患外，其余全部火灾隐患均已整改完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1478-1559",
+            "source_quote": "为攻坚推进剩余隐患整改，市、区两级消防部门经技术论证、实地勘测，联合街道、社区及业委会会商研究，拟定三套整改方案提请业主大会表决，截至5月24日，仍未出表决结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1641-1710",
+            "source_quote": "表决需满足法定人数比例和投票权数比例要求，实际操作中常因业主意见分歧、参与度低或信息不对称等问题，难以达成有效决议，导致前期整改进度滞后。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1749-1790",
+            "source_quote": "但续筹过程因业主经济状况差异较大、配合度低等原因，难以顺利完成，进而影响整改进度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1801-1835",
+            "source_quote": "重新确定整改方案需经大多数业主同意，且所有业主需就方案细则达成一致。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1835-1876",
+            "source_quote": "此外，该工作单靠消防部门无法解决问题，还需街道、住建等相关部门齐心协力、协同配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1887-2041",
+            "source_quote": "市消防救援局将持续对接福田区政府，协调联络相关部门，指导单位落实消防安全主体责任，加强与社区、小区业委会及全体业主的沟通协商，加快敲定喷淋系统整改实施方案，尽快组织复工整改，同时联合有关部门加大对隐患整改的指导力度，力争2026年10月底前全面完成所有隐患整改，并及时向省人民政府申请核查验收、完成隐患摘牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2043-2068",
+            "source_quote": "附件：1.广东省第十七批重大火灾隐患核查验收报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2069-2091",
+            "source_quote": "2.港丽豪园小区火灾现阶段隐患问题整改情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2146-2166",
+            "source_quote": "广东省第十七批重大火灾隐患核查验收报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "23978cefdb141c924e1b836074db6c3bcd43a5d77a83f7aa6f6028c08eb19df5",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:10-30",
+            "source_quote": "深圳市消防救援局关于报送省挂牌重大火灾",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30-43",
+            "source_quote": "隐患单位港丽豪园小区整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:146-172",
+            "source_quote": "现将该小区重大火灾隐患整改进展及验收有关情况报送如",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:241-269",
+            "source_quote": "城城市运营服务集团有限公司金城第二分公司负责提供物业服",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:931-957",
+            "source_quote": "展核查验收，上述六至八项问题已完全整改完毕，其余问",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:957-966",
+            "source_quote": "题未完全整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:983-999",
+            "source_quote": "继续整改其余隐患（详见附件1）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1015-1026",
+            "source_quote": "三、隐患整改推进情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1053-1082",
+            "source_quote": "一时间部署整改工作，统筹消防、应急、住建、街道等多部门联",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1118-1140",
+            "source_quote": "市消防救援局每月下沉现场实地指导，倒逼整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1148-1175",
+            "source_quote": "因本次隐患整改涉及项目多、工程量大，需动用小区住宅专",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1175-1198",
+            "source_quote": "项维修资金，部分整改内容需入户检测及设备更换；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1204-1233",
+            "source_quote": "港籍业主占比高、常住率低，业主较多不愿配合，整改进度受阻。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1325-1354",
+            "source_quote": "题隐患的整改，第一、二、四、五项基本完成整改还在全面调试",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1473-1502",
+            "source_quote": "响，仅完成二十余户通气测试，该项整改工作陷入停滞，直接导",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1518-1545",
+            "source_quote": "目前，除喷淋系统专项隐患外，其余全部火灾隐患均已整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1548-1574",
+            "source_quote": "为攻坚推进剩余隐患整改，市、区两级消防部门经技术论",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1769-1798",
+            "source_quote": "或信息不对称等问题，难以达成有效决议，导致前期整改进度滞",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1857-1881",
+            "source_quote": "配合度低等原因，难以顺利完成，进而影响整改进度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1891-1910",
+            "source_quote": "重新确定整改方案需经大多数业主同意，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1939-1968",
+            "source_quote": "无法解决问题，还需街道、住建等相关部门齐心协力、协同配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2033-2062",
+            "source_quote": "体业主的沟通协商，加快敲定喷淋系统整改实施方案，尽快组织",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2062-2091",
+            "source_quote": "复工整改，同时联合有关部门加大对隐患整改的指导力度，力争",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2091-2122",
+            "source_quote": "2026年10月底前全面完成所有隐患整改，并及时向省人民政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "69e1ae426f724e38801d389a8f8cdaa1cd789dc085e5ab0ff4fef521f1d63602",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:362-394",
+            "source_quote": "《通知》要求被继续挂牌督办的单位要压实责任，认真落实整改措施，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:394-430",
+            "source_quote": "确保于2026年12月15日前完成整改，整治方案和工作联系人于5月30",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:472-505",
+            "source_quote": "求市消防局、福田区督促港丽豪园小区按要求尽快完成火灾隐患整改任务。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:634-670",
+            "source_quote": "12月31日，省消安委办验收组核查验收认为还有5项隐患未完全整改到位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:678-695",
+            "source_quote": "截至目前，还有1项隐患未整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:696-727",
+            "source_quote": "拟办意见：一、建议请市消防局会同福田区政府，认真落实市政府党",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:760-781",
+            "source_quote": "的指导和监督，督促尽早全面完成整改并摘牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-813",
+            "source_quote": "二、请市消安委办（市消防局）牵头，会同市消安委各成员单位、各",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 56,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "d11fc0a3b363335d0b78133fcd100327125ebc4b1ed69d986ade4a1af06ee28f",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:0-20",
+            "source_quote": "深圳市消防救援局关于报送省挂牌重大火灾",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21-34",
+            "source_quote": "隐患单位港丽豪园小区整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:137-165",
+            "source_quote": "现将该小区重大火灾隐患整改进展及验收有关情况报送如下：",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:176-271",
+            "source_quote": "港丽豪园小区位于深圳市福田区福田街道福山社区海田路2号，于2003年投入使用，共有3栋建筑及2栋附属建筑，由龙城城市运营服务集团有限公司金城第二分公司负责提供物业服务管理，共有业主296户。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:864-924",
+            "source_quote": "2025年12月31日，省消安委办验收组对港丽豪园开展核查验收，上述六至八项问题已完全整改完毕，其余问题未完全整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:924-956",
+            "source_quote": "省验收组认为不符合摘牌标准，要求继续整改其余隐患（详见附件1）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:958-969",
+            "source_quote": "三、隐患整改推进情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:970-1059",
+            "source_quote": "自该小区被挂牌督办以来，市消防救援局联合福田区政府第一时间部署整改工作，统筹消防、应急、住建、街道等多部门联动，常态化对接小区业委会及物业服务企业会商研判，全程跟踪督促隐患整治。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1059-1087",
+            "source_quote": "市消防救援局每月下沉现场实地指导，倒逼整改工作落地落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1089-1138",
+            "source_quote": "因本次隐患整改涉及项目多、工程量大，需动用小区住宅专项维修资金，部分整改内容需入户检测及设备更换；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1138-1172",
+            "source_quote": "加之小区香港籍业主占比高、常住率低，业主较多不愿配合，整改进度受阻。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1172-1292",
+            "source_quote": "经多部门多方协调，小区通过业主大会投票表决，同意由物业动用住宅专项维修资金398万元实施消防设施升级改造，项目于2025年7月正式进场施工，2025年12月底已完成第六至八项问题隐患的整改，第一、二、四、五项基本完成整改还在全面调试过程中。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1294-1327",
+            "source_quote": "仅第三项“喷淋系统公区支管无水、楼层信号阀关闭”隐患尚未整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1373-1447",
+            "source_quote": "受小区大量香港籍业主长期异地居住、入户检测抵触情绪较大等因素影响，仅完成二十余户通气测试，该项整改工作陷入停滞，直接导致省验收组认定不符合摘牌标准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1449-1478",
+            "source_quote": "目前，除喷淋系统专项隐患外，其余全部火灾隐患均已整改完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1478-1559",
+            "source_quote": "为攻坚推进剩余隐患整改，市、区两级消防部门经技术论证、实地勘测，联合街道、社区及业委会会商研究，拟定三套整改方案提请业主大会表决，截至5月24日，仍未出表决结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1641-1710",
+            "source_quote": "表决需满足法定人数比例和投票权数比例要求，实际操作中常因业主意见分歧、参与度低或信息不对称等问题，难以达成有效决议，导致前期整改进度滞后。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1749-1790",
+            "source_quote": "但续筹过程因业主经济状况差异较大、配合度低等原因，难以顺利完成，进而影响整改进度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1801-1835",
+            "source_quote": "重新确定整改方案需经大多数业主同意，且所有业主需就方案细则达成一致。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1835-1876",
+            "source_quote": "此外，该工作单靠消防部门无法解决问题，还需街道、住建等相关部门齐心协力、协同配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1887-2041",
+            "source_quote": "市消防救援局将持续对接福田区政府，协调联络相关部门，指导单位落实消防安全主体责任，加强与社区、小区业委会及全体业主的沟通协商，加快敲定喷淋系统整改实施方案，尽快组织复工整改，同时联合有关部门加大对隐患整改的指导力度，力争2026年10月底前全面完成所有隐患整改，并及时向省人民政府申请核查验收、完成隐患摘牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2043-2068",
+            "source_quote": "附件：1.广东省第十七批重大火灾隐患核查验收报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2069-2091",
+            "source_quote": "2.港丽豪园小区火灾现阶段隐患问题整改情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2146-2166",
+            "source_quote": "广东省第十七批重大火灾隐患核查验收报告",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "23978cefdb141c924e1b836074db6c3bcd43a5d77a83f7aa6f6028c08eb19df5",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/深圳市消防救援局关于报送省挂牌重大火灾隐患单位港丽豪园小区整改验收情况的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:10-30",
+            "source_quote": "深圳市消防救援局关于报送省挂牌重大火灾",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:30-43",
+            "source_quote": "隐患单位港丽豪园小区整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:146-172",
+            "source_quote": "现将该小区重大火灾隐患整改进展及验收有关情况报送如",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:241-269",
+            "source_quote": "城城市运营服务集团有限公司金城第二分公司负责提供物业服",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:931-957",
+            "source_quote": "展核查验收，上述六至八项问题已完全整改完毕，其余问",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:957-966",
+            "source_quote": "题未完全整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:983-999",
+            "source_quote": "继续整改其余隐患（详见附件1）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1015-1026",
+            "source_quote": "三、隐患整改推进情况",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1053-1082",
+            "source_quote": "一时间部署整改工作，统筹消防、应急、住建、街道等多部门联",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1118-1140",
+            "source_quote": "市消防救援局每月下沉现场实地指导，倒逼整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1148-1175",
+            "source_quote": "因本次隐患整改涉及项目多、工程量大，需动用小区住宅专",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1175-1198",
+            "source_quote": "项维修资金，部分整改内容需入户检测及设备更换；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1204-1233",
+            "source_quote": "港籍业主占比高、常住率低，业主较多不愿配合，整改进度受阻。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1325-1354",
+            "source_quote": "题隐患的整改，第一、二、四、五项基本完成整改还在全面调试",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1473-1502",
+            "source_quote": "响，仅完成二十余户通气测试，该项整改工作陷入停滞，直接导",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1518-1545",
+            "source_quote": "目前，除喷淋系统专项隐患外，其余全部火灾隐患均已整改",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1548-1574",
+            "source_quote": "为攻坚推进剩余隐患整改，市、区两级消防部门经技术论",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1769-1798",
+            "source_quote": "或信息不对称等问题，难以达成有效决议，导致前期整改进度滞",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1857-1881",
+            "source_quote": "配合度低等原因，难以顺利完成，进而影响整改进度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1891-1910",
+            "source_quote": "重新确定整改方案需经大多数业主同意，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1939-1968",
+            "source_quote": "无法解决问题，还需街道、住建等相关部门齐心协力、协同配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2033-2062",
+            "source_quote": "体业主的沟通协商，加快敲定喷淋系统整改实施方案，尽快组织",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2062-2091",
+            "source_quote": "复工整改，同时联合有关部门加大对隐患整改的指导力度，力争",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2091-2122",
+            "source_quote": "2026年10月底前全面完成所有隐患整改，并及时向省人民政府",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "69e1ae426f724e38801d389a8f8cdaa1cd789dc085e5ab0ff4fef521f1d63602",
+        "path": "验证数据集-300-md/a146ba7e0-bc7e-4dee-9865-e8da45566cd1a_广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:362-394",
+            "source_quote": "《通知》要求被继续挂牌督办的单位要压实责任，认真落实整改措施，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:394-430",
+            "source_quote": "确保于2026年12月15日前完成整改，整治方案和工作联系人于5月30",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:472-505",
+            "source_quote": "求市消防局、福田区督促港丽豪园小区按要求尽快完成火灾隐患整改任务。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:634-670",
+            "source_quote": "12月31日，省消安委办验收组核查验收认为还有5项隐患未完全整改到位，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:678-695",
+            "source_quote": "截至目前，还有1项隐患未整改到位。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:696-727",
+            "source_quote": "拟办意见：一、建议请市消防局会同福田区政府，认真落实市政府党",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:760-781",
+            "source_quote": "的指导和监督，督促尽早全面完成整改并摘牌。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:782-813",
+            "source_quote": "二、请市消安委办（市消防局）牵头，会同市消安委各成员单位、各",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "广东省人民政府办公厅关于公布第十七批火灾隐患重点地区及重大火灾隐患单位整治工作验收结果的通知.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

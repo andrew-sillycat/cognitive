@@ -1,0 +1,201 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+  "source_fingerprint": "ac645ba7613c00596c4160123603a5628c69508726be006d39d0e587a42e6566",
+  "package_fingerprint": "66d8f39eda47d9c3ed56ee7893c199683bccb78188812d3fb4ea6f98bffe8058",
+  "document": {
+    "title": "关于提供有关材料的通知",
+    "sender": "",
+    "weak_scene": "instruction",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "076281feca47201572e2313df7f43c950dc6f376bacb2891497c26b72d52ef51",
+      "path": "验证数据集-300-md/af8323d33-0155-4ac7-9445-48ae8cd722afa_关于提供有关材料的通知/关于提供有关材料的通知.docx.md",
+      "name": "关于提供有关材料的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 818,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1012,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于提供有关材料的通知.docx.md\n\n关于提供有关材料的通知\n\n各有关区：\n\n按照市委领导指示要求，我室近期将牵头开展深圳依托协同香港发展现代服务业有关课题研究，梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策。重点合作领域包括但不限于跨境金融、科技服务业、专业服务业、服务贸易、数字贸易、现代物流与供应链、文旅会展、国际医疗、国际教育等方面。‌\n\n为吸收各区最新工作成果和思路，请各有关区结合工作实际提供书面材料，于5月20日（星期三）18:00前通过粤政易反馈。\n\n中共深圳市委政策研究室\n\n2026年5月14日\n\n（联系人：段露薇，联系电话：88134214，13342972066）",
+    "primary_text_sha256": "25b9299a9335393fc58e2c1e3c2306da4e3ee676b1e206797d7833b4a236d1aa",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 9,
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-dd4632295942318bcd48",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "lead",
+      "unit": "区发展研究中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0eec36057dd75e76bcfa",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6229e20a7773ce4419bd",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-97cde2665f680274229e",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1a232c178d7d10439e08",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-109ec50b4a5a9078319e",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-11b5c1ed321fc21d5f9d",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区金融中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a7d185c1fab646d573ce",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-16ac060276635ca07ce2",
+      "case_id": "af8323d33-0155-4ac7-9445-48ae8cd722afa",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:feec11cc0da5499629e425ec0e09bab16bb25447185eb4a69782a5df44cb7335",
+      "quote": "转办意见：接市委政策研究室《关于提供有关材料的通知》，转请区发展研究中心牵头，会同区发改局、区科工信局、区教育局、区卫健局、区文广旅体局、区金融中心、区商务局、市交通运输局福田局等部门，根据来文要求梳理目前深港服务业领域各行业合作情况、未来重点合作领域，提出创新思路、针对性建议以及需要向上争取的政策",
+      "locator": "chars:107-257",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

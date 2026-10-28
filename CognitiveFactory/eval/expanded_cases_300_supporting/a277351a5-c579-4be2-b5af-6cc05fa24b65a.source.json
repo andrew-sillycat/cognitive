@@ -1,0 +1,371 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a277351a5-c579-4be2-b5af-6cc05fa24b65a",
+  "source_fingerprint": "2093cb65d418690454db99effbec09c399edca4a3cf367be8f29fb568cbead23",
+  "package_fingerprint": "d7ee42f65c6f20c87a5fc18b84bdace5223eea4cbaab1c80c29b3024e4942487",
+  "document": {
+    "title": "深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9e2f0ab8cb72eeab338a890516a9463a05744c4212c850fcd7881c1850db20ed",
+      "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.docx.md",
+      "name": "深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.docx.md",
+      "format": "docx",
+      "size_bytes": 2949,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "00d888ea95d032685bf384aae444e194ebf7eacfe763ffc39a6a48b34e33784b",
+      "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.pdf.md",
+      "name": "（仅发委外）附件：深圳市2026年重大项目预研计划.pdf.md",
+      "format": "pdf",
+      "size_bytes": 69986,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "38dab919a314ca7e1986d0de4840071005972880f5329b123b5d043a4f8331be",
+      "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.xlsx.md",
+      "name": "（仅发委外）附件：深圳市2026年重大项目预研计划.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 69474,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "213964e9ea9d7161b5467ea0162bb3ee8bf63c5f4e67af01b1c1a9299110c9ad",
+      "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.ofd.md",
+      "name": "深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3014,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.docx.md\n\n深发改〔2026〕356号\n\n深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知\n\n各有关单位：\n\n为进一步加快我市重大项目谋划培育，充分发挥重大项目预研对“十五五”规划项目储备的支撑作用，现将《深圳市2026年重大项目预研计划》印发给你们，请结合以下要求，认真组织实施。\n\n一、紧盯预研时限要求，科学推进项目实施\n\n新增立项预研项目原则上要求于本计划印发后45日内（集中采购方式为60日内）完成合同签订，合同签订后6个月内形成预研成果并提请集体决策验收;已立项在研项目要提质提速，加快成果产出。各主责单位要严格对照以上时限要求，科学制定项目推进计划，倒排关键环节进度节点，落实进度保障机制与滞后纠偏措施，确保按期形成预研成果。\n\n二、规范落实管理流程，严格成果质量把控\n\n各主责单位要严格按照《深圳市发展和改革委员会 深圳市财政局关于加强深圳市重大项目预研管理的通知》《深圳市发展和改革委员会关于进一步规范深圳市重大项目预研工作的通知》有关要求，加强预研质效管控，全面落实技术论证、验收评审等关键流程环节，强化预研成果质量论证（尤其是谋划项目可行性论证），切实提升成果的科学性、合理性、实际可用性以及谋划项目在规定时间内的可落地性。\n\n三、加强资金使用管理，发挥资金使用效益\n\n各主责单位要严格按照财务管理相关规定，坚持预研资金专款专用，严禁截留、挪用或挤占项目资金，亦不得用于预研委托合同外的管理费用。各主责单位要结合年度资金安排，加强资金拨付进度管控，避免出现资金沉淀和闲置。鼓励各区从区级财政统筹配套资金，进一步提升项目研究内容的系统性与研究深度，增强预研资金的使用效益。主责主办单位应在预研验收通过后，将符合条件的预研费用纳入对应政府投资项目的总投资。\n\n四、按时填报预研进度，及时开展进度督查\n\n各主责单位务必于每月最后一周登录重大项目预研管理平台，通过工作台“项目填报”模块填报当月预研进展，及时准确填报预研关键环节进展、支付进度、成果转化情况，上传有关阶段性成果文件和评审意见等材料。市发展改革委将依托重大项目预研管理平台，定期通报全市重大预研项目进度和成果转化情况，对预研进度滞后的主责单位视情况发出工作提醒函。\n\n特此通知。\n\n附件：深圳市2026年重大项目预研计划\n\n深圳市发展和改革委员会\n\n2026年5月21日\n\n（联系人：李增刚；联系电话：15302628199）\n\n深圳市发展和改革委员会秘书处　          2026年5月21日印发",
+    "primary_text_sha256": "02cd8b08f81bfd44cb69dbb8c24843e24eacf2eb4a73f0a7b969131ce60729d0",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "213964e9ea9d7161b5467ea0162bb3ee8bf63c5f4e67af01b1c1a9299110c9ad",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:750-767",
+            "source_quote": "主责主办单位应在预研验收通过后，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "00d888ea95d032685bf384aae444e194ebf7eacfe763ffc39a6a48b34e33784b",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:43-57",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1406-1419",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3482-3495",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6124-6137",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8128-8141",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10184-10197",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12554-12616",
+            "source_quote": "院内部治理主体的组织管理协同机制，构建以院级领导为总负责人的人工智能医院建设战略决策层，明晰信息部门、临床科室和职能部门",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12723-12736",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15038-15051",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15998-16041",
+            "source_quote": "研 项技术方案类 用方需求调研，动态复核并优化可行性研究报告中的建设规模与技术标准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16142-16161",
+            "source_quote": "探索以建筑师负责制或设计牵头EPC为",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17575-17588",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19974-19987",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22793-22806",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25450-25463",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "38dab919a314ca7e1986d0de4840071005972880f5329b123b5d043a4f8331be",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:189-272",
+            "source_quote": "| 序号 | 责任单位、预研名称<br>及预研代码 | 预研类型 | 主要研究内容 | 建设周期 | 立项限额 | 已累计<br>支付资金 | 安排<br>资金 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12766-12839",
+            "source_quote": "深入探究人工智能医院内部治理主体的组织管理协同机制，构建以院级领导为总负责人的人工智能医院建设战略决策层，明晰信息部门、临床科室和职能部门的职责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16283-16332",
+            "source_quote": "梳理改造前功能，结合现状评估与使用方需求调研，动态复核并优化可行性研究报告中的建设规模与技术标准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16403-16446",
+            "source_quote": "探索以建筑师负责制或设计牵头EPC为核心的组织管理模式，强化设计方全过程统筹协调作用；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20367-20626",
+            "source_quote": "| =SUBTOTAL(103,$B$6:$B43) | 龙岗区政府<br>（区发展和改革局）<br>龙岗区总部经济集聚区建设方案预研<br>2407-440300-04-10-243305 | 建设方案专项-片区/综合开发类 | 开展国际大学城总部经济集聚区、坂田数字经济总部经济集聚区、平湖南国际物流总部经济集聚区3个总部经济集聚区片区层面建设方案编制工作，谋划形成2024-2026年度工作计划以及重点企业清单、重点项目清单、招商引资清单、产业空间清单、政策工具包，明确具体工作举措、建设时序以及相关责任单位等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 21,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "213964e9ea9d7161b5467ea0162bb3ee8bf63c5f4e67af01b1c1a9299110c9ad",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:750-767",
+            "source_quote": "主责主办单位应在预研验收通过后，",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "00d888ea95d032685bf384aae444e194ebf7eacfe763ffc39a6a48b34e33784b",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:43-57",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1406-1419",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3482-3495",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:6124-6137",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8128-8141",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10184-10197",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12554-12616",
+            "source_quote": "院内部治理主体的组织管理协同机制，构建以院级领导为总负责人的人工智能医院建设战略决策层，明晰信息部门、临床科室和职能部门",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12723-12736",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15038-15051",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15998-16041",
+            "source_quote": "研 项技术方案类 用方需求调研，动态复核并优化可行性研究报告中的建设规模与技术标准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16142-16161",
+            "source_quote": "探索以建筑师负责制或设计牵头EPC为",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:17575-17588",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19974-19987",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:22793-22806",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25450-25463",
+            "source_quote": "责任单位、预研名称 安排",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "38dab919a314ca7e1986d0de4840071005972880f5329b123b5d043a4f8331be",
+        "path": "验证数据集-300-md/a277351a5-c579-4be2-b5af-6cc05fa24b65a_深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知/（仅发委外）附件：深圳市2026年重大项目预研计划.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:189-272",
+            "source_quote": "| 序号 | 责任单位、预研名称<br>及预研代码 | 预研类型 | 主要研究内容 | 建设周期 | 立项限额 | 已累计<br>支付资金 | 安排<br>资金 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:12766-12839",
+            "source_quote": "深入探究人工智能医院内部治理主体的组织管理协同机制，构建以院级领导为总负责人的人工智能医院建设战略决策层，明晰信息部门、临床科室和职能部门的职责。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16283-16332",
+            "source_quote": "梳理改造前功能，结合现状评估与使用方需求调研，动态复核并优化可行性研究报告中的建设规模与技术标准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:16403-16446",
+            "source_quote": "探索以建筑师负责制或设计牵头EPC为核心的组织管理模式，强化设计方全过程统筹协调作用；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:20367-20626",
+            "source_quote": "| =SUBTOTAL(103,$B$6:$B43) | 龙岗区政府<br>（区发展和改革局）<br>龙岗区总部经济集聚区建设方案预研<br>2407-440300-04-10-243305 | 建设方案专项-片区/综合开发类 | 开展国际大学城总部经济集聚区、坂田数字经济总部经济集聚区、平湖南国际物流总部经济集聚区3个总部经济集聚区片区层面建设方案编制工作，谋划形成2024-2026年度工作计划以及重点企业清单、重点项目清单、招商引资清单、产业空间清单、政策工具包，明确具体工作举措、建设时序以及相关责任单位等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会关于印发《深圳市2026年重大项目预研计划》的通知.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

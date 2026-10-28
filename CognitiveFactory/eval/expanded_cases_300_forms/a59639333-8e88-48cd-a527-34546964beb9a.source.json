@@ -1,0 +1,157 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+  "source_fingerprint": "cb905ff2769bb5c16a279cfaf8994672c04e2b0576fed6ff2161c1c2324a4a0f",
+  "package_fingerprint": "7f64b9c78885462cf88f48c9031e7d92315aca9dbfa28631c56ba59ba1ad951c",
+  "document": {
+    "title": "（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项的提醒函",
+    "sender": "（补发附件）深圳市住房和建设局",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a91805daf4920afa8f74a5684012a36e79f67ab54acc96bc2057d5808cf9e174",
+      "path": "验证数据集-300-md/a59639333-8e88-48cd-a527-34546964beb9a_（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项/附件：重点案件填写台账（以此为准）.zip.md",
+      "name": "附件：重点案件填写台账（以此为准）.zip.md",
+      "format": "zip",
+      "size_bytes": 724,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "c3d0d963204fbb2efd32d6ec7e2c8c39b4d021d7b8bb2a465dd0f2e5b78a53be",
+      "path": "验证数据集-300-md/a59639333-8e88-48cd-a527-34546964beb9a_（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项/（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项的提醒函.ofd.md",
+      "name": "（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项的提醒函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2069,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1907,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：（补发附件）深圳市住房和建设局关于开展住建领域信访事项排查起底信访件系统填报事项的提醒函.ofd.md\n\n## 第 1 页\n\n深圳市住房和建设局\n深圳市住房和建设局关于住建领域\n信访事项排查起底（第三批）\n办理工作的提醒函\n各区政府（新区管委会、合作区管委会）：\n住建领域信访事项排查起底办理工作是住建部为落实集中\n化解信访问题专项行动暨民生领域信访问题集中治理工作做出\n的专门部署。根据住建部、省住建厅有关要求，我局于4月13\n日下发了第一批、第二批工作台账。在各区政府高位推动及辖\n区住建、水务、城管、各街道办等相关部门的通力协作下，顺\n利完成了台账复查复核等任务。现住建部已开发了独立的国家\n级系统，并通过系统向各省市下发了第三批台账。目前，我市\n进展较为缓慢，落后于全省大部分城市，根据省住建厅的督办\n要求，现将相关工作进展及要求通报如下：\n一、信访件待认领进展：宝安区8222件，龙岗区5502件，\n龙华区3171件，光明区2355件，南山区2018件，罗湖区1603\n件，福田区1512件，坪山区407件，盐田区137件，大鹏新区\n10件，请上述各区加快认领，并分派到具体承办部门开始复查\n复核工作。\n\n## 第 2 页\n\n二、已认领的信访件填报进展：深汕特别合作区100%，坪\n山区76.58%，盐田区56.20%，光明区24.03%，大鹏新区23.08%，\n福田区17.97%，宝安区16.19%，南山区13.89%，龙华区4.01%，\n罗湖区2.44%，龙岗区0.00%。请龙岗、罗湖、龙华等区加快信\n访复核，并尽快在住建部系统中完成填报。\n请各区政府高度重视，压实责任，增强信访力量，务必于6\n月1日前完成认领及复核填报工作。\n三、住建部选取部分案件定为重点案件，要求本周内核实\n是否属于住建领域、填报案件办结率。请各区核实填写附件表\n格，6月1日（星期一）下午下班前通过粤政易报送至我局联系\n人。\n此函\n深圳市住房和建设局\n2026年5月27日\n（联系人及电话：李伟健15768897689）",
+    "primary_text_sha256": "63eeedada2acb41527d2c1f138e417e9b090bc0bb75e1b3ac7826d4b502d5ada",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-edfe94c11aecf1a63a7f",
+      "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区建工署、区信访局、区水务局、区城管和综合执法局等部门和各街道办，高度重视，压实责任，增强信访力量，加快完成信访事项认领及复核填报工作",
+      "locator": "chars:456-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-72d3b4988c943100f4fd",
+      "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区建工署、区信访局、区水务局、区城管和综合执法局等部门和各街道办，高度重视，压实责任，增强信访力量，加快完成信访事项认领及复核填报工作",
+      "locator": "chars:456-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2444dd5826605de19259",
+      "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+      "role": "co",
+      "unit": "区信访局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区建工署、区信访局、区水务局、区城管和综合执法局等部门和各街道办，高度重视，压实责任，增强信访力量，加快完成信访事项认领及复核填报工作",
+      "locator": "chars:456-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1f4a9eb5695d44ede292",
+      "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+      "role": "co",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区建工署、区信访局、区水务局、区城管和综合执法局等部门和各街道办，高度重视，压实责任，增强信访力量，加快完成信访事项认领及复核填报工作",
+      "locator": "chars:456-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e7f7b5d45586050a1d5e",
+      "case_id": "a59639333-8e88-48cd-a527-34546964beb9a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ac060b2acd673bbb613f243d771e031afaca323d6a25717f692dcceecfabafc1",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区建工署、区信访局、区水务局、区城管和综合执法局等部门和各街道办，高度重视，压实责任，增强信访力量，加快完成信访事项认领及复核填报工作",
+      "locator": "chars:456-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

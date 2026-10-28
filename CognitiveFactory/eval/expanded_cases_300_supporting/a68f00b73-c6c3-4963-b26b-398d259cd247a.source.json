@@ -1,0 +1,135 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a68f00b73-c6c3-4963-b26b-398d259cd247a",
+  "source_fingerprint": "b55f84ec9ba55335c8aa3c7c9e5d96833746e679039078a501fca1c188c57a0f",
+  "package_fingerprint": "7718b958745760106590c89ea5e8dd82bb5201de2c5dee39eace79cebcb2f561",
+  "document": {
+    "title": "广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函",
+    "sender": "广东省司法厅办公室",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "eccc9b152c13ce2912bca69cdafb04e57342dae6c9e0f2cfe550be940c0ab511",
+      "path": "验证数据集-300-md/a68f00b73-c6c3-4963-b26b-398d259cd247a_广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函/广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函.pdf.md",
+      "name": "广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函.pdf.md",
+      "format": "pdf",
+      "size_bytes": 3043,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "7667f319f35dafb5e807faebf3bae82d4b13e837e3938808f9e1c073d33d5bcb",
+      "path": "验证数据集-300-md/a68f00b73-c6c3-4963-b26b-398d259cd247a_广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函/附件-行政规范性文件制定情况统计表.xlsx.md",
+      "name": "附件-行政规范性文件制定情况统计表.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 2585,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "84c13a4561f887881ae6675c2001261488c438332d6717c3e045520e1cea8b8b",
+      "path": "验证数据集-300-md/a68f00b73-c6c3-4963-b26b-398d259cd247a_广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 820,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函.pdf.md\n\n## 第 1 页\n\n粤司办函〔2026〕89 号\n\n\n\n 广东省司法厅办公室关于商请提供行政\n 规范性文件制定和监督管理工作情况的函\n\n各地级以上市政府办公室（厅）\n ：\n 根据司法部关于开展行政规范性文件备案审查工作调研的部\n署要求，为全面、准确了解掌握我省行政规范性文件制定和监督\n管理工作情况，请协助提供本市及所辖县（市、区）\n 、乡（镇、街\n道）的相关工作情况。具体事项如下：\n 一、行政规范性文件制定情况\n （一）现行有效行政规范性文件情况\n 请按市本级、县（市、区）\n 、乡（镇、街道）三个层级，分别\n统计提供以下数据：\n 1.文件总数：截至 2026 年 3 月 31 日，以本级人民政府或政\n府办公室（厅）名义制定发布的、现行有效的行政规范性文件总\n数。\n 2.主要编号类型：上述文件的主要发文字号类型，如“×府发”\n 、\n“×府办发”\n 、“×府规”等。\n\n## 第 2 页\n\n3.发文集中领域：上述文件中，发文数量较为集中的前 3-5\n个领域，根据起草部门或实施部门填写，如“市场监管”\n 、“交通\n运输”\n 、“生态环境”等。\n （二）2021—2025 年度制发文件情况\n 1.以政府或政府办名义制发数量：每年以本级人民政府或政\n府办公室（厅）名义制发（含修改）的行政规范性文件数量。\n 2.以部门名义制发数量：每年报经本级人民政府同意，以政\n府部门名义制发（含修改）的行政规范性文件数量。\n 二、其他有关工作情况\n 请提供书面材料，内容主要包括：\n 1.行政规范性文件认定及范围界定方面存在的问题。请结合\n工作实际，梳理难以认定、界定的具体情形并深入分析原因。例\n如，涉及公民、法人和其他组织权利义务的标准难以把握；党政\n联合发文是否属于行政规范性文件难以界定等。\n 2.本地区行政规范性文件备案审查工作存在的主要问题及对\n策建议。请结合备案审查制度建设和工作实践，分析存在的主要\n问题，提出解决对策，并对完善行政规范性文件备案审查制度提\n出意见建议（如开展审查的具体方式、审查的主要事项、审查发\n现问题的处理措施等）\n 。\n 三、报送要求\n 请认真填写《行政规范性文件制定情况统计表》\n （见附件）\n ，\n于 2026 年 5 月 24 日前，将加盖公章的统计表和文字材料，连同\n\n — 2 —\n\n## 第 3 页\n\n可编辑的电子版(发送至邮箱或联系人粤政易）一并报送我厅。同\n时，请指定一名联络员，并将其姓名、职务及联系方式随材料一\n并报送。\n\n\n 附件：行政规范性文件制定情况统计表\n\n\n\n\n 省司法厅办公室\n 2026 年 4 月 29 日\n （联系人：法治督察处 何莎，联系电话：020—86359562、\n13632432998；邮箱 sft_fzdc@gd.gov.cn）\n\n\n\n\n — 3 —\n\n## 第 4 页\n\n公开方式：不公开\n— 4 —",
+    "primary_text_sha256": "4e42c62b8bb76231b2aa8d97294bfd95f45b18daed56f2272c94cdb40a121714",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "84c13a4561f887881ae6675c2001261488c438332d6717c3e045520e1cea8b8b",
+        "path": "验证数据集-300-md/a68f00b73-c6c3-4963-b26b-398d259cd247a_广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:187-218",
+            "source_quote": "各有关单位：此件转请市司法局牵头，会同各区各有关单位做好我市",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 1,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "84c13a4561f887881ae6675c2001261488c438332d6717c3e045520e1cea8b8b",
+        "path": "验证数据集-300-md/a68f00b73-c6c3-4963-b26b-398d259cd247a_广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:187-218",
+            "source_quote": "各有关单位：此件转请市司法局牵头，会同各区各有关单位做好我市",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "广东省司法厅办公室关于商请提供行政规范性文件制定和监督管理工作情况的函.pdf.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "附件-行政规范性文件制定情况统计表.xlsx.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

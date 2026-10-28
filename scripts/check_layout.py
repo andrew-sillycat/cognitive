@@ -25,6 +25,12 @@ ARCHIVE_MODULE_PKG = "dintal.io/archive/old_argue"
 # closure is gone from the active tree.
 FDE_RUNTIME_PKG = "dintal.io/harvest/fde/runtime"
 
+# The retired action/orchestration runtime package (aip/action) was archived to
+# old_argue/closures/legacy-action. The whole package is retired (block executor,
+# orchestration engine/executors/service/draft-store, dsl2skill and their tests),
+# so no current source root may import it or any sub-package.
+ACTION_PKG = "dintal.io/harvest/aip/action"
+
 # Retired FDE runtime frontend closure: the DTOs, callable API entry points and
 # the runtime-center route. Matched as exact identifiers only — never a bare
 # "runtime" substring, which would false-positive on unrelated runtime words.
@@ -46,6 +52,33 @@ _FDE_RETIRED_FRONTEND_IDENTS = (
 _FDE_RETIRED_FRONTEND_RE = _re.compile(
     r"\b(" + "|".join(_FDE_RETIRED_FRONTEND_IDENTS) + r")\b"
 )
+
+# Retired action/orchestration frontend closure: the orchestration view, API
+# entry points and the capability-orchestration route/redirect. Matched as exact
+# identifiers/paths only — a bare "capability" word (e.g. the active
+# platform/capability OAG availability list or the capability runtime) is not a
+# retired orchestration symbol.
+_ACTION_RETIRED_FRONTEND_IDENTS = (
+    "CapabilityOrchestrationView",
+    "getCapabilityOrchestrationStats", "getCapabilityOrchestrations",
+    "getCapabilityOrchestrationDetail", "getCapabilityPool",
+    "importOrchestrationYaml", "updateOrchestrationDraft",
+    "publishOrchestrationDraft", "runOrchestration", "getOrchestrationRun",
+    "haltOrchestrationRun",
+    "CapabilityOrchestrationStatsContract", "CapabilityOrchestrationListItemContract",
+    "CapabilityOrchestrationListContract", "CapabilityOrchestrationBlockContract",
+    "CapabilityOrchestrationDetailContract", "CapabilityPoolContract",
+    "CapabilityPoolItemContract", "CapabilityRunContract", "OrchestrationDraftContract",
+    "OrchestrationBlockIsolationContract",
+    "CapabilityEvalKindEnum", "OrchestrationBlockKindEnum",
+    "OrchestrationWriteGateEnum", "OrchestrationFailModeEnum",
+    "OrchestrationSideEffectEnum", "CapRunStatusEnum",
+    "CognitiveCapabilityOrchestration",
+)
+_ACTION_RETIRED_FRONTEND_RE = _re.compile(
+    r"\b(" + "|".join(_ACTION_RETIRED_FRONTEND_IDENTS) + r")\b"
+)
+
 
 _HEX = set("0123456789abcdefABCDEF")
 _OCTAL = set("01234567")
@@ -806,6 +839,12 @@ def check_layout(root: Path) -> list[str]:
             if any(_matches(p, FDE_RUNTIME_PKG) for p in imports):
                 errors.append(f"imports retired fde/runtime package: {relpath}")
 
+            # The retired action/orchestration package (aip/action) is archived
+            # as a whole: block executor, orchestration engine/executors/service/
+            # draft-store and dsl2skill must not be imported back.
+            if any(_matches(p, ACTION_PKG) for p in imports):
+                errors.append(f"imports retired aip/action package: {relpath}")
+
     # Retired FDE runtime frontend closure: the DTOs, callable API entry points
     # and the runtime-center route must not reappear in current web source.
     # Matching is exact-identifier only, so unrelated runtime words are fine.
@@ -821,6 +860,12 @@ def check_layout(root: Path) -> list[str]:
             if match:
                 errors.append(
                     f"retired fde runtime frontend identifier "
+                    f"{match.group(0)!r} in {path.relative_to(root)}"
+                )
+            match = _ACTION_RETIRED_FRONTEND_RE.search(text)
+            if match:
+                errors.append(
+                    f"retired orchestration frontend identifier "
                     f"{match.group(0)!r} in {path.relative_to(root)}"
                 )
 

@@ -1,0 +1,385 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "8fbfb568e36db46561ad159d66b77bbee0bb6f4e6be5a1be7e5f5080ab896359",
+    "extraction_context_fingerprint": "984f72da31dd6f26555ebd4d94354cc0ca741788eb6e6c2ce14e615416ec1026",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "fc3e8c5d277aab42e5143f0c335924d8f7a49fd134042abb3e834f999bf105dc"
+  },
+  "packet_digest": "fe982e1245ecde40f2e4f284f22d7124e6fc2586d0b4cb8b191f17bb6a941785",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "ac5fa4634-be51-4203-b454-660be13b8074a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "现就有关事项征求贵单位意见。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "征求意见"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:89-95",
+                "quote": "各有关单位：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:159-173",
+            "quote": "现就有关事项征求贵单位意见。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-44",
+        "quote": "## 文件：市文化广电旅游体育局关于征求2026深圳马拉松有关事项意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:46-54",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:56-76",
+        "quote": "市文化广电旅游体育局关于征求2026深圳",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:77-88",
+        "quote": "马拉松有关事项意见的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:89-95",
+        "quote": "各有关单位：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:96-124",
+        "quote": "2026深圳马拉松拟于12月6日举办，赛事仅设全程马拉松",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:125-158",
+        "quote": "（42.195公里）。为更好地推进2026深圳马拉松赛事筹备工作,",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:174-180",
+        "quote": "一、基本情况",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:181-195",
+        "quote": "赛事名称：2026深圳马拉松",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:196-211",
+        "quote": "赛事时间：2026年12月6日",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:212-223",
+        "quote": "赛事规模：30000人",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:224-238",
+        "quote": "赛事主题：“新时代、新深马”",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:239-245",
+        "quote": "二、赛事路线",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:246-272",
+        "quote": "赛事路线的稳定性，有助于参赛选手提前规划训练、熟悉赛",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:273-302",
+        "quote": "道节奏，提升参赛体验与竞技发挥。鉴于2025深圳马拉松赛道",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:303-331",
+        "quote": "已经过充分论证与实践验证，且赛道设置符合国家体育总局、中",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:332-360",
+        "quote": "国田径协会关于马拉松赛事最新要求，同时考虑到今年赛事仍计",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:361-389",
+        "quote": "划维持3万人参赛规模，深圳湾公园路段通行空间较窄，不利于",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:390-419",
+        "quote": "大规模选手集中通过，且存在较高医疗救援风险，因此2026深",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:420-441",
+        "quote": "圳马拉松拟延续2025深圳马拉松赛道（详见",
+        "source_ref": "seg-021"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:159-173",
+            "quote": "现就有关事项征求贵单位意见。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "征求意见"
+        ],
+        "jurisdiction": [
+          "各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:159-173",
+            "quote": "现就有关事项征求贵单位意见。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:89-95",
+                "quote": "各有关单位：",
+                "source_ref": "seg-005"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "source_clause:50e7b525ee43333c:0"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+  "source_fingerprint": "46f7c464501fe2a222652648970c98f1b558600cff66588d15196b0100a73778",
+  "package_fingerprint": "9c21dddfdb4a00fb9761eebf7958e1868d29aa16e08d9f742a1dece354489247",
+  "document": {
+    "title": "市规划和自然资源局 市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知",
+    "sender": "规划和自然资源局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "9cc2dd7f2e47ef0a026f150230ba068eb4983b338f007f74a76f72b565b64a37",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/《深圳市医疗卫生设施布局专项规划（2026—2035年）》+.doc",
+      "name": "《深圳市医疗卫生设施布局专项规划（2026—2035年）》+.doc",
+      "format": "doc",
+      "size_bytes": 8838656,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "PROBE_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "d55d6aa05d466c701e513f030ea36fb9a4464fa695c8e40b9918a7294b8d4134",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 188725,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "5796bde112c67340fc726064d5a432f4238238c0aeca6da61153b93a318490f4",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.ofd",
+      "name": "市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 73577,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "57a30ae1d43a1306170459ac77cdd9e8c7bcbcbaa23a8ccb81de7a2620e37e07",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.pdf",
+      "name": "市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 19588613,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "71528186383ecf7c26249e8dd8bf197e98ed3fd92f3ce7318e7cc8a0cfbf6189",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 60251,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "512c4e3fe3f6f6e3b1dde2e49ad61e67fa76fc3e0e90c852353ce004a90b1c39",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 54312,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "e80b4d271fc39fa289e5d6de33f2122bba5b218623e24e62d99dbf6311d5c9ca",
+      "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5450,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市规划和自然资源局深规划资源〔2026〕465号市规划和自然资源局市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知各区人民政府，市各有关单位：《深圳市医疗卫生设施布局专项规划（2026—2035年）》已经市政府同意，现予以印发，请认真组织实施。市规划和自然资源局2026年7月10日深圳市卫生健康委员会文件\n\n## 第 2 页\n\n—2—公开方式：主动公开深圳市规划和自然资源局办公室2026年7月13日印发",
+    "primary_text_sha256": "0a2dd355cffcfe3747f53c0d0fbc0d7c179e541ead37ce55941ef205c6cfcc0d",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.ofd",
+      "text_source_path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/市规划和自然资源局+市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知.ofd",
+      "text_source_sha256": "5796bde112c67340fc726064d5a432f4238238c0aeca6da61153b93a318490f4",
+      "primary_text_chars": 233,
+      "selected_text_chars": 233
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 2,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:512c4e3fe3f6f6e3b1dde2e49ad61e67fa76fc3e0e90c852353ce004a90b1c39",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请认真组织实施。",
+        "start": 144,
+        "end": 152,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "9cc2dd7f2e47ef0a026f150230ba068eb4983b338f007f74a76f72b565b64a37",
+        "path": "a18d317d7-0400-40fe-bbbc-65af8acfe592a/原文/《深圳市医疗卫生设施布局专项规划（2026—2035年）》+.doc",
+        "purpose": "routing_evidence_probe",
+        "parser": "route-bearing-text/doc+sections/1.0",
+        "source_format": ".doc",
+        "allowed_for_model": false,
+        "review_reason": "路由承载文档探测失败：ValueError"
+      }
+    ],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:144-152",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "请认真组织实施。",
+          "actions": [
+            "组织"
+          ],
+          "object": "实施",
+          "relation_cues": [
+            "组织"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "市规局福田",
+          "source_actor": "市规划和自然资源局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:152-161",
+          "source_quote": "深圳市规划和自然资源局深规划资源〔2026〕465号市规划和自然资源局市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知各区人民政府，市各有关单位：《深圳市医疗卫生设施布局专项规划（2026—2035年）》已经市政府同意，现予以印发，请认真组织实施。市规划和自然资源局2026年7月10日深圳市卫生健康委员会文件",
+          "role_signal": "joint_document_issuer_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        },
+        {
+          "candidate_unit": "卫健局",
+          "source_actor": "市卫生健康委",
+          "source_type": "current_document_title_issuer_counterpart",
+          "source_tier": "E2",
+          "source_locator": "title:issuer-prefix",
+          "source_quote": "市规划和自然资源局 市卫生健康委",
+          "role_signal": "joint_document_issuer_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "卫健局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "joint_document_issuer"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "joint_document_issuer"
+          ],
+          "source_actors": [
+            "市卫生健康委"
+          ],
+          "relation_types": [
+            "joint_issuance"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "共同形成并发布当前业务文件"
+          ],
+          "knowledge_statuses": [
+            "source_observed"
+          ],
+          "knowledge_evidence_refs": [
+            "document:title-joint-issuer"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "市规划和自然资源局 市卫生健康委"
+          ],
+          "include_rules": [
+            "document.joint_issuer_is_role_candidate"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "title:issuer-prefix",
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市规局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "joint_document_issuer"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "joint_document_issuer"
+          ],
+          "source_actors": [
+            "市规划和自然资源局"
+          ],
+          "relation_types": [
+            "joint_issuance"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "共同形成并发布当前业务文件"
+          ],
+          "knowledge_statuses": [
+            "source_observed"
+          ],
+          "knowledge_evidence_refs": [
+            "document:title-joint-issuer"
+          ],
+          "organization_governance": {
+            "domains": [
+              "规划自然资源",
+              "国土空间规划",
+              "规划许可",
+              "详细规划",
+              "不动产登记",
+              "自然资源确权",
+              "测绘地理信息",
+              "建设用地审批",
+              "建设工程规划许可",
+              "地质灾害防治",
+              "城市更新规划审查",
+              "耕地保护",
+              "占补平衡"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "辖区规划许可与自然资源技术管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "规划许可",
+              "用地审批",
+              "自然资源技术认定"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "深圳市规划和自然资源局深规划资源〔2026〕465号市规划和自然资源局市卫生健康委关于印发《深圳市医疗卫生设施布局专项规划（2026—2035年）》的通知各区人民政府，市各有关单位：《深圳市医疗卫生设施布局专项规划（2026—2035年）》已经市政府同意，现予以印发，请认真组织实施。市规划和自然资源局2026年7月10日深圳市卫生健康委员会文件"
+          ],
+          "include_rules": [
+            "document.joint_issuer_is_role_candidate"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:152-161",
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 1,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 2,
+    "co_candidate_evidence_count": 2,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-34f0cbf37df63d2e88d7",
+      "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:512c4e3fe3f6f6e3b1dde2e49ad61e67fa76fc3e0e90c852353ce004a90b1c39",
+      "quote": "拟办意见：建议请市规自局福田局刘维明同志、区卫健局黄舜艳同志负责，认真梳理《专项规划》涉我区内容，结合我区实际做好医疗卫生设施布局规划衔接与落实",
+      "locator": "chars:219-291",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4e9fd624fa317c6421d6",
+      "case_id": "a18d317d7-0400-40fe-bbbc-65af8acfe592a",
+      "role": "lead",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:512c4e3fe3f6f6e3b1dde2e49ad61e67fa76fc3e0e90c852353ce004a90b1c39",
+      "quote": "拟办意见：建议请市规自局福田局刘维明同志、区卫健局黄舜艳同志负责，认真梳理《专项规划》涉我区内容，结合我区实际做好医疗卫生设施布局规划衔接与落实",
+      "locator": "chars:219-291",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

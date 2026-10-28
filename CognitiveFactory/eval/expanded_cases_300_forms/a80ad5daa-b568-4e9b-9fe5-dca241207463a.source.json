@@ -1,0 +1,117 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a80ad5daa-b568-4e9b-9fe5-dca241207463a",
+  "source_fingerprint": "a88995d4ee4d79fd8c87bae2e19037f82d06991e951974943cd7f486a1de70fc",
+  "package_fingerprint": "ebce68ef084184eb0135128dd428c1d859bc26a825f809b2067238bf07704408",
+  "document": {
+    "title": "广东省防汛防旱防风总指挥部办公室关于做好换届期间三防有关工作的通知",
+    "sender": "广东省防汛防旱防风总指挥部办公室",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 5,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "578697b7956439e97301586c22f2f6131c1a63a83c919d333c7d0c1f9147989f",
+      "path": "验证数据集-300-md/a80ad5daa-b568-4e9b-9fe5-dca241207463a_广东省防汛防旱防风总指挥部办公室关于做好换届期间三防有关工作的通知/广东省防汛防旱防风总指挥部办公室关于做好换届期间三防有关工作的通知.pdf.md",
+      "name": "广东省防汛防旱防风总指挥部办公室关于做好换届期间三防有关工作的通知.pdf.md",
+      "format": "pdf",
+      "size_bytes": 4379,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "a183b27612b764659710dabaf9a5db5e8ca6206c6b6a631322b2fb75ab4e2164",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1614,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省防汛防旱防风总指挥部办公室关于做好换届期间三防有关工作的通知.pdf.md\n\n## 第 1 页\n\n广东省防汛防旱防风总指挥部办公室文件\n 粤防办〔2026〕14 号\n\n\n 广东省防汛防旱防风总指挥部办公室关于\n 做好换届期间三防有关工作的通知\n\n各地级以上市防汛防旱防风指挥部、横琴粤澳深度合作区防汛防\n旱防风防冻联合指挥部：\n 2026 年至 2027 年年初，我省将完成市县乡领导班子集中换\n届。为做好换届期间三防工作，有效防范化解各类灾害风险，全\n力保障人民群众生命财产安全，现就有关工作通知如下：\n 一、压紧压实换届期间三防责任。县乡两级领导班子换届时\n值我省主汛期，时间高度重叠，\n “龙舟水”、台风等灾害性天气多\n发频发，防汛形势复杂严峻，三防工作容不得丝毫松懈和断档。\n各级三防责任人调整到岗后要第一时间履行三防工作职责，研究\n工作形势，掌握业务常识、指挥流程、工作机制以及本地区本领\n域灾害风险特点，及时调整完善三防组织指挥体系，严格执行“党\n\n\n — 1 —\n\n## 第 2 页\n\n政共管、逐级包保”三防工作责任制，确保遇有突发情况能够在\n岗履职、科学决策、应对有力。要强化底线思维、极限思维，以\n更加警觉、更加主动的工作状态，扎实做好预案修订、培训演练、\n隐患治理、防御组织、应急处置等工作，确保换届期间三防工作\n责任不落空、链条不中断、力度不减退。\n 二、及时更新完善三防责任人信息。各地各有关部门要结合\n换届工作进展和领导班子、岗位人事变动情况，第一时间梳理、\n更新各级三防责任人信息，并按规定及时向社会公布。对原责任\n人已离开岗位、接任责任人尚未到位的，要逐一明确临时代管责\n任人，确保责任无缝衔接，杜绝管理真空。要对照三防责任人分\n类指引，动态核实各级各类三防责任人信息，及时录入广东省三\n防指挥系统统一管理，督促相关责任人规范安装使用“应急一键\n通”APP，确保处于在线状态，具备随时联通条件。\n 三、分级开展新任三防责任人全覆盖培训。各级三防指挥部\n要坚持“宁可多训、不可漏训”原则，动态组织开展各级各类三\n防责任人业务培训。换届期间要组织一次全覆盖专题培训，新任\n责任人到岗后要第一时间进行岗前履职培训，确保新任三防责任\n人尽快熟悉业务、进入角色、履职到位。市级三防指挥部负责统\n筹辖区县、镇两级培训，重点覆盖新任县（市、区）三防指挥长、\n分管应急工作的副县（市、区）长，乡镇（街道）党政负责人、\n应急管理工作机构负责人等。县级三防指挥部负责统筹辖区镇、\n村两级培训，重点覆盖新任乡镇（街道）党政负责人和分管负责\n\n\n— 2 —\n\n## 第 3 页\n\n人，应急管理工作机构负责人，行政村（居委会）党组织书记、\n村（居）委会主任等。\n 四、抓紧修订完善预案和操作流程。各级三防指挥部要结合\n换届后人员调整、职责分工变化，按照“简单化、规范化、标准\n化”要求，及时修订完善三防应急预案、应急指挥手册、操作流\n程、应知应会手册，按程序报送新任三防指挥长、分管应急工作\n的副市（县）长。各成员单位要同步修订本行业、本领域三防专\n项预案、应急处置流程、工作指引，并报送本单位新任分管领导。\n 五、强化换届期间三防工作跟踪调度。省三防办建立每半个\n月跟踪调度机制，通过系统数据核查、电话随机抽查、实地督导\n检查、视频会商调度等方式，常态化核查各地三防责任人更新、\n业务培训开展、预案修订完善等工作落实情况，对责任落实不到\n位、工作推进不力的，将予以通报并督促限期整改。各地要严格\n落实汛期 24 小时值班值守和领导带班制度，及时准确报送险情\n灾情信息，重要情况第一时间报告省三防办、省应急管理厅，确\n保换届期间全省三防形势安全平稳。\n\n\n\n\n — 3 —\n\n## 第 4 页\n\n公开方式：依申请公开\n\n抄送：省防总各成员单位。\n\n\n广东省防汛防旱防风指挥部办公室 2026 年 5 月 9 日印发",
+    "primary_text_sha256": "b378c0e2161070b8b11a651505aa64909911d920f65b2fea66d09f82d06900e5",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:a183b27612b764659710dabaf9a5db5e8ca6206c6b6a631322b2fb75ab4e2164",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-627b55489ca58baeec21",
+      "case_id": "a80ad5daa-b568-4e9b-9fe5-dca241207463a",
+      "role": "lead",
+      "unit": "区三防办（区应急局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a183b27612b764659710dabaf9a5db5e8ca6206c6b6a631322b2fb75ab4e2164",
+      "quote": "拟办意见：建议请区三防办（区应急局）罗修杰同志牵头，会同区委组织部、区三防指挥部各成员单位和各街道办，认真落实《通知》要求，压紧压实三防责任链条，统筹做好换届期间三防责任衔接等各项工作，确保三防指挥体系不断档、防御措施不松懈",
+      "locator": "chars:329-441",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0ea1847d7bceedf80a11",
+      "case_id": "a80ad5daa-b568-4e9b-9fe5-dca241207463a",
+      "role": "co",
+      "unit": "区委组织部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a183b27612b764659710dabaf9a5db5e8ca6206c6b6a631322b2fb75ab4e2164",
+      "quote": "拟办意见：建议请区三防办（区应急局）罗修杰同志牵头，会同区委组织部、区三防指挥部各成员单位和各街道办，认真落实《通知》要求，压紧压实三防责任链条，统筹做好换届期间三防责任衔接等各项工作，确保三防指挥体系不断档、防御措施不松懈",
+      "locator": "chars:329-441",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-42c03687c71bdc1dfb0e",
+      "case_id": "a80ad5daa-b568-4e9b-9fe5-dca241207463a",
+      "role": "co",
+      "unit": "区三防指挥部",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a183b27612b764659710dabaf9a5db5e8ca6206c6b6a631322b2fb75ab4e2164",
+      "quote": "拟办意见：建议请区三防办（区应急局）罗修杰同志牵头，会同区委组织部、区三防指挥部各成员单位和各街道办，认真落实《通知》要求，压紧压实三防责任链条，统筹做好换届期间三防责任衔接等各项工作，确保三防指挥体系不断档、防御措施不松懈",
+      "locator": "chars:329-441",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "contextengine-tbox/1.0",
+  "revision": "2026-08-27.1",
+  "status": "authoritative",
+  "purpose": "零售大师 Journey 本体结构的唯一配置来源",
+  "id_policy": "stable_business_ids",
+  "layers": {
+    "tbox": "ontology and governed semantic definitions",
+    "abox": "runtime facts projected from source events"
+  }
+}

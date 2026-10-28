@@ -1,0 +1,192 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "3ade26bf83fef93a6ac22d3dff7a4719a04b450f0ed990d69ec7a1858871b49f",
+    "extraction_context_fingerprint": "b84988349794ba4d50bf25d5c5897b6c51d83c561b7f7c06c05fa44f38cbe66c",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "c4f6d51abe300c95046987ba17eb2043e8e9b95cdae71800bc31c9f0201d0795"
+  },
+  "packet_digest": "9bae41c30eab9eb8695a224a1edec577164d48d1752dcc4ba4c3a3e4ba6e6205",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a34d1714a-1e05-4c0f-92e3-05ef15ef740ba",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "根据工业和信息化部关于北斗规模应用试点城市建设的成效评估工作要求，为进一步梳理2026年深圳市北斗规模应用试点工作成效，现商贵单位协助收集深圳市北斗领域企业2026年1—5月北斗产品出货情况等数据，按要求填写附件。企业名单请尽快联系我局联系人通过粤政易获取，并于2026年5月28日（星期四）下班前将材料电子版通过粤政易反馈我局。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "收集/填报数据材料",
+            "concept_id": "action:E09"
+          },
+          {
+            "text": "报送/提交/交付",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "北斗产品出货情况等数据",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "附件",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "北斗规模应用试点",
+            "concept_id": "event:labor-01"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为进一步梳理2026年深圳市北斗规模应用试点工作成效",
+        "deliverables": [
+          {
+            "text": "材料电子版",
+            "artifact_type": "数据材料"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（新区、深汕特别合作区管委会）",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:90-110",
+                "quote": "各区政府（新区、深汕特别合作区管委会）：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "市工业和信息化局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:112-277",
+                "quote": "根据工业和信息化部关于北斗规模应用试点城市建设的成效评估工作要求，为进一步梳理2026年深圳市北斗规模应用试点工作成效，现商贵单位协助收集深圳市北斗领域企业2026年1—5月北斗产品出货情况等数据，按要求填写附件。企业名单请尽快联系我局联系人通过粤政易获取，并于2026年5月28日（星期四）下班前将材料电子版通过粤政易反馈我局。",
+                "source_ref": "seg-006"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易反馈我局"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "2026年5月28日（星期四）下班前",
+            "subject": "材料电子版",
+            "handoff": "粤政易反馈我局"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:112-277",
+            "quote": "根据工业和信息化部关于北斗规模应用试点城市建设的成效评估工作要求，为进一步梳理2026年深圳市北斗规模应用试点工作成效，现商贵单位协助收集深圳市北斗领域企业2026年1—5月北斗产品出货情况等数据，按要求填写附件。企业名单请尽快联系我局联系人通过粤政易获取，并于2026年5月28日（星期四）下班前将材料电子版通过粤政易反馈我局。",
+            "source_ref": "seg-006"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-42",
+        "quote": "## 文件：市工业和信息化局关于协助收集北斗领域企业有关产品数据的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:58-76",
+        "quote": "市工业和信息化局关于协助收集北斗领域",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:78-88",
+        "quote": "企业有关产品数据的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:284-305",
+        "quote": "附件：深圳市北斗领域企业数据收集表（样表）",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:307-321",
+        "quote": "| 深圳市工业和信息化局 |",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:322-329",
+        "quote": "| --- |",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:330-344",
+        "quote": "| 2026年5月26日 |",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:346-380",
+        "quote": "（联系人：纪婉华、胡智勇，电话：88102055、88102029）",
+        "source_ref": "seg-011"
+      }
+    ],
+    "document_deadlines": [
+      "2026年5月28日（星期四）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "routing_profile": "implement_resolution",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

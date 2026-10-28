@@ -1,0 +1,102 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "acf17a478-6717-47d3-bb20-44407dafc8d4a",
+  "source_fingerprint": "d506027b9c76622094255bba269cc1293bbb85c70180ce897e3a1a34d33e57b6",
+  "package_fingerprint": "c15e63a1e812e65076cea7d30e0fa0ddc2e0cdbef1dda36958caab2dce5edc75",
+  "document": {
+    "title": "深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "d93bf32eb379dd780cffceb8fe68c75590a721f864e83ffe24fa0a95db07c957",
+      "path": "验证数据集-300-md/acf17a478-6717-47d3-bb20-44407dafc8d4a_深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题/深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题意见的函.docx.md",
+      "name": "深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 960,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "9fb31777f0ffe845428c5329f352cc8d7f25aeac04f8ac859e58fe643bb8df2f",
+      "path": "验证数据集-300-md/acf17a478-6717-47d3-bb20-44407dafc8d4a_深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题/附件：关于提请审议粤港澳大湾区（广东）量子科学中心的场地保障方案的请示.pdf.md",
+      "name": "附件：关于提请审议粤港澳大湾区（广东）量子科学中心的场地保障方案的请示.pdf.md",
+      "format": "pdf",
+      "size_bytes": 12157,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "cd29d83ba9d88100b057e83ad6930be577b323fe84cde78a5c85ad08bafd9360",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 910,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题意见的函.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求粤港澳大湾区\n\n（广东）量子科学中心发展协调小组会议\n\n有关议题意见的函\n\n|  |\n| --- |\n|  |\n\n省科技厅，市发展改革委、市财政局、市国资委、福田区，南方科技大学、量子科学中心：\n\n近日，河套发展署来文提请粤港澳大湾区（广东）量子科学中心（简称“量子科学中心”）发展协调小组会议研究该中心5.87万平方米场地的保障方案。现将议题相关材料征求发展协调小组成员单位意见，相关意见请于2026年5月20日（星期三）下班前反馈我局。\n\n此函。\n\n附件：关于提请审议粤港澳大湾区（广东）量子科学中心场地保障方案的请示\n\n深圳市科技创新局\n\n2026年5月13日\n\n（联系人：河套发展署刘涛，15210875917；市科技创新局严稳定，18612186245）\n\n抄送：河套发展署。",
+    "primary_text_sha256": "01ca5c90f47b4ec09d01962e9ed5deee8260cbc60951e9ec7622371e306dac34",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:cd29d83ba9d88100b057e83ad6930be577b323fe84cde78a5c85ad08bafd9360",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-7a6a5cba728f764c4401",
+      "case_id": "acf17a478-6717-47d3-bb20-44407dafc8d4a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cd29d83ba9d88100b057e83ad6930be577b323fe84cde78a5c85ad08bafd9360",
+      "quote": "转办意见：接市科技创新局《深圳市科技创新局关于征求粤港澳大湾区（广东）量子科学中心发展协调小组会议有关议题意见的函》，转请区物业中心会同区科工信局研提意见，并于5月19日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:138-261",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

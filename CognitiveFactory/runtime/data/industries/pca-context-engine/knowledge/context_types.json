@@ -1,0 +1,15 @@
+{
+  "schema_version": "pca-context-types/2.0",
+  "revision": "2026-09-01.2",
+  "status": "authoritative",
+  "context_types": [
+    {"id": "case", "label": "Routing Case", "purpose": "本次拟办的状态、输入边界和待交付提案"},
+    {"id": "workflow", "label": "Case Workflow", "purpose": "一次拟办必须经过的状态迁移"},
+    {"id": "rule_policy", "label": "Rule/Policy", "purpose": "职责证据、主协办和复核边界"},
+    {"id": "knowledge", "label": "Responsibility Knowledge", "purpose": "职责、权限、组织与有效版本"},
+    {"id": "tool", "label": "Tool", "purpose": "当前状态允许调用的无副作用能力"},
+    {"id": "memory", "label": "Case History", "purpose": "同一 RoutingCase 的历史事件与复核记录"},
+    {"id": "glossary", "label": "Glossary", "purpose": "政务职责和拟办统一术语"},
+    {"id": "response", "label": "Response", "purpose": "拟办结论、证明、证据和复核原因的表达契约"}
+  ]
+}

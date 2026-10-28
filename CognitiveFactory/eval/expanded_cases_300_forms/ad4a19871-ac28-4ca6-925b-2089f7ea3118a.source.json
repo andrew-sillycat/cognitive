@@ -1,0 +1,228 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+  "source_fingerprint": "45b6bca02fa2de7e614ffa0047a633a2ea561bc39ca268737918d6b40dfbb3e1",
+  "package_fingerprint": "236e9bcbbfe50a0e6959b72c91b7fe7770dc185c554c1976a5b1c1eafd499b1d",
+  "document": {
+    "title": "深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "32d9cd1540c996a80e18598da99653f87d68c5571306d2072680367ccfc4a05b",
+      "path": "验证数据集-300-md/ad4a19871-ac28-4ca6-925b-2089f7ea3118a_深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业/深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次.docx.md",
+      "name": "深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次.docx.md",
+      "format": "docx",
+      "size_bytes": 1241,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "2f5be2fcd8c51e43dc6533bc403dbc5b1f8c29dc61d5675357ca9638d61cb3f1",
+      "path": "验证数据集-300-md/ad4a19871-ac28-4ca6-925b-2089f7ea3118a_深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业/附件：《深圳市工业及其他产业用地供应管理办法》重点产业项目认定标准（第二次征求意见稿）.docx.md",
+      "name": "附件：《深圳市工业及其他产业用地供应管理办法》重点产业项目认定标准（第二次征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 13890,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1172,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次.docx.md\n\n深圳市发展和改革委员会关于征求\n《〈深圳市工业及其他产业用地供应\n管理办法〉重点产业项目认定标准\n（第二次征求意见稿）》意见的函\n\n各有关单位：\n\n《深圳市工业及其他产业用地供应管理办法》（深府规〔2026〕4号）（以下简称《管理办法》）已于近期印发。《管理办法》第四十四条要求市发展改革委会同各产业部门开展重点产业项目标准认定的修编工作。前期，我委就《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（征求意见稿）》征求各相关单位意见，我委在充分研究吸收各单位意见的基础上，进一步完善形成《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》，现再次征求你单位意见。请于5月9日前将意见书面反馈我委，无意见也请反馈。\n\n专此致函。\n\n附件：《深圳市工业及其他产业用地供应管理办法》重\n\n点产业项目认定标准（第二次征求意见稿）\n\n深圳市发展和改革委员会\n\n2026年5月1日\n\n（联系人：张亦乐；电话：17649871728，18998617065）\n\n20261901",
+    "primary_text_sha256": "8f26136d9ad43d2c8d31d6ce3fc768d5257d7bd77ec94af6384c107d68480451",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 10,
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-d5938b3decdbbd6ebc49",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-52352355147734d81470",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-19a5fa8041140968f491",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6dacd152ad92780bf5a6",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2f82c0835cba9b7d922e",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-94bd294781a3f1414347",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-af63b272e3fa569d3655",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区金融服务中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0cf447ba7f67b5bf4d0a",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-310a0fde6a4db31168b2",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8daec9c92b15b0023966",
+      "case_id": "ad4a19871-ac28-4ca6-925b-2089f7ea3118a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:3a17eb452bb2cfdd131ffae78d093992fe4c502d1384927e586dbc84eec0fa47",
+      "quote": "转办意见：接市发展和改革委员会关于征求《〈深圳市工业及其他产业用地供应管理办法〉重点产业项目认定标准（第二次征求意见稿）》意见的函，转请区发改局牵头，会同区科工信局、区教育局、区卫健局、区住建局、区商务局、区金融服务中心、区文广旅体局、市交通运输局福田局、市规自局福田局研提意见",
+      "locator": "chars:157-296",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

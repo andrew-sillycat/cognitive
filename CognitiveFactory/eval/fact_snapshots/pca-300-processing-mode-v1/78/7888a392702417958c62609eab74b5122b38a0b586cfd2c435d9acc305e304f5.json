@@ -1,0 +1,543 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "cbee8eed10e3464a103420922441069158e4ed5bc9e4378eb0dbac1744d4c96b",
+    "extraction_context_fingerprint": "95de1e1ccd53af79ea5619d90b66a7c452ba92518b227207892819b192c31b99",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "7888a392702417958c62609eab74b5122b38a0b586cfd2c435d9acc305e304f5"
+  },
+  "packet_digest": "a89042a5e4f5a46935cc681b4faf4ae039a2b1735b53338525a7bf04072a2642",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a0e54ee2a-e5cf-4114-9927-3906f7c94768a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各区、各有关单位：\n求各区、各有关单位意见。\n请于6月3日（星期三）下班前将相关意见反馈我局，无意\n见也请书面反馈。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "相关意见",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "相关意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:115-124",
+                "quote": "各区、各有关单位：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:272-284",
+                "quote": "求各区、各有关单位意见。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:115-124",
+            "quote": "各区、各有关单位：",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:272-284",
+            "quote": "求各区、各有关单位意见。",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-311",
+            "quote": "请于6月3日（星期三）下班前将相关意见反馈我局，无意",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:312-320",
+            "quote": "见也请书面反馈。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各区、各有关单位：\n求各区、各有关单位意见。\n请于6月3日（星期三）下班前将相关意见反馈我局，无意\n见也请书面反馈。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "无意见",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "无意见的书面反馈",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:115-124",
+                "quote": "各区、各有关单位：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:272-284",
+                "quote": "求各区、各有关单位意见。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:115-124",
+            "quote": "各区、各有关单位：",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:272-284",
+            "quote": "求各区、各有关单位意见。",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-311",
+            "quote": "请于6月3日（星期三）下班前将相关意见反馈我局，无意",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:312-320",
+            "quote": "见也请书面反馈。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-53",
+        "quote": "## 文件：深圳市气象局关于征求《深圳市气象发展“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:125-151",
+        "quote": "根据全市专项规划编制工作安排，我局组织编制了《深圳市",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:152-182",
+        "quote": "气象发展“十五五”规划（征求意见稿）》（以下简称《规划》），",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:183-212",
+        "quote": "并完成第一次意见征集和修改完善。近期，结合国省气象发展“十",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:213-241",
+        "quote": "五五”规划衔接意见和市发改委初审意见，对《规划》相关内容",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:242-271",
+        "quote": "进行完善和调整，形成《规划》（第二次征求意见稿），现再次征",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:272-284",
+        "quote": "求各区、各有关单位意见。",
+        "source_ref": "seg-012"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:285-311",
+            "quote": "请于6月3日（星期三）下班前将相关意见反馈我局，无意",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:312-320",
+            "quote": "见也请书面反馈。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "相关意见",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "相关意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:312-320",
+            "quote": "见也请书面反馈。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "无意见",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "无意见的书面反馈",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:115-124",
+            "quote": "各区、各有关单位：",
+            "source_ref": "seg-006"
+          },
+          {
+            "locator": "正文:272-284",
+            "quote": "求各区、各有关单位意见。",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:285-311",
+            "quote": "请于6月3日（星期三）下班前将相关意见反馈我局，无意",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:312-320",
+            "quote": "见也请书面反馈。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:115-124",
+                "quote": "各区、各有关单位：",
+                "source_ref": "seg-006"
+              },
+              {
+                "locator": "正文:272-284",
+                "quote": "求各区、各有关单位意见。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "相关意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "无意见的书面反馈|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 2,
+        "work_item_count": 2,
+        "responsibility_matter_count": 2,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "反馈意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

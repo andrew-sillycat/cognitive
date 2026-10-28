@@ -24,6 +24,7 @@ from archive_helper import (  # noqa: E402
     save_manifest,
     sha256_hex,
     verify_entry,
+    verify_no_duplicate_archivepaths,
 )
 
 SRC = b"package action\nfunc A(){}\nfunc B(){}\n"
@@ -217,6 +218,70 @@ class ProvenanceContractTest(GitRepoTestCase):
                            source_commit=head,
                            sections=[{"start": 2, "end": 2, "symbol": "B"},
                                      {"start": 1, "end": 1, "symbol": "A"}])
+
+    def test_same_origpath_different_commits_different_dest_register(self):
+        # A single source file archived from two different commits to two
+        # different destinations must register two records (no conflict).
+        lines = SRC.splitlines(keepends=True)
+        slice1 = b"".join(lines[1:2])  # "func A(){}\n"
+        d1 = self.root / "old_argue" / "a1.go"
+        d1.write_bytes(slice1)
+        m = load_manifest(self.manifest)
+        # Register the first slice from HEAD while the worktree still matches.
+        self.assertTrue(register_entry(
+            m, self.root, self.orig_rel, "old_argue/a1.go",
+            reason="archived", scope="snippet", entry="e",
+            source_commit=self.head, sections=[{"start": 2, "end": 2, "symbol": "A"}]))
+
+        # Rewrite the source and commit a second version.
+        v2 = b"package action\nfunc A(){}\nfunc B(){}\nfunc C(){}\n"
+        head2 = self._commit(self.orig_rel, v2, "add C")
+        lines2 = v2.splitlines(keepends=True)
+        slice2 = b"".join(lines2[1:2])  # same first func line
+        d2 = self.root / "old_argue" / "a2.go"
+        d2.write_bytes(slice2)
+        self.assertTrue(register_entry(
+            m, self.root, self.orig_rel, "old_argue/a2.go",
+            reason="archived", scope="snippet", entry="e",
+            source_commit=head2, sections=[{"start": 2, "end": 2, "symbol": "A"}]))
+        self.assertEqual(len(m["entries"]), 2)
+        # Independent verification of both records re-derives against their own commit.
+        for entry in m["entries"]:
+            self.assertEqual(verify_entry(entry, self.root), [], entry)
+        self.assertEqual(verify_no_duplicate_archivepaths(m["entries"]), [])
+
+    def test_same_destination_different_source_conflicts(self):
+        # The same archive destination with a different source/hash/sections
+        # must conflict, never overwrite.
+        d = self.root / "old_argue" / "action.go"
+        d.write_bytes(SRC)
+        m = load_manifest(self.manifest)
+        register_entry(m, self.root, self.orig_rel, "old_argue/action.go",
+                       reason="retired", scope="full", entry="e")
+        # Now register a different source path to the same destination.
+        other = self.root / "platform" / "other.go"
+        other.write_bytes(b"package action\nfunc X(){}\n")
+        _git(self.root, "add", "platform/other.go")
+        _git(self.root, "commit", "-qm", "other")
+        d2 = self.root / "old_argue" / "action.go"
+        d2.write_bytes(b"package action\nfunc X(){}\n")
+        with self.assertRaises(ArchiveConflictError):
+            register_entry(m, self.root, "platform/other.go", "old_argue/action.go",
+                           reason="retired", scope="full", entry="e")
+
+    def test_existing_manifest_with_duplicate_archivepaths_rejected(self):
+        # verify_no_duplicate_archivepaths rejects two differing records for the
+        # same destination, while identical records do not need a second item.
+        base = {
+            "reason": "retired", "scope": "full", "entry": "e",
+            "source_commit": self.head, "source_sha256": sha256_hex(SRC),
+            "archive_sha256": sha256_hex(SRC), "sections": [],
+        }
+        a = dict(base, origpath=self.orig_rel, archivepath="old_argue/action.go")
+        b = dict(base, origpath="platform/other.go", archivepath="old_argue/action.go")
+        self.assertEqual(verify_no_duplicate_archivepaths([a, b]),
+                         ["duplicate archivepath 'old_argue/action.go' with differing records"])
+        self.assertEqual(verify_no_duplicate_archivepaths([a]), [])
 
 
 class VerifyContractTest(GitRepoTestCase):

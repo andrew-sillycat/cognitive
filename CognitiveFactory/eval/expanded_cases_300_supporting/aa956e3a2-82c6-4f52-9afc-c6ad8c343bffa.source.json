@@ -1,0 +1,451 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa",
+  "source_fingerprint": "c897ebb3625eb8f673e508b3ab070f707e5b51a526955658cb409e12a959cfc2",
+  "package_fingerprint": "cdb8a1ec63e71ae2969bb09b14624a7e01a928f1eeb351a95c017f4cd6ce99d0",
+  "document": {
+    "title": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案",
+    "sender": "",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 6,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "eaea052e53dddd14059c58f5e96af6e2191a119a16e01bc5105b0f6bcc361175",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案.docx.md",
+      "name": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案.docx.md",
+      "format": "docx",
+      "size_bytes": 2786,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "fac7e026fb157d4aab125347b5e9c1f247f3583eb79c1e92a8a2a601bc36c587",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）(1).pdf.md",
+      "name": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）(1).pdf.md",
+      "format": "pdf",
+      "size_bytes": 4553,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "fac7e026fb157d4aab125347b5e9c1f247f3583eb79c1e92a8a2a601bc36c587",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）.pdf.md",
+      "name": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 4553,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a688990f202461bd40524ab1ac1ceb7e554fb53216436be54893eec1bc025949",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.docx.md",
+      "name": "深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.docx.md",
+      "format": "docx",
+      "size_bytes": 5919,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "fb70373963c6a90b95c1c8af9119831e74eafd244aefa696c9b5dd9f8151f73a",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件1-1.pdf.md",
+      "name": "福府〔2026〕8号D36附件1-1.pdf.md",
+      "format": "pdf",
+      "size_bytes": 14076,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "81f79ffffb96c0218d51aa370d6ee02daaf1326f3966aee3693e7f915ab4c554",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件1.docx.md",
+      "name": "福府〔2026〕8号D36附件1.docx.md",
+      "format": "docx",
+      "size_bytes": 2206,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "297c7324fec385d11b621fd904d92be39582aa5043c5e4e81e2eca06a6ebf469",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件2.xlsx.md",
+      "name": "福府〔2026〕8号D36附件2.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 16460,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "2b615fb6645bf56644f362b7a5ef8554e235a4c90b05800feb52502b2e77b1c2",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件3.pdf.md",
+      "name": "福府〔2026〕8号D36附件3.pdf.md",
+      "format": "pdf",
+      "size_bytes": 2526,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "c32ca046600bec6b55449716086925defae357eeb54b7b67d062c73422cf0b97",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.ofd.md",
+      "name": "深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.ofd.md",
+      "format": "ofd",
+      "size_bytes": 6050,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6fb02d7b25f180e089f6f1acebc08cf834fe57954515a503b7d4d8a7e3f029b4",
+      "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3600,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案.docx.md\n\n新皇岗口岸联检大楼北广场北侧地下连通道\n\n工程设计方案及建设时序安排方案\n\n一、设计方案\n\n根据2025年12月16日《关于市领导调研新皇岗口岸重建工作的交办事项》，新皇岗口岸联检大楼北广场北侧地下连通道工程建设内容包括：拆除广场北侧原有连桥、新建跨街连桥及地下连通道等。\n\n一是关于局部廊桥拆除方案。现状百合二路天桥进入新皇岗口岸联检北广场，天桥将影响大楼及北广场整体景观。因此需要对天桥进行局部拆除。拆除原有连桥约120米；拆除连接地铁E出口钢结构连桥及附属设施。该段廊桥位于联检大楼设计及概算批复红线外，其拆除工作不属于市建筑工务署已签订并完成结算的合同范围内拆除工程内容。\n\n二是新建天桥及地下通道方案。新建天桥及地下通道属于市政交通设施，建成后天桥及地下通道两侧地块内通道所需的梯道、电梯等设施 24 小时对外开放,保证通道的公共属性。其中：天桥跨同合路长度约55.5米，宽8米，自西向东衔接地下通道；地下通道长度约44米，宽6米，自北向南接入地铁下沉广场。配套设置1组楼梯、3部电梯，以及防排烟、消防等相关系统，2座箱变及连接电缆。新建廊桥国际二层平台风雨连廊约40米，宽8米。新建皇岗口岸地铁站下沉广场风雨连廊约40米，宽8米。\n\n二、分期建设时序安排方案\n\n为预留北广场必要建设时间，2026年5月前需要完成局部廊桥拆除。经专家评估，地下连通道及天桥因必要工期，无法与口岸联检楼同步建成投入使用。具体时序安排如下：\n\n一期安排：2026年4月，在廊桥国际平台处新建临时垂直电梯。2026年6月前，拆除现状连廊。因现状廊桥局部截断后将成为断头桥，廊桥拆除后至地下通道建成前，将存在8至10个月过渡期。为保障居民旅客基本通行需求，需增设一部无障碍电梯由廊桥连接地面。经比选论证，过渡期采用灯控路口过街方案。\n\n二期安排：2026年7月10日启动，2027年上半年完成：新建过街天桥、地下通道、廊桥国际二层平台及下沉广场风雨连廊，回迁临时电梯。为避免出现舆情问题，在廊桥国际二层接新建天桥处、地铁站下沉广场增设二处风雨连廊。为避免反复开挖新建道路，影响口岸市政供给管线，通道施工采用顶管法。\n\n三、附图\n\n（现状航拍照片）\n\n（现状效果示意图）\n\n（建设内容示意图）\n\n（联检大楼视角鸟瞰效果图）\n\n（北广场视角人视效果图）\n\n（地下通道人视效果图）\n\n（新建天桥人视效果图）",
+    "primary_text_sha256": "8b83093d9c92fce54c46c0bf9fc08dc39118063375d51f79f823e3dfe05bde61",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 8,
+      "input_file_count": 1,
+      "omitted_attachment_count": 7
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a688990f202461bd40524ab1ac1ceb7e554fb53216436be54893eec1bc025949",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:104-271",
+            "source_quote": "为坚决贯彻省、市工作部署，加快推进新皇岗口岸周边交通完善及城市环境建设，落实2025年12月16日《关于市领导调研新皇岗口岸重建工作的交办事项》及2026年1月16日《皇岗口岸重建指挥部会议纪要》要求：“该工程作为新皇岗口岸联检大楼配套项目，按“市投区建”模式由福田区负责实施，工程相关费用由市发展改革委在联检大楼项目概算内调剂列支。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:274-394",
+            "source_quote": "福田区立即成立由区政府主要领导周江涛同志为组长的工作专班，统筹推进新皇岗口岸周边配套工程建设及交通保障工作，并会同相关单位、组织行业专家共同研究，形成皇岗口岸联检大楼北广场北侧地下连通道工程（以下简称“地下连通道工程”）方案及建设时序方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:396-465",
+            "source_quote": "福田区已就该方案多次组织居民座谈并完成公示，向皇岗口岸重建指挥部作专题汇报，组织专家研究指导完善方案，会同市府办征求了7个市相关部门意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1585-1619",
+            "source_quote": "报送请示后，经市府办征询市发改委、市财政局、市司法局、市审计局意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "c32ca046600bec6b55449716086925defae357eeb54b7b67d062c73422cf0b97",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:224-254",
+            "source_quote": "目，按“市投区建”模式由福田区负责实施，工程相关费用由市发",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:346-375",
+            "source_quote": "并会同相关单位、组织行业专家共同研究，形成皇岗口岸联检大",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:442-471",
+            "source_quote": "岸重建指挥部作专题汇报，组织专家研究指导完善方案，会同市",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6fb02d7b25f180e089f6f1acebc08cf834fe57954515a503b7d4d8a7e3f029b4",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:419-445",
+            "source_quote": "检大楼配套项目,按“市投区建”模式由福田区负责实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:800-829",
+            "source_quote": "六、我厅会同福田区对方案进行了核改（花脸稿详见意见附件）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1326-1341",
+            "source_quote": "此件市领导已批示，请遵照办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "fb70373963c6a90b95c1c8af9119831e74eafd244aefa696c9b5dd9f8151f73a",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件1-1.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:245-268",
+            "source_quote": "区建”模式由福田区负责实施，与大楼同步完工。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "297c7324fec385d11b621fd904d92be39582aa5043c5e4e81e2eca06a6ebf469",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件2.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2112-2202",
+            "source_quote": "|  |  | 2、建议科学研判广场北侧地下连通道及新建跨街连桥的交通需求，并结合《城市人行天桥与人行地道技术规范》(CJJ69-1995)，进一步复核地下连通道及天桥的建设规模。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2202-2335",
+            "source_quote": "| 采纳，复核情况：1.根据交通预测及现状调查，廊桥国际往返地铁口的地面过街人流量约为900人次/小时（含天桥与地面共同承担），其中未来因皇岗口岸启用新增的同合路方向过街需求约150人次/小时，叠加后预计百合二路—同合路交叉口高峰小时总过街量约1050人次/小时。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3325-3432",
+            "source_quote": "| 十一 | 福田区城市管理和综合执法局 | 施工拆除廊桥国际二层平台风雨连廊涉及到景观照明设施，请保护性拆除连桥上的景观照明设施，灯具拆除前请提前与景观部项目负责人，并在施工完成后恢复相关设备设施，确保正常亮灯。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4705-4767",
+            "source_quote": "|  |  | 十一、根据指挥部会议纪要该通道拟暂缓建设，建议在后续连通工程管理中明确后续施工时序及配合事项和约定开通时间。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5950-5991",
+            "source_quote": "|  |  | 2、复核慢行系统的人流量及规模，优化天桥造型，兼顾经济适用与美观;",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5991-6012",
+            "source_quote": "3、复核桥梁结构的自振频率，优化结构设计;",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 5,
+      "section_count": 17,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "a688990f202461bd40524ab1ac1ceb7e554fb53216436be54893eec1bc025949",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:104-271",
+            "source_quote": "为坚决贯彻省、市工作部署，加快推进新皇岗口岸周边交通完善及城市环境建设，落实2025年12月16日《关于市领导调研新皇岗口岸重建工作的交办事项》及2026年1月16日《皇岗口岸重建指挥部会议纪要》要求：“该工程作为新皇岗口岸联检大楼配套项目，按“市投区建”模式由福田区负责实施，工程相关费用由市发展改革委在联检大楼项目概算内调剂列支。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:274-394",
+            "source_quote": "福田区立即成立由区政府主要领导周江涛同志为组长的工作专班，统筹推进新皇岗口岸周边配套工程建设及交通保障工作，并会同相关单位、组织行业专家共同研究，形成皇岗口岸联检大楼北广场北侧地下连通道工程（以下简称“地下连通道工程”）方案及建设时序方案。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:396-465",
+            "source_quote": "福田区已就该方案多次组织居民座谈并完成公示，向皇岗口岸重建指挥部作专题汇报，组织专家研究指导完善方案，会同市府办征求了7个市相关部门意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1585-1619",
+            "source_quote": "报送请示后，经市府办征询市发改委、市财政局、市司法局、市审计局意见。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "c32ca046600bec6b55449716086925defae357eeb54b7b67d062c73422cf0b97",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/深圳市福田区人民政府关于提请审定皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案的.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:224-254",
+            "source_quote": "目，按“市投区建”模式由福田区负责实施，工程相关费用由市发",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:346-375",
+            "source_quote": "并会同相关单位、组织行业专家共同研究，形成皇岗口岸联检大",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:442-471",
+            "source_quote": "岸重建指挥部作专题汇报，组织专家研究指导完善方案，会同市",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6fb02d7b25f180e089f6f1acebc08cf834fe57954515a503b7d4d8a7e3f029b4",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:419-445",
+            "source_quote": "检大楼配套项目,按“市投区建”模式由福田区负责实施。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:800-829",
+            "source_quote": "六、我厅会同福田区对方案进行了核改（花脸稿详见意见附件）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1326-1341",
+            "source_quote": "此件市领导已批示，请遵照办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "fb70373963c6a90b95c1c8af9119831e74eafd244aefa696c9b5dd9f8151f73a",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件1-1.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:245-268",
+            "source_quote": "区建”模式由福田区负责实施，与大楼同步完工。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "297c7324fec385d11b621fd904d92be39582aa5043c5e4e81e2eca06a6ebf469",
+        "path": "验证数据集-300-md/aa956e3a2-82c6-4f52-9afc-c6ad8c343bffa_新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案/福府〔2026〕8号D36附件2.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2112-2202",
+            "source_quote": "|  |  | 2、建议科学研判广场北侧地下连通道及新建跨街连桥的交通需求，并结合《城市人行天桥与人行地道技术规范》(CJJ69-1995)，进一步复核地下连通道及天桥的建设规模。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2202-2335",
+            "source_quote": "| 采纳，复核情况：1.根据交通预测及现状调查，廊桥国际往返地铁口的地面过街人流量约为900人次/小时（含天桥与地面共同承担），其中未来因皇岗口岸启用新增的同合路方向过街需求约150人次/小时，叠加后预计百合二路—同合路交叉口高峰小时总过街量约1050人次/小时。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3325-3432",
+            "source_quote": "| 十一 | 福田区城市管理和综合执法局 | 施工拆除廊桥国际二层平台风雨连廊涉及到景观照明设施，请保护性拆除连桥上的景观照明设施，灯具拆除前请提前与景观部项目负责人，并在施工完成后恢复相关设备设施，确保正常亮灯。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4705-4767",
+            "source_quote": "|  |  | 十一、根据指挥部会议纪要该通道拟暂缓建设，建议在后续连通工程管理中明确后续施工时序及配合事项和约定开通时间。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5950-5991",
+            "source_quote": "|  |  | 2、复核慢行系统的人流量及规模，优化天桥造型，兼顾经济适用与美观;",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5991-6012",
+            "source_quote": "3、复核桥梁结构的自振频率，优化结构设计;",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案.ofd.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）(1).pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "新皇岗口岸联检大楼北广场北侧地下连通道工程设计方案及建设时序安排方案（花脸稿）.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "福府〔2026〕8号D36附件1.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "福府〔2026〕8号D36附件3.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

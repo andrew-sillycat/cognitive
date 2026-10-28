@@ -1,0 +1,395 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+  "source_fingerprint": "088f33dd09913118f133aff9100156226f525a8ff688b599490e40e0e3b650cd",
+  "package_fingerprint": "e02b56c13b1c6061bbb441c6e18951468c364b869f7df88bd0b74c2057d64bdb",
+  "document": {
+    "title": "深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函",
+    "sender": "深圳市市场监督管理局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7d93661c93618a97803ef1cc991b54f5b2cc56ebd9712ecd1ee8a25349a34e7f",
+      "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.doc.md",
+      "name": "深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.doc.md",
+      "format": "md",
+      "size_bytes": 73429,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b758aa571ac0bea63497e8d819a153a54ffb14073d54dcaffd2db518d70e20ca",
+      "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 71258,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "",
+    "primary_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 0,
+      "input_file_count": 0,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "7d93661c93618a97803ef1cc991b54f5b2cc56ebd9712ecd1ee8a25349a34e7f",
+        "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:87-175",
+            "source_quote": "按照《深圳市“十五五”专项规划编制计划》要求，我局牵头编制《深圳市知识产权保护和运用“十五五”规划》，在前期第一次征求意见稿的基础上，认真梳理吸纳合理意见，形成新的征求意见稿。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4468-4502",
+            "source_quote": "力争在“十五五”期间，全市办理知识产权行政裁决案件达1000件以上。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4779-4819",
+            "source_quote": "健全跨区域、跨部门知识产权行政执法保护协作机制，强化执法司法协作配合与标准统一。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4964-4997",
+            "source_quote": "强化行政调解协议司法确认工作机制，加大专利确权与侵权协同衔接配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8494-8537",
+            "source_quote": "高质量承办好文化强国建设高峰论坛，强化文博会交易功能，打造全球最重要文化博览交易平台。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10580-10659",
+            "source_quote": "全面推进质押登记线上办理和质押信息公示共享，推动深圳知识产权保护中心、国家知识产权局商标业务深圳受理窗口提升质押登记服务质效，持续提升质押融资服务便利化程度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11857-11902",
+            "source_quote": "拓展知识产权公共服务“一窗通办”业务范围，推动各类业务线上线下“同标准受理、无差别办理”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14491-14580",
+            "source_quote": "深圳市市场监督管理局（深圳市知识产权局）会同有关部门实行动态监测和定期评估机制，设置关键指标跟踪体系，对规划落实情况开展监督检查工作，及时总结宣传典型经验，研究改进规划实施工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14621-14703",
+            "source_quote": "按照《深圳市“十五五”专项规划编制计划》要求，深圳市市场监督管理局（知识产权局）负责编制市级专项规划《深圳市知识产权保护和运用“十五五”规划》（以下简称《规划》）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15095-15208",
+            "source_quote": "深圳市市场监督管理局（知识产权局）主要负责同志、分管负责同志多次组织召开深圳市知识产权“十五五”规划编制专题工作会议，对规划编制工作进行动员部署和专题研究，并面向全市征集“十五五”期间的重要指标、重大项目、重点问题和创新举措；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18479-18600",
+            "source_quote": "| 14 | 市文化广电旅游体育局 | 一是建议第11点运用版权赋能文化产业发展中，将“高质量承办好文化强国建设高峰论坛，强化文博会交易功能”修改为：高质量承办好文化强国建设高峰论坛，打造全国全球最重要的文化博览交易平台，强化文博会交易功能。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18695-18802",
+            "source_quote": "| 17 | 市中级法院 | 一是建议5.构建知识产权协同保护格局中，“强化行政调解协议司法确认制度，开展专利确权与侵权联合审理不少于10场”修改为“强化行政调解协议司法确认制度，加大专利确权与侵权协同衔接配合”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19347-19469",
+            "source_quote": "| 24 | 深圳国际仲裁院 | 建议三、5.中的“加强知识产权纠纷仲裁工作，到2030年，每年办理知识产权仲裁案件不少于500宗”调整为“加强知识产权仲裁工作，持续提升知识产权仲裁专业化、国际化水平，吸引更多当事人选择仲裁解决知识产权纠纷”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21642-21702",
+            "source_quote": "| 11 | 行业协会代表 | 建议由行业协会牵头，联合龙头企业、科研院所组建产业知识产权创新联合体，共建高质量专利池。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "b758aa571ac0bea63497e8d819a153a54ffb14073d54dcaffd2db518d70e20ca",
+        "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:4357-4379",
+            "source_quote": "市办理知识产权行政裁决案件达1000件以上。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4654-4682",
+            "source_quote": "权行政执法保护协作机制，强化执法司法协作配合与标准统一。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4873-4882",
+            "source_quote": "侵权协同衔接配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8464-8487",
+            "source_quote": "高质量承办好文化强国建设高峰论坛，强化文博会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10618-10639",
+            "source_quote": "全面推进质押登记线上办理和质押信息公示共",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14665-14694",
+            "source_quote": "深圳市市场监督管理局（深圳市知识产权局）会同有关部门实行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14840-14869",
+            "source_quote": "市场监督管理局（知识产权局）负责编制市级专项规划《深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15310-15337",
+            "source_quote": "深圳市市场监督管理局（知识产权局）主要负责同志、分管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15337-15366",
+            "source_quote": "负责同志多次组织召开深圳市知识产权“十五五”规划编制专题",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18679-18695",
+            "source_quote": "产业发展中，将“高质量承办好文",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18711-18727",
+            "source_quote": "交易功能”修改为：高质量承办好",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18959-18974",
+            "source_quote": "专利确权与侵权协同衔接配合”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19480-19498",
+            "source_quote": "仲裁工作，到2030年，每年办理知",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21436-21452",
+            "source_quote": "建议由行业协会牵头，联合龙头企",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 28,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "7d93661c93618a97803ef1cc991b54f5b2cc56ebd9712ecd1ee8a25349a34e7f",
+        "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:87-175",
+            "source_quote": "按照《深圳市“十五五”专项规划编制计划》要求，我局牵头编制《深圳市知识产权保护和运用“十五五”规划》，在前期第一次征求意见稿的基础上，认真梳理吸纳合理意见，形成新的征求意见稿。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4468-4502",
+            "source_quote": "力争在“十五五”期间，全市办理知识产权行政裁决案件达1000件以上。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4779-4819",
+            "source_quote": "健全跨区域、跨部门知识产权行政执法保护协作机制，强化执法司法协作配合与标准统一。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4964-4997",
+            "source_quote": "强化行政调解协议司法确认工作机制，加大专利确权与侵权协同衔接配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8494-8537",
+            "source_quote": "高质量承办好文化强国建设高峰论坛，强化文博会交易功能，打造全球最重要文化博览交易平台。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10580-10659",
+            "source_quote": "全面推进质押登记线上办理和质押信息公示共享，推动深圳知识产权保护中心、国家知识产权局商标业务深圳受理窗口提升质押登记服务质效，持续提升质押融资服务便利化程度。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11857-11902",
+            "source_quote": "拓展知识产权公共服务“一窗通办”业务范围，推动各类业务线上线下“同标准受理、无差别办理”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14491-14580",
+            "source_quote": "深圳市市场监督管理局（深圳市知识产权局）会同有关部门实行动态监测和定期评估机制，设置关键指标跟踪体系，对规划落实情况开展监督检查工作，及时总结宣传典型经验，研究改进规划实施工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14621-14703",
+            "source_quote": "按照《深圳市“十五五”专项规划编制计划》要求，深圳市市场监督管理局（知识产权局）负责编制市级专项规划《深圳市知识产权保护和运用“十五五”规划》（以下简称《规划》）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15095-15208",
+            "source_quote": "深圳市市场监督管理局（知识产权局）主要负责同志、分管负责同志多次组织召开深圳市知识产权“十五五”规划编制专题工作会议，对规划编制工作进行动员部署和专题研究，并面向全市征集“十五五”期间的重要指标、重大项目、重点问题和创新举措；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18479-18600",
+            "source_quote": "| 14 | 市文化广电旅游体育局 | 一是建议第11点运用版权赋能文化产业发展中，将“高质量承办好文化强国建设高峰论坛，强化文博会交易功能”修改为：高质量承办好文化强国建设高峰论坛，打造全国全球最重要的文化博览交易平台，强化文博会交易功能。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18695-18802",
+            "source_quote": "| 17 | 市中级法院 | 一是建议5.构建知识产权协同保护格局中，“强化行政调解协议司法确认制度，开展专利确权与侵权联合审理不少于10场”修改为“强化行政调解协议司法确认制度，加大专利确权与侵权协同衔接配合”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19347-19469",
+            "source_quote": "| 24 | 深圳国际仲裁院 | 建议三、5.中的“加强知识产权纠纷仲裁工作，到2030年，每年办理知识产权仲裁案件不少于500宗”调整为“加强知识产权仲裁工作，持续提升知识产权仲裁专业化、国际化水平，吸引更多当事人选择仲裁解决知识产权纠纷”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21642-21702",
+            "source_quote": "| 11 | 行业协会代表 | 建议由行业协会牵头，联合龙头企业、科研院所组建产业知识产权创新联合体，共建高质量专利池。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "b758aa571ac0bea63497e8d819a153a54ffb14073d54dcaffd2db518d70e20ca",
+        "path": "验证数据集-300-md/a9be911d0-f407-4e8d-aef4-fb5c55859c93a_深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求/深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:4357-4379",
+            "source_quote": "市办理知识产权行政裁决案件达1000件以上。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4654-4682",
+            "source_quote": "权行政执法保护协作机制，强化执法司法协作配合与标准统一。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4873-4882",
+            "source_quote": "侵权协同衔接配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8464-8487",
+            "source_quote": "高质量承办好文化强国建设高峰论坛，强化文博会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10618-10639",
+            "source_quote": "全面推进质押登记线上办理和质押信息公示共",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14665-14694",
+            "source_quote": "深圳市市场监督管理局（深圳市知识产权局）会同有关部门实行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:14840-14869",
+            "source_quote": "市场监督管理局（知识产权局）负责编制市级专项规划《深圳市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15310-15337",
+            "source_quote": "深圳市市场监督管理局（知识产权局）主要负责同志、分管",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:15337-15366",
+            "source_quote": "负责同志多次组织召开深圳市知识产权“十五五”规划编制专题",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18679-18695",
+            "source_quote": "产业发展中，将“高质量承办好文",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18711-18727",
+            "source_quote": "交易功能”修改为：高质量承办好",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18959-18974",
+            "source_quote": "专利确权与侵权协同衔接配合”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:19480-19498",
+            "source_quote": "仲裁工作，到2030年，每年办理知",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21436-21452",
+            "source_quote": "建议由行业协会牵头，联合龙头企",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

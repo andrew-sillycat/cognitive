@@ -1,0 +1,149 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a8fa47c2a-5297-4b39-ba61-a10b171aba60a",
+  "source_fingerprint": "d295fd218723d49dbd0d57880c1426cdc3c6f1ba16442744e5d0f2e654f83597",
+  "package_fingerprint": "89dc3c7128ad74c18b53b57d481bdc7e4f7da587ee405eb1ea4d64a568297edc",
+  "document": {
+    "title": "关于会见中国人民银行数字货币研究所所长穆长春的交办事项",
+    "sender": "",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "444eef347b4fce43a205f16c31741ea7575f45888e26ae4e5e7adc8d1430070a",
+      "path": "验证数据集-300-md/a8fa47c2a-5297-4b39-ba61-a10b171aba60a_关于会见中国人民银行数字货币研究所所长穆长春的交办事项/关于会见中国人民银行数字货币研究所所长穆长春的交办事项.docx.md",
+      "name": "关于会见中国人民银行数字货币研究所所长穆长春的交办事项.docx.md",
+      "format": "docx",
+      "size_bytes": 1631,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "dfcc7c5926ca8e091a5707a54c353ca89d1a98af3945c91ce3fd3794da3a225d",
+      "path": "验证数据集-300-md/a8fa47c2a-5297-4b39-ba61-a10b171aba60a_关于会见中国人民银行数字货币研究所所长穆长春的交办事项/关于会见中国人民银行数字货币研究所所长穆长春的交办事项.ofd.md",
+      "name": "关于会见中国人民银行数字货币研究所所长穆长春的交办事项.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1678,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于会见中国人民银行数字货币研究所所长穆长春的交办事项.docx.md\n\n关于会见中国人民银行数字货币研究所所长\n\n穆长春的交办事项\n\n5月20日上午，覃伟中市长在五洲宾馆会见中国人民银行数字货币研究所（以下简称“央行数研所”）所长穆长春一行，就数字人民币研发应用及在深机构建设等事宜进行深入交流。市政府办公厅和市委金融办有关负责同志参加。交办事项如下：\n\n一、关于深化数字人民币应用场景推广应用事宜\n\n市委金融办会同央行数研所等单位，抢抓APEC会议在深举办重大契机，全力推动APEC主题数字人民币硬钱包落地投放；会同市市场监管局、市住房建设局等单位依托数字人民币智能合约技术，加快推进数字人民币在预付式消费、政府工程等领域布局应用。\n\n二、关于数字货币有关基础设施落地事宜\n\n市委金融办会同市财政局等部门主动对接相关部委，全力支持央行虚拟货币与加密资产监测分析平台、全国涉案虚拟货币集中统一管理平台在深圳落地，支持央行数研所在深布局数字人民币运营管理中心深圳分中心并在深纳统，更好支持深圳持续深化数字人民币应用与创新，共建数字人民币生态体系。\n\n三、关于深圳金融科技研究院撤销事宜\n\n市委金融办会同市委编办、市科创局、市财政局、福田区等部门，严格按照国家及央行机构改革部署要求，依法依规统筹做好深圳金融科技研究院撤销各项后续工作。\n\n以上交办事项，请各相关单位抓好落实。\n\n市政府办公厅\n\n2026年5月26日",
+    "primary_text_sha256": "af085623d3aa4a9a9c54011edfb98970c39bc1fbffc405efac3b18c8f529550a",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "dfcc7c5926ca8e091a5707a54c353ca89d1a98af3945c91ce3fd3794da3a225d",
+        "path": "验证数据集-300-md/a8fa47c2a-5297-4b39-ba61-a10b171aba60a_关于会见中国人民银行数字货币研究所所长穆长春的交办事项/关于会见中国人民银行数字货币研究所所长穆长春的交办事项.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:125-144",
+            "source_quote": "府办公厅和市委金融办有关负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:174-203",
+            "source_quote": "市委金融办会同央行数研所等单位，抢抓APEC会议在深举办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:314-341",
+            "source_quote": "市委金融办会同市财政局等部门主动对接相关部委，全力支",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:485-512",
+            "source_quote": "市委金融办会同市委编办、市科创局、市财政局、福田区等",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 4,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "dfcc7c5926ca8e091a5707a54c353ca89d1a98af3945c91ce3fd3794da3a225d",
+        "path": "验证数据集-300-md/a8fa47c2a-5297-4b39-ba61-a10b171aba60a_关于会见中国人民银行数字货币研究所所长穆长春的交办事项/关于会见中国人民银行数字货币研究所所长穆长春的交办事项.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:125-144",
+            "source_quote": "府办公厅和市委金融办有关负责同志参加。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:174-203",
+            "source_quote": "市委金融办会同央行数研所等单位，抢抓APEC会议在深举办",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:314-341",
+            "source_quote": "市委金融办会同市财政局等部门主动对接相关部委，全力支",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:485-512",
+            "source_quote": "市委金融办会同市委编办、市科创局、市财政局、福田区等",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "关于会见中国人民银行数字货币研究所所长穆长春的交办事项.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

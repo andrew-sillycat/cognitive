@@ -35,8 +35,8 @@ export function getGlossaryStats(): Promise<ServiceResult<unknown>> {
   return requestGlossaryJson<unknown>(`${BASE}/stats`)
 }
 
-export function getGlossaryTerms(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/terms`)
+export function getGlossaryTerms(params: Record<string,string> = {}): Promise<ServiceResult<unknown>> {
+  return requestGlossaryJson<unknown>(`${BASE}/terms?${new URLSearchParams(params)}`)
 }
 
 export function getGlossaryTerm(termId: string): Promise<ServiceResult<unknown>> {
@@ -75,7 +75,7 @@ export function createGlossaryDomain(payload: CreateDomainPayload): Promise<Serv
 export interface CreateTermPayload {
   term: string
   definition?: string
-  usage?: string
+  note?: string
   aliases?: string[]
   category?: string
 }
@@ -152,4 +152,8 @@ export function importGlossaryDictionary(file: File, dictKey?: string): Promise<
   formData.append('file', file)
   if (dictKey) formData.append('dict_key', dictKey)
   return postGlossaryFormData<unknown>(`${BASE}/dictionaries/import`, formData)
+}
+
+export async function updateGlossaryTerm(id: string, payload: {term:string; definition:string; note:string}): Promise<ServiceResult<unknown>> {
+ try { const response=await cognitiveFetch(`${BASE}/terms/${encodeURIComponent(id)}`,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});if(!response.ok)return {state:ServiceStateEnum.Error,data:null,message:await response.text()};return {state:ServiceStateEnum.Ready,data:await response.json(),message:''} }catch(error){return {state:ServiceStateEnum.Error,data:null,message:String(error)}}
 }

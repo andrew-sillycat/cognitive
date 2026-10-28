@@ -1,0 +1,119 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+  "source_fingerprint": "088f33dd09913118f133aff9100156226f525a8ff688b599490e40e0e3b650cd",
+  "package_fingerprint": "e02b56c13b1c6061bbb441c6e18951468c364b869f7df88bd0b74c2057d64bdb",
+  "document": {
+    "title": "深圳市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函",
+    "sender": "深圳市市场监督管理局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1031,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "",
+    "primary_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 0,
+      "input_file_count": 0,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "source_ref": "form:sha256:7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-fa8939785de11719c370",
+      "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+      "role": "lead",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "quote": "转办意见：接市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函，转请市市场监管局福田局牵头，会同区科工信局、区司法局、区金融中心、区人民法院研提意见",
+      "locator": "chars:144-240",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-807275d2fdd26e55987f",
+      "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "quote": "转办意见：接市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函，转请市市场监管局福田局牵头，会同区科工信局、区司法局、区金融中心、区人民法院研提意见",
+      "locator": "chars:144-240",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-b2903da4947a56c8a624",
+      "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+      "role": "co",
+      "unit": "区司法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "quote": "转办意见：接市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函，转请市市场监管局福田局牵头，会同区科工信局、区司法局、区金融中心、区人民法院研提意见",
+      "locator": "chars:144-240",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3d963a0d30329ed68d24",
+      "case_id": "a9be911d0-f407-4e8d-aef4-fb5c55859c93a",
+      "role": "co",
+      "unit": "区金融中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:7cfe4ab8114e58b6244cc4ee74cc680e79df71e73fbccaff8433163a946e6e26",
+      "quote": "转办意见：接市市场监督管理局关于征求《深圳市知识产权保护和运用“十五五”规划（第二次征求意见稿）》意见的函，转请市市场监管局福田局牵头，会同区科工信局、区司法局、区金融中心、区人民法院研提意见",
+      "locator": "chars:144-240",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

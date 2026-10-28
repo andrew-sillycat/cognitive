@@ -1,0 +1,125 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "acaf82437-2319-48f1-917b-f44ebb967575a",
+  "source_fingerprint": "5189f4f5c9f5e58fe9b357fbeaeb7e1e37324d0e6eae9a34b7c2ee1f8259db40",
+  "package_fingerprint": "cf4f35475bec3d689a90882439cbc96c7d91af4df96fb68e8a5330d25e945186",
+  "document": {
+    "title": "市政务和数据局关于征集2026年数字孪生建设场景的函",
+    "sender": "市政务和数据局",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "c1d6ebb0178e4f269368dcad3ad10196d5f200037959ca418001744903cb9c82",
+      "path": "验证数据集-300-md/acaf82437-2319-48f1-917b-f44ebb967575a_市政务和数据局关于征集2026年数字孪生建设场景的函/市政务和数据局关于征集2026年数字孪生建设场景的函.docx.md",
+      "name": "市政务和数据局关于征集2026年数字孪生建设场景的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1998,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6e6c66c275626d2a352d6b2500fe30135420bf09a0293cae2e5be1c8807ed871",
+      "path": "验证数据集-300-md/acaf82437-2319-48f1-917b-f44ebb967575a_市政务和数据局关于征集2026年数字孪生建设场景的函/市政务和数据局关于征集2026年数字孪生建设场景的函.ofd.md",
+      "name": "市政务和数据局关于征集2026年数字孪生建设场景的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2014,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市政务和数据局关于征集2026年数字孪生建设场景的函.docx.md\n\n市政务和数据局关于征集2026年数字孪生\n\n建设场景的函\n\n各有关单位：\n\n为加速推进我市数字孪生先锋城市建设，结合2026年提质增效“十大计划”，新增50个以上应急管理、智慧三防、生态环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编制《深圳市数字孪生先锋城市行动计划（2026年）》。为确保行动计划具备实战性与科学性，现面向市各有关单位征集2026年数字孪生应用场景建设内容。具体要求如下：\n\n本次征集的场景，聚焦通过BIM、CIM、人工智能、物联感知等技术，解决应急管理、城市治理等领域的难点、堵点。请各单位结合本领域重点工作，梳理2-3个数字孪生先锋城市建设场景，填报2026年深圳市数字孪生建设场景征集表（见附件），于6月2日前反馈我局，电子材料可通过粤政易同步反馈我局联系人。\n\n特此致函。\n\n附件：2026年深圳市数字孪生建设场景征集表\n\n（此页无正文）\n\n深圳市政务服务和数据管理局\n\n2026年5月26日\n\n（联系人：李芳、潘晓军，联系电话：18676774521、88121208）\n\n附件\n\n2026年深圳市数字孪生建设场景征集表\n\n填报单位：                    填报人：                 联系电话：\n\n| 序号 | 场景名称 | 建设目标 | 建设内容 | 牵头单位 | 配合单位 | 联系人及电话 | 备注 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 示例 | （示例）低空经济智能融合孪生应用 | 落实“低空经济”先锋发展战略，解决多机型混飞防碰撞及三维航路规划等痛点，支撑低空起降设施布局。 | 融合CIM三维空域网格数据，开发超低延时自适应路径规划算法；完成起降点高精度三维数字落图及空域设施网格化纳管。 | XXXX | XXXX | 张三138xxxx | 拟纳入“十五五”重点项目库 |\n| 1 |  |  |  |  |  |  |  |\n| 2 |  |  |  |  |  |  |  |",
+    "primary_text_sha256": "ad8e31becd7185bb785da40dc813b8f5361e3df857024ce5fb6cd8091432bd8a",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6e6c66c275626d2a352d6b2500fe30135420bf09a0293cae2e5be1c8807ed871",
+        "path": "验证数据集-300-md/acaf82437-2319-48f1-917b-f44ebb967575a_市政务和数据局关于征集2026年数字孪生建设场景的函/市政务和数据局关于征集2026年数字孪生建设场景的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:216-245",
+            "source_quote": "环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:643-674",
+            "source_quote": "序号场景名称建设目标建设内容牵头单位配合单位联系人及电话备注",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "6e6c66c275626d2a352d6b2500fe30135420bf09a0293cae2e5be1c8807ed871",
+        "path": "验证数据集-300-md/acaf82437-2319-48f1-917b-f44ebb967575a_市政务和数据局关于征集2026年数字孪生建设场景的函/市政务和数据局关于征集2026年数字孪生建设场景的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:216-245",
+            "source_quote": "环保等数字孪生高质量示范应用场景等工作部署，我局正牵头编",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:643-674",
+            "source_quote": "序号场景名称建设目标建设内容牵头单位配合单位联系人及电话备注",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市政务和数据局关于征集2026年数字孪生建设场景的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2300 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "909c42fafea500b27d32cfc20ec372cdfc313612ecbc08f9cbff07c78f47de58",
+    "extraction_context_fingerprint": "d7a840dbc33cb985cf7452240472e92798cc19eeb53562408928bd71cf08e122",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "2b0b5130ea19e489759185f4a3451e8e1b890746466ed782d32539ec5f6dfe10"
+  },
+  "packet_digest": "9a327d0dc6e0c29faf400f63f4c4cca1d283ddecdd1198db9008c2544bf54e8b",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "aa65c658e-03d4-49d2-8198-56ebbfaab2bfa",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "加快推进分类处置",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "形成工作台账",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "明确处置路径、年度固投任务、重要时间节点",
+            "concept_id": "action:E05"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全市土地整备利益统筹项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "工作台账",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "处置路径、年度固投任务、重要时间节点",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "推动项目实施提速提质提效，形成更多实物工作量和有效投资量",
+        "deliverables": [
+          {
+            "text": "工作台账",
+            "artifact_type": "台账"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:420-563",
+                "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "各区政府（含新区、合作区管委会，下同）",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:420-563",
+                "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:420-563",
+            "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5",
+          "AC-6",
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "梳理印发土地整备利益统筹项目政策工具、案例指引",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "定期开展调度、督促、协调工作",
+            "concept_id": "action:E16"
+          },
+          {
+            "text": "加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "按规定及时清退、转化",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "土地整备利益统筹项目政策工具、案例指引",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "调度、督促、协调工作",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "不具备实施条件的项目",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+        "deliverables": [
+          {
+            "text": "政策工具、案例指引",
+            "artifact_type": "指引"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:565-719",
+                "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "认真核对土地整备领域年度固投任务情况",
+            "concept_id": "action:E10"
+          }
+        ],
+        "objects": [
+          {
+            "text": "土地整备领域年度固投任务情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "做到实事求是、科学纳统、依法纳统、颗粒归仓",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市住房建设局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:721-797",
+            "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-9",
+          "AC-10",
+          "AC-11",
+          "AC-12",
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织开展总规五年评估与动态维护等工作",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "牵头推进总规指标落实工作",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "编制建设用地年度供应计划",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "细化至具体项目实施层面",
+            "concept_id": "action:E05"
+          },
+          {
+            "text": "明确具体项目、实施时序、年度计划、责任单位等",
+            "concept_id": "action:E05"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市国土空间总体规划（2021—2035年）》五年评估与动态维护等工作",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "总规指标落实工作",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "建设用地年度供应计划",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "具体项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "具体项目、实施时序、年度计划、责任单位等",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "deliverables": [
+          {
+            "text": "建设用地年度供应计划",
+            "artifact_type": "计划"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:821-966",
+                "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:821-966",
+                "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-14",
+          "AC-15",
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "指导各区政府抓紧出台分区规划实施方案",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "提前完善交通、教育、医疗等基础设施和公共服务配套",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "分区规划实施方案",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "交通、教育、医疗等基础设施和公共服务配套",
+            "type": "基础设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "为后续地块出让奠定基础",
+        "deliverables": [
+          {
+            "text": "分区规划实施方案",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:968-1080",
+                "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:968-1080",
+                "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:968-1080",
+            "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18",
+          "AC-19",
+          "AC-20",
+          "AC-21",
+          "AC-22",
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "全面科学精准做好房地产供需分析",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等",
+            "concept_id": "action:E08"
+          },
+          {
+            "text": "推动降低房地产去化周期",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "加快推进重点攻坚城市更新项目实施",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推进存量商办用房去库存",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推进符合条件的存量商办用房功能转换为保障性住房",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "推进既有非居住建筑物功能转换等工作",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "房地产供需分析",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "房地产去化周期",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "重点攻坚城市更新项目",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "存量商办用房",
+            "type": "建筑物",
+            "concept_id": null
+          },
+          {
+            "text": "符合条件的存量商办用房",
+            "type": "建筑物",
+            "concept_id": null
+          },
+          {
+            "text": "既有非居住建筑物",
+            "type": "建筑物",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "功能转换为保障性住房",
+            "target": "存量商办用房",
+            "change_type": "改造",
+            "change_dimensions": [
+              "用途"
+            ],
+            "normalization_status": "matched"
+          },
+          {
+            "text": "功能转换",
+            "target": "既有非居住建筑物",
+            "change_type": "改造",
+            "change_dimensions": [
+              "用途"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "加快构建房地产发展新模式",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "市住房建设局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1082-1296",
+                "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1082-1296",
+                "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-48",
+        "quote": "## 文件：关于研究土地整备领域固投及国土空间总体规划指标落实有关工作的会议纪要.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:56-92",
+        "quote": "深圳市人民政府办公厅                 2026年5月9日",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:94-113",
+        "quote": "关于研究土地整备领域固投及国土空间总体",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:115-130",
+        "quote": "规划指标落实有关工作的会议纪要",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:132-202",
+        "quote": "2026年5月6日下午，代金涛副市长主持召开市城市空间整备项目指挥部会议，研究土地整备领域固投及国土空间总体规划指标落实有关工作。纪要如下：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:204-402",
+        "quote": "会议听取了市规划和自然资源局的情况汇报，及各参会单位的意见和建议。会议指出，2026年是“十五五”开局之年和APEC会议在深举办之年，抓好固定资产投资工作十分重要，市规划和自然资源局及各相关单位要进一步提高政治站位、强化责任担当，树立和践行正确政绩观，坚决落实全市统一部署，坚持“保投产、保续建、促新开、增固投”，全力以赴推进固投提质增效，为全市经济社会高质量发展作出更大贡献。经研究，会议议定：",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:404-418",
+        "quote": "一、关于土地整备领域固投工作",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:799-819",
+        "quote": "二、关于国土空间总体规划指标落实有关工作",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:1298-1439",
+        "quote": "议题一参会人员：市发展改革委莫鹏，市财政局傅卓荣，市规划和自然资源局朱伟华、庄达宇，市住房建设局赵亮，市统计局胡锦敏，罗湖区政府夏东，南山区政府蔡淡宏，宝安区政府李宏涛，龙岗区政府丁正红，龙华区政府张智，坪山区政府金良富，光明区政府王崇峰，大鹏新区管委会罗伟恩，市前海管理局谢晖晖。",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:1441-1665",
+        "quote": "议题二参会人员：市发展改革委莫鹏，市教育局钟义应，市工业和信息化局谭岱，市民政局吴远翔，市规划和自然资源局王海江、钟浩彬，市生态环境局周岸标，市住房建设局王德响，市交通运输局周丽，市卫生健康委曾波，市城管和综合执法局黄立新，福田区政府冯瑞，罗湖区政府夏东，盐田区政府苏峰，南山区政府蔡淡宏，宝安区政府李宏涛，龙岗区政府丁正红，龙华区政府张智，坪山区政府金良富，光明区政府王崇峰，大鹏新区管委会罗伟恩，深汕特别合作区管委会张志华，市前海管理局谢晖晖。",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:1667-1697",
+        "quote": "分送：市长、副市长、市政府党组成员，市政府秘书长、副秘书长；",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:1699-1726",
+        "quote": "市发展改革委、教育局、工业和信息化局、民政局、财政局、",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:1728-1755",
+        "quote": "规划和自然资源局、生态环境局、住房建设局、交通运输局、",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:1757-1784",
+        "quote": "卫生健康委、统计局、城管和综合执法局、前海管理局，各区",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:1786-1800",
+        "quote": "政府（新区、合作区管委会）。",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:1802-1844",
+        "quote": "深圳市人民政府办公厅                    2026年5月11日印发",
+        "source_ref": "seg-022"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:420-563",
+            "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "加快推进分类处置",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "全市土地整备利益统筹项目",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "推动项目实施提速提质提效，形成更多实物工作量和有效投资量",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:420-563",
+            "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "形成工作台账",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "工作台账",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "工作台账",
+          "artifact_type": "台账"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": "推动项目实施提速提质提效，形成更多实物工作量和有效投资量",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:420-563",
+            "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "明确处置路径、年度固投任务、重要时间节点",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "处置路径、年度固投任务、重要时间节点",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "推动项目实施提速提质提效，形成更多实物工作量和有效投资量",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "梳理印发土地整备利益统筹项目政策工具、案例指引",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "土地整备利益统筹项目政策工具、案例指引",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "政策工具、案例指引",
+          "artifact_type": "指引"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "定期开展调度、督促、协调工作",
+          "concept_id": "action:E16"
+        },
+        "object": {
+          "text": "调度、督促、协调工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "按规定及时清退、转化",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "不具备实施条件的项目",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:721-797",
+            "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "认真核对土地整备领域年度固投任务情况",
+          "concept_id": "action:E10"
+        },
+        "object": {
+          "text": "土地整备领域年度固投任务情况",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "做到实事求是、科学纳统、依法纳统、颗粒归仓",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "组织开展总规五年评估与动态维护等工作",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "《深圳市国土空间总体规划（2021—2035年）》五年评估与动态维护等工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "牵头推进总规指标落实工作",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "总规指标落实工作",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "编制建设用地年度供应计划",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "建设用地年度供应计划",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "建设用地年度供应计划",
+          "artifact_type": "计划"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "细化至具体项目实施层面",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "具体项目",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "明确具体项目、实施时序、年度计划、责任单位等",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "具体项目、实施时序、年度计划、责任单位等",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "牵头推进总规指标落实工作",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:968-1080",
+            "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "指导各区政府抓紧出台分区规划实施方案",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "分区规划实施方案",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "分区规划实施方案",
+          "artifact_type": "方案"
+        },
+        "intent": {},
+        "scopes": [],
+        "purpose": "为后续地块出让奠定基础",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:968-1080",
+            "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "为后续地块出让奠定基础",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:968-1080",
+            "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "提前完善交通、教育、医疗等基础设施和公共服务配套",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "交通、教育、医疗等基础设施和公共服务配套",
+          "type": "基础设施",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "为后续地块出让奠定基础",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "全面科学精准做好房地产供需分析",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "房地产供需分析",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "推动降低房地产去化周期",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "房地产去化周期",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-20",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "加快推进重点攻坚城市更新项目实施",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "重点攻坚城市更新项目",
+          "type": "项目",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-21",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "推进存量商办用房去库存",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "存量商办用房",
+          "type": "建筑物",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-22",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "推进符合条件的存量商办用房功能转换为保障性住房",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "符合条件的存量商办用房",
+          "type": "建筑物",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "功能转换为保障性住房",
+          "target": "存量商办用房",
+          "change_type": "改造",
+          "change_dimensions": [
+            "用途"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-23",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "推进既有非居住建筑物功能转换等工作",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "既有非居住建筑物",
+          "type": "建筑物",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "功能转换",
+          "target": "既有非居住建筑物",
+          "change_type": "改造",
+          "change_dimensions": [
+            "用途"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "加快构建房地产发展新模式",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:420-563",
+            "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+            "source_ref": "seg-008"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:420-563",
+                "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "各区政府（含新区、合作区管委会，下同）",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:420-563",
+                "quote": "（一）市规划和自然资源局会同各区政府（含新区、合作区管委会，下同）按“优化一批、调整一批、清退一批、转化一批”原则对全市土地整备利益统筹项目加快推进分类处置，“一项目一策”形成工作台账，明确处置路径、年度固投任务、重要时间节点，推动项目实施提速提质提效，形成更多实物工作量和有效投资量。",
+                "source_ref": "seg-008"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:565-719",
+            "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:565-719",
+                "quote": "（二）市规划和自然资源局参照“全市百个城市更新项目攻坚行动”推进机制，梳理印发土地整备利益统筹项目政策工具、案例指引，定期开展调度、督促、协调工作，依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作，对不具备实施条件的项目按规定及时清退、转化。重要事项及时请示报告市政府。",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:721-797",
+            "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+            "source_ref": "seg-010"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市发展改革委",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          },
+          {
+            "text": "市住房建设局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:721-797",
+                "quote": "（三）市规划和自然资源局与市发展改革委、市住房建设局认真核对土地整备领域年度固投任务情况，做到实事求是、科学纳统、依法纳统、颗粒归仓。市统计局给予指导。",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:821-966",
+            "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+            "source_ref": "seg-012"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:821-966",
+                "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+                "source_ref": "seg-012"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:821-966",
+                "quote": "（一）市规划和自然资源局结合市委市政府工作部署及我市实际，组织开展《深圳市国土空间总体规划（2021—2035年）》（下称总规）五年评估与动态维护等工作，牵头推进总规指标落实工作，会同各区政府编制建设用地年度供应计划，并细化至具体项目实施层面，明确具体项目、实施时序、年度计划、责任单位等。",
+                "source_ref": "seg-012"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:968-1080",
+            "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+            "source_ref": "seg-013"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:968-1080",
+                "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+                "source_ref": "seg-013"
+              }
+            ]
+          },
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:968-1080",
+                "quote": "（二）市规划和自然资源局指导各区政府抓紧出台分区规划实施方案，推进拟供应地块涉及的规划研究、土地整备、管线迁改、场地清理等前期工作，对拟供应的居住用地提前完善交通、教育、医疗等基础设施和公共服务配套，为后续地块出让奠定基础。",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1082-1296",
+            "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+            "source_ref": "seg-014"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市住房建设局",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1082-1296",
+                "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+                "source_ref": "seg-014"
+              }
+            ]
+          },
+          {
+            "text": "市规划和自然资源局",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1082-1296",
+                "quote": "（三）市住房建设局结合我市国土空间、人口变化、产业发展、房地产市场实际，全面科学精准做好房地产供需分析，科学测算未来5—10年房地产市场的供应总量、供应结构、户型需求、供应计划等。同时，在总规框架内，多措并举、持续发力，推动降低房地产去化周期，会同市规划和自然资源局等单位加快推进重点攻坚城市更新项目实施、存量商办用房去库存、符合条件的存量商办用房功能转换为保障性住房、既有非居住建筑物功能转换等工作，加快构建房地产发展新模式。",
+                "source_ref": "seg-014"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "工作台账|台账",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "推动项目实施提速提质提效，形成更多实物工作量和有效投资量"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-4",
+          "AC-5",
+          "AC-6",
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "政策工具、案例指引|指引",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "依法依规加快推进土地整备利益统筹项目实施方案审批、规划审批、留用地土地出让、开工等工作"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "做到实事求是、科学纳统、依法纳统、颗粒归仓"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-9",
+          "AC-10",
+          "AC-11",
+          "AC-12",
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "建设用地年度供应计划|计划",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "牵头推进总规指标落实工作"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-14",
+          "AC-15",
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "分区规划实施方案|方案",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为后续地块出让奠定基础"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18",
+          "AC-19",
+          "AC-20",
+          "AC-21",
+          "AC-22",
+          "AC-23"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "加快构建房地产发展新模式"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 23,
+        "actor_scope_count": 6,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 6,
+        "work_item_count": 6,
+        "responsibility_matter_count": 6,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": true,
+      "atomicity_status": "requires_work_item_validation",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "会议纪要"
+        ],
+        "body_hits": [
+          "责任单位"
+        ],
+        "mixed_item_hits": [
+          "牵头",
+          "会同"
+        ],
+        "structural_units": [
+          "（一）",
+          "（二）",
+          "（三）",
+          "（一）",
+          "（二）",
+          "（三）",
+          "一、",
+          "二、"
+        ],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

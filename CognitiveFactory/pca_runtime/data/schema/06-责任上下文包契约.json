@@ -1,0 +1,75 @@
+{
+  "schema_version": "futian-responsibility-context-package/1.0",
+  "revision": "2026-08-18.oag-shadow-2",
+  "status": "shadow",
+  "purpose": "定义本体访问网关向角色裁决提供的统一责任上下文。结构化权责是主证据，检索只补充可核验原文，不直接产生主办协办结论。",
+  "input": {
+    "required": ["事项ID", "当前义务", "核心对象原词", "程序阶段", "原文证据"],
+    "forbidden": ["隐藏Gold", "案例期望主办", "案例期望协办", "评测正确答案"]
+  },
+  "output": {
+    "required": [
+      "事项事实",
+      "对象归一",
+      "明示责任",
+      "责任证据卡",
+      "冲突与缺口",
+      "查询回执",
+      "知识版本"
+    ],
+    "责任证据卡": {
+      "required": [
+        "单位",
+        "证据层级",
+        "明示责任",
+        "权责函数",
+        "权威职责",
+        "业务规则",
+        "检索补证",
+        "角色信号",
+        "资格状态",
+        "证据缺口"
+      ],
+      "资格状态": ["证明已闭合", "有结构化权责待裁决", "仅检索补证", "存在冲突"],
+      "证据层级": ["当前原文明示", "结构化权责", "权威原文补证", "检索线索"]
+    }
+  },
+  "invariants": [
+    "每张责任证据卡只对应一个当前事项和一个规范单位",
+    "结构化权责、组织关系和检索证据必须保留各自来源，不得合并成无来源摘要",
+    "RAG、FTS、向量相似或主题相关只能进入检索补证，不得单独形成主办或协办资格",
+    "权责证明闭合只形成角色资格，不替代多候选语义裁决",
+    "角色裁决不得新增责任上下文包之外的单位",
+    "模型只消费裁决视图，完整证据账本保留在运行轨迹中",
+    "上下文包不得读取隐藏Gold或案例答案",
+    "影子阶段不得改变正式路由结果，can_auto_submit保持false"
+  ],
+  "runtime_boundary": {
+    "mode": "shadow",
+    "rag_as_evidence_provider": true,
+    "rag_can_confirm_role": false,
+    "structured_authority_first": true,
+    "llm_comparative_adjudication": true,
+    "runtime_output_changed": false,
+    "can_auto_submit": false
+  },
+  "决策效果语义": {
+    "当前责任强证据": [
+      "required_current_co",
+      "authoritative_current_lead",
+      "preserve_collective_current_co"
+    ],
+    "当前角色候选": [
+      "recommended_current_co",
+      "recommended_current_co_role_slot",
+      "current_professional_input_candidate",
+      "default_current_lead",
+      "per_issuer_core_duty_lead_candidates"
+    ],
+    "仅候选或检索": [
+      "candidate_only",
+      "candidate_pool_only"
+    ],
+    "说明": "只解释已发布规则中的决策效果，不新增业务规则。当前责任强证据可进入角色比较，但仍不等于最终主办协办；当前角色候选必须继续补足当前独立义务或法定权责。"
+  }
+}

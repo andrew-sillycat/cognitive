@@ -1,0 +1,287 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1e56ebd9-452a-40b5-81b4-a42376e23b1da",
+  "source_fingerprint": "a091a11f0dcc7772218df1046ff0a4a38a0762f05705facc198b65e79a3330a8",
+  "package_fingerprint": "45aa85ea947059e10a0379e481b3b80f7f62a132e5c1343191395d4b4e62081d",
+  "document": {
+    "title": "市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》 意见的函",
+    "sender": "市海洋发展局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "3bbf52807004db5c95f2fd81477eb285fd080294f4613d98ace837f1e4003424",
+      "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/市海洋发展局关于征求《深圳市海洋+经济发展“十五五”规划+（二次征求意见稿）》+意见的函.ofd.md",
+      "name": "市海洋发展局关于征求《深圳市海洋+经济发展“十五五”规划+（二次征求意见稿）》+意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1553,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "b4b60f7a809e14ff34ae3647cc50f6bf0c40d9370b0090ecd32d25fa07aacaf3",
+      "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件1：深圳市海洋经济发展“十五五”规划（二次征求意见稿）.doc.md",
+      "name": "附件1：深圳市海洋经济发展“十五五”规划（二次征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 34932,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "9e65a6772a302c5c27d1b09b0068be294bd749d24fb194a5c48d376bcf2f6f90",
+      "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件2：深圳市海洋经济发展“十五五”规划（重点项目清单、首次征求意见处理情况等）.docx.md",
+      "name": "附件2：深圳市海洋经济发展“十五五”规划（重点项目清单、首次征求意见处理情况等）.docx.md",
+      "format": "docx",
+      "size_bytes": 100101,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "f56abd8008610dca706a13cb8cc812703a98261c9dbb55e134d8729694acd8db",
+      "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件3：《深圳市海洋经济发展“十五五”规划（二次征求意见稿）》编制说明.docx.md",
+      "name": "附件3：《深圳市海洋经济发展“十五五”规划（二次征求意见稿）》编制说明.docx.md",
+      "format": "docx",
+      "size_bytes": 39130,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市海洋发展局关于征求《深圳市海洋+经济发展“十五五”规划+（二次征求意见稿）》+意见的函.ofd.md\n\n## 第 1 页\n\n深圳市海洋发展局\n深海发函〔2026〕256号\n市海洋发展局关于征求《深圳市海洋经济发展\n“十五五”规划（二次征求意见稿）》\n意见的函\n各有关单位:\n2026年5月3日，国务院正式印发《海洋强国建设“十五\n五”规划》。为全面衔接国家规划，确保规划编制的科学性，我\n局在《深圳市海洋经济发展“十五五”规划（征求意见稿）》的\n基础上，充分吸收各部门意见建议，对规划内容进一步修订完善。\n现将《深圳市海洋经济发展“十五五”规划（二次征求意见稿）》\n再次发各单位征求意见，请各单位围绕具体内容，认真研提修改\n意见。请各区(含新区、特别合作区)及相关行业主管部门，核实\n辖区或主管产业的“十五五”期间重点项目情况，如有新增项目，\n也请一并报送。\n请于2026年5月29日(星期五)18:00前，将书面意见函复\n我局，逾期未反馈视为无意见。本文件尚处于制定阶段，相关内\n\n## 第 2 页\n\n容请勿外传。\n此函，请予支持为盼。\n附件：1.深圳市海洋经济发展“十五五”规划（二次征\n求意见稿）\n2.深圳市海洋经济发展“十五五”规划（重点项\n目清单、首次征求意见处理情况等）\n3.《深圳市海洋经济发展“十五五”规划（二次\n征求意见稿）》编制说明\n市海洋发展局\n2026年5月22日\n(联系人:张乐恺，联系电话：83949393、15012733566)\n公开方式：不予公开\n—2—",
+    "primary_text_sha256": "33b36da0a73a45e11a2a3cc1d6d3b013d35fa744194592334a3f06cd79cbbd00",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b4b60f7a809e14ff34ae3647cc50f6bf0c40d9370b0090ecd32d25fa07aacaf3",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件1：深圳市海洋经济发展“十五五”规划（二次征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:8605-8660",
+            "source_quote": "强化企业创新主体地位，建立涉海科技型企业梯度培育机制，支持企业牵头组建创新联合体，推动涉海龙头企业开放式创新。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10654-10693",
+            "source_quote": "深化国际航行船舶相关配套制度改革，为港澳台船员办理社会保险提供便利的经办服务；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11252-11326",
+            "source_quote": "提升国际合作开放水平，吸引全球涉海国际组织在深设立分支机构，强化全球海洋中心城市建设和国际红树林中心联动运行，积极承办高等级海洋国际会议及学术论坛；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "9e65a6772a302c5c27d1b09b0068be294bd749d24fb194a5c48d376bcf2f6f90",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件2：深圳市海洋经济发展“十五五”规划（重点项目清单、首次征求意见处理情况等）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2071-2246",
+            "source_quote": "| 20 | 探海游艇中国总部项目 | 深圳市探海游艇产业发展有限公司 | 产业发展 | 推动游艇中国总部落地深圳，将总部打造为游艇产业的决策中枢、资源整合中枢与协同赋能中枢，统筹负责游艇业务投资布局、品牌运营、供应链协同、高端人才集聚及国际市场拓展，布局游艇研发设计中心、游艇销售经营中心、游艇供应链管理中心、游艇展示中心、文旅发展中心等核心载体。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25860-25993",
+            "source_quote": "” | 根据《深圳市人民政府关于深圳市饮用水水源保护区优化调整事宜的通知》（深府函〔2019〕258号）等文件要求，以及市政府专题研究利用大山陂水库承办国际体育赛事事宜会议精神，大山陂-矿山水库饮用水源保护区取消后，水库水质仍按原水质目标管理，禁止在其水面开发建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26057-26189",
+            "source_quote": "| 根据《深圳市人民政府关于深圳市饮用水水源保护区优化调整事宜的通知》（深府函〔2019〕258号）等文件要求，以及市政府专题研究利用大山陂水库承办国际体育赛事事宜会议精神，大山陂-矿山水库饮用水源保护区取消后，水库水质仍按原水质目标管理，禁止在其水面开发建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:28642-28733",
+            "source_quote": "| 70 | 深圳港集团 | 发展目标板块（P8）建议新增：支持深圳国资发挥资源整合、投融资支撑及公共服务保障作用，打造海洋资源核心平台，牵头推进涉海重大项目与海洋产业生态体系构建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:28733-28785",
+            "source_quote": "| 深圳国资牵头推进相关工作，既能有效保障海洋经济发展的公共属性与战略导向，又能充分发挥市场主体活力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:33428-33480",
+            "source_quote": "| 部分采纳（深汕小漠汽车出口及海工装备集聚区提法需会同深汕特别合作区进一步研究，暂不纳入规划） |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:33541-33620",
+            "source_quote": "市级层面鼓励市属国有企业牵头，联合高校、科研机构与龙头企业，举办海洋新质生产力创新大赛，打造具有示范引领作用的全国标杆赛事品牌，以赛事聚资源、促转化、育生态。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f56abd8008610dca706a13cb8cc812703a98261c9dbb55e134d8729694acd8db",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件3：《深圳市海洋经济发展“十五五”规划（二次征求意见稿）》编制说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1319-1366",
+            "source_quote": "召开高规格专家咨询会，深圳海洋大学筹建负责人林间院士等7位专家和企业家代表对规划研提意见建议；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8473-8575",
+            "source_quote": "《规划》提出强化企业科技创新主体地位，“十五五”期间，市级海洋科技专项将大幅提高企业牵头或参与比例，涉海企业承接科技成果转化和产业化应用的能力将显著增强，有望带动更多企业跨过省级及以上科技型企业认定门槛。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:13011-13024",
+            "source_quote": "二是高端会议承办优势凸显。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 13,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "b4b60f7a809e14ff34ae3647cc50f6bf0c40d9370b0090ecd32d25fa07aacaf3",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件1：深圳市海洋经济发展“十五五”规划（二次征求意见稿）.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:8605-8660",
+            "source_quote": "强化企业创新主体地位，建立涉海科技型企业梯度培育机制，支持企业牵头组建创新联合体，推动涉海龙头企业开放式创新。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:10654-10693",
+            "source_quote": "深化国际航行船舶相关配套制度改革，为港澳台船员办理社会保险提供便利的经办服务；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11252-11326",
+            "source_quote": "提升国际合作开放水平，吸引全球涉海国际组织在深设立分支机构，强化全球海洋中心城市建设和国际红树林中心联动运行，积极承办高等级海洋国际会议及学术论坛；",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "9e65a6772a302c5c27d1b09b0068be294bd749d24fb194a5c48d376bcf2f6f90",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件2：深圳市海洋经济发展“十五五”规划（重点项目清单、首次征求意见处理情况等）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:2071-2246",
+            "source_quote": "| 20 | 探海游艇中国总部项目 | 深圳市探海游艇产业发展有限公司 | 产业发展 | 推动游艇中国总部落地深圳，将总部打造为游艇产业的决策中枢、资源整合中枢与协同赋能中枢，统筹负责游艇业务投资布局、品牌运营、供应链协同、高端人才集聚及国际市场拓展，布局游艇研发设计中心、游艇销售经营中心、游艇供应链管理中心、游艇展示中心、文旅发展中心等核心载体。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25860-25993",
+            "source_quote": "” | 根据《深圳市人民政府关于深圳市饮用水水源保护区优化调整事宜的通知》（深府函〔2019〕258号）等文件要求，以及市政府专题研究利用大山陂水库承办国际体育赛事事宜会议精神，大山陂-矿山水库饮用水源保护区取消后，水库水质仍按原水质目标管理，禁止在其水面开发建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26057-26189",
+            "source_quote": "| 根据《深圳市人民政府关于深圳市饮用水水源保护区优化调整事宜的通知》（深府函〔2019〕258号）等文件要求，以及市政府专题研究利用大山陂水库承办国际体育赛事事宜会议精神，大山陂-矿山水库饮用水源保护区取消后，水库水质仍按原水质目标管理，禁止在其水面开发建设。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:28642-28733",
+            "source_quote": "| 70 | 深圳港集团 | 发展目标板块（P8）建议新增：支持深圳国资发挥资源整合、投融资支撑及公共服务保障作用，打造海洋资源核心平台，牵头推进涉海重大项目与海洋产业生态体系构建。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:28733-28785",
+            "source_quote": "| 深圳国资牵头推进相关工作，既能有效保障海洋经济发展的公共属性与战略导向，又能充分发挥市场主体活力。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:33428-33480",
+            "source_quote": "| 部分采纳（深汕小漠汽车出口及海工装备集聚区提法需会同深汕特别合作区进一步研究，暂不纳入规划） |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:33541-33620",
+            "source_quote": "市级层面鼓励市属国有企业牵头，联合高校、科研机构与龙头企业，举办海洋新质生产力创新大赛，打造具有示范引领作用的全国标杆赛事品牌，以赛事聚资源、促转化、育生态。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "f56abd8008610dca706a13cb8cc812703a98261c9dbb55e134d8729694acd8db",
+        "path": "验证数据集-300-md/a1e56ebd9-452a-40b5-81b4-a42376e23b1da_市海洋发展局关于征求《深圳市海洋 经济发展“十五五”规划 （二次征求意见稿）》/附件3：《深圳市海洋经济发展“十五五”规划（二次征求意见稿）》编制说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1319-1366",
+            "source_quote": "召开高规格专家咨询会，深圳海洋大学筹建负责人林间院士等7位专家和企业家代表对规划研提意见建议；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8473-8575",
+            "source_quote": "《规划》提出强化企业科技创新主体地位，“十五五”期间，市级海洋科技专项将大幅提高企业牵头或参与比例，涉海企业承接科技成果转化和产业化应用的能力将显著增强，有望带动更多企业跨过省级及以上科技型企业认定门槛。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:13011-13024",
+            "source_quote": "二是高端会议承办优势凸显。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市海洋发展局关于征求《深圳市海洋+经济发展“十五五”规划+（二次征求意见稿）》+意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

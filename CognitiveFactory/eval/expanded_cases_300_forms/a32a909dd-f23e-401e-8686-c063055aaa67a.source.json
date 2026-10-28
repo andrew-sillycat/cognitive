@@ -1,0 +1,238 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+  "source_fingerprint": "3422a140bb092d1fd26c1321764ff20f7e2c443cc2b47b6b4f4736c4ae4b6b77",
+  "package_fingerprint": "af0f330655bbc2803f40fae4f16fdf913ee311ec87c0e7dc0bbf67c757410502",
+  "document": {
+    "title": "河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f7cb2ea342d359a4a4dec9b92d30e2afcb0deb64d5813affb0a766dc763b8208",
+      "path": "验证数据集-300-md/a32a909dd-f23e-401e-8686-c063055aaa67a_河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开/河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函.docx.md",
+      "name": "河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1594,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3014fd04dd077590148b95ba9255cb569379c0b2deb0517d38b3f62d8cd10b02",
+      "path": "验证数据集-300-md/a32a909dd-f23e-401e-8686-c063055aaa67a_河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开/附件1《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案（代拟稿）》编制说明.docx.md",
+      "name": "附件1《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案（代拟稿）》编制说明.docx.md",
+      "format": "docx",
+      "size_bytes": 8194,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "2ae9cb1e5e00c6959b4a86ba4ba61445ee0259ecd4bc143d93c53017c12c10ff",
+      "path": "验证数据集-300-md/a32a909dd-f23e-401e-8686-c063055aaa67a_河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开/附件2关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案（代拟稿）.docx.md",
+      "name": "附件2关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案（代拟稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 21473,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/a32a909dd-f23e-401e-8686-c063055aaa67a_河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开/附件3河套深港科技创新合作区深圳园区特定区域示意图.pdf.md",
+      "name": "附件3河套深港科技创新合作区深圳园区特定区域示意图.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1229,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函.docx.md\n\n河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施\n\n高度开放特殊监管体系的总体方案\n\n(代拟稿）》的函\n\n各有关单位：\n\n为落实国务院《河套深港科技创新合作区深圳园区发展规划》工作部署，高质量、高标准、高水平推进河套深港科技创新合作区深圳园区（以下简称深圳园区）建设，加快明确深圳园区分区监管布局，拟在深圳园区特定区域构建高度开放的特殊监管体系，以促进创新要素高效便捷流动。\n\n前期，我署已向各单位征求《关于河套深港科技创新合作区深圳园区分步实施封闭围网建设方案（征求意见稿）》意见，经深化完善后，编制形成《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案（代拟稿）》，现再次征求贵单位意见及建议。如有意见及建议，请于5月27日（星期三）下班前通过OA书面反馈，逾期未反馈的，视为无意见。\n\n专此致函，请予大力支持为盼。\n\n附件：1.关于河套深港科技创新合作区深圳园区特定区域分\n\n步实施高度开放特殊监管体系的总体方案（代拟稿）\n\n编制说明\n\n2.关于河套深港科技创新合作区深圳园区特定区域\n\n分步实施高度开放特殊监管体系的总体方案（代拟稿）\n\n3.河套深港科技创新合作区深圳园区特定区域示意图\n\n河套发展署\n\n2026年5月21日\n\n（联系人：王心仪，电话：17279678451）",
+    "primary_text_sha256": "cd4d933c092a0e48bd690f558ab7893d5bca778711fe6050547d5cbb15735f16",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 9,
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-6ccf0e0a331c706507ac",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "lead",
+      "unit": "区投资促进局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-9fd2f1eda1644c1a9862",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-407986bd2a78e7a4321d",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6d9fca3c84917158f2d2",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-07ba033896fe00e07dc3",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区卫健局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-cc9dedcc031da73c8477",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-c69bb4193b835a6d0261",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-663b1312dc0b64b346e1",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "区金融中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-233fd476d8931a37e0d6",
+      "case_id": "a32a909dd-f23e-401e-8686-c063055aaa67a",
+      "role": "co",
+      "unit": "市交通运输局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8e05d410bdacb84ca2aa056fe286f3e3d8183e44dbd2308c34e45391e8669746",
+      "quote": "转办意见：接河套发展署关于再次征求《关于河套深港科技创新合作区深圳园区特定区域分步实施高度开放特殊监管体系的总体方案(代拟稿）》的函，转请区投资促进局牵头，会同区发改局、区教育局、区科工信、区财政局、区卫健局、区政数局、区商务局、区金融中心、市交通运输局福田局研提意见",
+      "locator": "chars:153-287",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": "pca-context-engine-eval/1.0",
+  "generated_at": "2026-09-01T09:42:02+08:00",
+  "engine": {
+    "engine_id": "pca-context-engine",
+    "capability_revision": "pca-runtime/2026-09-01.2",
+    "runtime_bundle_sha256": "c77e00b78ac4e137e3034ebcb1e92abbcc549639182cc723ee9f2861cb9f2457",
+    "knowledge_fingerprint": "e7c052f7cc83e5dddd1ba04d5c7b3f8fefa9045f2953b218d3ee7adc192325a7",
+    "knowledge_revisions": {
+      "权威原文库": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "组织元数据": "",
+      "组织关系": "2026-08-18.1",
+      "协调机制知识": "2026-08-19.1",
+      "概念层": "2026-08-13.2.no-domain-1",
+      "职责证据字典": "2026-08-14.1+2026-08-14.1.nested-1.no-domain-1+semantic-relations-1",
+      "判别规则": "2026-08-15.structure-cleanup-1",
+      "任务拆分与场景规则": "2026-08-15.structure-cleanup-1",
+      "拟文生成规则": "2026-08-05.1",
+      "权责函数索引": "7c6fd058c9ae46b1fe9ae30b434726ddd4f135d0fe1002a82fedce02c14e7d1d",
+      "责任求解规则": "2026-08-23.co-release-v1"
+    },
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "artifact_digest": "78a96bd9b9efdcd9ffe3b4f73a9a73c6e5265f29dd5b99278cad9831d95a3252"
+  },
+  "dataset": {
+    "schema_version": "cognitive-dataset/1.0",
+    "dataset_id": "pca-eventrouting-source-300",
+    "revision": "2026-08-31.1-62a0a310aa4a",
+    "kind": "evaluation",
+    "status": "sealed",
+    "description": "EventRouting source cases executed by the migrated PCA ContextEngine; provisional Gold remains external.",
+    "source_refs": [
+      "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases"
+    ],
+    "splits": {
+      "selected": 1
+    },
+    "schema": "cognitive-dataset/1.0",
+    "content_digest": "sha256:f7c80ae48f987018235edad584db1b65ebe742342cf9b3402e0162a0a310aa4a",
+    "parent_revision": null,
+    "redaction": "source-controlled",
+    "labels": [
+      "eventrouting",
+      "pca",
+      "provisional-reference"
+    ],
+    "generator_version": "pca-eval/1.0",
+    "metadata": {
+      "hidden_reference_visible_to_runtime": false,
+      "offset": 0,
+      "rows": [
+        {
+          "case_id": "ac1a8aa00-ecc5-408e-8706-9b88ce2fef90a",
+          "source_fingerprint": "db8da5ee7a96849dd02d154e856c3e160a20d10aec277af96dbb2ee986b60598",
+          "source_sha256": "06af5ccb463a54b34cb336d6bfe4b51e986d4a80aa81c8c5f44b18dd945a56a1"
+        }
+      ],
+      "source_case_count": 1,
+      "suite": "300"
+    },
+    "created_at": "2026-09-01T01:40:20.087486+00:00",
+    "manifest_digest": "sha256:3bce8eb1be751ebd16b72b734b9a4219e22e447b903cec7e714f1a05713db89b"
+  },
+  "shard": {
+    "suite": "300",
+    "offset": 0,
+    "limit": 1
+  },
+  "input_boundary": {
+    "source_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/source_cases",
+    "gold_root": "/Users/andredw/workspace/EventRouting/eval/benchmark_cases_300/hidden_gold",
+    "hidden_reference_visible_to_runtime": false,
+    "raw_source_embedded_in_artifact": false
+  },
+  "model": {
+    "provider": "sensenova",
+    "model": "deepseek-v4-flash",
+    "co_model": "deepseek-v4-flash"
+  },
+  "contract_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "contract",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "passed": true,
+    "case_count": 1,
+    "cases": [
+      {
+        "case_id": "pca-context-engine:contract",
+        "issue_count": 0,
+        "passed": true,
+        "validation_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e"
+      }
+    ],
+    "mode": "contract",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-62a0a310aa4a",
+    "dataset_digest": "sha256:f7c80ae48f987018235edad584db1b65ebe742342cf9b3402e0162a0a310aa4a",
+    "report_digest": "4729e883bfc0141ff937644516fcc9c1c44fdddc5f45ccb811cc60bd13c90bb6"
+  },
+  "evaluation_test": {
+    "schema_version": "cognitive-engine-test/1.0",
+    "suite_id": "pca-regression",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "passed": false,
+    "case_count": 1,
+    "cases": [
+      {
+        "business_exact": null,
+        "case_id": "ac1a8aa00-ecc5-408e-8706-9b88ce2fef90a",
+        "passed": false,
+        "score_status": "execution_error"
+      }
+    ],
+    "mode": "migrated_pca_runtime",
+    "dataset_id": "pca-eventrouting-source-300",
+    "dataset_revision": "2026-08-31.1-62a0a310aa4a",
+    "dataset_digest": "sha256:f7c80ae48f987018235edad584db1b65ebe742342cf9b3402e0162a0a310aa4a",
+    "report_digest": "c487bb4decaf2ac70f6f4a633b9ed6051554dbd736ce3ecbcc53261c3779eac3"
+  },
+  "summary": {
+    "selected_cases": 1,
+    "completed_cases": 0,
+    "execution_error_cases": 1,
+    "provisional_scored_cases": 0,
+    "lead_exact_count": 0,
+    "co_exact_count": 0,
+    "business_exact_count": 0,
+    "evaluation_gate": false
+  },
+  "results": [
+    {
+      "case_id": "ac1a8aa00-ecc5-408e-8706-9b88ce2fef90a",
+      "execution_ok": false,
+      "execution_error": "TruncatedResponseError: [extract] deepseek-v4-flash 输出达到模型长度上限被截断（completion 24000 tokens）",
+      "score_status": "execution_error"
+    }
+  ],
+  "verification": {
+    "schema_version": "cognitive-engine-verification/1.0",
+    "artifact_id": "artifact:pca-context-engine:2026-09-01.2:78a96bd9b9efdcd9",
+    "eligible": false,
+    "checks": {
+      "abox_excluded": true,
+      "artifact_digest_matches": true,
+      "artifact_digest_present": true,
+      "artifact_id_matches_digest": true,
+      "artifact_id_present": true,
+      "package_present": true,
+      "runtime_state_excluded": true,
+      "simulation": true,
+      "test": false,
+      "validation": true
+    },
+    "failures": [
+      "test_failed"
+    ],
+    "validation_digest": "1234d63f8eca37c38fdf2fd40fd2a3facc0e4f54706c080ed2eede0f54e9510e",
+    "test_digest": "c487bb4decaf2ac70f6f4a633b9ed6051554dbd736ce3ecbcc53261c3779eac3",
+    "simulation_digest": "",
+    "report_digest": "6e2261c3506fbe9615e6a7497b9997380de7a1e9f60d5c308d1fc62985327383"
+  },
+  "release": null
+}

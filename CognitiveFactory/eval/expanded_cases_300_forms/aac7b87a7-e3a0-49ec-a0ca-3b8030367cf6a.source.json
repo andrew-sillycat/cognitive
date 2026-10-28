@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aac7b87a7-e3a0-49ec-a0ca-3b8030367cf6a",
+  "source_fingerprint": "c23a9d8e4c3c91240d469f331d235cde3e79ecaf0e17c4a714f7561f6ada415b",
+  "package_fingerprint": "bd5690e24ae0ae0c6af2eae087d5c9aea63215b0fb3aee79ef629767e73e0f99",
+  "document": {
+    "title": "市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "2ed43e15de1c06e2e9db7e7465155fd1e465dffb798122edd40e910136c0784e",
+      "path": "验证数据集-300-md/aac7b87a7-e3a0-49ec-a0ca-3b8030367cf6a_市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函/市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函.ofd.md",
+      "name": "市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 864,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d763203119791b35acc79bac06da7b52d12e9825a4a520cffcb3d398dc0f6276",
+      "path": "验证数据集-300-md/aac7b87a7-e3a0-49ec-a0ca-3b8030367cf6a_市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函/附件.wps.md",
+      "name": "附件.wps.md",
+      "format": "wps",
+      "size_bytes": 215,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "a6434549508dc90c9afb2a3ce2a50899927000eed633df909fdbbb03625e69ae",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 837,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1383号\n市规划和自然资源局关于商请提供APEC林业\n部长级会议联系人的函\n各有关单位，各区政府（新区管委会）：\n为高标准筹备好APEC林业部长级会议，根据《2026年APEC\n林业部长级会议深圳指挥部工作方案》及5月9日下午APEC林\n业部长级会议深圳指挥部第一次工作会议要求，现请指挥部各成\n员单位填写表格，提供分管领导、处室领导、经办人的姓名、职\n务、联系方式等相关信息，表格请于5月13日前通过粤政易报\n送至联系人处。\n专此函商，恳请大力支持为盼。\n附件：联系人信息表\n市规划和自然资源局\n2026年5月11日\n\n## 第 2 页\n\n（联系人及电话：李无边，15361571140）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "f215df3278f4d8df1f4237738492784e59f38f9d5a22b89a4d1cb6e0940a3280",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:a6434549508dc90c9afb2a3ce2a50899927000eed633df909fdbbb03625e69ae",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-cef1270b8dfe0d13c79f",
+      "case_id": "aac7b87a7-e3a0-49ec-a0ca-3b8030367cf6a",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:a6434549508dc90c9afb2a3ce2a50899927000eed633df909fdbbb03625e69ae",
+      "quote": "转办意见：接市规划和自然资源局《市规划和自然资源局关于商请提供APEC林业部长级会议联系人的函》，转请市规自局福田局根据来文要求报送人员信息，于5月13日前通过粤政易报送市规划和自然资源局联系人处",
+      "locator": "chars:128-226",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_transfer_action",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

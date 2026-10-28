@@ -1,0 +1,187 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+  "source_fingerprint": "53b7d8b8c3a100e4b5c673afc5959634afe7d5a40d54d6b1ae4ab390beb23ff4",
+  "package_fingerprint": "ec253a99601c5ce9b59581bbe8c0dc3e0ef93dbc6c706edabfe99fef44f289bf",
+  "document": {
+    "title": "关于香蜜湖北片区第二次道路施工进度协调会会议纪要",
+    "sender": "",
+    "weak_scene": "meeting",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "4035e3fa0ca304f9b209078e3f4082b18b41bbf9b3a1f165e655e9b9ddd1af1c",
+      "path": "验证数据集-300-md/a01621d71-0fd6-4637-9cd6-7fa72e1c0355a_关于香蜜湖北片区第二次道路施工进度协调会会议纪要/关于香蜜湖北片区第二次道路施工进度协调会会议纪要.docx.md",
+      "name": "关于香蜜湖北片区第二次道路施工进度协调会会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 2879,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2836,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于香蜜湖北片区第二次道路施工进度协调会会议纪要.docx.md\n\n（187）\n\n深圳市交通运输局办公室                   2026年5月28日\n\n# 关于香蜜湖北片区第二次道路施工进度\n\n# 协调会会议纪要\n\n2026年5月9日，市交通运输局谭权副局长主持召开香蜜湖北片区第二次道路施工（含道路、绿化）进度协调会，相关单位负责同志参加。会议分别听取了市交通运输局福田管理局（以下简称“福田管理局”）、福田区城管局、福田区建筑工务署、深圳市地铁集团有限公司（以下简称“地铁集团”）、深圳香蜜湖国际交流中心发展有限公司（以下简称“国交公司”）等单位关于施工进展的汇报。纪要如下：\n\n一、同意地铁集团红荔西路恢复路段设计方案及北侧“香蜜湖天桥”公交站迁移方案。北侧公交站6月30日前暂缓实施，后续根据周边通行及公园开放实际需求，及时恢复建设。\n\n二、统一相关单位选材标准：人行道铺装采用600mm×300mm浅灰色陶瓷透水砖（国交公司项目除外），路缘石采用900mm×200mm×300mm高强度预制混凝土制品（国交公司项目除外），非机动车道采用灰色透水沥青，相关材料具体颜色详见附件。\n\n三、明确福田区城管局负责实施范围内的中分绿化带路缘石，需按上述选材进行更新。各单位进场前须统一对选材进行核对。\n\n四、同意红荔西路施工期间保留双向4车道通行、封闭南侧人行道的方案，请相关单位按交警部门要求，落实安全文明施工措施并做好道路指引。\n\n五、明确香蜜湖路及红荔路道路修缮工程由市交通运输局建设管理处核发施工许可，由质监站介入质量安全监督；地铁集团、国交公司负责的红荔西路周边道路工程纳入市交通运输局监管范围，请质监站提供技术支持，做好现场检查指导工作。\n\n六、请福田管理局和市公安局交通管理支队福田大队支持地铁集团占道挖掘工作；请福田管理局协调福田区规划和自然资源局支持地铁集团临时用地申请；请水务集团支持地铁国交中心站迁改范围内给水管碰口工作。\n\n七、目前各项目设计方案已基本稳定、工作界面清晰。请各单位严格按既定节点推进，确保在目标工期内完成建设任务。\n\n参加会议人员：市交通运输局综合规划处于洪君，设施处刘伟军、刘伟宏，建管处游锦明，质监站刘辉喜，市公安交管局包志强，福田管理局刘文瑞，福田区城管局彭小军，福田区建筑工务署陈少群，福田供电局龚旭伟，水务集团福田分公司王庆娇，地铁集团齐卫国，国交公司张璟。\n\n公开类型：不予公开\n\n| 分送：市政府办公厅。 |\n| --- |\n| 深圳市交通运输局办公室 2026年5月28日印发 |",
+    "primary_text_sha256": "9a10493b08ba2d7a56479157b47a283b843f421b995e723d2ec938d619a46ed3",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 8,
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-57fc455e18bce87370a3",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "lead",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-e155c5ad9cc2c3a5ec14",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-8348bd3823c013a48ca5",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "区城管局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-82a5b62df67b92d42454",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-3b54bbeaf411b0f64b83",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "福田交警大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4cc652769d99eaafa9f4",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "福田供电局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-388b814e11fe1fc01ce4",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "区重点片区建设发展中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a31fa0dbd69dc0bbbc75",
+      "case_id": "a01621d71-0fd6-4637-9cd6-7fa72e1c0355a",
+      "role": "co",
+      "unit": "香蜜湖街道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4b550b82bb83d964fcf7b74819db079864da23988fee80806f3c3b3431f07781",
+      "quote": "拟办意见：建议请市交通局福田局李波同志牵头，会同区建工署、区城管局、市规自局福田局、福田交警大队、福田供电局、区重点片区建设发展中心及香蜜湖街道办，依职责分工抓好会议交办事项执行落实，确保在目标工期内完成香蜜湖北片区道路施工各项建设任务",
+      "locator": "chars:750-868",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

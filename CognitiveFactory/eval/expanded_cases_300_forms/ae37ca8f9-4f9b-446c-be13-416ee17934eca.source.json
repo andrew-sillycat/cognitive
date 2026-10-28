@@ -1,0 +1,103 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae37ca8f9-4f9b-446c-be13-416ee17934eca",
+  "source_fingerprint": "ef9dadcb9a1c0f8ffa2bfadb536fa07627a8007806ab15a254ee2bbdc0fba663",
+  "package_fingerprint": "3fbb7f40c17750194894de40f90af6318e21852b29e85a2e5900f37844bccc27",
+  "document": {
+    "title": "关于商请提供重点场馆及片区周边酒店情况的函",
+    "sender": "",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "3641a9ec9cae0d379ea4f323f65d3ee649a331595bce3a14b33d7104f52a747c",
+      "path": "验证数据集-300-md/ae37ca8f9-4f9b-446c-be13-416ee17934eca_关于商请提供重点场馆及片区周边酒店情况的函/关于商请提供重点场馆及片区周边酒店情况的函.docx.md",
+      "name": "关于商请提供重点场馆及片区周边酒店情况的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1713,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "aa31320f9918331b14bd0b6e908712c07ef4e2e6901e0ba3087f84e35ba8e5be",
+      "path": "验证数据集-300-md/ae37ca8f9-4f9b-446c-be13-416ee17934eca_关于商请提供重点场馆及片区周边酒店情况的函/附件1：重点场馆车行10分钟及片区核心范围内酒店情况.xls.md",
+      "name": "附件1：重点场馆车行10分钟及片区核心范围内酒店情况.xls.md",
+      "format": "xls",
+      "size_bytes": 1415,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "ebb25521c3cd8481505466971ad83125bded90fad88f9f2017843f3ff773ef1a",
+      "path": "验证数据集-300-md/ae37ca8f9-4f9b-446c-be13-416ee17934eca_关于商请提供重点场馆及片区周边酒店情况的函/附件2：重点场馆及片区周边住宿保障能力评估情况.docx.md",
+      "name": "附件2：重点场馆及片区周边住宿保障能力评估情况.docx.md",
+      "format": "docx",
+      "size_bytes": 3428,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "468d958be0f384882089abbf8693a978ae9a1a4421d7a3aee0ebe06ced89dd2c",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 823,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于商请提供重点场馆及片区周边酒店情况的函.docx.md\n\n关于商请提供重点场馆及片区周边\n\n酒店情况的函\n\n福田、南山、宝安、龙岗、光明区：\n\n为落实市政府主要领导的指示要求，加快完善重点体育场馆及片区周边配套商业设施、加强与周边商圈联动，精准评估重点体育场馆和片区周边酒店承载能力，补齐高品质酒店缺口，现商请各区协助开展重点体育场馆周边及重点片区内酒店资源摸底及承载能力评估工作，具体如下：\n\n梳理范围。重点围绕深圳市体育中心（福田）、深圳湾体育中心（南山）、宝安体育中心、大运中心体育场（龙岗）、西丽湖国际科教城（南山）、光明科学城等重点场馆及片区开展，场馆按照“以场馆为中心，车行距离10分钟等时圈”划定范围（需结合实际交通路况合理界定），片区按照规划核心范围划定，全面梳理范围内酒店资源，做到应统尽统、不重不漏。\n\n二、梳理内容。统计各场馆周边不同建设阶段、不同等级类型的酒店数量及核心信息（附件1），并汇总该场馆周边酒店总量情况，结合场馆过往举办大型赛事、演艺、会议、科教论坛活动实际客流、住宿需求情况，进行住宿保障能力初步研判和评估（附件2）。\n\n以上材料请于5月22日（星期五）下班前以书面形式反馈我局(可先行通过粤政易反馈电子版)。\n\n特此函商。\n\n附件：1.重点场馆车行10分钟及片区核心范围内酒店情况\n\n2.场馆周边住宿保障能力评估情况\n\n深圳市文化广电旅游体育局\n\n2026年5月18日\n\n（联系人：俞欣，刘腾飞，电话：17677608606、18773197242）",
+    "primary_text_sha256": "53c1865916bb229a40545dadb3a4b3da41b63eecb159dc0f32d3c801256e0b2e",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 0,
+      "source_ref": null,
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": [
+      {
+        "code": "no_explicit_assignment_phrase",
+        "detail": "表单没有可定位的牵头/负责/会同/配合责任短语"
+      }
+    ]
+  },
+  "official_form_candidates": []
+}

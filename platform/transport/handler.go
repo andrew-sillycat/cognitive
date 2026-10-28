@@ -12,11 +12,11 @@ import (
 	"context"
 	"net/http"
 
-	"dintal.io/harvest/aip/action"
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
+	"dintal.io/harvest/aip/logicruntime"
 	factory "dintal.io/harvest/fde/factory"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
 	foundryassets "dintal.io/harvest/foundry/assets"
@@ -27,18 +27,27 @@ import (
 	"dintal.io/harvest/foundry/entityworkbench"
 	"dintal.io/harvest/foundry/evidence"
 	"dintal.io/harvest/foundry/factingestion"
+	"dintal.io/harvest/foundry/functions"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/governance"
+	"dintal.io/harvest/foundry/groups"
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/modelcatalog"
 )
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	LogicRuntime       *logicruntime.Runtime
+	LogicAssets        *logicassets.Store
+	Functions          *functions.Service
+	Groups             *groups.Service
+	ValueTypes         *valuetypes.Service
 	Skeleton           *businessmap.SkeletonService
 	Instance           *instances.InstanceService
 	Twin               *businessmap.TwinService
@@ -71,7 +80,6 @@ type Deps struct {
 	LineageView        *lineage.LineageViewService
 	Cards              *businessmap.CardService
 	Governance         *governance.GovernanceProjectionService
-	Orchestration      *action.OrchestrationService
 	Ingest             *factingestion.IngestService
 	ModelPack          *snapshot.ModelPackService
 	FactoryRelease     FactoryReleaseControl
@@ -119,6 +127,23 @@ type server struct {
 func NewHandler(deps Deps) http.Handler {
 	s := &server{deps: deps}
 	mux := http.NewServeMux()
+	mux.HandleFunc("/api/cognitive/ontology/schema-graph", s.handleSchemaGraph)
+	mux.HandleFunc("/api/cognitive/groups", s.handleGroups)
+	mux.HandleFunc("/api/cognitive/groups/", s.handleGroups)
+	mux.HandleFunc("/api/cognitive/value-types", s.handleValueTypes)
+	mux.HandleFunc("/api/cognitive/functions", s.handleFunctions)
+	mux.HandleFunc("/api/cognitive/logic-assets/drafts/", s.handleLogicAssetDraft)
+	mux.HandleFunc("/api/cognitive/logic-assets/drafts", s.handleLogicAssetDraft)
+	mux.HandleFunc("/api/cognitive/logic-assets/versions/", s.handleLogicAssetVersion)
+	mux.HandleFunc("/api/cognitive/logic-assets/compare/", s.handleLogicAssetVersion)
+	mux.HandleFunc("/api/cognitive/logic-assets/active/", s.handleLogicAssetExecution)
+	mux.HandleFunc("/api/cognitive/logic-assets/run/", s.handleLogicAssetExecution)
+	mux.HandleFunc("/api/cognitive/logic-assets/runs/", s.handleLogicAssetExecution)
+	mux.HandleFunc("/api/cognitive/logic-assets/dependencies/", s.handleLogicAssetExecution)
+	mux.HandleFunc("/api/cognitive/logic-assets/impact/", s.handleLogicAssetExecution)
+	mux.HandleFunc("/api/cognitive/logic-assets/capabilities", s.handleLogicAssetCapabilities)
+	mux.HandleFunc("/api/cognitive/logic-assets/migrate", s.handleLogicAssetMigration)
+	mux.HandleFunc("/api/cognitive/functions/", s.handleFunctions)
 	mux.HandleFunc("/api/home/twin", s.handleTwin)
 	mux.HandleFunc("/api/cognitive/home-twin", s.handleCognitiveHomeTwin)
 	mux.HandleFunc("/api/cognitive/scenarios", s.handleCognitiveScenarios)
@@ -162,8 +187,6 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
 	mux.HandleFunc("/api/cognitive/projections/metadata-governance", s.handleProjectionMetadataGovernance)
 	mux.HandleFunc("/api/cognitive/projections/metadata-governance/", s.handleProjectionMetadataGovernance)
-	mux.HandleFunc("/api/cognitive/orchestrations", s.handleOrchestrations)
-	mux.HandleFunc("/api/cognitive/orchestrations/", s.handleOrchestrations)
 	mux.HandleFunc("/api/cognitive/model-packs", s.handleModelPacks)
 	mux.HandleFunc("/api/cognitive/model-packs/", s.handleModelPacks)
 	mux.HandleFunc("/api/ingest/", s.handleIngest)

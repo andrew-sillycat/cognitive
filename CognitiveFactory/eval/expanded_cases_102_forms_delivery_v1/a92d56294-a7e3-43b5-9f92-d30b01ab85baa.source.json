@@ -1,0 +1,588 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+  "source_fingerprint": "9a4317eae8252fe1f1640cc1c8c42b7cf8a591c538f6de9686c155c39bdd5b89",
+  "package_fingerprint": "5ef7317a5cac9c23dc9df0ef37e42b7cc69e6da4b2ae0c615dcfea2977fd940c",
+  "document": {
+    "title": "深圳市住房和建设局 深圳市发展和改革委员会关于进一步做好政府投资、国有资金投资公共建筑项目执行超低能耗建筑建设要求的通知",
+    "sender": "市住建局",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "bb8bc18cb8975872fe56a7e8cd2c421f966895e78927718142046e16e3c5e135",
+      "path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 153973,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "9eae0601df2a024dade7232af9458b9093ca976bb9dbc4a9ddc833bee68e080e",
+      "path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/原文/深圳市住房和建设局深圳市发展和改革委员会关于进一步做好政府投资、国有资金投资公共建筑项目执行超低能耗建筑建设要求的通知.pdf",
+      "name": "深圳市住房和建设局深圳市发展和改革委员会关于进一步做好政府投资、国有资金投资公共建筑项目执行超低能耗建筑建设要求的通知.pdf",
+      "format": "pdf",
+      "size_bytes": 1169131,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "0f6b83cccd799e0efa7d918307c2bb7d4937189320d3f8cce60bd9de16185559",
+      "path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/原文/附件：政府投资、国有资金投资新建公共建筑项目清单.docx",
+      "name": "附件：政府投资、国有资金投资新建公共建筑项目清单.docx",
+      "format": "docx",
+      "size_bytes": 16063,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 62922,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "947bd0cc9b9dbeaa3a57a0d29daf448217bb6d2304fd31ca6171c5a891ecc86a",
+      "path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 4706,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市发展和改革委员会\n深建文〔2026〕94号\n深圳市住房和建设局 深圳市发展和改革委员会\n关于进一步推动政府投资、国有资金投资\n公共建筑项目执行超低能耗建筑建设\n要求的通知\n各区政府（新区、合作区管委会），市国资委、市前海管理局、\n市建筑工务署：\n为落实《深圳市城乡建设绿色低碳行动计划》（深建字\n〔2024〕125号）关于“到2025年，政府投资、国有资金投资\n的新建公共建筑全面按照不低于超低能耗建筑相关标准进行建\n设”的目标任务，现就有关工作要求通知如下：\n一、政府投资、国有资金投资新建公共建筑项目，在立项\n\n## 第 2 页\n\n资金投资新建公共建筑项目执行不低于超低能耗建筑相关标准\n建设情况进行全面梳理。请各区政府（新区、合作区管委会）、\n市前海管理局梳理所管辖的政府投资、国有资金投资新建公共\n建筑项目，市国资委梳理市属国有企业投资新建公共建筑项目，\n市建筑工务署梳理市管政府投资新建公共建筑项目，按照附件\n格式填写新建公共建筑项目落实超低能耗建筑建设情况，并于\n2026年7月30日前报送市住房建设局。\n四、请各区政府（新区、合作区管委会）、市前海管理局、\n市国资委、市建筑工务署于每年6月15日、12月15日前将半\n年度新增政府投资、国有资金投资新建公共建筑项目落实超低\n能耗建筑建设情况报送市住房建设局。\n五、因特殊条件确难达到超低能耗标准要求的项目，在应\n做尽做的原则下，项目单位应充分论证并提出替代方案，市管\n项目报送市住房建设局审定，区管项目报送区住房建设局审定\n并抄送市住房建设局。\n特此通知。\n-2-\n\n## 第 3 页\n\n2020井1月U日\n（市住房建设局联系人：林艺展、贺子丹，电话：83785114、\n83787851；市发展改革委联系人：覃巍，电话：88120546）\n-3-\n\n## 第 4 页\n\n深圳市住房和建设局办公室\n2026年7月10日印发\n—4—",
+    "primary_text_sha256": "0e497da343a3fed597ad284f9b7b5aedc3de385f841b400243aae3525d688c68",
+    "text_extraction": {
+      "method": "primary_pdf_text_or_ocr",
+      "logical_primary_path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/原文/深圳市住房和建设局深圳市发展和改革委员会关于进一步做好政府投资、国有资金投资公共建筑项目执行超低能耗建筑建设要求的通知.pdf",
+      "text_source_path": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa/原文/深圳市住房和建设局深圳市发展和改革委员会关于进一步做好政府投资、国有资金投资公共建筑项目执行超低能耗建筑建设要求的通知.pdf",
+      "text_source_sha256": "9eae0601df2a024dade7232af9458b9093ca976bb9dbc4a9ddc833bee68e080e",
+      "primary_text_chars": 811,
+      "selected_text_chars": 811
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请各区政府（新区、合作区管委会）、市前海管理局、\n市国资委、市建筑工务署于每年6月15日、12月15日前将半\n年度新增政府投资、国有资金投资新建公共建筑项目落实超低\n能耗建筑建设情况报送市住房建设局。",
+        "start": 474,
+        "end": 574,
+        "subject": "各区政府",
+        "intent_candidates": [
+          "L1-04",
+          "L1-02",
+          "L1-03",
+          "L1-07",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E11"
+        ],
+        "deadline_text": "每年6月15日",
+        "deadline_texts": [
+          "每年6月15日",
+          "12月15日前"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-001",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:474-574",
+          "source_obligation_ids": [
+            "OBL-001"
+          ],
+          "source_quote": "请各区政府（新区、合作区管委会）、市前海管理局、 市国资委、市建筑工务署于每年6月15日、12月15日前将半 年度新增政府投资、国有资金投资新建公共建筑项目落实超低 能耗建筑建设情况报送市住房建设局。",
+          "actions": [
+            "落实",
+            "报送"
+          ],
+          "object": "超低",
+          "actors": [
+            {
+              "source_actor": "工务署",
+              "canonical_unit": "工务署",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市国资委",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市住房建设局",
+              "canonical_unit": "住建局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "deadline_texts": [
+            "12月15日前"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:0-320",
+          "source_quote": "## 第 1 页 深圳市发展和改革委员会 深建文〔2026〕94号 深圳市住房和建设局 深圳市发展和改革委员会 关于进一步推动政府投资、国有资金投资 公共建筑项目执行超低能耗建筑建设 要求的通知 各区政府（新区、合作区管委会），市国资委、市前海管理局、 市建筑工务署： 为落实《深圳市城乡建设绿色低碳行动计划》（深建字 〔2024〕125号）关于“到2025年，政府投资、国有资金投资 的新建公共建筑全面按照不低于超低能耗建筑相关标准进行建 设”的目标任务，现就有关工作要求通知如下： 一、政府投资、国有资金投资新建公共建筑项目，在立项 ## 第 2 页 资金投资新建公共建筑项目执行不低于超低能耗建筑相关标准 建设情况进行全面梳理。",
+          "actions": [
+            "落实"
+          ],
+          "object": "《深圳市城乡建设绿色低碳行动计划》（深建字",
+          "actors": [
+            {
+              "source_actor": "工务署",
+              "canonical_unit": "工务署",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市发展和改革委员会",
+              "canonical_unit": "发改局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "深圳市住房和建设局",
+              "canonical_unit": "住建局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市住房和建设局",
+              "canonical_unit": "住建局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市国资委",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "source_actor": "深圳市住房和建设局",
+          "source_type": "current_document_signature_counterpart",
+          "source_tier": "E1",
+          "source_locator": "chars:781-790",
+          "source_quote": "深圳市住房和建设局办公室",
+          "role_signal": "joint_document_issuer_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        },
+        {
+          "candidate_unit": "发改局",
+          "source_actor": "市发展和改革委员会",
+          "source_type": "current_document_title_issuer_counterpart",
+          "source_tier": "E2",
+          "source_locator": "title:issuer-prefix",
+          "source_quote": "深圳市住房和建设局 深圳市发展和改革委员会",
+          "role_signal": "joint_document_issuer_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "joint_document_issuer"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "joint_document_issuer"
+          ],
+          "source_actors": [
+            "深圳市住房和建设局"
+          ],
+          "relation_types": [
+            "joint_issuance"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "共同形成并发布当前业务文件"
+          ],
+          "knowledge_statuses": [
+            "source_observed"
+          ],
+          "knowledge_evidence_refs": [
+            "document:title-joint-issuer"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "深圳市住房和建设局办公室"
+          ],
+          "include_rules": [
+            "document.joint_issuer_is_role_candidate"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:781-790",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "发改局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001",
+            "EV-002"
+          ],
+          "source_types": [
+            "joint_document_issuer"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "joint_document_issuer"
+          ],
+          "source_actors": [
+            "市发展和改革委员会"
+          ],
+          "relation_types": [
+            "joint_issuance"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "共同形成并发布当前业务文件"
+          ],
+          "knowledge_statuses": [
+            "source_observed"
+          ],
+          "knowledge_evidence_refs": [
+            "document:title-joint-issuer"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "深圳市住房和建设局 深圳市发展和改革委员会"
+          ],
+          "include_rules": [
+            "document.joint_issuer_is_role_candidate"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "title:issuer-prefix",
+              "event_ids": [
+                "EV-001",
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "工务署",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E1"
+          ],
+          "actor_roles": [
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "工务署"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "落实、报送"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请各区政府（新区、合作区管委会）、市前海管理局、 市国资委、市建筑工务署于每年6月15日、12月15日前将半 年度新增政府投资、国有资金投资新建公共建筑项目落实超低 能耗建筑建设情况报送市住房建设局。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-001",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-001"
+          ],
+          "source_types": [
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "市国资委"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "落实、报送"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请各区政府（新区、合作区管委会）、市前海管理局、 市国资委、市建筑工务署于每年6月15日、12月15日前将半 年度新增政府投资、国有资金投资新建公共建筑项目落实超低 能耗建筑建设情况报送市住房建设局。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-001",
+              "source_obligation_ids": [
+                "OBL-001"
+              ],
+              "event_ids": [
+                "EV-001"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "每年6月15日",
+      "12月15日前"
+    ],
+    "obligation_count": 1,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 2,
+    "lead_candidate_evidence_count": 2,
+    "co_candidate_evidence_count": 4,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c84aec1daa25b58c5693",
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "role": "lead",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区发改局、区财政局（国资局）、区建工署等相关部门，全面梳理我区政府投资、国有资金投资公共建筑项目情况，严格执行超低能耗建筑建设要求，对确难达标的项目按程序做好论证及替代方案审定工作",
+      "locator": "chars:598-710",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0fbd6acf869dd2228370",
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "role": "co",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区发改局、区财政局（国资局）、区建工署等相关部门，全面梳理我区政府投资、国有资金投资公共建筑项目情况，严格执行超低能耗建筑建设要求，对确难达标的项目按程序做好论证及替代方案审定工作",
+      "locator": "chars:598-710",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0e3d55f34e73f0ae6147",
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "role": "co",
+      "unit": "区财政局（国资局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区发改局、区财政局（国资局）、区建工署等相关部门，全面梳理我区政府投资、国有资金投资公共建筑项目情况，严格执行超低能耗建筑建设要求，对确难达标的项目按程序做好论证及替代方案审定工作",
+      "locator": "chars:598-710",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-03f7250c32f04e6426b2",
+      "case_id": "a92d56294-a7e3-43b5-9f92-d30b01ab85baa",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:cfaa8764760a0f730caff34f04d98f578e88fc0d3d7bd9631d882d7f93a1c30b",
+      "quote": "拟办意见：建议请区住建局李新伟同志牵头，会同区发改局、区财政局（国资局）、区建工署等相关部门，全面梳理我区政府投资、国有资金投资公共建筑项目情况，严格执行超低能耗建筑建设要求，对确难达标的项目按程序做好论证及替代方案审定工作",
+      "locator": "chars:598-710",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

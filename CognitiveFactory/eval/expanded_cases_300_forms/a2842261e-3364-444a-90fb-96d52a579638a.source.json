@@ -1,0 +1,101 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a2842261e-3364-444a-90fb-96d52a579638a",
+  "source_fingerprint": "b9f4d075e00a27b9597e71e77007721ccff86be0b52711641de199f7841d10a3",
+  "package_fingerprint": "cf606a86869ff86e91b8d8287ca2033571cf7ffe7302474cb837eaf495e7b802",
+  "document": {
+    "title": "深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案》 意见的函",
+    "sender": "深圳市科技创新局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "3b712d19736048619225ca4fd62c5c73b727c26fd5e60c17c39f8180be9beacb",
+      "path": "验证数据集-300-md/a2842261e-3364-444a-90fb-96d52a579638a_深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新/深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组.docx.md",
+      "name": "深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组.docx.md",
+      "format": "docx",
+      "size_bytes": 1804,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6acaf3d2b757eede937245dbc8227d17b7fc140ea78b24b90b7da3ad334207e7",
+      "path": "验证数据集-300-md/a2842261e-3364-444a-90fb-96d52a579638a_深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新/附件：第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案.docx.md",
+      "name": "附件：第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案.docx.md",
+      "format": "docx",
+      "size_bytes": 50982,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "162c7619f713b6fa7d10023931daa501887a214d14301ab18ec67e06d2bddddd",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 869,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组.docx.md\n\n| 深圳市科技创新局 |\n| --- |\n| <br> |\n|  |\n\n深圳市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案》\n\n意见的函\n\n市委组织部、市发展改革委、市工业和信息化局、市卫生健康委、市中小企业服务局，各区（新区、合作区)，深圳广电集团，中山大学深圳研究院：\n\n中国深圳创新创业大赛（以下简称深创赛）迄今已连续举办十七届，吸引近6.7万家（个）企业、团队报名参赛。历经十七年赛事积累沉淀，来自全球的前沿技术、创新项目、科技人才与创投资本等在鹏城集聚。据不完全统计，历届参赛主体中，27家企业成功上市，涌现出723家国家级专精特新“小巨人”企业、8983家国家高新技术企业，大疆、欣旺达动力科技、正浩创新、元象、航顺芯片、海柔创新、元戎启行、云英谷、创鑫激光、麦科田等10家优质企业入选2025年胡润全球独角兽榜单。\n\n为更好地开展第十七届深创赛筹备工作，在总结前期赛事经验的基础上，结合工作实际，我局编制了《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组\n\n|  |\n| --- |\n|  |\n\n织方案（征求意见稿）》，现向贵单位征求意见。请于2026年5月9日（星期六）下午下班前将书面意见反馈至我局，逾期未反馈视为无意见。\n\n专此致函。\n\n附件：第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案（征求意见稿）\n\n深圳市科技创新局\n\n2026年5月6日\n\n（联系人：潘安琪、丁逸，电话：23919763、83672185）",
+    "primary_text_sha256": "6581f3a2c41896e25b3e5bcca792aa7a2cb1cdd4f16597434dbc28b2a201d993",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:162c7619f713b6fa7d10023931daa501887a214d14301ab18ec67e06d2bddddd",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-11c20aaa5dd9bb40b5ed",
+      "case_id": "a2842261e-3364-444a-90fb-96d52a579638a",
+      "role": "lead",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:162c7619f713b6fa7d10023931daa501887a214d14301ab18ec67e06d2bddddd",
+      "quote": "转办意见：接市科技创新局关于征求《第十五届中国创新创业大赛深圳赛区暨第十八届中国深圳创新创业大赛（国内赛）组织方案》意见的函，转请区科工信局牵头研提意见，并于5月9日前将意见反馈市科技创新局",
+      "locator": "chars:151-246",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

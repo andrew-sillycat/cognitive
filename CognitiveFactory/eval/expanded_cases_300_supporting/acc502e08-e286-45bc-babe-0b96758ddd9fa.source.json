@@ -1,0 +1,313 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "acc502e08-e286-45bc-babe-0b96758ddd9fa",
+  "source_fingerprint": "052c6f4588839fd155dd24633e397051585975273357c8bfd8f51606de655a02",
+  "package_fingerprint": "ec1ec2351a86e6d58ee37f614b919f8199dfef52d5fb4b40e87b0ec5deb1886e",
+  "document": {
+    "title": "深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函",
+    "sender": "深圳市发展和改革委员会",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "6c3ff640a7263a7af97944fe3ece9dab11f324d55ec347f0484aabfdb174af6d",
+      "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+      "name": "深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1592,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ccff73b9146f8484ba8f1cb38388b17dacefeda285f9efc35f2597bcdd40ea18",
+      "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件1.深圳市公共服务“十五五”规划（第二次征求意见稿）.docx.md",
+      "name": "附件1.深圳市公共服务“十五五”规划（第二次征求意见稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 78936,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3c0547dd89654032d10d9ce1a497e80f67a74fd3c780ec6aef3df20c2308be77",
+      "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件2.深圳市公共服务“十五五”规划指标测算说明.docx.md",
+      "name": "附件2.深圳市公共服务“十五五”规划指标测算说明.docx.md",
+      "format": "docx",
+      "size_bytes": 3322,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "5b493dc0962979b0f08574419c93bce7490d0e41a693be66086ec9ffaa4e35bf",
+      "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件3.重大项目清单.xlsx.md",
+      "name": "附件3.重大项目清单.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 32775,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "8b0242c5ee71331484c5b33a56b15f4cf79fa69350ebecb6336e6fe30368cf1a",
+      "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+      "name": "深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1916,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.docx.md\n\n深圳市发展和改革委员会关于征求\n\n《深圳市公共服务“十五五”规划\n\n（第二次征求意见稿）》意见的函\n\n各有关单位：\n\n为落实国家、省“十五五”期间公共服务有关工作部署，按照《深圳市“十五五”专项规划编制计划》工作要求，我委在《深圳市公共服务“十五五”规划（征求意见稿）》的基础上，充分研究吸收各部门意见建议，修改完善形成《深圳市公共服务“十五五”规划（第二次征求意见稿）》（以下简称《规划》，详见附件1）。现再次征求各单位意见，具体如下：\n\n一、请你单位结合上位文件最新要求和本部门职能，就《规划》文本内容及各项数据指标（附件1）认真研提相关意见，并补充提供各项指标2020—2025年数据值、2030年目标值及详细测算说明（附件2）；\n\n二、请各区（含新区、特别合作区）及相关行业主管部门核实《重大项目清单》（附件3）中的项目信息。如有新增重大项目，也请一并报送。\n\n请于6月1日（星期一）下班前将相关意见书面反馈我委，逾期未反馈视为无意见。电子版可先行通过粤政易反馈我委联系人。\n\n专此致函，感谢大力支持。\n\n附件：1.深圳市公共服务“十五五”规划（第二次征求意见稿）\n\n2.深圳市公共服务“十五五”规划指标测算说明\n\n3.重大项目清单\n\n深圳市发展和改革委员会\n\n2026年5月25日\n\n（联系人及电话：陈俊，88121183、18682124149）\n\n20262266",
+    "primary_text_sha256": "a79781b34009a3d805a9881bdf2e5ef9c6d038bbbcec45c82c11d604be11075e",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "8b0242c5ee71331484c5b33a56b15f4cf79fa69350ebecb6336e6fe30368cf1a",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:492-504",
+            "source_quote": "重大项目，也请一并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "ccff73b9146f8484ba8f1cb38388b17dacefeda285f9efc35f2597bcdd40ea18",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件1.深圳市公共服务“十五五”规划（第二次征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:713-776",
+            "source_quote": "生育支持体系更加完善，出台《深圳市优化生育政策促进人口长期均衡发展实施方案》，推行生育登记网上办理，全面实现生育津贴直达个人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7118-7204",
+            "source_quote": "积极利用人工智能、大数据等技术，面向群众提供更加高效、便捷、智能的“一网通办”高频户政服务，实现户籍办理零跑动、智能审批，探索新技术在居住证管理、人口数据共享等方面的应用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11179-11251",
+            "source_quote": "强化公共服务设施全生命周期管理，在项目立项后同步启动运营筹备，由属地或行业主管部门牵头审定运营方案、确认运营主体，从源头实现建设与运营无缝衔接。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:13227-13304",
+            "source_quote": "建强市域产教联合体和行业产教融合共同体，支持职业学校牵头建设生产性实训中心、与行业领军企业共建工程技术平台，建设国家人工智能应用中试基地（职业教育方向）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18779-18902",
+            "source_quote": "高水平举办深圳马拉松、中国羽毛球大师赛、中国杯帆船赛等精品赛事，积极申办承办世界杯、世锦赛、汤尤杯等国际赛事，完善青少年体育赛事体系，打造一批品牌价值和盈利能力突出的商业赛事，培育深圳100越野赛、中国游泳公开赛、滨海公路自行车赛等本土品牌赛事。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21718-21772",
+            "source_quote": "加强国有企业薪酬分配宏观指导，做好国有企业工资总额和企业负责人薪酬分配监督检查工作，进一步规范薪酬分配秩序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25906-25930",
+            "source_quote": "探索加强户籍地、常住地退役军人服务保障协作配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26172-26239",
+            "source_quote": "优化婚姻登记服务流程，配置智能设施设备，推动婚姻登记材料提交电子化、业务办理智能化，压缩等候时间与办理成本，推动婚姻登记场所升级改造。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3c0547dd89654032d10d9ce1a497e80f67a74fd3c780ec6aef3df20c2308be77",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件2.深圳市公共服务“十五五”规划指标测算说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:27-146",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:226-325",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | 2021年 | 2022年 | 2023年 | 2024年 | 2025年 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:325-424",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | 2021年 | 2022年 | 2023年 | 2024年 | 2025年 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "5b493dc0962979b0f08574419c93bce7490d0e41a693be66086ec9ffaa4e35bf",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件3.重大项目清单.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7599-7658",
+            "source_quote": "| 31 | 深圳复星国际医院 | 医疗 | 复星集团 | 拟由复星集团牵头在宝安设立外商独资医院，暂定三级综合医院。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 4,
+      "section_count": 13,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "8b0242c5ee71331484c5b33a56b15f4cf79fa69350ebecb6336e6fe30368cf1a",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:492-504",
+            "source_quote": "重大项目，也请一并报送。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "ccff73b9146f8484ba8f1cb38388b17dacefeda285f9efc35f2597bcdd40ea18",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件1.深圳市公共服务“十五五”规划（第二次征求意见稿）.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:713-776",
+            "source_quote": "生育支持体系更加完善，出台《深圳市优化生育政策促进人口长期均衡发展实施方案》，推行生育登记网上办理，全面实现生育津贴直达个人。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7118-7204",
+            "source_quote": "积极利用人工智能、大数据等技术，面向群众提供更加高效、便捷、智能的“一网通办”高频户政服务，实现户籍办理零跑动、智能审批，探索新技术在居住证管理、人口数据共享等方面的应用。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:11179-11251",
+            "source_quote": "强化公共服务设施全生命周期管理，在项目立项后同步启动运营筹备，由属地或行业主管部门牵头审定运营方案、确认运营主体，从源头实现建设与运营无缝衔接。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:13227-13304",
+            "source_quote": "建强市域产教联合体和行业产教融合共同体，支持职业学校牵头建设生产性实训中心、与行业领军企业共建工程技术平台，建设国家人工智能应用中试基地（职业教育方向）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:18779-18902",
+            "source_quote": "高水平举办深圳马拉松、中国羽毛球大师赛、中国杯帆船赛等精品赛事，积极申办承办世界杯、世锦赛、汤尤杯等国际赛事，完善青少年体育赛事体系，打造一批品牌价值和盈利能力突出的商业赛事，培育深圳100越野赛、中国游泳公开赛、滨海公路自行车赛等本土品牌赛事。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:21718-21772",
+            "source_quote": "加强国有企业薪酬分配宏观指导，做好国有企业工资总额和企业负责人薪酬分配监督检查工作，进一步规范薪酬分配秩序。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:25906-25930",
+            "source_quote": "探索加强户籍地、常住地退役军人服务保障协作配合。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:26172-26239",
+            "source_quote": "优化婚姻登记服务流程，配置智能设施设备，推动婚姻登记材料提交电子化、业务办理智能化，压缩等候时间与办理成本，推动婚姻登记场所升级改造。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3c0547dd89654032d10d9ce1a497e80f67a74fd3c780ec6aef3df20c2308be77",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件2.深圳市公共服务“十五五”规划指标测算说明.docx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:27-146",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | “十四五”时期情况 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:226-325",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | 2021年 | 2022年 | 2023年 | 2024年 | 2025年 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:325-424",
+            "source_quote": "| 序号 | 指标名称 | 单位 | 2020年 | 2021年 | 2022年 | 2023年 | 2024年 | 2025年 | 2030年目标值 | 指标属性 | 测算说明 | 责任部门 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "5b493dc0962979b0f08574419c93bce7490d0e41a693be66086ec9ffaa4e35bf",
+        "path": "验证数据集-300-md/acc502e08-e286-45bc-babe-0b96758ddd9fa_深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）/附件3.重大项目清单.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:7599-7658",
+            "source_quote": "| 31 | 深圳复星国际医院 | 医疗 | 复星集团 | 拟由复星集团牵头在宝安设立外商独资医院，暂定三级综合医院。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "深圳市发展和改革委员会关于征求《深圳市公共服务“十五五”规划（第二次征求意见稿）》意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

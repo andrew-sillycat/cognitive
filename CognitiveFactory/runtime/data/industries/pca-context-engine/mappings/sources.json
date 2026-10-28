@@ -1,0 +1,17 @@
+{
+  "schema_version": "pca-source-mappings/2.0",
+  "revision": "2026-09-01.2",
+  "mappings": {
+    "source_repository": {
+      "name": "EventRouting",
+      "runtime_skill": "runtime/skills/route-futian-document",
+      "authority_data": "runtime/data/{ontology,knowledge,schema}",
+      "migration_boundary": "pca_runtime/"
+    },
+    "document": {"document_id": "entity_id", "document_type": "document_type", "received_at": "observed_at", "quote": "quote", "emits_event": "document.received", "creates": "RoutingCase"},
+    "organization_directory": {"org_code": "external_id", "name": "display_name", "current_duty_status": "status"},
+    "responsibility_knowledge": {"matter_type": "matter_type", "authority_function": "function_code", "effective_from": "valid_from", "effective_to": "valid_to"},
+    "evidence": {"source_id": "source_id", "locator": "locator", "quote": "quote", "observed_at": "observed_at"},
+    "human_review": {"review_id": "source_id", "decision": "decision_status", "reason": "reason"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "contextengine-context-types/1.0",
+  "revision": "2026-08-27.1",
+  "status": "authoritative",
+  "context_types": [
+    {"id": "journey", "label": "Journey", "purpose": "目标、当前阶段和待完成结果"},
+    {"id": "tool", "label": "Tool", "purpose": "当前步骤可执行的动作"},
+    {"id": "rule_policy", "label": "Rule/Policy", "purpose": "动作边界、合规和不可越过的规则"},
+    {"id": "workflow", "label": "Workflow", "purpose": "步骤顺序和必须完成的程序"},
+    {"id": "knowledge", "label": "Knowledge", "purpose": "产品、竞品和业务知识"},
+    {"id": "memory", "label": "Memory", "purpose": "客户过去的交互和历史跟进"},
+    {"id": "glossary", "label": "Glossary", "purpose": "业务术语、指标和简称"},
+    {"id": "response", "label": "Response", "purpose": "面向客户或销售的表达方式"}
+  ]
+}

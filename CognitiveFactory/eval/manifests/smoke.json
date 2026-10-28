@@ -1,0 +1,13 @@
+{
+  "manifest_id": "retail-journey-smoke-001",
+  "revision": "2026-08-27.1",
+  "dataset": "synthetic",
+  "cases": [
+    {
+      "case_id": "journey:j1",
+      "expected_current_step": "step:test_drive",
+      "expected_context_keys": ["journey", "tool", "rule_policy", "workflow", "knowledge", "memory", "glossary", "response"],
+      "expected_source_kinds": ["cdc", "business_pull", "dialogue", "manual_card"]
+    }
+  ]
+}

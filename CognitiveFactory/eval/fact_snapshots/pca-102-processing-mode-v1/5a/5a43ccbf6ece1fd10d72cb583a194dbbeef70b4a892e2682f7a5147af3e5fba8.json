@@ -1,0 +1,119 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "464b5935381b9367dca94d06c395a0ef7c58258df229a19a5f9215b9e40eed06",
+    "extraction_context_fingerprint": "7965547ce8a8958903c12cdcce6536fd511343b03ed10a92c95c76edcf5c0cc7",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "5a43ccbf6ece1fd10d72cb583a194dbbeef70b4a892e2682f7a5147af3e5fba8"
+  },
+  "packet_digest": "0f4a15b025738783d0a51207f274a5ad77467606e9464c98a84d9d3805ea8995",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "ab63ab880-d46e-40b1-8f55-21eaf0805977a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业的80.96%，为科技创新和产业高质量发展提供了有力支撑。我局现将2026年1—6月各区知识产权质押融资数据发各区，供各区在工作中参考（详见附件）。此函。附件：2026年1—6月各区专利和商标质押融资情况表深圳市市场监督管理局2026年7月9日（联系人：林维；联系方式：83070929）",
+        "intent": [],
+        "actions": [],
+        "objects": [
+          {
+            "text": "2026年1—6月各区知识产权质押融资数据",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "知识产权质押融资",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "供各区在工作中参考",
+        "deliverables": [],
+        "modality": "informational",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区人民政府（大鹏新区管委会、深汕特别合作区管委会）",
+            "normalized_unit": "recipient_only",
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-414",
+                "quote": "深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业的80.96%，为科技创新和产业高质量发展提供了有力支撑。我局现将2026年1—6月各区知识产权质押融资数据发各区，供各区在工作中参考（详见附件）。此函。附件：2026年1—6月各区专利和商标质押融资情况表深圳市市场监督管理局2026年7月9日（联系人：林维；联系方式：83070929）",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-414",
+            "quote": "深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业的80.96%，为科技创新和产业高质量发展提供了有力支撑。我局现将2026年1—6月各区知识产权质押融资数据发各区，供各区在工作中参考（详见附件）。此函。附件：2026年1—6月各区专利和商标质押融资情况表深圳市市场监督管理局2026年7月9日（联系人：林维；联系方式：83070929）",
+            "source_ref": "seg-002"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-414",
+        "quote": "深圳市市场监督管理局深圳市市场监督管理局关于提供2026年1—6月各区知识产权质押融资数据的函各区人民政府（大鹏新区管委会、深汕特别合作区管委会）：我市是首批国家知识产权金融生态综合试点城市，2026年是推进试点工作的关键之年，知识产权质押融资工作已纳入深圳市人民政府《2026年提质增效“十大计划”》及广东省地市综合考核评价体系。据统计，2026年1—6月，全市专利和商标质押融资金额399.99亿元，完成质押登记903笔，惠及企业793家，其中单笔融资2000万元及以下普惠型质押贷款覆盖企业642家，占全部服务企业的80.96%，为科技创新和产业高质量发展提供了有力支撑。我局现将2026年1—6月各区知识产权质押融资数据发各区，供各区在工作中参考（详见附件）。此函。附件：2026年1—6月各区专利和商标质押融资情况表深圳市市场监督管理局2026年7月9日（联系人：林维；联系方式：83070929）",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:426-668",
+        "quote": "-2-附件2026年1—6月各区专利和商标质押融资情况表所在辖区质押金额（亿元）质押笔数（笔）惠及企业数（家）普惠型贷款惠及企业数（家）福田区18.27333121罗湖区4.81171613盐田区1.65442南山区126.53299245184宝安区51.20163150134龙岗区34.22180160138龙华区117.18756856坪山区16.17494432光明区28.59746654大鹏新区0.27555深汕特别合作区1.10443合计399.99903793642",
+        "source_ref": "seg-004"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "pca-routing-profiles/1.0",
+  "revision": "2026-09-03.1",
+  "case_type_id": "government.pca-routing",
+  "routes": [
+    {"route_id": "route:read-circulate", "name": "阅处", "route_kind": "handling", "trigger_modes": ["read_circulate"], "terminal": true, "requires_human_review": false, "purpose": "无需产生主办/协办责任时完成阅处分派"},
+    {"route_id": "route:reply-consultation", "name": "征求意见回复", "route_kind": "handling", "trigger_modes": ["reply_consultation"], "terminal": true, "requires_human_review": false, "purpose": "将意见、会签或正式回复事项分派给主办/协办单位"},
+    {"route_id": "route:assign-execution", "name": "分办落实", "route_kind": "handling", "trigger_modes": ["assign_execution"], "terminal": true, "requires_human_review": false, "purpose": "将一个或多个执行 WorkItem 分派给主办/协办单位"},
+    {"route_id": "route:implement-resolution", "name": "议定事项落实", "route_kind": "handling", "trigger_modes": ["implement_resolution"], "terminal": true, "requires_human_review": false, "purpose": "将协调、转办或议定事项分派给责任单位"},
+    {"route_id": "route:submit-material", "name": "商请报送", "route_kind": "handling", "trigger_modes": ["submit_material"], "terminal": true, "requires_human_review": false, "purpose": "将材料、数据或情况报送事项分派给主办/协办单位"},
+    {"route_id": "route:escalate-upward", "name": "转报上级", "route_kind": "handling", "trigger_modes": ["escalate_upward"], "terminal": true, "requires_human_review": false, "purpose": "将不属于本级直接办理范围的事项转报上级"},
+    {"route_id": "route:review-required", "name": "复核/补证", "route_kind": "control", "trigger_modes": ["review_required"], "terminal": false, "requires_human_review": true, "purpose": "证据不足或路由结构无法确定时转人工复核"}
+  ],
+  "invariant": "八种 processing_mode 只提供上下文抽取提示；PCA 只输出六种拟办 routing_profile 或复核，不检测后续反馈。"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a5e44a20e-89a3-4b98-956e-277343d39864a",
+  "source_fingerprint": "0724b6fa6d7a77097322e108bdd062d7b8b909bfd0abef1b0e7f8e49abe01c19",
+  "package_fingerprint": "619bb4f49dc5f77e549ae894f20b99520b33d16c26fec8da4a65cfae0040120f",
+  "document": {
+    "title": "关于香蜜湖北片区道路施工进度协调会会议纪要",
+    "sender": "",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a9a1259266e727429fa3e4b2fa25f72060732afa29c56c20c255706a92654214",
+      "path": "验证数据集-300-md/a5e44a20e-89a3-4b98-956e-277343d39864a_关于香蜜湖北片区道路施工进度协调会会议纪要/关于香蜜湖北片区道路施工进度协调会会议纪要.docx.md",
+      "name": "关于香蜜湖北片区道路施工进度协调会会议纪要.docx.md",
+      "format": "docx",
+      "size_bytes": 2607,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "c4d2e3da590d727b8351653722631db7ee0e2e651904ff93e4ddd801988b9dcd",
+      "path": "验证数据集-300-md/a5e44a20e-89a3-4b98-956e-277343d39864a_关于香蜜湖北片区道路施工进度协调会会议纪要/关于香蜜湖北片区道路施工进度协调会会议纪要.ofd.md",
+      "name": "关于香蜜湖北片区道路施工进度协调会会议纪要.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2716,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于香蜜湖北片区道路施工进度协调会会议纪要.docx.md\n\n（170）\n\n深圳市交通运输局办公室                   2026年5月13日\n\n# 关于香蜜湖北片区道路施工进度协调会\n\n# 会议纪要\n\n2026年4月30日下午，市交通运输局谭权副局长主持召开香蜜湖北片区道路施工（含道路、绿化）进度协调会，相关单位负责同志参加。会议分别听取了市交通运输局福田管理局、福田区城管局、福田区建筑工务署、深圳市地铁集团有限公司（以下简称地铁集团）、深圳香蜜湖国际交流中心发展有限公司（以下简称国交公司）、福田供电局关于各项施工进展的汇报。纪要如下：\n\n一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路施工工期安排。每周由市交通运输局、市交通运输局福田管理局分别组织召开调度会推进建设工作，务必在目标工期前完成建设任务。\n\n二、请市交通运输局福田管理局、福田区城管局、福田区建筑工务署、地铁集团、国交公司以6月30日为目标节点工期，高效协同完成国交中心西侧及南侧路段各项目施工工作任务，其余路段分别按7月15日、8月30日的时间节点推进项目落实，在工作中争取提前完成。\n\n三、请福田区建筑工务署及福田供电局于5月20日前完成红荔路过路供电管项目建设工作；请地铁集团于6月30日前完成国交中心站地铁交通疏解路段的恢复工作（含机动车道路面、人行道），并于5月20日前配合市交通运输局福田管理局、福田区城管局工期计划，安排完成红荔路南侧相应临时施工用地腾挪。请福田区政府支持，协助地铁集团解决临时施工用地搬迁场地。\n\n四、请市交通运输局福田管理局于5月6日前将香蜜湖中区停车场在红荔西路的出入口以及红荔西路路中绿化带开口方案书面征求相关部门意见。\n\n五、请市公安交通管理局、市交通运输局支持，研究优化红荔路交通疏解方案的可行性，支持红荔路北侧人行道、绿化、湖畔路路口工程在5月中旬前先行开工建设。\n\n参加会议人员：市交通运输局路政处胡政伟、陈坚，轨道规划处许晟，设施处胡文清，市公安交通管理局许建新，福田管理局刘文瑞，福田区城管局包隆桦，福田区建筑工务署刘权锋，地铁集团钟桂笙，国交公司郭晋杰，福田供电局郭祝平。\n\n公开类型：不予公开\n\n| 分送：市政府办公厅。 |\n| --- |\n| 深圳市交通运输局办公室 2026年5月13日印发 |",
+    "primary_text_sha256": "72ccbed507cf37227ed84a04cea4c2dadd481a63648840bb1472a813bbbfd56c",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "c4d2e3da590d727b8351653722631db7ee0e2e651904ff93e4ddd801988b9dcd",
+        "path": "验证数据集-300-md/a5e44a20e-89a3-4b98-956e-277343d39864a_关于香蜜湖北片区道路施工进度协调会会议纪要/关于香蜜湖北片区道路施工进度协调会会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:254-281",
+            "source_quote": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:570-600",
+            "source_quote": "人行道），并于5月20日前配合市交通运输局福田管理局、福田",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 2,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "c4d2e3da590d727b8351653722631db7ee0e2e651904ff93e4ddd801988b9dcd",
+        "path": "验证数据集-300-md/a5e44a20e-89a3-4b98-956e-277343d39864a_关于香蜜湖北片区道路施工进度协调会会议纪要/关于香蜜湖北片区道路施工进度协调会会议纪要.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:254-281",
+            "source_quote": "一、请市交通运输局福田管理局牵头统筹香蜜湖北片区道路",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:570-600",
+            "source_quote": "人行道），并于5月20日前配合市交通运输局福田管理局、福田",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "关于香蜜湖北片区道路施工进度协调会会议纪要.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+  "source_fingerprint": "a2a46f919aa7e987426937ba03ec536958467a731555f517284b182259171116",
+  "package_fingerprint": "48f3db733af1338070d85b2081d0df320a1818991bd35a09b4e75da2aeea637d",
+  "document": {
+    "title": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函",
+    "sender": "河套发展署",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "42de01f116da4a2ea48458c01770213274113ede86217e859edaa8b165889bb3",
+      "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md",
+      "name": "河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md",
+      "format": "docx",
+      "size_bytes": 1396,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "cc0ebd9f714cf3b7eebe868937a0e1fcf59e219d220e162732b58ba3a3c52e33",
+      "path": "验证数据集-300-md/a8fa3e6c5-b051-436c-9643-eb6777495fbfa_河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评/附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+      "name": "附件：国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）.docx.md",
+      "format": "docx",
+      "size_bytes": 6686,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1413,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署.docx.md\n\n河套发展署关于征求《国家药品监督管理局\n\n药品审评检查大湾区分中心和医疗器械技术\n\n审评检查大湾区分中心区署协同保障机制\n\n（意见征求稿）》意见的函\n\n福田区人民政府：\n\n为贯彻落实市领导关于国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心各项保障的部署，充分发挥福田区及河套发展署各自资源优势，结合工作实际，我署会同市市场监管局福田局制订《关于国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》（下称《保障机制》），具体内容详见附件，现征求贵单位意见，并报送1名熟悉业务的骨干参与有关工作，加强日常工作对接。下一步将结合反馈意见修订完善，并提请区署联席会研究。\n\n请于5月12日（星期二）12:00前将《保障机制》书面意见及联络表反馈至我署(电子版材料可通过粤政易先行发送至我署联系人。\n\n此函。\n\n附件：国家药品监督管理局药品审评检查大湾区分中心和\n\n医疗器械技术审评检查大湾区分中心区署协同保障\n\n机制（征求意见稿）\n\n河套发展署\n\n2026年5月10日\n\n（联系人：郑宇辰，联系电话：13538137039）",
+    "primary_text_sha256": "5a3a1948f60465f9aa7d33b5f6a8298e8d38425ae6a9e8c4a7fe05534c91222a",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 10,
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-c2393e7c6af5100feb58",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "lead",
+      "unit": "市市场监管局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-47b8762f7d8256bf7dc1",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区委区府办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-4f08d939a95a5b978a67",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区科工信局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5be926cad8c2c2247332",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区教育局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-48d52b249731651e9b90",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区投促局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-23b427f963ff8fa17d2e",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6dbe5394ab53b3036274",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-5af67724ff04db4c61d5",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-2ab24076b539e37d563e",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区建工署",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6bbec467d4afd43168b9",
+      "case_id": "a8fa3e6c5-b051-436c-9643-eb6777495fbfa",
+      "role": "co",
+      "unit": "区物业中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:842aaf1bc14db329f78978c11243addb20107110ab009d9d5f3bc4717271b576",
+      "quote": "转办意见：接河套发展署关于征求《国家药品监督管理局药品审评检查大湾区分中心和医疗器械技术审评检查大湾区分中心区署协同保障机制（意见征求稿）》意见的函，转请市市场监管局福田局牵头，会同区委区府办、区科工信局、区教育局、区投促局、区财政局、区住建局、区政数局、区建工署、区物业中心研提意见，并请相关单位报送人员名单",
+      "locator": "chars:165-320",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

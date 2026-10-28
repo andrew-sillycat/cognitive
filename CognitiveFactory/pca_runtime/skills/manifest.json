@@ -1,0 +1,21 @@
+{
+  "schema_version": "skill-manifest/1.0",
+  "kind": "sop_bundle",
+  "bundle_root": "pca_runtime",
+  "source_repository": "EventRouting",
+  "source_root": "runtime/skills",
+  "migration_revision": "2026-09-01.5",
+  "skills": [
+    {"id": "route-futian-document", "path": "skills/route-futian-document/SKILL.md", "kind": "orchestrator", "source": "migrated"},
+    {"id": "select-routing-files", "path": "skills/select-routing-files/SKILL.md", "kind": "sop", "source": "migrated"},
+    {"id": "extract-responsibility-evidence", "path": "skills/extract-responsibility-evidence/SKILL.md", "kind": "sop", "source": "migrated"},
+    {"id": "compile-responsibility-evidence-ledger", "path": "skills/compile-responsibility-evidence-ledger/SKILL.md", "kind": "sop", "source": "migrated", "deterministic": true},
+    {"id": "qualify-current-responsibility", "path": "skills/qualify-current-responsibility/SKILL.md", "kind": "sop", "source": "pca_extension"},
+    {"id": "adjudicate-assist-candidate", "path": "skills/adjudicate-assist-candidate/SKILL.md", "kind": "sop", "source": "migrated"},
+    {"id": "adjudicate-routing-responsibility", "path": "skills/adjudicate-routing-responsibility/SKILL.md", "kind": "sop", "source": "migrated"},
+    {"id": "project-document-routing-roles", "path": "skills/project-document-routing-roles/SKILL.md", "kind": "sop", "source": "pca_extension", "deterministic": true},
+    {"id": "compose-routing-summary", "path": "skills/compose-routing-summary/SKILL.md", "kind": "sop", "source": "migrated"}
+  ],
+  "release_rule": "Skill SOP files, Python scripts and runtime data are versioned and hashed as one PCA runtime bundle.",
+  "external_inputs_excluded": ["hidden_gold", "credentials", "external_action_handles"]
+}

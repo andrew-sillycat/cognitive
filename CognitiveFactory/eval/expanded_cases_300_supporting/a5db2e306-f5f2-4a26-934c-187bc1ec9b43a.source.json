@@ -1,0 +1,221 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a5db2e306-f5f2-4a26-934c-187bc1ec9b43a",
+  "source_fingerprint": "96da46fd601ec089ea97980c7ed9ade2168fac5a358f5e027a5abc9ff4204085",
+  "package_fingerprint": "c56e1f6d5ddb75dd6091eb04a953670dc5801a38af0b5c4439326f81cd0d54f5",
+  "document": {
+    "title": "市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函",
+    "sender": "市交通运输局",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "e9a36c151c4a7888e6152c74bd4ff0e46b7dd72fd3c54d8b5f406697386682d5",
+      "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/关于研究部署邮票和邮资明信片等工作的交办事项.ofd.md",
+      "name": "关于研究部署邮票和邮资明信片等工作的交办事项.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3393,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "adcdcbdfd313bc0e29b8d3f455de43de9a12aea19141fa98f3ac1b8165013e78",
+      "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.docx.md",
+      "name": "市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1450,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6320ea2b70c65938401c4a6cac7cd190d4c6c32939659e610c7a3f8b47b537ba",
+      "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.ofd.md",
+      "name": "市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1546,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.docx.md\n\n市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函\n\n市委宣传部、市外办、市科技创新局、市规划和自然资源局、市住房建设局、市文化广电旅游体育局、市城管和综合执法局、各区政府（新区管委会）：\n\n为落实市政府关于研究部署邮票和邮资明信片等工作的交办事项（详见附件），确保APEC纪念邮票、邮资明信片、首日封、邮册等系列设计方案于2026年5月底前报市政府审议，请贵单位协助做好以下工作：\n\n请市委宣传部、市外办、市科技创新局、市规划和自然资源局、市住房建设局、市文化广电旅游体育局、市城管和综合执法局、各区政府（新区管委会）尽快组织梳理更好展现相关领域、地域经济社会高质量发展新成果的10-15张图片。\n\n请市委宣传部、市外办、市规划和自然资源局、市文化广电旅游体育局报送1名专家，负责对各区各部门报送图片进行遴选，对APEC纪念邮票、邮资明信片、首日封、邮册设计方案提出建议，推动深圳元素更好融入设计方案。\n\n以上图片及专家名单请于5月14日前报送我局。\n\n此函。\n\n附件：关于研究部署邮票和邮资明信片等工作的交办事项\n\n市交通运输局\n\n2026年4月30日\n\n（联系人：陈俊彦，联系电话：13632963683）\n\n公开类型：不予公开",
+    "primary_text_sha256": "e4c3bc82a99e3802155323a21b578c12556bf7b8d2571a3efdb9595805ebefd1",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 2,
+      "input_file_count": 1,
+      "omitted_attachment_count": 1
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e9a36c151c4a7888e6152c74bd4ff0e46b7dd72fd3c54d8b5f406697386682d5",
+        "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/关于研究部署邮票和邮资明信片等工作的交办事项.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:124-152",
+            "source_quote": "政管理局、各区政府和深圳邮政分公司等单位负责同志参加会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:214-243",
+            "source_quote": "按面值分国内、国际2种，由地方负责设计发行，完成组稿后报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:440-467",
+            "source_quote": "请市交通局牵头，会同市委宣传部、市外办、市科创局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:568-596",
+            "source_quote": "资源，深入挖掘图片资料，择优梳理报送一批高质量候选图片。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:722-736",
+            "source_quote": "请市交通局会同市委宣传部、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:824-849",
+            "source_quote": "和中邮集团加强沟通对接，配合做好设计发行相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6320ea2b70c65938401c4a6cac7cd190d4c6c32939659e610c7a3f8b47b537ba",
+        "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:30-52",
+            "source_quote": "市交通运输局关于梳理报送APEC邮票和邮资",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:375-404",
+            "source_quote": "广电旅游体育局报送1名专家，负责对各区各部门报送图片进行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:455-477",
+            "source_quote": "以上图片及专家名单请于5月14日前报送我局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 9,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "e9a36c151c4a7888e6152c74bd4ff0e46b7dd72fd3c54d8b5f406697386682d5",
+        "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/关于研究部署邮票和邮资明信片等工作的交办事项.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:124-152",
+            "source_quote": "政管理局、各区政府和深圳邮政分公司等单位负责同志参加会",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:214-243",
+            "source_quote": "按面值分国内、国际2种，由地方负责设计发行，完成组稿后报",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:440-467",
+            "source_quote": "请市交通局牵头，会同市委宣传部、市外办、市科创局、市",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:568-596",
+            "source_quote": "资源，深入挖掘图片资料，择优梳理报送一批高质量候选图片。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:722-736",
+            "source_quote": "请市交通局会同市委宣传部、",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:824-849",
+            "source_quote": "和中邮集团加强沟通对接，配合做好设计发行相关工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6320ea2b70c65938401c4a6cac7cd190d4c6c32939659e610c7a3f8b47b537ba",
+        "path": "验证数据集-300-md/a5db2e306-f5f2-4a26-934c-187bc1ec9b43a_市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函/市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:30-52",
+            "source_quote": "市交通运输局关于梳理报送APEC邮票和邮资",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:375-404",
+            "source_quote": "广电旅游体育局报送1名专家，负责对各区各部门报送图片进行",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:455-477",
+            "source_quote": "以上图片及专家名单请于5月14日前报送我局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于梳理报送APEC邮票和邮资明信片候选图片及专家名单的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      }
+    ]
+  }
+}

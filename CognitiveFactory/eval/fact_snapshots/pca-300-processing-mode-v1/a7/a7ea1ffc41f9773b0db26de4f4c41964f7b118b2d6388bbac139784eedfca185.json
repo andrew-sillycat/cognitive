@@ -1,0 +1,408 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "67b0ca3c6707c971af99c5455aca717fe4e7f3fbc1c50b7716bcbbdd532c9550",
+    "extraction_context_fingerprint": "f89ce42ae5a18fe5e7768c379c3624de7cd00d1be92fe0fa7afe1c729d146388",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "7468165b867a66611958d896ec77e8049063b76ad7d32d259508e3b295a453b8",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "a7ea1ffc41f9773b0db26de4f4c41964f7b118b2d6388bbac139784eedfca185"
+  },
+  "packet_digest": "74ee1fdd514cd892cccbdaed7c8fe87b208576e9c1218076ecf72bb7595b9b3d",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a38d53d55-9671-4968-8160-d582bb2e27c6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、\n各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：\n局规划成果征求各相关单位意见，请于5月29日（星期五）前以\n本单位名义书面将意见反馈深圳市规划和自然资源局，无意见也\n请书面反馈。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "反馈意见",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "书面意见",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:168-196",
+                "quote": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:197-227",
+                "quote": "各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:168-196",
+            "quote": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:197-227",
+            "quote": "各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:348-377",
+            "quote": "局规划成果征求各相关单位意见，请于5月29日（星期五）前以",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:378-406",
+            "quote": "本单位名义书面将意见反馈深圳市规划和自然资源局，无意见也",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:407-413",
+            "quote": "请书面反馈。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-65",
+        "quote": "## 文件：市规划和自然资源局+市水务局关于征求《深圳市给水系统专项规划（征求意见稿）》（水厂布局规划分册）意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:77-88",
+        "quote": "深圳市规划和自然资源局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:89-95",
+        "quote": "深圳市水务局",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:96-113",
+        "quote": "深规划资源函〔2026〕1502号",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:114-134",
+        "quote": "市规划和自然资源局市水务局关于征求《深圳",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:135-155",
+        "quote": "市给水系统专项规划（征求意见稿）》（水厂",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:156-167",
+        "quote": "布局规划分册）意见的函",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:228-254",
+        "quote": "为进一步优化整合全市水厂布局，推动供水系统集约化、规",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:255-283",
+        "quote": "模化、品质化发展，深圳市规划和自然资源局、深圳市水务局联",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:284-318",
+        "quote": "合编制了《深圳市给水系统专项规划（2024-2035年）》。目前，项",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:319-347",
+        "quote": "目已形成阶段成果，下一步拟按程序开展报批工作。现就水厂布",
+        "source_ref": "seg-014"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:348-377",
+            "quote": "局规划成果征求各相关单位意见，请于5月29日（星期五）前以",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:378-406",
+            "quote": "本单位名义书面将意见反馈深圳市规划和自然资源局，无意见也",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:407-413",
+            "quote": "请书面反馈。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "反馈意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "书面意见",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:168-196",
+            "quote": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:197-227",
+            "quote": "各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：",
+            "source_ref": "seg-010"
+          },
+          {
+            "locator": "正文:348-377",
+            "quote": "局规划成果征求各相关单位意见，请于5月29日（星期五）前以",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:378-406",
+            "quote": "本单位名义书面将意见反馈深圳市规划和自然资源局，无意见也",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:407-413",
+            "quote": "请书面反馈。",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actors": [
+          {
+            "text": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:168-196",
+                "quote": "市发展改革委、市生态环境局、市交通运输局、市应急管理局、",
+                "source_ref": "seg-009"
+              },
+              {
+                "locator": "正文:197-227",
+                "quote": "各区政府（新区管委会、深汕管委会）、前海管理局、市环水集团：",
+                "source_ref": "seg-010"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "书面意见|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

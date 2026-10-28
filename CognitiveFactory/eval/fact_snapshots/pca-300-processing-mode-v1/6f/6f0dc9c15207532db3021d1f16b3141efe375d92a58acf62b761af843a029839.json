@@ -1,0 +1,3381 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "97f8f32025ded422cfd14da8014d8836b0652eb530b597665b338ed93e3c1ebd",
+    "extraction_context_fingerprint": "4e13b1a8e6ec2843acde4c1eca178f9d9e225ea824ebbadaf7d77f7f036e4cf7",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "6f0dc9c15207532db3021d1f16b3141efe375d92a58acf62b761af843a029839"
+  },
+  "packet_digest": "ade991a226e59b18a962e3af403a9f5d189fa7ebbc7c1c7e165ebad80f957b21",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "ab91bcdf5-94c0-41d6-b4ae-e74e3fcdcc63a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决\n“统筹高质量发展和高水平安全”。新任分管领导要确保今年内\n与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优\n以本职身份参演全流程桌面推演或实战演练，重点检验决策判断",
+        "intent": [],
+        "actions": [
+          {
+            "text": "确保今年内以本职身份参演全流程桌面推演或实战演练",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全流程桌面推演或实战演练",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "重点检验决策判断与资源调配能力，确保换届后指挥职能无缝衔接、防灾链条高效运转",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:320-348",
+                "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:320-348",
+            "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:377-405",
+            "quote": "“统筹高质量发展和高水平安全”。新任分管领导要确保今年内",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:435-463",
+            "quote": "与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+            "source_ref": "seg-017"
+          },
+          {
+            "locator": "正文:406-434",
+            "quote": "以本职身份参演全流程桌面推演或实战演练，重点检验决策判断",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决\n“统筹高质量发展和高水平安全”。新任分管领导要确保今年内\n与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推进应急预案的熟悉掌握和优化迭代",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "应急预案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保换届后指挥职能无缝衔接、防灾链条高效运转",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地、各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:320-348",
+                "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:320-348",
+            "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:377-405",
+            "quote": "“统筹高质量发展和高水平安全”。新任分管领导要确保今年内",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:435-463",
+            "quote": "与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+            "source_ref": "seg-017"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾\n出风险，开展各类极端情景综合会商研判。特别要针对汛期超强\n限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年\n度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、\n“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展各类极端情景综合会商研判",
+            "concept_id": "action:E08"
+          }
+        ],
+        "objects": [
+          {
+            "text": "各类极端情景",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "分区域、分时段、分领域编制年度演练计划",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-550",
+                "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:523-550",
+            "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:581-610",
+            "quote": "出风险，开展各类极端情景综合会商研判。特别要针对汛期超强",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:671-701",
+            "quote": "度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:702-732",
+            "quote": "“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+            "source_ref": "seg-027"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      },
+      {
+        "work_item_id": "wi-004",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾\n出风险，开展各类极端情景综合会商研判。特别要针对汛期超强\n限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年\n度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、\n“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+        "intent": [],
+        "actions": [
+          {
+            "text": "编制年度演练计划",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "年度演练计划",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "分区域、分时段、分领域",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-550",
+                "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:523-550",
+            "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:581-610",
+            "quote": "出风险，开展各类极端情景综合会商研判。特别要针对汛期超强",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:671-701",
+            "quote": "度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:702-732",
+            "quote": "“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+            "source_ref": "seg-027"
+          }
+        ],
+        "responsibility_matter_id": "rm-004"
+      },
+      {
+        "work_item_id": "wi-005",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "obligation_text": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾\n出风险，开展各类极端情景综合会商研判。特别要针对汛期超强\n限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年\n度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、\n“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混\n编联训，强化国家综合性消防救援队伍与专业抢险、民兵及社会\n应急力量的联合实战演训。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "开展跨部门、跨区域多力量混编联训",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "国家综合性消防救援队伍与专业抢险、民兵及社会应急力量",
+            "type": "人员",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "强化联合实战演训",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-550",
+                "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:523-550",
+            "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:581-610",
+            "quote": "出风险，开展各类极端情景综合会商研判。特别要针对汛期超强",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:671-701",
+            "quote": "度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:702-732",
+            "quote": "“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:733-762",
+            "quote": "编联训，强化国家综合性消防救援队伍与专业抢险、民兵及社会",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:763-776",
+            "quote": "应急力量的联合实战演训。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "responsibility_matter_id": "rm-005"
+      },
+      {
+        "work_item_id": "wi-006",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "各地要结合《广东省安全生产治本攻坚三年行动实施方案\n游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动\n演练。要督促企业主动开展极端条件下应急疏散和先期处置训\n练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业\n应急预案和演练组织实施专家指导服务，确保各项演练不走过场\n密集型企业必须每半年至少举办一次实战化生产安全事故应急",
+        "intent": [],
+        "actions": [
+          {
+            "text": "实施靶向监管",
+            "concept_id": "action:E17"
+          }
+        ],
+        "objects": [
+          {
+            "text": "危险化学品、烟花爆竹、矿山、金属冶炼、城市轨道交通、建筑施工等高风险行业，以及商场、旅游景区等人员密集场所经营单位",
+            "type": "企业",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "督促企业落实演练主体责任",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:797-823",
+                "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+                "source_ref": "seg-031"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:797-823",
+            "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:889-918",
+            "quote": "游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:948-976",
+            "quote": "演练。要督促企业主动开展极端条件下应急疏散和先期处置训",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:977-1006",
+            "quote": "练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:1007-1036",
+            "quote": "应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+            "source_ref": "seg-038"
+          },
+          {
+            "locator": "正文:919-947",
+            "quote": "密集型企业必须每半年至少举办一次实战化生产安全事故应急",
+            "source_ref": "seg-035"
+          }
+        ],
+        "responsibility_matter_id": "rm-006"
+      },
+      {
+        "work_item_id": "wi-007",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "各地要结合《广东省安全生产治本攻坚三年行动实施方案\n游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动\n演练。要督促企业主动开展极端条件下应急疏散和先期处置训\n练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业\n应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+        "intent": [],
+        "actions": [
+          {
+            "text": "督促企业主动开展极端条件下应急疏散和先期处置训练",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "企业",
+            "type": "企业",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保全体员工熟知逃生路线和自救互救技能",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:797-823",
+                "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+                "source_ref": "seg-031"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:797-823",
+            "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:889-918",
+            "quote": "游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:948-976",
+            "quote": "演练。要督促企业主动开展极端条件下应急疏散和先期处置训",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:977-1006",
+            "quote": "练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:1007-1036",
+            "quote": "应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+            "source_ref": "seg-038"
+          }
+        ],
+        "responsibility_matter_id": "rm-007"
+      },
+      {
+        "work_item_id": "wi-008",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "各地要结合《广东省安全生产治本攻坚三年行动实施方案\n游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动\n演练。要督促企业主动开展极端条件下应急疏散和先期处置训\n练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业\n应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+        "intent": [],
+        "actions": [
+          {
+            "text": "组织实施专家指导服务",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "企业应急预案和演练",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "确保各项演练不走过场并取得实效",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:797-823",
+                "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+                "source_ref": "seg-031"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:797-823",
+            "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:889-918",
+            "quote": "游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:948-976",
+            "quote": "演练。要督促企业主动开展极端条件下应急疏散和先期处置训",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:977-1006",
+            "quote": "练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:1007-1036",
+            "quote": "应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+            "source_ref": "seg-038"
+          }
+        ],
+        "responsibility_matter_id": "rm-008"
+      },
+      {
+        "work_item_id": "wi-009",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要\n高效运用全省行政村（社区）完成的“一页纸”应急预案编制成\n能力训练。要持续完善“镇自为战、村自为战”工作机制，推动\n应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削\n坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层\n力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一\n果，紧紧围绕“转移谁、何时转、谁来转、转到哪、转后怎么管”\n五大要素，突出险情发生“最初半小时”的快速响应和自救互救",
+        "intent": [],
+        "actions": [
+          {
+            "text": "运用“一页纸”应急预案编制成果",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全省行政村（社区）完成的“一页纸”应急预案",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "突出险情发生“最初半小时”的快速响应和自救互救能力训练",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1086-1112",
+                "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+                "source_ref": "seg-042"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1086-1112",
+            "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1113-1141",
+            "quote": "高效运用全省行政村（社区）完成的“一页纸”应急预案编制成",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1201-1229",
+            "quote": "能力训练。要持续完善“镇自为战、村自为战”工作机制，推动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1230-1258",
+            "quote": "应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1259-1287",
+            "quote": "坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1317-1345",
+            "quote": "力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+            "source_ref": "seg-050"
+          },
+          {
+            "locator": "正文:1142-1171",
+            "quote": "果，紧紧围绕“转移谁、何时转、谁来转、转到哪、转后怎么管”",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:1172-1200",
+            "quote": "五大要素，突出险情发生“最初半小时”的快速响应和自救互救",
+            "source_ref": "seg-045"
+          }
+        ],
+        "responsibility_matter_id": "rm-009"
+      },
+      {
+        "work_item_id": "wi-010",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-010",
+        "action_claim_ids": [
+          "AC-10",
+          "AC-11",
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要\n高效运用全省行政村（社区）完成的“一页纸”应急预案编制成\n能力训练。要持续完善“镇自为战、村自为战”工作机制，推动\n应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削\n坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层\n力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+        "intent": [],
+        "actions": [
+          {
+            "text": "完善“镇自为战、村自为战”工作机制",
+            "concept_id": "action:E04"
+          },
+          {
+            "text": "推动应急演练进学校、进社区、进农村、进家庭",
+            "concept_id": "action:E07"
+          },
+          {
+            "text": "实施“一村一策”训练",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "“镇自为战、村自为战”工作机制",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "应急演练",
+            "type": "活动",
+            "concept_id": null
+          },
+          {
+            "text": "地质灾害点、削坡建房、低洼易涝等重点区域",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "提升基层一线在断路、断电、断网等极端条件下的独立作战与临灾避险能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1086-1112",
+                "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+                "source_ref": "seg-042"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1086-1112",
+            "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1113-1141",
+            "quote": "高效运用全省行政村（社区）完成的“一页纸”应急预案编制成",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1201-1229",
+            "quote": "能力训练。要持续完善“镇自为战、村自为战”工作机制，推动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1230-1258",
+            "quote": "应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1259-1287",
+            "quote": "坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1317-1345",
+            "quote": "力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+            "source_ref": "seg-050"
+          }
+        ],
+        "responsibility_matter_id": "rm-010"
+      },
+      {
+        "work_item_id": "wi-011",
+        "source_matter_ref": "M-4",
+        "responsibility_chain_id": "rc-011",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "obligation_text": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要\n高效运用全省行政村（社区）完成的“一页纸”应急预案编制成\n能力训练。要持续完善“镇自为战、村自为战”工作机制，推动\n应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削\n坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层\n力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+        "intent": [],
+        "actions": [
+          {
+            "text": "推动有林镇（街）开展防灭火规范化管理建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "防灭火规范化管理",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "提升空地一体和“以水灭火”能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1086-1112",
+                "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+                "source_ref": "seg-042"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1086-1112",
+            "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1113-1141",
+            "quote": "高效运用全省行政村（社区）完成的“一页纸”应急预案编制成",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1201-1229",
+            "quote": "能力训练。要持续完善“镇自为战、村自为战”工作机制，推动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1230-1258",
+            "quote": "应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1259-1287",
+            "quote": "坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1317-1345",
+            "quote": "力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+            "source_ref": "seg-050"
+          }
+        ],
+        "responsibility_matter_id": "rm-011"
+      },
+      {
+        "work_item_id": "wi-012",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-012",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "各地要强化人员、经费和场地的硬性保障，建立全过程演练\n系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化人员、经费和场地的硬性保障",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "人员、经费和场地",
+            "type": "其他",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "建立全过程演练评估机制，形成完整的闭环管理体系",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1374-1401",
+                "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+                "source_ref": "seg-053"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1374-1401",
+            "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1431-1459",
+            "quote": "系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+            "source_ref": "seg-055"
+          }
+        ],
+        "responsibility_matter_id": "rm-012"
+      },
+      {
+        "work_item_id": "wi-013",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-013",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "各地要强化人员、经费和场地的硬性保障，建立全过程演练\n系。要着力强化极端情况下的通信保障专项演练，提升现有装备\n评估机制，通过复盘、评估、反馈、修订形成完整的闭环管理体",
+        "intent": [],
+        "actions": [
+          {
+            "text": "建立全过程演练评估机制",
+            "concept_id": "action:E04"
+          }
+        ],
+        "objects": [
+          {
+            "text": "全过程演练评估机制",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "通过复盘、评估、反馈、修订形成完整的闭环管理体系",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1374-1401",
+                "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+                "source_ref": "seg-053"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1374-1401",
+            "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1431-1459",
+            "quote": "系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+            "source_ref": "seg-055"
+          },
+          {
+            "locator": "正文:1402-1430",
+            "quote": "评估机制，通过复盘、评估、反馈、修订形成完整的闭环管理体",
+            "source_ref": "seg-054"
+          }
+        ],
+        "responsibility_matter_id": "rm-013"
+      },
+      {
+        "work_item_id": "wi-014",
+        "source_matter_ref": "M-5",
+        "responsibility_chain_id": "rc-014",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "obligation_text": "各地要强化人员、经费和场地的硬性保障，建立全过程演练\n系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+        "intent": [],
+        "actions": [
+          {
+            "text": "强化极端情况下的通信保障专项演练",
+            "concept_id": "action:E07"
+          }
+        ],
+        "objects": [
+          {
+            "text": "通信保障专项演练",
+            "type": "活动",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "提升现有装备在“三断”（断路、断电、断网）条件下的保底通信能力",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1374-1401",
+                "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+                "source_ref": "seg-053"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1374-1401",
+            "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1431-1459",
+            "quote": "系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+            "source_ref": "seg-055"
+          }
+        ],
+        "responsibility_matter_id": "rm-014"
+      },
+      {
+        "work_item_id": "wi-015",
+        "source_matter_ref": "M-6",
+        "responsibility_chain_id": "rc-015",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18",
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "obligation_text": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目\n计划；12 月 15 日前报送年度演练工作总结，择优推荐不超过 3",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送年度重点演练项目计划",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "报送年度演练工作总结",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "推荐优秀演练案例",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "年度重点演练项目计划",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "年度演练工作总结",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "不超过3个具有代表性、创新性和实效性的优秀演练案例",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "省应急委办公室汇编优秀案例",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1487-1518",
+                "quote": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目",
+                "source_ref": "seg-057"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地、各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:1487-1518",
+            "quote": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1519-1552",
+            "quote": "计划；12 月 15 日前报送年度演练工作总结，择优推荐不超过 3",
+            "source_ref": "seg-058"
+          }
+        ],
+        "responsibility_matter_id": "rm-015"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-48",
+        "quote": "## 文件：广东省突发事件应急委员会办公室关于做好2026年应急演练有关工作的通知.pdf.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:50-58",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:60-75",
+        "quote": "广东省突发事件应急委员会办公室",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:77-96",
+        "quote": "广东省突发事件应急委员会办公室关于做好",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:97-115",
+        "quote": "2026 年应急演练有关工作的通知",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:117-145",
+        "quote": "各地级以上市突发事件应急委员会，省突发事件应急委员会成员",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:150-177",
+        "quote": "为深入贯彻落实习近平总书记关于防灾减灾救灾重要论述，",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:178-205",
+        "quote": "认真落实习近平总书记在主持中共中央政治局第二十五次集体",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:206-234",
+        "quote": "学习时的重要讲话精神，坚持预防为主、安全第一，切实维护人",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:235-266",
+        "quote": "民群众生命财产安全，现就做好 2026 年应急演练有关工作通知",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:271-289",
+        "quote": "一、压实各级新任领导的演练主体责任",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:290-319",
+        "quote": "2026 年是地方领导班子换届后的开局之年，也是《广东省",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:320-348",
+        "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:349-376",
+        "quote": "把防灾减灾救灾领导干部责任落实摆在首位，用实际行动践行",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:464-491",
+        "quote": "化迭代，确保换届后指挥职能无缝衔接、防灾链条高效运转。",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:493-501",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-019"
+      },
+      {
+        "locator": "正文:503-522",
+        "quote": "二、聚焦态势风险研判突出全灾种场景运用",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:551-580",
+        "quote": "害、地震、森林火灾、高温干旱及危险化学品安全生产事故等突",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:611-640",
+        "quote": "台风正面登陆引发风暴潮与城市严重内涝、多灾种链式叠加等极",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:777-796",
+        "quote": "三、严格督促重点企业落实演练主体责任",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:824-858",
+        "quote": "（2024-2026 年）》要求，对危险化学品、烟花爆竹、矿山、金",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:859-888",
+        "quote": "属冶炼、城市轨道交通、建筑施工等高风险行业，以及商场、旅",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:1037-1044",
+        "quote": "并取得实效。",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:1045-1065",
+        "quote": "四、持续完善“镇自为战、村自为战”机制",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:1076-1084",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:1288-1316",
+        "quote": "一线在断路、断电、断网等极端条件下的独立作战与临灾避险能",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1346-1357",
+        "quote": "体和“以水灭火”能力。",
+        "source_ref": "seg-051"
+      },
+      {
+        "locator": "正文:1358-1373",
+        "quote": "五、强化组织保障确保演练闭环",
+        "source_ref": "seg-052"
+      },
+      {
+        "locator": "正文:1460-1486",
+        "quote": "在“三断”（断路、断电、断网）条件下的保底通信能力。",
+        "source_ref": "seg-056"
+      },
+      {
+        "locator": "正文:1553-1581",
+        "quote": "个具有代表性、创新性和实效性的优秀演练案例。省应急委办公",
+        "source_ref": "seg-059"
+      },
+      {
+        "locator": "正文:1582-1613",
+        "quote": "室将汇编“2026 年度全省应急演练优秀案例”，印发全省各地、",
+        "source_ref": "seg-060"
+      },
+      {
+        "locator": "正文:1614-1622",
+        "quote": "各部门交流学习。",
+        "source_ref": "seg-061"
+      },
+      {
+        "locator": "正文:1635-1643",
+        "quote": "## 第 4 页",
+        "source_ref": "seg-062"
+      },
+      {
+        "locator": "正文:1645-1672",
+        "quote": "附件：1.2026 年度省级成员单位应急演练计划调度表",
+        "source_ref": "seg-063"
+      },
+      {
+        "locator": "正文:1673-1699",
+        "quote": "2.2026 年度地级以上市重点应急演练项目调度表",
+        "source_ref": "seg-064"
+      },
+      {
+        "locator": "正文:1700-1728",
+        "quote": "3.2026 年度地级以上市应急演练总体情况统计调度表",
+        "source_ref": "seg-065"
+      },
+      {
+        "locator": "正文:1733-1786",
+        "quote": "（ 联 系 人 及 电 话 ： 王 华 东 ， 020-83133472 ， 18998302766 ）",
+        "source_ref": "seg-066"
+      },
+      {
+        "locator": "正文:1791-1800",
+        "quote": "公开方式：不公开",
+        "source_ref": "seg-067"
+      },
+      {
+        "locator": "正文:1811-1819",
+        "quote": "## 第 5 页",
+        "source_ref": "seg-068"
+      },
+      {
+        "locator": "正文:1826-1848",
+        "quote": "2026年度省级成员单位应急演练计划调度表",
+        "source_ref": "seg-069"
+      },
+      {
+        "locator": "正文:1849-1880",
+        "quote": "（由省突发事件应急委员会各成员单位填写，统计到具体演练项目）",
+        "source_ref": "seg-070"
+      },
+      {
+        "locator": "正文:1881-1888",
+        "quote": "是否新任领导",
+        "source_ref": "seg-071"
+      },
+      {
+        "locator": "正文:1889-1940",
+        "quote": "序号 组织单位 演练项目名称 演练类别 拟定时间 演练地点 主要情景与风险 参演力量 拟投入装备 备注",
+        "source_ref": "seg-072"
+      },
+      {
+        "locator": "正文:1945-1991",
+        "quote": "XX联合调度 2026年X 省XX厅 厅领导、相关 预报系统、视 是（新任分管 结合XX责",
+        "source_ref": "seg-073"
+      },
+      {
+        "locator": "正文:1992-2016",
+        "quote": "1 省XX厅 指挥机构演练 联合调度，堤防出险",
+        "source_ref": "seg-074"
+      },
+      {
+        "locator": "正文:2017-2046",
+        "quote": "桌面推演 月 指挥中心 处室 频会商 副厅长） 任人培训",
+        "source_ref": "seg-075"
+      },
+      {
+        "locator": "正文:2047-2059",
+        "quote": "大型挖掘机、 检验极端",
+        "source_ref": "seg-076"
+      },
+      {
+        "locator": "正文:2060-2086",
+        "quote": "2026年X 持续强降雨导致山体滑坡 公路抢险队、",
+        "source_ref": "seg-077"
+      },
+      {
+        "locator": "正文:2087-2126",
+        "quote": "2 省XX厅 XX实战演练 综合实战演练 XX市 机械化桥、无 否 天气下抢",
+        "source_ref": "seg-078"
+      },
+      {
+        "locator": "正文:2127-2146",
+        "quote": "月 、桥梁冲毁，路网中断 地方XX局",
+        "source_ref": "seg-079"
+      },
+      {
+        "locator": "正文:2147-2154",
+        "quote": "人机 通能力",
+        "source_ref": "seg-080"
+      },
+      {
+        "locator": "正文:2165-2219",
+        "quote": "1.演练类别填写：指挥机构演练、综合实战演练、复盘演练、基层演练、人员密集场所演练、通信保障专项演练、其他。",
+        "source_ref": "seg-081"
+      },
+      {
+        "locator": "正文:2220-2269",
+        "quote": "2.是否新任领导参演：2026年换届后新任分管领导或主要领导以实际身份参演的，填“是”并注明职务。",
+        "source_ref": "seg-082"
+      },
+      {
+        "locator": "正文:2270-2295",
+        "quote": "3.每成员单位至少填报1项重点演练项目，多报不限。",
+        "source_ref": "seg-083"
+      },
+      {
+        "locator": "正文:2296-2319",
+        "quote": "4.请于5月20日前将本表报送省应急委办公室。",
+        "source_ref": "seg-084"
+      },
+      {
+        "locator": "正文:2332-2340",
+        "quote": "## 第 6 页",
+        "source_ref": "seg-085"
+      },
+      {
+        "locator": "正文:2347-2370",
+        "quote": "2026年度地级以上市重点应急演练项目调度表",
+        "source_ref": "seg-086"
+      },
+      {
+        "locator": "正文:2371-2410",
+        "quote": "（由各地级以上市突发事件应急委员会办公室填写，统计市级层面重点演练项目明细）",
+        "source_ref": "seg-087"
+      },
+      {
+        "locator": "正文:2417-2432",
+        "quote": "参演力量 经费预算 联系人及",
+        "source_ref": "seg-088"
+      },
+      {
+        "locator": "正文:2433-2469",
+        "quote": "序号 地市 演练项目名称 演练类别 拟定时间 地点 主要情景 市领导参",
+        "source_ref": "seg-089"
+      },
+      {
+        "locator": "正文:2470-2482",
+        "quote": "与规模 (万元) 电话",
+        "source_ref": "seg-090"
+      },
+      {
+        "locator": "正文:2486-2494",
+        "quote": "超强台风登陆叠",
+        "source_ref": "seg-091"
+      },
+      {
+        "locator": "正文:2501-2521",
+        "quote": "超标准风暴潮 加天文大潮，海 是（新任",
+        "source_ref": "seg-092"
+      },
+      {
+        "locator": "正文:2522-2542",
+        "quote": "综合实战 2026年X 务、消防 张三",
+        "source_ref": "seg-093"
+      },
+      {
+        "locator": "正文:2543-2576",
+        "quote": "1 XX市 城市内涝综合 XX区 水倒灌，地下空 分管副市 50",
+        "source_ref": "seg-094"
+      },
+      {
+        "locator": "正文:2577-2594",
+        "quote": "演练 月 等XX余 138...",
+        "source_ref": "seg-095"
+      },
+      {
+        "locator": "正文:2595-2609",
+        "quote": "演练 间受淹，危化品 长）",
+        "source_ref": "seg-096"
+      },
+      {
+        "locator": "正文:2623-2642",
+        "quote": "山村地质灾害“ 短时特大暴雨引 、村",
+        "source_ref": "seg-097"
+      },
+      {
+        "locator": "正文:2647-2672",
+        "quote": "镇自为战、村 2026年X 发山洪泥石流， 李四",
+        "source_ref": "seg-098"
+      },
+      {
+        "locator": "正文:2673-2697",
+        "quote": "2 XX市 基层演练 XX县 委”、民 否 8",
+        "source_ref": "seg-099"
+      },
+      {
+        "locator": "正文:2698-2722",
+        "quote": "自为战”紧急转 月 断路断电断网， 139..",
+        "source_ref": "seg-100"
+      },
+      {
+        "locator": "正文:2729-2739",
+        "quote": "移演练 自然村孤立",
+        "source_ref": "seg-101"
+      },
+      {
+        "locator": "正文:2763-2818",
+        "quote": "1.演练类别填写：指挥机构演练、综合实战演练、复盘演练、基层演练、人员密集场所演练、通信保障专项演练、其他。",
+        "source_ref": "seg-102"
+      },
+      {
+        "locator": "正文:2819-2869",
+        "quote": "2.是否新任领导参演：2026年换届后新任分管领导或主要领导以实际身份参演的，填“是”并注明职务。",
+        "source_ref": "seg-103"
+      },
+      {
+        "locator": "正文:2870-2925",
+        "quote": "3.每个地市至少填报5项市级重点演练项目，多报不限。其中应包含换届新任领导参演项目、基层“镇自为战、村自为战",
+        "source_ref": "seg-104"
+      },
+      {
+        "locator": "正文:2926-2952",
+        "quote": "”演练以及重点企业或人员密集场所演练各不少于1项。",
+        "source_ref": "seg-105"
+      },
+      {
+        "locator": "正文:2953-2977",
+        "quote": "4.请于5月20日前将本表报送省应急委办公室。",
+        "source_ref": "seg-106"
+      },
+      {
+        "locator": "正文:2989-2997",
+        "quote": "## 第 7 页",
+        "source_ref": "seg-107"
+      },
+      {
+        "locator": "正文:3006-3032",
+        "quote": "2026 年度地级以上市应急演练总体情况统计调度表",
+        "source_ref": "seg-108"
+      },
+      {
+        "locator": "正文:3034-3060",
+        "quote": "（由各地级以上市突发事件应急委员会办公室统计报送）",
+        "source_ref": "seg-109"
+      },
+      {
+        "locator": "正文:3063-3111",
+        "quote": "填报地市：________________ 填报人：________ 联系电话：________",
+        "source_ref": "seg-110"
+      },
+      {
+        "locator": "正文:3114-3127",
+        "quote": "统计项目 数量/数据 备注",
+        "source_ref": "seg-111"
+      },
+      {
+        "locator": "正文:3129-3147",
+        "quote": "含市级、县级、镇级、村(社区)级、",
+        "source_ref": "seg-112"
+      },
+      {
+        "locator": "正文:3148-3159",
+        "quote": "演练总数 计划（ ）场",
+        "source_ref": "seg-113"
+      },
+      {
+        "locator": "正文:3167-3198",
+        "quote": "演练覆盖人数 预计（ ）万人次 含参演人员、观摩群众、培训受众",
+        "source_ref": "seg-114"
+      },
+      {
+        "locator": "正文:3201-3221",
+        "quote": "市级演练（ ）场，县级演练（ ）场，镇",
+        "source_ref": "seg-115"
+      },
+      {
+        "locator": "正文:3222-3233",
+        "quote": "（街）级演练（ ）场",
+        "source_ref": "seg-116"
+      },
+      {
+        "locator": "正文:3239-3259",
+        "quote": "村（社区）级演练（ ）场，其中运用“一",
+        "source_ref": "seg-117"
+      },
+      {
+        "locator": "正文:3260-3270",
+        "quote": "目标 100%覆盖",
+        "source_ref": "seg-118"
+      },
+      {
+        "locator": "正文:3271-3284",
+        "quote": "页纸预案”开展的（ ）场",
+        "source_ref": "seg-119"
+      },
+      {
+        "locator": "正文:3286-3307",
+        "quote": "指挥机构演练（ ）场，综合实战演练（ ）",
+        "source_ref": "seg-120"
+      },
+      {
+        "locator": "正文:3308-3319",
+        "quote": "场，复盘演练（ ）场",
+        "source_ref": "seg-121"
+      },
+      {
+        "locator": "正文:3325-3344",
+        "quote": "基层应急演练（ ）场，人员密集场所演",
+        "source_ref": "seg-122"
+      },
+      {
+        "locator": "正文:3345-3362",
+        "quote": "练（ ）场，通信保障专项（ ）场",
+        "source_ref": "seg-123"
+      },
+      {
+        "locator": "正文:3364-3383",
+        "quote": "新任市领导参演（ ）人次，新任县领导",
+        "source_ref": "seg-124"
+      },
+      {
+        "locator": "正文:3384-3424",
+        "quote": "新任领导参演 参演（ ）人次，新任镇领导参演（ ）人 2026 年换届后新任人员",
+        "source_ref": "seg-125"
+      },
+      {
+        "locator": "正文:3429-3447",
+        "quote": "全市高危企业和人员密集场所演练计划",
+        "source_ref": "seg-126"
+      },
+      {
+        "locator": "正文:3448-3456",
+        "quote": "目标 100%",
+        "source_ref": "seg-127"
+      },
+      {
+        "locator": "正文:3457-3465",
+        "quote": "覆盖率（ ）%",
+        "source_ref": "seg-128"
+      },
+      {
+        "locator": "正文:3466-3472",
+        "quote": "重点企业覆盖",
+        "source_ref": "seg-129"
+      },
+      {
+        "locator": "正文:3473-3493",
+        "quote": "高危行业及劳动密集型企业演练（ ）场，",
+        "source_ref": "seg-130"
+      },
+      {
+        "locator": "正文:3501-3511",
+        "quote": "每半年一次落实情况",
+        "source_ref": "seg-131"
+      },
+      {
+        "locator": "正文:3524-3532",
+        "quote": "## 第 8 页",
+        "source_ref": "seg-132"
+      },
+      {
+        "locator": "正文:3542-3585",
+        "quote": "1.本表统计全市（含县、镇、村及企业）2026 年度计划开展的所有应急演练总体数据，",
+        "source_ref": "seg-133"
+      },
+      {
+        "locator": "正文:3587-3595",
+        "quote": "非仅重点演练。",
+        "source_ref": "seg-134"
+      },
+      {
+        "locator": "正文:3598-3641",
+        "quote": "2.基层“一页纸预案”演练需单列，确保全市所有行政村（社区）均有安排，实现 100%",
+        "source_ref": "seg-135"
+      },
+      {
+        "locator": "正文:3649-3690",
+        "quote": "3.重点企业覆盖率必须达 100% ，并说明执法检查安排，确保企业主体责任落实。",
+        "source_ref": "seg-136"
+      },
+      {
+        "locator": "正文:3692-3730",
+        "quote": "4.请于 5 月 20 日前与表 2 同步报送，作为年度演练工作考核依据。",
+        "source_ref": "seg-137"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:377-405",
+            "quote": "“统筹高质量发展和高水平安全”。新任分管领导要确保今年内",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:406-434",
+            "quote": "以本职身份参演全流程桌面推演或实战演练，重点检验决策判断",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:435-463",
+            "quote": "与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "确保今年内以本职身份参演全流程桌面推演或实战演练",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "全流程桌面推演或实战演练",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "重点检验决策判断与资源调配能力，确保换届后指挥职能无缝衔接、防灾链条高效运转",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:435-463",
+            "quote": "与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "推进应急预案的熟悉掌握和优化迭代",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "应急预案",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "确保换届后指挥职能无缝衔接、防灾链条高效运转",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:581-610",
+            "quote": "出风险，开展各类极端情景综合会商研判。特别要针对汛期超强",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "开展各类极端情景综合会商研判",
+          "concept_id": "action:E08"
+        },
+        "object": {
+          "text": "各类极端情景",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "分区域、分时段、分领域编制年度演练计划",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-4",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "编制年度演练计划",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "年度演练计划",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "分区域、分时段、分领域",
+        "modality": "required",
+        "process_stage": [
+          "谋划"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-5",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:702-732",
+            "quote": "“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+            "source_ref": "seg-027"
+          },
+          {
+            "locator": "正文:733-762",
+            "quote": "编联训，强化国家综合性消防救援队伍与专业抢险、民兵及社会",
+            "source_ref": "seg-028"
+          },
+          {
+            "locator": "正文:763-776",
+            "quote": "应急力量的联合实战演训。",
+            "source_ref": "seg-029"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "开展跨部门、跨区域多力量混编联训",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "国家综合性消防救援队伍与专业抢险、民兵及社会应急力量",
+          "type": "人员",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "强化联合实战演训",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-6",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:889-918",
+            "quote": "游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:919-947",
+            "quote": "密集型企业必须每半年至少举办一次实战化生产安全事故应急",
+            "source_ref": "seg-035"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "实施靶向监管",
+          "concept_id": "action:E17"
+        },
+        "object": {
+          "text": "危险化学品、烟花爆竹、矿山、金属冶炼、城市轨道交通、建筑施工等高风险行业，以及商场、旅游景区等人员密集场所经营单位",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "督促企业落实演练主体责任",
+        "modality": "required",
+        "process_stage": [
+          "监督检查"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-7",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:948-976",
+            "quote": "演练。要督促企业主动开展极端条件下应急疏散和先期处置训",
+            "source_ref": "seg-036"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "督促企业主动开展极端条件下应急疏散和先期处置训练",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "企业",
+          "type": "企业",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "确保全体员工熟知逃生路线和自救互救技能",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-8",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:1007-1036",
+            "quote": "应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+            "source_ref": "seg-038"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "组织实施专家指导服务",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "企业应急预案和演练",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "确保各项演练不走过场并取得实效",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-9",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1113-1141",
+            "quote": "高效运用全省行政村（社区）完成的“一页纸”应急预案编制成",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1142-1171",
+            "quote": "果，紧紧围绕“转移谁、何时转、谁来转、转到哪、转后怎么管”",
+            "source_ref": "seg-044"
+          },
+          {
+            "locator": "正文:1172-1200",
+            "quote": "五大要素，突出险情发生“最初半小时”的快速响应和自救互救",
+            "source_ref": "seg-045"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "运用“一页纸”应急预案编制成果",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "全省行政村（社区）完成的“一页纸”应急预案",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "突出险情发生“最初半小时”的快速响应和自救互救能力训练",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-10",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1201-1229",
+            "quote": "能力训练。要持续完善“镇自为战、村自为战”工作机制，推动",
+            "source_ref": "seg-046"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "完善“镇自为战、村自为战”工作机制",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "“镇自为战、村自为战”工作机制",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "提升基层一线在断路、断电、断网等极端条件下的独立作战与临灾避险能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-11",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1230-1258",
+            "quote": "应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削",
+            "source_ref": "seg-047"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "推动应急演练进学校、进社区、进农村、进家庭",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "应急演练",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "提升基层一线在断路、断电、断网等极端条件下的独立作战与临灾避险能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-12",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1259-1287",
+            "quote": "坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层",
+            "source_ref": "seg-048"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "实施“一村一策”训练",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "地质灾害点、削坡建房、低洼易涝等重点区域",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "提升基层一线在断路、断电、断网等极端条件下的独立作战与临灾避险能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-13",
+        "matter_ref": "M-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1317-1345",
+            "quote": "力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actor_scope_id": "AS-4",
+        "predicate": {
+          "text": "推动有林镇（街）开展防灭火规范化管理建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "防灭火规范化管理",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "提升空地一体和“以水灭火”能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-14",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1374-1401",
+            "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+            "source_ref": "seg-053"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "强化人员、经费和场地的硬性保障",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "人员、经费和场地",
+          "type": "其他",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "建立全过程演练评估机制，形成完整的闭环管理体系",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-15",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1402-1430",
+            "quote": "评估机制，通过复盘、评估、反馈、修订形成完整的闭环管理体",
+            "source_ref": "seg-054"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "建立全过程演练评估机制",
+          "concept_id": "action:E04"
+        },
+        "object": {
+          "text": "全过程演练评估机制",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "通过复盘、评估、反馈、修订形成完整的闭环管理体系",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-16",
+        "matter_ref": "M-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1431-1459",
+            "quote": "系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actor_scope_id": "AS-5",
+        "predicate": {
+          "text": "强化极端情况下的通信保障专项演练",
+          "concept_id": "action:E07"
+        },
+        "object": {
+          "text": "通信保障专项演练",
+          "type": "活动",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "提升现有装备在“三断”（断路、断电、断网）条件下的保底通信能力",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各地"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-17",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1487-1518",
+            "quote": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目",
+            "source_ref": "seg-057"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "报送年度重点演练项目计划",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "年度重点演练项目计划",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "省应急委办公室汇编优秀案例",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地、各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-18",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1519-1552",
+            "quote": "计划；12 月 15 日前报送年度演练工作总结，择优推荐不超过 3",
+            "source_ref": "seg-058"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "报送年度演练工作总结",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "年度演练工作总结",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "省应急委办公室汇编优秀案例",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地、各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-19",
+        "matter_ref": "M-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1519-1552",
+            "quote": "计划；12 月 15 日前报送年度演练工作总结，择优推荐不超过 3",
+            "source_ref": "seg-058"
+          }
+        ],
+        "actor_scope_id": "AS-6",
+        "predicate": {
+          "text": "推荐优秀演练案例",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "不超过3个具有代表性、创新性和实效性的优秀演练案例",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {},
+        "scopes": [],
+        "purpose": "省应急委办公室汇编优秀案例",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地、各有关单位"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:320-348",
+            "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:377-405",
+            "quote": "“统筹高质量发展和高水平安全”。新任分管领导要确保今年内",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:435-463",
+            "quote": "与资源调配能力。要通过演练全面推进应急预案的熟悉掌握和优",
+            "source_ref": "seg-017"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各部门",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:320-348",
+                "quote": "突发事件应对条例》修订后实施的第一年。各地、各部门要坚决",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:523-550",
+            "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+            "source_ref": "seg-021"
+          },
+          {
+            "locator": "正文:581-610",
+            "quote": "出风险，开展各类极端情景综合会商研判。特别要针对汛期超强",
+            "source_ref": "seg-023"
+          },
+          {
+            "locator": "正文:641-670",
+            "quote": "限情形和秋冬森林特别防护期，分区域、分时段、分领域编制年",
+            "source_ref": "seg-025"
+          },
+          {
+            "locator": "正文:671-701",
+            "quote": "度演练计划。要紧扣“5·12”全国防灾减灾日、安全生产月、",
+            "source_ref": "seg-026"
+          },
+          {
+            "locator": "正文:702-732",
+            "quote": "“119”消防宣传月等关键节点，通过跨部门、跨区域多力量混",
+            "source_ref": "seg-027"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-550",
+                "quote": "各地要立足我省台风、暴雨洪涝、城市内涝、山洪、地质灾",
+                "source_ref": "seg-021"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:797-823",
+            "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+            "source_ref": "seg-031"
+          },
+          {
+            "locator": "正文:889-918",
+            "quote": "游景区等人员密集场所经营单位实施靶向监管。高危领域和劳动",
+            "source_ref": "seg-034"
+          },
+          {
+            "locator": "正文:948-976",
+            "quote": "演练。要督促企业主动开展极端条件下应急疏散和先期处置训",
+            "source_ref": "seg-036"
+          },
+          {
+            "locator": "正文:977-1006",
+            "quote": "练，确保全体员工熟知逃生路线和自救互救技能。各地要对企业",
+            "source_ref": "seg-037"
+          },
+          {
+            "locator": "正文:1007-1036",
+            "quote": "应急预案和演练组织实施专家指导服务，确保各项演练不走过场",
+            "source_ref": "seg-038"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:797-823",
+                "quote": "各地要结合《广东省安全生产治本攻坚三年行动实施方案",
+                "source_ref": "seg-031"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-4",
+        "evidence_refs": [
+          {
+            "locator": "正文:1086-1112",
+            "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+            "source_ref": "seg-042"
+          },
+          {
+            "locator": "正文:1113-1141",
+            "quote": "高效运用全省行政村（社区）完成的“一页纸”应急预案编制成",
+            "source_ref": "seg-043"
+          },
+          {
+            "locator": "正文:1201-1229",
+            "quote": "能力训练。要持续完善“镇自为战、村自为战”工作机制，推动",
+            "source_ref": "seg-046"
+          },
+          {
+            "locator": "正文:1230-1258",
+            "quote": "应急演练进学校、进社区、进农村、进家庭，对地质灾害点、削",
+            "source_ref": "seg-047"
+          },
+          {
+            "locator": "正文:1259-1287",
+            "quote": "坡建房、低洼易涝等重点区域实施“一村一策”训练，提升基层",
+            "source_ref": "seg-048"
+          },
+          {
+            "locator": "正文:1317-1345",
+            "quote": "力。推动有林镇（街）开展防灭火规范化管理建设，提升空地一",
+            "source_ref": "seg-050"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1086-1112",
+                "quote": "基层作为防御自然灾害的第一防线，必须常抓不懈。各地要",
+                "source_ref": "seg-042"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-5",
+        "evidence_refs": [
+          {
+            "locator": "正文:1374-1401",
+            "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+            "source_ref": "seg-053"
+          },
+          {
+            "locator": "正文:1431-1459",
+            "quote": "系。要着力强化极端情况下的通信保障专项演练，提升现有装备",
+            "source_ref": "seg-055"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1374-1401",
+                "quote": "各地要强化人员、经费和场地的硬性保障，建立全过程演练",
+                "source_ref": "seg-053"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-6",
+        "evidence_refs": [
+          {
+            "locator": "正文:1487-1518",
+            "quote": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目",
+            "source_ref": "seg-057"
+          },
+          {
+            "locator": "正文:1519-1552",
+            "quote": "计划；12 月 15 日前报送年度演练工作总结，择优推荐不超过 3",
+            "source_ref": "seg-058"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各地、各有关单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:1487-1518",
+                "quote": "请各地、各有关单位于 5 月 20 日前报送年度重点演练项目",
+                "source_ref": "seg-057"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "重点检验决策判断与资源调配能力，确保换届后指挥职能无缝衔接、防灾链条高效运转"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保换届后指挥职能无缝衔接、防灾链条高效运转"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "分区域、分时段、分领域编制年度演练计划"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-004",
+        "work_item_id": "wi-004",
+        "action_claim_ids": [
+          "AC-4"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "分区域、分时段、分领域"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-005",
+        "work_item_id": "wi-005",
+        "action_claim_ids": [
+          "AC-5"
+        ],
+        "actor_scope_id": "AS-2",
+        "actor_scope_ids": [
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "强化联合实战演训"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-006",
+        "work_item_id": "wi-006",
+        "action_claim_ids": [
+          "AC-6"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "督促企业落实演练主体责任"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-007",
+        "work_item_id": "wi-007",
+        "action_claim_ids": [
+          "AC-7"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保全体员工熟知逃生路线和自救互救技能"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-008",
+        "work_item_id": "wi-008",
+        "action_claim_ids": [
+          "AC-8"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "确保各项演练不走过场并取得实效"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-009",
+        "work_item_id": "wi-009",
+        "action_claim_ids": [
+          "AC-9"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "突出险情发生“最初半小时”的快速响应和自救互救能力训练"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-010",
+        "work_item_id": "wi-010",
+        "action_claim_ids": [
+          "AC-10",
+          "AC-11",
+          "AC-12"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升基层一线在断路、断电、断网等极端条件下的独立作战与临灾避险能力"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-011",
+        "work_item_id": "wi-011",
+        "action_claim_ids": [
+          "AC-13"
+        ],
+        "actor_scope_id": "AS-4",
+        "actor_scope_ids": [
+          "AS-4"
+        ],
+        "source_matter_ref": "M-4",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升空地一体和“以水灭火”能力"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-012",
+        "work_item_id": "wi-012",
+        "action_claim_ids": [
+          "AC-14"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "建立全过程演练评估机制，形成完整的闭环管理体系"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-013",
+        "work_item_id": "wi-013",
+        "action_claim_ids": [
+          "AC-15"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "通过复盘、评估、反馈、修订形成完整的闭环管理体系"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-014",
+        "work_item_id": "wi-014",
+        "action_claim_ids": [
+          "AC-16"
+        ],
+        "actor_scope_id": "AS-5",
+        "actor_scope_ids": [
+          "AS-5"
+        ],
+        "source_matter_ref": "M-5",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "提升现有装备在“三断”（断路、断电、断网）条件下的保底通信能力"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-015",
+        "work_item_id": "wi-015",
+        "action_claim_ids": [
+          "AC-17",
+          "AC-18",
+          "AC-19"
+        ],
+        "actor_scope_id": "AS-6",
+        "actor_scope_ids": [
+          "AS-6"
+        ],
+        "source_matter_ref": "M-6",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "省应急委办公室汇编优秀案例"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 19,
+        "actor_scope_count": 6,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 15,
+        "work_item_count": 15,
+        "responsibility_matter_count": 15,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "5d3be019a48bcd644c78688df3bb4818894d92dd51b74b3ec48c457ed1fcd11f",
+    "extraction_context_fingerprint": "ea7244229edeffbe29bd9b2afb1d23edee5e52a5c9f53c10dab57f2413a800ce",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "7df1614f5df9dc5466da09e8beb290f64deabfb1ec46b5909620eb06413db840",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "59f7ea247e65b8a11c9f737a5e081d3268ee0d3277ea157ae2c17444f6097ba1"
+  },
+  "packet_digest": "fb438c27299ae7a96f776e51ce7b43d8ce6dc26ed613dbe9a8d0686b99304766",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a45720ec4-d4ae-4c02-9855-971b37bbe871a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "提出意见或建议",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》",
+            "type": null,
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "反馈我局",
+        "deliverables": [
+          {
+            "text": "意见或建议",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-262",
+                "quote": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-262",
+            "quote": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-262",
+            "quote": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "提出意见或建议",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》",
+          "type": null,
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见或建议",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": {
+          "text": "反馈我局",
+          "code": null
+        },
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "深圳市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-262",
+            "quote": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-262",
+                "quote": "—1—深圳市生态环境局关于征求《深圳市专业电镀企业污染治理和规范化管理行动计划（2026-2027年）（征求意见稿）》意见的函各有关单位：为贯彻落实生态环境部、广东省生态环境厅关于重金属污染防治的相关工作部署，推动我市专业电镀园区高标准规划建设，我局组织编制了《深圳市专业电镀园区布局规划（2025-2027年）（征求意见稿）》，并征求了各相关单位意见。经汇总各单位意见修改完善后，现再次征求各单位意见。请各单位认真研究，提出意见或建议，并于7月14日（周二）下班前将意见反馈我局，无意见也请反馈。此函。",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "反馈我局"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "consultation_review",
+    "document_processing_mode": "consultation_review",
+    "document_scene_hints": {
+      "document_scene": "consultation_review",
+      "processing_mode": "consultation_review",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、职责分工、未来实施任务和背景材料只作为审阅依据，不生成本次办理WorkItem。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "high",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [
+          "提出意见"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:consultation_review"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

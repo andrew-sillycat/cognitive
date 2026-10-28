@@ -1,0 +1,142 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a1567582f-689d-45e6-9f61-d12cb1676a80a",
+  "source_fingerprint": "db7ca442578107327c5b7cc50df9fd5dd2dcabc1ecb981eaff8269baa213fa99",
+  "package_fingerprint": "b90b07ec21c6d4c3680ad39bc878f0a0abe2e97ed66f017ca6a77f30e7704b45",
+  "document": {
+    "title": "市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函",
+    "sender": "市规划和自然资源局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "08291d95110641a43017b9dc7453f1698d87dcb97544a76ee46fe987b2652f01",
+      "path": "验证数据集-300-md/a1567582f-689d-45e6-9f61-d12cb1676a80a_市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函/市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函.ofd.md",
+      "name": "市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1246,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "579d501519a66defad9c444af74e1088732409d5d9acc0d2a9bfcf4d23970196",
+      "path": "验证数据集-300-md/a1567582f-689d-45e6-9f61-d12cb1676a80a_市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函/附件1：深圳市闲置土地处置办法（征求意见稿）.doc.md",
+      "name": "附件1：深圳市闲置土地处置办法（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 20801,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "3775784fe9397a17b1b28a298ea6e3cfdbad65bb55f998dd0fa08291c982e267",
+      "path": "验证数据集-300-md/a1567582f-689d-45e6-9f61-d12cb1676a80a_市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函/附件2：关于《深圳市闲置土地处置办法（征求意见稿》的起草说明.doc.md",
+      "name": "附件2：关于《深圳市闲置土地处置办法（征求意见稿》的起草说明.doc.md",
+      "format": "doc",
+      "size_bytes": 5811,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "4d205eb60c73d77eba2972786b4828e236fa8ce3985fbc12ea774530f914c136",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 882,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函.ofd.md\n\n## 第 1 页\n\n深圳市规划和自然资源局\n深规划资源函〔2026〕1307号\n市规划和自然资源局关于征求《深圳市闲置\n土地处置办法（征求意见稿）》意见的函\n各相关单位：\n为深入贯彻落实《中共中央办公厅国务院办公厅关于深入\n推进深圳综合改革试点深化改革创新扩大开放的意见》《自然资\n源部国家林业和草原局关于支持深圳进一步全面深化自然资源\n领域改革的若干措施》等有关规定，有效处置和充分利用闲置土\n地，促进节约集约用地，我局积极开展闲置土地处置和收回机制\n改革探索，结合我市实际，研究起草形成了《深圳市闲置土地处\n置办法（征求意见稿）》。现按程序征求各单位意见，请于2026\n年5月15日前将意见反馈我局，我局将汇总各单位意见后按程\n序报审。逾期未反馈的，视为无意见。\n此函。\n附件：1.深圳市闲置土地处置办法（征求意见稿）\n2.关于《深圳市闲置土地处置办法（征求意见稿）》\n\n## 第 2 页\n\n的起草说明\n市规划和自然资源局\n2026年5月6日\n（联系人：毛子源，联系电话：0755-83949399）\n公开方式：依申请公开\n—2—",
+    "primary_text_sha256": "9e2dfa44af0e8ea8ab7f9afec395d60e2c00a7ecd1d4911bcc55ffd222d8875a",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 3,
+      "source_ref": "form:sha256:4d205eb60c73d77eba2972786b4828e236fa8ce3985fbc12ea774530f914c136",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-98ef17746e28abca6be0",
+      "case_id": "a1567582f-689d-45e6-9f61-d12cb1676a80a",
+      "role": "lead",
+      "unit": "市规自局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4d205eb60c73d77eba2972786b4828e236fa8ce3985fbc12ea774530f914c136",
+      "quote": "转办意见：接市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函，转请市规自局福田局牵头，会同区司法局、区住建局研提意见，并于5月12日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:134-251",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-75b9fba5f76d04faa60b",
+      "case_id": "a1567582f-689d-45e6-9f61-d12cb1676a80a",
+      "role": "co",
+      "unit": "区司法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4d205eb60c73d77eba2972786b4828e236fa8ce3985fbc12ea774530f914c136",
+      "quote": "转办意见：接市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函，转请市规自局福田局牵头，会同区司法局、区住建局研提意见，并于5月12日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:134-251",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0d43d74bf076aeb21df3",
+      "case_id": "a1567582f-689d-45e6-9f61-d12cb1676a80a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:4d205eb60c73d77eba2972786b4828e236fa8ce3985fbc12ea774530f914c136",
+      "quote": "转办意见：接市规划和自然资源局关于征求《深圳市闲置土地处置办法（征求意见稿）》意见的函，转请市规自局福田局牵头，会同区司法局、区住建局研提意见，并于5月12日前经分管区领导签批后将回复意见函（代拟稿）报送区委区府办文件法规和政务公开科",
+      "locator": "chars:134-251",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

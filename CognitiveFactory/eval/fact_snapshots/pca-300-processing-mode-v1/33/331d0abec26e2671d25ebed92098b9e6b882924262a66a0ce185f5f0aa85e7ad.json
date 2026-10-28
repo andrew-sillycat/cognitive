@@ -1,0 +1,770 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "288d3acaa3da88fe2256c98cafead86c553ef5380d2d477892c7109d634fe713",
+    "extraction_context_fingerprint": "3dfe3170bc99aad5716f81f16c8f330f4c86cf083bad84e246d46d3040533bc2",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "331d0abec26e2671d25ebed92098b9e6b882924262a66a0ce185f5f0aa85e7ad"
+  },
+  "packet_digest": "35e03e4dc63b4882f8c28e0919e6b99698d8c5d79dc99dfa83d2eed1d64457dd",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "af20ccc1c-6d10-4bf4-8b80-8b9f4196adf3a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "obligation_text": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+        "intent": [
+          {
+            "text": "推进建设",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "路外电动自行车停车场",
+            "type": "公共设施",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "建设",
+            "target": "路外电动自行车停车场",
+            "change_type": "新增",
+            "change_dimensions": [
+              "规模"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设",
+        "deliverables": [
+          {
+            "text": "路外电动自行车停车场",
+            "artifact_type": "设施"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "因地制宜采取短期租赁用地、空闲地等多种方式"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "短期租赁用地",
+          "空闲地",
+          "路外电动自行车停车场"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      },
+      {
+        "work_item_id": "wi-002",
+        "source_matter_ref": "M-2",
+        "responsibility_chain_id": "rc-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "obligation_text": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+        "intent": [
+          {
+            "text": "建立机制",
+            "concept_id": "intent:L1-03"
+          }
+        ],
+        "actions": [
+          {
+            "text": "建立清单化推进、销号式管理的督导机制",
+            "concept_id": "action:E05"
+          }
+        ],
+        "objects": [
+          {
+            "text": "督导机制",
+            "type": "政策文件",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "建立",
+            "target": "督导机制",
+            "change_type": "新增",
+            "change_dimensions": [
+              "功能"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮",
+        "deliverables": [
+          {
+            "text": "清单化推进、销号式管理的督导机制",
+            "artifact_type": "机制"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "清单化推进、销号式管理"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "清单化推进",
+          "销号式管理",
+          "督导机制"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "responsibility_matter_id": "rm-002"
+      },
+      {
+        "work_item_id": "wi-003",
+        "source_matter_ref": "M-3",
+        "responsibility_chain_id": "rc-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "obligation_text": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+        "intent": [
+          {
+            "text": "报送材料",
+            "concept_id": "intent:L1-04"
+          }
+        ],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "辖区实施方案",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [
+          {
+            "text": "报送",
+            "target": "辖区实施方案",
+            "change_type": "其他",
+            "change_dimensions": [
+              "信息完整性"
+            ],
+            "normalization_status": "matched"
+          }
+        ],
+        "purpose": "请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）",
+        "deliverables": [
+          {
+            "text": "辖区实施方案",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各区政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "及时"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [
+          "辖区实施方案",
+          "市交通秩序治理及道路品质提升工作机制办公室"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "responsibility_matter_id": "rm-003"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-41",
+        "quote": "## 文件：关于研究交通秩序治理及道路品质提升工作推进调度会议纪要.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:50-89",
+        "quote": "深圳市交通运输局办公室                   2026年5月6日",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:91-110",
+        "quote": "关于研究交通秩序治理及道路品质提升工作",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:112-120",
+        "quote": "推进调度会议纪要",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:122-238",
+        "quote": "根据《深圳市交通秩序治理及道路品质提升工作方案》（以下简称《工作方案》）有关要求，2026年4月28日下午，在市交通运输局402会议室，市交通运输局党组成员、副局长谭权同志主持召开交通秩序治理及道路品质提升工作推进调度会。纪要如下：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:240-412",
+        "quote": "会议听取了市交通运输局、市公安交管局、市市场监管局、市住房建设局、市城管和综合执法局、市消防救援局、各区政府（含新区、合作区管委会，下同）近期工作开展情况和工作计划，并对下一步工作开展进行提示部署。会议肯定了今年以来各区、各部门在交通秩序治理方面的工作进展，特别是近期实施的“三分离”骑行秩序治理工作和各区政府开展的电动自行车治理动员部署工作。",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:767-1017",
+        "quote": "参会人员：市交通运输局纪辉兴、刘伟宏、于洪君、胡辉、苗圃、李雄文、黄轶春；市公安交管局吴加华；市规划和自然资源局张承辉；市住房建设局许亚文；市市场监管局杨晓雄；市城管和综合执法局贺飞；市消防救援局徐凯文；市委宣传部谭红艳；市委外办黄仪彬；市公安局彭锦；市水务局黄为、李维宇；市应急管理局方一喆；福田区政府刘文瑞；罗湖区政府占长新；盐田区政府贾鹏；南山区政府苏智；宝安区政府林慧青；龙岗区政府何伟；龙华区政府李东泽；坪山区政府吕兰涛；光明区政府林创国；大鹏新区管委会刘耀平；深汕特别合作区管委会杜左雷。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:1019-1028",
+        "quote": "公开类型：不予公开",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:1030-1057",
+        "quote": "| 深圳市交通运输局办公室 2026年5月7日印发 |",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:1058-1065",
+        "quote": "| --- |",
+        "source_ref": "seg-011"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设",
+          "concept_id": "action:E06"
+        },
+        "object": {
+          "text": "路外电动自行车停车场",
+          "type": "公共设施",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "建设",
+          "target": "路外电动自行车停车场",
+          "change_type": "新增",
+          "change_dimensions": [
+            "规模"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {
+          "text": "路外电动自行车停车场",
+          "artifact_type": "设施"
+        },
+        "intent": {
+          "text": "推进建设",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "因地制宜采取短期租赁用地、空闲地等多种方式"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "短期租赁用地",
+          "空闲地",
+          "路外电动自行车停车场"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-2",
+        "predicate": {
+          "text": "建立清单化推进、销号式管理的督导机制",
+          "concept_id": "action:E05"
+        },
+        "object": {
+          "text": "督导机制",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "建立",
+          "target": "督导机制",
+          "change_type": "新增",
+          "change_dimensions": [
+            "功能"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {
+          "text": "清单化推进、销号式管理的督导机制",
+          "artifact_type": "机制"
+        },
+        "intent": {
+          "text": "建立机制",
+          "concept_id": "intent:L1-03"
+        },
+        "scopes": [],
+        "purpose": "严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮",
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "jurisdiction": [
+          "各区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "清单化推进、销号式管理"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "清单化推进",
+          "销号式管理",
+          "督导机制"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actor_scope_id": "AS-3",
+        "predicate": {
+          "text": "报送",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "辖区实施方案",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {
+          "text": "报送",
+          "target": "辖区实施方案",
+          "change_type": "其他",
+          "change_dimensions": [
+            "信息完整性"
+          ],
+          "normalization_status": "matched"
+        },
+        "deliverable": {
+          "text": "辖区实施方案",
+          "artifact_type": "方案"
+        },
+        "intent": {
+          "text": "报送材料",
+          "concept_id": "intent:L1-04"
+        },
+        "scopes": [],
+        "purpose": "请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各区政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "及时"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "辖区实施方案",
+          "市交通秩序治理及道路品质提升工作机制办公室"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-2",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "actor_scope_id": "AS-3",
+        "evidence_refs": [
+          {
+            "locator": "正文:414-765",
+            "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+            "source_ref": "seg-007"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:414-765",
+                "quote": "会议强调，各区、各部门要按照《工作方案》以及2025年全市道路交通和户外经营秩序治理工作总结会议上的部署要求，持续抓好交通秩序治理和道路品质提升相关工作。一是要提高站位，切实加强组织领导和工作统筹，扎实推进各项工作落实。二是要强化协同，高效统筹推进交通秩序治理和道路交通品质提升、电动自行车治理两项工作，形成全市一盘棋的工作格局。三是要聚焦治理重点，持续强化电动自行车治理力度，针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设。四是要严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮。五是请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）。",
+                "source_ref": "seg-007"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "针对占用城市道路空间集中停放电动自行车的热点区域，各区要因地制宜采取短期租赁用地、空闲地等多种方式，积极推进路外电动自行车停车场建设"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-002",
+        "work_item_id": "wi-002",
+        "action_claim_ids": [
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1",
+          "AS-2"
+        ],
+        "source_matter_ref": "M-2",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "严格督导，建立清单化推进、销号式管理的督导机制，切实巩固提升成果，坚决防止问题反弹回潮"
+        }
+      },
+      {
+        "responsibility_chain_id": "rc-003",
+        "work_item_id": "wi-003",
+        "action_claim_ids": [
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-3",
+        "actor_scope_ids": [
+          "AS-3"
+        ],
+        "source_matter_ref": "M-3",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "请各区政府及时将辖区实施方案报送市交通秩序治理及道路品质提升工作机制办公室（市交通运输局）"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 3,
+        "actor_scope_count": 3,
+        "equivalent_actor_scope_collapses": 1,
+        "responsibility_chain_count": 3,
+        "work_item_count": 3,
+        "responsibility_matter_count": 3,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 3,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "deployment",
+    "processing_mode_hints": {
+      "processing_mode": "deployment",
+      "processing_mode_label": "任务部署（分工落实）",
+      "routing_profile": "assign_execution",
+      "extraction_scope": "只抽取当前部署、交办、反馈、报送和明确的区级办理责任；制度定义、背景、公众行为和其他地区责任保留为背景。",
+      "scope_policy": {
+        "id": "current_execution_or_local_duty",
+        "requires_any_signals": [
+          "现予印发",
+          "请遵照执行",
+          "请贯彻执行",
+          "贯彻执行",
+          "执行过程中",
+          "会议要求",
+          "交办",
+          "反馈",
+          "报送",
+          "汇总",
+          "各区",
+          "区级",
+          "辖区",
+          "属地",
+          "街道",
+          "社区",
+          "按照各自职责"
+        ],
+        "signal_fields": [
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [
+          "inline_responsibility_row",
+          "structured_source_obligation",
+          "upstream_authority_directive"
+        ],
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "会议纪要"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [
+          "报送"
+        ],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:deployment"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

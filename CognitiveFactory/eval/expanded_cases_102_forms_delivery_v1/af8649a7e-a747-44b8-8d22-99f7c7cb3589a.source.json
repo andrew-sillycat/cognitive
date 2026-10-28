@@ -1,0 +1,935 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+  "source_fingerprint": "eaf610e04be32029f017cdbe7294b23e1bf333b8798dc675e69d7f92c63faf39",
+  "package_fingerprint": "6ff53b06bbae07a8c75f5dcb24411482dd625985e1ec655ec2b057c8dae39d6f",
+  "document": {
+    "title": "7.15关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函",
+    "sender": "市文化广电旅游体育局",
+    "weak_scene": "letter",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 2,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "ccc10ca357b814ee706e866bfd9f38dbe166db0c0c3f339622c90eac81d22104",
+      "path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/原文/关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.docx",
+      "name": "关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.docx",
+      "format": "docx",
+      "size_bytes": 31572,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "4832e0d17fb10c9338886834f8f1b45aec7fad7cea57b2985fd3799743ea1f72",
+      "path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/原文/关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.ofd",
+      "name": "关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.ofd",
+      "format": "ofd",
+      "size_bytes": 193972,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "aca1708df76b19498ebe037f8316d137a9c47ed25709600f38aafdd001731f96",
+      "path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 126975,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 50185,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "6d3babf68b99c53de6ae9cf287fd4af80df1fe45afc4b6705754a324137c10ce",
+      "path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 6092,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函各有关单位：2026中国羽毛球大师赛将于9月1日至6日在深圳市体育馆举行。为加快推进赛事筹备工作，尽快形成2026中国羽毛球大师赛总体工作方案报市政府审定，我局在2025年总体方案的基础上，结合最新工作情况形成了2026年中国羽毛球大师赛组织机构及职责分工，现征求贵单位意见。请就本部门职责分工研提意见，核对并填报本单位组委会成员名单及赛事工作联系人名单，于7月15日下班前反馈。此函，请予大力支持为盼。附件：1.2026中国羽毛球大师赛组织机构及职责分工（征求意见稿）2.组委会成员名单及赛事工作联系人名单市文化广电旅游体育局2026年7月8日（联系人：张嘉庆，联系电话：18826248492）\n\n## 第 2 页\n\n附件12026中国羽毛球大师赛组织机构及职责分工（征求意见稿）一、赛事机构（一）授权单位：世界羽毛球联合会（二）主办单位：中国羽毛球协会深圳市人民政府（三）承办单位：深圳市文化广电旅游体育局（四）协办单位：深圳市福田区人民政府、深圳市羽毛球协会、深圳市学校羽毛球协会、深圳市体育产业集团有限公司（五）运营单位：深圳市深投控体育赛事发展有限公司二、赛事概况（一）赛事名称大标题：2026李宁·中国羽毛球大师赛小标题：汇丰世界羽联·世界巡回赛·超级750赛（二）赛事时间2026年9月1日至6日（三）赛事地点深圳市体育中心深圳体育馆主馆（四）比赛项目及赛事规模1.项目设置：男单、女单、男双、女双、混双\n\n## 第 3 页\n\n2.赛事规模：运动员、教练员约350人，裁判员、技术官员约130人，工作人员、志愿者约250人。（五）赛制淘汰赛。三、组委会成员名单主任：高元义国家体育总局乒乓球羽毛球运动管理中心主任张华深圳市人民政府副市长执行主任：夏煊泽中国羽毛球协会副主席吴筠深圳市人民政府副秘书长副主任：成小学中国羽毛球协会秘书长刘蕾深圳市文化广电旅游体育局局长周江涛福田区人民政府区长秘书长：冯平善中国羽毛球协会司库兼常务副秘书长何建辉深圳市文化广电旅游体育局副局长袁英福田区人民政府副区长深圳市公安局王鹏程深圳市体育产业集团有限公司董事长副秘书长：孙鹏中国羽毛球协会竞赛二部部长王晓兰中国羽毛球协会外事部部长周天龙深圳市文化广电旅游体育局体育产业发展处处长陈国龙福田区文化广电旅游体育局局长\n\n## 第 4 页\n\n林养植深圳市体育产业集团有限公司总经理委员：冯杰中国羽毛球协会竞赛二部竞赛主管苏荣才深圳市委宣传部副部长、市政府新闻办主任孙怀忠深圳市人民政府外事办公室副主任陈强深圳市人民政府口岸办公室副主任胡国毅深圳市治安管理局副局长吴加华深圳市交通管理局副局长杨建波深圳市公安局福田分局副局长徐炜深圳市交通运输局副局长严吉祥深圳市卫生健康委员会副主任李颖深圳市市场监督管理局局党组成员、副局长黄立新深圳市城市管理和综合执法局副局长罗春方福田区文化广电旅游体育局副局长边郭晓晴共青团深圳市委员会社区和志愿者部部长叶卫翔深圳海关副关长周大治深圳出入境边防检查总站副总站长唐亚明深圳报业集团总编辑、深圳特区报总编辑柯晓深圳大学团委书记林坤哈尔滨工业大学（深圳）团委副书记（主持工作）\n\n## 第 5 页\n\n董朝君深圳职业技术大学副校长王睁茗深圳市羽毛球协会会长薛松深圳市学校羽毛球协会会长黄慧山深圳供电局有限公司副总经理韩博深铁运营客三分公司副总经理陈繁华深圳市机场(集团)有限公司副总经理胡志良中国电信深圳分公司总经理周忠坤中国移动深圳分公司总经理冷威中国联通深圳分公司总经理刘俊深圳市深投控体育赛事发展有限公司董事四、各单位职责分工序号责任部门工作任务1市委宣传部1.指导赛事承办单位、运营单位制定赛事宣传工作方案和组织开展赛事宣传报道工作；2.协调媒体矩阵及属地媒体（纸媒、融媒等）积极宣传报道赛事；3.协调市区主干道、机场、口岸等处的公益广告资源用于赛事宣传；4.协助赛事承办单位、运营单位做好户外宣传；5.为赛事组委会提供新闻宣传业务指导。2市委网信办指导、协助赛事运营单位监测应对与赛事相关网络舆情。\n\n## 第 6 页\n\n序号责任部门工作任务3市委外办1.协助赛事组委会办理涉外人员签证事宜，主要包括出具邀请核实单，支持境外人员来华相关程序的顺利推进；2.做好出席赛事相关活动时市领导的翻译工作；3.协助赛事组委会邀请外国驻华媒体机构参与赛事报道。4福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。5市文化广电旅游体育局1.负责联系协调世界羽联和中羽协，了解赛事各项要求，指导赛事公司做好赛事策划和运作。2.负责指导赛事公司拟定赛事筹备和实施方案，协助做好赛事筹备组织工作。3.协调各相关部门、单位支持配合工作；协助向财政部门申请办赛经费。\n\n## 第 7 页\n\n序号责任部门工作任务4.协调各级体育部门、相关体育协会做好宣传、票务销售等方面的工作。同时，协请省体育局帮助加强赛事的宣传、营销等工作。5.负责协助配合赛事电视转播的相关工作，具体事项待央视和直播团队确定。6市公安局1.负责审核市体育中心关于赛事的安保方案、突发事件应急疏散方案等，对赛事活动实施安全许可；2.负责各类证件制作的人员信息审核和监管工作；3.负责赛场及外围相关道路的交通管理工作；4.加强交通指挥疏导，确保比赛场馆和住宿酒店之间的道路畅通；5.指导制定《赛事交通保障工作方案》及应急预案并组织实施；6.负责对场馆周边临时停车区域管理、指挥及疏导工作；7.协助组委会在交通宣传平台上发布相关赛事交通出行提示信息。7市交通运输局1.协调轨道、公交企业做好赛事期间公共交通相关保障工作，根据赛场人流情况对途经的轨道、公交线路增开班次，延长服务时间；2.为赛事组委会利用公交候车亭、赛道沿线交通隔离护栏、人行天桥等设施张贴赛事宣传广告提供便利。\n\n## 第 8 页\n\n序号责任部门工作任务8市卫生健康委1.负责比赛医务组人选，负责医疗、救护、卫生等工作；2.负责在比赛现场设医务中心，配备必要的急救人员和设备，提供赛时救护车，并确定救护车紧急撤离路线，指定医院做好接救伤员的准备，做好紧急救治工作；3.负责赛时其他参赛人员、包括观众的医疗服务。9市市场监管局对运动员、教练员、裁判员、随队工作人员及技术官员等入住的酒店及比赛场馆，按照重大活动食品安全保障有关要求进行保障。10市城管和综合执法局1.督促协助做好体育中心周边和参赛人员交通沿线市容市貌和环境卫生整治工作；2.支持提供赛事宣传所需的市区和场馆周边、相关道路的灯杆道旗、横幅等广告宣传位等临时户外广告设施的审批。11市口岸办统筹做好口岸通关工作，协调口岸查验单位做好通关服务保障，确保赛事相关人员和物资高效便捷通行。12深圳海关1.负责协调比赛相关人员和器材的进出境通关事宜；2.协调确保来深参加赛事相关人员通关顺畅，提升通关体验。13深圳出入境边防检查总站1.负责依规做好比赛相关人员和器材的通关保障工作；2、协调确保来深参加赛事相关人员通关顺畅，提升通关体验。14共青团深圳1.负责协助赛事组委会开展赛事志愿者组织招募、通用培训和赛\n\n## 第 9 页\n\n序号责任部门工作任务市委员会时管理等工作；2.协调志愿者使用单位做好岗位培训并落实志愿者保障激励。15深圳报业集团1.协助赛事组委会做好赛事宣传报道工作；2.协调集团下属深圳特区报、深圳商报、深圳晚报、晶报、香港商报、深圳日报、深圳新闻网等各媒体对赛事及相关配套活动进行新闻宣传报道。16深圳大学1.招募学生志愿者为赛事提供服务；2.做好本校的赛事志愿者的培训及组织管理等工作。17深圳职业技术大学1.招募学生志愿者为赛事提供服务；2.做好本校的赛事志愿者的培训及组织管理等工作。18哈尔滨工业大学（深圳）1.招募学生志愿者为赛事提供服务；2.做好本校的赛事志愿者的培训及组织管理等工作。19深圳地铁集团做好赛事期间地铁运营组织，以及沿途车站广告宣传及客流乘坐服务。20深圳机场集团保障参赛队伍、赛事嘉宾及其随行人员顺利抵离深圳机场，提供快速接驳便利、通关协助与服务支持。21深圳供电局1.负责做好产权范围内供电设备运维，确保相关比赛场馆和接待酒店的电力正常供应；2.落实保电措施，按需求为比赛场馆提供必要的技术支持和指导。\n\n## 第 10 页\n\n序号责任部门工作任务22电信深圳分公司联通深圳分公司移动深圳分公司负责比赛场地通讯设施的检测和保障，确保比赛场地的网络通讯满足要求。23深投控赛事公司1.负责赛事的总体策划运作和具体组织实施；2.为赛事成功举办提供资金保障；3.做好赛事筹备组织执行工作；4.做好赛事收尾及总结工作；5.医疗志愿者的招募、培训与管理；6.负责聘请赛事保安员，租赁安检设备和铁马等安保器材；7.按计划开展筹办工作，并做好阶段性汇报；8.配合主管部门做好赛事相关活动接待工作。24市羽毛球协会1.根据赛事需求，负责抽调协调赛事裁判员工作。2.做好抽调裁判员、竞赛志愿者动员和培训工作。25市学校羽毛球协会1.配合做好赛事系列活动。2.做好牵手球童的选拔。3.对接教育局做好体教融合专项体育课活动（赛事观摩活动）。\n\n## 第 11 页\n\n附件2组委会成员名单及赛事工作联系人名单组委会成员名单姓名组委会职务单位职务xxxx深圳市xxxx局局长（副局长）……赛事工作联系人名单姓名座机号码手机号码赛事工作联系人各有关单位均需填报",
+    "primary_text_sha256": "8b43a5966f5d3a759a5221023f0f4ad9104bd34d756a8bea7e48857960efa6b6",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/原文/关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.ofd",
+      "text_source_path": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a/原文/关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函.ofd",
+      "text_source_sha256": "4832e0d17fb10c9338886834f8f1b45aec7fad7cea57b2985fd3799743ea1f72",
+      "primary_text_chars": 4104,
+      "selected_text_chars": 4104
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 5,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "请予大力支持为盼。",
+        "start": 234,
+        "end": 243,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。",
+        "start": 1832,
+        "end": 2081,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各级体育部门、相关体育协会做好宣传、票务销售等方面的工作。",
+        "start": 2228,
+        "end": 2257,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "市口岸办统筹做好口岸通关工作，协调口岸查验单位做好通关服务保障，确保赛事相关人员和物资高效便捷通行。",
+        "start": 2955,
+        "end": 3005,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "各有关单位均需填报",
+        "start": 4095,
+        "end": 4104,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-04"
+        ],
+        "action_candidates": [
+          "E09"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1832-2081",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。",
+          "actions": [
+            "做好",
+            "落实",
+            "保障"
+          ],
+          "object": "参赛人员交通沿线市容和景观等工作",
+          "actors": [
+            {
+              "source_actor": "市文化广电旅游体育局",
+              "canonical_unit": "文体局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "配合"
+          ],
+          "territory_terms": [
+            "福田区",
+            "辖区",
+            "属地"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "文体局",
+          "source_actor": "市文化广电旅游体育局",
+          "source_type": "current_document_sender_counterpart",
+          "source_tier": "E2",
+          "source_locator": "sender",
+          "source_quote": "市文化广电旅游体育局",
+          "role_signal": "lead_candidate",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": true,
+          "event_ids": [
+            "EV-002"
+          ],
+          "decision_semantics": "source identity lead candidate only; explicit in-body lead evidence and current task applicability still outrank it"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "embedded_responsibility_numbered_duty",
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "responsibility_table_co_actor",
+            "territorial_public_security_executor"
+          ],
+          "source_actors": [
+            "市公安局"
+          ],
+          "current_contribution_statuses": [
+            "candidate_only"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-TERRITORIAL-PUBLIC-SECURITY"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "relation_types": [
+            "numbered_duty"
+          ],
+          "task_numbers": [
+            "6"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "协助、负责、组织、实施、审核、监管、宣传、保障",
+            "按属地公安职责执行赛事或专项任务的治安、安保、查处和执法保障"
+          ],
+          "object_overlap_terms": [
+            "应急预案"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区治安管理",
+            "matched_source_action_terms": [
+              "安保"
+            ],
+            "matched_territorial_execution_actions": [
+              "安保"
+            ]
+          },
+          "evidence_quotes": [
+            "6市公安局1.负责审核市体育中心关于赛事的安保方案、突发事件应急疏散方案等，对赛事活动实施安全许可；2.负责各类证件制作的人员信息审核和监管工作；3.负责赛场及外围相关道路的交通管理工作；4.加强交通指挥疏导，确保比赛场馆和住宿酒店之间的道路畅通；5.指导制定《赛事交通保障工作方案》及应急预案并组织实施；6.负责对场馆周边临时停车区域管理、指挥及疏导工作；7.协助组委会在交通宣传平台上发布相关赛事交通出行提示信息。",
+            "福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。"
+          ],
+          "include_rules": [
+            "RESP-NUMBERED-DUTY-01",
+            "CJ-08"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2317-2526",
+              "event_ids": [
+                "EV-002"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1832-2081",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "城管局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "embedded_responsibility_numbered_duty"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "responsibility_table_co_actor"
+          ],
+          "source_actors": [
+            "市城市管理和综合执法局"
+          ],
+          "relation_types": [
+            "numbered_duty"
+          ],
+          "task_numbers": [
+            "10"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "协助、提供、整治、督促、宣传、做好"
+          ],
+          "object_overlap_terms": [
+            "交通沿线",
+            "交通沿线市",
+            "交通沿线市容",
+            "沿线市容",
+            "通沿线市",
+            "通沿线市容"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/departments.json#深圳市福田区城市管理和综合执法局"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "10市城管和综合执法局1.督促协助做好体育中心周边和参赛人员交通沿线市容市貌和环境卫生整治工作；2.支持提供赛事宣传所需的市区和场馆周边、相关道路的灯杆道旗、横幅等广告宣传位等临时户外广告设施的审批。"
+          ],
+          "include_rules": [
+            "RESP-NUMBERED-DUTY-01"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:2853-2953",
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "应急局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "obligation_coordinated_actor_instruction"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_obligation_actor"
+          ],
+          "source_actors": [
+            "应急",
+            "应急部门"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "配合、落实、宣传、协调、保障、做好"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。",
+            "员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。"
+          ],
+          "include_rules": [
+            "AE-02"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "obligation:OBL-002",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "消防大队",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "governed_capability_join"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "fire_safety_executor"
+          ],
+          "current_contribution_statuses": [
+            "candidate_only"
+          ],
+          "contribution_types": [
+            "current_capability_execution"
+          ],
+          "capability_matches": [
+            "CAP-FIRE-SAFETY-EXECUTION"
+          ],
+          "contribution_reason_codes": [
+            "CAPABILITY-CURRENT-EVENT",
+            "CAPABILITY-ALL-RULE-GATES-MATCHED"
+          ],
+          "contribution_policy_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "执行消防安全检查、隐患整改、评估或专项安全保障"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "验证数据集/路由规则/规则总览_100案例归纳.md#R4-补01-R4b-触发的动词判据"
+          ],
+          "organization_governance": {
+            "domains": [
+              "消防"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "福田辖区消防安全执行",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "消防隐患排查",
+              "消防执法",
+              "火灾风险整治",
+              "现场安全保障"
+            ]
+          },
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。"
+          ],
+          "include_rules": [
+            "CJ-06"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1832-2081",
+              "source_obligation_ids": [
+                "OBL-002"
+              ],
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [
+        {
+          "task_number": "4",
+          "source_actor": "福田区政府",
+          "actor_surface": "福田区政府",
+          "source_file_id": "main",
+          "source_locator": "chars:1831-2081",
+          "source_quote": "4福田区政府1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。",
+          "task_content": "1.做好参赛人员交通沿线市容和景观等工作;2.根据赛事需要，协助赛事组委会做好所在辖区域赛事安保工作，协助市文化广电旅游体育局做好信访维稳工作；3.协同运营单位实施《赛事安全保障方案和应急预案》，协调属地公安、消防应急部门为赛事做好安全保障工作；4.协调属地公益大屏及融媒体对赛事及系列活动进行广泛宣传，提高属地市民参与度；5.邀请属地官员出席相关宣传活动，包括城市营销活动、赛前发布会、开幕式、颁奖等；6.根据相关政策，落实赛事办赛经费补贴，支持赛事举办；7.配合做好赛事其他相关工作。",
+          "action_terms": [
+            "配合",
+            "协助",
+            "落实",
+            "实施",
+            "宣传",
+            "协调",
+            "保障",
+            "做好"
+          ],
+          "object_terms": [
+            "提高属地市民参与度",
+            "交通沿线市容",
+            "会做好所在辖",
+            "体育局做好信",
+            "保障方案和应",
+            "做好信访维稳",
+            "做好安全保障",
+            "做好所在辖区",
+            "全保障方案和",
+            "公益大屏及融",
+            "助市文化广电",
+            "化广电旅游体",
+            "协助市文化广",
+            "协调属地公安",
+            "协调属地公益",
+            "地公益大屏及",
+            "地市民参与度",
+            "大屏及融媒体",
+            "好信访维稳工",
+            "好安全保障工",
+            "好所在辖区域",
+            "安全保障方案",
+            "容和景观等工",
+            "局做好信访维"
+          ],
+          "applicability_scope": "current_territory_delegation",
+          "is_current_territory_anchor": true,
+          "relation_type": "numbered_duty",
+          "canonical_unit": ""
+        },
+        {
+          "task_number": "5",
+          "source_actor": "市文化广电旅游体育局",
+          "actor_surface": "市文化广电旅游体育局",
+          "canonical_unit": "文体局",
+          "source_file_id": "main",
+          "source_locator": "chars:2081-2317",
+          "source_quote": "5市文化广电旅游体育局1.负责联系协调世界羽联和中羽协，了解赛事各项要求，指导赛事公司做好赛事策划和运作。2.负责指导赛事公司拟定赛事筹备和实施方案，协助做好赛事筹备组织工作。3.协调各相关部门、单位支持配合工作；协助向财政部门申请办赛经费。 ## 第 7 页 序号责任部门工作任务4.协调各级体育部门、相关体育协会做好宣传、票务销售等方面的工作。同时，协请省体育局帮助加强赛事的宣传、营销等工作。5.负责协助配合赛事电视转播的相关工作，具体事项待央视和直播团队确定。",
+          "task_content": "1.负责联系协调世界羽联和中羽协，了解赛事各项要求，指导赛事公司做好赛事策划和运作。2.负责指导赛事公司拟定赛事筹备和实施方案，协助做好赛事筹备组织工作。3.协调各相关部门、单位支持配合工作；协助向财政部门申请办赛经费。 4.协调各级体育部门、相关体育协会做好宣传、票务销售等方面的工作。同时，协请省体育局帮助加强赛事的宣传、营销等工作。5.负责协助配合赛事电视转播的相关工作，具体事项待央视和直播团队确定。",
+          "action_terms": [
+            "配合",
+            "协助",
+            "负责",
+            "组织",
+            "实施",
+            "宣传",
+            "协调",
+            "做好",
+            "确定"
+          ],
+          "object_terms": [
+            "协调各级体育部门",
+            "世界羽联和中",
+            "位支持配合工",
+            "体育协会做好",
+            "体育局帮助加",
+            "助向财政部门",
+            "协助向财政部",
+            "协请省体育局",
+            "协调世界羽联",
+            "协调各级体育",
+            "单位支持配合",
+            "各级体育部门",
+            "向财政部门申",
+            "和直播团队确",
+            "售等方面的工",
+            "备和实施方案",
+            "央视和直播团",
+            "待央视和直播",
+            "政部门申请办",
+            "界羽联和中羽",
+            "直播团队确定",
+            "省体育局帮助",
+            "票务销售等方",
+            "筹备和实施方"
+          ],
+          "applicability_scope": "city_parallel_task",
+          "is_current_territory_anchor": false,
+          "relation_type": "numbered_duty",
+          "knowledge_status": "unverified"
+        },
+        {
+          "task_number": "6",
+          "source_actor": "市公安局",
+          "actor_surface": "市公安局",
+          "canonical_unit": "公安分局",
+          "source_file_id": "main",
+          "source_locator": "chars:2317-2526",
+          "source_quote": "6市公安局1.负责审核市体育中心关于赛事的安保方案、突发事件应急疏散方案等，对赛事活动实施安全许可；2.负责各类证件制作的人员信息审核和监管工作；3.负责赛场及外围相关道路的交通管理工作；4.加强交通指挥疏导，确保比赛场馆和住宿酒店之间的道路畅通；5.指导制定《赛事交通保障工作方案》及应急预案并组织实施；6.负责对场馆周边临时停车区域管理、指挥及疏导工作；7.协助组委会在交通宣传平台上发布相关赛事交通出行提示信息。",
+          "task_content": "1.负责审核市体育中心关于赛事的安保方案、突发事件应急疏散方案等，对赛事活动实施安全许可；2.负责各类证件制作的人员信息审核和监管工作；3.负责赛场及外围相关道路的交通管理工作；4.加强交通指挥疏导，确保比赛场馆和住宿酒店之间的道路畅通；5.指导制定《赛事交通保障工作方案》及应急预案并组织实施；6.负责对场馆周边临时停车区域管理、指挥及疏导工作；7.协助组委会在交通宣传平台上发布相关赛事交通出行提示信息。",
+          "action_terms": [
+            "协助",
+            "负责",
+            "组织",
+            "实施",
+            "审核",
+            "监管",
+            "宣传",
+            "保障"
+          ],
+          "object_terms": [
+            "及应急预案并组织实施",
+            "加强交通指挥疏导",
+            "临时停车区域",
+            "之间的道路畅",
+            "交通出行提示",
+            "交通指挥疏导",
+            "件应急疏散方",
+            "住宿酒店之间",
+            "信息审核和监",
+            "停车区域管理",
+            "出行提示信息",
+            "加强交通指挥",
+            "动实施安全许",
+            "及应急预案并",
+            "周边临时停车",
+            "和住宿酒店之",
+            "场馆周边临时",
+            "场馆和住宿酒",
+            "实施安全许可",
+            "审核和监管工",
+            "审核市体育中",
+            "宿酒店之间的",
+            "对场馆周边临",
+            "应急疏散方案"
+          ],
+          "applicability_scope": "city_parallel_task",
+          "is_current_territory_anchor": false,
+          "relation_type": "numbered_duty",
+          "knowledge_status": "unverified"
+        },
+        {
+          "task_number": "10",
+          "source_actor": "市城市管理和综合执法局",
+          "actor_surface": "市城管和综合执法局",
+          "canonical_unit": "城管局",
+          "source_file_id": "main",
+          "source_locator": "chars:2853-2953",
+          "source_quote": "10市城管和综合执法局1.督促协助做好体育中心周边和参赛人员交通沿线市容市貌和环境卫生整治工作；2.支持提供赛事宣传所需的市区和场馆周边、相关道路的灯杆道旗、横幅等广告宣传位等临时户外广告设施的审批。",
+          "task_content": "1.督促协助做好体育中心周边和参赛人员交通沿线市容市貌和环境卫生整治工作；2.支持提供赛事宣传所需的市区和场馆周边、相关道路的灯杆道旗、横幅等广告宣传位等临时户外广告设施的审批。",
+          "action_terms": [
+            "协助",
+            "提供",
+            "整治",
+            "督促",
+            "宣传",
+            "做好"
+          ],
+          "object_terms": [
+            "中心周边和参",
+            "临时户外广告",
+            "交通沿线市容",
+            "位等临时户外",
+            "体育中心周边",
+            "促协助做好体",
+            "做好体育中心",
+            "助做好体育中",
+            "区和场馆周边",
+            "协助做好体育",
+            "告设施的审批",
+            "和环境卫生整",
+            "境卫生整治工",
+            "外广告设施的",
+            "好体育中心周",
+            "容市貌和环境",
+            "市区和场馆周",
+            "市容市貌和环",
+            "市貌和环境卫",
+            "广告设施的审",
+            "户外广告设施",
+            "所需的市区和",
+            "时户外广告设",
+            "沿线市容市貌"
+          ],
+          "applicability_scope": "city_parallel_task",
+          "is_current_territory_anchor": false,
+          "relation_type": "numbered_duty",
+          "mapping_id": "CP-URBAN-MANAGEMENT-01",
+          "mapping_type": "administrative_counterpart",
+          "knowledge_status": "approved",
+          "evidence_ref": "拟办数据/departments.json#深圳市福田区城市管理和综合执法局",
+          "boundary": "仅用于城市管理和综合执法主管机关身份及当前城市管理任务的区级对口识别；责任表中的共同参与不能单独把城管局同时判为主办和协办。"
+        }
+      ],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [
+          {
+            "candidate_unit": "公安分局",
+            "target_role": "co",
+            "constraint_id": "CO-AUTHORITY-ACTION-01",
+            "event_ids": [
+              "EV-002"
+            ],
+            "authority_scope": "福田辖区治安管理",
+            "matched_source_action_terms": [
+              "安保"
+            ],
+            "matched_territorial_execution_actions": [
+              "安保"
+            ],
+            "decision_semantics": "deterministic co: approved counterpart, current event and territorial authority action all match"
+          }
+        ],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 5,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 1,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 4,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-cd63a230144b62f5ae61",
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "role": "lead",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "quote": "转办意见：接市文化广电旅游体育局《关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函》，转请区文广旅体局牵头，会同区城管和综合执法局、区应急管理局、福田公安分局、福田消防救援局研提意见",
+      "locator": "chars:124-222",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6141962952a4fc5ebcf8",
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "role": "co",
+      "unit": "区城管和综合执法局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "quote": "转办意见：接市文化广电旅游体育局《关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函》，转请区文广旅体局牵头，会同区城管和综合执法局、区应急管理局、福田公安分局、福田消防救援局研提意见",
+      "locator": "chars:124-222",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-0512bce91d0c0c620072",
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "role": "co",
+      "unit": "区应急管理局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "quote": "转办意见：接市文化广电旅游体育局《关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函》，转请区文广旅体局牵头，会同区城管和综合执法局、区应急管理局、福田公安分局、福田消防救援局研提意见",
+      "locator": "chars:124-222",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-de893309b4cd17fd4848",
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "role": "co",
+      "unit": "福田公安分局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "quote": "转办意见：接市文化广电旅游体育局《关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函》，转请区文广旅体局牵头，会同区城管和综合执法局、区应急管理局、福田公安分局、福田消防救援局研提意见",
+      "locator": "chars:124-222",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-18d350ee9514af4f7451",
+      "case_id": "af8649a7e-a747-44b8-8d22-99f7c7cb3589a",
+      "role": "co",
+      "unit": "福田消防救援局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:92abdf0db2d35a347e852f05e7a54861eb9408111664bb04928f4fd1d544ea8b",
+      "quote": "转办意见：接市文化广电旅游体育局《关于征求2026中国羽毛球大师赛赛事组织机构及职责分工意见的函》，转请区文广旅体局牵头，会同区城管和综合执法局、区应急管理局、福田公安分局、福田消防救援局研提意见",
+      "locator": "chars:124-222",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document",
+      "action": "研提意见"
+    }
+  ]
+}

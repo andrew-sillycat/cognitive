@@ -1,0 +1,374 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "e5cecf1a74493099379a32ba9312ff2c496bde629199b9fe3b78b3b0792a2761",
+    "extraction_context_fingerprint": "24db534b66a65f88fad286a8f4483499b15693edec927a7132962fcf8a727d50",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "c1d55da1bcba2d5c223e982f1207f39b01116a10e6decad1bf7f56706857af18"
+  },
+  "packet_digest": "881c9427ab4ce269472941fa442d518fde939fa02e463b5e177aabc4fe57c2d1",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "aac3a9b1d-8879-4ef1-9386-853e67ba72a3a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "研究",
+            "concept_id": "action:E02"
+          },
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《关于全面推进低效用地再开发促进高质量发展的若干措施（征求意见稿）》",
+            "type": "政策文件",
+            "concept_id": null
+          },
+          {
+            "text": "意见",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "征求你单位意见",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "你单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:407-448",
+                "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "各地级以上市人民政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:212-240",
+        "quote": "为深入贯彻落实党中央 、 国务院关于盘活用好低效用地和自",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:241-271",
+        "quote": "然资源部关于开展低效用地再开发试点的决策部署 ， 推动城乡发",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:272-305",
+        "quote": "展从增量扩张向存量提质增效转变 ， 全力支持城市更新行动和 “ 百",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:306-340",
+        "quote": "千万工程 ” ， 提升土地要素对我省高质量发展的保障能力 ， 我厅研",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:341-369",
+        "quote": "究起草了《关于全面推进低效用地 再开发促进高质量发展的若",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:370-406",
+        "quote": "干措施 （ 征求意见稿 ） 》 ， 拟报请省政府审定后印发实施 。 现征",
+        "source_ref": "seg-015"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "研究",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《关于全面推进低效用地再开发促进高质量发展的若干措施（征求意见稿）》",
+          "type": "政策文件",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": "征求你单位意见",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "各地级以上市人民政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "意见",
+          "type": "数据材料",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": "征求你单位意见",
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "各地级以上市人民政府"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:407-448",
+            "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+            "source_ref": "seg-016"
+          }
+        ],
+        "actors": [
+          {
+            "text": "你单位",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:407-448",
+                "quote": "求你单位意见 ， 请认真研究 ， 并于 2026 年 7 月 1 4 日前书面反馈",
+                "source_ref": "seg-016"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "征求你单位意见"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 2,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

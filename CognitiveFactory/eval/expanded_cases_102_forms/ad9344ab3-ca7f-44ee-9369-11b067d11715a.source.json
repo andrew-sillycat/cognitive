@@ -1,0 +1,389 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+  "source_fingerprint": "66bf8d278afd8d060f0995ad1e8ff8704ac2216318d3faa08d4e82c29320f012",
+  "package_fingerprint": "3d017d7612c2a2e08b460ca7d0347c945a98e0f136876822fb34ad3b787e7bcf",
+  "document": {
+    "title": "深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报",
+    "sender": "市发改委",
+    "weak_scene": "notice",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "fc03c341ab1646d525d732589909fdf314ba24e7b589ee28eaf3a74d4ab59aad",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 159321,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b360ddc5b78176459616311f21e0a0eefc968e48877193b69f4618f4848eafef",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 55838,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "2f8e049e7fb20a08e3bafe9e56f9e383b9d40774e5b1ca0965ef3578956ee34e",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.docx",
+      "name": "深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.docx",
+      "format": "docx",
+      "size_bytes": 26747,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "989d6ea3f5eada0d0412484533fa6251368f4d61f487c46dd2f928069934318a",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.ofd",
+      "name": "深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.ofd",
+      "format": "ofd",
+      "size_bytes": 143892,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "5dfcd5f536e7161f75a80a38d06f3ae5e940914507626410bbf8cd7976575d76",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/附件1：重大项目预研进展情况汇总表（截至6月30日）.pdf",
+      "name": "附件1：重大项目预研进展情况汇总表（截至6月30日）.pdf",
+      "format": "pdf",
+      "size_bytes": 117534,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "4cb0c23e24cb6c92319ad303867298bdc5d7de5fe2ab24c3681b9fcc6c858340",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/附件1：重大项目预研进展情况汇总表（截至6月30日）.xlsx",
+      "name": "附件1：重大项目预研进展情况汇总表（截至6月30日）.xlsx",
+      "format": "xlsx",
+      "size_bytes": 14098,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "1ec102dc964afabac2b5bbfb8ed20719bde23ddc2e86d1bc2dbd6eac1858753b",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/附件2：深圳市发展和改革委员会关于进一步加强重大项目预研工作时限管理的通知.ofd",
+      "name": "附件2：深圳市发展和改革委员会关于进一步加强重大项目预研工作时限管理的通知.ofd",
+      "format": "ofd",
+      "size_bytes": 91552,
+      "source_role": "attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 65544,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "cf3c90803eb5448424af894aa18bd3ae3c21144287ab4027d49687d7b04573d6",
+      "path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 5659,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报各有关单位：根据《深圳市发展和改革委员会关于进一步加强重大项目预研工作时限管理的通知》要求，各主责单位应在规定时限内形成预研成果。市发展改革委对全市重大项目预研进展情况进行了全面梳理，现将有关情况通报如下。一、总体情况截至2026年6月30日，各主责单位正在推进的33个预研项目中（附件1），14个项目未完成合同签订，7个项目已签订合同、未完成技术论证，10个项目已完成技术论证、未完成验收评审，2个项目已验收评审、未完成集体决策验收。表1各主责单位预研项目进展情况主责单位项目个数未完成合同签订未完成技术论证未完成验收评审未完成集体决策验收合计33147102市交通运输局31020市财政局10010市住房建设局21100!\"#$%&'()*+\n\n## 第 2 页\n\n2主责单位项目个数未完成合同签订未完成技术论证未完成验收评审未完成集体决策验收市卫生健康委10010市文化广电旅游体育局20200市水务局21001市规划和自然资源局32010福田区政府21001罗湖区政府52120龙岗区政府22000宝安区政府22000光明区政府20110坪山区政府20110大鹏新区管委会21100深汕特别合作区管委会11000河套发展署10010二、进度滞后的预研项目情况按照预研项目研究时限细化要求，预研项目应在立项计划印发后的45日内（集中采购方式为60日内）完成委托，合同签订后原则上6个月内应形成预研成果并提请集体审议验收。（一）合同签订工作滞后预研项目。33个正在推进的预研项目中，合同签订工作滞后的有1个，为市交通运输局的深圳机场基础设施智能化改造升级项目谋划预研，滞后已超5个月。（二）研究进度滞后预研项目。33个正在推进的预研项目中，研究进度滞后的有9个（表2），包括市财政局1个，\n\n## 第 3 页\n\n3市卫生健康委1个，市文化广电旅游体育局2个，市水务局1个，河套发展署1个，福田区政府1个，罗湖区政府2个，平均滞后61天。表2研究进度滞后项目（9个）序号项目名称主责单位工作进展1建筑物楼顶体育设施建设项目谋划预研市文化广电旅游体育局项目已签订合同，正在开展研究。2深圳市文化体育基础设施智能化改造升级项目谋划预研市文化广电旅游体育局3深圳市水务领域项目投融资方案预研市财政局项目已完成技术论证，待提交验收评审。4医学人工智能创新项目谋划预研市卫生健康委5河套深圳园区科创小镇片区统筹规划建设预研河套发展署项目已完成技术论证，正在开展验收评审。6大梧桐生态融合区文旅项目预研罗湖区政府7文锦渡口岸片区升级改造预可行性研究罗湖区政府8深圳市绿美碧带项目谋划预研市水务局项目已完成验收评审，正在提请集体决策验收。9梅林片区重点老旧街区更新改造投融资预研福田区政府（三）即将到期预研项目。33个正在推进的预研项目中，即将于7月份到期的有16个。其中，招标采购工作即将到期的13个，为市住房建设局等9个单位承担的2026年新立项预研；尚未开展技术论证的1个，为市住房建设局承担的深圳市地下管网智能化改造升级项目谋划预研；已完成技术论证、待提交验收评审的2个，为市规划和自然资源局承担的深圳市时空智能数字底座建设方案预研、光明区政府承担的光明科学城低空经济运行试验区创新载体项目谋划预研。三、工作要求\n\n## 第 4 页\n\n4一是按照完成时限加快预研工作进展。请各主责单位高度重视预研工作，针对进度滞后项目抓紧制定推进计划与纠偏措施，严格落实预研推进主体责任。未签订合同项目要尽快依程序完成合同签订，已签订合同预研项目要严格对照时限要求，倒排关键环节进度节点，确保按期形成预研成果。二是加强预研资金管理及收尾工作。请各主责单位按照政府资金使用要求，加强预研资金管理，确保专款专用，及时做好预研经费支付工作。预研项目完成验收的，主责主办单位须按照《深圳市发展和改革委员会关于进一步规范深圳市重大项目预研工作的通知》做好结决算收尾工作。三是建立滞后项目动态督办机制。各主责单位需明确滞后项目专人负责，联合督查部门对滞后项目实行“周调度、月通报”，对持续推进不力的单位予以通报。特此通报。附件：1.重大项目预研进展情况汇总表（截至6月30日）2.深圳市发展和改革委员会关于进一步加强重大项目预研工作时限管理的通知深圳市发展和改革委员会2026年7月8日20262969",
+    "primary_text_sha256": "1a96497359f5575260513cc25b480cf2d4c1d973bac466766249cadf8c6e23c2",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.ofd",
+      "text_source_path": "ad9344ab3-ca7f-44ee-9369-11b067d11715a/原文/深圳市发展和改革委员会关于2026年6月重大项目预研进展情况的通报.ofd",
+      "text_source_sha256": "989d6ea3f5eada0d0412484533fa6251368f4d61f487c46dd2f928069934318a",
+      "primary_text_chars": 1922,
+      "selected_text_chars": 1922
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 4,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各主责单位正在推进的33个预研项目中（附件1），14个项目未完成合同签订，7个项目已签订合同、未完成技术论证，10个项目已完成技术论证、未完成验收评审，2个项目已验收评审、未完成集体决策验收。",
+        "start": 165,
+        "end": 261,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E08"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "各主责单位预研项目进展情况主责单位项目个数未完成合同签订未完成技术论证未完成验收评审未完成集体决策验收合计33147102市交通运输局31020市财政局10010市住房建设局21100!\"#$%&'()*+\n\n## 第 2 页\n\n2主责单位项目个数未完成合同签订未完成技术论证未完成验收评审未完成集体决策验收市卫生健康委10010市文化广电旅游体育局20200市水务局21001市规划和自然资源局32010福田区政府21001罗湖区政府52120龙岗区政府22000宝安区政府22000光明区政府20110坪山区政府20110大鹏新区管委会21100深汕特别合作区管委会11000河套发展署10010二、进度滞后的预研项目情况按照预研项目研究时限细化要求，预研项目应在立项计划印发后的45日内（集中采购方式为60日内）完成委托，合同签订后原则上6个月内应形成预研成果并提请集体审议验收。",
+        "start": 263,
+        "end": 750,
+        "subject": "福田区政府",
+        "intent_candidates": [
+          "L1-03",
+          "L1-08",
+          "L1-09"
+        ],
+        "action_candidates": [
+          "E06",
+          "E08"
+        ],
+        "deadline_text": "45日内",
+        "deadline_texts": [
+          "45日内",
+          "60日内"
+        ],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各主责单位按照政府资金使用要求，加强预研资金管理，确保专款专用，及时做好预研经费支付工作。",
+        "start": 1649,
+        "end": 1694,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-05"
+        ],
+        "action_candidates": [
+          "E06",
+          "E15"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各主责单位需明确滞后项目专人负责，联合督查部门对滞后项目实行“周调度、月通报”，对持续推进不力的单位予以通报。",
+        "start": 1772,
+        "end": 1827,
+        "subject": null,
+        "intent_candidates": [
+          "L1-07",
+          "L1-03",
+          "L1-06"
+        ],
+        "action_candidates": [
+          "E05",
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "not_available",
+      "events": [],
+      "lead_candidate_evidence": [],
+      "co_candidate_evidence": [],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {}
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [
+      "45日内",
+      "60日内"
+    ],
+    "obligation_count": 4,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 0,
+    "lead_candidate_evidence_count": 0,
+    "co_candidate_evidence_count": 0,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-b20edbc7e18b579da715",
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "role": "lead",
+      "unit": "区发改局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区财政局、区政数局、区住建局以及梅林街道办，严格按照完成时限加快预研工作进展，加强预研质效管控及资金管理，确保按期形成预研成果",
+      "locator": "chars:461-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-129d6c29d649f45deedc",
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区财政局、区政数局、区住建局以及梅林街道办，严格按照完成时限加快预研工作进展，加强预研质效管控及资金管理，确保按期形成预研成果",
+      "locator": "chars:461-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-947efbaf03694514c617",
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "role": "co",
+      "unit": "区政数局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区财政局、区政数局、区住建局以及梅林街道办，严格按照完成时限加快预研工作进展，加强预研质效管控及资金管理，确保按期形成预研成果",
+      "locator": "chars:461-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-36579bcaf3cc1351ce95",
+      "case_id": "ad9344ab3-ca7f-44ee-9369-11b067d11715a",
+      "role": "co",
+      "unit": "区住建局以及梅林街道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:284a4eafcf9d8cc186665d51f3a2c705dc1c77e918140d9b371c21b14a9bf3da",
+      "quote": "拟办意见：建议请区发改局庞勤同志牵头，会同区财政局、区政数局、区住建局以及梅林街道办，严格按照完成时限加快预研工作进展，加强预研质效管控及资金管理，确保按期形成预研成果",
+      "locator": "chars:461-545",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

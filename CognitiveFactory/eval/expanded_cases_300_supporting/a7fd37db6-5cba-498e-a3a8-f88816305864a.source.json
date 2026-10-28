@@ -1,0 +1,323 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7fd37db6-5cba-498e-a3a8-f88816305864a",
+  "source_fingerprint": "97135833df29848e9d88eac50a9630b6705246ce54cac8f961acfe11acb8a3b3",
+  "package_fingerprint": "836c14f4d07b1ace80790c40e357600a4bbeee64ecf7a90d9c12bc301e96a26f",
+  "document": {
+    "title": "市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "cfbd1104d832f5bcfd9b72d1cd7c45f020436e0198f5ffa3d63ddf1047ecc009",
+      "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.docx.md",
+      "name": "市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1350,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "3bf40753d1c9a00537c886f3d47faff523f632d74440e0a248bdc2b9afd28ddd",
+      "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件1：深圳市互联网租赁自行车企业运营服务考核方案.doc.md",
+      "name": "附件1：深圳市互联网租赁自行车企业运营服务考核方案.doc.md",
+      "format": "doc",
+      "size_bytes": 2894,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "d81f660f4a465ddf123ff1802403917854017e8a075b40568c3cefffa1c8c542",
+      "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件2：深圳市互联网租赁自行车企业运营服务考核指标体系.doc.md",
+      "name": "附件2：深圳市互联网租赁自行车企业运营服务考核指标体系.doc.md",
+      "format": "doc",
+      "size_bytes": 12466,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "646802a17c90e10363dad56054c34a89432d78a187d3dca60891454d535a8f22",
+      "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件3：2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况（征求意见稿）.doc.md",
+      "name": "附件3：2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 4341,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "f0726443cf81a5092d1fe1680adbfa504fc9fe44317b38dccca2c8aaa7c4495f",
+      "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.ofd.md",
+      "name": "市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1529,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.docx.md\n\n市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核\n\n指标评分情况意见的函\n\n各有关单位：\n\n根据《深圳市互联网租赁自行车企业运营服务考核方案》（附件1）有关规定，我局会同有关单位组织开展了2026年第一季度深圳市互联网租赁自行车企业运营服务考核工作，并按照《深圳市互联网租赁自行车企业运营服务考核指标体系》（附件2）要求，经汇总、审核，形成了《2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况（征求意见稿）》（附件3）。\n\n为保障互联网租赁自行车企业运营服务考核工作公平、公正，现就上述考核指标评分情况征求你单位意见。请于2026年5月15日（星期五）前将有关意见以书面形式反馈我局，逾期未反馈视为无意见。\n\n此函。\n\n附件：1.深圳市互联网租赁自行车企业运营服务考核方案\n\n深圳市互联网租赁自行车企业运营服务考核指标\n\n体系\n\n3.2026年第一季度深圳市互联网租赁自行车企业\n\n运营服务考核指标评分情况（征求意见稿）\n\n市交通运输局\n\n2026年5月7日\n\n（联系人：刘宏斌，联系电话：26809589）\n\n公开类型：不予公开\n\n抄送：执法支队。",
+    "primary_text_sha256": "1a15f5900eb02317fce732195286bfbba82c2f6472255abb6868eb6908128b82",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 4,
+      "input_file_count": 1,
+      "omitted_attachment_count": 3
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f0726443cf81a5092d1fe1680adbfa504fc9fe44317b38dccca2c8aaa7c4495f",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:216-247",
+            "source_quote": "件1）有关规定，我局会同有关单位组织开展了2026年第一季度",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3bf40753d1c9a00537c886f3d47faff523f632d74440e0a248bdc2b9afd28ddd",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件1：深圳市互联网租赁自行车企业运营服务考核方案.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:69-134",
+            "source_quote": "市交通运输局会同有关部门以及各区人民政府（新区管委会）制定考核实施方案，并按各自职责开展本市互联网租赁自行车企业运营服务考核工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:248-263",
+            "source_quote": "会同市交通运输局审定考核结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:889-941",
+            "source_quote": "企业在考核过程中应当按要求报送考核材料，不得弄虚作假，存在弄虚作假行为被查实的该季度考核结果视为不合格。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:941-1009",
+            "source_quote": "同时，应当针对考核中被扣分的项目提出具体整改措施，并及时将整改措施和整改结果报市交通运输局、其他有关部门以及各区人民政府（新区管委会）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d81f660f4a465ddf123ff1802403917854017e8a075b40568c3cefffa1c8c542",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件2：深圳市互联网租赁自行车企业运营服务考核指标体系.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1358-1424",
+            "source_quote": "<br>注：由市交通运输局负责统计纳入考核范围的投诉案件，投诉案件来源包括12328热线、12345热线、市交通运输局门户网站邮箱。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1520-1576",
+            "source_quote": "| （1）各区人民政府（新区管委会）根据区内企业针对热点区域车辆秩序管理情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2047-2120",
+            "source_quote": "| （1）市水务局、市城管和综合执法局、市公安交管局、各区人民政府（新区管委会）根据企业日常管理响应及处置情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3024-3073",
+            "source_quote": "| （1）各区人民政府（新区管委会）根据区内企业暂扣车辆处置及时性进行评分，并报送市交通运输局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3073-3103",
+            "source_quote": "其中：<br>10个工作日内办理暂扣车辆认领手续的，得5分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3511-3553",
+            "source_quote": "<br>注：①由市公安交管局根据企业禁骑令落实情况进行评分，报送至市交通运输局汇总；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4023-4056",
+            "source_quote": "<br>注：①未及时响应及解决数据传输故障情况以书面整改通知为准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4379-4400",
+            "source_quote": "②未及时落实行政指令情况的以整改工单为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4532-4596",
+            "source_quote": "<br>注：①市公安交管局、各区人民政府（新区管委会）根据各自管理要求和企业执行情况进行评分，报送至市交通运输局汇总,累计扣分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4868-4905",
+            "source_quote": "②由市公安交管局根据企业责任事故发生情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 15,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "f0726443cf81a5092d1fe1680adbfa504fc9fe44317b38dccca2c8aaa7c4495f",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:216-247",
+            "source_quote": "件1）有关规定，我局会同有关单位组织开展了2026年第一季度",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "3bf40753d1c9a00537c886f3d47faff523f632d74440e0a248bdc2b9afd28ddd",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件1：深圳市互联网租赁自行车企业运营服务考核方案.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:69-134",
+            "source_quote": "市交通运输局会同有关部门以及各区人民政府（新区管委会）制定考核实施方案，并按各自职责开展本市互联网租赁自行车企业运营服务考核工作。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:248-263",
+            "source_quote": "会同市交通运输局审定考核结果。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:889-941",
+            "source_quote": "企业在考核过程中应当按要求报送考核材料，不得弄虚作假，存在弄虚作假行为被查实的该季度考核结果视为不合格。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:941-1009",
+            "source_quote": "同时，应当针对考核中被扣分的项目提出具体整改措施，并及时将整改措施和整改结果报市交通运输局、其他有关部门以及各区人民政府（新区管委会）。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "d81f660f4a465ddf123ff1802403917854017e8a075b40568c3cefffa1c8c542",
+        "path": "验证数据集-300-md/a7fd37db6-5cba-498e-a3a8-f88816305864a_市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标/附件2：深圳市互联网租赁自行车企业运营服务考核指标体系.doc.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:1358-1424",
+            "source_quote": "<br>注：由市交通运输局负责统计纳入考核范围的投诉案件，投诉案件来源包括12328热线、12345热线、市交通运输局门户网站邮箱。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1520-1576",
+            "source_quote": "| （1）各区人民政府（新区管委会）根据区内企业针对热点区域车辆秩序管理情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2047-2120",
+            "source_quote": "| （1）市水务局、市城管和综合执法局、市公安交管局、各区人民政府（新区管委会）根据企业日常管理响应及处置情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3024-3073",
+            "source_quote": "| （1）各区人民政府（新区管委会）根据区内企业暂扣车辆处置及时性进行评分，并报送市交通运输局。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3073-3103",
+            "source_quote": "其中：<br>10个工作日内办理暂扣车辆认领手续的，得5分；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3511-3553",
+            "source_quote": "<br>注：①由市公安交管局根据企业禁骑令落实情况进行评分，报送至市交通运输局汇总；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4023-4056",
+            "source_quote": "<br>注：①未及时响应及解决数据传输故障情况以书面整改通知为准；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4379-4400",
+            "source_quote": "②未及时落实行政指令情况的以整改工单为准。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4532-4596",
+            "source_quote": "<br>注：①市公安交管局、各区人民政府（新区管委会）根据各自管理要求和企业执行情况进行评分，报送至市交通运输局汇总,累计扣分。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4868-4905",
+            "source_quote": "②由市公安交管局根据企业责任事故发生情况进行评分，报送至市交通运输局汇总。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于征求2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况意见的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "附件3：2026年第一季度深圳市互联网租赁自行车企业运营服务考核指标评分情况（征求意见稿）.doc.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "abb3a8b29-cf07-440f-8b57-59bec3f7ddf5a",
+  "source_fingerprint": "8742b3044e53f7e6daeee7db31df7b6cd41a2f17d686cfd4cc1e1b1e988f0198",
+  "package_fingerprint": "2de6ff79403c2a6645ab3972865957ed20cac29fef5bc8c5855a192514bfb7ac",
+  "document": {
+    "title": "关于做好中央生态环境保护督察组交办案件工作的提醒函",
+    "sender": "",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a0fa47089c51c443ebf151b5b0085eec0bc15d1c382b918a0d46b347d2ec19aa",
+      "path": "验证数据集-300-md/abb3a8b29-cf07-440f-8b57-59bec3f7ddf5a_关于做好中央生态环境保护督察组交办案件工作的提醒函/关于做好中央生态环境保护督察组交办案件工作的提醒函.docx.md",
+      "name": "关于做好中央生态环境保护督察组交办案件工作的提醒函.docx.md",
+      "format": "docx",
+      "size_bytes": 1658,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "48f0d101dd7fc44431925145e6400cc73643623338bbb20e57cc30619e83afeb",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2698,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：关于做好中央生态环境保护督察组交办案件工作的提醒函.docx.md\n\n关于做好中央生态环境保护督察组交办案件相关办理工作的提醒函\n\n各区（大鹏新区、深汕特别合作区），市直各单位：\n\n为做好中央第四生态环境保护督察组交办的群众举报件办理工作，高效推进问题调查处理，积极回应群众关切，现将案件办理有关要求提醒如下：\n\n一、主动靠前形成合力。各案件办理单位要第一时间开展调查分析，查明案件症结原因，可即时整改的问题要立行立改。案件主办单位要做好牵头统筹工作，协调各单位严格按规定时限核查、处理和反馈。案件协办单位要积极对接主办单位，凝聚合力，依责任做好案件办理相关工作。比如近期群众反映强烈的铁路、轨道、道路等交通噪声扰民案件，交通运输部门主动牵头，各级各部门应紧密配合，协同开展问题研判，查明原因，明确治理责任，按要求做好案件办理工作，高效推动问题解决。\n\n二、严格按要求规范办理。各区、各单位要严明纪律，严格落实中央第四生态环境保护督察组关于中央生态环境保护督察群众举报件办理要求，规范做好群众举报案件闭环处置。市配合现场督察组将根据各区、各单位案件办理阶段性情况开展现场督导，对发现存在调查不清楚、解决不到位、敷衍应付和弄虚作假等问题的，有关情况将上报给市协调联络组，依法依规追究责任。\n\n中央生态环境保护督察深圳协调联络组\n\n2026年5月18日\n\n（联系人：王盛福、邹徐阳，电话：18566789822、17274184080）",
+    "primary_text_sha256": "6c937ca66f64ec72fa1f9935d1c89666a0293b6d840a4ea57ae26f3d2c793aac",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:48f0d101dd7fc44431925145e6400cc73643623338bbb20e57cc30619e83afeb",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-997d9326e6f46717174e",
+      "case_id": "abb3a8b29-cf07-440f-8b57-59bec3f7ddf5a",
+      "role": "lead",
+      "unit": "市生态环境局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:48f0d101dd7fc44431925145e6400cc73643623338bbb20e57cc30619e83afeb",
+      "quote": "拟办意见：建议请市生态环境局福田局王伟同志牵头，会同区直各部门、各街道办、市驻区各单位，严格落实来文要求，对照中央第四生态环境保护督察组关于中央生态环境保护督察群众举报件办理要求，规范做好群众举报案件闭环处置",
+      "locator": "chars:563-667",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

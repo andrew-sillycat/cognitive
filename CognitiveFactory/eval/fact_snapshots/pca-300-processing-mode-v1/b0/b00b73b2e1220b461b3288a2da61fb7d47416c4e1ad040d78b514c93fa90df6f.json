@@ -1,0 +1,724 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "08028e129517010cabc53eb5b851390f78bc6c2725fa927376885366253900f6",
+    "extraction_context_fingerprint": "fd07a8466b7c6fe4659e2ea14072d334eb7f797be3055c04978a9efa42cad27a",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "b00b73b2e1220b461b3288a2da61fb7d47416c4e1ad040d78b514c93fa90df6f"
+  },
+  "packet_digest": "04d94063030c65360b0cb049d3a37bf63e516784e6710d2f10928ac9fd5fa205",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a78e89137-6fed-41b3-82c4-42e42e7f69a0a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运\n输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、\n前海管理局：\n实施精准保护与科学管理。现就建议清单征求贵单位意见，请于\n2026年5月11日下午下班前将相关意见和建议书面反馈我局。\n无意见也请回复，逾期不反馈视为无意见。",
+        "intent": [
+          {
+            "text": "征求意见",
+            "concept_id": "intent:L1-02"
+          },
+          {
+            "text": "反馈意见",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "征求",
+            "concept_id": "intent:L1-02"
+          },
+          {
+            "text": "书面反馈",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "回复",
+            "concept_id": "action:E19"
+          }
+        ],
+        "objects": [
+          {
+            "text": "意见",
+            "type": "意见",
+            "concept_id": null
+          },
+          {
+            "text": "相关意见和建议",
+            "type": "意见",
+            "concept_id": null
+          },
+          {
+            "text": "无意见",
+            "type": "意见",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": [],
+        "deliverables": [
+          {
+            "text": "书面反馈",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "unknown",
+        "process_stage": [
+          "材料汇总",
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "大鹏新区管委会",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "深汕特别合作区管委会",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "前海管理局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:178-184",
+                "quote": "前海管理局：",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "unknown",
+        "unmapped_terms": [
+          "征求",
+          "意见",
+          "书面反馈",
+          "回复"
+        ],
+        "evidence_refs": [
+          {
+            "locator": "正文:119-147",
+            "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:148-177",
+            "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:178-184",
+            "quote": "前海管理局：",
+            "source_ref": "seg-009"
+          },
+          {
+            "locator": "正文:415-443",
+            "quote": "实施精准保护与科学管理。现就建议清单征求贵单位意见，请于",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:444-474",
+            "quote": "2026年5月11日下午下班前将相关意见和建议书面反馈我局。",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:486-505",
+            "quote": "无意见也请回复，逾期不反馈视为无意见。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-49",
+        "quote": "## 文件：深圳市林业局关于征求《深圳市湿地保护小区建议清单（征求意见稿）》意见的函.ofd.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:61-67",
+        "quote": "深圳市林业局",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:68-80",
+        "quote": "深林函〔2026〕31号",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:81-99",
+        "quote": "深圳市林业局关于征求《深圳市湿地保护",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:100-118",
+        "quote": "小区建议清单（征求意见稿）》意见的函",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:185-211",
+        "quote": "为深入贯彻落实习近平生态文明思想，全面加强全市湿地生",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:212-240",
+        "quote": "态保护，完善湿地分类保护管理制度，提升城市湿地生态系统服",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:241-269",
+        "quote": "务功能，依据《中华人民共和国湿地保护法》《广东省湿地保护",
+        "source_ref": "seg-012"
+      },
+      {
+        "locator": "正文:270-298",
+        "quote": "条例》《深圳市湿地保护小区建设管理指南》，我局组织编制了",
+        "source_ref": "seg-013"
+      },
+      {
+        "locator": "正文:299-328",
+        "quote": "《深圳市湿地保护小区建议清单（征求意见稿）》（以下简称“建",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:329-357",
+        "quote": "议清单”）。建议清单拟设立湿地保护小区涉及滨海湿地、河流",
+        "source_ref": "seg-015"
+      },
+      {
+        "locator": "正文:358-386",
+        "quote": "湿地、水库湿地等多种类型，旨在对生态区位重要、生态功能明",
+        "source_ref": "seg-016"
+      },
+      {
+        "locator": "正文:387-414",
+        "quote": "显但暂不具备建立湿地自然保护区及湿地公园条件的湿地资源",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:476-484",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-020"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:415-443",
+            "quote": "实施精准保护与科学管理。现就建议清单征求贵单位意见，请于",
+            "source_ref": "seg-018"
+          },
+          {
+            "locator": "正文:444-474",
+            "quote": "2026年5月11日下午下班前将相关意见和建议书面反馈我局。",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:486-505",
+            "quote": "无意见也请回复，逾期不反馈视为无意见。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "征求",
+          "concept_id": "intent:L1-02"
+        },
+        "object": {
+          "text": "意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "征求意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "征求",
+          "意见"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-2",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:444-474",
+            "quote": "2026年5月11日下午下班前将相关意见和建议书面反馈我局。",
+            "source_ref": "seg-019"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "书面反馈",
+          "concept_id": "action:E11"
+        },
+        "object": {
+          "text": "相关意见和建议",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "书面反馈",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "反馈意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [
+          "书面反馈"
+        ],
+        "extraction_origin": "action_claim_wire"
+      },
+      {
+        "action_claim_id": "AC-3",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:486-505",
+            "quote": "无意见也请回复，逾期不反馈视为无意见。",
+            "source_ref": "seg-021"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "回复",
+          "concept_id": "action:E19"
+        },
+        "object": {
+          "text": "无意见",
+          "type": "意见",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {},
+        "intent": {
+          "text": "反馈意见",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": null,
+        "modality": "conditional",
+        "process_stage": [
+          "正式报送"
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_conditional",
+        "negated": false,
+        "unmapped_terms": [
+          "回复"
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:119-147",
+            "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+            "source_ref": "seg-007"
+          },
+          {
+            "locator": "正文:148-177",
+            "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+            "source_ref": "seg-008"
+          },
+          {
+            "locator": "正文:178-184",
+            "quote": "前海管理局：",
+            "source_ref": "seg-009"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "大鹏新区管委会",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "深汕特别合作区管委会",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市交通运输局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:119-147",
+                "quote": "各区政府、大鹏新区管委会、深汕特别合作区管委会、市交通运",
+                "source_ref": "seg-007"
+              }
+            ]
+          },
+          {
+            "text": "市水务局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市文化广电旅游体育局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "市城管和综合执法局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:148-177",
+                "quote": "输局、市水务局、市文化广电旅游体育局、市城管和综合执法局、",
+                "source_ref": "seg-008"
+              }
+            ]
+          },
+          {
+            "text": "前海管理局",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:178-184",
+                "quote": "前海管理局：",
+                "source_ref": "seg-009"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1",
+          "AC-2",
+          "AC-3"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "书面反馈|意见",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": ""
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 3,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 0,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "processing_mode": "consultation",
+    "processing_mode_hints": {
+      "processing_mode": "consultation",
+      "processing_mode_label": "征求意见（组织会签与汇总）",
+      "routing_profile": "reply_consultation",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、未来实施任务和背景材料只作为审阅依据。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:consultation"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

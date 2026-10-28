@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "1.0",
+  "feature": {
+    "id": "FEATURE-JOURNEY",
+    "name": "Journey 设计工作台",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "DESIGNER",
+      "name": "业务设计人员"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-SIERRA",
+      "type": "user-document",
+      "title": "Sierra 的整体架构：从客户上下文到长期业务执行，2026-08-25"
+    },
+    {
+      "id": "SRC-FACTORY",
+      "type": "repository",
+      "title": "ContextBlock / Condition 实现与 2026-09-05 完整设计方案"
+    },
+    {
+      "id": "ASSUMPTION-PROTOTYPE",
+      "type": "assumption",
+      "title": "原生 HTML 本地设计原型，演示订单履约恢复；未接入后端"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-JRN-001",
+      "title": "定义目标与准入",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "让设计者明确业务目标、主客体和去重边界",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "修改目标、负责人、版本和触发事件",
+        "保存本地草稿并刷新恢复"
+      ],
+      "rules": [
+        "标识和版本不能为空",
+        "定义与实例分离"
+      ],
+      "exceptions": [
+        "缺少必填字段时阻止导出"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "修改目标、负责人、版本和触发事件",
+        "保存本地草稿并刷新恢复"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    },
+    {
+      "id": "FR-JRN-002",
+      "title": "编辑阶段和证据门",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "让状态迁移由事件与证据推动",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "选择阶段并编辑目标、证据、退出事件和目标状态",
+        "添加或移除阶段"
+      ],
+      "rules": [
+        "禁止无效状态引用",
+        "完成条件必须有回执与客户确认"
+      ],
+      "exceptions": [
+        "错误引用和不可达终态在校验中列出"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "选择阶段并编辑目标、证据、退出事件和目标状态",
+        "添加或移除阶段"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    },
+    {
+      "id": "FR-JRN-003",
+      "title": "条件化上下文",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "在适当阶段只披露相关业务内容",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "按类型筛选 Block",
+        "选择 Block 编辑内容、条件和披露级别",
+        "启用或停用 Block"
+      ],
+      "rules": [
+        "可见不等于有执行权限",
+        "定义包不包含实例事实"
+      ],
+      "exceptions": [
+        "未知条件保持未知并不披露"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "按类型筛选 Block",
+        "选择 Block 编辑内容、条件和披露级别",
+        "启用或停用 Block"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    },
+    {
+      "id": "FR-JRN-004",
+      "title": "仿真与解释",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "观察证据改变怎样影响迁移及上下文",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "配置认证、证据和披露级别",
+        "发送演示事件观察推进或阻塞",
+        "查看每块的选择原因"
+      ],
+      "rules": [
+        "演示数据隔离",
+        "不调用真实业务系统",
+        "重复事件不重复推进"
+      ],
+      "exceptions": [
+        "缺失证据拒绝迁移并说明原因"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "配置认证、证据和披露级别",
+        "发送演示事件观察推进或阻塞",
+        "查看每块的选择原因"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    },
+    {
+      "id": "FR-JRN-005",
+      "title": "校验保存与导出",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "把设计保存为可检查制品",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "运行引用和结构校验",
+        "保存草稿、导入 JSON、导出 JSON"
+      ],
+      "rules": [
+        "状态保持 draft",
+        "校验通过不等于发布或生产验证"
+      ],
+      "exceptions": [
+        "损坏导入不覆盖草稿",
+        "本地存储失败时提示并可导出"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "运行引用和结构校验",
+        "保存草稿、导入 JSON、导出 JSON"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    },
+    {
+      "id": "FR-JRN-006",
+      "title": "制品定义与评审",
+      "actorIds": [
+        "DESIGNER"
+      ],
+      "businessPurpose": "让产品字段和实现之间可追溯",
+      "sourceRefs": [
+        "SRC-SIERRA",
+        "SRC-FACTORY",
+        "ASSUMPTION-PROTOTYPE"
+      ],
+      "preconditions": [
+        "已载入有效设计草稿"
+      ],
+      "flow": [
+        "查看制品定义和实时 JSON",
+        "开启评审标记查看需求"
+      ],
+      "rules": [
+        "标记来自 requirements.json",
+        "正常模式不遮挡内容"
+      ],
+      "exceptions": [
+        "无评审资料时提示加载错误"
+      ],
+      "data": [
+        "JourneyDefinition",
+        "ContextBlockDefinition"
+      ],
+      "permissions": [
+        "本地原型编辑，无生产权限"
+      ],
+      "acceptance": [
+        "查看制品定义和实时 JSON",
+        "开启评审标记查看需求"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/docs/product-design/journey-workbench/"
+        ],
+        "components": [
+          "docs/product-design/journey-workbench/index.html",
+          "docs/product-design/journey-workbench/app.mjs"
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASSUMPTION-PROTOTYPE",
+      "text": "当前无 Vue 工程；沿用静态页面形态。示例规则属于虚构设计数据。"
+    }
+  ],
+  "openQuestions": [
+    "正式审批角色、制品注册接口和迁移协议仍需与后端对齐。"
+  ]
+}

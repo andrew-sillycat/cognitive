@@ -1,0 +1,113 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "afb74d565-32fc-4ee5-a56e-06652a287844a",
+  "source_fingerprint": "cb7d8f4613c541be7142cad0105b06741b4b2b7181b00cd2627a63cc78d48954",
+  "package_fingerprint": "ce26933fb7c80d43e5ffbc4ceadd883730f2ac9d940c172cfedd173bd2df3624",
+  "document": {
+    "title": "深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿）意见的函",
+    "sender": "深圳市水务局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "f22c5bcc91b592d3b5559952d053b33d5da90b5ece0aa4cc60a649d41d97d826",
+      "path": "验证数据集-300-md/afb74d565-32fc-4ee5-a56e-06652a287844a_深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告/深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿）意见的函.docx.md",
+      "name": "深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿）意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1161,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "36bbc74106ceab93d039b5fc86b29a12cf6a48d37cc7d90fb1747703cfd00adb",
+      "path": "验证数据集-300-md/afb74d565-32fc-4ee5-a56e-06652a287844a_深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告/附件1.《深圳市水土保持规划（2016-2030年）》中期评估报告（征求意见稿）.doc.md",
+      "name": "附件1.《深圳市水土保持规划（2016-2030年）》中期评估报告（征求意见稿）.doc.md",
+      "format": "doc",
+      "size_bytes": 79924,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "e4fe11becc08edf9d14eed579b55152f48abcffc412d346c1789d4958e625553",
+      "path": "验证数据集-300-md/afb74d565-32fc-4ee5-a56e-06652a287844a_深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告/附件2.深圳市水土保持规划（2016-2030年）.pdf.md",
+      "name": "附件2.深圳市水土保持规划（2016-2030年）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 216157,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "ef7c9695b86710e9cb3bf95bc8ac03edaefc465096360d977cb93001f534efcf",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 783,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：深圳市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿）意见的函.docx.md\n\n深圳市水务局关于征求《〈深圳市水土保持\n\n规划（2016-2030年）〉中期评估报告》\n\n（征求意见稿）意见的函\n\n各有关单位：\n\n为深入贯彻落实习近平生态文明思想，进一步预防和治理水土流失，推动水土保持工作高质量发展，根据《水利部办公厅关于印发〈水利规划实施和评估管理办法（试行）〉的通知》（办规计〔2024〕278号）及《水利部关于进一步完善水利规划体系推动水利高质量发展、保障我国水安全的意见》（水规计〔2024〕324号）相关要求，我局组织编制了《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿，详见附件1），现征求各单位意见，请认真组织研究，并于5月25日（星期一）18:00前将意见书面反馈我局，逾期未反馈视为无意见。\n\n此函。\n\n附件:1.《深圳市水土保持规划（2016-2030）》中期评估报告（征求意见稿）\n\n2.深圳市水土保持规划（2016-2030）\n\n（此页无正文）\n\n深圳市水务局\n\n2026年5月19日\n\n（联系人：彭浩轩，联系电话：18101979897）",
+    "primary_text_sha256": "cd6e3c7041ec062a2dce736958e968f32cab75287ef17302d9c560c8124d5b43",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:ef7c9695b86710e9cb3bf95bc8ac03edaefc465096360d977cb93001f534efcf",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-ae711675d6dbc230f8d2",
+      "case_id": "afb74d565-32fc-4ee5-a56e-06652a287844a",
+      "role": "lead",
+      "unit": "区水务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ef7c9695b86710e9cb3bf95bc8ac03edaefc465096360d977cb93001f534efcf",
+      "quote": "转办意见：接市水务局关于征求《〈深圳市水土保持规划（2016-2030年）〉中期评估报告》（征求意见稿）意见的函，转请区水务局牵头研提意见，并于5月25日前将意见反馈市水务局",
+      "locator": "chars:144-231",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

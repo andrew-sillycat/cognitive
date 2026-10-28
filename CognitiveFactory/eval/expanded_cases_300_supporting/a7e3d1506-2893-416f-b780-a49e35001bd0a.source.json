@@ -1,0 +1,375 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a7e3d1506-2893-416f-b780-a49e35001bd0a",
+  "source_fingerprint": "7d12e068d55022279f307fe65a27489627ac628fbaa252c8716d56c133b76916",
+  "package_fingerprint": "941acc618d8189e0dc940459f016d46787120821d7467d87edf01fe7a800d04d",
+  "document": {
+    "title": "市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函",
+    "sender": "市交通运输局",
+    "weak_scene": "consultation",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "99f8ead4be849bd467536e496e766b76347cacc98d1e196b47c65dd8dba5a1e7",
+      "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函.docx.md",
+      "name": "市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函.docx.md",
+      "format": "docx",
+      "size_bytes": 1152,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "fd30869f61ec6af08e48295c5dc42a1456346ef4662e870b3b518d2d3eae6fd7",
+      "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件1：深圳市桥下空间利用及建设技术导则（第二次征求意见稿）+.pdf.md",
+      "name": "附件1：深圳市桥下空间利用及建设技术导则（第二次征求意见稿）+.pdf.md",
+      "format": "pdf",
+      "size_bytes": 152654,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "e51e6924661c810299b47267095dbb5e452e3df1b815f3c88b091f47b720e11c",
+      "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件2：第一次征求意见采纳表.xls.md",
+      "name": "附件2：第一次征求意见采纳表.xls.md",
+      "format": "xls",
+      "size_bytes": 22502,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函.docx.md\n\n市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函\n\n各有关单位：\n\n为推动我市公路及城市道路桥梁桥下空间安全、集约、合理利用，实现桥下功能布局合理、交通高效便捷、环境和谐友好、经济运营持续，根据国家、省市有关法律法规和相关标准规范，我局组织编制了《深圳市桥下空间利用及建设技术导则（征求意见稿）》，并于2026年1月征求各单位意见。在认真研究吸纳相关意见的基础上，修改形成了《深圳市桥下空间利用及建设技术导则（第二次征求意见稿）》（详见附件1）。现再次征求你单位意见，请于2026年5月15日（星期五）下班前书面反馈我局，电子版可通过粤政易先行发送我局联系人。逾期未反馈视为无意见。\n\n此函。\n\n附件：1.深圳市桥下空间利用及建设技术导则（第二次\n\n征求意见稿）\n\n2.第一次征求意见采纳表\n\n（此页无正文）\n\n市交通运输局\n\n2026年5月8日\n\n（联系人：陈坚，联系电话：83168140）\n\n公开类型：依申请公开",
+    "primary_text_sha256": "10e20a615f5a0b8a736fc262a08e9f34fc039a3961e348acf4ea14206e19775b",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 3,
+      "input_file_count": 1,
+      "omitted_attachment_count": 2
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fd30869f61ec6af08e48295c5dc42a1456346ef4662e870b3b518d2d3eae6fd7",
+        "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件1：深圳市桥下空间利用及建设技术导则（第二次征求意见稿）+.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:6409-6446",
+            "source_quote": "• 空间安全：安装并定期核查桥上、桥下附属安全设施（护栏、防抛网、防落",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7339-7369",
+            "source_quote": "桥下空间建成后除政府部门负责管理维护外，可引入道路管养单",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8633-8668",
+            "source_quote": "（10）利用事项涉及需要办理行政许可的，应当依法向相关部门申请办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:46750-46788",
+            "source_quote": "征 1 配合桥梁安全检测，预留桥墩柱养护、检测、维修作业空间及安全通道等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47436-47473",
+            "source_quote": "1. 配合桥梁安全检测，预留桥墩柱养护、检测、维修作业空间及安全通道等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47534-47558",
+            "source_quote": "大于2.5m），养护作业期间应无条件配合挪移。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:50486-50527",
+            "source_quote": "• 电线布设应按有关规定执行，用电设备与电线负荷相匹配，并有专人负责、挂牌明示；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54193-54222",
+            "source_quote": "限期整改，整改完成后重新申请验收，直至符合全部规范要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:60568-60605",
+            "source_quote": "• 管理有序：全过程管控桥下空间建设，多部门协同配合，提升项目管理水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:61870-61897",
+            "source_quote": "另一方面原本消极的次生空间进行整改后，化被动为主动，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:63578-63621",
+            "source_quote": "• 属地管理：各区人民政府是本行政区域内桥下空间安全利用的责任主体，负责牵头组织本",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e51e6924661c810299b47267095dbb5e452e3df1b815f3c88b091f47b720e11c",
+        "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件2：第一次征求意见采纳表.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:976-1020",
+            "source_quote": "| 3 | 市住房和建设局 | 建议对第4.3.1 条中的桥下机动车停车场净高进行复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1919-1996",
+            "source_quote": "|  |  | 二、关于“3.3 负责清单”第2项，建议调整为“禁止损坏、骑压、占用各类地下管线及相关设施和附属物的行为，且不得影响各类管线的正常运维”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3061-3102",
+            "source_quote": "|  |  | 四、4.7 桥下空间多元化复合利用功能表建议复核桥下绿化的兼容性。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3689-3752",
+            "source_quote": "原则上不得在市政道路新增开口，确需新增的，出入口设置应满足现行规范标准要求，且应按照规划及基本建设程序，办理路口开设审批手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4513-4719",
+            "source_quote": "|  |  | 三、根据《中华人民共和国土壤污染防治法》第五十九条规定及《关于印发建设用地土壤环境联动监管工作规定的通知》（粤环发〔2024〕4 号）要求，涉及用途变更为两公一住的需按规定开展土壤污染状况调查，因此，桥下空间利用涉及土地用途变更为公共管理与公共服务用地的，如文化用地、体育用地和社会福利用地等，相关责任主体在申请办理施工手续前，应按照规定开展土壤污染状况调查，查明土壤环境质量，确保人居环境安全。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5368-5432",
+            "source_quote": "|  |  | 九、关于桥梁安全保护章节，因彩绘涂装不便于桥梁病害调查及维修，建议明确桥梁维修后彩绘恢复由桥下空间利用单位负责；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7079-7111",
+            "source_quote": "确需设置的，不得影响桥梁结构和运行安全”表述存在冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7123-7255",
+            "source_quote": "|  |  | 四、4.1.2-3 条中“桥下净高小于2.2 米的，为非建设空间，主要进行场地硬化等”与1.2.1 条“研究范围”中“针对净空高度小于2.2 米的桥下空间，原则上建议保持场地平整，进行封闭式管理，如有条件，可作为桥下绿化空间”表述不一致，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7267-7373",
+            "source_quote": "|  |  | 五、4.2.1 条中“针对桥梁中央分隔带下方的桥下空间建议以布设绿化为主，避免人员通行过程中坠落物伤人事件发生”与“桥下慢行通道主要包括步行道、慢跑道及骑行道三类”的配图存在一定的冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7385-7479",
+            "source_quote": "|  |  | 六、4.2.1-1-4 条中《深圳市工程建设标准—道路设计标准（SJG 69-2020）》已更新为《深圳市工程建设标准—道路设计标准（SJG 69-2024）》，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7491-7627",
+            "source_quote": "|  |  | 七、4.2.1-2-2 条中“铺装：宜采用天然石材、预制仿石材、混凝土等材质”与市交通运输局2025年3月印发的《深圳市道路工程初步设计审查要点》4.3.11 条“人行道铺装宜采用普通混凝土透水砖，避免采用石质（含仿石）及其他高档材料”存在冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7639-7736",
+            "source_quote": "|  |  | 八、4.2.2-3-2 条中“车行组织：单向宽度不宜小于7 米，双向宽度不宜小于9 米”，建议在示意图中补充标示单向宽度及双向宽度所表示的位置，并进一步复核所采用的宽度是否合理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8200-8323",
+            "source_quote": "|  |  | 十一、4.3.1-3 条中部分停车位尺寸及道路宽度比《车库建筑设计规范》（JGJ100-2015）4.3.4 条及《城市道路路内停车位设置规范》（GA/T 850-2021）5.2 条中对停车位尺寸及道路宽度的要求值小，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 2,
+      "section_count": 24,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "fd30869f61ec6af08e48295c5dc42a1456346ef4662e870b3b518d2d3eae6fd7",
+        "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件1：深圳市桥下空间利用及建设技术导则（第二次征求意见稿）+.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:6409-6446",
+            "source_quote": "• 空间安全：安装并定期核查桥上、桥下附属安全设施（护栏、防抛网、防落",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7339-7369",
+            "source_quote": "桥下空间建成后除政府部门负责管理维护外，可引入道路管养单",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8633-8668",
+            "source_quote": "（10）利用事项涉及需要办理行政许可的，应当依法向相关部门申请办理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:46750-46788",
+            "source_quote": "征 1 配合桥梁安全检测，预留桥墩柱养护、检测、维修作业空间及安全通道等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47436-47473",
+            "source_quote": "1. 配合桥梁安全检测，预留桥墩柱养护、检测、维修作业空间及安全通道等。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:47534-47558",
+            "source_quote": "大于2.5m），养护作业期间应无条件配合挪移。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:50486-50527",
+            "source_quote": "• 电线布设应按有关规定执行，用电设备与电线负荷相匹配，并有专人负责、挂牌明示；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:54193-54222",
+            "source_quote": "限期整改，整改完成后重新申请验收，直至符合全部规范要求。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:60568-60605",
+            "source_quote": "• 管理有序：全过程管控桥下空间建设，多部门协同配合，提升项目管理水平。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:61870-61897",
+            "source_quote": "另一方面原本消极的次生空间进行整改后，化被动为主动，",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:63578-63621",
+            "source_quote": "• 属地管理：各区人民政府是本行政区域内桥下空间安全利用的责任主体，负责牵头组织本",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "e51e6924661c810299b47267095dbb5e452e3df1b815f3c88b091f47b720e11c",
+        "path": "验证数据集-300-md/a7e3d1506-2893-416f-b780-a49e35001bd0a_市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函/附件2：第一次征求意见采纳表.xls.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:976-1020",
+            "source_quote": "| 3 | 市住房和建设局 | 建议对第4.3.1 条中的桥下机动车停车场净高进行复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1919-1996",
+            "source_quote": "|  |  | 二、关于“3.3 负责清单”第2项，建议调整为“禁止损坏、骑压、占用各类地下管线及相关设施和附属物的行为，且不得影响各类管线的正常运维”。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3061-3102",
+            "source_quote": "|  |  | 四、4.7 桥下空间多元化复合利用功能表建议复核桥下绿化的兼容性。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3689-3752",
+            "source_quote": "原则上不得在市政道路新增开口，确需新增的，出入口设置应满足现行规范标准要求，且应按照规划及基本建设程序，办理路口开设审批手续。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4513-4719",
+            "source_quote": "|  |  | 三、根据《中华人民共和国土壤污染防治法》第五十九条规定及《关于印发建设用地土壤环境联动监管工作规定的通知》（粤环发〔2024〕4 号）要求，涉及用途变更为两公一住的需按规定开展土壤污染状况调查，因此，桥下空间利用涉及土地用途变更为公共管理与公共服务用地的，如文化用地、体育用地和社会福利用地等，相关责任主体在申请办理施工手续前，应按照规定开展土壤污染状况调查，查明土壤环境质量，确保人居环境安全。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:5368-5432",
+            "source_quote": "|  |  | 九、关于桥梁安全保护章节，因彩绘涂装不便于桥梁病害调查及维修，建议明确桥梁维修后彩绘恢复由桥下空间利用单位负责；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7079-7111",
+            "source_quote": "确需设置的，不得影响桥梁结构和运行安全”表述存在冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7123-7255",
+            "source_quote": "|  |  | 四、4.1.2-3 条中“桥下净高小于2.2 米的，为非建设空间，主要进行场地硬化等”与1.2.1 条“研究范围”中“针对净空高度小于2.2 米的桥下空间，原则上建议保持场地平整，进行封闭式管理，如有条件，可作为桥下绿化空间”表述不一致，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7267-7373",
+            "source_quote": "|  |  | 五、4.2.1 条中“针对桥梁中央分隔带下方的桥下空间建议以布设绿化为主，避免人员通行过程中坠落物伤人事件发生”与“桥下慢行通道主要包括步行道、慢跑道及骑行道三类”的配图存在一定的冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7385-7479",
+            "source_quote": "|  |  | 六、4.2.1-1-4 条中《深圳市工程建设标准—道路设计标准（SJG 69-2020）》已更新为《深圳市工程建设标准—道路设计标准（SJG 69-2024）》，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7491-7627",
+            "source_quote": "|  |  | 七、4.2.1-2-2 条中“铺装：宜采用天然石材、预制仿石材、混凝土等材质”与市交通运输局2025年3月印发的《深圳市道路工程初步设计审查要点》4.3.11 条“人行道铺装宜采用普通混凝土透水砖，避免采用石质（含仿石）及其他高档材料”存在冲突，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:7639-7736",
+            "source_quote": "|  |  | 八、4.2.2-3-2 条中“车行组织：单向宽度不宜小于7 米，双向宽度不宜小于9 米”，建议在示意图中补充标示单向宽度及双向宽度所表示的位置，并进一步复核所采用的宽度是否合理。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:8200-8323",
+            "source_quote": "|  |  | 十一、4.3.1-3 条中部分停车位尺寸及道路宽度比《车库建筑设计规范》（JGJ100-2015）4.3.4 条及《城市道路路内停车位设置规范》（GA/T 850-2021）5.2 条中对停车位尺寸及道路宽度的要求值小，建议复核。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函.docx.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "市交通运输局关于再次征求《深圳市桥下空间利用及建设技术导则》意见的函.ofd.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

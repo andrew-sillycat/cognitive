@@ -1,0 +1,304 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "df1151505e5f1466c5ff190c3e8af20652fbb9995ef49016a4534bcd777c75d3",
+    "extraction_context_fingerprint": "f1202054859e62abe5c3747a5303b5b04362d86b8a66d4b2b999c909fe48cb30",
+    "knowledge_fingerprint": "4b9e84ddb9123f8d776b493a7477155c3a47726f1fa9e412b6f35bc9afb97db4",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "c03e38c9e61e0a66ebdabf8ddb9c1176b3460f7ae34b5bd250189bf0c7f51535",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "07ac5ee28bb390d35be572d6de25db194f94322a51f51b284f85796c575e212f"
+  },
+  "packet_digest": "6abe9d3acad5c95129c9062a280de397f4e2b91f501e4d139cd7f1eb5c5b4b00",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a9eca6738-0710-4df9-83b7-48fdcb36b0e6a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "请报送在2026年6-8月开展的各项促消费活动,征集方向包括:\n（一）全市（全行业）联动的大型促消费活动。请各单位提供市级大型活动策划和执行方案。\n请各重点品牌企业和知名线上线下商超企业提供各类促消费活动方案。\n（三）重点商业银行及支付机构举办各类促销活动。请各商业银行及支付机构积极参与各类促消费活动,提供刷卡优惠补贴、消费券优惠、满减优惠、数字人民币活动等各类主题营销活动方案。\n请各单位于5月18日（星期一）下班前填报《“深圳之夏”消费季暨暑期促消费活动征集表》（详见附件）并附上具体活动方案（如有）通过粤政易反馈至我局联系人温馨，市商务局将遴选优秀活动并进行统筹宣传。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "报送",
+            "concept_id": "action:E11"
+          },
+          {
+            "text": "填报",
+            "concept_id": "action:E09"
+          }
+        ],
+        "objects": [
+          {
+            "text": "促消费活动",
+            "type": "其他",
+            "concept_id": null
+          },
+          {
+            "text": "市级大型活动策划和执行方案",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "各类促消费活动方案",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "各类主题营销活动方案",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "《“深圳之夏”消费季暨暑期促消费活动征集表》",
+            "type": "数据材料",
+            "concept_id": null
+          },
+          {
+            "text": "具体活动方案",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "促消费活动",
+            "concept_id": null
+          }
+        ],
+        "requested_change": [],
+        "purpose": "为全面贯彻国家扩大内需、促进消费的战略部署，深入落实“购在中国”品牌建设要求，加速推动深圳市国际消费中心城市建设，抢抓2026年深圳APEC峰会等重大历史机遇，进一步加强市区联动、政企联动，我局现组织开展“购在中国2026深圳之夏消费季暨服务消费季”活动征集工作并形成重点活动目录，加强活动实施推动。",
+        "deliverables": [
+          {
+            "text": "《“深圳之夏”消费季暨暑期促消费活动征集表》",
+            "artifact_type": "表格"
+          },
+          {
+            "text": "具体活动方案",
+            "artifact_type": "方案"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:114-120",
+                "quote": "各有关单位：",
+                "source_ref": "seg-005"
+              }
+            ]
+          },
+          {
+            "text": "各重点品牌企业和知名线上线下商超企业",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:523-554",
+                "quote": "请各重点品牌企业和知名线上线下商超企业提供各类促消费活动方案。",
+                "source_ref": "seg-015"
+              }
+            ]
+          },
+          {
+            "text": "各商业银行及支付机构",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:556-641",
+                "quote": "（三）重点商业银行及支付机构举办各类促销活动。请各商业银行及支付机构积极参与各类促消费活动,提供刷卡优惠补贴、消费券优惠、满减优惠、数字人民币活动等各类主题营销活动方案。",
+                "source_ref": "seg-016"
+              }
+            ]
+          },
+          {
+            "text": "平台企业",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:643-708",
+                "quote": "（四）平台企业在深圳举办的促消费活动。包括但不限于京东、淘宝、抖音、美团、饿了么、朴朴、叮咚买菜、腾讯视频号、苏宁易购等平台企业。",
+                "source_ref": "seg-017"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "通过粤政易反馈至我局联系人温馨"
+          ]
+        },
+        "deadline": [
+          {
+            "text": "5月18日（星期一）下班前",
+            "subject": "填报《“深圳之夏”消费季暨暑期促消费活动征集表》并附上具体活动方案",
+            "handoff": "通过粤政易反馈至我局联系人温馨"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:418-449",
+            "quote": "请报送在2026年6-8月开展的各项促消费活动,征集方向包括:",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:451-492",
+            "quote": "（一）全市（全行业）联动的大型促消费活动。请各单位提供市级大型活动策划和执行方案。",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:523-554",
+            "quote": "请各重点品牌企业和知名线上线下商超企业提供各类促消费活动方案。",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:556-641",
+            "quote": "（三）重点商业银行及支付机构举办各类促销活动。请各商业银行及支付机构积极参与各类促消费活动,提供刷卡优惠补贴、消费券优惠、满减优惠、数字人民币活动等各类主题营销活动方案。",
+            "source_ref": "seg-016"
+          },
+          {
+            "locator": "正文:718-814",
+            "quote": "请各单位于5月18日（星期一）下班前填报《“深圳之夏”消费季暨暑期促消费活动征集表》（详见附件）并附上具体活动方案（如有）通过粤政易反馈至我局联系人温馨，市商务局将遴选优秀活动并进行统筹宣传。",
+            "source_ref": "seg-019"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-53",
+        "quote": "## 文件：深圳市商务局关于征集“购在中国2026深圳之夏消费季暨服务消费季”系列活动的函.docx.md",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:55-69",
+        "quote": "深商务函〔2026〕885号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:71-92",
+        "quote": "深圳市商务局关于征集“购在中国2026深圳",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:94-112",
+        "quote": "之夏消费季暨服务消费季”系列活动的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:122-283",
+        "quote": "为全面贯彻国家扩大内需、促进消费的战略部署，深入落实“购在中国”品牌建设要求，加速推动深圳市国际消费中心城市建设，抢抓2026年深圳APEC峰会等重大历史机遇，进一步加强市区联动、政企联动,我局现组织开展“购在中国2026深圳之夏消费季暨服务消费季”活动征集工作并形成重点活动目录,加强活动实施推动。现就有关事项通知如下:",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:285-291",
+        "quote": "一、活动时间",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:293-304",
+        "quote": "2026年6月至8月。",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:306-312",
+        "quote": "二、活动主题",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:314-408",
+        "quote": "结合行业重点活动及消费热点,覆盖“暑期消费、首发经济、AI消费、以旧换新、低空经济、服务消费、数字消费、绿色消费、健康消费、智能家居、文娱旅游、体育赛事、国货潮品”等方向开展的促消费活动。",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:410-416",
+        "quote": "三、征集范围",
+        "source_ref": "seg-011"
+      },
+      {
+        "locator": "正文:494-521",
+        "quote": "（二）重点龙头企业、重点商圈举办具有较大影响力的活动。",
+        "source_ref": "seg-014"
+      },
+      {
+        "locator": "正文:710-716",
+        "quote": "四、报送须知",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:823-860",
+        "quote": "附件:“购在中国2026深圳之夏消费季暨服务消费季”（6-8月）活动征集表",
+        "source_ref": "seg-020"
+      },
+      {
+        "locator": "正文:862-868",
+        "quote": "深圳市商务局",
+        "source_ref": "seg-021"
+      },
+      {
+        "locator": "正文:870-880",
+        "quote": "2026年5月13日",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:882-911",
+        "quote": "（联系人：林潇俊、温馨，联系电话：13662673291）",
+        "source_ref": "seg-023"
+      }
+    ],
+    "document_deadlines": [
+      "5月18日（星期一）下班前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "collect_report",
+    "processing_mode_hints": {
+      "processing_mode": "collect_report",
+      "processing_mode_label": "材料报送（收集汇总上报）",
+      "routing_profile": "submit_material",
+      "extraction_scope": "抽取本次需要收集、审核、汇总和报送的数据材料及交付时限，不把附件背景职责改写为当前任务。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [
+          "请报送"
+        ],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:collect_report"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

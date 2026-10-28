@@ -1,0 +1,299 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "77812cf44bf6e34f99962d964f2c40cce5937ebcd703d49ce91b26aa41232257",
+    "extraction_context_fingerprint": "b06b20cb3c6d9eaae12f76263f785e563c7a733fb1107cffa58bd09566f2f226",
+    "knowledge_fingerprint": "b2f5e237f41d0b3542ad817bdf7b8093f7e0ef4626f6abf803f28c5038238262",
+    "contract_fingerprint": "f9ab644a4cbe18415e18cbe88cde521a0ced8b256c0a1f33665c9952382b95b8",
+    "extractor_fingerprint": "c9f194601ac210e398cb664b198dfd71570aa4016b67f4613439430f3dcafdef",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "action_claim",
+    "snapshot_key": "d007a9ee8b1063914d93d2614c0a83ee565c1cbbe206788785f170cefa86b8db"
+  },
+  "packet_digest": "dbd90ea65f2a1d764c29929105182392e6a5f3b53741b11d0c53497f5457f0c6",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.1",
+    "case_id": "a0bedb97d-03dc-4de1-ad12-783d379cdc97a",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "source_matter_ref": "M-1",
+        "responsibility_chain_id": "rc-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "obligation_text": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+        "intent": [
+          {
+            "text": "研提意见会签",
+            "concept_id": "intent:L1-02"
+          }
+        ],
+        "actions": [
+          {
+            "text": "研提修改意见",
+            "concept_id": "action:E02"
+          }
+        ],
+        "objects": [
+          {
+            "text": "《深圳市商场和门店外摆经营活动规范（征求意见稿）》",
+            "type": "document",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": "为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动",
+        "deliverables": [
+          {
+            "text": "意见建议",
+            "artifact_type": "意见"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "actors": [
+          {
+            "text": "各区政府（新区管委会）",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-368",
+                "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:10-368",
+            "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+            "source_ref": "seg-002"
+          }
+        ],
+        "responsibility_matter_id": "rm-001"
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:10-368",
+        "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+        "source_ref": "seg-002"
+      }
+    ],
+    "document_deadlines": [],
+    "missing_facts": [],
+    "action_claims": [
+      {
+        "action_claim_id": "AC-1",
+        "matter_ref": "M-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-368",
+            "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actor_scope_id": "AS-1",
+        "predicate": {
+          "text": "研提修改意见",
+          "concept_id": "action:E02"
+        },
+        "object": {
+          "text": "《深圳市商场和门店外摆经营活动规范（征求意见稿）》",
+          "type": "document",
+          "concept_id": null
+        },
+        "requested_change": {},
+        "deliverable": {
+          "text": "意见建议",
+          "artifact_type": "意见"
+        },
+        "intent": {
+          "text": "研提意见会签",
+          "concept_id": "intent:L1-02"
+        },
+        "scopes": [],
+        "purpose": "为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动",
+        "modality": "required",
+        "process_stage": [
+          "材料汇总"
+        ],
+        "jurisdiction": [
+          "福田区"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "negated": false,
+        "unmapped_terms": [],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "actor_scopes": [
+      {
+        "actor_scope_id": "AS-1",
+        "evidence_refs": [
+          {
+            "locator": "正文:10-368",
+            "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+            "source_ref": "seg-002"
+          }
+        ],
+        "actors": [
+          {
+            "text": "各区政府（新区管委会）",
+            "normalized_unit": null,
+            "relation_hint": "lead",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:10-368",
+                "quote": "-1-深圳市城市管理和综合执法局关于征求《深圳市商场和门店外摆经营活动规范（征求意见稿）》意见的函各区政府（新区管委会），市公安局、司法局、规划和自然资源局、生态环境局、商务局、文化广电旅游体育局、应急管理局、市场监督管理局、政务服务数据管理局、公安交管局、消防救援支队：2023年9月，修订后的《深圳经济特区市容和环境卫生管理条例》（以下简称《市容条例》）将原“禁止商场、门店超门、窗外墙摆卖、经营”的规定调整为“商场、门店超出门、窗外墙摆卖、经营的，应当符合规范”，为有序释放商业外摆空间提供了依据。为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动，我局在总结近年来外摆经营试点经验、借鉴国内外先进城市做法的基础上，研究起草了《深圳市商场和门店外摆经营活动规范（征求意见稿）》（以下简称《规范》，",
+                "source_ref": "seg-002"
+              }
+            ]
+          }
+        ],
+        "extraction_origin": "action_claim_wire"
+      }
+    ],
+    "responsibility_chains": [
+      {
+        "responsibility_chain_id": "rc-001",
+        "work_item_id": "wi-001",
+        "action_claim_ids": [
+          "AC-1"
+        ],
+        "actor_scope_id": "AS-1",
+        "actor_scope_ids": [
+          "AS-1"
+        ],
+        "source_matter_ref": "M-1",
+        "boundary_signature": {
+          "deliverable": "",
+          "deadline_or_handoff": "",
+          "purpose_or_source_request": "为贯彻落实《市容条例》相关要求，进一步规范商场和门店外摆经营活动"
+        }
+      }
+    ],
+    "atomicity_diagnostics": [],
+    "action_claim_compilations": [
+      {
+        "compiler": "action-claim-to-responsibility-matter/2.0",
+        "action_claim_count": 1,
+        "actor_scope_count": 1,
+        "equivalent_actor_scope_collapses": 0,
+        "responsibility_chain_count": 1,
+        "work_item_count": 1,
+        "responsibility_matter_count": 1,
+        "common_purpose_inheritances": 0,
+        "final_delivery_chain_groups": 1,
+        "llm_calls": 0
+      }
+    ],
+    "action_claim_atomicity_reviews": [],
+    "document_scene": "consultation_review",
+    "document_processing_mode": "consultation_review",
+    "document_scene_hints": {
+      "document_scene": "consultation_review",
+      "processing_mode": "consultation_review",
+      "extraction_scope": "只抽取本次征求意见、审核、核对、填报、反馈或会签等当前交付；附件中的拟议方案、职责分工、未来实施任务和背景材料只作为审阅依据，不生成本次办理WorkItem。",
+      "scope_policy": {
+        "id": "current_consultation_delivery",
+        "requires_any_signals": [
+          "征求意见",
+          "研提意见",
+          "提出意见",
+          "反馈意见",
+          "反馈",
+          "核对",
+          "填报",
+          "会签",
+          "报送意见"
+        ],
+        "signal_fields": [
+          "obligation_text",
+          "actions",
+          "objects",
+          "deliverables"
+        ],
+        "preserve_source_fact_kinds": [],
+        "preserve_current_structured_source_facts": false,
+        "preserve_excluded_as": "background_refs",
+        "minimum_retained_work_items": 1
+      },
+      "text_scope_policy": {
+        "mode": "front_matter_before_attachment",
+        "attachment_markers": [
+          "附件：",
+          "附件:",
+          "附件1",
+          "附件１"
+        ],
+        "minimum_chars": 80,
+        "attachment_context": {
+          "terms": [
+            "福田区",
+            "属地",
+            "辖区",
+            "场馆周边",
+            "安全保障",
+            "应急",
+            "项目所在地",
+            "本区"
+          ],
+          "window_chars": 240,
+          "max_chars": 2600
+        }
+      },
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "medium",
+      "source": "deterministic_document_scan",
+      "evidence": {
+        "title_hits": [
+          "征求意见",
+          "征求"
+        ],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "document-scene:consultation_review"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

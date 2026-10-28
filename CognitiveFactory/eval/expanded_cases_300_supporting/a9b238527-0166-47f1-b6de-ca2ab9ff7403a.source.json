@@ -1,0 +1,159 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "a9b238527-0166-47f1-b6de-ca2ab9ff7403a",
+  "source_fingerprint": "fb432d95321686e13cc934e68a205d9dcaa21c5e1a633959fa1069938840323b",
+  "package_fingerprint": "4c06687f69323f19e59ed408a09dda74d61659479c7275cb2014c8ffbddd60df",
+  "document": {
+    "title": "广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报",
+    "sender": "广东省消防安全委员会办公室",
+    "weak_scene": "general",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "a5e9d11bb4e5749c6f7290e84ab0f8867e5e42878c854eb148d22cb04c7c21f0",
+      "path": "验证数据集-300-md/a9b238527-0166-47f1-b6de-ca2ab9ff7403a_广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报/广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报.pdf.md",
+      "name": "广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报.pdf.md",
+      "format": "pdf",
+      "size_bytes": 8059,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "18acab0113b14e52a7646ef101a3655c62ba6f2b8a5c5a4c0009b9afbed60aed",
+      "path": "验证数据集-300-md/a9b238527-0166-47f1-b6de-ca2ab9ff7403a_广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报/版式文件.ofd.md",
+      "name": "版式文件.ofd.md",
+      "format": "ofd",
+      "size_bytes": 3225,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报.pdf.md\n\n## 第 1 页\n\n粤消安办〔2026〕20 号\n\n\n 广东省消防安全委员会办公室关于第一季度\n 消防安全综合检查情况的通报\n\n各地级以上市消防安全委员会，省消安委各成员单位：\n 根据《广东省 2026 年督查检查考核备案事项》\n （粤委办〔2026〕\n5 号）工作安排，省消安委办于 4 月下旬至 5 月上旬组织开展全省\n第一季度消防安全综合检查，采取随机抽查、直插一线、不打招呼、\n直奔现场方式，随机抽取广州、汕头、韶关、河源、惠州、江门、\n湛江 7 个地市，聚焦幼儿园、养老机构、高层建筑、在建工地、经\n营性自建房、小型餐饮、冷库 7 类高风险场所，共抽查重点场所\n168 家，排查梳理各类消防安全问题隐患 558 项、发现重大隐患 5\n处，同时同步核查各地教育、民政、住建、商务、市场监管、消防\n等行业主管部门履职尽责情况。现将检查发现有关情况通报如下：\n 一、总体情况\n 从检查情况看，被抽查地市基本能够按照国家、省消防安全工\n作部署，紧盯重点场所、重点环节推进消防安全专项整治，显性高\n\n## 第 2 页\n\n风险隐患得到初步压降，各行业领域消防安全规范化管理水平稳步\n提升。\n 但同时各地仍普遍存在整治不深入、监管有盲区、主体责任虚\n化、基层治理薄弱等突出共性问题，隐患整改重形式轻实效，同类\n隐患反复反弹，城乡消防安全深层次风险未得到根本根治，消防安\n全防控基础仍不牢固。\n 二、检查发现的主要问题\n （一）隐患整改质量不高，顽疾问题屡禁反弹。各地普遍存在\n重排查、轻整改，重形式、轻实效现象，表层隐患整改多、深层次\n根源问题治理少，老旧场所、自建房、工地、餐饮冷库等领域顽疾\n长期存在。一是经营性自建房隐患突出。汕头多处自建楼违规住人、\n违规使用易燃彩钢板分隔；江门、汕头、韶关、河源多地自建房私\n自搭建木制阁楼，经营与住宿区域防火分隔缺失，疏散楼梯违规堆\n放杂物、停放电动自行车问题普遍。二是高层建筑设施带病运行。\n广州、韶关、江门、湛江部分高层住宅消防水泵未通电、控制柜长\n期置于手动状态，灭火器过期失效、喷淋头被遮挡、消防水池缺失\n液位计、排烟风机故障等问题多发。三是工地和冷库违规乱象频发。\n广州、汕头、惠州、江门在建工地违规使用竹脚手架、可燃防护网，\n临时消防车道被物料占用、动火作业无审批；多地农贸市场、餐饮\n冷库保温材料无正规检验检测报告，存在火灾风险。四是“三小”\n及餐饮场所隐患扎堆。广州、韶关、河源、湛江小型餐饮、沿街商\n\n\n\n—2—\n\n## 第 3 页\n\n铺普遍存在燃气软管超长超标、未安装可燃报警装置，应急照明、\n疏散指示缺失或故障，电气线路裸露私拉乱接、烟感探测器安装位\n置错误等共性问题。\n （二）行业监管履职不均，协同联动合力不足。教育、民政、\n住建、商务、市监等部门行业监管松紧不一、标准不一，存在监管\n缺位、整治流于形式的情况，跨部门联合管控机制不健全。民政领\n域：汕头、韶关、江门多地养老机构未严格落实规范要求，违规将\n失能老人安置在三层及以上楼层，避难间防火分隔不达标、消防设\n施维保缺失，广州养老院氧气瓶储存间未设置专用通风设施。教育\n领域：广州、汕头、河源、惠州、湛江部分幼儿园消防控制室无证\n值班、设施故障长期不整改，疏散宽度不足、防盗网违规设置、消\n防通道堵塞，专项整治部署落实不到位、隐患台账登记不全。住建\n领域：7 地市普遍对在建工地、自建房监管不力，未严格管控可燃\n材料使用、动火作业审批不严，高层住宅物业消防设施维保、通道\n管控履职缺位。商务及市场监管领域：对餐饮门店、批发市场、沿\n街商铺排查管控缺位，餐饮燃气、用电、防火分隔问题失管，广州、\n惠州部分市场未建立冷库台账、商户违规占道充电、配电箱周边堆\n放可燃物。\n （三）单位主体责任悬空，重点场所风险突出。各类社会单位\n消防安全主体责任落实普遍虚化，管理制度流于形式，人员密集场\n所风险尤为突出。一是消防控制室管理极不规范。7 地市普遍未落\n\n\n\n —3—\n\n## 第 4 页\n\n实 24 小时双人持证上岗制度，存在单人值班、无证上岗、值班记\n录缺失、消防主机故障长期搁置不处理等问题，广州、汕头、韶关、\n惠州部分小区及场所消防联动系统长期处于手动状态。二是日常管\n理和实操能力缺失。多数单位未按规定开展防火巡查、消防演练和\n设施维保，消防安全责任人、管理人任命手续缺失，员工普遍不懂\n报火警、不会使用灭火器材，违规占用疏散通道、私拉乱接电气线\n路行为多发。三是重大隐患集中在人员密集场所。本次排查 5 处重\n大隐患，主要集中在湛江养老院、惠州农贸市场及幼儿园、汕头幼\n儿园、江门在建自建房等高人流场所，违规采用可燃材料、防火分\n隔失效、疏散条件不足，极易引发群死群伤火灾事故。\n （四）基层治理能力薄弱，排查执法刚性不足。此次检查情况\n反映出部分镇街、村社网格消防安全专业能力仍然偏弱，隐患排查\n精准度不够，基层执法偏软偏弱。一是网格排查流于表面。广州、\n汕头、河源、湛江基层网格员对“三小”场所、自建房烟感安装错误、\n线路裸露、应急照明缺失等基础隐患失管失察，未能做到早发现、\n早提醒、早整改。二是隐患问题查处整改刚性不足。汕头、韶关、\n江门对违规自建、违法施工、占用消防通道等行为查处力度不够，\n普遍存在查而不改、改而不牢、隐患反弹现象，后续跟踪督办和执\n法震慑不足，基层末端防火防线不够牢固。\n 三、下一步工作要求\n\n\n\n\n—4—\n\n## 第 5 页\n\n各地各部门要高度重视本次检查暴露的突出问题，举一反三、\n立行立改，压实属地、部门、单位三方责任，从严从实抓好隐患整\n治和消防安全各项工作。\n （一）从严抓好隐患闭环清零。被抽查的地市要对本次检查发\n现的 558 项一般隐患、5 处重大隐患实行清单化管理、销号式整改，\n明确整改时限、责任到人，严格跟踪问效、复查闭环。对短期内无\n法立即整改的隐患，全面落实人防物防技防临时管控措施，严防火\n灾事故发生。所有隐患务必限期整改到位、全部闭环销号。\n （二）聚焦重点领域精准攻坚。要紧盯幼儿园、养老机构、高\n层建筑、在建工地、经营性自建房、小型餐饮、冷库七类高风险场\n所，围绕违规住人、易燃可燃材料、防火分隔缺失、燃气使用、消\n防设施完好、疏散通道畅通等突出问题，开展专项整治攻坚，逐条\n对标整改、逐项清零隐患，坚决压降存量风险、遏制增量隐患。\n （三）压实行业部门监管责任。教育、民政、住建、商务、市\n场监管、消防等部门要严格落实监管职责，立即开展本行业、本领\n域消防安全整治“回头看”，补齐监管短板、堵塞管理漏洞。健全行\n业检查、信息共享、隐患移送、联合执法等工作机制，强化上下联\n动、条块协同，形成齐抓共管工作格局。\n （四）补强基层消防治理短板。各地要深入贯彻《国务院办公\n厅关于加强基层消防工作的意见》，加快推进乡镇（街道）、村（社\n区）应消一体综合救援服务站点建设，健全“街乡吹哨、部门报到”\n\n\n\n —5—",
+    "primary_text_sha256": "c3e8b18f868b36eb120c07f074dcc74758a67e2e1bb73e0f207440627f8b03f8",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "18acab0113b14e52a7646ef101a3655c62ba6f2b8a5c5a4c0009b9afbed60aed",
+        "path": "验证数据集-300-md/a9b238527-0166-47f1-b6de-ca2ab9ff7403a_广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:377-410",
+            "source_quote": "检查，同步核查各地教育、民政、住建、商务、市场监管、消防等行业主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:421-441",
+            "source_quote": "检查发现主要问题包括：隐患整改质量不高；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:502-533",
+            "source_quote": "要求各地各部门举一反三，立行立改，从严从实抓好隐患整改和消防",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:631-660",
+            "source_quote": "有关情况：我厅收文即转市消安委办（市消防局）牵头先行落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:661-693",
+            "source_quote": "拟办意见：建议请市消安委办（市消防局）会同市教育局、市民政局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 1,
+      "section_count": 5,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "18acab0113b14e52a7646ef101a3655c62ba6f2b8a5c5a4c0009b9afbed60aed",
+        "path": "验证数据集-300-md/a9b238527-0166-47f1-b6de-ca2ab9ff7403a_广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报/版式文件.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:377-410",
+            "source_quote": "检查，同步核查各地教育、民政、住建、商务、市场监管、消防等行业主",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:421-441",
+            "source_quote": "检查发现主要问题包括：隐患整改质量不高；",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:502-533",
+            "source_quote": "要求各地各部门举一反三，立行立改，从严从实抓好隐患整改和消防",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:631-660",
+            "source_quote": "有关情况：我厅收文即转市消安委办（市消防局）牵头先行落实。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:661-693",
+            "source_quote": "拟办意见：建议请市消安委办（市消防局）会同市教育局、市民政局、",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "广东省消防安全委员会办公室关于第一季度消防安全综合检查情况的通报.pdf.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "转办处理表.ofd.md",
+        "status": "excluded_answer_side"
+      }
+    ]
+  }
+}

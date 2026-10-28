@@ -1,0 +1,1268 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+  "source_fingerprint": "3eb06b75bc34f4ea783362718ad8b0c8d09923056708c28c03071cac908cd190",
+  "package_fingerprint": "946e5e670748293545a02b9ef6a2a8d719086a687f930cdf6ce610fd3fd90376",
+  "document": {
+    "title": "市政府七届217次常务会议纪要",
+    "sender": "市府办",
+    "weak_scene": "meeting_or_assignment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "d691d08bd62618910435606c032b7630b5f6489c76c8669cb6be8118baf0092b",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/历程信息.ofd",
+      "name": "历程信息.ofd",
+      "format": "ofd",
+      "size_bytes": 197485,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "b31bd8d946fb70821138becd765a596bc266ed59a153b5803099627d35d5ea6e",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/市政府七届217次常务会议纪要.docx",
+      "name": "市政府七届217次常务会议纪要.docx",
+      "format": "docx",
+      "size_bytes": 30830,
+      "source_role": "source_candidate",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "DUPLICATE_OR_RENDITION",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "616d9dfbc81605a24b2a51019de9f6d0ef2ff4a92b30843de3a0a03330e1bfe8",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/市政府七届217次常务会议纪要.ofd",
+      "name": "市政府七届217次常务会议纪要.ofd",
+      "format": "ofd",
+      "size_bytes": 148808,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING",
+      "purpose": null,
+      "read_mode": null,
+      "forward": true
+    },
+    {
+      "file_id": "83e25c666082283649eb9ef6e97296399342605e17f316e7272aba3b30b84989",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/抄送历程.ofd",
+      "name": "抄送历程.ofd",
+      "format": "ofd",
+      "size_bytes": 66608,
+      "source_role": "workflow_history",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/拟文/公文表单.ofd",
+      "name": "公文表单.ofd",
+      "format": "ofd",
+      "size_bytes": 85993,
+      "source_role": "hidden_reference",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "HIDDEN_REFERENCE",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    },
+    {
+      "file_id": "69e5dacec03a68bab392e0b294486113a758a87c1efd3b3ccdb686eccb6378c4",
+      "path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/知识.md",
+      "name": "知识.md",
+      "format": "md",
+      "size_bytes": 8603,
+      "source_role": "supporting",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND",
+      "purpose": null,
+      "read_mode": null,
+      "forward": false
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 第 1 页\n\n—1—（七届217次）深圳市人民政府办公厅2026年7月3日2026年6月29日上午，市长覃伟中主持召开市政府七届217次常务会议，审议市商务局《深圳市关于加快推动首发经济促进消费的若干措施（送审稿）》，市城管和综合执法局《关于支持各区开展市容环境整治提升核心项目有关事项的请示》。纪要如下：一、会议审议并原则通过了《深圳市关于加快推动首发经济促进消费的若干措施（送审稿）》会议指出，依法依规制定出台我市关于加快推动首发经济促进消费的若干措施，是深入学习贯彻习近平总书记关于扩大内需、提振消费的重要论述精神，认真落实中共中央办公厅、国务院办公厅印发的《提振消费专项行动方案》关于“因地制宜推进首发经济”等工作要求的具体举措，有利于支持首发经济持续健康发展，助力我市加快建设具有全球重要影响力的消费中心。本!\"#$%&'()\n\n## 第 2 页\n\n—2—次重大行政决策，已按要求完整履行征求相关部门及公众意见、专家评审、风险性评估、公平竞争审查、宏观政策一致性审查、合法性审查等程序，经深入论证和综合评估，具备必要性、合规性、科学性和可行性。会议议定：（一）原则同意《深圳市关于加快推动首发经济促进消费的若干措施（送审稿）》（以下简称《若干措施》）。请市商务局按照会议审议意见，按照重大行政决策程序向市委请示报告后，以部门名义印发实施。（二）市商务局（市投资促进局）要会同市工业和信息化局、市文化广电旅游体育局和各区各有关单位，认真做好以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和服务供给、促进消费扩容与产业升级，进一步提升深圳首发经济辐射力、影响力。二是坚持全域布局、因地制宜、错位发展，支持国内外优质品牌开展新品首发首秀首展活动，吸引全球优质品牌开设首店，围绕时尚、科技、消费电子、高端制造等优势领域培育本土优质首发品牌，用好高交会、文博会、深圳时装周、粤港澳大湾区车展、全球招商大会等平台，用足我市重大文体场馆、重点商圈片区、特色商业街区、城市地标等载体，鼓励各区结合产业基础、\n\n## 第 3 页\n\n—3—消费能级、功能定位和文化特色，打造首发经济集聚区和“商旅文体展”深度融合的品质消费集聚区。三是坚持科学测算、精打细算、专款专用、据实拨付，进一步规范资金使用和管理，强化绩效考核评估，适时开展专项审计，切实提升财政资金使用效益，努力转变“补贴依赖”惯性，更好放大政策效应。二、会议审议并原则通过了《关于支持各区开展市容环境整治提升核心项目有关事项的请示》会议议定：（一）原则同意《关于支持各区开展市容环境整治提升核心项目有关事项的请示》。同意市本级财政按照项目投资总估算规模44%比例、以事后奖补模式转移支付至各区，补贴上限为74234.31万元（其中对各区补贴上限为70205.31万元，承担市级事权项目资金4029万元）。同意2026年向各区提前下达50%补贴资金35102.655万元，从一般公共预算年度“市对区转移支付”中列支；追加市城管和综合执法局部门预算2014.5万元，从市本级预算准备金中列支。请市城管和综合执法局会同市财政局按照会议审议意见，按程序组织实施。（二）市城管和综合执法局要会同市财政局、市审计局和各区各有关单位，坚定扛起APEC会议举办城市责任，认真践行人民城市理念，一体推进办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方\n\n## 第 4 页\n\n—4—案》《深圳市市容环境品质提升规划方案》及《深圳市市容环境品质提升重点任务清单》各项要求，扎实推进市容环境整治提升核心项目的组织实施，统筹做好市容秩序、环境卫生、绿化品质、山海连城、公园品质特色、灯光夜景、街景立面、城市文明促进等各项提升行动，更好展现整洁有序、清新靓丽、现代大气的城市风貌。要严格落实过紧日子要求，坚持科学测算、精打细算、因地制宜、分类整治，依法依规、据实做好支持各区开展市容环境整治提升核心项目资金拨付，加强审核把关和项目监督管理，强化绩效考核评估，适时开展专项审计，切实提升资金使用效益。会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动自行车全链条治理、建筑工地文明施工管理、窨井盖安全管理、道路隔离栏有序减量、标识标牌规范治理、规范外摆经营活动等重点工作，因地制宜做好城市绿化美化净化亮化和APEC会议氛围营造，以“绣花”功夫做好市容环境整治提升，以一流的城市形象品质迎接APEC会议召开。\n\n## 第 5 页\n\n—5—主持：覃伟中。出席：陶永欣、陈清、张华、代金涛、罗晃浩、王卫、卢文鹏。请假：郑泽晖。列席：市政府副秘书长产耀东、吴晶、邢继盛、吴筠、吴坤生、朱武，市纪委监委机关王琨，市委组织部邓晓俊，市委宣传部（市政府新闻办）苏荣才，市委改革办孙华明，市委编办向晖，市直机关工委胡芸，市政府办公厅邓凌、许琳、许伟明、刘国海，市发展改革委郭子平，市司法局袁中毅，市财政局刘伟，市审计局赖武，市政府研究室韩荡。议题一：市工业和信息化局（市新能源汽车产业办、市人工智能产业办）黄强、林毅、唐上兴，市公安局孙艺明，市人力资源保障局王楚宏，市规划和自然资源局徐松明，市商务局张非梦，市文化广电旅游体育局刘蕾，市国资委杨军，市市场监管局蔡英权，市政务和数据局周剑明，市城管和综合执法局张国宏，市口岸办刘卫翔，市投资促进局李萌，福田区政府周江涛，罗湖区政府夏东，盐田区政府邓飞波，南山区政府蔡淡宏，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，深圳海关夏新生，投控公司刘苏华，深业集团王昱文，地铁集团黄力平，巴士集团顾楠洲，国交公司黄小跃，五洲集团严征，体产集团王鹏程。议题二：市规划和自然资源局徐松明，市住房建设局朱恩平，\n\n## 第 6 页\n\n—6—市交通运输局韩立清，市水务局黄海涛，市文化广电旅游体育局刘蕾，市市场监管局蔡英权，市城管和综合执法局张国宏，市口岸办刘卫翔，市外办曹赛先，市公安局交通管理局王继军，市科协石兴中，福田区政府周江涛，罗湖区政府夏东，盐田区政府邓飞波，南山区政府蔡淡宏，宝安区政府王浚，龙岗区政府王策飞，龙华区政府雷卫华，坪山区政府张茜，光明区政府邱浩航，大鹏管委会孟锦锦，深汕管委会吴曲波，前海管理局谢晖晖，投控公司刘苏华，地铁集团黄力平，机场集团林小龙，国交公司黄小跃，五洲集团严征。分送：市委常委，副市长，市政府党组成员，市政府秘书长、副秘书长，市委办公厅，各有关单位。深圳市人民政府办公厅2026年7月6日印发",
+    "primary_text_sha256": "43f1bfc7db2daffb451f9cdfed0b46c3ca1865eb185684342f16105cf082fbeb",
+    "text_extraction": {
+      "method": "primary_ofd_text_layer",
+      "logical_primary_path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/市政府七届217次常务会议纪要.ofd",
+      "text_source_path": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a/原文/市政府七届217次常务会议纪要.ofd",
+      "text_source_sha256": "616d9dfbc81605a24b2a51019de9f6d0ef2ff4a92b30843de3a0a03330e1bfe8",
+      "primary_text_chars": 2914,
+      "selected_text_chars": 2914
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 10,
+      "explicit_routing_directive_count": 0,
+      "explicit_routing_directives": [],
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "form_filename": "公文表单.ofd",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {
+    "source_obligations": [
+      {
+        "obligation_id": "OBL-001",
+        "source": "main",
+        "quote": "各区开展市容环境整治提升核心项目有关事项的请示》。",
+        "start": 126,
+        "end": 151,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-002",
+        "source": "main",
+        "quote": "市商务局按照会议审议意见，按照重大行政决策程序向市委请示报告后，以部门名义印发实施。",
+        "start": 535,
+        "end": 577,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03"
+        ],
+        "action_candidates": [
+          "E06"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-003",
+        "source": "main",
+        "quote": "各区各有关单位，认真做好以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和服务供给、促进消费扩容与产业升级，进一步提升深圳首发经济辐射力、影响力。",
+        "start": 615,
+        "end": 759,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07",
+          "L1-08"
+        ],
+        "action_candidates": [
+          "E06",
+          "E16",
+          "E20"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-004",
+        "source": "main",
+        "quote": "各区开展市容环境整治提升核心项目有关事项的请示》会议议定：（一）原则同意《关于支持各区开展市容环境整治提升核心项目有关事项的请示》。",
+        "start": 1092,
+        "end": 1158,
+        "subject": null,
+        "intent_candidates": [
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E16",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-005",
+        "source": "main",
+        "quote": "市城管和综合执法局会同市财政局按照会议审议意见，按程序组织实施。",
+        "start": 1345,
+        "end": 1377,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-006",
+        "source": "main",
+        "quote": "市城管和综合执法局要会同市财政局、市审计局和各区各有关单位，坚定扛起APEC会议举办城市责任，认真践行人民城市理念，一体推进办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方\n\n## 第 4 页\n\n—4—案》《深圳市市容环境品质提升规划方案》及《深圳市市容环境品质提升重点任务清单》各项要求，扎实推进市容环境整治提升核心项目的组织实施，统筹做好市容秩序、环境卫生、绿化品质、山海连城、公园品质特色、灯光夜景、街景立面、城市文明促进等各项提升行动，更好展现整洁有序、清新靓丽、现代大气的城市风貌。",
+        "start": 1380,
+        "end": 1648,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-007",
+        "source": "main",
+        "quote": "各区开展市容环境整治提升核心项目资金拨付，加强审核把关和项目监督管理，强化绩效考核评估，适时开展专项审计，切实提升资金使用效益。",
+        "start": 1693,
+        "end": 1757,
+        "subject": null,
+        "intent_candidates": [
+          "L1-03",
+          "L1-05",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E15",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      },
+      {
+        "obligation_id": "OBL-008",
+        "source": "main",
+        "quote": "市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动自行车全链条治理、建筑工地文明施工管理、窨井盖安全管理、道路隔离栏有序减量、标识标牌规范治理、规范外摆经营活动等重点工作，因地制宜做好城市绿化美化净化亮化和APEC会议氛围营造，以“绣花”功夫做好市容环境整治提升，以一流的城市形象品质迎接APEC会议召开。",
+        "start": 1762,
+        "end": 2042,
+        "subject": "各有关单位",
+        "intent_candidates": [
+          "L1-03",
+          "L1-06",
+          "L1-07"
+        ],
+        "action_candidates": [
+          "E06",
+          "E17",
+          "E18"
+        ],
+        "deadline_text": null,
+        "deadline_texts": [],
+        "coverage_required": true,
+        "locator": null,
+        "task_number": null,
+        "applicability_scope": null,
+        "applicability_reason": null,
+        "responsibility_actors": [],
+        "responsibility_departments": [],
+        "responsibility_actor_statistics": []
+      }
+    ],
+    "inline_responsibility_rows": [],
+    "route_bearing_sections": [],
+    "attachment_evidence_packets": [],
+    "source_side_enrichment": {
+      "status": "available_source_side",
+      "events": [
+        {
+          "event_id": "EV-002",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:615-759",
+          "source_obligation_ids": [
+            "OBL-002"
+          ],
+          "source_quote": "各区各有关单位，认真做好以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和服务供给、促进消费扩容与产业升级，进一步提升深圳首发经济辐射力、影响力。",
+          "actions": [
+            "做好",
+            "保障",
+            "提升",
+            "开展"
+          ],
+          "object": "以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和服务供给、促进消费扩容与产业升级，进一步提升深圳",
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-004",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1344-1377",
+          "source_quote": "请市城管和综合执法局会同市财政局按照会议审议意见，按程序组织实施。",
+          "actions": [
+            "组织"
+          ],
+          "object": "实施",
+          "actors": [
+            {
+              "source_actor": "财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市城管和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-005",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1377-1648",
+          "source_quote": "（二）市城管和综合执法局要会同市财政局、市审计局和各区各有关单位，坚定扛起APEC会议举办城市责任，认真践行人民城市理念，一体推进办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方 ## 第 4 页 —4—案》《深圳市市容环境品质提升规划方案》及《深圳市市容环境品质提升重点任务清单》各项要求，扎实推进市容环境整治提升核心项目的组织实施，统筹做好市容秩序、环境卫生、绿化品质、山海连城、公园品质特色、灯光夜景、街景立面、城市文明促进等各项提升行动，更好展现整洁有序、清新靓丽、现代大气的城市风貌。",
+          "actions": [
+            "做好",
+            "推进",
+            "落实",
+            "组织",
+            "提升",
+            "开展"
+          ],
+          "object": "办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方",
+          "actors": [
+            {
+              "source_actor": "财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "审计局",
+              "canonical_unit": "审计局",
+              "identity_kind": "local"
+            },
+            {
+              "source_actor": "市城管和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市财政局",
+              "canonical_unit": "财政局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市审计局",
+              "canonical_unit": "审计局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        },
+        {
+          "event_id": "EV-006",
+          "speech_act": "current_instruction",
+          "status": "to_do",
+          "source_file_id": "main",
+          "source_locator": "chars:1757-2042",
+          "source_quote": "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动自行车全链条治理、建筑工地文明施工管理、窨井盖安全管理、道路隔离栏有序减量、标识标牌规范治理、规范外摆经营活动等重点工作，因地制宜做好城市绿化美化净化亮化和APEC会议氛围营造，以“绣花”功夫做好市容环境整治提升，以一流的城市形象品质迎接APEC会议召开。",
+          "actions": [
+            "做好",
+            "监管",
+            "组织",
+            "提升"
+          ],
+          "object": "局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电",
+          "actors": [
+            {
+              "source_actor": "市城管和综合执法局",
+              "canonical_unit": "城管局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市交通运输局",
+              "canonical_unit": "市交通局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市住房建设局",
+              "canonical_unit": "住建局",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市市场监管局",
+              "canonical_unit": "市监局福田",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市公安局交通管理局",
+              "canonical_unit": "交警大队",
+              "identity_kind": "counterpart"
+            },
+            {
+              "source_actor": "市公安局",
+              "canonical_unit": "公安分局",
+              "identity_kind": "counterpart"
+            }
+          ],
+          "collective_scope_terms": [
+            "各区",
+            "各有关单位"
+          ],
+          "relation_cues": [
+            "会同",
+            "组织"
+          ],
+          "territory_terms": [
+            "各区"
+          ],
+          "applicability_status": "requires_current_office_routing",
+          "applicability_reason": "visible current-office actor or delegated whole-item scope",
+          "evidence_level": "E1_CURRENT_SOURCE"
+        }
+      ],
+      "lead_candidate_evidence": [
+        {
+          "candidate_unit": "城管局",
+          "source_actor": "市城管和综合执法局",
+          "source_type": "explicit_current_task_lead_relation",
+          "source_tier": "E1",
+          "source_locator": "chars:1344-1377",
+          "source_quote": "请市城管和综合执法局会同市财政局按照会议审议意见，按程序组织实施。",
+          "role_signal": "explicit_current_task_lead",
+          "target_role": "lead",
+          "candidate_status": "eligible_candidate",
+          "current_document_issuer": false,
+          "event_ids": [
+            "EV-004"
+          ],
+          "decision_semantics": "explicit current-task lead evidence"
+        }
+      ],
+      "co_candidate_evidence": [
+        {
+          "candidate_unit": "交警大队",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-006"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市公安局交通管理局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法、整治、监管"
+          ],
+          "knowledge_statuses": [
+            "approved"
+          ],
+          "knowledge_evidence_refs": [
+            "拟办数据/organizations.json#福田交警大队"
+          ],
+          "organization_governance": {
+            "domains": [
+              "交通管理"
+            ],
+            "management_type": "派驻垂直",
+            "reply_authority": "上收市级",
+            "authority_scope": "福田辖区道路交通执行",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "交通秩序整治",
+              "机动车查验执法",
+              "运输路线与通行时段管理",
+              "违法车辆查处"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区道路交通执行",
+            "matched_source_action_terms": [
+              "执法",
+              "整治"
+            ],
+            "matched_territorial_execution_actions": [
+              "交通秩序整治",
+              "机动车查验执法"
+            ]
+          },
+          "evidence_quotes": [
+            "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动自行车全链条治理、建"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1757-1924",
+              "event_ids": [
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "住建局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-006"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市住房建设局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法、整治、监管"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1757-1907",
+              "event_ids": [
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "公安分局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-006"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市公安局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法、整治、监管"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "公安",
+              "治安"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立答复",
+            "authority_scope": "福田辖区治安管理",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "治安执法",
+              "安保",
+              "属地稳控"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区治安管理",
+            "matched_source_action_terms": [
+              "执法"
+            ],
+            "matched_territorial_execution_actions": [
+              "治安执法"
+            ]
+          },
+          "evidence_quotes": [
+            "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动自行车全链"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1757-1919",
+              "event_ids": [
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "审计局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-005"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "审计局",
+            "市审计局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、开展、实施、执法"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "（二）市城管和综合执法局要会同市财政局、市审计局和各区各有关单位，坚定扛起APEC会议举办城市责任，认真践行人民城市理念，一体推进办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1377-1488",
+              "event_ids": [
+                "EV-005"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市交通局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-006"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市交通运输局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法、整治、监管"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1757-1900",
+              "event_ids": [
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "市监局福田",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-006"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市市场监管局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法、整治、监管"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {
+            "domains": [
+              "市场监管",
+              "食品药品",
+              "广告监管",
+              "知识产权",
+              "标准化",
+              "新能源汽车监管"
+            ],
+            "management_type": "派驻属地",
+            "reply_authority": "独立形成辖区办理意见并按市级渠道报送",
+            "authority_scope": "福田辖区市场监管",
+            "has_territorial_data": false,
+            "territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "标准化审查",
+              "知识产权监管"
+            ]
+          },
+          "authority_action_alignment": {
+            "status": "matched_territorial_execution_action",
+            "authority_scope": "福田辖区市场监管",
+            "matched_source_action_terms": [
+              "执法",
+              "监管"
+            ],
+            "matched_territorial_execution_actions": [
+              "市场执法",
+              "食品药品监管",
+              "知识产权监管"
+            ]
+          },
+          "evidence_quotes": [
+            "会议要求，市城管和综合执法局要会同市交通运输局、市住房建设局、市市场监管局、市公安局交通管理局、市外办和各区各有关单位，结合市容环境整治提升核心项目组织实施，进一步深化市容环境综合治理和日常精细管理，既抓好交通枢纽、公园景区、商业街区、地标建筑等重点，又抓好背街小巷、地下通道、老旧小区、城中村等细节，扎实做好电动"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1757-1914",
+              "event_ids": [
+                "EV-006"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "文体局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市文化广电旅游体育局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、开展、实施、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "（二）市商务局（市投资促进局）要会同市工业和信息化局、市文化广电旅游体育局和各区各有关单位，认真做好以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和服务供给、促进消费扩容"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:577-734",
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "科工局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-002"
+          ],
+          "source_types": [
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "市工业和信息化局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、开展、实施、做好"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "（二）市商务局（市投资促进局）要会同市工业和信息化局、市文化广电旅游体育局和各区各有关单位，认真做好以下工作：一是扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，高水平做好首发经济引育供给，依法依规强化各方面要素保障，优化全链条服务支持体系，努力以首发业态扩大优质商品和"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:577-723",
+              "event_ids": [
+                "EV-002"
+              ]
+            }
+          ]
+        },
+        {
+          "candidate_unit": "财政局",
+          "target_role": "co",
+          "candidate_status": "eligible_candidate",
+          "event_ids": [
+            "EV-004",
+            "EV-005"
+          ],
+          "source_types": [
+            "explicit_unit_action_clause",
+            "city_district_counterpart"
+          ],
+          "source_tiers": [
+            "E1",
+            "E2"
+          ],
+          "actor_roles": [
+            "explicit_executor_candidate"
+          ],
+          "source_actors": [
+            "财政局",
+            "市财政局"
+          ],
+          "relation_types": [
+            "explicit_joint_co_executor"
+          ],
+          "occurrence_count": 0,
+          "max_occurrence_in_single_source": 0,
+          "source_file_count": 0,
+          "actions": [
+            "会同、组织、实施、执法",
+            "会同、组织、开展、实施、执法"
+          ],
+          "knowledge_statuses": [
+            "unverified"
+          ],
+          "organization_governance": {},
+          "authority_action_alignment": {},
+          "evidence_quotes": [
+            "请市城管和综合执法局会同市财政局按照会议审议意见，按程序组织实施",
+            "（二）市城管和综合执法局要会同市财政局、市审计局和各区各有关单位，坚定扛起APEC会议举办城市责任，认真践行人民城市理念，一体推进办会、营城、兴业、惠民，持续开展市容环境品质提升行动，落细落实《深圳市市容环境品质提升工作方"
+          ],
+          "evidence_refs": [
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1344-1376",
+              "event_ids": [
+                "EV-004"
+              ]
+            },
+            {
+              "source_file_id": "main",
+              "source_locator": "chars:1377-1488",
+              "event_ids": [
+                "EV-005"
+              ]
+            }
+          ]
+        }
+      ],
+      "responsibility_rows": [],
+      "route_bearing_sections": [],
+      "deterministic_constraints": {
+        "schema_version": "routing-deterministic-constraints/1.0",
+        "policy": "must_include_co_units are source-derived deterministic facts; recommended_include_co_units require an explicit enumerated drop reason; the model adjudicates only remaining eligible candidates",
+        "must_include_co_units": [
+          {
+            "candidate_unit": "交警大队",
+            "target_role": "co",
+            "constraint_id": "CO-AUTHORITY-ACTION-01",
+            "event_ids": [
+              "EV-006"
+            ],
+            "authority_scope": "福田辖区道路交通执行",
+            "matched_source_action_terms": [
+              "执法",
+              "整治"
+            ],
+            "matched_territorial_execution_actions": [
+              "交通秩序整治",
+              "机动车查验执法"
+            ],
+            "decision_semantics": "deterministic co: approved counterpart, current event and territorial authority action all match"
+          }
+        ],
+        "recommended_include_co_units": []
+      }
+    }
+  },
+  "fact_index": {
+    "deadline_texts": [],
+    "obligation_count": 8,
+    "inline_responsibility_row_count": 0,
+    "route_bearing_section_count": 0,
+    "attachment_evidence_packet_count": 0,
+    "event_count": 4,
+    "lead_candidate_evidence_count": 1,
+    "co_candidate_evidence_count": 9,
+    "source_authority_cover_count": 0,
+    "source_authority_directive_count": 0
+  },
+  "governance": {
+    "raw_source_immutable": true,
+    "compiled_case_is_derivative": true,
+    "every_final_role_requires_separate_adjudication": true,
+    "can_auto_submit": false,
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-03d5011f2abb989f4f90",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "lead",
+      "unit": "区商务局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "拟办意见：一、关于议题一，建议请袁英同志牵头，区商务局王汉伟同志具体负责，会同区科工局、区文广旅体局等部门，扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，因地制宜推动国内外优质品牌开展新品首发首秀首展活动、吸引全球优质品牌开设首店，进一步提升福田首发经济辐射力、影响力",
+      "locator": "chars:818-964",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-f5d1e1f623e492447ad1",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "lead",
+      "unit": "区城管局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-a45c1122ac2203109d07",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "区科工局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "拟办意见：一、关于议题一，建议请袁英同志牵头，区商务局王汉伟同志具体负责，会同区科工局、区文广旅体局等部门，扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，因地制宜推动国内外优质品牌开展新品首发首秀首展活动、吸引全球优质品牌开设首店，进一步提升福田首发经济辐射力、影响力",
+      "locator": "chars:818-964",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-af5d73660e59c046e1f3",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "区文广旅体局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "拟办意见：一、关于议题一，建议请袁英同志牵头，区商务局王汉伟同志具体负责，会同区科工局、区文广旅体局等部门，扎实有序抓好《若干措施》落地实施，深入开展消费新业态新模式新场景试点，因地制宜推动国内外优质品牌开展新品首发首秀首展活动、吸引全球优质品牌开设首店，进一步提升福田首发经济辐射力、影响力",
+      "locator": "chars:818-964",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-ec6ef2796b74dca48f15",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "区财政局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-6ceddb6b66d7c45a8ee8",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "区住建局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-7919c9a8db8f88160707",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "区重点片区建设事务中心",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-14795ba9bb2597db534f",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "市交通局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-315bdd3c5c45588f3846",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "福田交警大队",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    },
+    {
+      "candidate_id": "FORM-1b1596437f7d57ff9ad3",
+      "case_id": "aabe1e61e-eaa6-47a5-bd18-a64386311ef3a",
+      "role": "co",
+      "unit": "市市监局福田局",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:8cf22609c88bcec92ec069737d6ae038987df595370bf1445ea13018876eb47a",
+      "quote": "二、关于议题二，建议请文维同志牵头，区城管局杨曙光同志具体负责，会同区财政局、区住建局、区重点片区建设事务中心、市交通局福田局、福田交警大队、市市监局福田局等部门及各街道办，扎实推进市容环境整治提升核心项目组织实施，做好市容环境综合整治和APEC会议氛围营造等工作",
+      "locator": "chars:965-1097",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}

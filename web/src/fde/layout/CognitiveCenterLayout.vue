@@ -1,5 +1,5 @@
 <template>
-  <main :class="['cognitive-center-layout', { 'nav-collapsed': navCollapsed }]">
+  <main :class="['cognitive-center-layout', { 'nav-collapsed': navCollapsed, 'ontology-modeling': isModeling }]">
     <aside ref="sidebarRef" class="cognitive-sidebar" :aria-label="t('cognitive.nav.sidebarLabel')">
       <div class="sidebar-brand">
         <button
@@ -82,13 +82,22 @@ import { t } from '@dintal/i18n'
 import { useTheme } from '@dintal/design-system'
 import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { NConfigProvider } from 'naive-ui'
-import { ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
 
 const NAV_COLLAPSE_STORAGE_KEY = 'dintal-global-nav-collapsed'
 
 const route = useRoute()
+const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
+onMounted(() => {
+  if (document.querySelector('link[data-modeling-styles]')) return
+  const style = document.createElement('link')
+  style.rel = 'stylesheet'
+  style.href = '/ontology-modeling.css?rev=20261020-consistency'
+  style.dataset.modelingStyles = ''
+  document.head.append(style)
+})
 const { isDark, toggleDark } = useTheme()
 const sidebarRef = ref<HTMLElement | null>(null)
 const productMenuOpen = ref(false)

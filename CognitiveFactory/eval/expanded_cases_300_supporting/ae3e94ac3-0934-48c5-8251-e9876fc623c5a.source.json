@@ -1,0 +1,403 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae3e94ac3-0934-48c5-8251-e9876fc623c5a",
+  "source_fingerprint": "b2713bf1cbf50848e9fd2ace6ee96d59fe11e0949fc45ffc5d912a3868243948",
+  "package_fingerprint": "35abd8b615e9bb1c852adf87186f745414607e95ffadfe8ceddbe0ed920067d6",
+  "document": {
+    "title": "市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函",
+    "sender": "",
+    "weak_scene": "deployment",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 4,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "461e80c96457246abb83db80488262e46a69d56330407af3ca0c9ef011679811",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.docx.md",
+      "name": "市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.docx.md",
+      "format": "docx",
+      "size_bytes": 2483,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "806e618c5ae80a070d2462d25cc5e8685eeb15f7cfc55ec52de1a3ed0d233c30",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件1：关于做好3月份新增拖欠账款问题线索处理相关工作的通知（清欠专班发〔2026〕16号）.pdf.md",
+      "name": "附件1：关于做好3月份新增拖欠账款问题线索处理相关工作的通知（清欠专班发〔2026〕16号）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 84,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "bd10fef2b74dc353040f6344cd4559b3dca36cd30e6b824d1c337ba261ad0358",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.pdf.md",
+      "name": "附件2：有关新增拖欠账款问题线索（深圳）.pdf.md",
+      "format": "pdf",
+      "size_bytes": 10112,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "6d37082bfa6251b053568036b04c05fe09fc214d46bda76092fda6828432295d",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.xlsx.md",
+      "name": "附件2：有关新增拖欠账款问题线索（深圳）.xlsx.md",
+      "format": "xlsx",
+      "size_bytes": 11076,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "dc1345b0db574d0ed66949d5b5eaaf1794608140ac423348484a10a4941f1b86",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件3：新增拖欠投诉线索处理情况表.et.md",
+      "name": "附件3：新增拖欠投诉线索处理情况表.et.md",
+      "format": "et",
+      "size_bytes": 29495,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": false,
+      "duplicate_relation_present": false,
+      "disposition": "KEEP_ON_DEMAND"
+    },
+    {
+      "file_id": "78cd974cd8072565a509dd895d362e2afe2e9fcacb617eab154bffc99a6cd6aa",
+      "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.ofd.md",
+      "name": "市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.ofd.md",
+      "format": "ofd",
+      "size_bytes": 2523,
+      "source_role": "supporting_attachment",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.docx.md\n\n市防范和化解拖欠中小企业账款工作专班\n\n关于做好2026年3月份新增拖欠\n\n账款问题线索核实处理的函\n\n市国资委、福田区、盐田区、南山区：\n\n近日,省清理拖欠企业账款专班转来国家清理拖欠企业账款专班《关于做好3月份新增拖欠账款问题线索处理相关工作的通知》（清欠专班发〔2026〕16号，附件1），涉及我市投诉线索13条（附件2），现转你单位（区）办理，请按照国家要求加快核查拖欠情况及原因，确认处理结果,并结合以下工作要求，一并贯彻落实。\n\n一、加强源头治理和长效机制建设，有效遏制新增拖欠。积极落实《保障中小企业款项支付条例》各项举措，压实拖欠主体责任，特别是新增拖欠要通报给拖欠主体的上级主管部门和相关行业主管部门，推动各级行业主管部门加强监督检查。同时，推动有关部门强化政府投资和采购项目监管。\n\n二、健全投诉处理机制，提升投诉处理质效。根据《保障中小企业款项支付条例》和《保障中小企业款项支付投诉处理暂行办法》（工信部企业〔2021〕224号），规范投诉线索的受理、办理、反馈全流程管理，确保投诉按时办结投诉。及时做好拖欠档案及清偿化解凭证等材料汇总归集和投诉线索回访跟踪，确保真实清欠，防范二次拖欠。\n\n三、及时报送新增拖欠投诉线索处理情况。请认真填报新增拖欠投诉线索处理情况表（附件3），明确拖欠主体及性质、明确实际拖欠金额、明确是否已实质性清偿（仅有还款协议视同未实质性清偿）、明确是否属于政府投资或采购项目。若不属新增拖欠，请书面说明情况并随附证明材料。请于2026年5月18日（星期一）前将该批线索处理情况表及相关材料报送市清欠专班，电子版可先通过粤政易反馈市专班联系人（李清义，13430688058）。市清欠专班汇总后将报送省清欠专班。\n\n此函。\n\n附件：1.《关于做好3月份新增拖欠账款问题线索处理相关工作的通知》（清欠专班发〔2026〕8号）\n\n2.有关新增拖欠账款问题线索（深圳）\n\n3.新增拖欠投诉线索处理情况表\n\n深圳市防范和化解拖欠中小企业账款\n\n工作专班\n\n（深圳市中小企业服务局代章）\n\n2026年5月15日\n\n（联系人：李清义，电话：82975860）",
+    "primary_text_sha256": "19d1dfc9923b391520fcf783520379e892cc148498e89da4a6898871d8304118",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 5,
+      "input_file_count": 1,
+      "omitted_attachment_count": 4
+    },
+    "authority_covers": [],
+    "attachment_evidence_packets": [
+      {
+        "file_id": "78cd974cd8072565a509dd895d362e2afe2e9fcacb617eab154bffc99a6cd6aa",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:160-188",
+            "source_quote": "市投诉线索13条（附件2），现转你单位（区）办理，请按",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:188-216",
+            "source_quote": "照国家要求加快核查拖欠情况及原因，确认处理结果,并结合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:449-475",
+            "source_quote": "的受理、办理、反馈全流程管理，确保投诉按时办结投诉。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:535-554",
+            "source_quote": "三、及时报送新增拖欠投诉线索处理情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:698-725",
+            "source_quote": "相关材料报送市清欠专班，电子版可先通过粤政易反馈市专",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "bd10fef2b74dc353040f6344cd4559b3dca36cd30e6b824d1c337ba261ad0358",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:78-118",
+            "source_quote": "序号 登记编号 归属地区 投资/政府 监管部门 欠款类型 情况说明 责任单位",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:255-323",
+            "source_quote": "13 109_08152 深圳市 40.74 9.13 货物 2024年12月12号完成供货并配合对方结算 ，截止到今天在 市国资委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1364-1421",
+            "source_quote": "团股份有 不是政府 管理委员 乡建设部 同-梦工厂 01T00:00 及办理结算后支付至结算金额的 100%.",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1458-1470",
+            "source_quote": "2025年1月我方报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2883-2940",
+            "source_quote": "团股份有 不是政府 管理委员 乡建设部 同-大鹏医 01T00:00 及办理结算后支付至结算金额的 100%.",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2978-2990",
+            "source_quote": "2024年9月我方报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3960-4034",
+            "source_quote": "198 122_57964 集团有限 深圳市 教育部 165.72 24.82302 货物 有限公司未给我方及时办理完结算 ，尾款也无付款计划 。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6d37082bfa6251b053568036b04c05fe09fc214d46bda76092fda6828432295d",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:212-347",
+            "source_quote": "| 序号 | 登记编号 | 投诉主体名称 | 被投诉主体名称 | 归属地区 | 疑似政府投资/政府采购 | 监管部门 | 行业主管部门 | 合同金额（万元） | 拖欠金额（万元） | 合同(协议)名称 | 约定最迟付款时间 | 欠款类型 | 情况说明 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:347-586",
+            "source_quote": "| 13 | SME20260109_081525 | 沈阳华盛安五金建材有限公司 | 深圳市建设（集团）有限公司 | 深圳市 | 拖欠主体不是政府 | 地方国有资产监督管理委员会 | 住房和城乡建设部 | 40.74 | 9.13 | 富瑞能源项目-保温材料采购合同 | 2025-03-16T00:00 | 货物 | 我公司于2024年8月16日同对方公司签订供货合同一份，2024年12月12号完成供货并配合对方结算，截止到今天在没有任何争议的前提下仍然没收到结算与尾款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:887-896",
+            "source_quote": "建议早点审计核查！",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1555-1628",
+            "source_quote": "<br>合同约定：整体工程完工通过业主、监理、甲方验收合格及办理结算后支付至结算金额的 100%.<br>　2025年1月12日我司范围施工完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1628-1699",
+            "source_quote": "2025年1月我方报送结算书，经计算，我方累计产值22.2万元，当期应付工程款22.2万元，实付工程款9.02万元，拖欠工程款13.18万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3067-3140",
+            "source_quote": "<br>合同约定：整体工程完工通过业主、监理、甲方验收合格及办理结算后支付至结算金额的 100%.<br>　2024年9月20日我司范围施工完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3140-3213",
+            "source_quote": "2024年9月我方报送结算书，经结算，我方累计产值35.14万元，当期应付工程款35.14万元，实付工程款27.92万元，拖欠工程款6.28万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4244-4487",
+            "source_quote": "| 198 | SME20260122_579643 | 广东金百浩建筑节能材料有限公司 | 深圳市政集团有限公司 | 深圳市 | 拖欠主体不是政府 | 地方国有资产监督管理委员会 | 教育部 | 165.72 | 24.82302 | 罗湖外国语学校项目干混砂浆、隔音砂浆采购合同 | 2025-11-30T00:00 | 货物 | 2024年8月签订合同，我司正式供货，截止2025年7月，完成最后一次供应且无质量问题，按合同应在2025年10月办理结算，并在一个月内付清全部货款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4487-4520",
+            "source_quote": "目前深圳市政集团有限公司未给我方及时办理完结算，尾款也无付款计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ],
+    "attachment_expansion": {
+      "schema_version": "attachment-source-expansion/1.0",
+      "profile": "governed_supporting_attachments",
+      "answer_side_files_included": false,
+      "file_count": 3,
+      "section_count": 21,
+      "document_root": "/Users/andredw/workspace/EventRouting/验证数据集-300-md"
+    }
+  },
+  "routing_facts": {
+    "attachment_evidence_packets": [
+      {
+        "file_id": "78cd974cd8072565a509dd895d362e2afe2e9fcacb617eab154bffc99a6cd6aa",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.ofd.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:160-188",
+            "source_quote": "市投诉线索13条（附件2），现转你单位（区）办理，请按",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:188-216",
+            "source_quote": "照国家要求加快核查拖欠情况及原因，确认处理结果,并结合",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:449-475",
+            "source_quote": "的受理、办理、反馈全流程管理，确保投诉按时办结投诉。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:535-554",
+            "source_quote": "三、及时报送新增拖欠投诉线索处理情况。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:698-725",
+            "source_quote": "相关材料报送市清欠专班，电子版可先通过粤政易反馈市专",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "bd10fef2b74dc353040f6344cd4559b3dca36cd30e6b824d1c337ba261ad0358",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.pdf.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:78-118",
+            "source_quote": "序号 登记编号 归属地区 投资/政府 监管部门 欠款类型 情况说明 责任单位",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:255-323",
+            "source_quote": "13 109_08152 深圳市 40.74 9.13 货物 2024年12月12号完成供货并配合对方结算 ，截止到今天在 市国资委",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1364-1421",
+            "source_quote": "团股份有 不是政府 管理委员 乡建设部 同-梦工厂 01T00:00 及办理结算后支付至结算金额的 100%.",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1458-1470",
+            "source_quote": "2025年1月我方报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2883-2940",
+            "source_quote": "团股份有 不是政府 管理委员 乡建设部 同-大鹏医 01T00:00 及办理结算后支付至结算金额的 100%.",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:2978-2990",
+            "source_quote": "2024年9月我方报送",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3960-4034",
+            "source_quote": "198 122_57964 集团有限 深圳市 教育部 165.72 24.82302 货物 有限公司未给我方及时办理完结算 ，尾款也无付款计划 。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      },
+      {
+        "file_id": "6d37082bfa6251b053568036b04c05fe09fc214d46bda76092fda6828432295d",
+        "path": "验证数据集-300-md/ae3e94ac3-0934-48c5-8251-e9876fc623c5a_市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索/附件2：有关新增拖欠账款问题线索（深圳）.xlsx.md",
+        "source_role": "supporting_attachment",
+        "route_bearing_sections": [
+          {
+            "source_locator": "chars:212-347",
+            "source_quote": "| 序号 | 登记编号 | 投诉主体名称 | 被投诉主体名称 | 归属地区 | 疑似政府投资/政府采购 | 监管部门 | 行业主管部门 | 合同金额（万元） | 拖欠金额（万元） | 合同(协议)名称 | 约定最迟付款时间 | 欠款类型 | 情况说明 | 责任单位 |",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:347-586",
+            "source_quote": "| 13 | SME20260109_081525 | 沈阳华盛安五金建材有限公司 | 深圳市建设（集团）有限公司 | 深圳市 | 拖欠主体不是政府 | 地方国有资产监督管理委员会 | 住房和城乡建设部 | 40.74 | 9.13 | 富瑞能源项目-保温材料采购合同 | 2025-03-16T00:00 | 货物 | 我公司于2024年8月16日同对方公司签订供货合同一份，2024年12月12号完成供货并配合对方结算，截止到今天在没有任何争议的前提下仍然没收到结算与尾款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:887-896",
+            "source_quote": "建议早点审计核查！",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1555-1628",
+            "source_quote": "<br>合同约定：整体工程完工通过业主、监理、甲方验收合格及办理结算后支付至结算金额的 100%.<br>　2025年1月12日我司范围施工完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:1628-1699",
+            "source_quote": "2025年1月我方报送结算书，经计算，我方累计产值22.2万元，当期应付工程款22.2万元，实付工程款9.02万元，拖欠工程款13.18万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3067-3140",
+            "source_quote": "<br>合同约定：整体工程完工通过业主、监理、甲方验收合格及办理结算后支付至结算金额的 100%.<br>　2024年9月20日我司范围施工完毕。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:3140-3213",
+            "source_quote": "2024年9月我方报送结算书，经结算，我方累计产值35.14万元，当期应付工程款35.14万元，实付工程款27.92万元，拖欠工程款6.28万元。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4244-4487",
+            "source_quote": "| 198 | SME20260122_579643 | 广东金百浩建筑节能材料有限公司 | 深圳市政集团有限公司 | 深圳市 | 拖欠主体不是政府 | 地方国有资产监督管理委员会 | 教育部 | 165.72 | 24.82302 | 罗湖外国语学校项目干混砂浆、隔音砂浆采购合同 | 2025-11-30T00:00 | 货物 | 2024年8月签订合同，我司正式供货，截止2025年7月，完成最后一次供应且无质量问题，按合同应在2025年10月办理结算，并在一个月内付清全部货款。",
+            "evidence_kind": "supporting_attachment_route_section"
+          },
+          {
+            "source_locator": "chars:4487-4520",
+            "source_quote": "目前深圳市政集团有限公司未给我方及时办理完结算，尾款也无付款计划。",
+            "evidence_kind": "supporting_attachment_route_section"
+          }
+        ]
+      }
+    ]
+  },
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "governed_supporting_attachments",
+    "hidden_reference_read": false,
+    "expansion_diagnostics": [
+      {
+        "path": "公文表单.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "历程信息.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "市防范和化解拖欠中小企业账款工作专班关于做好2026年3月份新增拖欠账款问题线索核实处理的函.docx.md",
+        "status": "excluded_primary_duplicate"
+      },
+      {
+        "path": "抄送历程.ofd.md",
+        "status": "excluded_answer_side"
+      },
+      {
+        "path": "附件1：关于做好3月份新增拖欠账款问题线索处理相关工作的通知（清欠专班发〔2026〕16号）.pdf.md",
+        "status": "excluded_no_route_signal"
+      },
+      {
+        "path": "附件3：新增拖欠投诉线索处理情况表.et.md",
+        "status": "excluded_no_route_signal"
+      }
+    ]
+  }
+}

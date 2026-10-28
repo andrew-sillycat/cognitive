@@ -1,141 +1,94 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据标准 — Cognitive</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Value Types — Cognitive</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#FAF9F6;color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px;z-index:10}.brand{padding:0 16px 16px;font-weight:700;color:#2E2E2E}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{color:#2E2E2E;background:#FFFFFF}.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#f5f7fa;color:#263248;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#f5f7fa;border-right:1px solid #FFFFFF;color:#263248;padding-top:16px;z-index:10}.brand{padding:0 16px 16px;font-weight:700;color:#263248}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6f7f94;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{color:#263248;background:#FFFFFF}.g-item.active{background:#FFFFFF;color:#2563eb;border-left:2px solid #2563eb}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#94a3b8}
 
-.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}h1{font-family:Georgia,serif;font-size:26px;color:#2E2E2E}
-.lead{font-size:12px;color:#6E6862;line-height:1.6;margin-bottom:16px;max-width:820px}.lead b{color:#A66A2E}.lead a{color:#A66A2E;font-weight:700}
-.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#2E2E2E;font-size:13px;font-family:inherit}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #1d4ed8;border-radius:8px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
-.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#8A847C;border-bottom:1px solid #E5DFD7;background:rgba(255,255,255,.02)}td{padding:10px 12px;border-bottom:1px solid #FFFFFF;vertical-align:top}tr.row{cursor:pointer}tr.row:hover{background:#FFFFFF}.t-name{font-weight:700;color:#B57A4E}.t-code{color:#8A847C;font-size:11px;font-family:'SF Mono',Menlo,monospace;margin-left:6px}.t-go{color:#c0b6ac;font-weight:900}
+.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}h1{font-family:Georgia,serif;font-size:26px;color:#263248}
+.lead{font-size:12px;color:#6f7f94;line-height:1.6;margin-bottom:16px;max-width:820px}.lead b{color:#A66A2E}.lead a{color:#A66A2E;font-weight:700}
+.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #e4e9f0;border-radius:8px;background:#FFFFFF;color:#263248;font-size:13px;font-family:inherit}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #1d4ed8;border-radius:8px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#94a3b8;border-bottom:1px solid #e4e9f0;background:rgba(255,255,255,.02)}td{padding:10px 12px;border-bottom:1px solid #FFFFFF;vertical-align:top}tr.row{cursor:pointer}tr.row:hover{background:#FFFFFF}.t-name{font-weight:700;color:#2563eb}.t-code{color:#94a3b8;font-size:11px;font-family:'SF Mono',Menlo,monospace;margin-left:6px}.t-go{color:#c0b6ac;font-weight:900}
 .badge-type{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:#506c7c}
-.dm{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:700}.dm.codeset{background:rgba(166,106,46,.12);color:#A66A2E}.dm.range{background:rgba(80,108,124,.12);color:#506c7c}.dm.free{background:rgba(110,104,98,.1);color:#6E6862}
-.st{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}.st.active{background:rgba(76,140,88,.14);color:#3f7a4e}.st.draft{background:rgba(181,122,78,.14);color:#B57A4E}.st.deprecated{background:rgba(150,90,90,.14);color:#9a5a5a}.st.superseded{background:rgba(110,104,98,.12);color:#6E6862}
+.dm{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:700}.dm.codeset{background:rgba(166,106,46,.12);color:#A66A2E}.dm.range{background:rgba(80,108,124,.12);color:#506c7c}.dm.free{background:rgba(110,104,98,.1);color:#6f7f94}
+.st{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}.st.active{background:rgba(76,140,88,.14);color:#3f7a4e}.st.draft{background:rgba(37,99,235,.14);color:#2563eb}.st.deprecated{background:rgba(150,90,90,.14);color:#9a5a5a}.st.superseded{background:rgba(110,104,98,.12);color:#6f7f94}
 /* Pagination */
 .pager{display:flex;align-items:center;gap:12px;margin-top:14px;justify-content:flex-end}
-.pg-info{font-size:12px;color:#8A847C}
-.pg-btn{padding:6px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#6E6862;font-size:12px;font-family:inherit;cursor:pointer}
-.pg-btn:hover:not(:disabled){border-color:#B57A4E;color:#B57A4E}
+.pg-info{font-size:12px;color:#94a3b8}
+.pg-btn{padding:6px 12px;border:1px solid #e4e9f0;border-radius:8px;background:#FFFFFF;color:#6f7f94;font-size:12px;font-family:inherit;cursor:pointer}
+.pg-btn:hover:not(:disabled){border-color:#2563eb;color:#2563eb}
 .pg-btn:disabled{opacity:.4;cursor:not-allowed}
-.pg-size{margin-left:0;font-size:12px;color:#8A847C}.pg-size select{margin-left:6px;padding:5px 8px;border:1px solid #E5DFD7;border-radius:7px;background:#FFF;font-size:12px;font-family:inherit;color:#2E2E2E}
+.pg-size{margin-left:0;font-size:12px;color:#94a3b8}.pg-size select{margin-left:6px;padding:5px 8px;border:1px solid #e4e9f0;border-radius:7px;background:#FFF;font-size:12px;font-family:inherit;color:#263248}
 
 /* Detail page */
-.detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.btn{padding:7px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#6E6862;font-size:12px;font-family:inherit;cursor:pointer;text-decoration:none}.btn:hover{border-color:#B57A4E;color:#B57A4E}
-.detail-head{font-size:20px;font-weight:800;color:#2E2E2E}.detail-head code{font-family:'SF Mono',Menlo,monospace;font-size:13px;color:#8A847C;font-weight:600;margin-left:8px}
-.detail-sub{font-size:13px;color:#6E6862;margin:-6px 0 16px}
-.detail-card{border:1px solid #E5DFD7;border-radius:16px;background:#FFFFFF;padding:20px 22px}
+.detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.btn{padding:7px 12px;border:1px solid #e4e9f0;border-radius:8px;background:#FFFFFF;color:#6f7f94;font-size:12px;font-family:inherit;cursor:pointer;text-decoration:none}.btn:hover{border-color:#2563eb;color:#2563eb}
+.detail-head{font-size:20px;font-weight:800;color:#263248}.detail-head code{font-family:'SF Mono',Menlo,monospace;font-size:13px;color:#94a3b8;font-weight:600;margin-left:8px}
+.detail-sub{font-size:13px;color:#6f7f94;margin:-6px 0 16px}
+.detail-card{border:1px solid #e4e9f0;border-radius:16px;background:#FFFFFF;padding:20px 22px}
 .name-source{margin:0 0 16px;border:1px solid rgba(166,106,46,.35);border-radius:12px;background:rgba(166,106,46,.05);padding:14px 16px}
 .ns-kicker{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#A66A2E;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .ns-kicker a{font-size:10px;color:#A66A2E;text-decoration:underline;font-weight:700}
-.ns-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 12px;font-size:12px;color:#6E6862;line-height:1.7}
-.ns-row b{color:#2E2E2E}
+.ns-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 12px;font-size:12px;color:#6f7f94;line-height:1.7}
+.ns-row b{color:#263248}
 .syn-chip{display:inline-block;margin:0 4px 4px 0;padding:2px 9px;border-radius:99px;background:#FFFFFF;border:1px solid #decbb9;color:#9a6237;font-size:11px;font-weight:700}
-.ns-note{margin-top:8px;font-size:11px;color:#8A847C;line-height:1.6}.ns-note b{color:#A66A2E}
-.std-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:12px;color:#6E6862;margin-bottom:14px}.std-meta strong{color:#2E2E2E;font-size:11px;display:block;margin-bottom:2px}.std-meta .full{grid-column:1 / -1}
-.dom-section,.bind-section{border-top:1px solid #E5DFD7;padding-top:12px;margin-top:12px}
-.dom-title,.bind-title{font-size:10px;font-weight:900;color:#8A847C;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
-.codeset-table{width:100%;border-collapse:collapse;font-size:11px;background:#FAF9F6;border-radius:8px;overflow:hidden;border:1px solid #E5DFD7}.codeset-table th{text-align:left;padding:6px 8px;font-size:9px;color:#8A847C;background:rgba(255,255,255,.02);border-bottom:1px solid #E5DFD7}.codeset-table td{padding:6px 8px;border-bottom:1px solid #FFFFFF;font-size:11px;color:#6E6862}.codeset-table .cs-code{font-family:'SF Mono',Menlo,monospace;color:#A66A2E;font-weight:700}
-.dom-note{font-size:12px;color:#6E6862;line-height:1.6}
-.bind-item{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:8px;background:#FAF9F6;border:1px solid #E5DFD7;font-size:11px;font-family:'SF Mono',Menlo,monospace;color:#506c7c}
-.standard-dialog{width:min(720px,95vw);padding:0;border:1px solid #E5DFD7;border-radius:10px;background:#fff;box-shadow:0 28px 80px rgba(45,37,30,.22)}.standard-dialog::backdrop{background:rgba(35,31,27,.34);backdrop-filter:blur(3px)}.sd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid #E5DFD7}.sd-head h2{font-size:19px}.sd-head p{margin-top:5px;color:#6E6862;font-size:11px}.sd-close{width:30px;height:30px;border:1px solid #E5DFD7;border-radius:6px;background:#fff;color:#6E6862;font-size:18px;cursor:pointer}.sd-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 18px}.sd-field{display:grid;gap:5px}.sd-field.full{grid-column:1/-1}.sd-field label{color:#6E6862;font-size:10px;font-weight:800}.sd-field input,.sd-field select,.sd-field textarea{width:100%;padding:9px 10px;border:1px solid #E5DFD7;border-radius:7px;background:#FAF9F6;color:#2E2E2E;font:inherit;font-size:12px}.sd-field textarea{min-height:72px;resize:vertical}.sd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid #E5DFD7}.sd-foot small{color:#8A847C;font-size:10px}.sd-actions{display:flex;gap:8px}.draft-note{display:none;margin:0 0 12px;padding:10px 12px;border-left:3px solid #B57A4E;background:#F5ECE4;color:#6E6862;font-size:11px}.draft-note.open{display:block}
+.ns-note{margin-top:8px;font-size:11px;color:#94a3b8;line-height:1.6}.ns-note b{color:#A66A2E}
+.std-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:12px;color:#6f7f94;margin-bottom:14px}.std-meta strong{color:#263248;font-size:11px;display:block;margin-bottom:2px}.std-meta .full{grid-column:1 / -1}
+.dom-section,.bind-section{border-top:1px solid #e4e9f0;padding-top:12px;margin-top:12px}
+.dom-title,.bind-title{font-size:10px;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.codeset-table{width:100%;border-collapse:collapse;font-size:11px;background:#f5f7fa;border-radius:8px;overflow:hidden;border:1px solid #e4e9f0}.codeset-table th{text-align:left;padding:6px 8px;font-size:9px;color:#94a3b8;background:rgba(255,255,255,.02);border-bottom:1px solid #e4e9f0}.codeset-table td{padding:6px 8px;border-bottom:1px solid #FFFFFF;font-size:11px;color:#6f7f94}.codeset-table .cs-code{font-family:'SF Mono',Menlo,monospace;color:#A66A2E;font-weight:700}
+.dom-note{font-size:12px;color:#6f7f94;line-height:1.6}
+.bind-item{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:8px;background:#f5f7fa;border:1px solid #e4e9f0;font-size:11px;font-family:'SF Mono',Menlo,monospace;color:#506c7c}
+.standard-dialog{width:min(720px,95vw);padding:0;border:1px solid #e4e9f0;border-radius:10px;background:#fff;box-shadow:0 28px 80px rgba(45,37,30,.22)}.standard-dialog::backdrop{background:rgba(35,31,27,.34);backdrop-filter:blur(3px)}.sd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid #e4e9f0}.sd-head h2{font-size:19px}.sd-head p{margin-top:5px;color:#6f7f94;font-size:11px}.sd-close{width:30px;height:30px;border:1px solid #e4e9f0;border-radius:6px;background:#fff;color:#6f7f94;font-size:18px;cursor:pointer}.sd-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 18px}.sd-field{display:grid;gap:5px}.sd-field.full{grid-column:1/-1}.sd-field label{color:#6f7f94;font-size:10px;font-weight:800}.sd-field input,.sd-field select,.sd-field textarea{width:100%;padding:9px 10px;border:1px solid #e4e9f0;border-radius:7px;background:#f5f7fa;color:#263248;font:inherit;font-size:12px}.sd-field textarea{min-height:72px;resize:vertical}.sd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid #e4e9f0}.sd-foot small{color:#94a3b8;font-size:10px}.sd-actions{display:flex;gap:8px}.draft-note{display:none;margin:0 0 12px;padding:10px 12px;border-left:3px solid #2563eb;background:#F5ECE4;color:#6f7f94;font-size:11px}.draft-note.open{display:block}
 @media(max-width:640px){.sd-body{grid-template-columns:1fr}.sd-field.full{grid-column:auto}}
 
-/* Unified left navigation geometry */
-.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
-.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
-.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
-.main,#main,main{margin-left:180px}
-@media(max-width:860px){.main,#main,main{margin-left:0}.std-meta{grid-template-columns:1fr}}
-.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
-.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
-.main,#main,main,.shell{margin-left:180px!important}
-@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
-.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
-.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.g-people .gp-name{color:#2E2E2E;font-weight:700}
-.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
-.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
-.ws-exit:hover{background:rgba(181,122,78,.16)}
-.ws-exit .ws-exit-ico{font-size:13px}
-.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
-.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-</style><link rel="stylesheet" href="cognitive-nav.css">
-<script src="cognitive-nav.js" defer></script>
-<link rel="stylesheet" href="ux-authenticity-guard.css">
-</head>
-<body class="ontology-pair-page data-standard-page ux-context-pending" data-ux-label="Data Standard Registry" data-ux-required="registry_snapshot_id,standard_revision" data-ux-fixture="data-standard-registry-demo" data-ux-direct-copy="数据标准登记簿必须绑定标准仓库快照与不可变 Revision。直接打开页面时不会预装标准、码表或绑定关系。" data-ux-fixture-copy="标准、术语、同义词、码表和绑定属性均为合成交互样例；页面动作不写入标准仓库。" data-ux-return-href="glossary.html" data-ux-return-label="返回术语">
-<aside class="g-sidebar">
-  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
-  <nav>
-    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
-    <div class="g-section"><span class="g-section-label">知识准备</span></div>
-    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
-    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
-    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
-    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
-    <div class="g-section"><span class="g-section-label">知识加工</span></div>
-    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
-    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
-    <div class="g-section"><span class="g-section-label">知识应用</span></div>
-    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
-    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
-  </nav>
-  <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
-  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
-</aside>
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<link rel="stylesheet" href="asset-groups.css">
+<script src="asset-groups.js"></script><link rel="stylesheet" href="data-standards.css"><script src="cognitive-nav.js?rev=20261020-consistency" defer></script></head>
+<body class="ontology-pair-page data-standard-page ux-context-pending">
+<section class="std-context-gate" id="standardGate" hidden><div><small>VALUE TYPE REGISTRY</small><h1 id="standardGateTitle">请选择 Value Type 仓库上下文</h1><p id="standardGateCopy">从指定的 Registry Snapshot 与不可变 Revision 查看 Value Types；此 HTML 原型尚未接入 Repository。</p><a href="business-map-data-standard.html?fixture=data-standard-registry-demo&amp;ux_workbench=project&amp;ux_scope=project&amp;ux_demo=1">打开 Value Types 交互示例 →</a></div></section>
 <main class="main">
-
-<!-- 列表视图 -->
 <div id="listView">
-  <div class="title-row"><h1>数据标准</h1></div>
-  <p class="lead">数据标准定义一个数据元素“长什么样”——类型、长度、格式、值域、口径与来源。它<b>不拥有同义词</b>：命名与别名归<a href="glossary.html">业务术语</a>，数据标准通过引用术语复用它们。一个术语可对应多个数据标准（如“金额”下的交易金额、授信金额）。</p>
-  <div class="draft-note" id="standardDraftNote"></div>
-  <div class="filter-row">
-    <input class="filter-search" placeholder="🔍 搜索标准 / 术语 / 同义词..." oninput="filterStd(this.value)">
-    <select class="filter-select" onchange="filterDomain(this.value)">
-      <option value="all">值域类型: 全部</option>
-      <option value="codeset">codeset 码表</option>
-      <option value="range">range 范围</option>
-      <option value="free">free 自由</option>
-    </select>
-    <select class="filter-select" onchange="filterStatus(this.value)">
-      <option value="all">状态: 全部</option>
-      <option value="active">active</option>
-      <option value="draft">draft</option>
-      <option value="deprecated">deprecated</option>
-    </select>
-    <button class="filter-action" onclick="newStandard()">+ 新建标准</button>
-  </div>
-  <table class="index-table" data-contract="GET /api/cognitive/data-standards"><thead><tr><th>标准编号</th><th>数据元素</th><th>类型</th><th>值域</th><th>归属术语</th><th>状态</th><th></th></tr></thead><tbody id="stdTableBody"></tbody></table>
-  <div class="pager" id="pager"></div>
+<header class="page-head standard-page-head"><div><h1>Value Types</h1><details class="dn-help"><summary aria-label="Value Types 说明" title="Value Type 包装 Base Type，复用格式、长度、值域与校验约束；Terminology 维护业务含义与同义词。">?</summary><p>Value Type 包装 Base Type，复用格式、长度、值域与校验约束；Terminology 维护业务含义与同义词。业务域／主题目录只辅助寻址，不改变 Owner、权限或发布依赖。</p></details></div><span class="std-count" id="standardCount"></span></header>
+<div class="std-layout" id="standardLayout">
+<aside class="std-directory" aria-label="分组目录">
+<div class="std-directory-head"><span>分组</span><button type="button" onclick="toggleDirectory()" aria-label="收起分组目录" title="收起分组目录">‹</button></div>
+<input id="categorySearch" aria-label="搜索分组目录" placeholder="搜索分组…" oninput="renderDirectory()">
+<nav id="standardDirectory" aria-label="Value Types 分组目录"></nav>
+<p class="std-directory-foot">分组用于寻址，<br>不改变权限与发布范围。</p>
+</aside>
+<section class="std-workspace" aria-label="Value Types 目录">
+<div class="std-location"><button type="button" id="expandDirectory" onclick="toggleDirectory()" aria-label="展开分组目录" aria-expanded="false" aria-controls="standardDirectory" hidden>☷ 分组目录</button><span id="categoryPath">全部 Value Types</span><button type="button" class="std-clear" id="clearFilters" onclick="clearFilters()" hidden>清空筛选</button></div>
+<div class="filter-row">
+<input id="standardSearch" class="filter-search" aria-label="搜索 Value Types" placeholder="搜索编号、字段、术语或同义词…" oninput="filterStd(this.value)">
+<select id="standardDomainFilter" class="filter-select" aria-label="值域类型" onchange="filterDomain(this.value)"><option value="all">值域：全部</option><option value="codeset">码表</option><option value="range">范围</option><option value="free">格式 / 自由</option></select>
+<select id="standardStatusFilter" class="filter-select" aria-label="Value Type 状态" onchange="filterStatus(this.value)"><option value="all">状态：全部</option><option value="active">已生效</option><option value="draft">草稿</option><option value="deprecated">已弃用</option><option value="superseded">已替代</option></select>
+<button class="filter-action primary" id="createStandard" type="button" onclick="newStandard()">＋ 新建 Value Type</button>
 </div>
-
-<!-- 详情视图（?std= 进入整页） -->
-<div id="detailView" style="display:none" data-contract="GET /api/cognitive/data-standards/{code}/{version}"></div>
-
+<div class="std-table-wrap"><table class="index-table" data-contract="GET /api/cognitive/data-standards"><thead><tr><th>Value Type / API Name</th><th>ID / Version</th><th>Base Type</th><th>Constraints</th><th>Terminology</th><th>状态</th><th><span class="sr-only">收藏与查看</span></th></tr></thead><tbody id="stdTableBody"></tbody></table></div>
+<div class="std-empty" id="standardEmpty" hidden><b>没有匹配的 Value Types</b><p>调整目录、关键词或筛选条件后重试。</p><button type="button" class="btn" onclick="clearFilters()">清空筛选</button></div>
+<div class="pager" id="pager"></div>
+</section></div></div>
+<div id="detailView" hidden data-contract="GET /api/cognitive/data-standards/{code}/{version}"></div>
 </main>
-
-<dialog class="standard-dialog" id="standardDialog">
-  <form onsubmit="saveStandardDraft(event)">
-    <header class="sd-head"><div><h2>新建数据标准</h2><p>先绑定业务术语，再定义技术表示和值域；保存后形成当前领域草稿。</p></div><button class="sd-close" type="button" onclick="closeStandardDialog()" aria-label="关闭">×</button></header>
-    <div class="sd-body">
-      <div class="sd-field"><label for="draftCode">标准编号 *</label><input id="draftCode" placeholder="DS-DOMAIN-001" required></div>
-      <div class="sd-field"><label for="draftTerm">业务术语 *</label><select id="draftTerm" required></select></div>
-      <div class="sd-field"><label for="draftEn">英文字段名 *</label><input id="draftEn" placeholder="business_field" required></div>
-      <div class="sd-field"><label for="draftType">数据类型 *</label><select id="draftType"><option>string</option><option>integer</option><option>decimal</option><option>date</option><option>datetime</option><option>enum</option><option>boolean</option></select></div>
-      <div class="sd-field"><label for="draftDomain">值域类型 *</label><select id="draftDomain"><option value="free">free 自由</option><option value="range">range 范围</option><option value="codeset">codeset 码表</option></select></div>
-      <div class="sd-field"><label for="draftConstraint">格式 / 值域约束</label><input id="draftConstraint" placeholder="正则、范围或码表编号"></div>
-      <div class="sd-field"><label for="draftSource">权威来源 *</label><input id="draftSource" placeholder="制度、主数据或业务系统" required></div>
-      <div class="sd-field"><label for="draftSecurity">安全级别 *</label><select id="draftSecurity"><option value="public">公开</option><option value="internal" selected>内部</option><option value="confidential">敏感</option></select></div>
-      <div class="sd-field full"><label for="draftRule">业务口径与校验规则 *</label><textarea id="draftRule" placeholder="说明含义、格式、边界和异常处理" required></textarea></div>
-    </div>
-    <footer class="sd-foot"><small>草稿不会直接绑定对象属性；需在当前知识项目验证后发布 Revision。</small><div class="sd-actions"><button class="btn" type="button" onclick="closeStandardDialog()">取消</button><button class="btn" type="submit">保存标准草稿</button></div></footer>
-  </form>
-</dialog>
-
+<dialog class="standard-dialog" id="standardDialog"><form onsubmit="saveStandardDraft(event)">
+<header class="sd-head"><div><h2>新建 Value Type</h2><p>引用 Terminology、选择主题，再定义 Base Type 和 Constraints；保存进入当前范围的变更草稿。</p></div><button class="sd-close" type="button" onclick="closeStandardDialog()" aria-label="关闭 Value Type 表单">×</button></header>
+<div class="sd-body">
+<div class="sd-field"><label for="draftCode">Value Type ID *</label><input id="draftCode" placeholder="DS-DOMAIN-001" pattern="DS-[A-Z0-9-]+" required maxlength="60"></div>
+<div class="sd-field"><label for="draftTerm">Terminology *</label><select id="draftTerm" required></select></div>
+<div class="sd-field"><label for="draftLabel">Display Name *</label><input id="draftLabel" placeholder="例如：客户评级" required maxlength="80"></div>
+<div class="sd-field"><label for="draftEn">API Name *</label><input id="draftEn" placeholder="customer_rating" pattern="[a-z][a-z0-9_]*" required maxlength="80"></div>
+<div class="sd-field"><label for="draftTopic">加入分组</label><select id="draftTopic"></select></div>
+<div class="sd-field"><label for="draftType">Base Type *</label><select id="draftType"><option>string</option><option>integer</option><option>decimal</option><option>date</option><option>datetime</option><option>boolean</option></select></div>
+<div class="sd-field"><label for="draftMaxLength">Max Length（可选）</label><input id="draftMaxLength" type="number" min="1" max="1000000" step="1" placeholder="例如：64"></div>
+<div class="sd-field"><label for="draftScale">Decimal Scale（可选）</label><input id="draftScale" type="number" min="0" max="18" step="1" placeholder="例如：2"></div>
+<div class="sd-field"><label for="draftDomain">Constraint Type *</label><select id="draftDomain" onchange="updateConstraint()"><option value="free">格式 / 自由</option><option value="range">范围</option><option value="codeset">码表</option></select></div>
+<div class="sd-field" id="constraintField"><label for="draftConstraint">Constraints</label><input id="draftConstraint" placeholder="可选：正则表达式" maxlength="500"></div>
+<div class="sd-field"><label for="draftSource">权威来源 *</label><input id="draftSource" placeholder="制度、主数据或业务系统" required maxlength="160"></div>
+<div class="sd-field"><label for="draftSecurity">安全级别 *</label><select id="draftSecurity"><option value="public">公开</option><option value="internal" selected>内部</option><option value="confidential">敏感</option></select></div>
+<div class="sd-field full"><label for="draftRule">业务口径与校验规则 *</label><textarea id="draftRule" required maxlength="2000"></textarea></div>
+<p id="standardFormError" class="std-form-error" role="alert"></p>
+</div><footer class="sd-foot"><small>保存草稿不发布、不修改已批准 Value Types 与属性绑定。</small><div class="sd-actions"><button class="btn" type="button" onclick="closeStandardDialog()">取消</button><button class="btn primary" type="submit">保存 Value Type 草稿</button></div></footer>
+</form></dialog>
 <script>
 // 术语层：拥有概念、标准名与同义词（同义词的唯一归属）
 const TERMS = {
@@ -151,7 +104,7 @@ const TERMS = {
   'term.industry':{code:'term.industry',label:'行业类别',en:'industry',synonyms:['行业','产业分类','industry'],definition:'经济活动所属的行业分类。'}
 };
 
-// 码表层：受控取值集合，被数据标准的值域引用
+// 码表层：受控取值集合，被Value Types的值域引用
 const CODESETS = {
   'GBT-2261.1':{code:'GBT-2261.1',name:'个人基本信息分类与代码 · 性别',maintainer:'国家标准',items:[{code:'0',label:'未知的性别'},{code:'1',label:'男性'},{code:'2',label:'女性'},{code:'9',label:'未说明的性别'}]},
   'GAT-CERT':{code:'GAT-CERT',name:'证件类型代码',maintainer:'公安行业标准',items:[{code:'111',label:'居民身份证'},{code:'414',label:'港澳居民来往内地通行证'},{code:'416',label:'台湾居民来往大陆通行证'},{code:'553',label:'护照'}]},
@@ -159,7 +112,7 @@ const CODESETS = {
   'GBT-4754':{code:'GBT-4754',name:'国民经济行业分类（门类）',maintainer:'国家标准',items:[{code:'A',label:'农、林、牧、渔业'},{code:'C',label:'制造业'},{code:'I',label:'信息传输、软件和信息技术服务业'},{code:'K',label:'房地产业'}]}
 };
 
-// 数据标准层：拥有“数据长什么样”，通过 term_ref 复用命名，不自带同义词
+// Value Types层：拥有“数据长什么样”，通过 term_ref 复用命名，不自带同义词
 const STANDARDS = [
   {code:'DS-CUST-001',version:'1.0.0',term_ref:'term.customer',en:'customer_no',data_type:'string',max_length:18,format:'^[0-9]{18}$',domain:'free',nullable:false,business_rule:'全局唯一，不可复用已注销编号；校验位遵循 GB 11643。',source:'CRM 客户主数据',security:'internal',status:'active',binds:['Customer.customer_no','ContractParty.customer_no']},
   {code:'DS-CUST-003',version:'1.0.0',term_ref:'term.customer',en:'customer_name',data_type:'string',max_length:64,domain:'free',nullable:false,business_rule:'去除首尾空白；不得含控制字符。',source:'CRM 客户主数据',security:'internal',status:'active',binds:['Customer.name']},
@@ -177,144 +130,135 @@ const STANDARDS = [
   {code:'DS-IND-001',version:'1.0.0',term_ref:'term.industry',en:'industry_code',data_type:'enum',domain:'codeset',codeset:'GBT-4754',nullable:true,business_rule:'采用国民经济行业分类门类代码。',source:'法人主数据',security:'public',status:'deprecated',binds:['Organization.industry']}
 ];
 
-let searchQ='',domainFilter='all',statusFilter='all',curPage=1,pageSize=8;
-const STANDARD_DRAFT_KEY='cognitive-data-standard-drafts-v1';
-function readStandardDrafts(){try{return JSON.parse(localStorage.getItem(STANDARD_DRAFT_KEY)||'[]')}catch(_){return[]}}
-readStandardDrafts().slice().reverse().forEach(draft=>STANDARDS.unshift(draft));
 
-function stdKey(s){return s.code+'@'+s.version;}
-function detailKey(){return new URL(location.href).searchParams.get('std');}
-function filterStd(q){searchQ=q.toLowerCase();curPage=1;renderList();}
-function filterDomain(v){domainFilter=v;curPage=1;renderList();}
-function filterStatus(v){statusFilter=v;curPage=1;renderList();}
-function setPageSize(v){pageSize=Number(v)||8;curPage=1;renderList();}
-function gotoPage(p){curPage=p;renderList();}
-function openStd(key){location.href='business-map-data-standard.html?std='+encodeURIComponent(key);}
-function newStandard(){const select=document.getElementById('draftTerm');select.innerHTML=Object.entries(TERMS).map(([ref,term])=>`<option value="${ref}">${term.label} · ${ref}</option>`).join('');document.getElementById('standardDialog').showModal();setTimeout(()=>document.getElementById('draftCode').focus(),20)}
-function closeStandardDialog(){document.getElementById('standardDialog').close()}
-function saveStandardDraft(event){event.preventDefault();const code=document.getElementById('draftCode').value.trim().toUpperCase(),termRef=document.getElementById('draftTerm').value,en=document.getElementById('draftEn').value.trim(),dataType=document.getElementById('draftType').value,domain=document.getElementById('draftDomain').value,constraint=document.getElementById('draftConstraint').value.trim(),source=document.getElementById('draftSource').value.trim(),security=document.getElementById('draftSecurity').value,rule=document.getElementById('draftRule').value.trim();if(!/^DS-[A-Z0-9-]+$/.test(code)){document.getElementById('draftCode').focus();return window.cognitiveNotice&&window.cognitiveNotice('标准编号必须以 DS- 开头，只使用大写字母、数字和连字符。',{tone:'warn'})}if(STANDARDS.some(item=>item.code===code)){document.getElementById('draftCode').focus();return window.cognitiveNotice&&window.cognitiveNotice('标准编号已存在。',{tone:'warn'})}const draft={code,version:'0.1.0',term_ref:termRef,en,data_type:dataType,domain,nullable:true,business_rule:rule,source,security,status:'draft',binds:[],local_draft:true};if(domain==='codeset')draft.codeset=constraint||'待绑定码表';else if(domain==='range')draft.range=constraint||'待补范围';else if(constraint)draft.format=constraint;const stored=readStandardDrafts();stored.unshift(draft);localStorage.setItem(STANDARD_DRAFT_KEY,JSON.stringify(stored));STANDARDS.unshift(draft);closeStandardDialog();curPage=1;statusFilter='all';renderList();const note=document.getElementById('standardDraftNote');note.className='draft-note open';note.innerHTML=`<b>${code}</b> 已保存为本地草稿 · 术语 ${TERMS[termRef]?.label||termRef} · v0.1.0。下一步在知识项目中补充样例和发布验证。`;event.target.reset();window.cognitiveNotice&&window.cognitiveNotice('数据标准草稿已保存。',{tone:'good'})}
-
-function filtered(){
-  return STANDARDS.filter(s=>{
-    const term=TERMS[s.term_ref]||{};
-    if(domainFilter!=='all'&&s.domain!==domainFilter) return false;
-    if(statusFilter!=='all'&&s.status!==statusFilter) return false;
-    if(searchQ){
-      const hay=[s.code,s.en,term.label,term.en,(term.synonyms||[]).join(' ')].join(' ').toLowerCase();
-      if(!hay.includes(searchQ)) return false;
-    }
-    return true;
-  });
+const FIELD_LABELS={customer_no:'客户编号',customer_name:'客户名称',gender_code:'性别代码',trade_amount:'交易金额',credit_limit:'授信额度',tax_amount:'税额',id_card_no:'证件号码',id_type:'证件类型',mobile_no:'手机号码',currency_code:'币种代码',uscc:'统一社会信用代码',email:'电子邮箱',business_date:'业务日期',industry_code:'行业代码'};
+const STATUS={active:'已生效',draft:'草稿',deprecated:'已弃用',superseded:'已替代'};
+const query=new URLSearchParams(location.search),isFixture=query.get('fixture')==='data-standard-registry-demo';
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const stdKey=s=>s?.code+'@'+s?.version;
+const fieldName=s=>s.label||FIELD_LABELS[s.en]||s.en;
+const standardAsset=s=>({kind:'value_type',id:s.code,version:s.version});
+const topicFor=s=>CognitiveGroups.groupsFor(standardAsset(s))[0]?.id||'ungrouped';
+let selectedCategory=query.get('group')||'all';
+let searchQ=query.get('q')||'',domainFilter=['codeset','range','free'].includes(query.get('value_domain'))?query.get('value_domain'):'all',statusFilter=Object.hasOwn(STATUS,query.get('status'))?query.get('status'):'all';
+let curPage=Math.max(1,Number(query.get('page'))||1),pageSize=[8,15,30].includes(Number(query.get('page_size')))?Number(query.get('page_size')):8;
+let editingKey=null,directoryCollapsed=window.matchMedia('(max-width:760px)').matches;
+const directoryStorage='cognitive-standards-directory-collapsed-v1';
+try{const stored=localStorage.getItem(directoryStorage);if(stored!==null)directoryCollapsed=stored==='1'}catch(_){}
+function inCategory(s){return CognitiveGroups.matches(standardAsset(s))}
+function categoryLabel(id){const ids=id?[id]:CognitiveGroups.selected();if(!ids.length)return '全部 Value Types';return ids.map(key=>key==='ungrouped'?'未分组':CognitiveGroups.read().groups.find(g=>g.id===key)?.name||'已移除分组').join(' / ')}
+function currentUrl(key=null){const url=new URL(location.href);if(key)url.searchParams.set('std',key);else url.searchParams.delete('std');url.searchParams.delete('new');return window.CognitiveWorkspace?.url(url.href)||url.href}
+function syncUrl(){const url=new URL(location.href);for(const [name,value,empty] of [['group',CognitiveGroups.selected().join(','),''],['q',searchQ,''],['value_domain',domainFilter,'all'],['status',statusFilter,'all'],['page',curPage,1],['page_size',pageSize,8]]){if(value===empty)url.searchParams.delete(name);else url.searchParams.set(name,value)}history.replaceState(null,'',url)}
+function filterStd(q){searchQ=q;curPage=1;renderList()}
+function filterDomain(value){domainFilter=value;curPage=1;renderList()}
+function filterStatus(value){statusFilter=value;curPage=1;renderList()}
+function setPageSize(value){pageSize=Number(value);curPage=1;renderList()}
+function gotoPage(page){curPage=page;renderList()}
+function chooseCategory(id){CognitiveGroups.choose(id==='all'?[]:[id])}
+function clearFilters(){searchQ='';domainFilter='all';statusFilter='all';curPage=1;CognitiveGroups.choose([])}
+function toggleDirectory(){directoryCollapsed=!directoryCollapsed;try{localStorage.setItem(directoryStorage,directoryCollapsed?'1':'0')}catch(_){}applyDirectory();if(directoryCollapsed)document.getElementById('expandDirectory').focus();else document.querySelector('.std-directory-head button').focus()}
+function applyDirectory(){document.getElementById('standardLayout').classList.toggle('directory-collapsed',directoryCollapsed);document.querySelector('.std-directory').hidden=directoryCollapsed;document.getElementById('expandDirectory').hidden=!directoryCollapsed;document.getElementById('expandDirectory').setAttribute('aria-expanded',String(!directoryCollapsed))}
+function renderDirectory(){CognitiveGroups.renderDirectory(document.getElementById('standardDirectory'),'value_type',STANDARDS.map(standardAsset),document.getElementById('categorySearch').value)}
+function filtered(){return STANDARDS.filter(s=>{const term=TERMS[s.term_ref]||{};return inCategory(s)&&(domainFilter==='all'||s.domain===domainFilter)&&(statusFilter==='all'||s.status===statusFilter)&&(!searchQ||[s.code,s.en,fieldName(s),term.label,term.en,...(term.synonyms||[])].join(' ').toLowerCase().includes(searchQ.toLowerCase()))})}
+function domainCell(s){const chips=[];
+ if(s.domain==='codeset')chips.push(`<span class="dm codeset">Code Set <code>${esc(s.codeset)}</code></span>`);
+ if(s.domain==='range')chips.push(`<span class="dm range">Range <code>${esc(s.range)}</code></span>`);
+ if(s.format)chips.push(`<span class="dm free" title="${esc(s.format)}">Regex</span>`);
+ if(s.max_length)chips.push(`<span class="dm free">Length ≤ ${esc(s.max_length)}</span>`);
+ if(s.precision!=null)chips.push(`<span class="dm free">Scale ${esc(s.precision)}</span>`);
+ return `<span class="std-constraints">${chips.join('')||'<span class="dm free">Base Type only</span>'}</span>`;
 }
-function domainCell(s){
-  if(s.domain==='codeset') return '<span class="dm codeset">码表 '+(s.codeset||'')+'</span>';
-  if(s.domain==='range') return '<span class="dm range">范围 '+(s.range||'')+'</span>';
-  return '<span class="dm free">自由</span>';
-}
-function typeCell(s){
-  let t=s.data_type;
-  if(s.max_length) t+='('+s.max_length+')';
-  else if(s.precision!=null) t+=',2';
-  return '<span class="badge-type">'+t+'</span>';
-}
-
+function typeCell(s){return `<code class="badge-type">${esc(s.data_type==='enum'?'string':s.data_type)}</code>`}
+function statusCell(s){return `<span class="st ${esc(s.status)}">${STATUS[s.status]||esc(s.status)}</span>`}
+function activityId(s){return 'business-map-data-standard.html:'+stdKey(s)}
+function starButton(s){const starred=window.CognitiveActivity?.isStarred(activityId(s))||false;return `<button type="button" class="std-star" data-star="${esc(stdKey(s))}" aria-label="${starred?'取消收藏':'收藏'} ${esc(fieldName(s))}" aria-pressed="${starred}">${starred?'★':'☆'}</button>`}
+function toggleStandardStar(key){const s=STANDARDS.find(item=>stdKey(item)===key);if(!s)return;window.CognitiveActivity?.toggle({id:activityId(s),title:fieldName(s),kind:'Value Type',href:currentUrl(key)});if(query.get('std'))renderDetail(query.get('std'));else renderList()}
 function renderList(){
-  const all=filtered();
-  const total=all.length;
-  const pages=Math.max(1,Math.ceil(total/pageSize));
-  if(curPage>pages) curPage=pages;
-  const start=(curPage-1)*pageSize;
-  const rows=all.slice(start,start+pageSize);
-  document.getElementById('stdTableBody').innerHTML=rows.map(s=>{
-    const term=TERMS[s.term_ref]||{};
-    return '<tr class="row" onclick="openStd(\''+stdKey(s)+'\')">'
-      +'<td><span class="t-name">'+s.code+'</span><span class="t-code">v'+s.version+'</span></td>'
-      +'<td>'+term.label+' <span class="t-code">'+s.en+'</span></td>'
-      +'<td>'+typeCell(s)+'</td>'
-      +'<td>'+domainCell(s)+'</td>'
-      +'<td>'+term.label+' <span class="t-code">'+s.term_ref+'</span></td>'
-      +'<td><span class="st '+s.status+'">'+s.status+'</span></td>'
-      +'<td class="t-go">›</td>'
-    +'</tr>';
-  }).join('') || '<tr><td colspan="7" style="color:#8A847C;padding:18px">无匹配的数据标准</td></tr>';
-  document.getElementById('pager').innerHTML=
-    '<span class="pg-size">每页 <select onchange="setPageSize(this.value)">'
-      +[8,15,30].map(n=>'<option value="'+n+'"'+(n===pageSize?' selected':'')+'>'+n+'</option>').join('')
-      +'</select> 条</span>'
-    +'<span class="pg-info">共 '+total+' 条 · 第 '+curPage+' / '+pages+' 页</span>'
-    +'<button class="pg-btn" onclick="gotoPage('+(curPage-1)+')"'+(curPage<=1?' disabled':'')+'>‹ 上一页</button>'
-    +'<button class="pg-btn" onclick="gotoPage('+(curPage+1)+')"'+(curPage>=pages?' disabled':'')+'>下一页 ›</button>';
+ const all=filtered(),total=all.length,pages=Math.max(1,Math.ceil(total/pageSize));curPage=Math.max(1,Math.min(curPage,pages));syncUrl();
+ document.getElementById('standardSearch').value=searchQ;document.getElementById('standardDomainFilter').value=domainFilter;document.getElementById('standardStatusFilter').value=statusFilter;
+ document.getElementById('standardCount').textContent=STANDARDS.length+' Value Types';document.getElementById('categoryPath').textContent=categoryLabel();document.getElementById('clearFilters').hidden=!CognitiveGroups.selected().length&&!searchQ&&domainFilter==='all'&&statusFilter==='all';
+ document.getElementById('stdTableBody').innerHTML=all.slice((curPage-1)*pageSize,curPage*pageSize).map(s=>`<tr><td><a class="std-name-link" href="${esc(currentUrl(stdKey(s)))}">${esc(fieldName(s))}</a><code class="std-field-name">${esc(s.en)}</code></td><td><code class="std-code">${esc(s.code)}</code><code class="std-version">v${esc(s.version)}</code></td><td>${typeCell(s)}</td><td>${domainCell(s)}</td><td><a class="std-term-link" href="${esc(window.CognitiveWorkspace?.url('glossary.html?view=catalog')||'glossary.html?view=catalog')}">${esc(TERMS[s.term_ref]?.label||s.term_ref)}</a><code class="std-term-ref">${esc(s.term_ref)}</code></td><td>${statusCell(s)}</td><td><div class="std-row-actions">${starButton(s)}<button type="button" class="ag-membership" data-groups-for="${esc(stdKey(s))}" aria-label="调整 ${esc(fieldName(s))} 的分组">分组</button><a class="std-open" aria-label="查看 ${esc(fieldName(s))}" href="${esc(currentUrl(stdKey(s)))}">↗</a></div></td></tr>`).join('');
+ document.getElementById('standardEmpty').hidden=total>0;
+ document.getElementById('pager').innerHTML=`<span class="pg-info" aria-live="polite">共 <b id="standardTotal">${total}</b> 条</span><label class="pg-size">每页 <select aria-label="每页条数" onchange="setPageSize(this.value)">${[8,15,30].map(n=>`<option value="${n}" ${n===pageSize?'selected':''}>${n} 条</option>`).join('')}</select></label><span class="pg-info">${curPage} / ${pages}</span><button type="button" class="pg-btn" aria-label="上一页" onclick="gotoPage(${curPage-1})" ${curPage<=1?'disabled':''}>‹</button><button type="button" class="pg-btn" aria-label="下一页" onclick="gotoPage(${curPage+1})" ${curPage>=pages?'disabled':''}>›</button>`;
 }
-
 function renderDetail(key){
-  const s=STANDARDS.find(x=>stdKey(x)===key);
-  const view=document.getElementById('detailView');
-  if(!s){
-    view.innerHTML='<div class="detail-top"><a class="btn" href="business-map-data-standard.html">← 返回列表</a></div><div class="detail-card">未找到数据标准 <code>'+key+'</code>。</div>';
-    return;
-  }
-  const term=TERMS[s.term_ref]||{};
-  const nameSource='<div class="name-source">'
-    +'<div class="ns-kicker">命名来源 · 业务术语 <a href="glossary.html">在术语中查看 ›</a></div>'
-    +'<div class="ns-row">'
-    +'<span>标准名</span><b>'+term.label+(term.en?' / '+term.en:'')+'</b>'
-    +'<span>同义词</span><div>'+((term.synonyms||[]).map(x=>'<span class="syn-chip">'+x+'</span>').join('')||'—')+'</div>'
-    +'<span>定义</span><b style="font-weight:600">'+term.definition+'</b>'
-    +'</div>'
-    +'<div class="ns-note">同义词与定义来自术语 <b>'+s.term_ref+'</b>，数据标准只引用不复制。按同义词检索时，走 术语→同义词 反查到本标准。</div>'
-  +'</div>';
-  const meta='<div class="std-meta">'
-    +'<div><strong>数据类型</strong>'+typeCell(s)+'</div>'
-    +'<div><strong>值域</strong>'+domainCell(s)+'</div>'
-    +(s.format?'<div class="full"><strong>格式</strong><code style="font-family:\'SF Mono\',Menlo,monospace">'+s.format+'</code></div>':'')
-    +(s.unit?'<div><strong>单位</strong>'+s.unit+'</div>':'')
-    +'<div><strong>可空</strong>'+(s.nullable?'是':'否 — 必填')+'</div>'
-    +'<div><strong>安全级别</strong>'+s.security+'</div>'
-    +'<div><strong>权威来源</strong>'+s.source+'</div>'
-    +'<div><strong>状态</strong><span class="st '+s.status+'">'+s.status+'</span></div>'
-    +(s.business_rule?'<div class="full"><strong>业务规则</strong>'+s.business_rule+'</div>':'')
-  +'</div>';
-  let domHtml='';
-  if(s.domain==='codeset'){
-    const cs=CODESETS[s.codeset];
-    if(cs){
-      domHtml='<div class="dom-section"><div class="dom-title">值域 · 码表 '+cs.code+' · '+cs.name+'（'+cs.maintainer+'）</div>'
-        +'<table class="codeset-table"><thead><tr><th>码值</th><th>含义</th></tr></thead><tbody>'
-        +cs.items.map(i=>'<tr><td class="cs-code">'+i.code+'</td><td>'+i.label+'</td></tr>').join('')
-        +'</tbody></table></div>';
-    }
-  }else if(s.domain==='range'){
-    domHtml='<div class="dom-section"><div class="dom-title">值域 · 范围约束</div><div class="dom-note">取值约束：<b>'+s.range+'</b>'+(s.unit?'，单位 '+s.unit:'')+(s.precision!=null?'，精度 '+s.precision+' 位小数':'')+'</div></div>';
-  }else{
-    domHtml='<div class="dom-section"><div class="dom-title">值域 · 自由取值</div><div class="dom-note">无受控码表，'+(s.format?'仅受格式约束 '+s.format:'仅受类型与长度约束')+'。</div></div>';
-  }
-  const binds='<div class="bind-section"><div class="bind-title">绑定对象属性（'+s.binds.length+'）</div>'
-    +s.binds.map(b=>'<span class="bind-item">'+b+'</span>').join('')+'</div>';
-  view.innerHTML='<div class="detail-top">'
-    +'<a class="btn" href="business-map-data-standard.html">← 返回列表</a>'
-    +'<div class="detail-head">'+s.code+'<code>v'+s.version+'</code></div>'
-    +'<a class="btn" href="glossary.html">查看术语</a></div>'
-    +'<div class="detail-sub">'+term.label+' · '+s.en+'</div>'
-    +'<div class="detail-card">'+nameSource+meta+domHtml+binds+'</div>';
+ const s=STANDARDS.find(item=>stdKey(item)===key),view=document.getElementById('detailView');
+ if(!s){view.innerHTML=`<a class="std-back" href="${esc(currentUrl())}">← 返回 Value Types</a><div class="std-empty"><b>未找到 Value Type</b><p>${esc(key)}</p></div>`;return}
+ const term=TERMS[s.term_ref]||{};
+ const valueDomain=s.domain==='codeset'?CODESETS[s.codeset]:null;
+ const domainHtml=valueDomain?`<table class="codeset-table"><thead><tr><th>码值</th><th>含义</th></tr></thead><tbody>${valueDomain.items.map(item=>`<tr><td><code>${esc(item.code)}</code></td><td>${esc(item.label)}</td></tr>`).join('')}</tbody></table>`:`<p class="dom-note">${s.domain==='range'?'范围约束：'+esc(s.range):s.format?'格式约束：<code>'+esc(s.format)+'</code>':'按数据类型与长度校验，无受控码表。'}</p>`;
+ view.innerHTML=`<a class="std-back" href="${esc(currentUrl())}">← 返回 Value Types</a><header class="std-detail-heading"><div><small>${esc(categoryLabel(topicFor(s)))}</small><h1>${esc(fieldName(s))} ${starButton(s)}</h1><p><code>${esc(s.code)}</code><code>v${esc(s.version)}</code>${statusCell(s)}</p></div>${s.local_draft&&!window.CognitiveWorkspace?.readOnly?`<button type="button" class="btn primary" onclick="newStandard('${esc(key)}')">编辑草稿</button>`:''}</header>
+ <div class="std-detail-grid"><section class="detail-card"><h2>Value Type Definition</h2><div class="std-meta"><div><strong>API Name</strong><code>${esc(s.en)}</code></div><div><strong>Base Type</strong>${typeCell(s)}</div><div><strong>Constraint Type</strong>${domainCell(s)}</div><div><strong>可空</strong>${s.nullable?'是':'否 · 必填'}</div>${s.unit?`<div><strong>单位</strong>${esc(s.unit)}</div>`:''}<div><strong>安全级别</strong>${esc(s.security)}</div><div><strong>权威来源</strong>${esc(s.source)}</div><div class="full"><strong>业务口径与校验规则</strong><p>${esc(s.business_rule)}</p></div></div><div class="dom-section"><h2>Constraints</h2>${valueDomain?`<p class="std-section-meta"><code>${esc(valueDomain.code)}</code> · ${esc(valueDomain.name)} · ${esc(valueDomain.maintainer)}</p>`:''}${domainHtml}</div><div class="bind-section"><h2>Property Bindings <span>${s.binds.length}</span></h2>${s.binds.map(bind=>`<span class="bind-item">${esc(bind)}</span>`).join('')||'<p class="dom-note">尚未绑定对象属性。草稿保存不会自动建立绑定。</p>'}</div></section>
+ <aside class="detail-card std-term-card"><span class="std-section-meta">命名来源</span><h2>${esc(term.label||s.term_ref)}</h2><code>${esc(s.term_ref)}</code><p>${esc(term.definition)}</p><h3>同义词</h3><div>${(term.synonyms||[]).map(name=>`<span class="syn-chip">${esc(name)}</span>`).join('')}</div><a class="std-term-link" href="${esc(window.CognitiveWorkspace?.url('glossary.html?view=catalog')||'glossary.html?view=catalog')}">查看 Terminology ↗</a><p class="std-section-meta">Terminology 维护业务含义与同义词；Value Type 包装 Base Type，供多个 Object Types 的 Properties 复用。Struct Type 用于复合字段结构。</p></aside></div>`;
 }
+function updateConstraint(){const value=document.getElementById('draftDomain').value,field=document.getElementById('constraintField');const old=document.getElementById('draftConstraint').value;field.innerHTML=value==='codeset'?`<label for="draftConstraint">受控码表 *</label><select id="draftConstraint" required>${Object.values(CODESETS).map(cs=>`<option value="${cs.code}">${cs.code} · ${cs.name}</option>`).join('')}</select>`:`<label for="draftConstraint">${value==='range'?'范围约束 *':'格式约束（可选）'}</label><input id="draftConstraint" maxlength="500" ${value==='range'?'required':''} placeholder="${value==='range'?'例如：>= 0':'可选：正则表达式'}">`;if(value!=='codeset'||CODESETS[old])document.getElementById('draftConstraint').value=old}
+function newStandard(key=null){
+ if(!isFixture)return;
+ if(window.CognitiveWorkspace?.readOnly){window.cognitiveNotice?.('已批准 Value Types 只读，请先从顶部提出变更。');return}
+ const s=STANDARDS.find(item=>stdKey(item)===key);if(key&&!s?.local_draft)return;
+ editingKey=s?key:null;document.querySelector('#standardDialog form').reset();document.getElementById('standardFormError').textContent='';
+ document.querySelector('#standardDialog h2').textContent=s?'编辑 Value Type 草稿':'新建 Value Type';
+ document.getElementById('draftTerm').innerHTML=Object.entries(TERMS).map(([ref,term])=>`<option value="${ref}">${esc(term.label)} · ${ref}</option>`).join('');
+ document.getElementById('draftTopic').innerHTML='<option value="ungrouped">暂不分组</option>'+CognitiveGroups.read().groups.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+ const mapping={draftCode:'code',draftTerm:'term_ref',draftLabel:'label',draftEn:'en',draftTopic:'topic',draftType:'data_type',draftDomain:'domain',draftSource:'source',draftSecurity:'security',draftRule:'business_rule'};
+ if(s)for(const [id,prop] of Object.entries(mapping))document.getElementById(id).value=prop==='label'?fieldName(s):prop==='topic'?topicFor(s):prop==='data_type'&&s.data_type==='enum'?'string':s[prop]||'';
+ else document.getElementById('draftTopic').value=CognitiveGroups.selected()[0]||'ungrouped';
+ document.getElementById('draftMaxLength').value=s?.max_length??'';document.getElementById('draftScale').value=s?.precision??'';document.getElementById('draftCode').readOnly=!!s;updateConstraint();if(s)document.getElementById('draftConstraint').value=s.codeset||s.range||s.format||'';
+ document.getElementById('standardDialog').showModal();document.getElementById('draftCode').focus();
+}
+function closeStandardDialog(){document.getElementById('standardDialog').close()}
+function saveStandardDraft(event){
+ event.preventDefault();if(!isFixture||window.CognitiveWorkspace?.readOnly)return;
+ const get=id=>document.getElementById(id).value.trim(),code=get('draftCode').toUpperCase(),en=get('draftEn'),term_ref=get('draftTerm'),domain=get('draftDomain'),constraint=get('draftConstraint'),label=get('draftLabel'),source=get('draftSource'),business_rule=get('draftRule'),topic=get('draftTopic');
+ const fail=message=>{document.getElementById('standardFormError').textContent=message};
+ if(!/^DS-[A-Z0-9-]+$/.test(code)||!/^[a-z][a-z0-9_]*$/.test(en))return fail('请检查 DS- 编号和 API Name 格式。');
+ if(STANDARDS.some(s=>s.code===code&&stdKey(s)!==editingKey))return fail('Value Type ID 已存在，请使用唯一编号。');
+ if(!label||!source||!business_rule||!TERMS[term_ref]||(topic!=='ungrouped'&&!CognitiveGroups.read().groups.some(group=>group.id===topic)))return fail('请补全名称、术语、来源和业务规则。');
+ if(domain==='codeset'&&!CODESETS[constraint]||domain==='range'&&!constraint)return fail('请选择已登记码表，或补充范围约束。');
+ if(domain==='free'&&constraint&&get('draftType')!=='string')return fail('Regex 约束仅适用于 string。');
+ if(domain==='range'&&!['integer','decimal','date','datetime'].includes(get('draftType')))return fail('Range 约束需要数值或日期 Base Type。');
+ if(domain==='codeset'&&get('draftType')!=='string')return fail('当前 Code Sets 使用 string 编码。');
+ if(domain==='free'&&constraint){try{new RegExp(constraint)}catch(_){return fail('格式约束不是有效的正则表达式。')}}
+ const maxLength=get('draftMaxLength'),scale=get('draftScale'),baseType=get('draftType');
+ if(!['string','integer','decimal','date','datetime','boolean'].includes(baseType))return fail('请选择已支持的 Base Type。');
+ if(maxLength&&(baseType!=='string'||!Number.isInteger(Number(maxLength))||Number(maxLength)<1||Number(maxLength)>1000000))return fail('Max Length 仅适用于 string，取值为 1–1000000 的整数。');
+ if(scale&&(baseType!=='decimal'||!Number.isInteger(Number(scale))||Number(scale)<0||Number(scale)>18))return fail('Decimal Scale 仅适用于 decimal，取值为 0–18 的整数。');
+ const previous=STANDARDS.find(s=>stdKey(s)===editingKey);
+ const draft={...(previous||{}),code,version:previous?.version||'0.1.0',term_ref,label,en,topic,data_type:get('draftType'),domain,nullable:previous?.nullable??true,business_rule,source,security:get('draftSecurity'),status:'draft',binds:previous?.binds||[],local_draft:true};
+ delete draft.codeset;delete draft.range;delete draft.format;delete draft.max_length;delete draft.precision;
+ if(maxLength)draft.max_length=Number(maxLength);if(scale)draft.precision=Number(scale);
+ if(domain==='codeset')draft.codeset=constraint;else if(domain==='range')draft.range=constraint;else if(constraint)draft.format=constraint;
+ if(!window.CognitiveWorkspace?.recordDraft('standard:'+stdKey(draft),label,'ValueType',draft,previous||null))return fail('草稿未保存，请保留当前输入并重试。');
+ if(topic!=='ungrouped'){const groupState=CognitiveGroups.read(),target=groupState.groups.find(g=>g.id===topic);if(target&&!target.members.some(m=>CognitiveGroups.same(m,standardAsset(draft)))){target.members.push(standardAsset(draft));CognitiveGroups.commit(groupState,groupState.revision,'membership')}}
+ const i=STANDARDS.findIndex(s=>stdKey(s)===editingKey);if(i>=0)STANDARDS.splice(i,1,draft);else STANDARDS.unshift(draft);
+ const savedUrl=new URL(location.href);savedUrl.searchParams.delete('new');history.replaceState(null,'',savedUrl);closeStandardDialog();curPage=1;renderDirectory();if(query.get('std'))renderDetail(query.get('std'));else renderList();window.cognitiveNotice?.('Value Type 已保存到当前范围的 ChangeSet。',{tone:'good'});
+}
+function startStandards(){
+ if(!isFixture){document.body.classList.remove('ux-context-pending');document.body.classList.add('std-context-unavailable');document.getElementById('standardGate').hidden=false;document.getElementById('standardGateTitle').textContent=query.has('fixture')?'无法识别 Value Type 仓库样例':query.has('registry_snapshot_id')||query.has('standard_revision')?'等待 Value Type Repository':'请选择 Value Type 仓库上下文';return}
+ document.body.classList.remove('ux-context-pending');
+ const saved=window.CognitiveWorkspace?.readOnly?[]:window.CognitiveWorkspace?.readDraft().items||[];
+ // Preserve legacy project drafts; never import unscoped local records into shared packages.
+ let legacy=[];if(window.CognitiveWorkspace?.scope==='project'){try{const raw=JSON.parse(localStorage.getItem('cognitive-data-standard-drafts-v1')||'[]');if(Array.isArray(raw))legacy=raw}catch(_){window.cognitiveNotice?.('旧 Value Type 草稿无法读取，原记录已保留。',{tone:'warn'})}}
+ for(const draft of [...saved.filter(item=>['ValueType','DataStandard'].includes(item.kind)).map(item=>item.data),...legacy]){
+  if(!draft||typeof draft.code!=='string'||!/^DS-[A-Z0-9-]+$/.test(draft.code)||!/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(draft.version)||!draft.local_draft||!Array.isArray(draft.binds)||STANDARDS.some(s=>stdKey(s)===stdKey(draft)))continue;
+  STANDARDS.unshift(draft);
+ }
+ window.addEventListener('cognitive-group-filter',()=>{curPage=1;renderDirectory();renderList()});
+ window.addEventListener('cognitive-groups-changed',()=>{renderDirectory();if(!query.get('std'))renderList()});
+ document.addEventListener('click',event=>{const button=event.target.closest('[data-star]');if(button)toggleStandardStar(button.dataset.star);const groupButton=event.target.closest('[data-groups-for]');if(groupButton){const asset=STANDARDS.find(s=>stdKey(s)===groupButton.dataset.groupsFor);if(asset)CognitiveGroups.editMembership(standardAsset(asset))}});
+ const detail=query.get('std');
+ if(detail){document.getElementById('listView').hidden=true;document.getElementById('detailView').hidden=false;renderDetail(detail)}
+ else{renderDirectory();renderList();applyDirectory()}
 
-function render(){
-  const key=detailKey();
-  const listView=document.getElementById('listView');
-  const detailView=document.getElementById('detailView');
-  if(key){
-    listView.style.display='none';
-    detailView.style.display='';
-    renderDetail(key);
-  }else{
-    detailView.style.display='none';
-    listView.style.display='';
-    renderList();
-  }
+ if(query.get('new')==='1')newStandard();
 }
-render();
-if(new URLSearchParams(location.search).get('new')==='1')setTimeout(newStandard,0);
-</script>
-<script src="ux-authenticity-guard.js"></script>
-</body>
-</html>
+// Expose identity before the shared navigation records the current visit.
+window.CognitiveStandardPage={get current(){
+ if(!isFixture||!query.get('std'))return null;
+ const key=query.get('std'),saved=window.CognitiveWorkspace?.readOnly?[]:window.CognitiveWorkspace?.readDraft().items||[];
+ const s=STANDARDS.find(s=>stdKey(s)===key)||saved.find(item=>['ValueType','DataStandard'].includes(item.kind)&&stdKey(item.data)===key)?.data;
+ return s?{id:activityId(s),title:fieldName(s),kind:'Value Type'}:null;
+}};
+if(isFixture)document.body.classList.remove('ux-context-pending');else document.body.classList.add('std-context-unavailable');
+document.addEventListener('DOMContentLoaded',startStandards,{once:true});
+</script></body></html>

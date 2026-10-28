@@ -3,7 +3,7 @@
     <!-- 页头 -->
     <div class="page-head">
       <div class="page-head-text">
-        <h1 class="page-title">{{ t('cognitive.glossary.title') }}</h1>
+        <h1 class="page-title">Terminology</h1>
         <p class="page-sub">{{ t('cognitive.glossary.subtitle') }}</p>
       </div>
     </div>
@@ -16,7 +16,7 @@
         :class="['tab', { active: activeTab === tab.key }]"
         type="button"
         @click="activeTab = tab.key">
-        {{ t(tab.label) }}
+        {{ tab.key === GlossaryTabEnum.Category ? 'Groups' : t(tab.label) }}
       </button>
     </div>
 
@@ -87,6 +87,7 @@
           <span class="panel-count">{{ termRows.length }} {{ t('cognitive.glossary.totalCountSuffix') }}</span>
         </div>
         <div class="panel-body">
+          <GroupFilter kind="terminology" />
           <input v-model="termSearch" class="g-search" :placeholder="`🔍 ${t('cognitive.glossary.searchTerms')}`">
           <ServiceGapState
             v-if="termsResult.state === ServiceStateEnum.Error"
@@ -124,6 +125,7 @@
                   <input v-else v-model="row.note" class="cell-input">
                 </td>
                 <td class="ops">
+                  <AssetGroups :asset="{kind:'terminology',id:row.id}" @changed="loadTerms" />
                   <button class="op-btn" :title="row.editing ? t('cognitive.glossary.opsSave') : t('cognitive.glossary.opsEdit')" @click="toggleEditTerm(row)">{{ row.editing ? '✓' : '✎' }}</button>
                   <button class="op-btn del" :title="t('cognitive.glossary.opsDelete')" @click="deleteTerm(row)">✕</button>
                 </td>
@@ -353,65 +355,7 @@
       </section>
     </div>
 
-    <!-- ── 分类 (只读 · 消费知识建模 CategoryDef) ── -->
-    <div v-show="activeTab === GlossaryTabEnum.Category" class="pane">
-      <div class="pane-head">
-        <div>
-          <h2 class="pane-title">{{ t('cognitive.glossary.categoryPaneTitle') }}</h2>
-          <p class="pane-sub">{{ t('cognitive.glossary.categoryPaneSubtitle') }}</p>
-        </div>
-      </div>
-      <div class="layout cat-layout">
-        <aside class="panel cat-tree">
-          <div class="panel-head-row">
-            <span>{{ t('cognitive.glossary.catTreeTitle') }}</span>
-            <span class="cat-readonly-tag">{{ t('cognitive.glossary.readonly') }}</span>
-          </div>
-          <div class="panel-body cat-body">
-            <ServiceGapState
-              v-if="categoryResult.state === ServiceStateEnum.Error"
-              :state="categoryResult.state"
-              :message="categoryResult.message"
-              @retry="loadCategories" />
-            <ServiceGapState
-              v-else-if="categoryResult.state === ServiceStateEnum.Gap"
-              :state="categoryResult.state"
-              :message="categoryResult.message" />
-            <template v-else-if="categoryResult.data?.nodes">
-              <template v-for="node in categoryResult.data.nodes" :key="node.key">
-                <div
-                  :class="['cat-node', { active: selectedCatKey === node.key }]"
-                  @click="selectedCatKey = node.key">
-                  <span class="cat-node-label">{{ node.label }}</span>
-                  <span class="cnt">{{ node.count }}</span>
-                </div>
-                <div
-                  v-for="child in node.children"
-                  :key="child.key"
-                  :class="['cat-node', 'child', { active: selectedCatKey === child.key }]"
-                  @click="selectedCatKey = child.key">
-                  <span class="cat-node-label">{{ child.label }}</span>
-                  <span class="cnt">{{ child.count }}</span>
-                </div>
-              </template>
-            </template>
-            <div v-else class="empty-hint">{{ t('cognitive.glossary.empty') }}</div>
-          </div>
-        </aside>
-        <section class="panel cat-detail-panel">
-          <div class="cat-detail-body">
-            <ServiceGapState
-              v-if="!selectedCatKey"
-              :state="ServiceStateEnum.Empty"
-              :message="t('cognitive.glossary.catSelectHint')" />
-            <ServiceGapState
-              v-else
-              :state="ServiceStateEnum.Gap"
-              :message="t('cognitive.glossary.categoryDetailGap')" />
-          </div>
-        </section>
-      </div>
-    </div>
+    <div v-show="activeTab === GlossaryTabEnum.Category" class="pane"><h2>Groups</h2><p>术语与 Value Types、Object Types 共用同一份分组。</p><router-link :to="{name:'CognitiveGroups',query:groupScope(route.query)}">前往管理与设置 → 分组管理</router-link></div>
 
     <!-- ── 新建领域弹窗 ── -->
     <n-modal v-model:show="domainModalVisible" preset="card" :title="t('cognitive.glossary.createDomain')" style="width: 420px">
@@ -468,11 +412,16 @@ import { t } from '@dintal/i18n'
 import { NButton, NInput, NModal, NUpload, useDialog, useMessage } from 'naive-ui'
 import type { UploadFileInfo } from 'naive-ui'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import GroupFilter from '../components/GroupFilter.vue'
+import AssetGroups from '../components/AssetGroups.vue'
+import { groupScope } from '../api/groups.api'
+const route=useRoute()
 import {
   createGlossaryDictEntry,
   createGlossaryDomain,
   createGlossaryTerm,
-  getGlossaryCategories,
+  updateGlossaryTerm,
   getGlossaryDictionaries,
   getGlossaryDictionaryEntries,
   getGlossaryDomains,
@@ -548,17 +497,7 @@ interface DomainsData {
   total: number
 }
 
-interface CategoryNode {
-  key: string
-  label: string
-  count: number
-  children?: CategoryNode[]
-}
 
-interface CategoriesData {
-  total: number
-  nodes: CategoryNode[] | null
-}
 
 // ── 编辑行类型 ───────────────────────────────────────────────────────────────
 
@@ -596,12 +535,10 @@ const synonymsResult = ref<ServiceResult<{ items: SynonymItem[] }>>({ state: Ser
 const dictionariesResult = ref<ServiceResult<{ items: DictionaryItem[] }>>({ state: ServiceStateEnum.Gap, data: null, message: '' })
 const dictEntriesResult = ref<ServiceResult<DictEntriesData>>({ state: ServiceStateEnum.Empty, data: null, message: '' })
 const domainsResult = ref<ServiceResult<DomainsData>>({ state: ServiceStateEnum.Gap, data: null, message: '' })
-const categoryResult = ref<ServiceResult<CategoriesData>>({ state: ServiceStateEnum.Gap, data: null, message: '' })
 
-const activeTab = ref<GlossaryTab>(GlossaryTabEnum.Overview)
+const activeTab = ref<GlossaryTab>(GlossaryTabEnum.Term)
 const selectedDictKey = ref('')
 const selectedDomainKey = ref('')
-const selectedCatKey = ref('')
 const termSearch = ref('')
 const synSearch = ref('')
 
@@ -707,7 +644,7 @@ const tabs: { key: GlossaryTab; label: string }[] = [
   { key: GlossaryTabEnum.Synonym, label: 'cognitive.glossary.tabSynonym' },
   { key: GlossaryTabEnum.Dictionary, label: 'cognitive.glossary.tabDictionary' },
   { key: GlossaryTabEnum.Domain, label: 'cognitive.glossary.tabDomain' },
-  { key: GlossaryTabEnum.Category, label: 'cognitive.glossary.tabCategory' }
+  { key: GlossaryTabEnum.Category, label: 'Groups' }
 ]
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -733,7 +670,7 @@ async function commitNewTerm(): Promise<void> {
   const payload: CreateTermPayload = {
     term,
     definition: newTerm.definition.trim() || undefined,
-    usage: newTerm.note.trim() || undefined
+    note: newTerm.note.trim() || undefined
   }
   const res = await createGlossaryTerm(payload)
   creatingTerm.value = false
@@ -751,8 +688,10 @@ async function commitNewTerm(): Promise<void> {
   }
 }
 
-function toggleEditTerm(row: TermRow): void {
-  row.editing = !row.editing
+async function toggleEditTerm(row: TermRow): Promise<void> {
+  if (!row.editing) { row.editing = true; return }
+  const result = await updateGlossaryTerm(row.id, {term:row.term,definition:row.definition,note:row.note})
+  if(result.state===ServiceStateEnum.Ready){row.editing=false;message.success('词条已保存')}else{message.error(result.message || '保存失败，输入已保留')}
 }
 
 function deleteTerm(row: TermRow): void {
@@ -858,15 +797,21 @@ async function handleImportDictionary(): Promise<void> {
   }
 }
 
+watch(() => [route.query.group,route.query.scope,route.query.workspace_id],()=>{termOffset.value=0;void loadTerms()})
+
 // ── Data loaders ─────────────────────────────────────────────────────────────
 
 async function loadStats(): Promise<void> {
   statsResult.value = (await getGlossaryStats()) as ServiceResult<GlossaryStats>
 }
 
+let termRequestID = 0
 async function loadTerms(): Promise<void> {
-  const res = (await getGlossaryTerms()) as ServiceResult<{ items: SourceTerm[] }>
+  const requestID = ++termRequestID
+  const res = (await getGlossaryTerms({ ...groupScope(route.query), group: String(route.query.group || '') })) as ServiceResult<{ items: SourceTerm[] }>
+  if (requestID !== termRequestID) return
   termsResult.value = res
+  termRows.value = []
   if (res.state === ServiceStateEnum.Ready && res.data) {
     termRows.value = res.data.items.map(item => ({
       id: item.id ?? item.term,
@@ -899,10 +844,6 @@ async function loadDomains(): Promise<void> {
   domainsResult.value = (await getGlossaryDomains()) as ServiceResult<DomainsData>
 }
 
-async function loadCategories(): Promise<void> {
-  categoryResult.value = (await getGlossaryCategories()) as ServiceResult<CategoriesData>
-}
-
 async function onSelectDict(key: string): Promise<void> {
   selectedDictKey.value = key
   const res = (await getGlossaryDictionaryEntries(key)) as ServiceResult<DictEntriesData>
@@ -930,7 +871,6 @@ onMounted(() => {
   void loadSynonyms()
   void loadDictionaries()
   void loadDomains()
-  void loadCategories()
 })
 </script>
 

@@ -1,1018 +1,153 @@
 <template>
-  <section class="create-relation-page">
-    <BusinessMapLocalPanel
-      active-section="relations"
-      :show-entity-list="false"
-      @navigate="navigateToSection"
-      @select-entity="selectEntity" />
-
-    <main class="create-main">
-      <a class="back-link" href="#" @click.prevent="goBackToRelations">← 返回关系列表</a>
-
-      <section class="hero-card">
-        <div class="hero-badge">Schema Contract</div>
-
-        <h1 class="page-title">新建关系定义</h1>
-        <p class="page-desc">
-          这里只创建 <strong>RelationDef</strong>：先定义关系名、中文名、描述和可选属性，再选择左右对象并配置结构来源。SQL、规则、LLM、调度和审核都不在这里配置。
-        </p>
-      </section>
-
-      <section class="panel-card">
-        <div class="panel-title"><span>1</span>基本信息</div>
+  <main class="create-main">
+    <div class="create-content">
+      <header class="create-heading">
+        <a href="#" class="back" @click.prevent="goBackToRelations">← 返回 Link Types</a>
+        <h1>新建 Link Type</h1><p>选择两个对象，定义它们之间的业务联系。</p>
+      </header>
+      <p v-if="entityError" class="form-error" role="alert">{{ entityError }} <button type="button" class="text-button" @click="loadEntities">重试</button></p>
+      <form class="relation-form" @submit.prevent="handleCreate">
+        <section class="connection-canvas" aria-label="建立对象联系">
+          <div class="endpoint"><span>源对象 *</span><n-select :value="form.sourceEntity || null" @update:value="form.sourceEntity = $event" :disabled="sourceLocked" :options="entityOptions" :loading="loadingEntities" filterable placeholder="选择源对象" aria-label="源对象" /></div>
+          <div class="connection-cardinality"><n-select v-model:value="form.cardinality" :options="cardinalityOptions" aria-label="关系基数" /><span class="connection-line"></span></div>
+          <div class="endpoint target"><span>目标对象 *</span><n-select :value="form.targetEntity || null" @update:value="form.targetEntity = $event" :options="entityOptions" :loading="loadingEntities" filterable placeholder="选择目标对象" aria-label="目标对象" /></div>
+          <div class="connection-preview">{{ preview }}</div>
+        </section>
         <div class="form-grid">
-          <label class="field">
-            <span>关系 *</span>
-            <n-input v-model:value="form.relationType" placeholder="contains" />
-            <small>英文 type，写入 RelationDef.type。</small>
-          </label>
-          <label class="field">
-            <span>中文名 *</span>
-            <n-input v-model:value="form.label" placeholder="包含任务" />
-            <small>业务用户看到的关系名称。</small>
-          </label>
-          <label class="field">
-            <span>是否支持 timeline *</span>
-            <n-select v-model:value="form.timeline" :options="timelineOptions" />
-            <small>默认 false；可变关系才开启。</small>
-          </label>
-          <label class="field field-full">
-            <span>关系描述 *</span>
-            <n-input v-model:value="form.description" type="textarea" placeholder="专项包含多个任务，任务通过外键字段归属于某个专项。" :autosize="{ minRows: 3 }" />
-          </label>
-          <label class="field field-full">
-            <span>AI 用途 *</span>
-            <n-input v-model:value="form.aiUsage" type="textarea" placeholder="AI 可以用这个关系做什么判断" :autosize="{ minRows: 2 }" />
-          </label>
-          <div class="field field-full">
-            <span>关系属性（可选）</span>
-            <div v-for="(property, index) in form.properties" :key="index" class="property-row">
-              <n-input v-model:value="property.key" placeholder="属性名，例如 role" />
-              <n-input v-model:value="property.label" placeholder="中文名，例如 责任角色" />
-              <n-select v-model:value="property.type" :options="propertyTypeOptions" />
-              <n-input v-model:value="property.enumDraft" placeholder="枚举值，可选" />
-              <n-button quaternary type="error" @click="removeProperty(index)">删除</n-button>
-            </div>
-            <n-button class="add-prop" @click="addProperty">+ 添加关系属性</n-button>
-            <small>属性约束由 平台治理 返回；属性过多或需要状态流转时，应改建中间实体。</small>
-          </div>
-          <div class="field field-full">
-            <div class="constraints">timeline=false：Gateway 对同一 source/target/relation 直接 UPSERT；timeline=true：旧关系填 effective_to，新关系插入新记录，用于 assigned_to 这类可能换主办/协办的关系。</div>
-          </div>
+          <div class="field"><span>关系名称 *</span><n-input v-model:value="form.relationType" :input-props="{ 'aria-label': '关系名称' }" placeholder="例如 contains_task" @update:value="typeEdited = true" /><small>API 标识 · 小写字母、数字与下划线</small></div>
+          <div class="field"><span>中文名 *</span><n-input v-model:value="form.label" :input-props="{ 'aria-label': '中文名' }" placeholder="例如 包含任务" @update:value="labelEdited = true" /></div>
+          <div class="field full"><span>业务描述 <small>可选</small></span><n-input v-model:value="form.description" type="textarea" :input-props="{ 'aria-label': '业务描述' }" placeholder="用一句话说明这两个对象如何关联" :autosize="{ minRows: 2 }" /></div>
         </div>
-      </section>
-
-      <section class="panel-card">
-        <div class="panel-title"><span>2</span>选择左右对象</div>
-        <div class="entity-canvas">
-          <article class="object-card">
-            <div class="object-head">
-              <div>
-                <div class="object-label">{{ sourceMeta.label }}</div>
-                <div class="object-key">{{ form.sourceEntity }}</div>
-              </div>
-              <span class="pill">左对象</span>
+        <div class="toggle"><n-switch v-model:value="form.timeline" aria-label="保留关系历史" />保留关系历史 <span class="help" title="开启后，允许同一对对象在不同时段有多条有效关系；此处只声明时间语义。">?</span></div>
+        <details ref="advanced" class="optional-section">
+          <summary>高级物理映射 <small>可选 · 稍后绑定</small></summary>
+          <div class="optional-body">
+            <div class="field"><span>数据连接方式</span><n-select v-model:value="mapping" :options="mappingOptions" aria-label="数据连接方式" /></div>
+            <div v-if="mapping === 'fk'" class="form-grid mapping-fields">
+              <div class="field"><span>源对象连接字段 *</span><n-input v-model:value="form.sourceField" :placeholder="form.sourceEntity + '.字段'" :input-props="{ 'aria-label': '源对象连接字段' }" /></div>
+              <div class="field"><span>目标对象连接字段 *</span><n-input v-model:value="form.targetField" :placeholder="form.targetEntity + '.字段'" :input-props="{ 'aria-label': '目标对象连接字段' }" /></div>
             </div>
-            <n-select v-model:value="form.sourceEntity" :disabled="sourceLocked" :options="entitySelectOptions" filterable />
-            <div class="id-row">
-              <strong>主键字段：</strong>{{ sourcePrimaryKey }} 🔒<br>
-              <strong>外键候选：</strong>{{ sourceFkCopy }}
+            <div v-if="mapping === 'mn'" class="mapping-fields">
+              <div class="field"><span>中间实体 *</span><n-select :value="form.bridgeEntity || null" @update:value="form.bridgeEntity = $event" :options="entityOptions" filterable placeholder="选择中间实体" aria-label="中间实体" /></div>
+              <div class="form-grid mapping-fields"><div class="field"><span>连接源对象的字段 *</span><n-input v-model:value="form.bridgeLeftFk" :placeholder="form.bridgeEntity + '.source_id'" :input-props="{ 'aria-label': '中间实体源字段' }" /></div><div class="field"><span>连接目标对象的字段 *</span><n-input v-model:value="form.bridgeRightFk" :placeholder="form.bridgeEntity + '.target_id'" :input-props="{ 'aria-label': '中间实体目标字段' }" /></div></div>
             </div>
-          </article>
-          <div class="relation-rail">
-            <div class="rail-type">
-              <strong>{{ form.relationType || 'relation_type' }}</strong>
-              <span>{{ form.label || '关系中文名' }}</span>
+            <div v-if="mapping === 'dataset'" class="mapping-fields">
+              <div class="field"><span>映射数据集 *</span><n-upload :max="1" accept=".csv,.json,.jsonl" :default-upload="false" @change="handleDatasetFileChange"><n-button>选择映射数据集</n-button></n-upload></div>
+              <div class="form-grid mapping-fields"><div class="field"><span>源对象 ID 列 *</span><n-input v-model:value="form.datasetLeftColumn" placeholder="source_id" :input-props="{ 'aria-label': '源对象 ID 列' }" /></div><div class="field"><span>目标对象 ID 列 *</span><n-input v-model:value="form.datasetRightColumn" placeholder="target_id" :input-props="{ 'aria-label': '目标对象 ID 列' }" /></div></div>
+              <p class="mapping-note">此处保存文件名与列映射；文件内容尚未上传，数据导入另行完成。</p>
             </div>
-            <div class="rail-line">{{ form.structuralMode === RelationStructuralModeEnum.Fk ? '────────→' : '↔' }}</div>
-            <div class="direction-note">{{ directionNote }}</div>
+            <p class="mapping-note">{{ mapping === 'unbound' ? '先保存语义定义，绑定数据时再补充物理映射。' : '映射只声明连接契约，不新增字段或写入关系实例。' }}</p>
           </div>
-          <article class="object-card">
-            <div class="object-head">
-              <div>
-                <div class="object-label">{{ targetMeta.label }}</div>
-                <div class="object-key">{{ form.targetEntity }}</div>
-              </div>
-              <span class="pill">右对象</span>
-            </div>
-            <n-select v-model:value="form.targetEntity" :options="entitySelectOptions" filterable />
-            <div class="id-row">
-              <strong>主键字段：</strong>{{ targetPrimaryKey }} 🔒<br>
-              <strong>外键候选：</strong>{{ targetFkCopy }}
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel-card">
-        <div class="panel-title"><span>3</span>配置结构来源</div>
-        <div class="mode-grid">
-          <button :class="['mode-card', { active: form.structuralMode === RelationStructuralModeEnum.Fk }]" type="button" @click="form.structuralMode = RelationStructuralModeEnum.Fk">
-            <div class="mode-title">关联 / FK</div>
-            <div class="mode-copy">适用于 1:N 或 N:1。选择哪边是主键、哪边是外键，系统自动推导基数。</div>
-          </button>
-          <button :class="['mode-card', 'mn-mode', { active: form.structuralMode === RelationStructuralModeEnum.ManyToMany }]" type="button" @click="form.structuralMode = RelationStructuralModeEnum.ManyToMany">
-            <div class="mode-title">M:N 关联</div>
-            <div class="mode-copy">两边只能都是主键，中间出现关联框：选择一个实体，或上传 dataset 做关联。</div>
-          </button>
-        </div>
-
-        <div class="state-strip">
-          <article class="state-chip"><span>mode</span><strong>{{ modeState }}</strong></article>
-          <article class="state-chip"><span>cardinality</span><strong>{{ computedCardinality }}</strong></article>
-          <article class="state-chip"><span>left side</span><strong>{{ leftStateField }}</strong></article>
-          <article class="state-chip"><span>right side</span><strong>{{ rightStateField }}</strong></article>
-        </div>
-
-        <div v-if="form.structuralMode === RelationStructuralModeEnum.Fk" class="config-card">
-          <div class="config-head">
-            <div>
-              <div class="config-title">关联 / FK 配置</div>
-              <p>左边主键、右边外键 = 1:N；左边外键、右边主键 = N:1。</p>
-            </div>
-            <span class="badge">confidence = 1.0</span>
-          </div>
-          <div class="form-grid two-col">
-            <label class="field">
-              <span>推导方向 *</span>
-              <n-select v-model:value="form.fkDirection" :options="fkDirectionOptions" />
-            </label>
-            <label class="field">
-              <span>自动推导基数</span>
-              <n-input :value="computedCardinality" disabled />
-            </label>
-          </div>
-          <div class="fk-layout">
-            <label class="field">
-              <span>{{ form.fkDirection === 'left_pk' ? '左边主键 🔒' : '左边外键 *' }}</span>
-              <n-input v-if="form.fkDirection === 'left_pk'" :value="`${form.sourceEntity}.${sourcePrimaryKey}`" disabled />
-              <n-select v-else v-model:value="form.leftForeignKey" :options="sourceFkOptions" filterable tag placeholder="选择或输入左边外键" />
-            </label>
-            <div class="connector">→</div>
-            <label class="field">
-              <span>{{ form.fkDirection === 'left_pk' ? '右边外键 *' : '右边主键 🔒' }}</span>
-              <n-select v-if="form.fkDirection === 'left_pk'" v-model:value="form.rightForeignKey" :options="targetFkOptions" filterable tag placeholder="选择或输入右边外键" />
-              <n-input v-else :value="`${form.targetEntity}.${targetPrimaryKey}`" disabled />
-            </label>
-          </div>
-          <div class="form-grid two-col output-grid">
-            <label class="field">
-              <span>fk_location</span>
-              <n-input :value="form.fkDirection === 'left_pk' ? 'right' : 'left'" disabled />
-            </label>
-            <label class="field">
-              <span>输出结构</span>
-              <n-input :value="`${leftStateField} -> ${rightStateField}`" disabled />
-            </label>
-          </div>
-          <div class="constraints">红线：FK 只表达结构连接，不创建关系事实；用户只选择外键缺口，主键由对象定义自动锁定。</div>
-        </div>
-
-        <div v-else class="config-card mn-card">
-          <div class="config-head">
-            <div>
-              <div class="config-title gold">M:N 关联配置</div>
-              <p>M:N 时左右两边只能都是主键，中间框负责承载关联来源。</p>
-            </div>
-            <span class="badge gold">cardinality = many_to_many</span>
-          </div>
-          <div class="fk-layout">
-            <label class="field">
-              <span>左边主键 🔒</span>
-              <n-input :value="`${form.sourceEntity}.${sourcePrimaryKey}`" disabled />
-            </label>
-            <div class="connector">↔</div>
-            <label class="field">
-              <span>右边主键 🔒</span>
-              <n-input :value="`${form.targetEntity}.${targetPrimaryKey}`" disabled />
-            </label>
-          </div>
-          <div class="middle-box">
-            <article class="object-card compact"><div class="object-label">{{ form.sourceEntity }}</div><div class="object-key">主键 {{ sourcePrimaryKey }} 🔒</div></article>
-            <article class="middle-card"><div>{{ form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? '关联实体' : 'Dataset' }}</div><span>{{ form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? '选择或创建实体' : '上传并映射两边 ID 列' }}</span></article>
-            <article class="object-card compact"><div class="object-label">{{ form.targetEntity }}</div><div class="object-key">主键 {{ targetPrimaryKey }} 🔒</div></article>
-          </div>
-          <n-radio-group v-model:value="form.mnSource" class="middle-tabs">
-            <n-radio-button :value="RelationManyToManySourceEnum.BridgeEntity">A 选择一个实体</n-radio-button>
-            <n-radio-button :value="RelationManyToManySourceEnum.Dataset">B 上传 dataset</n-radio-button>
-          </n-radio-group>
-          <div v-if="form.mnSource === RelationManyToManySourceEnum.BridgeEntity" class="form-grid four-col">
-            <label class="field">
-              <span>选择映射实体 *</span>
-              <n-select v-model:value="form.bridgeEntity" :options="bridgeEntityOptions" filterable placeholder="选择承载 M:N 映射的实体" />
-            </label>
-            <label class="field">
-              <span>映射实体主键 *</span>
-              <n-select v-model:value="form.bridgePrimaryKey" :options="bridgePrimaryFieldOptions" filterable tag :placeholder="`${form.bridgeEntity || 'MappingEntity'}.id`" />
-            </label>
-            <label class="field">
-              <span>映射实体 left_id *</span>
-              <n-select v-model:value="form.bridgeLeftFk" :options="bridgeFieldOptions" filterable tag :placeholder="`${form.bridgeEntity || 'MappingEntity'}.${sourcePrimaryKey}`" />
-            </label>
-            <label class="field">
-              <span>映射实体 right_id *</span>
-              <n-select v-model:value="form.bridgeRightFk" :options="bridgeFieldOptions" filterable tag :placeholder="`${form.bridgeEntity || 'MappingEntity'}.${targetPrimaryKey}`" />
-            </label>
-          </div>
-          <div v-else>
-            <div class="form-grid three-col">
-              <div class="field">
-                <span>上传 dataset *</span>
-                <n-upload :max="1" accept=".csv,.xlsx,.xls,.json,.jsonl" :default-upload="false" @change="handleDatasetFileChange">
-                  <n-button>选择 dataset 文件</n-button>
-                </n-upload>
-                <small v-if="form.datasetName">已选择：{{ form.datasetName }}</small>
-              </div>
-              <label class="field">
-                <span>左对象 ID 列 *</span>
-                <n-input v-model:value="form.datasetLeftColumn" :placeholder="sourcePrimaryKey" />
-              </label>
-              <label class="field">
-                <span>右对象 ID 列 *</span>
-                <n-input v-model:value="form.datasetRightColumn" :placeholder="targetPrimaryKey" />
-              </label>
-            </div>
-            <table class="dataset-preview">
-              <thead><tr><th>{{ sourcePrimaryKey }}</th><th>{{ targetPrimaryKey }}</th><th>effective_date</th></tr></thead>
-              <tbody><tr><td>LEFT001</td><td>RIGHT102</td><td>2026-06-01</td></tr><tr><td>LEFT001</td><td>RIGHT203</td><td>2026-06-03</td></tr></tbody>
-            </table>
-          </div>
-          <div class="constraints gold">红线：M:N 不能配置单边外键；左右两边主键锁定，中间只允许「选择实体」或「上传 dataset」两种关联方式。</div>
-        </div>
-      </section>
-
-      <section class="panel-card">
-        <div class="panel-title"><span>4</span>交互契约</div>
-        <div class="contract-list">
-          <div><code>timeline</code> 必须显式声明；默认 <code>false</code>，只有同一对对象关系会随时间替换时才设为 <code>true</code>。</div>
-          <div><code>FK</code> 模式：左主键 + 右外键自动推导 <code>one_to_many</code>；左外键 + 右主键自动推导 <code>many_to_one</code>。</div>
-          <div><code>M:N</code> 模式：左右字段强制锁定为两边对象主键，中间框展示 <code>bridge_entity</code> 或 <code>dataset</code>。</div>
-          <div>本页只处理结构来源；执行引擎、调度、试跑、审核在详情 / 逻辑页处理。</div>
-        </div>
-      </section>
-
-      <div class="footer-note"><strong>创建页回答：</strong>关系基本信息、关系属性、左右对象，以及结构上是 FK 直连还是 M:N 中间承载。<br><strong>详情 / 逻辑 / 调度页回答：</strong>这些关系事实如何由 SQL、规则、LLM、导入、人工流程产生，以及如何试跑、审核和落库。</div>
-      <div class="actions">
-        <n-button @click="goBackToRelations">取消</n-button>
-        <n-button type="primary" :loading="creating" @click="handleCreate">创建关系</n-button>
-      </div>
-    </main>
-  </section>
+        </details>
+        <details ref="propertiesSection" class="optional-section">
+          <summary>关系属性 <small>{{ form.properties.length }} 个属性</small></summary>
+          <div class="optional-body"><div v-for="(property,index) in form.properties" :key="property.id" class="prop-row">
+            <n-input v-model:value="property.key" placeholder="属性名" :input-props="{ 'aria-label': '属性名' }" /><n-input v-model:value="property.label" placeholder="中文名" :input-props="{ 'aria-label': '属性中文名' }" /><n-select v-model:value="property.type" :options="propertyTypes" aria-label="属性类型" /><n-input v-model:value="property.enumDraft" placeholder="枚举值，可选" :input-props="{ 'aria-label': '枚举值' }" /><n-button quaternary aria-label="删除属性" @click="form.properties.splice(index,1)">×</n-button>
+          </div><n-button text type="primary" @click="addProperty">+ 添加属性</n-button></div>
+        </details>
+        <p v-if="error" class="form-error" role="alert">{{ error }}</p>
+        <footer class="actions"><n-button @click="goBackToRelations">取消</n-button><n-button type="primary" attr-type="submit" :loading="creating" :disabled="loadingEntities">创建并继续</n-button></footer>
+      </form>
+    </div>
+  </main>
 </template>
 
 <script setup lang="ts">
-import { useLoading } from '@dintal/common'
-import { NButton, NInput, NRadioButton, NRadioGroup, NSelect, NUpload, useMessage } from 'naive-ui'
+import { NButton, NInput, NSelect, NSwitch, NUpload } from 'naive-ui'
 import type { UploadFileInfo } from 'naive-ui'
-import { computed, onMounted, reactive, watch } from 'vue'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { createRelation, getBusinessMapEntities } from '../api/businessMap.api'
-import BusinessMapLocalPanel from '../components/BusinessMapLocalPanel.vue'
-import {
-  ServiceStateEnum,
-  RelationCardinalityEnum,
-  RelationManyToManySourceEnum,
-  RelationStructuralModeEnum,
-  RelationTimelineEnum
-} from '../types'
-import type { RelationCreateRequest, RelationManyToManySource, RelationStructuralMode, RelationTimeline } from '../types'
-
-interface EntityOption {
-  label: string
-  value: string
-  primaryKey: string
-  fields: string[]
-  fkFields: string[]
-}
-
-const router = useRouter()
-const route = useRoute()
-const message = useMessage()
-const { loading: creating, startLoading, stopLoading } = useLoading()
-
-const defaultSourceEntity: EntityOption = { label: '专项', value: 'SpecialItem', primaryKey: 'GUID0', fields: ['GUID0', 'ITEM_NAME', 'OWNER_UNIT'], fkFields: ['ITEM_GUID', 'UNIT_GUID'] }
-const defaultTargetEntity: EntityOption = { label: '任务', value: 'Task', primaryKey: 'TASK_GUID', fields: ['TASK_GUID', 'ITEM_GUID', 'UNIT_GUID'], fkFields: ['ITEM_GUID', 'UNIT_GUID'] }
-const fallbackEntities: EntityOption[] = [
-  defaultSourceEntity,
-  defaultTargetEntity,
-  { label: '医生', value: 'Doctor', primaryKey: 'doctor_id', fields: ['doctor_id', 'doctor_name', 'dept_id'], fkFields: ['dept_id', 'hospital_id'] },
-  { label: '患者', value: 'Patient', primaryKey: 'patient_id', fields: ['patient_id', 'patient_name', 'doctor_id'], fkFields: ['doctor_id', 'case_id'] }
-]
-
-const loadedEntities = reactive<{ items: EntityOption[] }>({ items: [] })
-const routeSourceEntity = computed(() => String(route.query.sourceEntity || ''))
-const sourceLocked = computed(() => route.query.sourceLocked === 'true' && !!routeSourceEntity.value)
-const entityOptions = computed(() => loadedEntities.items.length ? loadedEntities.items : fallbackEntities)
-const entitySelectOptions = computed(() => entityOptions.value.map((entity) => ({ label: `${entity.value} · ${entity.label}`, value: entity.value })))
-
-const form = reactive({
-  relationType: 'contains',
-  label: '包含任务',
-  timeline: RelationTimelineEnum.Disabled as RelationTimeline,
-  description: '专项包含多个任务，任务通过外键字段归属于某个专项。',
-  aiUsage: '',
-  sourceEntity: routeSourceEntity.value || defaultSourceEntity.value,
-  targetEntity: defaultTargetEntity.value,
-  structuralMode: RelationStructuralModeEnum.Fk as RelationStructuralMode,
-  fkDirection: 'left_pk' as 'left_pk' | 'right_pk',
-  leftForeignKey: '',
-  rightForeignKey: '',
-  mnSource: RelationManyToManySourceEnum.BridgeEntity as RelationManyToManySource,
-  bridgeEntity: 'VisitRecord',
-  bridgePrimaryKey: '',
-  bridgeLeftFk: '',
-  bridgeRightFk: '',
-  datasetName: '',
-  datasetLeftColumn: '',
-  datasetRightColumn: '',
-  properties: [{ key: '', label: '', type: 'string' as const, enumDraft: '' }]
+import type { LocationQueryRaw } from 'vue-router'
+import { createRelation, getBusinessMapEntities, getEntityWorkbenchProjection } from '../api/businessMap.api'
+import { groupScope } from '../api/groups.api'
+import { ServiceStateEnum, RelationCardinalityEnum, RelationStructuralModeEnum, RelationManyToManySourceEnum } from '../types'
+import type { RelationCardinality, RelationCreateRequest, RelationPropertySchemaRequest } from '../types'
+const route=useRoute(),router=useRouter(),advanced=ref<HTMLDetailsElement>(),propertiesSection=ref<HTMLDetailsElement>()
+const entities=ref<Array<{value:string;label:string}>>([]),entityError=ref(''),loadingEntities=ref(false),error=ref(''),creating=ref(false)
+const typeEdited=ref(false),labelEdited=ref(false),mapping=ref<'unbound'|'fk'|'mn'|'dataset'>('unbound')
+const sourceLocked=computed(()=>route.query.sourceLocked==='true'&&entities.value.some(e=>e.value===route.query.sourceEntity))
+const entityOptions=computed(()=>entities.value.map(e=>({value:e.value,label:e.label+' · '+e.value})))
+const form=reactive({sourceEntity:'',targetEntity:'',cardinality:RelationCardinalityEnum.OneToMany as RelationCardinality,relationType:'',label:'',description:'',timeline:false,sourceField:'',targetField:'',bridgeEntity:'',bridgeLeftFk:'',bridgeRightFk:'',datasetName:'',datasetLeftColumn:'',datasetRightColumn:'',properties:[] as Array<{id:string;key:string;label:string;type:'string'|'number'|'boolean';enumDraft:string}>})
+const cardinalityOptions=[{label:'1:N',value:RelationCardinalityEnum.OneToMany},{label:'N:1',value:RelationCardinalityEnum.ManyToOne},{label:'M:N',value:RelationCardinalityEnum.ManyToMany},{label:'1:1',value:RelationCardinalityEnum.OneToOne}]
+const propertyTypes=['string','number','boolean'].map(value=>({label:value,value}))
+const mappingOptions=computed(()=>[{label:'稍后绑定数据来源',value:'unbound'},...(form.cardinality===RelationCardinalityEnum.ManyToMany?[{label:'通过中间实体连接',value:'mn'},{label:'通过映射数据集连接',value:'dataset'}]:[{label:'通过外键连接',value:'fk'}])])
+const labelFor=(id:string)=>entities.value.find(e=>e.value===id)?.label||id
+const preview=computed(()=>form.sourceEntity&&form.targetEntity?labelFor(form.sourceEntity)+' → '+(form.label||'关联')+' → '+labelFor(form.targetEntity):'从业务对象之间的联系开始')
+const snake=(text:string)=>text.replace(/([a-z0-9])([A-Z])/g,'$1_$2').replace(/[^a-zA-Z0-9_]/g,'').toLowerCase()
+watch([()=>form.sourceEntity,()=>form.targetEntity],()=>{
+ const ready=form.sourceEntity&&form.targetEntity
+ if(!typeEdited.value)form.relationType=ready?snake(form.sourceEntity)+'_to_'+snake(form.targetEntity):''
+ if(!labelEdited.value)form.label=ready?labelFor(form.sourceEntity)+'关联'+labelFor(form.targetEntity):''
+ // Endpoints changed: old physical mappings must not point at the previous pair.
+ form.sourceField='';form.targetField='';form.bridgeLeftFk='';form.bridgeRightFk=''
 })
-
-const timelineOptions = [
-  { label: '否：同一对只保留一条关系', value: RelationTimelineEnum.Disabled },
-  { label: '是：同一对允许按时间段多条记录', value: RelationTimelineEnum.Enabled }
-]
-const fkDirectionOptions = [
-  { label: '左边主键 → 右边外键（1:N）', value: 'left_pk' },
-  { label: '左边外键 → 右边主键（N:1）', value: 'right_pk' }
-]
-const propertyTypeOptions = [
-  { label: 'string', value: 'string' },
-  { label: 'number', value: 'number' },
-  { label: 'boolean', value: 'boolean' }
-]
-
-const sourceMeta = computed(() => findEntity(form.sourceEntity))
-const targetMeta = computed(() => findEntity(form.targetEntity))
-const sourcePrimaryKey = computed(() => sourceMeta.value.primaryKey)
-const targetPrimaryKey = computed(() => targetMeta.value.primaryKey)
-const sourceFkCopy = computed(() => sourceMeta.value.fkFields.map((field) => `${sourceMeta.value.value}.${field}`).join('、') || '—')
-const targetFkCopy = computed(() => targetMeta.value.fkFields.map((field) => `${targetMeta.value.value}.${field}`).join('、') || '—')
-const computedCardinality = computed(() => form.structuralMode === RelationStructuralModeEnum.ManyToMany ? RelationCardinalityEnum.ManyToMany : form.fkDirection === 'left_pk' ? RelationCardinalityEnum.OneToMany : RelationCardinalityEnum.ManyToOne)
-const modeState = computed(() => form.structuralMode === RelationStructuralModeEnum.Fk ? '关联 / FK' : 'M:N 关联')
-const sourceFkOptions = computed(() => buildFieldOptions(sourceMeta.value))
-const targetFkOptions = computed(() => buildFieldOptions(targetMeta.value))
-const bridgeMeta = computed(() => findEntity(form.bridgeEntity))
-const bridgeEntityOptions = computed(() => entityOptions.value.map((entity) => ({ label: `${entity.value} · ${entity.label}`, value: entity.value })))
-const bridgePrimaryFieldOptions = computed(() => buildAllFieldOptions(bridgeMeta.value))
-const bridgeFieldOptions = computed(() => buildFieldOptions(bridgeMeta.value))
-const leftStateField = computed(() => {
-  if (form.structuralMode === RelationStructuralModeEnum.ManyToMany) return `${form.sourceEntity}.${sourcePrimaryKey.value}`
-  return form.fkDirection === 'left_pk' ? `${form.sourceEntity}.${sourcePrimaryKey.value}` : form.leftForeignKey
+watch(()=>form.cardinality,(next,previous)=>{if(!mappingOptions.value.some(option=>option.value===mapping.value))mapping.value='unbound';if((next===RelationCardinalityEnum.ManyToOne)!==(previous===RelationCardinalityEnum.ManyToOne)){form.sourceField='';form.targetField=''}})
+let mappingRequest=0
+watch([mapping,()=>form.sourceEntity,()=>form.targetEntity,()=>form.cardinality],async()=>{
+ const request=++mappingRequest
+ if(mapping.value!=='fk'||!form.sourceEntity||!form.targetEntity)return
+ const reverse=form.cardinality===RelationCardinalityEnum.ManyToOne,entity=reverse?form.targetEntity:form.sourceEntity
+ const result=await getEntityWorkbenchProjection(entity)
+ if(request!==mappingRequest||result.state!==ServiceStateEnum.Ready||result.data?.entity_type!==entity)return
+ const keys=result.data.profile?.identity_fields || []
+ // Only an actual single identity field can supply a default; never guess `.id`.
+ if(keys.length===1){if(reverse&&!form.targetField)form.targetField=entity+'.'+keys[0];else if(!reverse&&!form.sourceField)form.sourceField=entity+'.'+keys[0]}
 })
-const rightStateField = computed(() => {
-  if (form.structuralMode === RelationStructuralModeEnum.ManyToMany) return `${form.targetEntity}.${targetPrimaryKey.value}`
-  return form.fkDirection === 'left_pk' ? form.rightForeignKey : `${form.targetEntity}.${targetPrimaryKey.value}`
-})
-const directionNote = computed(() => {
-  if (form.structuralMode === RelationStructuralModeEnum.ManyToMany) return 'M:N 时左右两边都是主键，中间框承载关联。'
-  return form.fkDirection === 'left_pk' ? '左边主键、右边外键时，自动推导为 1:N。' : '左边外键、右边主键时，自动推导为 N:1。'
-})
-
-watch(entityOptions, (options) => {
-  form.sourceEntity = routeSourceEntity.value || options[0]?.value || ''
-  form.targetEntity = options.find((item) => item.value !== form.sourceEntity)?.value || form.sourceEntity
-  syncDefaultJoinFields()
-}, { immediate: true })
-watch([() => form.sourceEntity, () => form.targetEntity, () => form.fkDirection, () => form.structuralMode], syncDefaultJoinFields)
-watch(() => form.bridgeEntity, () => {
-  form.bridgePrimaryKey = ''
-  form.bridgeLeftFk = ''
-  form.bridgeRightFk = ''
-  syncDefaultJoinFields()
-})
-
-function findEntity(value: string): EntityOption {
-  return entityOptions.value.find((entity) => entity.value === value) || defaultSourceEntity
+watch(()=>form.bridgeEntity,()=>{form.bridgeLeftFk='';form.bridgeRightFk=''})
+function addProperty(){form.properties.push({id:crypto.randomUUID(),key:'',label:'',type:'string',enumDraft:''})}
+function handleDatasetFileChange(data:{fileList:UploadFileInfo[]}){form.datasetName=data.fileList[0]?.name||''}
+function fail(message:string,physical=false){error.value=message;if(physical&&advanced.value)advanced.value.open=true;return null}
+function buildRequest():RelationCreateRequest|null{
+ if(!entities.value.some(e=>e.value===form.sourceEntity)||!entities.value.some(e=>e.value===form.targetEntity))return fail('请选择有效的源对象和目标对象。')
+ if(!/^[a-z][a-z0-9_]*$/.test(form.relationType.trim()))return fail('关系名称使用小写字母、数字与下划线。')
+ if(!form.label.trim())return fail('请填写中文名。')
+ const properties:RelationPropertySchemaRequest[]=[]
+ for(const p of form.properties){
+  if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(p.key.trim())||!p.label.trim()){if(propertiesSection.value)propertiesSection.value.open=true;return fail('请补全关系属性名和中文名。')}
+  if(properties.some(item=>item.key===p.key.trim()))return fail('关系属性名不能重复。')
+  properties.push({key:p.key.trim(),label:p.label.trim(),type:p.type,enum_values:p.enumDraft.split(',').map(s=>s.trim()).filter(Boolean)})
+ }
+ const body:RelationCreateRequest={relation_type:form.relationType.trim(),label:form.label.trim(),source_entity:form.sourceEntity,target_entity:form.targetEntity,cardinality:form.cardinality,timeline:form.timeline,description:form.description.trim(),ai_usage:'',properties_schema:properties}
+ const fieldValid=(field:string,entity:string)=>field.trim().startsWith(entity+'.')&&field.trim().length>entity.length+1
+ if(mapping.value==='fk'){
+  if(!fieldValid(form.sourceField,form.sourceEntity)||!fieldValid(form.targetField,form.targetEntity))return fail('请补全两端连接字段，格式为 对象.字段。',true)
+  body.connection_key=form.sourceField.trim()+' -> '+form.targetField.trim()
+  body.structural_source={mode:RelationStructuralModeEnum.Fk,fk_location:form.cardinality===RelationCardinalityEnum.ManyToOne?'left':'right',source_field:form.sourceField.trim(),target_field:form.targetField.trim()}
+ }else if(mapping.value==='mn'){
+  if(!entities.value.some(e=>e.value===form.bridgeEntity)||!fieldValid(form.bridgeLeftFk,form.bridgeEntity)||!fieldValid(form.bridgeRightFk,form.bridgeEntity))return fail('请选择中间实体并补全两端连接字段。',true)
+  if(form.bridgeLeftFk.trim()===form.bridgeRightFk.trim())return fail('两端连接字段不能相同。',true)
+  body.structural_source={mode:RelationStructuralModeEnum.ManyToMany,source:RelationManyToManySourceEnum.BridgeEntity,bridge_entity:form.bridgeEntity,source_field:form.bridgeLeftFk.trim(),target_field:form.bridgeRightFk.trim()}
+ }else if(mapping.value==='dataset'){
+  if(!form.datasetName||!form.datasetLeftColumn.trim()||!form.datasetRightColumn.trim())return fail('请选择映射数据集并补全两端 ID 列。',true)
+  if(form.datasetLeftColumn.trim()===form.datasetRightColumn.trim())return fail('两端 ID 列不能相同。',true)
+  body.structural_source={mode:RelationStructuralModeEnum.ManyToMany,source:RelationManyToManySourceEnum.Dataset,dataset_name:form.datasetName,source_field:form.datasetLeftColumn.trim(),target_field:form.datasetRightColumn.trim()}
+ }
+ return body
 }
-
-function buildFieldOptions(entity: EntityOption) {
-  const values = entity.fkFields.length ? entity.fkFields : entity.fields
-  return values.map((field) => ({ label: `${entity.value}.${field} · string`, value: `${entity.value}.${field}` }))
-}
-
-function buildAllFieldOptions(entity: EntityOption) {
-  return entity.fields.map((field) => ({ label: `${entity.value}.${field} · string`, value: `${entity.value}.${field}` }))
-}
-
-function syncDefaultJoinFields() {
-  if (form.structuralMode === RelationStructuralModeEnum.ManyToMany) {
-    const bridgePrefix = form.bridgeEntity || 'MappingEntity'
-    form.bridgePrimaryKey = form.bridgePrimaryKey || `${bridgePrefix}.${bridgeMeta.value.primaryKey}`
-    form.bridgeLeftFk = form.bridgeLeftFk || bridgeFieldOptions.value.find((field) => field.value.endsWith(sourcePrimaryKey.value))?.value || `${bridgePrefix}.${sourcePrimaryKey.value}`
-    form.bridgeRightFk = form.bridgeRightFk || bridgeFieldOptions.value.find((field) => field.value.endsWith(targetPrimaryKey.value))?.value || `${bridgePrefix}.${targetPrimaryKey.value}`
-    form.datasetLeftColumn = form.datasetLeftColumn || sourcePrimaryKey.value
-    form.datasetRightColumn = form.datasetRightColumn || targetPrimaryKey.value
-    return
-  }
-  if (form.fkDirection === 'left_pk') {
-    form.rightForeignKey = form.rightForeignKey || targetFkOptions.value[0]?.value || ''
-    return
-  }
-  form.leftForeignKey = form.leftForeignKey || sourceFkOptions.value[0]?.value || ''
-}
-
-function addProperty() {
-  form.properties.push({ key: '', label: '', type: 'string', enumDraft: '' })
-}
-
-function removeProperty(index: number) {
-  form.properties = form.properties.filter((_, i) => i !== index)
-}
-
-function handleDatasetFileChange(data: { fileList: UploadFileInfo[] }) {
-  const file = data.fileList[0]?.file
-  form.datasetName = file?.name || ''
-}
-
-function requireValue(value: string, copy: string): boolean {
-  if (value.trim()) return true
-  message.warning(copy)
-  return false
-}
-
-function buildRequestBody(): RelationCreateRequest | null {
-  if (!requireValue(form.relationType, '请填写关系')) return null
-  if (!requireValue(form.label, '请填写中文名')) return null
-  if (!requireValue(form.sourceEntity, '请选择左对象')) return null
-  if (!requireValue(form.targetEntity, '请选择右对象')) return null
-  if (!requireValue(form.description, '请填写关系描述')) return null
-
-  const properties = form.properties
-    .filter((property) => property.key.trim() && property.label.trim())
-    .map((property) => ({
-      key: property.key.trim(),
-      label: property.label.trim(),
-      type: property.type,
-      enum_values: property.enumDraft.split(',').map((item) => item.trim()).filter(Boolean)
-    }))
-
-  if (form.structuralMode === RelationStructuralModeEnum.Fk) {
-    const sourceField = form.fkDirection === 'left_pk' ? `${form.sourceEntity}.${sourcePrimaryKey.value}` : form.leftForeignKey.trim()
-    const targetField = form.fkDirection === 'left_pk' ? form.rightForeignKey.trim() : `${form.targetEntity}.${targetPrimaryKey.value}`
-    if (!requireValue(sourceField, '请填写左边外键')) return null
-    if (!requireValue(targetField, '请填写右边外键')) return null
-
-    return {
-      relation_type: form.relationType.trim(),
-      label: form.label.trim(),
-      source_entity: form.sourceEntity,
-      target_entity: form.targetEntity,
-      cardinality: computedCardinality.value,
-      timeline: form.timeline === RelationTimelineEnum.Enabled,
-      connection_key: `${sourceField} -> ${targetField}`,
-      description: form.description.trim(),
-      ai_usage: form.aiUsage.trim(),
-      properties_schema: properties,
-      structural_source: {
-        mode: RelationStructuralModeEnum.Fk,
-        fk_location: form.fkDirection === 'left_pk' ? 'right' : 'left',
-        source_field: sourceField,
-        target_field: targetField
-      }
-    }
-  }
-
-  if (form.mnSource === RelationManyToManySourceEnum.BridgeEntity) {
-    if (!requireValue(form.bridgeEntity, '请选择映射实体')) return null
-    if (!requireValue(form.bridgePrimaryKey, '请选择映射实体主键')) return null
-    if (!requireValue(form.bridgeLeftFk, '请选择映射实体 left_id')) return null
-    if (!requireValue(form.bridgeRightFk, '请选择映射实体 right_id')) return null
-  }
-  if (form.mnSource === RelationManyToManySourceEnum.Dataset && !requireValue(form.datasetName, '请上传 dataset')) return null
-
-  const sourceField = `${form.sourceEntity}.${sourcePrimaryKey.value}`
-  const targetField = `${form.targetEntity}.${targetPrimaryKey.value}`
-  return {
-    relation_type: form.relationType.trim(),
-    label: form.label.trim(),
-    source_entity: form.sourceEntity,
-    target_entity: form.targetEntity,
-    cardinality: RelationCardinalityEnum.ManyToMany,
-    timeline: form.timeline === RelationTimelineEnum.Enabled,
-    connection_key: `${sourceField} <-> ${targetField}`,
-    description: form.description.trim(),
-    ai_usage: form.aiUsage.trim(),
-    properties_schema: properties,
-    structural_source: {
-      mode: RelationStructuralModeEnum.ManyToMany,
-      source: form.mnSource,
-      bridge_entity: form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? form.bridgeEntity.trim() : undefined,
-      bridge_primary_field: form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? form.bridgePrimaryKey.trim() : undefined,
-      dataset_name: form.mnSource === RelationManyToManySourceEnum.Dataset ? form.datasetName.trim() : undefined,
-      source_field: form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? form.bridgeLeftFk.trim() || `${form.bridgeEntity}.${sourcePrimaryKey.value}` : form.datasetLeftColumn.trim() || sourcePrimaryKey.value,
-      target_field: form.mnSource === RelationManyToManySourceEnum.BridgeEntity ? form.bridgeRightFk.trim() || `${form.bridgeEntity}.${targetPrimaryKey.value}` : form.datasetRightColumn.trim() || targetPrimaryKey.value
-    }
-  }
-}
-
-async function handleCreate() {
-  const body = buildRequestBody()
-  if (!body) return
-  startLoading()
-  const result = await createRelation(body)
-  stopLoading()
-  if (result.state !== ServiceStateEnum.Ready) {
-    message.error(result.message || '创建关系失败')
-    return
-  }
-  message.success('关系已创建')
+async function handleCreate(){
+ if(creating.value)return
+ error.value='';const body=buildRequest();if(!body)return
+ creating.value=true
+ try{
+  const result=await createRelation(body,groupScope(route.query))
+  if(result.state!==ServiceStateEnum.Ready){error.value=result.state===ServiceStateEnum.Gap?'关系定义创建服务尚未接入，当前表单已保留。':result.message||'创建未完成，当前表单已保留。';return}
   goBackToRelations()
+ }finally{creating.value=false}
 }
-
-function goBackToRelations() {
-  router.push({ name: 'CognitiveBusinessMap', query: { page: 'relations' } })
+function goBackToRelations(){const query:LocationQueryRaw={...route.query,page:'relations'};delete query.sourceEntity;delete query.sourceLocked;void router.push({name:'CognitiveBusinessMap',query})}
+async function loadEntities(){
+ loadingEntities.value=true;entityError.value=''
+ try{
+  const result=await getBusinessMapEntities({...groupScope(route.query),offset:0,limit:200})
+  if(result.state!==ServiceStateEnum.Ready||!result.data){entityError.value='暂无法读取对象定义，请重试。';return}
+  entities.value=result.data.items.map(entity=>({value:entity.name,label:entity.alias||entity.name}))
+  if(!entities.value.length)entityError.value='当前范围尚无可关联的对象类型。'
+  const source=String(route.query.sourceEntity||'');if(entities.value.some(e=>e.value===source))form.sourceEntity=source
+ }finally{loadingEntities.value=false}
 }
-
-function navigateToSection(section: string) {
-  router.push({ name: 'CognitiveBusinessMap', query: { page: section } })
-}
-
-function selectEntity(entityType: string) {
-  router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } })
-}
-
-onMounted(async () => {
-  const result = await getBusinessMapEntities({})
-  if (result.state !== ServiceStateEnum.Ready || !result.data) return
-  loadedEntities.items = result.data.items.map((entity) => ({
-    label: entity.alias || entity.name,
-    value: entity.name,
-    primaryKey: 'id',
-    fields: ['id'],
-    fkFields: ['id']
-  }))
-})
+onMounted(loadEntities)
 </script>
 
-<style lang="scss" scoped>
-.create-relation-page {
-  display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  min-height: calc(100vh - 36px);
-  color: var(--color-text-primary);
-}
-
-.create-main {
-  max-width: 1160px;
-  padding: var(--spacing-30) var(--spacing-36) var(--spacing-64);
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: var(--spacing-18);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-12);
-  text-decoration: none;
-}
-
-.hero-card,
-.panel-card {
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-2xl);
-  background: var(--color-bg-container);
-  box-shadow: var(--shadow-sm);
-  margin-bottom: var(--spacing-18);
-}
-
-.hero-card {
-  position: relative;
-  overflow: hidden;
-  padding: var(--spacing-28) var(--spacing-30);
-}
-
-.hero-badge {
-  position: absolute;
-  top: var(--spacing-24);
-  right: var(--spacing-26);
-  border: 1px solid var(--green-2);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-container);
-  color: var(--green-10);
-  font-size: var(--font-size-11);
-  font-weight: var(--font-weight-bold);
-  padding: var(--spacing-6) var(--spacing-12);
-}
-
-.eyebrow,
-.panel-title {
-  color: var(--green-10);
-  font-size: var(--font-size-11);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.page-title {
-  margin: var(--spacing-10) 0;
-  color: var(--green-10);
-  font-family: system-ui, sans-serif;
-  font-size: var(--font-size-30);
-  line-height: var(--line-height-30);
-}
-
-.page-desc {
-  max-width: 820px;
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-14);
-  line-height: 1.85;
-
-  strong {
-    color: var(--green-10);
-  }
-}
-
-.panel-card {
-  padding: var(--spacing-24) var(--spacing-26);
-}
-
-.panel-title {
-  @apply f-row;
-  align-items: center;
-  gap: var(--spacing-10);
-  margin-bottom: var(--spacing-16);
-
-  span {
-    display: inline-grid;
-    width: var(--spacing-22);
-    height: var(--spacing-22);
-    place-items: center;
-    border-radius: var(--radius-full);
-    background: var(--green-10);
-    color: var(--color-bg-container);
-  }
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-14);
-
-  &.two-col {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  &.three-col {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.field {
-  display: grid;
-  gap: var(--spacing-6);
-
-  span {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-11);
-    font-weight: var(--font-weight-bold);
-  }
-
-  small {
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-10);
-    line-height: 1.5;
-  }
-}
-
-.field-full {
-  grid-column: 1 / -1;
-}
-
-.property-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 110px 1fr 72px;
-  gap: var(--spacing-8);
-  margin-bottom: var(--spacing-8);
-}
-
-.add-prop {
-  width: fit-content;
-  margin: var(--spacing-8) 0;
-}
-
-.entity-canvas {
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) 250px minmax(220px, 1fr);
-  align-items: center;
-  gap: var(--spacing-18);
-}
-
-.object-card {
-  display: grid;
-  gap: var(--spacing-12);
-  border: 1px solid var(--green-2);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-container);
-  padding: var(--spacing-18);
-
-  &.compact {
-    min-height: 108px;
-    align-content: center;
-  }
-}
-
-.object-head {
-  @apply f-row;
-  justify-content: space-between;
-  gap: var(--spacing-12);
-}
-
-.object-label {
-  color: var(--green-10);
-  font-size: var(--font-size-18);
-  font-weight: var(--font-weight-bold);
-}
-
-.object-key,
-.id-row,
-.direction-note,
-.mode-copy,
-.contract-list,
-.config-head p {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-11);
-  line-height: 1.65;
-}
-
-.pill,
-.badge {
-  border-radius: var(--radius-full);
-  background: var(--green-1);
-  color: var(--green-10);
-  font-size: var(--font-size-10);
-  font-weight: var(--font-weight-bold);
-  padding: var(--spacing-4) var(--spacing-8);
-  white-space: nowrap;
-
-  &.gold {
-    background: var(--yellow-1);
-    color: var(--yellow-10);
-  }
-}
-
-.id-row {
-  border-top: 1px solid var(--color-border-light);
-  padding-top: var(--spacing-10);
-}
-
-.relation-rail {
-  text-align: center;
-}
-
-.rail-type {
-  display: inline-flex;
-  min-width: 150px;
-  flex-direction: column;
-  gap: var(--spacing-2);
-  border: 2px solid var(--green-2);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-container);
-  color: var(--green-10);
-  font-weight: var(--font-weight-bold);
-  padding: var(--spacing-8) var(--spacing-16);
-
-  span {
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-10);
-  }
-}
-
-.rail-line {
-  margin: var(--spacing-8) 0 var(--spacing-10);
-  color: var(--green-10);
-  font-size: var(--font-size-22);
-  letter-spacing: -2px;
-}
-
-.mode-grid,
-.state-strip,
-.middle-box {
-  display: grid;
-  gap: var(--spacing-14);
-}
-
-.mode-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.mode-card {
-  border: 2px solid var(--color-border-light);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-container);
-  cursor: pointer;
-  padding: var(--spacing-18);
-  text-align: left;
-
-  &.active {
-    border-color: var(--green-10);
-    background: linear-gradient(180deg, var(--green-1), var(--color-bg-container));
-  }
-
-  &.mn-mode .mode-title {
-    color: var(--yellow-10);
-  }
-
-  &.mn-mode.active {
-    border-color: var(--yellow-5);
-    background: linear-gradient(180deg, var(--yellow-1), var(--color-bg-container));
-  }
-}
-
-.mode-title,
-.config-title {
-  color: var(--green-10);
-  font-weight: var(--font-weight-bold);
-
-  &.gold {
-    color: var(--yellow-10);
-  }
-}
-
-.mode-title {
-  margin-bottom: var(--spacing-6);
-  font-size: var(--font-size-16);
-}
-
-.state-strip {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: var(--spacing-14) 0;
-}
-
-.state-chip {
-  border: 1px solid var(--green-2);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-container);
-  padding: var(--spacing-10);
-
-  span {
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-10);
-    font-weight: var(--font-weight-bold);
-    text-transform: uppercase;
-  }
-
-  strong {
-    display: block;
-    margin-top: var(--spacing-4);
-    color: var(--green-10);
-    font-size: var(--font-size-11);
-  }
-}
-
-.config-card {
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-xl);
-  background: var(--color-bg-layout);
-  padding: var(--spacing-18);
-
-  &.mn-card {
-    border-color: var(--yellow-3);
-  }
-}
-
-.config-head {
-  @apply f-row;
-  justify-content: space-between;
-  gap: var(--spacing-16);
-  margin-bottom: var(--spacing-14);
-}
-
-.fk-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
-  align-items: end;
-  gap: var(--spacing-12);
-  margin-top: var(--spacing-14);
-}
-
-.connector {
-  color: var(--green-10);
-  font-size: var(--font-size-24);
-  font-weight: var(--font-weight-bold);
-  text-align: center;
-}
-
-.output-grid {
-  margin-top: var(--spacing-14);
-}
-
-.middle-box {
-  grid-template-columns: 1fr 190px 1fr;
-  align-items: center;
-  margin-top: var(--spacing-14);
-}
-
-.middle-card {
-  border: 1px dashed var(--yellow-5);
-  border-radius: var(--radius-xl);
-  background: var(--yellow-1);
-  color: var(--yellow-10);
-  font-weight: var(--font-weight-bold);
-  padding: var(--spacing-16);
-  text-align: center;
-
-  span {
-    display: block;
-    margin-top: var(--spacing-6);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-10);
-  }
-}
-
-.middle-tabs {
-  display: flex;
-  gap: var(--spacing-8);
-  margin: var(--spacing-12) 0;
-}
-
-.dataset-preview {
-  width: 100%;
-  margin-top: var(--spacing-12);
-  border-collapse: collapse;
-  overflow: hidden;
-  border: 1px solid var(--color-border-light);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-container);
-  font-size: var(--font-size-11);
-
-  th,
-  td {
-    border-bottom: 1px solid var(--color-border-light);
-    padding: var(--spacing-8) var(--spacing-10);
-    text-align: left;
-  }
-
-  th {
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-10);
-    text-transform: uppercase;
-  }
-}
-
-.constraints,
-.footer-note {
-  margin-top: var(--spacing-12);
-  border-left: 3px solid var(--green-3);
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-  background: var(--green-1);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-12);
-  line-height: 1.75;
-  padding: var(--spacing-10) var(--spacing-12);
-
-  &.gold {
-    border-left-color: var(--yellow-5);
-    background: var(--yellow-1);
-  }
-
-  strong,
-  code {
-    color: var(--green-10);
-  }
-}
-
-.contract-list {
-  display: grid;
-  gap: var(--spacing-8);
-
-  code {
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-layout);
-    padding: var(--spacing-2) var(--spacing-4);
-  }
-}
-
-.footer-note {
-  margin-bottom: var(--spacing-18);
-  border-color: var(--yellow-5);
-  background: var(--yellow-1);
-}
-
-.actions {
-  @apply f-row;
-  justify-content: flex-end;
-  gap: var(--spacing-10);
-}
-
-@media (max-width: 980px) {
-  .create-relation-page,
-  .form-grid,
-  .form-grid.two-col,
-  .form-grid.three-col,
-  .property-row,
-  .entity-canvas,
-  .mode-grid,
-  .state-strip,
-  .fk-layout,
-  .middle-box {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-badge {
-    position: static;
-    display: inline-block;
-    margin-bottom: var(--spacing-10);
-  }
-}
+<style scoped>
+.create-main{padding:22px 28px 48px;background:#f5f7fa;color:#334155;min-height:100vh;overflow:auto}.create-content{max-width:900px;margin:0 auto}.create-heading{margin-bottom:22px}.back{font-size:12px;color:#73839a;text-decoration:none}.create-heading h1{font-size:23px;font-weight:650;letter-spacing:-.03em;margin:12px 0 4px;color:#26364d}.create-heading p{font-size:12px;color:#91a0b3;margin:0}.relation-form{background:#fff;border:1px solid #e8edf4;border-radius:9px;padding:26px 28px}.connection-canvas{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);gap:18px;align-items:center;background:#f9fbfe;border:1px solid #e7eef8;border-radius:8px;padding:24px;margin-bottom:26px}.endpoint{min-width:0;display:grid;gap:9px}.endpoint>span,.field>span{font-size:12px;color:#78899f}.endpoint>span:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#5a8edc;margin-right:7px}.endpoint.target>span:before{background:#c99b46}.connection-cardinality{display:grid;gap:8px;padding-top:27px}.connection-line{height:1px;background:#a9bfdc;position:relative}.connection-line:after{content:'';position:absolute;right:0;top:-3px;border-left:6px solid #a9bfdc;border-top:3px solid transparent;border-bottom:3px solid transparent}.connection-preview{grid-column:1/-1;text-align:center;color:#8395ae;font-size:12px;min-height:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}.field{display:grid;gap:7px;min-width:0;align-content:start}.full{grid-column:1/-1}.field small{color:#96a3b5;font-size:11px}.toggle{display:flex;align-items:center;gap:8px;margin:22px 0;font-size:12px;color:#6c7e96}.help{display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid #dce3ed;border-radius:50%;font-size:10px;color:#94a3b8;cursor:help}.optional-section{border-top:1px solid #edf1f6;padding:15px 0}.optional-section>summary{list-style:none;display:flex;align-items:center;gap:9px;font-size:12px;color:#6e819a;cursor:pointer;min-height:24px}.optional-section>summary::-webkit-details-marker{display:none}.optional-section>summary:before{content:'+';font-size:16px;color:#8ea4c0;width:12px}.optional-section[open]>summary:before{content:'−'}.optional-section>summary small{margin-left:auto;font-size:10px;color:#a0adbf}.optional-body{padding:18px 0 4px}.mapping-fields{margin-top:18px}.mapping-note{font-size:11px;color:#96a3b5;margin:12px 0 0}.prop-row{display:grid;grid-template-columns:1fr 1fr 100px 1fr 30px;gap:8px;margin-bottom:10px}.actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;border-top:1px solid #edf1f6;margin-top:6px;padding-top:20px}.form-error{margin:0 0 16px;color:#b34e49;font-size:12px}.text-button{border:0;background:none;color:#5681be;padding:5px;font-size:12px;cursor:pointer}.optional-section>summary:focus-visible{outline:2px solid #6a99ed;outline-offset:3px}@media(max-width:700px){.create-main{padding:12px}.relation-form{padding:20px 16px}.connection-canvas{padding:16px 12px;gap:10px;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)}.form-grid{grid-template-columns:1fr}.prop-row{grid-template-columns:1fr}.create-heading h1{font-size:21px}}
 </style>

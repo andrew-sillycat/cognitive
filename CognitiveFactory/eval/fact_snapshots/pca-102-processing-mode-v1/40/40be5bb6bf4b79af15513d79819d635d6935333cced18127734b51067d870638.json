@@ -1,0 +1,465 @@
+{
+  "schema_version": "responsibility-fact-snapshot/1.0",
+  "identity": {
+    "schema_version": "responsibility-fact-snapshot/1.0",
+    "source_fingerprint": "5a7c40cc4c9e11274c3c59fa2b62b30d8ce707d173cb0fcf4d94b00440e643ee",
+    "extraction_context_fingerprint": "f9fad5383941810f9ac2573736be0b9109aab2aca23ec539f9a371ea40c1745e",
+    "knowledge_fingerprint": "571800fcc8f5cda874012b9662da0edad724a65df4e2fde993c6ab24ce1b6a9e",
+    "contract_fingerprint": "ae683ed45063129c9fe78ee12808c74c267e462ff012d1756ea547edd6c9fd52",
+    "extractor_fingerprint": "5c7b3b868dd22ed0d28b79e52e501962c165ef5f6f24d5bbb2883dd391d7a2c6",
+    "model_identity": {
+      "model": "deepseek-v4-flash",
+      "provider": "sensenova"
+    },
+    "extraction_ir_mode": "direct_work_item",
+    "snapshot_key": "40be5bb6bf4b79af15513d79819d635d6935333cced18127734b51067d870638"
+  },
+  "packet_digest": "da4bcde23fb251befc314a3abdfb7fc877121defcc9fca6928579475f7b2b74f",
+  "packet": {
+    "schema_version": "responsibility-evidence-runtime/1.0",
+    "case_id": "a90b48f74-3c8a-4bc5-8805-57a7310731cca",
+    "work_items": [
+      {
+        "work_item_id": "wi-001",
+        "obligation_text": "请各单位围绕 APEC 工商领导人峰会以及下半年各专业领域\n部长级会议及相关配套活动（见附件 1），按照“管产业（行业、\n领域）管招商”原则进一步做好招商大走访工作，会同相关辖区\n走访对接 APEC 成员经济体企业，挖掘优质项目线索，积极谋划\n招引标志性外资项目。如涉及跨区跨部门的协调事项，可及时提\n请市经贸合作组领导小组予以调度。",
+        "intent": [],
+        "actions": [
+          {
+            "text": "走访对接",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "挖掘",
+            "concept_id": "action:E06"
+          },
+          {
+            "text": "谋划招引",
+            "concept_id": "action:E06"
+          }
+        ],
+        "objects": [
+          {
+            "text": "APEC成员经济体企业",
+            "type": "企业",
+            "concept_id": "event:market-21"
+          },
+          {
+            "text": "优质项目线索",
+            "type": "项目",
+            "concept_id": null
+          },
+          {
+            "text": "标志性外资项目",
+            "type": "项目",
+            "concept_id": null
+          }
+        ],
+        "scopes": [
+          {
+            "text": "招商大走访",
+            "concept_id": "event:culture_community-38"
+          }
+        ],
+        "requested_change": [],
+        "purpose": "挖掘优质项目线索，积极谋划招引标志性外资项目",
+        "deliverables": [],
+        "modality": "required",
+        "process_stage": [
+          "实施"
+        ],
+        "actors": [
+          {
+            "text": "各有关单位",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:189-218",
+                "quote": "请各单位围绕 APEC 工商领导人峰会以及下半年各专业领域",
+                "source_ref": "seg-011"
+              }
+            ]
+          },
+          {
+            "text": "相关辖区",
+            "normalized_unit": null,
+            "relation_hint": "co",
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:250-278",
+                "quote": "领域）管招商”原则进一步做好招商大走访工作，会同相关辖区",
+                "source_ref": "seg-013"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": [
+            "按照“管产业（行业、领域）管招商”原则"
+          ]
+        },
+        "deadline": [],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:189-218",
+            "quote": "请各单位围绕 APEC 工商领导人峰会以及下半年各专业领域",
+            "source_ref": "seg-011"
+          },
+          {
+            "locator": "正文:219-249",
+            "quote": "部长级会议及相关配套活动（见附件 1），按照“管产业（行业、",
+            "source_ref": "seg-012"
+          },
+          {
+            "locator": "正文:250-278",
+            "quote": "领域）管招商”原则进一步做好招商大走访工作，会同相关辖区",
+            "source_ref": "seg-013"
+          },
+          {
+            "locator": "正文:279-310",
+            "quote": "走访对接 APEC 成员经济体企业，挖掘优质项目线索，积极谋划",
+            "source_ref": "seg-014"
+          },
+          {
+            "locator": "正文:311-339",
+            "quote": "招引标志性外资项目。如涉及跨区跨部门的协调事项，可及时提",
+            "source_ref": "seg-015"
+          },
+          {
+            "locator": "正文:340-356",
+            "quote": "请市经贸合作组领导小组予以调度。",
+            "source_ref": "seg-016"
+          }
+        ]
+      },
+      {
+        "work_item_id": "wi-002",
+        "obligation_text": "相关负责同志和专职联络员信息，请各单位专职联络员将本单位\n处级及以上领导干部走访对接 APEC 成员经济体企业挖掘投资有\n关情况（见附件 2），于每周四 12:00 前反馈至市投资促进局陈",
+        "intent": [],
+        "actions": [
+          {
+            "text": "反馈",
+            "concept_id": "action:E11"
+          }
+        ],
+        "objects": [
+          {
+            "text": "本单位处级及以上领导干部走访对接APEC成员经济体企业挖掘投资有关情况",
+            "type": "数据材料",
+            "concept_id": null
+          }
+        ],
+        "scopes": [],
+        "requested_change": [],
+        "purpose": null,
+        "deliverables": [
+          {
+            "text": "走访对接APEC成员经济体企业挖掘投资有关情况",
+            "artifact_type": "情况"
+          }
+        ],
+        "modality": "required",
+        "process_stage": [
+          "正式报送"
+        ],
+        "actors": [
+          {
+            "text": "各单位专职联络员",
+            "normalized_unit": null,
+            "relation_hint": null,
+            "identity_only": false,
+            "evidence_refs": [
+              {
+                "locator": "正文:399-427",
+                "quote": "相关负责同志和专职联络员信息，请各单位专职联络员将本单位",
+                "source_ref": "seg-019"
+              }
+            ]
+          }
+        ],
+        "jurisdiction": [
+          "全市"
+        ],
+        "constraints": {
+          "procedure": [],
+          "joint_requirements": [],
+          "funding_investment": [],
+          "other": []
+        },
+        "deadline": [
+          {
+            "text": "每周四12:00前",
+            "subject": "各单位专职联络员",
+            "handoff": "反馈至市投资促进局陈莹燕 13719913681"
+          }
+        ],
+        "applicability_status": "current_required",
+        "unmapped_terms": [],
+        "evidence_refs": [
+          {
+            "locator": "正文:399-427",
+            "quote": "相关负责同志和专职联络员信息，请各单位专职联络员将本单位",
+            "source_ref": "seg-019"
+          },
+          {
+            "locator": "正文:428-459",
+            "quote": "处级及以上领导干部走访对接 APEC 成员经济体企业挖掘投资有",
+            "source_ref": "seg-020"
+          },
+          {
+            "locator": "正文:460-493",
+            "quote": "关情况（见附件 2），于每周四 12:00 前反馈至市投资促进局陈",
+            "source_ref": "seg-021"
+          }
+        ]
+      }
+    ],
+    "background_items": [
+      {
+        "locator": "正文:0-8",
+        "quote": "## 第 1 页",
+        "source_ref": "seg-001"
+      },
+      {
+        "locator": "正文:16-31",
+        "quote": "深投促函〔2026〕190 号",
+        "source_ref": "seg-002"
+      },
+      {
+        "locator": "正文:32-51",
+        "quote": "深圳市投资促进局关于进一步做好有关活动",
+        "source_ref": "seg-003"
+      },
+      {
+        "locator": "正文:52-61",
+        "quote": "招商大走访工作的函",
+        "source_ref": "seg-004"
+      },
+      {
+        "locator": "正文:62-68",
+        "quote": "各有关单位：",
+        "source_ref": "seg-005"
+      },
+      {
+        "locator": "正文:69-94",
+        "quote": "为落实市领导近期在市经贸合作组专题会议及调研上的相",
+        "source_ref": "seg-006"
+      },
+      {
+        "locator": "正文:95-126",
+        "quote": "关指示精神，扎实推进《深圳市 APEC 专项招商引资工作方案》",
+        "source_ref": "seg-007"
+      },
+      {
+        "locator": "正文:127-158",
+        "quote": "取得成效，加强全市 APEC 经贸工作统筹协调，现请各有关单位",
+        "source_ref": "seg-008"
+      },
+      {
+        "locator": "正文:159-168",
+        "quote": "配合做好以下工作：",
+        "source_ref": "seg-009"
+      },
+      {
+        "locator": "正文:169-188",
+        "quote": "一、围绕部长级会议加强企业走访招引工作",
+        "source_ref": "seg-010"
+      },
+      {
+        "locator": "正文:357-371",
+        "quote": "二、每周报送走访对接工作情况",
+        "source_ref": "seg-017"
+      },
+      {
+        "locator": "正文:372-398",
+        "quote": "市投资促进局前期已建立专项信息报送渠道，并收集各单位",
+        "source_ref": "seg-018"
+      },
+      {
+        "locator": "正文:495-503",
+        "quote": "## 第 2 页",
+        "source_ref": "seg-022"
+      },
+      {
+        "locator": "正文:511-526",
+        "quote": "莹燕 13719913681。",
+        "source_ref": "seg-023"
+      },
+      {
+        "locator": "正文:533-549",
+        "quote": "附件：1.有关活动重点会议情况表",
+        "source_ref": "seg-024"
+      },
+      {
+        "locator": "正文:550-578",
+        "quote": "2.2026年深圳市走访对接APEC成员经济体企业明细表",
+        "source_ref": "seg-025"
+      },
+      {
+        "locator": "正文:579-587",
+        "quote": "深圳市投资促进局",
+        "source_ref": "seg-026"
+      },
+      {
+        "locator": "正文:588-601",
+        "quote": "2026 年7 月 9 日",
+        "source_ref": "seg-027"
+      },
+      {
+        "locator": "正文:602-639",
+        "quote": "（联系人：陈铭涛、李徐青；电话：13686420286、88107044）",
+        "source_ref": "seg-028"
+      },
+      {
+        "locator": "正文:641-649",
+        "quote": "## 第 3 页",
+        "source_ref": "seg-029"
+      },
+      {
+        "locator": "正文:662-673",
+        "quote": "有关活动重点会议情况表",
+        "source_ref": "seg-030"
+      },
+      {
+        "locator": "正文:674-689",
+        "quote": "序号 时间 会议名称 举办城市",
+        "source_ref": "seg-031"
+      },
+      {
+        "locator": "正文:690-709",
+        "quote": "1 2026 年 7月 16-29 日",
+        "source_ref": "seg-032"
+      },
+      {
+        "locator": "正文:710-730",
+        "quote": "数字和人工智能部长级会议及相关高级别活动",
+        "source_ref": "seg-033"
+      },
+      {
+        "locator": "正文:731-737",
+        "quote": "等数字周活动",
+        "source_ref": "seg-034"
+      },
+      {
+        "locator": "正文:741-769",
+        "quote": "2 2026 年 7月 27-28 日 林业部长会 深圳",
+        "source_ref": "seg-035"
+      },
+      {
+        "locator": "正文:770-796",
+        "quote": "3 2026 年 8月 第三次高官会及相关会议 大连",
+        "source_ref": "seg-036"
+      },
+      {
+        "locator": "正文:797-819",
+        "quote": "4 2026 年 8月 粮食安全部长会 杭州",
+        "source_ref": "seg-037"
+      },
+      {
+        "locator": "正文:820-842",
+        "quote": "5 2026 年 9月 中小企业部长会 广州",
+        "source_ref": "seg-038"
+      },
+      {
+        "locator": "正文:843-863",
+        "quote": "6 2026 年 9月 能源部长会 北京",
+        "source_ref": "seg-039"
+      },
+      {
+        "locator": "正文:864-884",
+        "quote": "7 2026 年 9月 运输部长会 北京",
+        "source_ref": "seg-040"
+      },
+      {
+        "locator": "正文:885-909",
+        "quote": "8 2026 年 9月 人力资源开发部长会 南京",
+        "source_ref": "seg-041"
+      },
+      {
+        "locator": "正文:910-931",
+        "quote": "9 2026年 10 月 财政部长会 香港",
+        "source_ref": "seg-042"
+      },
+      {
+        "locator": "正文:935-953",
+        "quote": "2026 年 11 月（领导人会议周",
+        "source_ref": "seg-043"
+      },
+      {
+        "locator": "正文:958-968",
+        "quote": "工商领导人峰会 深圳",
+        "source_ref": "seg-044"
+      },
+      {
+        "locator": "正文:972-990",
+        "quote": "2026 年 11 月（领导人会议周",
+        "source_ref": "seg-045"
+      },
+      {
+        "locator": "正文:995-1016",
+        "quote": "ABAC（工商咨询理事会）第四次会议 深圳",
+        "source_ref": "seg-046"
+      },
+      {
+        "locator": "正文:1020-1038",
+        "quote": "2026 年 11 月（领导人会议周",
+        "source_ref": "seg-047"
+      },
+      {
+        "locator": "正文:1043-1056",
+        "quote": "外交与贸易双部长会议 深圳",
+        "source_ref": "seg-048"
+      },
+      {
+        "locator": "正文:1057-1102",
+        "quote": "备注：全年共举办 11 场部长级会议，包括妇女与经济论坛、贸易部长会议、财政高官会、旅游部",
+        "source_ref": "seg-049"
+      },
+      {
+        "locator": "正文:1103-1146",
+        "quote": "长会议、数字和人工智能部长级会议、林业部长会议、粮食安全部长会议、中小企业部长会议、能",
+        "source_ref": "seg-050"
+      },
+      {
+        "locator": "正文:1147-1186",
+        "quote": "源部长会议、运输部长会议、财政部长会议，合计将举办 300 余场各类会议活动。",
+        "source_ref": "seg-051"
+      }
+    ],
+    "document_deadlines": [
+      "每周四12:00前"
+    ],
+    "missing_facts": [],
+    "processing_mode": "coordinate_response",
+    "processing_mode_hints": {
+      "processing_mode": "coordinate_response",
+      "processing_mode_label": "协调办理（转办处置并回复）",
+      "extraction_scope": "抽取本次协调、转办、处置和回复请求；被请求或被协调不自动成为主办，角色仍由当前义务和职责证明裁决。",
+      "scope_policy": {},
+      "text_scope_policy": {},
+      "mixed_multi_item_candidate": false,
+      "atomicity_status": "not_triggered",
+      "confidence": "low",
+      "source": "governed_document_type_fallback",
+      "evidence": {
+        "title_hits": [],
+        "body_hits": [],
+        "mixed_item_hits": [],
+        "structural_units": [],
+        "excluded_hits": []
+      },
+      "rule_id": "processing-mode:coordinate_response"
+    }
+  },
+  "boundary": "仅冻结原文责任事实；不包含候选排序、主办协办结论或隐藏参考"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "futian-structured-source-case/1.0",
+  "case_id": "ae479dab9-6643-45b1-8f79-51c3b637ccf3a",
+  "source_fingerprint": "30d2daddd6790a5c2fb7cb81fb7a83a1144fbf608afeb78a0532fb9c8c4edd5d",
+  "package_fingerprint": "1707e99da07bbd43cb8f1cc04f78759b74ca542db98615ef00b2d2221b93f34e",
+  "document": {
+    "title": "市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函",
+    "sender": "市轨道办",
+    "weak_scene": "request",
+    "orchestration_horizon": "current_office_routing",
+    "current_territory": "福田区"
+  },
+  "input_boundary": {
+    "profile": "main_document_only",
+    "leakage_detected": false,
+    "hidden_file_count": 3,
+    "answer_side_content_included": false
+  },
+  "files": [
+    {
+      "file_id": "622d2f32f7855d9405a07db007b74b62e39afcb91fab48ae5d7d3d8dc8574031",
+      "path": "验证数据集-300-md/ae479dab9-6643-45b1-8f79-51c3b637ccf3a_市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函/市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函.docx.md",
+      "name": "市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函.docx.md",
+      "format": "docx",
+      "size_bytes": 1571,
+      "source_role": "source_candidate",
+      "selected_as_primary": true,
+      "agent_input_allowed": true,
+      "duplicate_relation_present": false,
+      "disposition": "READ_FOR_ROUTING"
+    },
+    {
+      "file_id": "ab1d22521e0c60e580dd66fe13f69a6d132ad64546dae60f356fd4575e206010",
+      "path": "公文表单.ofd.md",
+      "name": "公文表单.ofd.md",
+      "format": "ofd",
+      "size_bytes": 1443,
+      "source_role": "current_document_assignment_form",
+      "selected_as_primary": false,
+      "agent_input_allowed": true,
+      "disposition": "READ_FOR_ASSIGNMENT"
+    }
+  ],
+  "source_content": {
+    "primary_text": "## 文件：市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函.docx.md\n\n深轨办函〔2026〕18号\n\n市轨道办关于尽快完成穗莞深城际前皇段工程涉及裕亨花园房屋征拆任务的提醒函\n\n福田区政府：\n\n穗莞深城际前皇段超级总部站-皇岗口岸站区间需下穿（含侧穿）裕亨花园小区，需对小区内8栋房屋实施拆除，总拆迁面积约4.9万平方米。因你区反馈该小区征拆难度较大，为保障盾构施工安全顺利推进，你区已向市地铁集团出具了《关于商请先行采取房屋空楼措施保障轨道交通建设的函》，商请先行完成小区“空楼”工作，待征收工作全部完成后，再实施房屋拆除作业。\n\n根据《深圳市2026年轨道交通建设责任书工作实施方案》，上述任务需于2026年4月30日完成。截至5月29日，“空楼”工作仍未完成。鉴于地铁集团盾构施工设备已进入该小区红线范围，如限期内无法完成全部空楼，将直接导致盾构设备停工滞工，严重影响项目建设进度，同时存在极大的现场安全隐患，威胁周边群众人身财产安全。\n\n为保障穗莞深城际前皇段工程安全高效推进，请你区高度重视、压实责任、攻坚冲刺，全力加快剩余住户搬离工作，务必于2026年5月31日前全面完成“空楼”工作。我办将持续跟踪工作进度，定期向市政府专题上报该项目征拆工作推进情况。\n\n此函。\n\n深圳市轨道交通建设指挥部办公室\n\n2026年5月28日\n\n（联系人：刘亚南，联系电话：23998116）\n\n公开类型：依申请公开",
+    "primary_text_sha256": "ccc4334e75951eaa00bbc76f3eedebd4735be5bb6e13d29d5bec2c2aa1920f4c",
+    "text_extraction": {
+      "source": "验证数据集-300-md",
+      "file_count": 1,
+      "input_file_count": 1,
+      "omitted_attachment_count": 0
+    },
+    "authority_covers": [],
+    "official_form_assignment_source": {
+      "schema_version": "current-document-form-input/1.0",
+      "candidate_count": 1,
+      "source_ref": "form:sha256:ab1d22521e0c60e580dd66fe13f69a6d132ad64546dae60f356fd4575e206010",
+      "form_filename": "公文表单.ofd.md",
+      "hidden_reference_read": false,
+      "work_item_binding": "runtime_exact_scope_anchor_required"
+    }
+  },
+  "routing_facts": {},
+  "fact_index": {},
+  "governance": {
+    "answer_side_excluded": true,
+    "reference_note": "source converted from 验证数据集-300; form/transfer artifacts excluded",
+    "derived_input_view": "current_document_assignment_candidates",
+    "official_form_source_included": true,
+    "hidden_reference_read": false,
+    "form_attachment_diagnostics": []
+  },
+  "official_form_candidates": [
+    {
+      "candidate_id": "FORM-3fbdd0040621d60be7d7",
+      "case_id": "ae479dab9-6643-45b1-8f79-51c3b637ccf3a",
+      "role": "lead",
+      "unit": "区住建局（轨道办",
+      "source_type": "current_document",
+      "source_ref": "form:sha256:ab1d22521e0c60e580dd66fe13f69a6d132ad64546dae60f356fd4575e206010",
+      "quote": "拟办意见：建议请区住建局（轨道办）李新伟同志负责，会同福田街道加速按节点完成“空楼”任务，确保项目如期建设推进及小区群众人身财产安全",
+      "locator": "chars:332-398",
+      "status": "active",
+      "work_item_id": null,
+      "assignment_basis": "explicit_current_form_role",
+      "assignment_scope": "current_document"
+    }
+  ]
+}
