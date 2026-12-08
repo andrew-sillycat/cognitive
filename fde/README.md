@@ -11,6 +11,3 @@
 - `review/`：人工评审；
 - `schema_plan/`：语义变更计划；
 - `sopdiscovery/`：从材料发现可复用业务步骤。
-- `runtime/`：可选的设计态模拟/宿主适配器，承载运行记录与 Shadow Run；不构成 CognitiveFactory 的产品运行中心，生产 Journey、Action 和运行状态由外部 Harness 承载。
-
-Factory 的其余 ChangeSet、项目构建和交付服务仍在根 `cognitive/` 兼容包内，按垂直切片继续迁入本层。根包只保留旧 HTTP 装配和测试兼容，不是新的领域边界。

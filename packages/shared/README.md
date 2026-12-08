@@ -167,14 +167,14 @@ packages/shared/
 
 详细文档请参考各子模块 README:
 
-- **HTTP 客户端**: [http/README.md](./src/http/README.md)
-- **Vue 插件**: [plugins/README.md](./src/plugins/README.md)
+- **HTTP 客户端**: [http/README.md](src/http/README.md)
+- **Vue 插件**: [plugins/README.md](src/plugins/README.md)
 - **Services 服务层**:
-  - [asr/README.md](./src/services/asr/README.md) - 语音识别服务
-  - [bluetooth-headset/README.md](./src/services/bluetooth-headset/README.md) - 蓝牙耳机服务
-  - [conversation/README.md](./src/services/conversation/README.md) - 对话服务
-  - [file-operations/README.md](./src/services/file-operations/README.md) - 文件操作服务
-  - [xnote/README.md](./src/services/xnote/README.md) - 笔记服务
+  - [asr/README.md](src/services/asr/README.md) - 语音识别服务
+  - [bluetooth-headset/README.md](src/services/bluetooth-headset/README.md) - 蓝牙耳机服务
+  - [conversation/README.md](src/services/conversation/README.md) - 对话服务
+  - [file-operations/README.md](src/services/file-operations/README.md) - 文件操作服务
+  - [xnote/README.md](src/services/xnote/README.md) - 笔记服务
 
 ## 📖 使用示例
 

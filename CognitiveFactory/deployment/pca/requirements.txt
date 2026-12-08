@@ -1,4 +1,0 @@
-# SQLite/FTS is supplied by Python. Vector search is optional at runtime.
-sqlite-vec==0.1.9
-# Embedded runtime graph; formerly distributed as Kuzu.
-ladybug==0.15.3

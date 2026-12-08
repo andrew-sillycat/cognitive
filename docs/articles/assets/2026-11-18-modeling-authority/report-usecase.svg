@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-label="尽调报告连接哪些角色与交付"><title>尽调报告连接哪些角色与交付</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496c62"/></marker></defs><rect width="1200" height="840" fill="#fbfaf6"/><g fill="#213f3a" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="40" y="52" font-size="30" fill="#213f3a" font-weight="600">尽调报告连接哪些角色与交付</text>
+<text x="40" y="88" font-size="20" fill="#60736c" font-weight="400">用例目标：形成可审查的报告，处理异议，并固定交付版本</text>
+<rect x="410" y="132" width="380" height="544" rx="12" fill="#24564e" stroke="#24564e"/>
+<text x="438" y="173" font-size="18" fill="#dfebe5" font-weight="400">共同根据地</text>
+<text x="438" y="208" font-size="27" fill="white" font-weight="600">本次授信申报事项</text>
+<rect x="438" y="244" width="324" height="110" rx="12" fill="#fbfaf6" stroke="#bbcfc3"/>
+<text x="460" y="282" font-size="25" fill="#213f3a" font-weight="600">尽调报告 vN</text>
+<text x="460" y="315" font-size="19" fill="#213f3a" font-weight="400">正文 · 引用依据 · 版本</text>
+<text x="438" y="398" font-size="23" fill="white" font-weight="600">证据与事实</text>
+<text x="438" y="432" font-size="19" fill="#dfebe5" font-weight="400">采用来源、定位、口径与时间</text>
+<text x="438" y="487" font-size="23" fill="white" font-weight="600">独立意见与决定</text>
+<text x="438" y="521" font-size="19" fill="#dfebe5" font-weight="400">记录作者、依据、异议与采纳</text>
+<text x="438" y="576" font-size="23" fill="white" font-weight="600">任务与交接</text>
+<text x="438" y="610" font-size="19" fill="#dfebe5" font-weight="400">提交、退回、补证和重新复核</text>
+<rect x="40" y="132" width="310" height="124" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="164" font-size="21" fill="#213f3a" font-weight="600">企业客户</text>
+<text x="56" y="199" font-size="18" fill="#213f3a" font-weight="400">提供材料与经营说明</text>
+<text x="56" y="231" font-size="17" fill="#60736c" font-weight="400">交付：原始资料、补充陈述</text>
+<path d="M350 194 H410" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="272" width="310" height="124" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="304" font-size="21" fill="#213f3a" font-weight="600">客户经理</text>
+<text x="56" y="339" font-size="18" fill="#213f3a" font-weight="400">调查、核验、编写与补证</text>
+<text x="56" y="371" font-size="17" fill="#60736c" font-weight="400">交付：报告草稿、依据与说明</text>
+<path d="M350 334 H410" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="40" y="412" width="310" height="124" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="444" font-size="21" fill="#213f3a" font-weight="600">风险岗位</text>
+<text x="56" y="479" font-size="18" fill="#213f3a" font-weight="400">按需平行调查与风险审查</text>
+<text x="56" y="511" font-size="17" fill="#60736c" font-weight="400">交付：独立意见、待核问题</text>
+<path d="M350 474 H410" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="40" y="552" width="310" height="124" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="584" font-size="21" fill="#213f3a" font-weight="600">合规与反洗钱岗位</text>
+<text x="56" y="619" font-size="18" fill="#213f3a" font-weight="400">按适用事项开展专项核查</text>
+<text x="56" y="651" font-size="17" fill="#60736c" font-weight="400">交付：限定范围的核查结论</text>
+<path d="M350 614 H410" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="850" y="132" width="310" height="124" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="866" y="164" font-size="21" fill="#213f3a" font-weight="600">授信审查审批岗位</text>
+<text x="866" y="199" font-size="18" fill="#213f3a" font-weight="400">审阅报告并按授权处理</text>
+<text x="866" y="231" font-size="17" fill="#60736c" font-weight="400">交付：问题、意见或决定</text>
+<path d="M790 194 H850" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="850" y="272" width="310" height="124" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="866" y="304" font-size="21" fill="#213f3a" font-weight="600">法务岗位</text>
+<text x="866" y="339" font-size="18" fill="#213f3a" font-weight="400">按需核查合同、担保等事项</text>
+<text x="866" y="371" font-size="17" fill="#60736c" font-weight="400">交付：法律意见与补充要求</text>
+<path d="M790 334 H850" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="850" y="412" width="310" height="124" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="866" y="444" font-size="21" fill="#213f3a" font-weight="600">适用的集体审议机制</text>
+<text x="866" y="479" font-size="18" fill="#213f3a" font-weight="400">按授权范围接收审议材料</text>
+<text x="866" y="511" font-size="17" fill="#60736c" font-weight="400">交付：审议记录与相应决定</text>
+<path d="M790 474 H850" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="850" y="552" width="310" height="124" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="866" y="584" font-size="21" fill="#213f3a" font-weight="600">后续管理岗位</text>
+<text x="866" y="619" font-size="18" fill="#213f3a" font-weight="400">以报告为基线开展新事项</text>
+<text x="866" y="651" font-size="17" fill="#60736c" font-weight="400">交付：检查结果与新风险线索</text>
+<path d="M790 614 H850" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="40" y="716" width="1120" height="76" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="60" y="748" font-size="19" fill="#213f3a" font-weight="400">连线表示材料、报告及意见的交付与引用；不表示所有岗位都必经或具有相同决定权。</text>
+<text x="60" y="777" font-size="18" fill="#60736c" font-weight="400">岗位分工、平行作业、上会条件和权限须确认；报告交付、申请获批与资金发放分别记录。</text>
+</g></svg>

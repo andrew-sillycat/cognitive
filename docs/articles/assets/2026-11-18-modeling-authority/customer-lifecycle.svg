@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" role="img" aria-label="客户生命周期连接多次办理"><title>客户生命周期连接多次办理</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496c62"/></marker></defs><rect width="1200" height="790" fill="#fbfaf6"/><g fill="#213f3a" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="40" y="52" font-size="30" fill="#213f3a" font-weight="600">客户生命周期连接多次办理</text>
+<text x="40" y="88" font-size="20" fill="#60736c" font-weight="400">企业与银行的关系长期存在，具体事项各有自己的状态与证据</text>
+<rect x="40" y="130" width="250" height="96" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="58" y="166" font-size="23" fill="#213f3a" font-weight="600">潜在与接洽</text>
+<text x="58" y="202" font-size="18" fill="#213f3a" font-weight="400">线索 · 需求 · 初步调查</text>
+<path d="M290 180 H320" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)"/>
+<rect x="330" y="130" width="250" height="96" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="348" y="166" font-size="23" fill="#213f3a" font-weight="600">建立业务关系</text>
+<text x="348" y="202" font-size="18" fill="#213f3a" font-weight="400">按适用准入条件办理</text>
+<path d="M580 180 H610" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)"/>
+<rect x="620" y="130" width="250" height="96" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="638" y="166" font-size="23" fill="#213f3a" font-weight="600">持续经营</text>
+<text x="638" y="202" font-size="18" fill="#213f3a" font-weight="400">服务 · 检查 · 续作</text>
+<path d="M870 180 H900" fill="none" stroke="#496c62" stroke-width="2" marker-end="url(#a)"/>
+<rect x="910" y="130" width="250" height="96" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="928" y="166" font-size="23" fill="#213f3a" font-weight="600">调整或退出</text>
+<text x="928" y="202" font-size="18" fill="#213f3a" font-weight="400">按业务范围分别决定</text>
+<text x="40" y="264" font-size="18" fill="#60736c" font-weight="400">经营阶段示意：并非所有客户必经同一条路径；再次合作另起办理。</text>
+<rect x="40" y="305" width="1120" height="90" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="60" y="342" font-size="24" fill="#213f3a" font-weight="600">开户事项</text>
+<text x="250" y="341" font-size="21" fill="#213f3a" font-weight="400">收集材料 → 核验／补证 → 开户结果</text>
+<text x="250" y="373" font-size="18" fill="#60736c" font-weight="400">开户成功不等于授信获批</text>
+<rect x="40" y="415" width="1120" height="90" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="60" y="452" font-size="24" fill="#213f3a" font-weight="600">授信事项</text>
+<text x="250" y="451" font-size="21" fill="#213f3a" font-weight="400">申请 → 调查 → 审查审批 → 决定</text>
+<text x="250" y="483" font-size="18" fill="#60736c" font-weight="400">用信、结清与续作分别跟踪</text>
+<rect x="40" y="525" width="1120" height="90" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="60" y="562" font-size="24" fill="#213f3a" font-weight="600">风险核验</text>
+<text x="250" y="561" font-size="21" fill="#213f3a" font-weight="400">变化／信号 → 排查补证 → 认定与处理</text>
+<text x="250" y="593" font-size="18" fill="#60736c" font-weight="400">可随时触发，风险结论有独立依据</text>
+<rect x="40" y="655" width="1120" height="94" rx="12" fill="#24564e" stroke="#24564e"/>
+<text x="62" y="690" font-size="23" fill="white" font-weight="600">长期企业档案 → 每次事项档案 → 岗位任务卡 → 固定版本的报告与交付</text>
+<text x="62" y="727" font-size="18" fill="#dfebe5" font-weight="400">核验关闭不等于恢复授信；单笔申请被拒绝或单个账户关闭，不自动代表整体关系终止。</text>
+</g></svg>

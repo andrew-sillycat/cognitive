@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710" role="img" aria-labelledby="title desc"><title id="title">司法信号怎样推进核验</title><desc id="desc">投递、核验、复核、回填为主线。核验缺证或复核退回后补证，再核验。回填失败等待处理。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#315e58"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a95130"/></marker></defs><rect width="1120" height="710" fill="#fbfaf6"/><g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#213f3a">
+<text x="44" y="54" font-size="30" fill="#213f3a" font-weight="600">司法信号怎样推进核验</text>
+<text x="44" y="87" font-size="19" fill="#60736c" font-weight="400">演示模型：每次推进都有事件、证据和责任人</text>
+<rect x="44" y="148" width="222" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="60" y="184" font-size="23" fill="#213f3a" font-weight="600">信号投递</text>
+<text x="60" y="216" font-size="19" fill="#a95130" font-weight="400">待核验</text>
+<text x="60" y="253" font-size="16" fill="#60736c" font-weight="400">Agent 加载</text>
+<text x="60" y="282" font-size="16" fill="#213f3a" font-weight="400">信号原文 · 客户身份</text>
+<text x="60" y="309" font-size="16" fill="#213f3a" font-weight="400">当前授权 · 核验要求</text>
+<text x="60" y="344" font-size="16" fill="#213f3a" font-weight="600">交付：核验任务</text>
+<path d="M266 205 H306" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="314" y="148" width="222" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="330" y="184" font-size="23" fill="#213f3a" font-weight="600">排查核验</text>
+<text x="330" y="216" font-size="19" fill="#a95130" font-weight="400">核验中</text>
+<text x="330" y="253" font-size="16" fill="#60736c" font-weight="400">Agent 加载</text>
+<text x="330" y="282" font-size="16" fill="#213f3a" font-weight="400">案件线索 · 已采用材料</text>
+<text x="330" y="309" font-size="16" fill="#213f3a" font-weight="400">待核疑点 · 证据缺口</text>
+<text x="330" y="344" font-size="16" fill="#213f3a" font-weight="600">交付：核验说明与依据</text>
+<path d="M536 205 H576" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="584" y="148" width="222" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="600" y="184" font-size="23" fill="#213f3a" font-weight="600">人工复核</text>
+<text x="600" y="216" font-size="19" fill="#a95130" font-weight="400">待复核</text>
+<text x="600" y="253" font-size="16" fill="#60736c" font-weight="400">Agent 加载</text>
+<text x="600" y="282" font-size="16" fill="#213f3a" font-weight="400">提交版本 · 引用证据</text>
+<text x="600" y="309" font-size="16" fill="#213f3a" font-weight="400">异议 · 适用规则</text>
+<text x="600" y="344" font-size="16" fill="#213f3a" font-weight="600">交付：确认或退回决定</text>
+<path d="M806 205 H846" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="854" y="148" width="222" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="870" y="184" font-size="23" fill="#213f3a" font-weight="600">结果回填</text>
+<text x="870" y="216" font-size="19" fill="#a95130" font-weight="400">待回填</text>
+<text x="870" y="253" font-size="16" fill="#60736c" font-weight="400">Agent 加载</text>
+<text x="870" y="282" font-size="16" fill="#213f3a" font-weight="400">已确认结论 · 字段映射</text>
+<text x="870" y="309" font-size="16" fill="#213f3a" font-weight="400">动作授权 · 执行回执</text>
+<text x="870" y="344" font-size="16" fill="#213f3a" font-weight="600">交付：系统成功回执</text>
+<text x="273" y="190" font-size="15" fill="#60736c" font-weight="400">接手</text>
+<text x="543" y="190" font-size="15" fill="#60736c" font-weight="400">提交</text>
+<text x="813" y="190" font-size="15" fill="#60736c" font-weight="400">确认</text>
+<rect x="314" y="455" width="492" height="94" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="336" y="489" font-size="22" fill="#a95130" font-weight="600">等待补证／重新核验</text>
+<text x="336" y="522" font-size="18" fill="#213f3a" font-weight="400">补充材料经登记采用，重新检查受影响的判断</text>
+<path d="M425 368 V455" fill="none" stroke="#a95130" stroke-width="2.5" marker-end="url(#back)"/>
+<text x="338" y="409" font-size="17" fill="#a95130" font-weight="400">缺证</text>
+<path d="M695 368 V455" fill="none" stroke="#a95130" stroke-width="2.5" marker-end="url(#back)"/>
+<text x="708" y="409" font-size="17" fill="#a95130" font-weight="400">复核退回</text>
+<path d="M314 505 H286 V320 H314" fill="none" stroke="#a95130" stroke-width="2.5" marker-end="url(#back)"/>
+<text x="74" y="492" font-size="18" fill="#a95130" font-weight="400">新证据到达</text>
+<text x="74" y="522" font-size="17" fill="#60736c" font-weight="400">保留旧核验版本</text>
+<rect x="854" y="455" width="222" height="94" rx="12" fill="#f0f1ed" stroke="#bbcfc3"/>
+<text x="870" y="489" font-size="21" fill="#213f3a" font-weight="600">回填失败</text>
+<text x="870" y="520" font-size="16" fill="#213f3a" font-weight="400">保留待回填，受控重试</text>
+<path d="M965 368 V455" fill="none" stroke="#a95130" stroke-width="2.5" marker-end="url(#back)"/>
+<rect x="44" y="600" width="1032" height="68" rx="12" fill="#e4ebe2" stroke="#e4ebe2"/>
+<text x="65" y="628" font-size="20" fill="#213f3a" font-weight="600">信号有效 ≠ 已认定风险；结论确认 ≠ 系统回填成功。</text>
+<text x="65" y="653" font-size="17" fill="#60736c" font-weight="400">具体岗位权限、信号结论字段和迁移条件，需按行内制度确认。</text>
+</g></svg>

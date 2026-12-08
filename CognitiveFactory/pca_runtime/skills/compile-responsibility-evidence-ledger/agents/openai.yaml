@@ -1,7 +1,0 @@
-interface:
-  display_name: "责任证据台账编译"
-  short_description: "编译候选证据闭合、布尔资格与压制关系，不计算角色分数"
-  default_prompt: "Use compile-responsibility-evidence-ledger to compile the governed responsibility evidence ledger."
-  deterministic: true
-  note: "本阶段由 scripts/responsibility_ledger.py 确定性执行，不需要模型调用。"
-

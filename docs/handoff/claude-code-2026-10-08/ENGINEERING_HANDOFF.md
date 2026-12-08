@@ -266,9 +266,9 @@ Claude Code/Codex 是工程 Harness；Claude、DeepSeek、Gemini、OpenAI 是模
 - `CognitiveFactory/docs/2026-09-29-CognitiveFactory-UX设计思路.md`：早期 UX 设计，部分“中心”命名已经过时，不能覆盖本移交中的 6 个一级入口。
 - `CognitiveFactory/docs/context-engine-factory-scope.md`：Factory 和 Context Engine 的边界。
 - `CognitiveFactory/docs/cognitive-engine-factory.md`：早期 CognitiveFactory 设计说明。
-- `docs/2026-09-29-cognitive-repository-redesign.md`：仓库/资源/版本重构记录。
-- `docs/cognitive-factory-first-level-navigation.md`：旧的一级导航方案，仅作演进依据。
-- `docs/fde-workbench-reference-and-mapping.md`：FDE Workbench 参考与映射。
+- `docs/engineering/2026-09-29-cognitive-repository-redesign.md`：仓库/资源/版本重构记录。
+- `docs/engineering/cognitive-factory-first-level-navigation.md`：旧的一级导航方案，仅作演进依据。
+- `docs/engineering/fde-workbench-reference-and-mapping.md`：FDE Workbench 参考与映射。
 
 ### Journey 与本体
 
@@ -293,7 +293,7 @@ Claude Code/Codex 是工程 Harness；Claude、DeepSeek、Gemini、OpenAI 是模
 - `/Users/andredw/workspace/cognitive/go.work`：Go workspace。
 - `web/README.md`：Web PC 安装和启动说明。
 - `CognitiveFactory/deployment/gitea/compose.yml`：可选本地 Gitea 后台，不应直接暴露给最终用户。
-- `docs/legacy/service-claude.md`：后端局部约束；其中部分“运行时中心”描述与最新产品边界冲突，冲突处以本移交和用户最新决策为准，但不要擅自删除代码。
+- `docs/archive/legacy/service-claude.md`：后端局部约束；其中部分“运行时中心”描述与最新产品边界冲突，冲突处以本移交和用户最新决策为准，但不要擅自删除代码。
 
 ---
 

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive 五层架构图</title>
+<style>
+  :root {
+    --bg: #F3F4F6; --card: #FFFFFF; --ink: #111827; --muted: #6B7280; --line: #E5E7EB;
+    --accent: #2563EB; --accent-soft: rgba(37, 99, 235, .14);
+    --gate: #B45309; --gate-soft: #FFFBEB;
+    --ok: #15803D; --part: #B45309; --miss: #B91C1C;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 28px 14px; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .lead { margin: 0 0 14px; color: var(--muted); }
+  .lead b { color: var(--ink); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tab { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .tab:hover { border-color: var(--accent); }
+  .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .toggle { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; user-select: none; }
+
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; padding: 20px 28px; align-items: start; }
+
+  /* 图 */
+  .diagram { display: grid; grid-template-columns: 52px minmax(0, 1fr) 118px; column-gap: 12px; }
+  /* 9 行 = 5 个层 + 4 条连接说明；没有显式行时 -1 会退化成只占第 1 行 */
+  .lane { grid-column: 1; grid-row: 1 / span 9; display: flex; }
+  .gov  { grid-column: 3; grid-row: 1 / span 9; display: flex; }
+  .layer, .conn { grid-column: 2; }
+  .layer { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .label .num { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .label .name { font-weight: 650; margin-top: 4px; }
+  .label .say { color: var(--muted); font-size: 12px; }
+  .conn { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; padding: 6px 0; color: var(--muted); font-size: 12px; }
+  .conn span::before { content: ""; display: inline-block; width: 1px; height: 10px; background: #9CA3AF; margin-right: 6px; vertical-align: middle; }
+
+  .entry { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ont { display: grid; grid-template-columns: 1.15fr 1.25fr 1fr; gap: 10px; }
+  .ont .proj { grid-column: 1 / -1; }
+  .stack { display: grid; gap: 10px; align-content: start; }
+  .gatewrap { border: 2px dashed var(--gate); border-radius: 12px; padding: 8px; display: grid; gap: 8px; background: var(--gate-soft); }
+  .gatewrap .cap-title { font-size: 12px; font-weight: 650; color: var(--gate); }
+
+  .box { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #FAFAFB; cursor: pointer; transition: opacity .2s, box-shadow .2s, border-color .2s; }
+  .box:hover, .box:focus-visible { border-color: var(--accent); outline: none; }
+  .box h3 { margin: 0; font-size: 14px; font-weight: 650; }
+  .box p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+  .box.gate { border: 1.5px solid var(--gate); background: #fff; }
+  .box .gate-tag { display: inline-block; font-size: 11px; color: var(--gate); border: 1px solid var(--gate); border-radius: 4px; padding: 0 5px; margin-bottom: 4px; }
+  .lane .box, .gov .box { flex: 1; }
+  .lane .box { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; letter-spacing: 2px; font-weight: 650; background: #F9FAFB; padding: 10px 4px; }
+  .lane .box .arrow { writing-mode: horizontal-tb; display: block; margin-top: 8px; font-size: 18px; color: var(--accent); }
+  .gov .box { background: #F9FAFB; }
+  .gov .box ul { margin: 8px 0 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+  .gov .box .gates { margin-top: 10px; font-size: 12px; color: var(--gate); font-weight: 650; }
+
+  .flowing .box:not(.on):not(.always) { opacity: .28; }
+  .box.on { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .box.sel { box-shadow: 0 0 0 3px rgba(37, 99, 235, .4); }
+  .badges { position: absolute; top: -10px; right: 8px; display: flex; gap: 4px; }
+  .badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .lane .badges { right: auto; left: 50%; transform: translateX(-50%); writing-mode: horizontal-tb; }
+
+  .status { display: none; font-size: 11px; font-weight: 650; border-radius: 4px; padding: 0 6px; margin-top: 6px; }
+  .lane .status { writing-mode: horizontal-tb; }
+  body.show-status .status { display: inline-block; }
+  .status.ok { color: var(--ok); background: #F0FDF4; }
+  .status.part { color: var(--part); background: #FFFBEB; }
+  .status.miss { color: var(--miss); background: #FEF2F2; }
+
+  /* 侧栏 */
+  .panel { position: sticky; top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .panel .kicker { margin: 0; font-size: 12px; color: var(--muted); }
+  .panel h2 { margin: 2px 0 8px; font-size: 17px; }
+  .panel p { margin: 0 0 10px; }
+  .panel .analogy { background: #F9FAFB; border-left: 3px solid var(--accent); padding: 8px 10px; border-radius: 0 6px 6px 0; }
+  .panel h4 { margin: 12px 0 4px; font-size: 13px; }
+  .panel ul { margin: 0; padding-left: 18px; }
+  .panel code { font-size: 12px; background: #F3F4F6; padding: 1px 5px; border-radius: 4px; }
+  .panel .note { color: var(--gate); background: var(--gate-soft); padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+  .panel .back { font: inherit; font-size: 12px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; margin-bottom: 8px; }
+  ol.steps { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 6px 6px 6px 34px; border-radius: 8px; cursor: pointer; }
+  ol.steps li:hover { background: #F3F4F6; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 4px; top: 7px; width: 22px; height: 22px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li b { display: block; font-size: 13px; }
+  ol.steps li span { color: var(--muted); font-size: 13px; }
+  .legend { display: grid; gap: 6px; font-size: 13px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* 下方 */
+  section.more { padding: 0 28px 28px; }
+  section.more h2 { font-size: 16px; margin: 8px 0 10px; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .rule { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .rule b { display: block; margin-bottom: 2px; }
+  .rule span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  th { background: #F9FAFB; font-weight: 650; }
+  footer { padding: 0 28px 28px; color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 1360px) {
+    .cap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 1100px) {
+    .wrap { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .cap { grid-template-columns: 1fr 1fr; }
+    .ont { grid-template-columns: 1fr 1fr; }
+    .rules { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    header, .wrap, section.more, footer { padding-left: 14px; padding-right: 14px; }
+    .diagram { grid-template-columns: 40px minmax(0, 1fr) 84px; column-gap: 8px; }
+    .layer { grid-template-columns: 1fr; }
+    .entry, .cap, .ont, .rules { grid-template-columns: 1fr; }
+    .toggle { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cognitive 五层架构图</h1>
+  <p class="lead">一句话：<b>本体只有一个登记窗口；只有办事窗口能动外部系统；其余部分只看不动，可以放心反复试跑。</b></p>
+  <div class="toolbar" role="toolbar" aria-label="选择要看的流程">
+    <button class="tab" data-flow="overview" aria-pressed="true">总览</button>
+    <button class="tab" data-flow="ingest" aria-pressed="false">数据怎么进来</button>
+    <button class="tab" data-flow="rule" aria-pressed="false">规矩怎么定</button>
+    <button class="tab" data-flow="do" aria-pressed="false">事情怎么办</button>
+    <button class="tab" data-flow="back" aria-pressed="false">结果怎么回来</button>
+    <button class="tab" data-flow="sim" aria-pressed="false">假如……会怎样</button>
+    <button class="tab" data-flow="trace" aria-pressed="false">结论凭什么</button>
+    <label class="toggle"><input type="checkbox" id="statusToggle"> 显示实现现状</label>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="diagram" id="diagram" aria-label="五层架构">
+    <div class="lane"><div class="box" data-id="writeback"></div></div>
+    <div class="gov"><div class="box always" data-id="gov"></div></div>
+
+    <div class="layer">
+      <div class="label"><div class="num">⑤</div><div class="name">入口层</div><div class="say">人从这里进来：一边设计，一边办事</div></div>
+      <div class="entry">
+        <div class="box gate" data-id="harness"></div>
+        <div class="box" data-id="fde"></div>
+      </div>
+    </div>
+    <div class="conn"><span>向下：调用判断、查询、推演</span><span>向上：返回结果和建议</span></div>
+
+    <div class="layer">
+      <div class="label"><div class="num">④</div><div class="name">能力层</div><div class="say">分析师：只看档案、给判断和建议，不亲自动手</div></div>
+      <div class="cap">
+        <div class="box" data-id="cap-query"></div>
+        <div class="box" data-id="cap-logic"></div>
+        <div class="box" data-id="cap-action"></div>
+        <div class="box" data-id="cap-sim"></div>
+      </div>
+    </div>
+    <div class="conn"><span>读：只读定版的规矩和事实（不读草稿）</span><span>写：只能递申请或回执，走登记窗口</span></div>
+
+    <div class="layer">
+      <div class="label"><div class="num">③</div><div class="name">本体层</div><div class="say">档案馆：规矩和事实都存在这里，只有一个登记窗口</div></div>
+      <div class="ont">
+        <div class="gatewrap">
+          <div class="cap-title">唯一的登记窗口（一个门，两条通道）</div>
+          <div class="box gate" data-id="gate-tbox"></div>
+          <div class="box gate" data-id="gate-abox"></div>
+        </div>
+        <div class="stack">
+          <div class="box" data-id="tbox-store"></div>
+          <div class="box" data-id="abox-store"></div>
+        </div>
+        <div class="stack">
+          <div class="box" data-id="prov"></div>
+          <div class="box" data-id="ver"></div>
+        </div>
+        <div class="box proj" data-id="proj"></div>
+      </div>
+    </div>
+    <div class="conn"><span>向上：只送“待核实的候选”，不直接入档</span></div>
+
+    <div class="layer">
+      <div class="label"><div class="num">②</div><div class="name">接入层</div><div class="say">收件室：把外面的材料拆封、登记</div></div>
+      <div><div class="box" data-id="ingest"></div></div>
+    </div>
+    <div class="conn"><span>向上：只读外部系统，不往回写</span></div>
+
+    <div class="layer">
+      <div class="label"><div class="num">①</div><div class="name">外部系统</div><div class="say">企业原有的业务系统：事实的源头，也是最终办事的地方</div></div>
+      <div><div class="box" data-id="ext"></div></div>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<section class="more">
+  <h2>六条红线（用大白话说）</h2>
+  <div class="rules">
+    <div class="rule"><b>1. 只有一个登记窗口</b><span>规矩和事实都只能从这里进本体，AI 也不例外。</span></div>
+    <div class="rule"><b>2. 只有办事窗口能动手</b><span>其余部分都只看不动，所以可以放心反复试跑。</span></div>
+    <div class="rule"><b>3. 办事只用定版</b><span>正式办事只用已经定版的规矩，不用草稿。</span></div>
+    <div class="rule"><b>4. 往上只递申请</b><span>下层的结果回到上层，只能以申请或回执的方式，不能直接改。</span></div>
+    <div class="rule"><b>5. 记录只追加</b><span>发现错了就补一条更正，不涂改原记录。</span></div>
+    <div class="rule"><b>6. 推演不改原件</b><span>沙盘里的假设永远不能变成事实。</span></div>
+  </div>
+
+  <h2>术语对照</h2>
+  <table>
+    <thead><tr><th>图上的说法</th><th>技术名词</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>规矩</td><td>TBox / 定义</td><td>世界允许长什么样：对象、关系、规则、动作</td></tr>
+      <tr><td>事实</td><td>ABox / 记录</td><td>实际观察到了什么：哪家公司、哪份合同、什么值</td></tr>
+      <tr><td>定版</td><td>Release</td><td>一组规矩封存成不可修改的版本</td></tr>
+      <tr><td>修改申请</td><td>ChangeSet</td><td>对规矩的一次修改提议，要经过校验和评审</td></tr>
+      <tr><td>执行前检查</td><td>Guard</td><td>动手之前核对权限、规则和风险：允许、拒绝或转人工</td></tr>
+      <tr><td>办事窗口</td><td>Harness</td><td>客户侧真正执行任务的系统</td></tr>
+      <tr><td>时光机坐标</td><td>检查点</td><td>哪一版规矩加上哪一刻的事实</td></tr>
+      <tr><td>目录和地图</td><td>派生投影</td><td>图谱、向量、索引，为查得快而做，可以重建</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  依据：<code>docs/architecture/00-纲领/2026-10-13-五层分层架构设计.md</code>（v0.3）。“实现现状”于提交 <code>9b6f161</code>（2026-10-14）核实；括号内的 G 编号对应该文档第 9 节与 <code>docs/2026-10-13-five-layer-architecture-remediation.md</code>。
+</footer>
+
+<script>
+const STATUS_LABEL = { ok: '已有', part: '部分实现', miss: '缺失' };
+
+const BOX = {
+  ext: {
+    title: '外部系统', short: 'CRM、ERP、核心系统、文件、影像',
+    analogy: '企业原本的各种业务系统，是事实的源头，也是最终办事的地方。',
+    does: ['保存业务数据和原始文件', '最终执行业务操作：审批、付款、通知'],
+    doesnt: ['不理解本体语义'], code: [], status: 'na', note: '属于客户，不在本仓库。'
+  },
+  ingest: {
+    title: '接入层', short: '收件室：采集、解析、对字段，只送候选',
+    analogy: '收件室：把外面送来的材料拆封、登记，只交出“待核实的候选”，自己不入档。',
+    does: ['连接数据源、按计划采集', '解析文档、OCR、抽取字段', '按映射把字段对到本体对象'],
+    doesnt: ['不直接写本体', '不回写外部系统（读和写分开）'],
+    code: ['foundry/pipeline', 'foundry/collector', 'foundry/datasupply', 'foundry/supplyruntime', 'doc-providers/'],
+    status: 'part', note: '管线里的 GraphUpsert 直接写对象，绕过了信任门（G18）。'
+  },
+  'gate-tbox': {
+    title: '登记窗口 · 规矩通道', short: '改规矩：校验 → 他人评审 → 定版', gateTag: '登记窗口',
+    analogy: '改规矩走慢通道：先校验、看影响范围，再由另一个人评审，批准后才定版。',
+    does: ['结构与引用校验', '分析影响范围', '评审：提交人不能批准自己的修改'],
+    doesnt: ['不接受未经评审的修改'],
+    code: ['fde/changeflow', 'fde/factory/review.go', 'ontology/modelcheck'],
+    status: 'part', note: '服务端还没有禁止“自己批自己”，操作者可以在请求里伪造（G20、G21）；修改申请有三套模型（G3）。'
+  },
+  'gate-abox': {
+    title: '登记窗口 · 事实通道', short: '收事实：核身份、查冲突、拿不准转人工', gateTag: '登记窗口',
+    analogy: '收事实走快通道：自动核对“是不是同一个对象”、有没有冲突、可信度够不够，拿不准的转给人。',
+    does: ['身份识别：是不是同一家公司', '冲突处理：两边的值都保留', '可信度不够时转人工确认'],
+    doesnt: ['不覆盖旧值'],
+    code: ['foundry/factingestion', 'foundry/gateway'],
+    status: 'part', note: '目前有两个写入口，还没有完全合成一个门（G1）。'
+  },
+  'tbox-store': {
+    title: '规矩库', short: '规章汇编：每次定版都封存',
+    analogy: '公司的“规章汇编”：每次定版都封存，要改只能出新版。',
+    does: ['对象、关系、规则、动作的定义', '定版后不可修改，用摘要寻址'],
+    doesnt: ['不存业务数据'],
+    code: ['ontology/schema', 'ontology/loader', 'foundry/snapshot'],
+    status: 'ok', note: ''
+  },
+  'abox-store': {
+    title: '事实库', short: '流水账：只追加，不涂改',
+    analogy: '流水账：只追加、不涂改；每条都记两个时间——“什么时候为真”和“什么时候记下的”。',
+    does: ['对象、属性、关系的事实', '判断记录、执行回执'],
+    doesnt: ['不靠覆盖旧值来修改'],
+    code: ['ontology/fact', 'ontology/registry', 'ontology/store'],
+    status: 'part', note: '“可改的当前值”和“只追加的记录”两种存法并存（G2）；判断记录还没有专门的类型（G10）。'
+  },
+  prov: {
+    title: '溯源', short: '出生证明：从哪来、谁确认',
+    analogy: '每条记录的出生证明：来自哪个系统、哪一页原文，谁确认的。',
+    does: ['来源与确认人', '原文定位：页、行、时间点', '改了它会影响谁'],
+    doesnt: [], code: ['ontology/provenance', 'foundry/evidence', 'foundry/lineage'],
+    status: 'ok', note: ''
+  },
+  ver: {
+    title: '版本 · 检查点 · 时态', short: '时光机坐标：哪版规矩 + 哪一刻',
+    analogy: '时光机的坐标：“哪一版规矩”加上“哪一刻的事实”，两样合起来才能回到过去。',
+    does: ['定版的版本号与摘要', '事实的有效时间与记录时间', '快照登记与摘要校验'],
+    doesnt: [], code: ['foundry/snapshot', 'ontology/runtime/kernel.go', 'ontology/fact'],
+    status: 'part', note: '事实带了两个时间，但“按时点读取”还没有人用；版本历史只存在内存里，重启就丢（G23、G25、G26）。'
+  },
+  proj: {
+    title: '派生投影', short: '图谱、向量、索引：为查得快而做，可删可重建',
+    analogy: '为了查得快做的目录和地图；丢了可以照原档重做，但不能拿它当原档。',
+    does: ['图谱、向量检索、查询视图'],
+    doesnt: ['不能当成事实来源', '使用方不能直接修改'],
+    code: ['ontology/store/graph', 'ontology/store/vecstore', 'ontology/projection'],
+    status: 'part', note: '没有记录“用哪版数据、哪个模型做的”（G12）。'
+  },
+  'cap-query': {
+    title: '查询与追溯', short: '按权限查档，也能直接查外部',
+    analogy: '查档员：按权限把需要的档案找出来；也能临时去外部系统查，不把数据搬进来（联邦查询）。',
+    does: ['对象查询、图遍历、问答', '联邦查询：不复制数据，直接查外部'],
+    doesnt: ['不修改档案'],
+    code: ['ontology/oag', 'aip/graph', 'aip/recall', 'aip/ask'],
+    status: 'part', note: '联邦查询没有留下“当时查到了什么”的证据（G11）。'
+  },
+  'cap-logic': {
+    title: '规则判断', short: '按规则判断，模型结论留记录',
+    analogy: '分析师：按规矩库里的规则做判断。确定的直接算；需要理解的交给模型，并把输入输出存下来。',
+    does: ['确定性规则直接计算', '需要理解的交给模型，保存输入与输出'],
+    doesnt: ['不亲自动手'],
+    code: ['aip/logic', 'aip/engine', 'aip/function'],
+    status: 'part', note: '“禁止的推理路径”目前只写在给模型的提示里，没有硬校验（G7）。'
+  },
+  'cap-action': {
+    title: '动作建议 + 执行前检查', short: '给出建议，先做执行前检查',
+    analogy: '拟办：给出“建议做什么”，并先检查一遍权限、规则和风险，结果是允许、拒绝或转人工。',
+    does: ['生成动作建议（提案）', '执行前检查：允许 / 拒绝 / 转人工'],
+    doesnt: ['不执行动作'],
+    code: ['aip/capability', 'aip/logic/guard.go'],
+    status: 'part', note: '检查器没命中规则时默认放行，而且目前没有接入任何执行入口（G5、G30）。'
+  },
+  'cap-sim': {
+    title: '模拟推演（沙盘）', short: '复印件上改，原件不动',
+    analogy: '沙盘：把某一刻的档案复印一份，在复印件上改，看结果会怎样；原件一个字不动。',
+    does: ['回到历史检查点', '假设改规则，或假设某个对象不一样', '和不加假设的结果逐项对比'],
+    doesnt: ['假设不能变成事实', '不产生真实动作'],
+    code: ['ontology/sandbox'],
+    status: 'part', note: '沙盘内核已有，但只能从当前版本开始、不能假设对象、也没有使用入口（G23–G28）。'
+  },
+  fde: {
+    title: '设计入口 · FDE 工作台', short: '设计院：起草规矩、试验、提交评审',
+    analogy: '设计院：收集制度和流程，起草规矩、做试验、提交评审。业务方定规则，FDE 负责翻译成机器能执行的定义；这里不碰生产。',
+    does: ['立项、收集制度与流程材料', 'AI 起草候选，人逐条确认', '验证、推演、提交评审、发布'],
+    doesnt: ['不替业务方定规则', '不产生生产副作用'],
+    code: ['fde/workspace', 'fde/factory', 'fde/sopdiscovery', 'fde/review'],
+    status: 'ok', note: '项目、评审、发布已有；原来的“运行 / 影子运行”已在 9b6f161 下线。'
+  },
+  harness: {
+    title: '运行入口 · Harness', short: '办事窗口：唯一能动外部系统', gateTag: '执行口',
+    analogy: '办事窗口：唯一能真正动外部系统的地方。动之前要过执行前检查，高风险的要责任人点头；动完要交回执。',
+    does: ['加载定版的方案执行任务', '高风险动作等责任人授权', '执行后回传回执'],
+    doesnt: ['不改规矩', '不读草稿'],
+    code: ['外部宿主（不在本仓库）', '对接：aip/mcp'],
+    status: 'miss', note: '我方的“执行授权”接口和“回执接收”接口都还没有（G6、G13）。'
+  },
+  writeback: {
+    title: '写回外部系统 · 只走这里', short: '',
+    analogy: '唯一一条能改外部系统的路，只能从办事窗口出发。',
+    does: ['提交审批、写回业务系统、发送通知'],
+    doesnt: ['接入层的连接器不能拿来写'], code: [], status: 'na', note: ''
+  },
+  gov: {
+    title: '治理与安全', short: '',
+    analogy: '门卫加监控：认人、管权限、全程留记录。重点守两个门——登记窗口和执行口。',
+    does: ['身份与租户：你是谁、属于哪家', '权限：谁能做什么', '审计：每次裁决都有记录'],
+    doesnt: ['不参与业务判断'],
+    code: ['platform/authn', 'aip/mcp/auth.go', 'aip/logic/guard.go'],
+    status: 'part', note: '默认认证模式下权限检查会放行（G22）；工具级权限还没实现（G8）；审计记录分散（G15）。'
+  }
+};
+
+const FLOWS = {
+  ingest: {
+    name: '数据怎么进来', summary: '外部的一份新合同，怎样变成可以相信的事实。',
+    steps: [
+      ['ext', '业务系统里出现一份新合同'],
+      ['ingest', '接入层把它取过来，解析出金额、对方单位等字段，交出“待核实的候选”'],
+      ['gate-abox', '登记窗口的事实通道核对：是哪家公司、和已有记录冲不冲突、可信度够不够；拿不准的交给数据负责人'],
+      ['abox-store', '通过的写进事实库：只追加，不覆盖旧值'],
+      ['prov', '同时记下出生证明：来自哪个系统、哪一页、谁确认的']
+    ],
+    note: '接入层自己不能直接入档，只能送候选。'
+  },
+  rule: {
+    name: '规矩怎么定', summary: '一条业务规则从制度文件变成系统里能执行的定义。',
+    steps: [
+      ['fde', 'FDE 收集制度、流程和访谈记录；AI 起草候选规则，每条都要附原文出处'],
+      ['cap-sim', '在沙盘里试跑：新规则对过去的数据会判出什么'],
+      ['gate-tbox', '提交修改申请，由业务方评审——提交人本人不能批准'],
+      ['tbox-store', '批准后定版，生成一个不可修改的新版本'],
+      ['ver', '记下版本号；以后任何判断都能说清“用的是哪一版规矩”']
+    ],
+    note: '业务方定规则、拍边界；FDE 负责翻译成机器能执行的定义，并用真实数据核对。'
+  },
+  do: {
+    name: '事情怎么办', summary: '一笔合同从判断到真正提交审批。',
+    steps: [
+      ['tbox-store', '读取当前定版的规矩'],
+      ['abox-store', '读取这笔合同相关的事实'],
+      ['cap-logic', '规则判断：是否合规、风险多高'],
+      ['cap-action', '给出动作建议，并做执行前检查：权限、规则、风险'],
+      ['harness', '高风险动作要责任人授权；通过后由办事窗口执行'],
+      ['writeback', '走唯一一条能改外部系统的路'],
+      ['ext', '外部系统里的审批单被真正提交']
+    ],
+    note: '能力层只给建议，不亲自动手；真正动手的只有办事窗口。'
+  },
+  back: {
+    name: '结果怎么回来', summary: '办完之后，结果怎样回到档案里，出了问题怎样改进。',
+    steps: [
+      ['ext', '外部系统返回办理结果'],
+      ['harness', '办事窗口生成回执；超时的标“结果未知”，先对账，不重做'],
+      ['gate-abox', '回执经登记窗口的事实通道入档'],
+      ['abox-store', '成为事实的一部分，以后可以追溯'],
+      ['fde', '结果不对时回到设计入口找原因：是规矩错了，还是事实错了']
+    ],
+    note: '改一个结论只有一条路：先判断原因，再走对应的门。'
+  },
+  sim: {
+    name: '假如……会怎样', summary: '例如：“如果上个月审批阈值是 30 万，会多拦下几笔？”',
+    steps: [
+      ['fde', '在设计入口提出问题，发起一次推演'],
+      ['ver', '选定检查点：哪一版规矩 + 哪一天的事实'],
+      ['tbox-store', '按当时的版本读出规矩（只读）'],
+      ['abox-store', '读出那一天为真的事实（只读）'],
+      ['cap-sim', '复印一份到沙盘，在复印件上改：改规则，或假设某个对象不一样'],
+      ['cap-logic', '同一套计划跑两遍——有假设一遍、没假设一遍，逐项对比差异'],
+      ['fde', '得到推演报告；想改规矩，就转成修改申请走评审']
+    ],
+    note: '假设永远不能变成事实；原件一个字都不动。'
+  },
+  trace: {
+    name: '结论凭什么', summary: '对一个结论有疑问时，怎样一路追到原文。',
+    steps: [
+      ['cap-query', '点开一个结论'],
+      ['abox-store', '找到当时的判断记录，以及它用到的事实'],
+      ['prov', '每条事实的出处：哪个系统、哪页原文、谁确认'],
+      ['ver', '当时用的是哪一版规矩、哪一刻的事实'],
+      ['cap-sim', '需要时按当时的条件重放一遍']
+    ],
+    note: '任何数字、任何结论都能追问“凭什么”。'
+  }
+};
+
+const panel = document.getElementById('panel');
+const diagram = document.getElementById('diagram');
+const boxes = Array.from(document.querySelectorAll('.box[data-id]'));
+const boxEl = id => document.querySelector('.box[data-id="' + id + '"]');
+let currentFlow = 'overview';
+
+function renderBox(el) {
+  const b = BOX[el.dataset.id];
+  let html = '<span class="badges"></span>';
+  if (el.dataset.id === 'writeback') {
+    html += b.title + '<span class="arrow">↓</span>';
+  } else if (el.dataset.id === 'gov') {
+    html += '<h3>' + b.title + '</h3><ul><li>认人</li><li>管权限</li><li>留记录</li></ul><div class="gates">重点守两个门：<br>登记窗口<br>执行口</div>';
+  } else {
+    if (b.gateTag) html += '<span class="gate-tag">' + b.gateTag + '</span>';
+    html += '<h3>' + b.title + '</h3><p>' + b.short + '</p>';
+  }
+  if (b.status !== 'na') html += '<span class="status ' + b.status + '">' + STATUS_LABEL[b.status] + '</span>';
+  el.innerHTML = html;
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', b.title);
+}
+
+function list(items) {
+  return items.length ? '<ul>' + items.map(i => '<li>' + i + '</li>').join('') + '</ul>' : '<p>—</p>';
+}
+
+function showOverview() {
+  panel.innerHTML =
+    '<p class="kicker">怎么看这张图</p><h2>从下往上，是数据变成行动的路</h2>' +
+    '<p>点上方按钮，看一件事在各层之间怎样流转；点图里任何一个方块，看它负责什么、不负责什么。</p>' +
+    '<h4>只要记住两条</h4><ul>' +
+    '<li><b>一个登记窗口：</b>规矩和事实只能从本体层的登记窗口进来，谁都不能绕过，AI 也不行。</li>' +
+    '<li><b>一个办事窗口：</b>只有运行入口能真正改动外部系统；其他部分都只看不动，所以可以放心反复试跑、回到过去重算。</li></ul>' +
+    '<h4>图例</h4><div class="legend">' +
+    '<div><i style="border:2px solid var(--gate);background:#fff"></i>门：需要核对才能通过</div>' +
+    '<div><i style="background:var(--accent)"></i>流程步骤编号</div>' +
+    '<div><i style="background:#F0FDF4;border:1px solid var(--ok)"></i>勾选“显示实现现状”后：已有 / 部分实现 / 缺失</div></div>';
+}
+
+function showFlowPanel(key) {
+  const f = FLOWS[key];
+  panel.innerHTML =
+    '<p class="kicker">流程</p><h2>' + f.name + '</h2><p>' + f.summary + '</p>' +
+    '<ol class="steps">' + f.steps.map(s => '<li data-box="' + s[0] + '"><b>' + BOX[s[0]].title + '</b><span>' + s[1] + '</span></li>').join('') + '</ol>' +
+    '<p class="note">' + f.note + '</p>';
+  panel.querySelectorAll('li[data-box]').forEach(li => li.addEventListener('click', () => showBox(li.dataset.box)));
+}
+
+function showBox(id) {
+  const b = BOX[id];
+  boxes.forEach(el => el.classList.toggle('sel', el.dataset.id === id));
+  let html = '';
+  if (currentFlow !== 'overview') html += '<button class="back" type="button">← 返回“' + FLOWS[currentFlow].name + '”</button>';
+  html += '<p class="kicker">组成部分</p><h2>' + b.title + '</h2><p class="analogy">' + b.analogy + '</p>';
+  html += '<h4>负责</h4>' + list(b.does);
+  if (b.doesnt.length) html += '<h4>不负责</h4>' + list(b.doesnt);
+  if (b.code.length) html += '<h4>代码位置</h4><ul>' + b.code.map(c => '<li><code>' + c + '</code></li>').join('') + '</ul>';
+  if (b.status !== 'na') {
+    html += '<h4>实现现状：' + STATUS_LABEL[b.status] + '</h4>';
+    if (b.note) html += '<p class="note">' + b.note + '</p>';
+  } else if (b.note) {
+    html += '<p>' + b.note + '</p>';
+  }
+  panel.innerHTML = html;
+  const back = panel.querySelector('.back');
+  if (back) back.addEventListener('click', () => { boxes.forEach(el => el.classList.remove('sel')); showFlowPanel(currentFlow); });
+}
+
+function selectFlow(key) {
+  currentFlow = key;
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.flow === key)));
+  boxes.forEach(el => { el.classList.remove('on', 'sel'); el.querySelector('.badges').innerHTML = ''; });
+  if (key === 'overview') {
+    diagram.classList.remove('flowing');
+    showOverview();
+    return;
+  }
+  diagram.classList.add('flowing');
+  FLOWS[key].steps.forEach((s, i) => {
+    const el = boxEl(s[0]);
+    el.classList.add('on');
+    el.querySelector('.badges').insertAdjacentHTML('beforeend', '<span class="badge">' + (i + 1) + '</span>');
+  });
+  showFlowPanel(key);
+}
+
+boxes.forEach(el => {
+  renderBox(el);
+  el.addEventListener('click', () => showBox(el.dataset.id));
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showBox(el.dataset.id); }
+  });
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => selectFlow(t.dataset.flow)));
+document.getElementById('statusToggle').addEventListener('change', e => document.body.classList.toggle('show-status', e.target.checked));
+selectFlow('overview');
+</script>
+</body>
+</html>

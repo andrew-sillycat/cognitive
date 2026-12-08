@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600" role="img" aria-label="每一次推进，都有授权与依据"><title>每一次推进，都有授权与依据</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496c62"/></marker></defs><rect width="1080" height="600" fill="#fbfaf6"/><g fill="#213f3a" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="40" y="56" font-size="30" fill="#213f3a" font-weight="600">每一次推进，都有授权与依据</text>
+<rect x="40" y="115" width="224" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="158" font-size="26" fill="#213f3a" font-weight="600">材料采用</text>
+<text x="56" y="203" font-size="22" fill="#a95130" font-weight="600">采用权</text>
+<text x="56" y="253" font-size="19" fill="#213f3a" font-weight="400">这份材料能否参与</text>
+<text x="56" y="283" font-size="19" fill="#213f3a" font-weight="400">分析？</text>
+<path d="M264 180 H296" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="304" y="115" width="224" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="320" y="158" font-size="26" fill="#213f3a" font-weight="600">形成判断</text>
+<text x="320" y="203" font-size="22" fill="#a95130" font-weight="600">判断权</text>
+<text x="320" y="253" font-size="19" fill="#213f3a" font-weight="400">证据支持怎样的结</text>
+<text x="320" y="283" font-size="19" fill="#213f3a" font-weight="400">论？</text>
+<path d="M528 180 H560" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="568" y="115" width="224" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="584" y="158" font-size="26" fill="#213f3a" font-weight="600">批准决定</text>
+<text x="584" y="203" font-size="22" fill="#a95130" font-weight="600">决定权</text>
+<text x="584" y="253" font-size="19" fill="#213f3a" font-weight="400">谁确认可以采取行</text>
+<text x="584" y="283" font-size="19" fill="#213f3a" font-weight="400">动？</text>
+<path d="M792 180 H824" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="832" y="115" width="224" height="220" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="848" y="158" font-size="26" fill="#213f3a" font-weight="600">执行回执</text>
+<text x="848" y="203" font-size="22" fill="#a95130" font-weight="600">执行权</text>
+<text x="848" y="253" font-size="19" fill="#213f3a" font-weight="400">动作是否真实执行</text>
+<text x="848" y="283" font-size="19" fill="#213f3a" font-weight="400">成功？</text>
+<rect x="40" y="378" width="1000" height="74" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="62" y="410" font-size="22" fill="#a95130" font-weight="600">退回权</text>
+<text x="194" y="410" font-size="21" fill="#213f3a" font-weight="400">指出具体缺口、依据和接手人</text>
+<text x="194" y="437" font-size="17" fill="#60736c" font-weight="400">退回也在重新分配工作量与等待时间</text>
+<rect x="40" y="470" width="1000" height="74" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="62" y="502" font-size="22" fill="#213f3a" font-weight="600">规则修改权</text>
+<text x="218" y="502" font-size="21" fill="#213f3a" font-weight="400">谁可以修改这些条件与权限</text>
+<text x="218" y="529" font-size="17" fill="#60736c" font-weight="400">保留版本、生效范围与变更复核</text>
+<text x="40" y="580" font-size="18" fill="#60736c" font-weight="400">概念示意：岗位归属与具体条件，需要按适用制度确定。</text>
+</g></svg>

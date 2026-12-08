@@ -1,7 +1,7 @@
 # Cognitive
 
 代码仓目标结构与迁移边界见
-[`Cognitive 代码仓重构设计`](docs/2026-09-29-cognitive-repository-redesign.md)。
+[`Cognitive 代码仓重构设计`](docs/engineering/2026-09-29-cognitive-repository-redesign.md)。
 
 一个源码仓库、两个 Go module。服务代码已按 `platform / foundry / aip / fde / cmd/cognitive` 组织，不再把 `backend` 当成业务边界。
 
@@ -10,7 +10,10 @@
 - `model_packs/`：共享模型包；领域运行资源与代码目录分离。
 - `deploy/`：Go 服务镜像及迁移记录。
 - `go.work`：本地与 CI 使用同一工作区。
-- `cognitive-solutions/`、`doc-providers/`：现有声明式方案及测试/运行所需的文档提取器。
+- `web/`、`packages/`：Vue 前端工作台与共享前端包，由 pnpm workspace 管理。
+- `doc-providers/`：文档提取器；`tools/`：独立建模及辅助工具。
+- `docs/`：统一文档入口，包含架构、接口、交互、研究、文章与工程记录，见[文档导航](docs/README.md)。
+- `old_argue/`：隔离的历史代码，不属于当前构建。
 
 其他已有项目与研究文档本次保留，不进入服务镜像。旧构建产物和旧 Python Dockerfile 已移入同级 `../cognitive-old/migration-2026-09-21/`。
 
@@ -46,10 +49,14 @@ docker run --rm -p 9902:9902 -v cognitive-data:/data cognitive:local
 
 ## 迁移与历史
 
-第一阶段目录迁移记录见 `docs/2026-10-10-repository-layout-review-for-claude.md`；历史移动清单见 `deploy/migration-2026-09-21.json`。当前本地改造接续 `../cognitive-old` 中的 Git 历史，不改写旧归档。此次不提交或推送。模型包物理位置统一到根目录，Go module 路径保持，领域包 import 已按新职责目录更新。
+第一阶段目录迁移记录见 `docs/engineering/2026-10-10-repository-layout-review-for-claude.md`；历史移动清单见 `deploy/migration-2026-09-21.json`。当前本地改造接续 `../cognitive-old` 中的 Git 历史，不改写旧归档。当前 `model_packs/` 是模型包实体目录。Go module 路径保持，领域包 import 已按职责目录组织。
 
 ## Onto-Model 建模工具（可选）
 
 `make onto-model-setup` 安装并构建，`make onto-model` 启动 http://127.0.0.1:9903 。Journey 设计页提供入口。`make onto-model-test` 验证保存与引用查询。
 
 工具保留上游 MIT 许可，目前使用独立的六类 YAML 模型，尚未映射或发布到 Cognitive 运行时。详见 [集成说明](tools/onto-model/INTEGRATION.md)。
+
+## 目录导航
+
+以当前磁盘目录为准，完整归属与整理记录见 [仓库目录说明](docs/engineering/repository-layout.md)。研究文章位于 `docs/articles/workspace-notes/`，可独立浏览的 HTML 原型位于 `docs/ux/prototypes/`。

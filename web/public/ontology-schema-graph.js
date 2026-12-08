@@ -1,5 +1,5 @@
 // Dependency-free Schema Graph navigator shared with the HTML reference build.
-// document/40-ux-spec/ontology-schema-graph.js is an exact distribution copy.
+// docs/ux/ontology-schema-graph.js is an exact distribution copy.
 (() => {
  if(customElements.get('ontology-schema-graph'))return;
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

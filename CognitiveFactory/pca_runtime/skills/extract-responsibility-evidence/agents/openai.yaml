@@ -1,5 +1,0 @@
-interface:
-  display_name: "责任证据抽取"
-  short_description: "抽取当前事项的动作、对象、交付物与主体关系并保留逐字原文证据"
-  default_prompt: "Use $extract-responsibility-evidence to extract responsibility evidence."
-

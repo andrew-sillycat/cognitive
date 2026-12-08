@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660" viewBox="0 0 1080 660" role="img" aria-label="两种性格，共同接受现实检验"><title>两种性格，共同接受现实检验</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496c62"/></marker></defs><rect width="1080" height="660" fill="#fbfaf6"/><g fill="#213f3a" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="40" y="56" font-size="30" fill="#213f3a" font-weight="600">两种性格，共同接受现实检验</text>
+<rect x="40" y="100" width="460" height="240" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="64" y="140" font-size="18" fill="#60736c" font-weight="400">第一性格</text>
+<text x="64" y="180" font-size="27" fill="#213f3a" font-weight="600">干净的业务模型</text>
+<text x="64" y="226" font-size="21" fill="#213f3a" font-weight="400">定义是否清楚</text>
+<text x="64" y="261" font-size="21" fill="#213f3a" font-weight="400">证据是否充分</text>
+<text x="64" y="296" font-size="21" fill="#213f3a" font-weight="400">权责能否解释</text>
+<rect x="580" y="100" width="460" height="240" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="604" y="140" font-size="18" fill="#60736c" font-weight="400">第二性格</text>
+<text x="604" y="180" font-size="27" fill="#213f3a" font-weight="600">内部组织行动模型</text>
+<text x="604" y="226" font-size="21" fill="#213f3a" font-weight="400">各方诉求与实际依赖</text>
+<text x="604" y="261" font-size="21" fill="#213f3a" font-weight="400">权限、资源与责任压力</text>
+<text x="604" y="296" font-size="21" fill="#213f3a" font-weight="400">进入路径与下一步承诺</text>
+<path d="M270 340 V420" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M810 340 V420" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="94" y="386" font-size="19" fill="#213f3a" font-weight="400">提供可争辩的尺度</text>
+<text x="657" y="386" font-size="19" fill="#213f3a" font-weight="400">安排可落实的路径</text>
+<rect x="190" y="425" width="700" height="100" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="215" y="465" font-size="26" fill="#213f3a" font-weight="600">实际办理与阶段性交付</text>
+<text x="215" y="499" font-size="21" fill="#213f3a" font-weight="400">反例 · 证据 · 工作成本 · 协作结果</text>
+<path d="M190 476 H16 V220 H40" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M890 476 H1064 V220 H1040" fill="none" stroke="#496c62" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="40" y="588" font-size="23" fill="#213f3a" font-weight="600">业务模型据此修订；组织判断也需要事实校准。</text>
+<text x="40" y="625" font-size="19" fill="#60736c" font-weight="400">内部策略可以分阶段，生效的业务权限与责任需要明确确认。</text>
+</g></svg>

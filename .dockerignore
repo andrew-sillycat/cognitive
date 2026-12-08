@@ -21,8 +21,6 @@
 !internal/**
 !model_packs/
 !model_packs/**
-!document/
-!document/**
 !skill_packs/
 !skill_packs/**
 !operator_packs/

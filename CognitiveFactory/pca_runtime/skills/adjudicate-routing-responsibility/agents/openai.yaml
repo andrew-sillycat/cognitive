@@ -1,5 +1,0 @@
-interface:
-  display_name: "主协办责任裁决"
-  short_description: "消费责任证据与强度台账裁决主办协办并输出证据链"
-  default_prompt: "Use $adjudicate-routing-responsibility to adjudicate lead and co-handling units."
-

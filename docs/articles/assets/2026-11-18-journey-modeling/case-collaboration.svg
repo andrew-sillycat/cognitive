@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="830" viewBox="0 0 1120 830" role="img" aria-labelledby="title desc"><title id="title">跨部门协作的共同根据地</title><desc id="desc">部门通过岗位任务卡参与同一事项。事项关联有权访问的源数据、证据、独立意见和任务事件，形成版本报告。后续事项按权限复用基线。</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#315e58"/></marker></defs><rect width="1120" height="830" fill="#fbfaf6"/><g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#213f3a">
+<text x="40" y="52" font-size="30" fill="#213f3a" font-weight="600">跨部门协作的共同根据地</text>
+<text x="40" y="86" font-size="19" fill="#60736c" font-weight="400">事项保存全貌，岗位卡片组织工作，报告固定交付版本</text>
+<rect x="40" y="122" width="236" height="148" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="56" y="154" font-size="19" fill="#213f3a" font-weight="600">业务岗位</text>
+<text x="56" y="192" font-size="23" fill="#a95130" font-weight="600">调查任务卡</text>
+<text x="56" y="228" font-size="16" fill="#213f3a" font-weight="400">事实核验 · 调查说明</text>
+<text x="56" y="251" font-size="14" fill="#60736c" font-weight="400">输入 · 接手人 · 交付 · 退回</text>
+<path d="M158 280 V340" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="308" y="122" width="236" height="148" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="324" y="154" font-size="19" fill="#213f3a" font-weight="600">风险审查岗位</text>
+<text x="324" y="192" font-size="23" fill="#a95130" font-weight="600">审查任务卡</text>
+<text x="324" y="228" font-size="16" fill="#213f3a" font-weight="400">风险意见 · 补证问题</text>
+<text x="324" y="251" font-size="14" fill="#60736c" font-weight="400">输入 · 接手人 · 交付 · 退回</text>
+<path d="M426 280 V340" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="576" y="122" width="236" height="148" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="592" y="154" font-size="19" fill="#213f3a" font-weight="600">授信审批岗位</text>
+<text x="592" y="192" font-size="23" fill="#a95130" font-weight="600">审批任务卡</text>
+<text x="592" y="228" font-size="16" fill="#213f3a" font-weight="400">审批意见 · 批复条件</text>
+<text x="592" y="251" font-size="14" fill="#60736c" font-weight="400">输入 · 接手人 · 交付 · 退回</text>
+<path d="M694 280 V340" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="844" y="122" width="236" height="148" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="860" y="154" font-size="19" fill="#213f3a" font-weight="600">法务／合规岗位</text>
+<text x="860" y="192" font-size="23" fill="#a95130" font-weight="600">专项协同卡</text>
+<text x="860" y="228" font-size="16" fill="#213f3a" font-weight="400">职责范围内的专项意见</text>
+<text x="860" y="251" font-size="14" fill="#60736c" font-weight="400">输入 · 接手人 · 交付 · 退回</text>
+<path d="M962 280 V340" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="360" y="309" font-size="18" fill="#213f3a" font-weight="400">按权限读取引用 ↑     提交交付与独立意见 ↓</text>
+<rect x="40" y="348" width="1040" height="206" rx="12" fill="#24564e" stroke="#24564e"/>
+<text x="64" y="389" font-size="26" fill="#ffffff" font-weight="600">共同事项档案：甲企业本次授信申报</text>
+<text x="64" y="438" font-size="21" fill="#ffffff" font-weight="600">对象与证据</text>
+<text x="64" y="471" font-size="17" fill="#dfebe5" font-weight="400">主体 · 申请 · 采用来源</text>
+<text x="320" y="438" font-size="21" fill="#ffffff" font-weight="600">判断与交付</text>
+<text x="320" y="471" font-size="17" fill="#dfebe5" font-weight="400">岗位意见 · 冲突 · 版本</text>
+<text x="576" y="438" font-size="21" fill="#ffffff" font-weight="600">任务与事件</text>
+<text x="576" y="471" font-size="17" fill="#dfebe5" font-weight="400">接收 · 提交 · 退回 · 确认</text>
+<text x="832" y="438" font-size="21" fill="#ffffff" font-weight="600">规则与授权</text>
+<text x="832" y="471" font-size="17" fill="#dfebe5" font-weight="400">适用条件 · 权限 · 回执</text>
+<text x="64" y="522" font-size="20" fill="#ffffff" font-weight="400">Journey 推进办理；Agent 只取得当前任务允许使用的上下文。</text>
+<rect x="40" y="625" width="420" height="112" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="60" y="659" font-size="23" fill="#213f3a" font-weight="600">行内系统与原始材料</text>
+<text x="60" y="692" font-size="19" fill="#213f3a" font-weight="400">事实按各自权威来源管理</text>
+<text x="60" y="719" font-size="17" fill="#60736c" font-weight="400">事项保存精确引用与必要快照</text>
+<path d="M245 625 V562" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="261" y="594" font-size="17" fill="#213f3a" font-weight="400">供数／取证</text>
+<rect x="632" y="625" width="448" height="112" rx="12" fill="#fbede2" stroke="#d8aa8e"/>
+<text x="652" y="659" font-size="23" fill="#213f3a" font-weight="600">报告与后续事项</text>
+<text x="652" y="692" font-size="19" fill="#213f3a" font-weight="400">报告固定本次采用的依据和结论</text>
+<text x="652" y="719" font-size="17" fill="#60736c" font-weight="400">后续事项按权限引用基线，独立办理</text>
+<path d="M850 554 V617" fill="none" stroke="#315e58" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="866" y="594" font-size="17" fill="#213f3a" font-weight="400">形成版本／复用基线</text>
+<text x="40" y="788" font-size="18" fill="#60736c" font-weight="400">岗位与交付均为建模示例；共享不等于全员可见，报告不会覆盖各岗位的独立判断。</text>
+</g></svg>

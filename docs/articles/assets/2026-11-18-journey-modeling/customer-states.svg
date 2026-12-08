@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-labelledby="title desc"><title id="title">一个客户，多项状态</title><desc id="desc">企业关联客户关系、账户、授信申请和风险事项，各自维护状态。连线表示关联。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#315e58"/></marker><marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a95130"/></marker></defs><rect width="1120" height="620" fill="#fbfaf6"/><g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#213f3a">
+<text x="44" y="56" font-size="30" fill="#213f3a" font-weight="600">一个客户，多项状态</text>
+<text x="44" y="91" font-size="19" fill="#60736c" font-weight="400">同一时点可以并存，关联不等于前后流转</text>
+<rect x="44" y="242" width="230" height="148" rx="12" fill="#24564e" stroke="#24564e"/>
+<text x="76" y="286" font-size="27" fill="#ffffff" font-weight="600">企业客户</text>
+<text x="76" y="325" font-size="20" fill="#ffffff" font-weight="400">稳定的主体身份</text>
+<text x="76" y="359" font-size="18" fill="#dfebe5" font-weight="400">角色随业务关系记录</text>
+<path d="M274 316 H335 M335 180 V474" fill="none" stroke="#315e58" stroke-width="2.5"/>
+<path d="M335 174 H390" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="394" y="130" width="682" height="84" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="418" y="162" font-size="22" fill="#213f3a" font-weight="600">客户关系</text>
+<text x="625" y="162" font-size="22" fill="#a95130" font-weight="600">已建立业务联系</text>
+<text x="625" y="192" font-size="17" fill="#60736c" font-weight="400">关系建立或终止有各自依据</text>
+<path d="M335 272 H390" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="394" y="228" width="682" height="84" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="418" y="260" font-size="22" fill="#213f3a" font-weight="600">账户</text>
+<text x="625" y="260" font-size="22" fill="#a95130" font-weight="600">已开户</text>
+<text x="625" y="290" font-size="17" fill="#60736c" font-weight="400">某个账户的状态</text>
+<path d="M335 370 H390" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="394" y="326" width="682" height="84" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="418" y="358" font-size="22" fill="#213f3a" font-weight="600">授信申请</text>
+<text x="625" y="358" font-size="22" fill="#a95130" font-weight="600">审批中</text>
+<text x="625" y="388" font-size="17" fill="#60736c" font-weight="400">某笔申请的办理状态</text>
+<path d="M335 468 H390" fill="none" stroke="#315e58" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="394" y="424" width="682" height="84" rx="12" fill="#edf2ec" stroke="#bbcfc3"/>
+<text x="418" y="456" font-size="22" fill="#213f3a" font-weight="600">风险事项</text>
+<text x="625" y="456" font-size="22" fill="#a95130" font-weight="600">司法信号待核验</text>
+<text x="625" y="486" font-size="17" fill="#60736c" font-weight="400">待核验尚未形成风险认定</text>
+<rect x="44" y="546" width="1032" height="44" rx="12" fill="#e4ebe2" stroke="#e4ebe2"/>
+<text x="65" y="575" font-size="20" fill="#213f3a" font-weight="400">客户总览汇集各项状态；事项完成，只更新它有权影响的对象。</text>
+</g></svg>

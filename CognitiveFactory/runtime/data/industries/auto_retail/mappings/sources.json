@@ -1,9 +1,0 @@
-{
-  "schema_version": "contextengine-auto-retail-mappings/1.0",
-  "mappings": {
-    "cdc": {"customer_id": "customer_id", "journey_id": "journey_id", "event_time": "observed_at"},
-    "business_pull": {"product_id": "product_id", "store_id": "store_id"},
-    "dialogue": {"conversation_id": "conversation_id", "span": "quote"},
-    "manual_card": {"card_id": "source_id", "next_action": "action"}
-  }
-}

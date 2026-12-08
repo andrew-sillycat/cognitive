@@ -1,7 +1,0 @@
-import {create,attachBlock,uid,syncJourneyBlock} from './builder.mjs';
-export const templates=[
- {id:'discovery',name:'需求发现',domain:'销售',subject:'Opportunity',owner:'销售负责人',goal:'明确客户需求、决策关系和预算依据',trigger:'lead.qualified',event:'needs.confirmed',evidence:['needs_confirmation','decision_map'],knowledge:'需求访谈提纲、决策链核验方法。',source:'人·事·物 §05；仅作为候选模板'},
- {id:'onboarding',name:'企业开户核验',domain:'银行',subject:'AccountApplication',owner:'开户审核人',goal:'核验开户材料并形成有依据的处理结论',trigger:'application.submitted',event:'account.opened',evidence:['review_receipt','account_receipt'],knowledge:'客户身份资料、申请材料目录；准入规则需按本行制度补齐。',source:'通用设计示例；不代表任何银行已批准政策'},
- {id:'maintenance',name:'设备故障修复',domain:'运维',subject:'ServiceTicket',owner:'维修负责人',goal:'恢复设备能力，并取得验收结果',trigger:'fault.reported',event:'repair.accepted',evidence:['repair_receipt','acceptance_receipt'],knowledge:'设备型号、故障记录与维护手册；修复动作需按现场权限执行。',source:'通用设计示例；需适配实际维修制度'}
-];
-export function fromTemplate(w,id){const t=templates.find(x=>x.id===id);const j=create(w,t.name,t.domain);Object.assign(j,{goal:t.goal,subject_type:t.subject,owner_role:t.owner,sources:[t.source],failure:'无法满足范围要求时记录原因并升级负责人',cancellation:'由授权参与人明确取消后记录原因'});j.trigger.event=t.trigger;j.success={description:t.goal+'，且原系统回执可验证',event:t.event,evidence:[...t.evidence]};j.guard.condition={path:'approval.granted',equals:true};syncJourneyBlock(w,j);const b=attachBlock(w,j,'knowledge',t.name+'参考资料',t.knowledge);b.source=t.source;j.cases=[{id:uid('case'),name:'政策未确认时阻断',context:{approval:{granted:true}},event:'',evidence:[],expected:'waiting_policy'}];return j;}

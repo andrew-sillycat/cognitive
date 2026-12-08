@@ -9,7 +9,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/cognitive-server ./cmd/cognitive
 FROM python:3.11-slim-bookworm
 WORKDIR /app
 COPY --from=build /out/cognitive-server /usr/local/bin/cognitive-server
-COPY document/50-model-packs/ /app/model_packs/
+COPY model_packs/ /app/model_packs/
 COPY skill_packs/ ./skill_packs/
 COPY operator_packs/ ./operator_packs/
 COPY config.example.yaml ./config.yaml

@@ -1,5 +1,0 @@
-interface:
-  display_name: "来文文件挑选"
-  short_description: "判定来文包内每个文件是否进入拟办判断范围并说明依据"
-  default_prompt: "Use $select-routing-files to decide which files enter routing."
-
