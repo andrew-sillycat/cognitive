@@ -9,6 +9,11 @@ import (
 )
 
 // DigestAssertions returns a stable digest for a fact set independent of input order.
+//
+// This is the legacy snapshot wire format ("sha256:<hex>") used by the sqlite
+// and mysql stores. Anything new that fingerprints TBox components for
+// semantic_blobs must use JCSDigest (jcs.go), which is RFC 8785 and stable
+// across hosts.
 func DigestAssertions(assertions []Assertion) (string, error) {
 	assertions = append([]Assertion(nil), assertions...)
 	sort.Slice(assertions, func(i, j int) bool { return assertions[i].ID < assertions[j].ID })

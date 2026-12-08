@@ -16,6 +16,28 @@ services:
       timeout: 3s
       retries: 10
 
+  # 认知内核主存储（02-architecture §1.1）：单一 PG 16 事务引擎同时承载
+  # JSONB 版本库、object_heads 实例 CAS、Apache AGE 属性图与 PostGIS 空间索引。
+  postgres:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    image: cognitive-postgres:16
+    environment:
+      POSTGRES_DB: cognitive
+      POSTGRES_USER: cognitive
+      POSTGRES_PASSWORD: ${COGNITIVE_DB_PASSWORD:-cognitive_dev_password}
+    ports:
+      - "54329:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    shm_size: 256mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognitive -d cognitive"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
   redis:
     image: redis:7-alpine
     ports:
@@ -89,6 +111,7 @@ services:
       DOC_ENGINE: elasticsearch
 
 volumes:
+  postgres_data:
   mysql_data:
   minio_data:
   keycloak_db_data:
