@@ -439,7 +439,7 @@ func executePipelineGraphUpsert(ctx context.Context, store PipelineRowArtifactSt
 			if relation == nil {
 				return nil, fmt.Errorf("ontology relation target %q disappeared", targetRef)
 			}
-			groupReceipts, err = upsertPipelineRelations(ctx, gateway, groupRequest, relation, group.rows)
+			groupReceipts, err = upsertPipelineRelations(ctx, gateway, model, groupRequest, relation, group.rows)
 		default:
 			err = fmt.Errorf("unsupported pipeline target kind %q", group.target.Kind)
 		}
@@ -526,7 +526,7 @@ func upsertPipelineEntities(ctx context.Context, gateway *foundrygateway.ObjectG
 	return receipts, nil
 }
 
-func upsertPipelineRelations(ctx context.Context, gateway *foundrygateway.ObjectGateway, request RuntimeNodeRequest, relation *schema.RelationDef, rows []Row) ([]Row, error) {
+func upsertPipelineRelations(ctx context.Context, gateway *foundrygateway.ObjectGateway, model *schema.OntologyModel, request RuntimeNodeRequest, relation *schema.RelationDef, rows []Row) ([]Row, error) {
 	type pendingWrite struct {
 		candidateID   string
 		reviewEventID string
@@ -549,13 +549,15 @@ func upsertPipelineRelations(ctx context.Context, gateway *foundrygateway.Object
 		if err != nil || to == nil {
 			return nil, fmt.Errorf("accepted relation candidate %d target endpoint %q is unavailable", index, toID)
 		}
-		if from.EntityType != relation.SourceEntity || to.EntityType != relation.TargetEntity {
+		if !model.RelationEndpointMatchesEntity(relation.SourceEntity, relation.SourceTypes, from.EntityType) ||
+			!model.RelationEndpointMatchesEntity(relation.TargetEntity, relation.TargetTypes, to.EntityType) {
 			return nil, fmt.Errorf("accepted relation candidate %d endpoint types %s -> %s do not match %s -> %s", index, from.EntityType, to.EntityType, relation.SourceEntity, relation.TargetEntity)
 		}
 		if from.TenantID != request.TenantID || to.TenantID != request.TenantID {
 			return nil, fmt.Errorf("accepted relation candidate %d crosses tenant boundary", index)
 		}
-		id := registry.ComputeRelationID(relation.Type, fromID, toID)
+		props := pipelineCandidateProperties(row)
+		id := registry.ComputeScopedRelationID(relation.Type, fromID, toID, relation.IdentityProps, props)
 		if _, duplicate := seen[id]; duplicate {
 			return nil, fmt.Errorf("accepted relation candidate %d duplicates relation %s", index, id)
 		}
@@ -570,7 +572,7 @@ func upsertPipelineRelations(ctx context.Context, gateway *foundrygateway.Object
 		reviewedAt := timeFromPipelineValue(row["_reviewed_at"])
 		write := foundrygateway.RelationWriteRequest{
 			RelationType: relation.Type, TenantID: request.TenantID, FromEntityID: fromID, ToEntityID: toID,
-			Properties: pipelineCandidateProperties(row), DiscoveryMode: "explicit", Confidence: confidence,
+			Properties: props, DiscoveryMode: "explicit", Confidence: confidence,
 			SourceID: "pipeline:" + candidateID, RunID: request.RunID, ReviewState: registry.ReviewApproved, ReviewedAt: reviewedAt,
 			Provenance: pipelineCandidateWriteProvenance(row, request, candidateID),
 		}

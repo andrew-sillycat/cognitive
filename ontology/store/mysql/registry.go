@@ -93,7 +93,7 @@ func (s *RegistryStore) GetRelation(ctx context.Context, id string) (*registry.R
 
 func (s *RegistryStore) PutRelation(ctx context.Context, r *registry.RelationInstance) error {
 	if r.ID == "" {
-		r.ID = registry.ComputeRelationID(r.RelationType, r.FromEntityID, r.ToEntityID)
+		r.ID = registry.ComputeScopedRelationID(r.RelationType, r.FromEntityID, r.ToEntityID, r.IdentityProps, r.Props)
 	}
 	props, _ := json.Marshal(r.Props)
 	refs, _ := json.Marshal(r.ProvenanceRefs)

@@ -335,8 +335,8 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		return nil, err
 	}
 
-	// 3. 生成 relation_id
-	relID := registry.ComputeRelationID(req.RelationType, req.FromEntityID, req.ToEntityID)
+	// 3. 生成 relation_id（支持同对主体多边区分属性 IdentityProps）
+	relID := registry.ComputeScopedRelationID(req.RelationType, req.FromEntityID, req.ToEntityID, relDef.IdentityProps, req.Properties)
 
 	// 4. 写入
 	rel := &registry.RelationInstance{
@@ -345,6 +345,7 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		FromEntityID:   req.FromEntityID,
 		RelationType:   req.RelationType,
 		ToEntityID:     req.ToEntityID,
+		IdentityProps:  relDef.IdentityProps,
 		Props:          req.Properties,
 		LifecycleState: registry.LifecycleActive,
 		Confidence:     req.Confidence,

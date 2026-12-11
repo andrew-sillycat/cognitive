@@ -2,19 +2,24 @@ package schema
 
 // RelationDef §6.3 关系元模型
 type RelationDef struct {
-	Type         string                `yaml:"type"`
-	Alias        string                `yaml:"alias"`
-	Description  string                `yaml:"description,omitempty"`
-	SourceEntity string                `yaml:"source_entity"`
-	TargetEntity string                `yaml:"target_entity"`
-	Cardinality  string                `yaml:"cardinality"`
-	Direction    string                `yaml:"direction,omitempty"`
-	Timeline     bool                  `yaml:"timeline,omitempty"`
-	Discovery    RelationDiscovery     `yaml:"discovery,omitempty"`
-	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
-	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
-	AnswerView   *RelationAnswerView   `yaml:"answer_view,omitempty"`
-	Projections  []ProjectionDef       `yaml:"projections,omitempty"`
+	Type          string                `yaml:"type"`
+	Alias         string                `yaml:"alias"`
+	Description   string                `yaml:"description,omitempty"`
+	LinkKind      string                `yaml:"link_kind,omitempty" json:"link_kind,omitempty"`       // domain_fact(默认) | derived_clue(纯规则派生风险线索边)
+	SourceEntity  string                `yaml:"source_entity,omitempty"`                              // 单一 EntityType 或多态 InterfaceDef 名
+	SourceTypes   []string              `yaml:"source_types,omitempty" json:"source_types,omitempty"` // 受控联合起点类型（与 SourceEntity 二选一）
+	TargetEntity  string                `yaml:"target_entity,omitempty"`                              // 单一 EntityType 或多态 InterfaceDef 名
+	TargetTypes   []string              `yaml:"target_types,omitempty" json:"target_types,omitempty"` // 受控联合终点类型（与 TargetEntity 二选一）
+	Cardinality   string                `yaml:"cardinality"`
+	Direction     string                `yaml:"direction,omitempty"`
+	Timeline      bool                  `yaml:"timeline,omitempty"`
+	IdentityProps []string              `yaml:"identity_props,omitempty" json:"identity_props,omitempty"` // 同对主体间区分多条同类型边的业务属性（如 period / role / contract_no）
+	TruthPolicy   *TruthPolicyDef       `yaml:"truth_policy,omitempty" json:"truth_policy,omitempty"`
+	Discovery     RelationDiscovery     `yaml:"discovery,omitempty"`
+	Derivation    RelationDerivationDef `yaml:"derivation,omitempty"`
+	Properties    []RelationPropDef     `yaml:"properties,omitempty"`
+	AnswerView    *RelationAnswerView   `yaml:"answer_view,omitempty"`
+	Projections   []ProjectionDef       `yaml:"projections,omitempty"`
 }
 
 // RelationAnswerView 关系的答案输出契约
@@ -40,6 +45,7 @@ type RelationDiscovery struct {
 type RelationPropDef struct {
 	Name        string   `yaml:"name"`
 	Type        string   `yaml:"type"`
+	StructRef   string   `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
 	Description string   `yaml:"description,omitempty"`
 	Required    bool     `yaml:"required,omitempty"`
 	Enum        []string `yaml:"enum,omitempty"`
@@ -402,6 +408,7 @@ type InterfaceDef struct {
 type InterfacePropDef struct {
 	Name         string `yaml:"name"`
 	Type         string `yaml:"type"`
+	StructRef    string `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
 	SemanticRole string `yaml:"semantic_role,omitempty"`
 	Required     bool   `yaml:"required"`
 }
@@ -457,8 +464,9 @@ type EvaluationEvidenceDef struct {
 	ReportURI    string             `yaml:"report_uri,omitempty"`
 }
 
-// EvidenceNodeDef 原文证据节点类型 — 非结构化内容块作为本体图一等节点。
-// 知识节点通过 evidence_ref 关联到它，实现低成本回溯。
+// EvidenceNodeDef 原文证据节点类型（Deprecated）。
+// Deprecated: 严禁将原件切片（Chunk/BBox）物化为商业本体图一等推理节点（会导致 5,000+ 假节点物化爆炸）。
+// 收件文件生命周期统一归作业空间 DocumentArtifact，原件页码/坐标框/原文回读统一使用内嵌 SourceAnchor Struct。
 type EvidenceNodeDef struct {
 	ID          string `yaml:"id" json:"id"`
 	Name        string `yaml:"name" json:"name"`

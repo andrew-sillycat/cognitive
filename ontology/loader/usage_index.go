@@ -41,10 +41,12 @@ func BuildUsageIndex(model *schema.OntologyModel) *schema.UsageIndex {
 			actionInfo.ProducesEvents = append(actionInfo.ProducesEvents, produced.EventType)
 		}
 
-		// Action 的 TargetEntity
+		// Action 的 TargetEntity（支持多态 Interface 展开）
 		if action.TargetEntity != "" {
-			entityInfo := idx.EnsureEntityUsage(action.TargetEntity)
-			entityInfo.UsedByActions = append(entityInfo.UsedByActions, action.ID)
+			for _, etName := range expandOrKeepSubject(model, action.TargetEntity) {
+				entityInfo := idx.EnsureEntityUsage(etName)
+				entityInfo.UsedByActions = appendUniqueString(entityInfo.UsedByActions, action.ID)
+			}
 		}
 	}
 
@@ -162,20 +164,29 @@ func BuildUsageIndex(model *schema.OntologyModel) *schema.UsageIndex {
 		}
 	}
 
-	// 5. 扫描 Relations
+	// 5. 扫描 Relations（支持多态 Interface 与 SourceTypes/TargetTypes 联合端点展开）
 	for _, rel := range model.Relations {
-		sourceInfo := idx.EnsureEntityUsage(rel.SourceEntity)
-		sourceInfo.UsedByRelations = append(sourceInfo.UsedByRelations, rel.Type)
-
-		targetInfo := idx.EnsureEntityUsage(rel.TargetEntity)
-		targetInfo.UsedByRelations = append(targetInfo.UsedByRelations, rel.Type)
+		for _, srcRef := range collectRelationEndpoints(rel.SourceEntity, rel.SourceTypes) {
+			for _, etName := range expandOrKeepSubject(model, srcRef) {
+				sourceInfo := idx.EnsureEntityUsage(etName)
+				sourceInfo.UsedByRelations = appendUniqueString(sourceInfo.UsedByRelations, rel.Type)
+			}
+		}
+		for _, dstRef := range collectRelationEndpoints(rel.TargetEntity, rel.TargetTypes) {
+			for _, etName := range expandOrKeepSubject(model, dstRef) {
+				targetInfo := idx.EnsureEntityUsage(etName)
+				targetInfo.UsedByRelations = appendUniqueString(targetInfo.UsedByRelations, rel.Type)
+			}
+		}
 	}
 
-	// 6. 扫描 Logics 的 AppliesTo 和 ActionRef
+	// 6. 扫描 Logics 的 AppliesTo（支持多态 Interface 展开）和 ActionRef
 	for _, logic := range model.Logic {
 		if logic.AppliesTo != "" {
-			entityInfo := idx.EnsureEntityUsage(logic.AppliesTo)
-			entityInfo.UsedByLogics = append(entityInfo.UsedByLogics, logic.ID)
+			for _, etName := range expandOrKeepSubject(model, logic.AppliesTo) {
+				entityInfo := idx.EnsureEntityUsage(etName)
+				entityInfo.UsedByLogics = appendUniqueString(entityInfo.UsedByLogics, logic.ID)
+			}
 		}
 
 		// Logic.ActionRef（直接触发）
@@ -261,6 +272,39 @@ func addSolutionReference(idx *schema.UsageIndex, ownerKind, ownerID, targetKind
 	target.UsedBy = append(target.UsedBy, schema.UsageRef{
 		RefererID: ownerID, RefererType: ownerKind, Context: context, Purpose: purpose,
 	})
+}
+
+func expandOrKeepSubject(model *schema.OntologyModel, ref string) []string {
+	if model == nil || ref == "" {
+		return nil
+	}
+	if _, isEntity := model.EntityTypes[ref]; isEntity {
+		return []string{ref}
+	}
+	if _, isIface := model.InterfaceByName(ref); isIface {
+		// 多态接口展开为具体实现实体；若接口尚无实现实体，返回空切片而非将接口名伪造为幽灵 EntityUsage。
+		return model.ExpandSubjectTypes(ref)
+	}
+	return []string{ref}
+}
+
+func collectRelationEndpoints(single string, multi []string) []string {
+	if len(multi) > 0 {
+		return multi
+	}
+	if single != "" {
+		return []string{single}
+	}
+	return nil
+}
+
+func appendUniqueString(slice []string, item string) []string {
+	for _, existing := range slice {
+		if existing == item {
+			return slice
+		}
+	}
+	return append(slice, item)
 }
 
 // GetLogicImpact 获取修改某个 Logic 的影响分析

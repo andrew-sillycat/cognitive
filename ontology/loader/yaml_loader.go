@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"dintal.io/ontology/modelcheck"
 	"dintal.io/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
@@ -29,7 +30,24 @@ func Parse(data []byte) (*schema.OntologyModel, error) {
 	if err := validate(&model); err != nil {
 		return nil, err
 	}
+	if err := enforceModelCheck(&model); err != nil {
+		return nil, err
+	}
 	return &model, nil
+}
+
+func enforceModelCheck(m *schema.OntologyModel) error {
+	report := modelcheck.ValidateModel(m)
+	if report.Errors == 0 {
+		return nil
+	}
+	for _, issue := range report.Issues {
+		if issue.Severity == modelcheck.SeverityError {
+			return fmt.Errorf("ontology modelcheck rejected (%d error(s)): [%s] %s: %s",
+				report.Errors, issue.Code, issue.Location, issue.Message)
+		}
+	}
+	return fmt.Errorf("ontology modelcheck rejected (%d error(s))", report.Errors)
 }
 
 // normalizeModel 加载后归一：把零散的检索开关（Vectorized/Searchable）收敛到 semantic_role，
@@ -40,7 +58,14 @@ func normalizeModel(m *schema.OntologyModel) error {
 			return fmt.Errorf("entity_type %s: %w", etName, err)
 		}
 		et.NormalizeLifecycleState()
+		idSet := make(map[string]struct{}, len(et.IdentityFields))
+		for _, idf := range et.IdentityFields {
+			idSet[idf] = struct{}{}
+		}
 		for pName, prop := range et.Properties {
+			if _, isID := idSet[pName]; isID && prop.Cardinality == "" {
+				prop.Cardinality = schema.CardinalityOne
+			}
 			prop.NormalizeSemanticRole()
 			prop.NormalizeFederatedFeature()
 			if prop.Semantic != nil {

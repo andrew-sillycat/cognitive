@@ -91,7 +91,7 @@ func (s *RegistryStore) PutRelation(_ context.Context, relation *registry.Relati
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if relation.ID == "" {
-		relation.ID = registry.ComputeRelationID(relation.RelationType, relation.FromEntityID, relation.ToEntityID)
+		relation.ID = registry.ComputeScopedRelationID(relation.RelationType, relation.FromEntityID, relation.ToEntityID, relation.IdentityProps, relation.Props)
 	}
 	s.relations[relation.ID] = relation
 	return nil

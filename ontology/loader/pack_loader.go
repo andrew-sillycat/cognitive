@@ -103,6 +103,56 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
+	if manifest.GovernanceFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.GovernanceFile, "governance")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeGovernanceFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.GovernanceFile, err)
+		}
+	}
+
+	if manifest.StructTypesFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.StructTypesFile, "struct types")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeStructTypesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.StructTypesFile, err)
+		}
+	}
+
+	if manifest.InterfacesFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.InterfacesFile, "interfaces")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeInterfacesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.InterfacesFile, err)
+		}
+	}
+
+	if manifest.MaterialsFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.MaterialsFile, "materials")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeMaterialsFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.MaterialsFile, err)
+		}
+	}
+
+	if manifest.SlotProfilesFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.SlotProfilesFile, "slot profiles")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeSlotProfilesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.SlotProfilesFile, err)
+		}
+	}
+
 	// 加载 relations
 	if manifest.RelationsFile != "" {
 		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RelationsFile))
@@ -319,6 +369,11 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		return nil, err
 	}
 
+	// 统一静态完整性与高风险核验门禁（与 LoadYAML / Kernel.Apply 同源，存在 Error 一律拒绝加载）
+	if err := enforceModelCheck(model); err != nil {
+		return nil, err
+	}
+
 	// 内容寻址哈希
 	hash, files, err := computeContentHash(rootPath)
 	if err != nil {
@@ -393,25 +448,132 @@ func mergeBusinessResourcesFile(b []byte, model *schema.OntologyModel) error {
 	return nil
 }
 
+func readPackSubfile(rootPath, relPath, label string) ([]byte, error) {
+	if !filepath.IsLocal(relPath) {
+		return nil, fmt.Errorf("read %s: path %q must be relative and stay inside pack root", label, relPath)
+	}
+	data, err := os.ReadFile(filepath.Join(rootPath, relPath))
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", label, err)
+	}
+	return data, nil
+}
+
+type governanceFile struct {
+	Governance *schema.GovernanceDef `yaml:"governance"`
+}
+
+func mergeGovernanceFile(b []byte, model *schema.OntologyModel) error {
+	if model.Governance != nil {
+		return fmt.Errorf("governance declared multiple times")
+	}
+	var file governanceFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	if file.Governance == nil {
+		return fmt.Errorf("governance block is empty")
+	}
+	g := *file.Governance
+	model.Governance = &g
+	return nil
+}
+
+type structTypesFile struct {
+	StructTypes map[string]schema.StructTypeDef `yaml:"struct_types"`
+}
+
+func mergeStructTypesFile(b []byte, model *schema.OntologyModel) error {
+	var file structTypesFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	if model.StructTypes == nil && len(file.StructTypes) > 0 {
+		model.StructTypes = make(map[string]schema.StructTypeDef, len(file.StructTypes))
+	}
+	for name, def := range file.StructTypes {
+		if _, dup := model.StructTypes[name]; dup {
+			return fmt.Errorf("struct_type %q declared multiple times", name)
+		}
+		model.StructTypes[name] = def
+	}
+	return nil
+}
+
+type interfacesFile struct {
+	Interfaces []schema.InterfaceDef `yaml:"interfaces"`
+}
+
+func mergeInterfacesFile(b []byte, model *schema.OntologyModel) error {
+	var file interfacesFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	existing := make(map[string]struct{}, len(model.Interfaces)+len(file.Interfaces))
+	for _, iface := range model.Interfaces {
+		if iface.Name != "" {
+			existing[iface.Name] = struct{}{}
+		}
+	}
+	for _, iface := range file.Interfaces {
+		if strings.TrimSpace(iface.Name) == "" {
+			return fmt.Errorf("interface missing name")
+		}
+		if _, dup := existing[iface.Name]; dup {
+			return fmt.Errorf("interface %q declared multiple times", iface.Name)
+		}
+		existing[iface.Name] = struct{}{}
+		model.Interfaces = append(model.Interfaces, iface)
+	}
+	return nil
+}
+
+type materialsFile struct {
+	MaterialCatalog []schema.MaterialSpecDef `yaml:"material_catalog"`
+}
+
+func mergeMaterialsFile(b []byte, model *schema.OntologyModel) error {
+	var file materialsFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	model.MaterialCatalog = append(model.MaterialCatalog, file.MaterialCatalog...)
+	return nil
+}
+
+type slotProfilesFile struct {
+	SlotProfiles []schema.SlotProfileDef `yaml:"slot_profiles"`
+}
+
+func mergeSlotProfilesFile(b []byte, model *schema.OntologyModel) error {
+	var file slotProfilesFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	model.SlotProfiles = append(model.SlotProfiles, file.SlotProfiles...)
+	return nil
+}
+
 type rawEntity struct {
-	Alias            string                 `yaml:"alias"`
-	CognitiveDomain  string                 `yaml:"cognitive_domain"`
-	NLDefinition     string                 `yaml:"natural_language_definition"`
-	Description      string                 `yaml:"description"`
-	Identity         rawIdentity            `yaml:"identity"`
-	LifecycleState   string                 `yaml:"lifecycle_state,omitempty"` // 类型成熟度: experimental/active/deprecated（缺省 experimental）
-	Lifecycle        any                    `yaml:"lifecycle,omitempty"`       // 兼容旧 lifecycle: 块（保留解析，不再消费）
-	States           rawStates              `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
-	Invariants       []any                  `yaml:"invariants,omitempty"`
-	Properties       map[string]rawProp     `yaml:"properties"`
-	Features         map[string]rawProp     `yaml:"features,omitempty"`
-	BoundMappings    []rawBoundSource       `yaml:"bound_mappings,omitempty"`
-	BoundSources     []rawBoundSource       `yaml:"bound_sources,omitempty"` // 向后兼容旧 YAML，优先 bound_mappings
-	Relations        []any                  `yaml:"relations,omitempty"`
-	Storage          map[string]string      `yaml:"storage,omitempty"`
-	ConflictStrategy string                 `yaml:"conflict_strategy,omitempty"`
-	ObjectViews      []schema.ObjectViewDef `yaml:"object_views,omitempty"`
-	Projections      []schema.ProjectionDef `yaml:"projections,omitempty"`
+	Alias            string                    `yaml:"alias"`
+	CognitiveDomain  string                    `yaml:"cognitive_domain"`
+	NLDefinition     string                    `yaml:"natural_language_definition"`
+	Description      string                    `yaml:"description"`
+	Identity         rawIdentity               `yaml:"identity"`
+	LifecycleState   string                    `yaml:"lifecycle_state,omitempty"` // 类型成熟度: experimental/active/deprecated（缺省 experimental）
+	Lifecycle        any                       `yaml:"lifecycle,omitempty"`       // 兼容旧 lifecycle: 块（保留解析，不再消费）
+	States           rawStates                 `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
+	Invariants       []any                     `yaml:"invariants,omitempty"`
+	Properties       map[string]rawProp        `yaml:"properties"`
+	Features         map[string]rawProp        `yaml:"features,omitempty"`
+	PropertyGroups   []schema.PropertyGroupDef `yaml:"property_groups,omitempty"`
+	BoundMappings    []rawBoundSource          `yaml:"bound_mappings,omitempty"`
+	BoundSources     []rawBoundSource          `yaml:"bound_sources,omitempty"` // 向后兼容旧 YAML，优先 bound_mappings
+	Relations        []any                     `yaml:"relations,omitempty"`
+	Storage          map[string]string         `yaml:"storage,omitempty"`
+	ConflictStrategy string                    `yaml:"conflict_strategy,omitempty"`
+	ObjectViews      []schema.ObjectViewDef    `yaml:"object_views,omitempty"`
+	Projections      []schema.ProjectionDef    `yaml:"projections,omitempty"`
 }
 
 type rawStates struct {
@@ -426,6 +588,8 @@ type rawIdentity struct {
 
 type rawProp struct {
 	Type         string                 `yaml:"type"`
+	StructRef    string                 `yaml:"struct_ref,omitempty"`
+	TruthPolicy  *schema.TruthPolicyDef `yaml:"truth_policy,omitempty"`
 	Supply       rawSupply              `yaml:"supply,omitempty"`
 	Carrier      string                 `yaml:"carrier,omitempty"`
 	Shape        string                 `yaml:"shape,omitempty"`
@@ -451,11 +615,12 @@ type rawSupply struct {
 }
 
 type rawBoundSource struct {
-	Key         string            `yaml:"key"`
-	BindsEntity string            `yaml:"binds_entity"`
-	Descriptor  map[string]string `yaml:"descriptor,omitempty"`
-	FieldMap    map[string]string `yaml:"field_map,omitempty"`
-	IdentityMap map[string]string `yaml:"identity_map,omitempty"`
+	Key         string                          `yaml:"key"`
+	BindsEntity string                          `yaml:"binds_entity"`
+	Descriptor  map[string]string               `yaml:"descriptor,omitempty"`
+	FieldMap    map[string]string               `yaml:"field_map,omitempty"`
+	FieldProofs map[string]schema.FieldProofDef `yaml:"field_proofs,omitempty"`
+	IdentityMap map[string]string               `yaml:"identity_map,omitempty"`
 }
 
 type rawValidation struct {
@@ -490,14 +655,24 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			}
 			declaredFeatures[pname] = feature
 		}
+		idSet := make(map[string]struct{}, len(raw.Identity.Fields))
+		for _, idf := range raw.Identity.Fields {
+			idSet[idf] = struct{}{}
+		}
 		props := map[string]schema.PropertyDef{}
 		for pname, rp := range declaredFeatures {
+			card := rp.Cardinality
+			if _, isID := idSet[pname]; isID && card == "" {
+				card = schema.CardinalityOne
+			}
 			pd := schema.PropertyDef{
 				Type:         rp.Type,
+				StructRef:    rp.StructRef,
 				Required:     rp.Validation != nil && rp.Validation.Required,
 				Description:  rp.Description,
 				DisplayLabel: displayLabel(rp.Display),
 				Supply:       schema.SupplyDef{Kind: rp.Supply.Kind, Descriptor: rp.Supply.Descriptor},
+				TruthPolicy:  rp.TruthPolicy,
 				Carrier:      rp.Carrier,
 				Shape:        rp.Shape,
 				SemanticRole: rp.SemanticRole,
@@ -506,7 +681,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				VectorIndex:  rp.VectorIndex,
 				Validation:   convertValidation(rp.Validation),
 				Modality:     rp.Modality,
-				Cardinality:  rp.Cardinality,
+				Cardinality:  card,
 				Temporality:  rp.Temporality,
 				BindingRef:   rp.BindingRef,
 				Projections:  rp.Projections,
@@ -530,6 +705,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				BindsEntity: binds,
 				Descriptor:  bs.Descriptor,
 				FieldMap:    bs.FieldMap,
+				FieldProofs: bs.FieldProofs,
 				IdentityMap: bs.IdentityMap,
 			})
 		}
@@ -539,6 +715,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			Description:      raw.Description,
 			IdentityFields:   raw.Identity.Fields,
 			Properties:       props,
+			PropertyGroups:   raw.PropertyGroups,
 			BoundMappings:    bound,
 			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
 			ConflictStrategy: raw.ConflictStrategy,
@@ -595,14 +772,24 @@ type relationsFile struct {
 }
 
 type rawRelation struct {
-	Alias        string         `yaml:"alias"`
-	Description  string         `yaml:"description,omitempty"`
-	SourceEntity string         `yaml:"source_entity"`
-	TargetEntity string         `yaml:"target_entity"`
-	Cardinality  string         `yaml:"cardinality"`
-	Direction    string         `yaml:"direction,omitempty"`
-	Discovery    map[string]any `yaml:"discovery,omitempty"`
-	Sync         map[string]any `yaml:"sync,omitempty"`
+	Alias         string                       `yaml:"alias"`
+	Description   string                       `yaml:"description,omitempty"`
+	LinkKind      string                       `yaml:"link_kind,omitempty"`
+	SourceEntity  string                       `yaml:"source_entity,omitempty"`
+	SourceTypes   []string                     `yaml:"source_types,omitempty"`
+	TargetEntity  string                       `yaml:"target_entity,omitempty"`
+	TargetTypes   []string                     `yaml:"target_types,omitempty"`
+	Cardinality   string                       `yaml:"cardinality"`
+	Direction     string                       `yaml:"direction,omitempty"`
+	Timeline      bool                         `yaml:"timeline,omitempty"`
+	IdentityProps []string                     `yaml:"identity_props,omitempty"`
+	TruthPolicy   *schema.TruthPolicyDef       `yaml:"truth_policy,omitempty"`
+	Properties    []schema.RelationPropDef     `yaml:"properties,omitempty"`
+	Discovery     map[string]any               `yaml:"discovery,omitempty"`
+	Derivation    schema.RelationDerivationDef `yaml:"derivation,omitempty"`
+	AnswerView    *schema.RelationAnswerView   `yaml:"answer_view,omitempty"`
+	Projections   []schema.ProjectionDef       `yaml:"projections,omitempty"`
+	Sync          map[string]any               `yaml:"sync,omitempty"`
 }
 
 func mergeRelationsFile(b []byte, model *schema.OntologyModel) error {
@@ -610,20 +797,48 @@ func mergeRelationsFile(b []byte, model *schema.OntologyModel) error {
 	if err := yaml.Unmarshal(b, &f); err != nil {
 		return fmt.Errorf("parse: %w", err)
 	}
-	for typ, r := range f.Relations {
+	names := make([]string, 0, len(f.Relations))
+	for typ := range f.Relations {
+		names = append(names, typ)
+	}
+	sort.Strings(names)
+	for _, typ := range names {
+		r := f.Relations[typ]
 		mode, _ := r.Discovery["mode"].(string)
-		if mode == "" {
+		rule, _ := r.Discovery["rule"].(string)
+		var conf float64
+		switch v := r.Discovery["confidence_threshold"].(type) {
+		case float64:
+			conf = v
+		case int:
+			conf = float64(v)
+		}
+		if mode == "" && strings.TrimSpace(r.Derivation.Mode) == "" && r.LinkKind != schema.LinkKindDerivedClue {
 			mode = "explicit"
 		}
 		model.Relations = append(model.Relations, schema.RelationDef{
-			Type:         typ,
-			Alias:        r.Alias,
-			Description:  r.Description,
-			SourceEntity: r.SourceEntity,
-			TargetEntity: r.TargetEntity,
-			Cardinality:  r.Cardinality,
-			Direction:    r.Direction,
-			Discovery:    schema.RelationDiscovery{Mode: mode},
+			Type:          typ,
+			Alias:         r.Alias,
+			Description:   r.Description,
+			LinkKind:      r.LinkKind,
+			SourceEntity:  r.SourceEntity,
+			SourceTypes:   r.SourceTypes,
+			TargetEntity:  r.TargetEntity,
+			TargetTypes:   r.TargetTypes,
+			Cardinality:   r.Cardinality,
+			Direction:     r.Direction,
+			Timeline:      r.Timeline,
+			IdentityProps: r.IdentityProps,
+			TruthPolicy:   r.TruthPolicy,
+			Properties:    r.Properties,
+			Discovery: schema.RelationDiscovery{
+				Mode:                mode,
+				Rule:                rule,
+				ConfidenceThreshold: conf,
+			},
+			Derivation:  r.Derivation,
+			AnswerView:  r.AnswerView,
+			Projections: r.Projections,
 		})
 	}
 	return nil
@@ -726,14 +941,83 @@ type capabilitiesFile struct {
 	Capabilities []schema.LegacyScenarioPolicyDef `yaml:"capabilities"`
 }
 
+type legacyCapabilitiesOverlayFile struct {
+	Capabilities []struct {
+		Activation struct {
+			Trigger    string `yaml:"trigger"`
+			Conditions []struct {
+				Condition string `yaml:"condition"`
+			} `yaml:"conditions"`
+		} `yaml:"activation"`
+		Participants struct {
+			Entities []struct {
+				EntityType string `yaml:"entity_type"`
+				Role       string `yaml:"role"`
+			} `yaml:"entities"`
+		} `yaml:"participants"`
+		ContextView struct {
+			Fields []string `yaml:"fields"`
+		} `yaml:"context_view"`
+		ActionContracts []struct {
+			ActionID string `yaml:"action_id"`
+		} `yaml:"action_contracts"`
+	} `yaml:"capabilities"`
+}
+
 func mergeCapabilitiesFile(b []byte, model *schema.OntologyModel) error {
 	var f capabilitiesFile
 	if err := yaml.Unmarshal(b, &f); err != nil {
 		return fmt.Errorf("parse: %w", err)
 	}
-	for _, c := range f.Capabilities {
+	var overlay legacyCapabilitiesOverlayFile
+	_ = yaml.Unmarshal(b, &overlay)
+
+	for idx, c := range f.Capabilities {
 		if c.ID == "" {
 			return fmt.Errorf("capability missing id")
+		}
+		if idx < len(overlay.Capabilities) {
+			rc := overlay.Capabilities[idx]
+			if c.Activation.TriggerEvent == "" && rc.Activation.Trigger != "" {
+				c.Activation.TriggerEvent = rc.Activation.Trigger
+			}
+			for i := range c.Activation.Conditions {
+				if c.Activation.Conditions[i].Entity == "" && i < len(rc.Activation.Conditions) {
+					condExpr := strings.TrimSpace(rc.Activation.Conditions[i].Condition)
+					if dot := strings.IndexByte(condExpr, '.'); dot > 0 {
+						c.Activation.Conditions[i].Entity = strings.TrimSpace(condExpr[:dot])
+					}
+				}
+			}
+			if c.Participants.Primary == "" && len(rc.Participants.Entities) > 0 {
+				c.Participants.Primary = rc.Participants.Entities[0].EntityType
+				for _, rel := range rc.Participants.Entities[1:] {
+					c.Participants.Related = append(c.Participants.Related, schema.CapParticipant{
+						Entity: rel.EntityType,
+						Role:   rel.Role,
+					})
+				}
+			}
+			if len(c.ContextView.Include) == 0 && len(rc.ContextView.Fields) > 0 {
+				c.ContextView.Include = make(map[string][]string)
+				for _, fieldRef := range rc.ContextView.Fields {
+					if dot := strings.IndexByte(fieldRef, '.'); dot > 0 {
+						et := strings.TrimSpace(fieldRef[:dot])
+						prop := strings.TrimSpace(fieldRef[dot+1:])
+						c.ContextView.Include[et] = append(c.ContextView.Include[et], prop)
+					}
+				}
+			}
+			if len(rc.ActionContracts) == len(c.Actions) {
+				for i := range c.Actions {
+					if c.Actions[i].Action == "" && rc.ActionContracts[i].ActionID != "" {
+						c.Actions[i].Action = rc.ActionContracts[i].ActionID
+						if c.Actions[i].Verdict == "" {
+							c.Actions[i].Verdict = schema.VerdictAllowed
+						}
+					}
+				}
+			}
 		}
 		model.LegacyScenarioPolicies = append(model.LegacyScenarioPolicies, c)
 	}
@@ -1277,12 +1561,53 @@ func logicDeclared(items []schema.LogicDef, id string) bool {
 // === cross-ref check ===
 
 func checkCrossRefs(m *schema.OntologyModel) error {
+	seenInterfaces := make(map[string]struct{}, len(m.Interfaces))
+	for _, iface := range m.Interfaces {
+		if iface.Name == "" {
+			return fmt.Errorf("interface: name is required")
+		}
+		if _, dup := seenInterfaces[iface.Name]; dup {
+			return fmt.Errorf("interface %q: duplicate interface name", iface.Name)
+		}
+		seenInterfaces[iface.Name] = struct{}{}
+		if _, shadows := m.EntityTypes[iface.Name]; shadows {
+			return fmt.Errorf("interface %q: cannot share the same name as entity_type", iface.Name)
+		}
+		for _, impl := range iface.Implementations {
+			if _, ok := m.EntityTypes[impl.EntityType]; !ok {
+				return fmt.Errorf("interface %q: implementation entity_type %q not declared", iface.Name, impl.EntityType)
+			}
+		}
+	}
 	for _, r := range m.Relations {
-		if _, ok := m.EntityTypes[r.SourceEntity]; !ok {
+		if r.SourceEntity != "" && len(r.SourceTypes) > 0 {
+			return fmt.Errorf("relation %q: specify either source_entity or source_types, not both", r.Type)
+		}
+		if r.SourceEntity == "" && len(r.SourceTypes) == 0 {
+			return fmt.Errorf("relation %q: source_entity or source_types is required", r.Type)
+		}
+		if r.SourceEntity != "" && !m.IsEntityOrInterface(r.SourceEntity) {
 			return fmt.Errorf("relation %q: source_entity %q not declared", r.Type, r.SourceEntity)
 		}
-		if _, ok := m.EntityTypes[r.TargetEntity]; !ok {
+		for _, st := range r.SourceTypes {
+			if !m.IsEntityOrInterface(st) {
+				return fmt.Errorf("relation %q: source_types entry %q not declared", r.Type, st)
+			}
+		}
+
+		if r.TargetEntity != "" && len(r.TargetTypes) > 0 {
+			return fmt.Errorf("relation %q: specify either target_entity or target_types, not both", r.Type)
+		}
+		if r.TargetEntity == "" && len(r.TargetTypes) == 0 {
+			return fmt.Errorf("relation %q: target_entity or target_types is required", r.Type)
+		}
+		if r.TargetEntity != "" && !m.IsEntityOrInterface(r.TargetEntity) {
 			return fmt.Errorf("relation %q: target_entity %q not declared", r.Type, r.TargetEntity)
+		}
+		for _, tt := range r.TargetTypes {
+			if !m.IsEntityOrInterface(tt) {
+				return fmt.Errorf("relation %q: target_types entry %q not declared", r.Type, tt)
+			}
 		}
 	}
 	logicIDs := map[string]struct{}{}
@@ -1292,8 +1617,8 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 		if l.AppliesTo == "" && l.LogicType == schema.LogicTypeConstraint {
 			continue // 治理约束可不挂宿主对象,范围由 scope/governs 决定
 		}
-		if _, ok := m.EntityTypes[l.AppliesTo]; !ok {
-			return fmt.Errorf("logic %q: applies_to %q not declared as entity_type", l.ID, l.AppliesTo)
+		if !m.IsEntityOrInterface(l.AppliesTo) {
+			return fmt.Errorf("logic %q: applies_to %q not declared as entity_type or interface", l.ID, l.AppliesTo)
 		}
 	}
 	for _, fn := range m.Functions {

@@ -43,8 +43,8 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 			}
 		} else if l.AppliesTo == "" {
 			r.add(SeverityError, "logic.applies_to_missing", loc, "applies_to is required")
-		} else if _, ok := m.EntityTypes[l.AppliesTo]; !ok {
-			r.add(SeverityError, "logic.applies_to_dangling", loc, "applies_to %q is not a declared entity_type", l.AppliesTo)
+		} else if !m.IsEntityOrInterface(l.AppliesTo) {
+			r.add(SeverityError, "logic.applies_to_dangling", loc, "applies_to %q is neither a declared entity_type nor an interface", l.AppliesTo)
 		}
 		switch l.Resolution.Kind {
 		case "", schema.ResolutionReasoning, schema.ResolutionDeterministic, schema.ResolutionHybrid, schema.ResolutionModel, schema.ResolutionOrchestrated:
@@ -171,23 +171,148 @@ func checkPolicyPacks(m *schema.OntologyModel, logicIDs map[string]struct{}, r *
 	}
 }
 
-func checkRelations(m *schema.OntologyModel, r *ModelValidationReport) {
+func checkRelations(m *schema.OntologyModel, materialCodes map[string]struct{}, allMappingKeys map[string]schema.SourceMappingDef, r *ModelValidationReport) {
+	seenTypes := make(map[string]struct{}, len(m.Relations))
 	for i, rel := range m.Relations {
 		loc := fmt.Sprintf("relations[%d]", i)
 		if rel.Type != "" {
 			loc = "relation." + rel.Type
+			if _, dup := seenTypes[rel.Type]; dup {
+				r.add(SeverityWarning, "relation.type_duplicate", loc, "relation type %q is declared multiple times; consider using interface or source_types/target_types polymorphic endpoints", rel.Type)
+			}
+			seenTypes[rel.Type] = struct{}{}
 		} else {
 			r.add(SeverityError, "relation.type_missing", loc, "relation type is required")
 		}
-		if rel.SourceEntity == "" {
-			r.add(SeverityError, "relation.source_missing", loc, "source_entity is required")
-		} else if _, ok := m.EntityTypes[rel.SourceEntity]; !ok {
-			r.add(SeverityError, "relation.source_dangling", loc, "source_entity %q is not a declared entity_type", rel.SourceEntity)
+
+		// 起点校验：支持单一 EntityType/Interface (source_entity) 或受控联合类型 (source_types)，二者互斥。
+		switch {
+		case rel.SourceEntity != "" && len(rel.SourceTypes) > 0:
+			r.add(SeverityError, "relation.source_ambiguous", loc, "specify either source_entity or source_types, not both")
+		case rel.SourceEntity == "" && len(rel.SourceTypes) == 0:
+			r.add(SeverityError, "relation.source_missing", loc, "source_entity or source_types is required")
+		case rel.SourceEntity != "":
+			if !m.IsEntityOrInterface(rel.SourceEntity) {
+				r.add(SeverityError, "relation.source_dangling", loc, "source_entity %q is neither a declared entity_type nor an interface", rel.SourceEntity)
+			}
+		default:
+			seenSrc := make(map[string]struct{}, len(rel.SourceTypes))
+			for _, st := range rel.SourceTypes {
+				if strings.TrimSpace(st) == "" {
+					r.add(SeverityError, "relation.source_missing", loc, "source_types cannot contain empty entries")
+					continue
+				}
+				if _, dup := seenSrc[st]; dup {
+					r.add(SeverityError, "relation.source_duplicate", loc, "duplicate entry %q in source_types", st)
+					continue
+				}
+				seenSrc[st] = struct{}{}
+				if !m.IsEntityOrInterface(st) {
+					r.add(SeverityError, "relation.source_dangling", loc, "source_types entry %q is neither a declared entity_type nor an interface", st)
+				}
+			}
 		}
-		if rel.TargetEntity == "" {
-			r.add(SeverityError, "relation.target_missing", loc, "target_entity is required")
-		} else if _, ok := m.EntityTypes[rel.TargetEntity]; !ok {
-			r.add(SeverityError, "relation.target_dangling", loc, "target_entity %q is not a declared entity_type", rel.TargetEntity)
+
+		// 终点校验：支持单一 EntityType/Interface (target_entity) 或受控联合类型 (target_types)，二者互斥。
+		switch {
+		case rel.TargetEntity != "" && len(rel.TargetTypes) > 0:
+			r.add(SeverityError, "relation.target_ambiguous", loc, "specify either target_entity or target_types, not both")
+		case rel.TargetEntity == "" && len(rel.TargetTypes) == 0:
+			r.add(SeverityError, "relation.target_missing", loc, "target_entity or target_types is required")
+		case rel.TargetEntity != "":
+			if !m.IsEntityOrInterface(rel.TargetEntity) {
+				r.add(SeverityError, "relation.target_dangling", loc, "target_entity %q is neither a declared entity_type nor an interface", rel.TargetEntity)
+			}
+		default:
+			seenDst := make(map[string]struct{}, len(rel.TargetTypes))
+			for _, tt := range rel.TargetTypes {
+				if strings.TrimSpace(tt) == "" {
+					r.add(SeverityError, "relation.target_missing", loc, "target_types cannot contain empty entries")
+					continue
+				}
+				if _, dup := seenDst[tt]; dup {
+					r.add(SeverityError, "relation.target_duplicate", loc, "duplicate entry %q in target_types", tt)
+					continue
+				}
+				seenDst[tt] = struct{}{}
+				if !m.IsEntityOrInterface(tt) {
+					r.add(SeverityError, "relation.target_dangling", loc, "target_types entry %q is neither a declared entity_type nor an interface", tt)
+				}
+			}
+		}
+
+		// LinkKind 校验与规则派生线索边约束
+		switch rel.LinkKind {
+		case "", schema.LinkKindDomainFact:
+		case schema.LinkKindDerivedClue:
+			isRuleDriven := rel.Discovery.Mode == "rule_based" || strings.TrimSpace(rel.Derivation.Mode) != ""
+			if !isRuleDriven || rel.Discovery.Mode == "explicit" {
+				r.add(SeverityError, "relation.derived_clue_not_rule_based", loc,
+					"link_kind=derived_clue requires discovery.mode=\"rule_based\" or derivation rule; manual explicit edge creation is forbidden")
+			}
+			if rel.TruthPolicy != nil && rel.TruthPolicy.AdjudicationMode == schema.AdjudicationHumanOnly {
+				r.add(SeverityError, "relation.derived_clue_human_only_conflict", loc,
+					"link_kind=derived_clue is purely rule-derived and cannot use adjudication_mode=human_only")
+			}
+		default:
+			r.add(SeverityError, "relation.link_kind_invalid", loc,
+				"link_kind %q must be %s or %s", rel.LinkKind, schema.LinkKindDomainFact, schema.LinkKindDerivedClue)
+		}
+
+		// 关系属性治理、StructRef 闭合与 IdentityProps 多边区分键校验
+		if err := schema.ValidateRelationProperties(rel.Type, rel.Properties, m.Governance); err != nil {
+			r.add(SeverityError, "relation.properties_invalid", loc+".properties", "%v", err)
+		} else if warn := schema.WarnRelationProperties(rel.Type, rel.Properties, m.Governance); warn != "" {
+			r.add(SeverityWarning, "relation.properties_above_recommended", loc+".properties", "%s", warn)
+		}
+
+		propByName := make(map[string]schema.RelationPropDef, len(rel.Properties))
+		for pi, rp := range rel.Properties {
+			ploc := fmt.Sprintf("%s.properties[%d]", loc, pi)
+			if rp.Name != "" {
+				ploc = fmt.Sprintf("%s.property.%s", loc, rp.Name)
+				propByName[rp.Name] = rp
+			}
+			if strings.TrimSpace(rp.Type) == "" {
+				r.add(SeverityError, "relation.prop_type_missing", ploc, "relation property %q type is required", rp.Name)
+			} else if !schema.ValidPropertyType(rp.Type) {
+				r.add(SeverityError, "relation.prop_type_invalid", ploc, "relation property %q type %q is not a supported logical type", rp.Name, rp.Type)
+			}
+			checkStructRefClosure(m, ploc, "relation.prop_struct", rp.Type, rp.StructRef, r)
+		}
+
+		seenIDProps := make(map[string]struct{}, len(rel.IdentityProps))
+		for _, idp := range rel.IdentityProps {
+			if _, dup := seenIDProps[idp]; dup {
+				r.add(SeverityError, "relation.identity_prop_duplicate", loc+".identity_props", "duplicate identity_prop %q", idp)
+				continue
+			}
+			seenIDProps[idp] = struct{}{}
+			rp, exists := propByName[idp]
+			if !exists {
+				r.add(SeverityError, "relation.identity_prop_dangling", loc+".identity_props",
+					"identity_prop %q is not declared in relation %q properties", idp, rel.Type)
+				continue
+			}
+			if !rp.Required {
+				r.add(SeverityWarning, "relation.identity_prop_optional", loc+".identity_props",
+					"identity_prop %q on relation %q is not marked required=true; missing values may collide edge IDs", idp, rel.Type)
+			}
+		}
+
+		checkTruthPolicy(loc+".truth_policy", rel.TruthPolicy, materialCodes, allMappingKeys, r)
+	}
+}
+
+func checkActions(m *schema.OntologyModel, r *ModelValidationReport) {
+	for i, action := range m.Actions {
+		loc := fmt.Sprintf("actions[%d]", i)
+		if action.ID != "" {
+			loc = "action." + action.ID
+		}
+		if action.TargetEntity != "" && !m.IsEntityOrInterface(action.TargetEntity) {
+			r.add(SeverityError, "action.target_entity_dangling", loc,
+				"target_entity %q is neither a declared entity_type nor an interface", action.TargetEntity)
 		}
 	}
 }

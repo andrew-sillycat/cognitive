@@ -813,7 +813,7 @@ func validateSolutionActionTargets(model *schema.OntologyModel) error {
 			return fmt.Errorf("action %q declared more than once", action.ID)
 		}
 		seen[action.ID] = struct{}{}
-		if _, ok := model.EntityTypes[action.TargetEntity]; !ok {
+		if !model.IsEntityOrInterface(action.TargetEntity) {
 			return fmt.Errorf("action %q: target_entity %q not declared", action.ID, action.TargetEntity)
 		}
 	}

@@ -27,6 +27,11 @@ type Manifest struct {
 	Requires              RequiresDef          `yaml:"requires,omitempty"`
 	CognitiveDomains      []CognitiveDomainDef `yaml:"cognitive_domains,omitempty"`
 	Entities              []string             `yaml:"entities,omitempty"`
+	GovernanceFile        string               `yaml:"governance_file,omitempty"`
+	StructTypesFile       string               `yaml:"struct_types_file,omitempty"`
+	InterfacesFile        string               `yaml:"interfaces_file,omitempty"`
+	MaterialsFile         string               `yaml:"materials_file,omitempty"`
+	SlotProfilesFile      string               `yaml:"slot_profiles_file,omitempty"`
 	RelationsFile         string               `yaml:"relations_file,omitempty"`
 	RulesFile             string               `yaml:"rules_file,omitempty"`
 	ActionsFile           string               `yaml:"actions_file,omitempty"`

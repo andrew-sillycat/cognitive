@@ -77,6 +77,25 @@ func TestKernelApplyRejectsBrokenFinalAssetReference(t *testing.T) {
 	}
 }
 
+func TestKernelApplyRejectsPhase1ViolationsWithoutFinalAssets(t *testing.T) {
+	k := NewKernel(testModel("1.0.0"))
+	selfCycle := testModel("2.0.0")
+	selfCycle.StructTypes = map[string]schema.StructTypeDef{
+		"Node": {
+			Alias: "自环结构体",
+			Fields: map[string]schema.StructFieldDef{
+				"self": {Type: schema.ValueTypeStruct, StructRef: "Node"},
+			},
+		},
+	}
+	if err := k.Apply(selfCycle); err == nil {
+		t.Fatal("expected Kernel.Apply to reject self-cyclic StructType even without final solution assets")
+	}
+	if k.Current().Version != "1.0.0" {
+		t.Fatalf("rejected model replaced active snapshot: %s", k.Current().Version)
+	}
+}
+
 func TestEvolutionElasticAutoApprove(t *testing.T) {
 	k := NewKernel(testModel("1.0.0"))
 	ev := NewEvolver(k)

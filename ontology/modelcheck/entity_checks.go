@@ -29,9 +29,9 @@ func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.Sou
 	return r
 }
 
-func checkEntities(m *schema.OntologyModel, logicIDs, functionIDs map[string]struct{}, r *ModelValidationReport) {
-	for ename, source := range m.EntityTypes {
-		et := source
+func checkEntities(m *schema.OntologyModel, logicIDs, functionIDs, materialCodes, slotIDs map[string]struct{}, r *ModelValidationReport) {
+	for _, ename := range sortedEntityNames(m.EntityTypes) {
+		et := m.EntityTypes[ename]
 		if err := et.NormalizeObjectFeatures(); err != nil {
 			r.add(SeverityError, "entity.feature_vocabulary_conflict", "entity."+ename, "%v", err)
 		}
@@ -50,6 +50,7 @@ func checkEntities(m *schema.OntologyModel, logicIDs, functionIDs map[string]str
 		checkFederatedFeatures(ename, &et, r)
 		checkObjectViewsAndProjections(ename, &et, r)
 		checkBoundMappings(ename, &et, r)
+		checkEntityVerificationExtensions(m, ename, &et, mappingKeys, materialCodes, slotIDs, r)
 	}
 }
 

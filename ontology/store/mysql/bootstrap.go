@@ -36,9 +36,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			return fmt.Errorf("entity type %s: %w", name, err)
 		}
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,object_views,projections,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),conflict_strategy=VALUES(conflict_strategy),object_views=VALUES(object_views),projections=VALUES(projections),schema_version=VALUES(schema_version)`,
-			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), m.Version)
+			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,object_views,projections,property_groups,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),conflict_strategy=VALUES(conflict_strategy),object_views=VALUES(object_views),projections=VALUES(projections),property_groups=VALUES(property_groups),schema_version=VALUES(schema_version)`,
+			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), mustJSON(td.PropertyGroups), m.Version)
 		if err != nil {
 			return err
 		}
@@ -47,9 +47,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 		for pname, pdef := range td.Properties {
 			pdef.NormalizeFederatedFeature()
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO property_def (entity_type,name,type,supply_kind,supply_descriptor,carrier,shape,modality,cardinality,temporality,binding_ref,projections,required,description,storage,validation,schema_version)
-				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),supply_kind=VALUES(supply_kind),supply_descriptor=VALUES(supply_descriptor),carrier=VALUES(carrier),shape=VALUES(shape),modality=VALUES(modality),cardinality=VALUES(cardinality),temporality=VALUES(temporality),binding_ref=VALUES(binding_ref),projections=VALUES(projections),required=VALUES(required),description=VALUES(description),validation=VALUES(validation),schema_version=VALUES(schema_version)`,
-				name, pname, pdef.Type, defaultSupplyKind(pdef.Supply.Kind), mustJSON(pdef.Supply.Descriptor), pdef.Carrier, pdef.Shape, pdef.Modality, pdef.Cardinality, mustJSON(pdef.Temporality), pdef.BindingRef, mustJSON(pdef.Projections), pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
+				`INSERT INTO property_def (entity_type,name,type,struct_ref,supply_kind,supply_descriptor,truth_policy,carrier,shape,modality,cardinality,temporality,binding_ref,projections,required,description,storage,validation,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),struct_ref=VALUES(struct_ref),supply_kind=VALUES(supply_kind),supply_descriptor=VALUES(supply_descriptor),truth_policy=VALUES(truth_policy),carrier=VALUES(carrier),shape=VALUES(shape),modality=VALUES(modality),cardinality=VALUES(cardinality),temporality=VALUES(temporality),binding_ref=VALUES(binding_ref),projections=VALUES(projections),required=VALUES(required),description=VALUES(description),validation=VALUES(validation),schema_version=VALUES(schema_version)`,
+				name, pname, pdef.Type, pdef.StructRef, defaultSupplyKind(pdef.Supply.Kind), mustJSON(pdef.Supply.Descriptor), mustJSON(pdef.TruthPolicy), pdef.Carrier, pdef.Shape, pdef.Modality, pdef.Cardinality, mustJSON(pdef.Temporality), pdef.BindingRef, mustJSON(pdef.Projections), pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
 			if err != nil {
 				return err
 			}
@@ -62,12 +62,37 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 				binds = name
 			}
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO source_mapping_def (entity_type,mapping_key,binds_entity,descriptor,field_map,identity_map,schema_version)
-				 VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
-				name, bs.Key, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
+				`INSERT INTO source_mapping_def (entity_type,mapping_key,binds_entity,descriptor,field_map,field_proofs,identity_map,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),field_proofs=VALUES(field_proofs),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
+				name, bs.Key, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.FieldProofs), mustJSON(bs.IdentityMap), m.Version)
 			if err != nil {
 				return err
 			}
+		}
+	}
+
+	for sname, st := range m.StructTypes {
+		if _, err := db.ExecContext(ctx,
+			`INSERT INTO struct_type_def (name,alias,description,fields,schema_version)
+			 VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),fields=VALUES(fields),schema_version=VALUES(schema_version)`,
+			sname, st.Alias, st.Description, mustJSON(st.Fields), m.Version); err != nil {
+			return err
+		}
+	}
+	for _, mat := range m.MaterialCatalog {
+		if _, err := db.ExecContext(ctx,
+			`INSERT INTO material_spec_def (code,name,category,max_age_days,authority_level,description,schema_version)
+			 VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),category=VALUES(category),max_age_days=VALUES(max_age_days),authority_level=VALUES(authority_level),description=VALUES(description),schema_version=VALUES(schema_version)`,
+			mat.Code, mat.Name, mat.Category, mat.MaxAgeDays, mat.AuthorityLevel, mat.Description, m.Version); err != nil {
+			return err
+		}
+	}
+	for _, sp := range m.SlotProfiles {
+		if _, err := db.ExecContext(ctx,
+			`INSERT INTO slot_profile_def (id,name,description,target_kind,target_ref,relation_endpoint,role_filter,required_materials,optional_materials,logic_refs,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),description=VALUES(description),target_kind=VALUES(target_kind),target_ref=VALUES(target_ref),relation_endpoint=VALUES(relation_endpoint),role_filter=VALUES(role_filter),required_materials=VALUES(required_materials),optional_materials=VALUES(optional_materials),logic_refs=VALUES(logic_refs),schema_version=VALUES(schema_version)`,
+			sp.ID, sp.Name, sp.Description, sp.TargetKind, sp.TargetRef, sp.RelationEndpoint, sp.RoleFilter, mustJSON(sp.RequiredMaterials), mustJSON(sp.OptionalMaterials), mustJSON(sp.LogicRefs), m.Version); err != nil {
+			return err
 		}
 	}
 
@@ -84,9 +109,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 	// relation_type_def
 	for _, rel := range m.Relations {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO relation_type_def (type,alias,source_entity,target_entity,cardinality,discovery_mode,discovery_rule,confidence_threshold,properties,projections,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),source_entity=VALUES(source_entity),target_entity=VALUES(target_entity),projections=VALUES(projections),schema_version=VALUES(schema_version)`,
-			rel.Type, rel.Alias, rel.SourceEntity, rel.TargetEntity, rel.Cardinality, rel.Discovery.Mode, rel.Discovery.Rule, rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
+			`INSERT INTO relation_type_def (type,alias,description,link_kind,source_entity,source_types,target_entity,target_types,cardinality,direction,identity_props,truth_policy,discovery_mode,discovery_rule,derivation,confidence_threshold,properties,projections,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),link_kind=VALUES(link_kind),source_entity=VALUES(source_entity),source_types=VALUES(source_types),target_entity=VALUES(target_entity),target_types=VALUES(target_types),direction=VALUES(direction),identity_props=VALUES(identity_props),truth_policy=VALUES(truth_policy),discovery_mode=VALUES(discovery_mode),discovery_rule=VALUES(discovery_rule),derivation=VALUES(derivation),properties=VALUES(properties),projections=VALUES(projections),schema_version=VALUES(schema_version)`,
+			rel.Type, rel.Alias, rel.Description, defaultStr(rel.LinkKind, schema.LinkKindDomainFact), rel.SourceEntity, mustJSON(rel.SourceTypes), rel.TargetEntity, mustJSON(rel.TargetTypes), rel.Cardinality, defaultStr(rel.Direction, "outgoing"), mustJSON(rel.IdentityProps), mustJSON(rel.TruthPolicy), defaultStr(rel.Discovery.Mode, "explicit"), rel.Discovery.Rule, mustJSON(rel.Derivation), rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
 		if err != nil {
 			return err
 		}
@@ -132,8 +157,8 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			iface.Name, iface.Alias, iface.Description, m.Version)
 		for _, sp := range iface.SharedProperties {
 			db.ExecContext(ctx,
-				`INSERT IGNORE INTO interface_property (interface_name,name,type,semantic_role,required) VALUES (?,?,?,?,?)`,
-				iface.Name, sp.Name, sp.Type, sp.SemanticRole, sp.Required)
+				`INSERT INTO interface_property (interface_name,name,type,struct_ref,semantic_role,required) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),struct_ref=VALUES(struct_ref),semantic_role=VALUES(semantic_role),required=VALUES(required)`,
+				iface.Name, sp.Name, sp.Type, sp.StructRef, sp.SemanticRole, sp.Required)
 		}
 		for _, impl := range iface.Implementations {
 			db.ExecContext(ctx,

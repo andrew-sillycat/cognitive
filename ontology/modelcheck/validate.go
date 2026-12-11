@@ -72,13 +72,19 @@ func ValidateModel(m *schema.OntologyModel) *ModelValidationReport {
 	}
 
 	checkModelHeader(m, report)
+	checkGovernanceAndEvidenceNodes(m, report)
+	checkStructTypes(m, report)
+	checkInterfaces(m, report)
 	checkStorageBindings(m, report)
 	logicIDs := checkLogic(m, report)
 	functionIDs := checkFunctionIDs(m, report)
 	checkLogicGovernance(m, report)
 	checkPolicyPacks(m, logicIDs, report)
-	checkRelations(m, report)
-	checkEntities(m, logicIDs, functionIDs, report)
+	materialCodes, slotIDs := checkMaterialCatalogAndSlotProfiles(m, logicIDs, report)
+	allMappingKeys := collectAllMappingKeys(m)
+	checkRelations(m, materialCodes, allMappingKeys, report)
+	checkActions(m, report)
+	checkEntities(m, logicIDs, functionIDs, materialCodes, slotIDs, report)
 	checkCapabilities(m, report)
 	checkSolutionAssets(m, report)
 

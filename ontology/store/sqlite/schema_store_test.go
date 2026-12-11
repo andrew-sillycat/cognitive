@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"dintal.io/ontology/modelpack"
 	"dintal.io/ontology/schema"
 )
 
@@ -108,5 +109,191 @@ func TestSchemaStorePersistsLogicGovernanceFields(t *testing.T) {
 	got := rows[0]
 	if got.EffectiveFrom != "2026-01-01" || got.EffectiveUntil != "2026-12-31" || got.ApproverRole != "finance_reviewer" || len(got.Governs) != 1 || got.Governs[0] != "submit-contract" {
 		t.Fatalf("logic governance fields = %#v", got)
+	}
+}
+
+func TestSchemaStoreAndInstallerRoundTripPhase1Metadata(t *testing.T) {
+	ctx := context.Background()
+	db, err := Open(ctx, "file:"+filepath.Join(t.TempDir(), "phase1.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+
+	model := &schema.OntologyModel{
+		Version: "1.0.0",
+		Domain:  "credit_dd",
+		StructTypes: map[string]schema.StructTypeDef{
+			"LeaseInfo": {
+				Alias: "租赁状态",
+				Fields: map[string]schema.StructFieldDef{
+					"is_leased": {Type: "boolean", Required: true},
+				},
+			},
+		},
+		MaterialCatalog: []schema.MaterialSpecDef{
+			{Code: "M01", Name: "营业执照", MaxAgeDays: 0, AuthorityLevel: "statutory"},
+			{Code: "M38", Name: "企业征信", MaxAgeDays: 30, AuthorityLevel: "statutory"},
+		},
+		Interfaces: []schema.InterfaceDef{
+			{
+				Name:  "CreditSubject",
+				Alias: "授信主体",
+				SharedProperties: []schema.InterfacePropDef{
+					{Name: "cap", Type: schema.ValueTypeStruct, StructRef: schema.BuiltinStructMoney, Required: false},
+				},
+				Implementations: []schema.InterfaceImplDef{
+					{EntityType: "Organization", PropertyBindings: map[string]string{"cap": "reg_capital"}},
+				},
+			},
+		},
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Organization": {
+				Alias:            "企业",
+				ConflictStrategy: schema.ConflictStrategyConflictGap,
+				IdentityFields:   []string{"credit_code"},
+				Properties: map[string]schema.PropertyDef{
+					"credit_code": {Type: "string", Required: true},
+					"reg_capital": {
+						Type:      schema.ValueTypeStruct,
+						StructRef: schema.BuiltinStructMoney,
+						TruthPolicy: &schema.TruthPolicyDef{
+							AuthorityOrder:     []string{"M01"},
+							ResolutionStrategy: schema.TruthResolutionExactConsensus,
+							RequireFiveAnchors: true,
+						},
+					},
+					"fiscal_income": {Type: schema.ValueTypeMoneyFen},
+				},
+				PropertyGroups: []schema.PropertyGroupDef{
+					{
+						Key:          "lgfv_ext",
+						Alias:        "政信扩展",
+						ActivateWhen: "self.is_lgfv == true",
+						Properties:   []string{"fiscal_income"},
+					},
+				},
+				BoundMappings: []schema.SourceMappingDef{
+					{
+						Key:         "m01_map",
+						BindsEntity: "Organization",
+						FieldProofs: map[string]schema.FieldProofDef{
+							"印章": {TargetField: "seal_meta", ProofLevel: schema.ProofLevelArtifactMetadata},
+						},
+					},
+				},
+			},
+		},
+		Relations: []schema.RelationDef{
+			{
+				Type:          "consolidation",
+				Alias:         "并表关系",
+				LinkKind:      schema.LinkKindDomainFact,
+				SourceTypes:   []string{"CreditSubject"},
+				TargetTypes:   []string{"Organization"},
+				Cardinality:   "1:N",
+				IdentityProps: []string{"period"},
+				TruthPolicy: &schema.TruthPolicyDef{
+					AuthorityOrder:   []string{"M38"},
+					AdjudicationMode: schema.AdjudicationHumanConfirm,
+				},
+				Derivation: schema.RelationDerivationDef{Mode: "property_match"},
+				Properties: []schema.RelationPropDef{
+					{Name: "period", Type: "string", Required: true},
+				},
+			},
+		},
+		SlotProfiles: []schema.SlotProfileDef{
+			{
+				ID:                "SLOT-1",
+				Name:              "主体必收槽",
+				TargetKind:        schema.SlotTargetInterface,
+				TargetRef:         "CreditSubject",
+				RequiredMaterials: []string{"M01", "M38"},
+			},
+		},
+	}
+
+	if err := SyncModelToDB(ctx, db, model); err != nil {
+		t.Fatalf("SyncModelToDB: %v", err)
+	}
+
+	store := NewSchemaStore(db)
+	entities, err := store.ListEntityTypes(ctx)
+	if err != nil || len(entities) != 1 || !bytes.Contains(entities[0].PropertyGroups, []byte("lgfv_ext")) {
+		t.Fatalf("entity property_groups round-trip failed: %+v, err=%v", entities, err)
+	}
+	props, err := store.ListProperties(ctx, "Organization")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var regCap *PropertyDefRow
+	for _, p := range props {
+		if p.Name == "reg_capital" {
+			regCap = p
+		}
+	}
+	if regCap == nil || regCap.StructRef != schema.BuiltinStructMoney || !bytes.Contains(regCap.TruthPolicy, []byte("exact_consensus")) {
+		t.Fatalf("property struct_ref/truth_policy round-trip failed: %+v", regCap)
+	}
+	mappings, err := store.ListSourceMappings(ctx, "Organization")
+	if err != nil || len(mappings) != 1 || !bytes.Contains(mappings[0].FieldProofs, []byte("artifact_metadata")) {
+		t.Fatalf("source_mapping field_proofs round-trip failed: %+v, err=%v", mappings, err)
+	}
+	rels, err := store.ListRelationTypes(ctx)
+	if err != nil || len(rels) != 1 || len(rels[0].SourceTypes) != 1 || rels[0].SourceTypes[0] != "CreditSubject" || len(rels[0].IdentityProps) != 1 || rels[0].IdentityProps[0] != "period" {
+		t.Fatalf("relation phase1 columns round-trip failed: %+v, err=%v", rels, err)
+	}
+	structs, err := store.ListStructTypes(ctx)
+	if err != nil || len(structs) != 1 || structs[0].Name != "LeaseInfo" {
+		t.Fatalf("struct_type_def round-trip failed: %+v, err=%v", structs, err)
+	}
+	materials, err := store.ListMaterialSpecs(ctx)
+	if err != nil || len(materials) != 2 {
+		t.Fatalf("material_spec_def round-trip failed: %+v, err=%v", materials, err)
+	}
+	slots, err := store.ListSlotProfiles(ctx)
+	if err != nil || len(slots) != 1 || len(slots[0].RequiredMaterials) != 2 {
+		t.Fatalf("slot_profile_def round-trip failed: %+v, err=%v", slots, err)
+	}
+	ifaces, err := store.ListInterfaces(ctx)
+	if err != nil || len(ifaces) != 1 || len(ifaces[0].Properties) != 1 || ifaces[0].Properties[0].StructRef != schema.BuiltinStructMoney {
+		t.Fatalf("interface_property struct_ref round-trip failed: %+v, err=%v", ifaces, err)
+	}
+
+	// Verify modelpack.Install also persists all Phase 1 definitions cleanly into a fresh DB (M4).
+	installDB, err := Open(ctx, "file:"+filepath.Join(t.TempDir(), "install_phase1.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer installDB.Close()
+	if err := Migrate(ctx, installDB); err != nil {
+		t.Fatal(err)
+	}
+	_, err = modelpack.Install(ctx, installDB, &modelpack.InstallInput{
+		Manifest: &modelpack.Manifest{
+			Name:          "credit-dd-v1",
+			Version:       "1.0.0",
+			Industry:      "banking",
+			ModelPackType: modelpack.PackTypeL1Solution,
+		},
+		Model:       model,
+		ContentHash: "sha256:test",
+	}, false)
+	if err != nil {
+		t.Fatalf("modelpack.Install failed on Phase 1 model: %v", err)
+	}
+	installStore := NewSchemaStore(installDB)
+	if st, err := installStore.ListStructTypes(ctx); err != nil || len(st) != 1 {
+		t.Fatalf("modelpack.Install struct_types persistence failed: %+v, %v", st, err)
+	}
+	if sp, err := installStore.ListSlotProfiles(ctx); err != nil || len(sp) != 1 {
+		t.Fatalf("modelpack.Install slot_profiles persistence failed: %+v, %v", sp, err)
+	}
+	if rels, err := installStore.ListRelationTypes(ctx); err != nil || len(rels) != 1 || len(rels[0].SourceTypes) != 1 {
+		t.Fatalf("modelpack.Install relation source_types persistence failed: %+v, %v", rels, err)
 	}
 }

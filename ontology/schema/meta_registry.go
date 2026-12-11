@@ -18,9 +18,9 @@ type MetaModelDef struct {
 type MetaModelCategory string
 
 const (
-	MetaCategoryReasoning  MetaModelCategory = "reasoning"  // 推理侧：进图、可挂关系、参与运行时推理 — EntityType, Relation, EvidenceNode, Logic, Action, EventType
-	MetaCategoryGovernance MetaModelCategory = "governance" // 治理型：假设验证、模型版本管理
-	MetaCategoryInert      MetaModelCategory = "inert"      // 惰性辅助：不进推理图、纯声明/映射/门控 — Feature, StorageBinding, Interface, SourceMapping, Affordance
+	MetaCategoryReasoning  MetaModelCategory = "reasoning"  // 推理侧：进图或参与多态推理路由 — EntityType, Interface, Relation, Logic, Action, EventType
+	MetaCategoryGovernance MetaModelCategory = "governance" // 治理型：假设验证、模型版本、收件核查画像、策略包
+	MetaCategoryInert      MetaModelCategory = "inert"      // 惰性辅助：不进推理图、强类型值结构/纯声明/映射/门控 — StructType, Feature, StorageBinding, SourceMapping, Affordance, MaterialSpec, EvidenceNode(deprecated)
 )
 
 // MetaFieldDef 元模型中单个字段的自描述
@@ -57,6 +57,7 @@ var MetaModelRegistry = buildRegistry()
 func buildRegistry() map[string]MetaModelDef {
 	registry := map[string]MetaModelDef{
 		"entity_type":          entityTypeMetaDef(),
+		"struct_type":          structTypeMetaDef(),
 		"feature":              featureMetaDef(),
 		"property":             propertyMetaDef(),
 		"storage_binding":      storageBindingMetaDef(),
@@ -67,6 +68,8 @@ func buildRegistry() map[string]MetaModelDef {
 		"action":               actionMetaDef(),
 		"event_type":           eventTypeMetaDef(),
 		"interface":            interfaceMetaDef(),
+		"slot_profile":         slotProfileMetaDef(),
+		"material_spec":        materialSpecMetaDef(),
 		"hypothesis":           hypothesisMetaDef(),
 		"model_version":        modelVersionMetaDef(),
 		"journey":              journeyMetaDef(),

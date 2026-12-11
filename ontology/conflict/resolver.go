@@ -45,16 +45,25 @@ func (r *Resolver) Resolve(ctx context.Context, entityID, property string, candi
 	// 判断是否有冲突（entropy > 0 表示多源不一致）
 	conflicted = bs.Entropy > 0
 
-	// 按策略选择赢家
+	// 按策略选择赢家（Fail-closed：未知策略或 human_review/conflict_gap/no_override 在冲突时拒绝自动选出赢家）
+	autoOverridden := false
 	switch r.strategy {
 	case "highest_trust":
 		winner = r.resolveByTrust(candidates)
-	default: // latest_wins
+		autoOverridden = true
+	case "latest_wins":
 		winner = candidates[len(candidates)-1].Value
+		autoOverridden = true
+	default:
+		if !conflicted {
+			winner = candidates[0].Value
+		} else {
+			winner = nil
+		}
 	}
 
-	// 记录 Mutation（如果有冲突）
-	if conflicted && r.provTracker != nil {
+	// 记录 Mutation（仅当自动覆盖策略在冲突时选出了覆盖值）
+	if conflicted && autoOverridden && r.provTracker != nil {
 		prov, _ := r.provTracker.GetByProperty(ctx, entityID, property)
 		if prov != nil {
 			r.provTracker.RecordMutation(ctx, &provenance.Mutation{

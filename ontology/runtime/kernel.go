@@ -14,11 +14,12 @@ import (
 
 // Snapshot 一次原子加载的本体快照（不可变）
 type Snapshot struct {
-	Model     *schema.OntologyModel
-	Projector *projection.Projector
-	Usage     *schema.UsageIndex
-	Version   string
-	LoadedAt  time.Time
+	Model      *schema.OntologyModel
+	Projector  *projection.Projector
+	Usage      *schema.UsageIndex
+	Validation *modelcheck.ModelValidationReport
+	Version    string
+	LoadedAt   time.Time
 }
 
 // Kernel 动态本体内核 — 支持运行时热加载与版本演化
@@ -67,16 +68,24 @@ func (k *Kernel) Apply(model *schema.OntologyModel) error {
 	if model == nil {
 		return fmt.Errorf("apply ontology: model is nil")
 	}
-	if report := modelcheck.ValidateModel(model); report.Errors > 0 && requiresFinalCheckpoint(model) {
-		return fmt.Errorf("apply ontology: checkpoint rejected model with %d error(s)", report.Errors)
+	report := modelcheck.ValidateModel(model)
+	if report.Errors > 0 {
+		for _, issue := range report.Issues {
+			if issue.Severity == modelcheck.SeverityError {
+				return fmt.Errorf("apply ontology: modelcheck rejected model with %d error(s): [%s] %s: %s",
+					report.Errors, issue.Code, issue.Location, issue.Message)
+			}
+		}
+		return fmt.Errorf("apply ontology: modelcheck rejected model with %d error(s)", report.Errors)
 	}
 	model = schema.CloneOntologyModel(model)
 	snap := &Snapshot{
-		Model:     model,
-		Projector: projection.NewProjector(model),
-		Usage:     loader.BuildUsageIndex(model),
-		Version:   model.Version,
-		LoadedAt:  time.Now(),
+		Model:      model,
+		Projector:  projection.NewProjector(model),
+		Usage:      loader.BuildUsageIndex(model),
+		Validation: report,
+		Version:    model.Version,
+		LoadedAt:   time.Now(),
 	}
 	k.mu.Lock()
 	old := k.current.Load()
@@ -89,28 +98,6 @@ func (k *Kernel) Apply(model *schema.OntologyModel) error {
 		hook(old, snap)
 	}
 	return nil
-}
-
-// requiresFinalCheckpoint keeps direct callers of the pre-release runtime
-// compatible while making every final solution asset pass the strict gate.
-// Model-pack loading remains strict for all models; this exception is only for
-// legacy in-memory models that predate the final asset vocabulary.
-func requiresFinalCheckpoint(model *schema.OntologyModel) bool {
-	for _, journey := range model.Journeys {
-		if journey.TrackedObjectType != "" || journey.SubjectType != "" ||
-			journey.ActivationContract != nil || journey.ContextContract != nil ||
-			journey.DecisionContract != nil || journey.GuardContract != nil ||
-			journey.CompletionContract != nil || journey.MemoryContract != nil ||
-			journey.EvaluationContract != nil {
-			return true
-		}
-	}
-	return len(model.Functions) > 0 || len(model.EvidenceTypes) > 0 ||
-		len(model.AnalysisSpecs) > 0 || len(model.MetricSpecs) > 0 ||
-		len(model.AnalysisMethods) > 0 || len(model.ReportSections) > 0 ||
-		len(model.ReportTemplates) > 0 || len(model.Workflows) > 0 ||
-		len(model.ResourceBindings) > 0 || len(model.HarnessBindings) > 0 ||
-		len(model.DeliveryManifests) > 0
 }
 
 // OnReload 注册热加载回调

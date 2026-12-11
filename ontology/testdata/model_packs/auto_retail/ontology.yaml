@@ -62,6 +62,9 @@ entity_types:
         validation:
           min: 1.0
           max: 500.0
+      currency:
+        type: string
+        description: 计价币种（默认 CNY）
       engine_type:
         type: string
         description: 动力类型（燃油/纯电/插混/增程）
@@ -116,6 +119,12 @@ entity_types:
       address:
         type: string
         description: 详细地址
+      geo_lat:
+        type: float
+        description: 门店纬度
+      geo_lng:
+        type: float
+        description: 门店经度
       level:
         type: string
         description: 门店等级（4S/城市展厅/卫星店）
@@ -284,7 +293,7 @@ logic:
     resolution:
       kind: hybrid
     applies_to: VehicleTrim
-    on_conflict: reasoning_wins
+    on_conflict: require_human_review
 
 
 intent_hints:
@@ -476,7 +485,7 @@ interfaces:
       - entity_type: VehicleTrim
         property_bindings:
           price: guide_price
-          currency: CNY
+          currency: currency
 
 # §6.10 假设与验证 — 运行时产生，不在 L0 模型包中预定义
 # hypotheses 由 Agent 在推理过程中动态创建，存储在 runtime 层

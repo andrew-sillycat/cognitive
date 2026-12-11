@@ -117,3 +117,38 @@ func TestBeliefSet_Entropy(t *testing.T) {
 		t.Fatalf("collapsed should be highest confidence value, got %v", bs.Collapsed)
 	}
 }
+
+func TestConflictResolution_FailClosedOnHumanReviewAndUnknownStrategies(t *testing.T) {
+	for _, strat := range []string{"", "human_review", "conflict_gap", "no_override", "truth_policy", "unknown_custom"} {
+		s := conflict.Get(strat)
+		if _, isLatest := s.(*conflict.LatestWins); isLatest {
+			t.Fatalf("strategy %q must NOT fall back to LatestWins", strat)
+		}
+		existing := &registry.Entity{
+			ID:    "org_1",
+			Props: map[string]any{"legal_name": "甲制造有限公司"},
+		}
+		merged := s.Resolve(existing, map[string]any{
+			"legal_name": "甲制造集团股份有限公司", // conflicts with existing verified value
+			"reg_city":   "南京市",         // new non-conflicting field
+		})
+		if merged["legal_name"] != "甲制造有限公司" {
+			t.Fatalf("strategy %q silently overwrote conflicting property: %v", strat, merged["legal_name"])
+		}
+		if merged["reg_city"] != "南京市" {
+			t.Fatalf("strategy %q failed to fill non-conflicting missing property: %v", strat, merged["reg_city"])
+		}
+
+		resolver := conflict.NewResolver(strat, nil)
+		winner, bs, conflicted := resolver.Resolve(context.Background(), "org_1", "legal_name", []conflict.Candidate{
+			{Value: "甲制造有限公司", SourceID: "M01", TrustLevel: "official", Confidence: 0.99},
+			{Value: "甲制造集团", SourceID: "M11", TrustLevel: "ugc", Confidence: 0.80},
+		})
+		if !conflicted || bs == nil {
+			t.Fatalf("strategy %q should detect conflict", strat)
+		}
+		if winner != nil {
+			t.Fatalf("strategy %q must not auto-pick a silent winner on conflict, got %v", strat, winner)
+		}
+	}
+}

@@ -123,6 +123,19 @@ func (p *Projector) countInstances(metaModelName string) int {
 	switch metaModelName {
 	case "entity_type":
 		return len(p.ontology.EntityTypes)
+	case "struct_type":
+		seen := make(map[string]struct{})
+		for k := range schema.BuiltinStructTypes() {
+			seen[k] = struct{}{}
+		}
+		for k := range p.ontology.StructTypes {
+			seen[k] = struct{}{}
+		}
+		return len(seen)
+	case "material_spec":
+		return len(p.ontology.MaterialCatalog)
+	case "slot_profile":
+		return len(p.ontology.SlotProfiles)
 	case "relation":
 		return len(p.ontology.Relations)
 	case "logic":

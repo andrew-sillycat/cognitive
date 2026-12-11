@@ -13,7 +13,10 @@ type OntologyModel struct {
 	Source            *ModelSourceDef          `yaml:"source,omitempty"`
 	Governance        *GovernanceDef           `yaml:"governance,omitempty"`
 	CognitiveDomains  []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
+	StructTypes       map[string]StructTypeDef `yaml:"struct_types,omitempty" json:"struct_types,omitempty"`
 	EntityTypes       map[string]EntityTypeDef `yaml:"entity_types"`
+	MaterialCatalog   []MaterialSpecDef        `yaml:"material_catalog,omitempty" json:"material_catalog,omitempty"`
+	SlotProfiles      []SlotProfileDef         `yaml:"slot_profiles,omitempty" json:"slot_profiles,omitempty"`
 	BusinessResources []BusinessResourceDef    `yaml:"business_resources,omitempty"`
 	StorageBindings   []StorageBindingDef      `yaml:"storage_bindings,omitempty"`
 	Relations         []RelationDef            `yaml:"relations,omitempty"`
@@ -135,6 +138,8 @@ func (m *OntologyModel) DomainLabel(key string) string {
 
 // GovernanceDef 行业包治理配置 — 约束不写死代码，跟随行业包配置
 type GovernanceDef struct {
+	RiskTier           string                       `yaml:"risk_tier,omitempty" json:"risk_tier,omitempty"` // L1_ASSIST | L2_OPERATIONAL | L3_HIGH_RISK_DECISION
+	DomainEntities     DomainEntityGovernance       `yaml:"domain_entities,omitempty" json:"domain_entities,omitempty"`
 	BusinessState      BusinessStateGovernance      `yaml:"business_state"`
 	RelationProperties RelationPropertiesGovernance `yaml:"relation_properties,omitempty"`
 }
@@ -164,8 +169,8 @@ type RelationPropertiesGovernance struct {
 // DefaultRelationPropertiesGovernance 无配置时的默认值
 func DefaultRelationPropertiesGovernance() RelationPropertiesGovernance {
 	return RelationPropertiesGovernance{
-		MaxProperties:  5,
-		RecommendedMax: 3,
+		MaxProperties:  8,
+		RecommendedMax: 5,
 	}
 }
 
@@ -242,6 +247,7 @@ type EntityTypeDef struct {
 	// existing runtime consumers.
 	Features         map[string]FeatureDef  `yaml:"features,omitempty"`
 	Properties       map[string]PropertyDef `yaml:"properties,omitempty"`
+	PropertyGroups   []PropertyGroupDef     `yaml:"property_groups,omitempty" json:"property_groups,omitempty"`
 	BoundMappings    []SourceMappingDef     `yaml:"bound_mappings,omitempty"`
 	Storage          StorageDef             `yaml:"storage"`
 	ConflictStrategy string                 `yaml:"conflict_strategy"`
@@ -343,12 +349,14 @@ const (
 // PropertyDef 属性定义
 type PropertyDef struct {
 	Type         string          `yaml:"type"`
+	StructRef    string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"` // type=struct/struct[] 时引用的 StructTypeDef
 	Required     bool            `yaml:"required"`
-	Description  string          `yaml:"description"`          // Deprecated: 迁移到 Semantic.Description，保留兼容读取
-	DisplayLabel string          `yaml:"display_label"`        // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
-	Scope        string          `yaml:"scope,omitempty"`      // instance(默认)/type — 实例级值 vs 类型级知识
-	Semantic     *SemanticDef    `yaml:"semantic,omitempty"`   // 语义身份（描述/AI用途/别名）
-	Supply       SupplyDef       `yaml:"supply"`               // 来历轴: declared/sourced/derived/relational/stateful/none
+	Description  string          `yaml:"description"`        // Deprecated: 迁移到 Semantic.Description，保留兼容读取
+	DisplayLabel string          `yaml:"display_label"`      // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
+	Scope        string          `yaml:"scope,omitempty"`    // instance(默认)/type — 实例级值 vs 类型级知识
+	Semantic     *SemanticDef    `yaml:"semantic,omitempty"` // 语义身份（描述/AI用途/别名）
+	Supply       SupplyDef       `yaml:"supply"`             // 来历轴: declared/sourced/derived/relational/stateful/none
+	TruthPolicy  *TruthPolicyDef `yaml:"truth_policy,omitempty" json:"truth_policy,omitempty"`
 	Carrier      string          `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
 	Shape        string          `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
 	AssetMeta    *AssetMetaDef   `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
@@ -727,11 +735,12 @@ const (
 // SourceMappingDef 供给者元模型 — property.supply.descriptor.source_ref 指向它。
 // 把专家经验与 data API 统一成同一类对象。住在 EntityType.bound_mappings[] 里。
 type SourceMappingDef struct {
-	Key         string            `yaml:"key" json:"key"`                   // [必填] 供给者标识
-	BindsEntity string            `yaml:"binds_entity" json:"binds_entity"` // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
-	Descriptor  map[string]string `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`
-	FieldMap    map[string]string `yaml:"field_map,omitempty" json:"field_map,omitempty"`       // 源字段 → 本实体属性 key(不得跨实体)
-	IdentityMap map[string]string `yaml:"identity_map,omitempty" json:"identity_map,omitempty"` // 用哪些源字段认领本实体实例
+	Key         string                   `yaml:"key" json:"key"`                   // [必填] 供给者标识
+	BindsEntity string                   `yaml:"binds_entity" json:"binds_entity"` // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
+	Descriptor  map[string]string        `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`
+	FieldMap    map[string]string        `yaml:"field_map,omitempty" json:"field_map,omitempty"`       // 源字段 → 本实体属性 key(不得跨实体)
+	FieldProofs map[string]FieldProofDef `yaml:"field_proofs,omitempty" json:"field_proofs,omitempty"` // 证面要素三级证明力映射(direct_proof/clue_only/artifact_metadata)
+	IdentityMap map[string]string        `yaml:"identity_map,omitempty" json:"identity_map,omitempty"` // 用哪些源字段认领本实体实例
 }
 
 // ValidationDef 校验规则

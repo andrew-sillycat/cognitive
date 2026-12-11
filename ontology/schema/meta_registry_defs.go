@@ -59,6 +59,7 @@ func entityTypeMetaDef() MetaModelDef {
 			{Name: "primary_display", Alias: "主显示特征", Type: "string", Required: false, Description: "对象在人机界面中的首要可读标识"},
 			{Name: "features", Alias: "特征集合", Type: "map", Required: true, Description: "规范化的多模态特征定义 map[key]FeatureDef", RefTarget: "feature"},
 			{Name: "properties", Alias: "属性集合(兼容)", Type: "map", Required: false, Description: "旧模型兼容入口；加载后归一到 features 语义", RefTarget: "property"},
+			{Name: "property_groups", Alias: "条件激活属性组", Type: "array", Required: false, Description: "按条件激活的扩展属性组(Traits)，联动必收材料画像而无需拆分角色子实体"},
 			{Name: "bound_mappings", Alias: "绑定数据源", Type: "array", Required: false, Description: "技术数据源绑定列表", RefTarget: "source_mapping"},
 			{Name: "storage", Alias: "旧存储路由", Type: "object", Required: false, Description: "对象级主存储/附件存储兼容配置；新模型优先使用特征级 binding_ref"},
 			{Name: "object_views", Alias: "对象视图", Type: "array", Required: false, Description: "按场景组合一组有界特征，避免构造无边界大对象"},
@@ -93,7 +94,9 @@ func featureMetaDef() MetaModelDef {
 		Description: "对象的一项可寻址认知：语义、模态、基数、时态与物理承载彼此正交",
 		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
-			{Name: "type", Alias: "逻辑类型", Type: "string", Required: true, Description: "值的逻辑结构: string/integer/float/boolean/date/datetime/enum/object/array/asset_set/file"},
+			{Name: "type", Alias: "逻辑类型", Type: "string", Required: true, Description: "值的逻辑结构: string/integer/int64/decimal/money_fen/rate_bps/float/boolean/date/datetime/enum/struct/struct[]/object/array/asset_set/file"},
+			{Name: "struct_ref", Alias: "结构体引用", Type: "string", Required: false, Description: "type=struct/struct[] 时引用的复合结构体名称", RefTarget: "struct_type"},
+			{Name: "truth_policy", Alias: "真值融合策略", Type: "object", Required: false, Description: "多源权威顺位、冲突偏差容忍度、五锚点门禁、时效上限与真人确权要求"},
 			{Name: "modality", Alias: "模态", Type: "enum", Required: false, Description: "特征的感知或检索模态", EnumValues: []string{"structured", "text", "image", "audio", "video", "timeseries", "vector"}, DefaultValue: "structured"},
 			{Name: "cardinality", Alias: "基数", Type: "enum", Required: false, Description: "每个对象拥有该特征值的数量约束", EnumValues: []string{"one", "optional", "many"}, DefaultValue: "optional"},
 			{Name: "temporality", Alias: "时态", Type: "object", Required: false, Description: "特征随时间变化的语义，不指定物理数据库"},
@@ -193,21 +196,30 @@ func relationMetaDef() MetaModelDef {
 		Fields: []MetaFieldDef{
 			{Name: "type", Alias: "关系类型", Type: "string", Required: true, Description: "关系类型标识"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文名称"},
-			{Name: "source_entity", Alias: "源实体", Type: "string", Required: true, Description: "关系起始端实体类型", RefTarget: "entity_type"},
-			{Name: "target_entity", Alias: "目标实体", Type: "string", Required: true, Description: "关系终止端实体类型", RefTarget: "entity_type"},
+			{Name: "link_kind", Alias: "关系性质", Type: "enum", Required: false, Description: "客观商业事实连接 vs 纯规则派生风险线索边", EnumValues: []string{"domain_fact", "derived_clue"}, DefaultValue: "domain_fact"},
+			{Name: "source_entity", Alias: "源实体或接口", Type: "string", Required: false, Description: "关系起始端 EntityType 或多态 Interface", RefTarget: "entity_type|interface"},
+			{Name: "source_types", Alias: "联合源类型", Type: "array", Required: false, Description: "受控多态起始端类型集合(与 source_entity 二选一)"},
+			{Name: "target_entity", Alias: "目标实体或接口", Type: "string", Required: false, Description: "关系终止端 EntityType 或多态 Interface", RefTarget: "entity_type|interface"},
+			{Name: "target_types", Alias: "联合目标类型", Type: "array", Required: false, Description: "受控多态终止端类型集合(与 target_entity 二选一)"},
 			{Name: "cardinality", Alias: "基数", Type: "enum", Required: true, Description: "关系基数", EnumValues: []string{"1:1", "1:N", "N:1", "N:M"}},
 			{Name: "direction", Alias: "方向", Type: "enum", Required: false, Description: "关系方向", EnumValues: []string{"directed", "bidirectional"}},
+			{Name: "identity_props", Alias: "多边区分属性", Type: "array", Required: false, Description: "同一对主体间区分多期/多角色/多合同边的业务属性名列表"},
+			{Name: "truth_policy", Alias: "真值融合策略", Type: "object", Required: false, Description: "边级权威顺位、跨源孰高对账与强制真人确权(如实控人认定)"},
 			{Name: "discovery", Alias: "发现方式", Type: "object", Required: false, Description: "关系如何被发现（显式声明/推导/AI发现）"},
 			{Name: "derivation", Alias: "推导规则", Type: "object", Required: false, Description: "从属性值推导关系的规则"},
-			{Name: "properties", Alias: "关系属性", Type: "array", Required: false, Description: "关系自身携带的属性"},
+			{Name: "properties", Alias: "关系属性", Type: "array", Required: false, Description: "关系自身携带的属性(支持 struct_ref 内嵌结构体)"},
 			{Name: "projections", Alias: "消费投影", Type: "array", Required: false, Description: "关系是否进入 graph 等可重建投影"},
 		},
 		References: []MetaRefDef{
-			{Field: "source_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可从同一实体出发"},
-			{Field: "target_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可指向同一实体"},
+			{Field: "source_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可从同一领域实体出发"},
+			{Field: "source_entity", Target: "interface", Cardinality: "N:1", Description: "多个关系可从同一多态业务接口出发"},
+			{Field: "target_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可指向同一领域实体"},
+			{Field: "target_entity", Target: "interface", Cardinality: "N:1", Description: "多个关系可指向同一多态业务接口"},
 		},
 		Constraints: []string{
-			"source_entity 和 target_entity 必须是已定义的 EntityType",
+			"source_entity/source_types 和 target_entity/target_types 必须闭合到已定义的 EntityType 或 InterfaceDef",
+			"identity_props 必须引用关系已声明的 properties",
+			"link_kind=derived_clue 时仅允许规则推导，禁止人工直接建边",
 			"derivation.mode 为 property_match 时需要 source_property 和 target_property",
 		},
 	}
@@ -235,7 +247,7 @@ func logicMetaDef() MetaModelDef {
 			{Name: "output", Alias: "函数输出", Type: "object", Required: false, Description: "类型化 Logic Function 返回契约"},
 			{Name: "model_ref", Alias: "模型引用", Type: "string", Required: false, Description: "resolution=model 时引用的 ModelVersionDef", RefTarget: "model_version"},
 			{Name: "workflow_ref", Alias: "工作流引用", Type: "string", Required: false, Description: "resolution=orchestrated 时引用的运行时 Workflow"},
-			{Name: "applies_to", Alias: "作用实体", Type: "string", Required: true, Description: "该事理作用于哪个实体类型;constraint 可空", RefTarget: "entity_type"},
+			{Name: "applies_to", Alias: "作用实体或接口", Type: "string", Required: true, Description: "该事理作用于哪个 EntityType 或多态 Interface;constraint 可空", RefTarget: "entity_type|interface"},
 			{Name: "governs", Alias: "治理目标", Type: "array", Required: false, Description: "受本条约束的 Action/Journey ID"},
 			{Name: "strength", Alias: "约束强度", Type: "enum", Required: false, Description: "hard/firm/soft/advisory", EnumValues: []string{"hard", "firm", "soft", "advisory"}},
 			{Name: "effective_from", Alias: "生效起点", Type: "string", Required: false, Description: "ISO 8601 生效时点"},
@@ -246,6 +258,7 @@ func logicMetaDef() MetaModelDef {
 		},
 		References: []MetaRefDef{
 			{Field: "applies_to", Target: "entity_type", Cardinality: "N:1", Description: "多条事理可作用于同一实体"},
+			{Field: "applies_to", Target: "interface", Cardinality: "N:1", Description: "多条事理可作用于同一多态接口"},
 			{Field: "model_ref", Target: "model_version", Cardinality: "N:1", Description: "多条事理可引用同一模型"},
 			{Field: "action_ref", Target: "action", Cardinality: "1:1", Description: "裁决后可触发一个行动"},
 		},
@@ -298,7 +311,7 @@ func actionMetaDef() MetaModelDef {
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "行动名称"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
 			{Name: "skill_ref", Alias: "技能引用", Type: "object", Required: true, Description: "关联的运行时技能（Workspace 工具层提供执行）"},
-			{Name: "target_entity", Alias: "目标实体", Type: "string", Required: true, Description: "行动作用的实体类型", RefTarget: "entity_type"},
+			{Name: "target_entity", Alias: "目标实体或接口", Type: "string", Required: true, Description: "行动作用的 EntityType 或多态 Interface", RefTarget: "entity_type|interface"},
 			{Name: "parameters", Alias: "参数", Type: "array", Required: false, Description: "行动执行所需参数"},
 			{Name: "preconditions", Alias: "前置条件", Type: "array", Required: false, Description: "执行前必须满足的条件"},
 			{Name: "effects", Alias: "效果", Type: "array", Required: false, Description: "执行后产生的效果声明"},
@@ -306,6 +319,7 @@ func actionMetaDef() MetaModelDef {
 		},
 		References: []MetaRefDef{
 			{Field: "target_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个行动可针对同一实体"},
+			{Field: "target_entity", Target: "interface", Cardinality: "N:1", Description: "多个行动可针对同一多态接口"},
 			{Field: "skill_ref.skill_id", Target: "(workspace_tool)", Cardinality: "1:1", Description: "行动映射到 Workspace 工具层的一个 tool"},
 		},
 		Constraints: []string{
@@ -346,20 +360,22 @@ func eventTypeMetaDef() MetaModelDef {
 func interfaceMetaDef() MetaModelDef {
 	return MetaModelDef{
 		Name:        "interface",
-		Alias:       "接口",
-		Description: "跨实体类型的共享属性契约 — 多个实体可实现同一接口",
-		Category:    MetaCategoryInert,
+		Alias:       "多态业务接口",
+		Description: "跨实体类型的多态业务契约 — 可直接作为 Relation 端点、Logic 作用目标与报告受控表绑定源，避免按角色拆实体",
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
-			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "接口标识"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "接口标识(不得与 EntityType 重名)"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
-			{Name: "shared_properties", Alias: "共享属性", Type: "array", Required: false, Description: "接口声明的属性"},
-			{Name: "implementations", Alias: "实现", Type: "array", Required: false, Description: "实现该接口的实体类型列表"},
+			{Name: "shared_properties", Alias: "共享属性", Type: "array", Required: false, Description: "接口声明的统一共享属性"},
+			{Name: "implementations", Alias: "实现实体", Type: "array", Required: false, Description: "实现该接口的实体类型及属性绑定列表"},
 		},
 		References: []MetaRefDef{
-			{Field: "implementations[].entity_type", Target: "entity_type", Cardinality: "1:N", Description: "一个接口被多个实体实现"},
+			{Field: "implementations[].entity_type", Target: "entity_type", Cardinality: "1:N", Description: "一个多态接口被多个领域实体实现"},
 		},
 		Constraints: []string{
-			"implementations[].property_bindings 映射接口属性到实体具体属性",
+			"接口名称不得与任何已声明的 EntityType 重名",
+			"implementations[].entity_type 必须是已声明的 EntityType",
+			"implementations[].property_bindings 必须覆盖接口必填共享属性并闭合到实现实体的具体属性",
 		},
 	}
 }
@@ -430,9 +446,10 @@ func sourceMappingMetaDef() MetaModelDef {
 		Description: "技术数据源到业务属性的映射桥梁 — N个技术字段聚合成业务对象的关键机制",
 		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
-			{Name: "key", Alias: "标识", Type: "string", Required: true, Description: "供给者标识(如 crm_api, erp_db)"},
+			{Name: "key", Alias: "标识", Type: "string", Required: true, Description: "供给者标识(如 crm_api, erp_db, m01_license)"},
 			{Name: "binds_entity", Alias: "绑定实体", Type: "string", Required: true, Description: "绑定到哪个实体类型", RefTarget: "entity_type"},
-			{Name: "field_map", Alias: "字段映射", Type: "map", Required: false, Description: "源字段→本实体属性key的映射"},
+			{Name: "field_map", Alias: "字段映射", Type: "map", Required: false, Description: "源字段→本实体属性key的直接映射"},
+			{Name: "field_proofs", Alias: "证明力分层映射", Type: "map", Required: false, Description: "区分 direct_proof(直接证明) / clue_only(跨材料线索) / artifact_metadata(文件自身元数据)"},
 			{Name: "identity_map", Alias: "身份映射", Type: "map", Required: false, Description: "用哪些源字段认领本实体实例"},
 		},
 		References: []MetaRefDef{
@@ -470,13 +487,13 @@ func affordanceMetaDef() MetaModelDef {
 	}
 }
 
-// evidenceNodeMetaDef EvidenceNode 元模型的自描述
+// evidenceNodeMetaDef EvidenceNode 元模型的自描述（已废弃出商业推理图，防止切片物化爆炸）
 func evidenceNodeMetaDef() MetaModelDef {
 	return MetaModelDef{
 		Name:        "evidence_node",
-		Alias:       "证据节点",
-		Description: "非结构化原文块作为本体图一等节点 — 知识节点通过 evidence_ref 关联到它实现低成本回溯",
-		Category:    MetaCategoryReasoning,
+		Alias:       "证据节点(已废弃)",
+		Description: "[Deprecated] 旧版原文块图节点定义 — 严肃核验业务严禁将切片物化进商业图谱，请改用内嵌 SourceAnchor Struct 与作业空间 DocumentArtifact",
+		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "证据节点唯一 ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "人可读名称"},
@@ -485,9 +502,82 @@ func evidenceNodeMetaDef() MetaModelDef {
 			{Name: "content_type", Alias: "内容类型", Type: "enum", Required: true, Description: "原文块类型", EnumValues: []string{"text", "table", "title", "image_desc"}},
 		},
 		Constraints: []string{
-			"EvidenceNode 是全局共享的公共类型，所有实体都可以通过 evidence_ref 引用",
-			"原文内容本身存在数据层(Dataset)，本体图里只放轻量代理节点(id + content_type + source_uri)",
-			"实体→证据是多对多关系：一段原文可抽出多个实体，一个实体可由多段原文佐证",
+			"Deprecated: L3_HIGH_RISK_DECISION 风险档模型包严禁声明 evidence_nodes，防止切片节点淹没商业关系图谱",
+			"原件页码、坐标框、字面摘录与回读状态统一由内嵌 SourceAnchor Struct 承载",
+		},
+	}
+}
+
+// structTypeMetaDef StructType 强类型复合值结构体元模型自描述
+func structTypeMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "struct_type",
+		Alias:       "复合值结构体",
+		Description: "无独立全局主键、内嵌于属性或关系边中的强类型数据包 — 零 JOIN 读写、不污染商业图谱且直接参与 CEL/事理推理",
+		Category:    MetaCategoryInert,
+		Fields: []MetaFieldDef{
+			{Name: "alias", Alias: "别名", Type: "string", Required: true, Description: "结构体中文名称"},
+			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "结构体业务语义说明"},
+			{Name: "builtin", Alias: "平台内建", Type: "bool", Required: false, Description: "是否为平台预置标准结构体(SourceAnchor/CandidateClaim/ProvenanceShell/Money/DateRange)"},
+			{Name: "fields", Alias: "子字段集合", Type: "map", Required: true, Description: "强类型子字段契约 map[key]StructFieldDef"},
+		},
+		References: []MetaRefDef{
+			{Field: "fields[].struct_ref", Target: "struct_type", Cardinality: "N:1", Description: "结构体子字段可组合嵌套其他非循环结构体"},
+		},
+		Constraints: []string{
+			"结构体没有独立业务全局主键，不生成商业图谱顶点",
+			"自定义 struct_types 不得覆写平台内建的 SourceAnchor / CandidateClaim / ProvenanceShell / Money / DateRange",
+			"严禁出现直接或间接的循环嵌套(A -> B -> A)",
+		},
+	}
+}
+
+// materialSpecMetaDef MaterialSpec 标准收件材料目录项自描述
+func materialSpecMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "material_spec",
+		Alias:       "标准收件材料",
+		Description: "行业核验业务的标准收件材料编码契约(如 M01~M78) — 统一约束时效上限、权威等级与收件槽引用",
+		Category:    MetaCategoryInert,
+		Fields: []MetaFieldDef{
+			{Name: "code", Alias: "材料编码", Type: "string", Required: true, Description: "标准材料唯一编码(如 M01, M38)"},
+			{Name: "name", Alias: "材料名称", Type: "string", Required: true, Description: "人可读标准材料名称"},
+			{Name: "category", Alias: "材料分类", Type: "string", Required: false, Description: "收件目录分组"},
+			{Name: "max_age_days", Alias: "时效上限(天)", Type: "int", Required: false, Description: "超过该天数自动触发过期缺口(如企业征信 30 天)"},
+			{Name: "authority_level", Alias: "权威层级", Type: "string", Required: false, Description: "法定证照/审计报告/纳税申报/自编台账等权威分级"},
+		},
+		Constraints: []string{
+			"code 在包内全局唯一，max_age_days 必须 >= 0",
+		},
+	}
+}
+
+// slotProfileMetaDef SlotProfile 收件清单与核查画像自描述
+func slotProfileMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "slot_profile",
+		Alias:       "收件与核查画像",
+		Description: "按领域实体、多态接口、激活属性组或关系边角色自动派发必收材料槽与专属核查事理，无需为角色拆分子实体",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "画像标识", Type: "string", Required: true, Description: "收件核查画像唯一 ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "画像名称"},
+			{Name: "target_kind", Alias: "挂载目标类别", Type: "enum", Required: true, Description: "画像触发载体类型", EnumValues: []string{"entity", "interface", "property_group", "relation_role"}},
+			{Name: "target_ref", Alias: "挂载目标引用", Type: "string", Required: true, Description: "目标 EntityType / Interface / EntityType.GroupKey / RelationType"},
+			{Name: "relation_endpoint", Alias: "关系端点", Type: "enum", Required: false, Description: "target_kind=relation_role 时指定 source 或 target", EnumValues: []string{"source", "target"}},
+			{Name: "role_filter", Alias: "角色过滤条件", Type: "string", Required: false, Description: "关系边属性过滤条件"},
+			{Name: "required_materials", Alias: "必收材料清单", Type: "array", Required: false, Description: "必收材料编码列表", RefTarget: "material_spec"},
+			{Name: "optional_materials", Alias: "选收材料清单", Type: "array", Required: false, Description: "条件选收材料编码列表", RefTarget: "material_spec"},
+			{Name: "logic_refs", Alias: "专属核查事理", Type: "array", Required: false, Description: "自动派发执行的核查事理列表", RefTarget: "logic"},
+		},
+		References: []MetaRefDef{
+			{Field: "required_materials", Target: "material_spec", Cardinality: "N:M", Description: "画像引用标准必收材料目录"},
+			{Field: "logic_refs", Target: "logic", Cardinality: "N:M", Description: "画像绑定专属核查事理"},
+		},
+		Constraints: []string{
+			"target_ref 必须闭合到对应 target_kind 已声明的目标定义",
+			"当包声明了 material_catalog 时，required_materials 与 optional_materials 必须闭合到目录编码",
+			"logic_refs 必须闭合到已声明的 LogicDef",
 		},
 	}
 }
