@@ -123,6 +123,11 @@ func (p *Projector) countInstances(metaModelName string) int {
 	switch metaModelName {
 	case "entity_type":
 		return len(p.ontology.EntityTypes)
+	case "operational_spec":
+		if _, ok := p.ontology.EffectiveOperationalSpec(); ok {
+			return 4 // DDCase, DocumentArtifact, IssueAlert, ChangeProposal 四大标准作业对象
+		}
+		return 0
 	case "struct_type":
 		seen := make(map[string]struct{})
 		for k := range schema.BuiltinStructTypes() {

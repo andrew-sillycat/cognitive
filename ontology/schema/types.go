@@ -12,6 +12,7 @@ type OntologyModel struct {
 	Description       string                   `yaml:"description"`
 	Source            *ModelSourceDef          `yaml:"source,omitempty"`
 	Governance        *GovernanceDef           `yaml:"governance,omitempty"`
+	Operational       *OperationalSpecDef      `yaml:"operational,omitempty" json:"operational,omitempty"`
 	CognitiveDomains  []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
 	StructTypes       map[string]StructTypeDef `yaml:"struct_types,omitempty" json:"struct_types,omitempty"`
 	EntityTypes       map[string]EntityTypeDef `yaml:"entity_types"`

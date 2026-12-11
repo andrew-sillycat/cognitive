@@ -57,6 +57,7 @@ var MetaModelRegistry = buildRegistry()
 func buildRegistry() map[string]MetaModelDef {
 	registry := map[string]MetaModelDef{
 		"entity_type":          entityTypeMetaDef(),
+		"operational_spec":     operationalSpecMetaDef(),
 		"struct_type":          structTypeMetaDef(),
 		"feature":              featureMetaDef(),
 		"property":             propertyMetaDef(),

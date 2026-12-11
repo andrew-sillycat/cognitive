@@ -2830,7 +2830,7 @@ export interface OntologyStorageBindingContract {
 
 // --- ONT §4.3: 对象类型、投影、定义库摘要 ---
 
-export const ObjectKindEnum = ['entity', 'domain', 'dict'] as const
+export const ObjectKindEnum = ['entity', 'domain', 'dict', 'operational'] as const
 export const LifecycleStateEnum = ['experimental', 'active', 'deprecated'] as const
 export const ProjectionModeEnum = ['graph', 'search', 'timeseries', 'object', 'vector'] as const
 export type ObjectKind = (typeof ObjectKindEnum)[number]

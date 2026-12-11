@@ -326,8 +326,9 @@ type ActionStateTransitionDef struct {
 }
 
 type ActionGovernance struct {
-	RequiresApproval bool   `yaml:"requires_approval"`
-	AuditLevel       string `yaml:"audit_level,omitempty"`
+	RequiresApproval  bool     `yaml:"requires_approval"`
+	AuditLevel        string   `yaml:"audit_level,omitempty"`
+	AllowedActorKinds []string `yaml:"allowed_actor_kinds,omitempty" json:"allowed_actor_kinds,omitempty"` // deterministic_pipeline | agent | human（高风险裁决仅允许 ["human"]）
 }
 
 // AppliedLogicRef 动作引用规则的声明 — Action 执行时应用的 Logic。

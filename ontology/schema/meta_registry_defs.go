@@ -51,7 +51,7 @@ func entityTypeMetaDef() MetaModelDef {
 		Description: "有稳定身份的业务对象定义；多模态特征通过对象视图组合，物理数据可联邦存储",
 		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
-			{Name: "object_kind", Alias: "对象类别", Type: "enum", Required: false, Description: "统一对象底座行为分档：决定治理重量与推理行为", EnumValues: []string{"entity", "domain", "dict"}, DefaultValue: "entity"},
+			{Name: "object_kind", Alias: "对象类别", Type: "enum", Required: false, Description: "统一对象底座行为分档：operational 驻留作业空间且物理禁入商业图谱", EnumValues: []string{"entity", "domain", "dict", "operational"}, DefaultValue: "entity"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: true, Description: "实体类型的中文名称"},
 			{Name: "natural_language_definition", Alias: "自然语言定义", Type: "string", Required: true, Description: "用自然语言描述这个实体类型是什么"},
 			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "补充描述"},
@@ -578,6 +578,27 @@ func slotProfileMetaDef() MetaModelDef {
 			"target_ref 必须闭合到对应 target_kind 已声明的目标定义",
 			"当包声明了 material_catalog 时，required_materials 与 optional_materials 必须闭合到目录编码",
 			"logic_refs 必须闭合到已声明的 LogicDef",
+		},
+	}
+}
+
+// operationalSpecMetaDef OperationalSpec 平台作业运营对象空间自描述
+func operationalSpecMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "operational_spec",
+		Alias:       "作业运营对象空间",
+		Description: "平台标准作业运营对象（DDCase/DocumentArtifact/IssueAlert/ChangeProposal）治理声明 — 与客户商业图谱物理分仓，受控变更提案为唯一写门禁",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "case_policy", Alias: "案卷治理", Type: "object", Required: false, Description: "尽调案卷租户/支行机构隔离与异人职责分离(SoD)契约"},
+			{Name: "artifact_policy", Alias: "收件原件治理", Type: "object", Required: false, Description: "收件文档生命周期、材料目录强制与跨案复用授权契约"},
+			{Name: "issue_policy", Alias: "预警与问题单治理", Type: "object", Required: false, Description: "风险/核查问题单三层条款绑定、特批豁免角色白名单与豁免率阈值契约"},
+			{Name: "proposal_policy", Alias: "受控变更提案治理", Type: "object", Required: false, Description: "唯一写门禁与真人签批确权关系/属性清单契约"},
+		},
+		Constraints: []string{
+			"DDCase/DocumentArtifact/IssueAlert/ChangeProposal 为平台保留类型名，领域 EntityTypes 不得同名遮蔽",
+			"作业运营对象单向引用领域业务对象，物理禁入客户商业关系图谱(onto_graph)",
+			"L3_HIGH_RISK_DECISION 下 EnforceProposalWriteGate 与 RequireSoDReviewer 强制 Fail-Closed 开启",
 		},
 	}
 }
