@@ -30,7 +30,44 @@ export interface DesignEntity extends Definition {
   changed: boolean
 }
 
-export interface DesignRelation extends Definition {
+export interface RelationMapping {
+  mode: 'direct' | 'join_table' | 'foreign_key' | 'backing_object'
+  dataset?: string
+  source_field?: string
+  target_field?: string
+  bridge_entity?: string
+  source_link?: string
+  target_link?: string
+}
+
+export interface RelationProperty {
+  name: string
+  type: string
+  description?: string
+  required?: boolean
+  struct_ref?: string
+  enum?: string[]
+}
+
+export interface RelationOptions {
+  mapping?: RelationMapping
+  forward_label?: string
+  reverse_label?: string
+  forward_api?: string
+  reverse_api?: string
+  relation_properties?: RelationProperty[]
+  identity_props?: string[]
+  timeline?: boolean
+}
+
+export interface DesignRelation extends Definition, RelationOptions {
+  direction?: string
+  discovery?: string
+  derivation?: string
+  link_kind?: string
+  source_types?: string[]
+  target_types?: string[]
+  usages?: {key: string; label: string; role: string}[]
   source: string
   target: string
   cardinality: string
@@ -39,6 +76,7 @@ export interface DesignRelation extends Definition {
 }
 
 export interface OntologyDraft {
+  relation_design?: boolean
   object_wizard?: boolean
   sample_model?: boolean
   domain: string
@@ -56,7 +94,7 @@ export interface OntologyDraft {
 }
 
 export type Kind = 'entity' | 'property' | 'relation' | 'struct'
-export type Edit = {
+export type Edit = RelationOptions & {
   action: 'create' | 'update' | 'delete'
   kind: Kind
   key: string
