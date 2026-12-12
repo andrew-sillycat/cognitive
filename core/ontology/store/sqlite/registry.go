@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"dintal.io/ontology/propjson"
 	"dintal.io/ontology/registry"
 )
 
@@ -218,7 +219,11 @@ func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
 	if err != nil {
 		return nil, err
 	}
-	json.Unmarshal(propsJSON, &relation.Props)
+	if len(propsJSON) > 0 {
+		if err := json.Unmarshal(propsJSON, (*propjson.Values)(&relation.Props)); err != nil {
+			return nil, err
+		}
+	}
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
 	relation.Confidence = relationConfidence(confidence)
 	relation.RunID = runID.String
@@ -235,7 +240,11 @@ func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
 	if err != nil {
 		return nil, err
 	}
-	json.Unmarshal(propsJSON, &relation.Props)
+	if len(propsJSON) > 0 {
+		if err := json.Unmarshal(propsJSON, (*propjson.Values)(&relation.Props)); err != nil {
+			return nil, err
+		}
+	}
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
 	relation.Confidence = relationConfidence(confidence)
 	relation.RunID = runID.String

@@ -2,38 +2,10 @@ package schema
 
 import (
 	"encoding/json"
-	"fmt"
 	"strings"
 )
 
-// ValidateMoneyPatch checks supplied top-level Money values independently of
-// prior state. Required host properties are checked on the resulting snapshot.
-func ValidateMoneyPatch(et EntityTypeDef, props map[string]any) error {
-	for key, v := range props {
-		def, ok := et.Properties[key]
-		if !ok {
-			if root, _, dot := strings.Cut(key, "."); dot && et.Properties[root].StructRef == BuiltinStructMoney {
-				return fmt.Errorf("STRUCT_PATH %s: replace the whole Money value", key)
-			}
-			continue
-		}
-		if def.Type != ValueTypeStruct || def.StructRef != BuiltinStructMoney {
-			continue
-		}
-		if issue := CheckMoney(key, v); issue != nil {
-			return issue
-		}
-	}
-	return nil
-}
-
-type MoneyIssue struct {
-	Code    string `json:"code"`
-	Path    string `json:"path"`
-	Message string `json:"message"`
-}
-
-func (e MoneyIssue) Error() string { return fmt.Sprintf("%s %s: %s", e.Code, e.Path, e.Message) }
+type MoneyIssue = StructIssue
 
 // CheckMoney returns the first actionable error for a complete Money value.
 func CheckMoney(key string, value any) *MoneyIssue {

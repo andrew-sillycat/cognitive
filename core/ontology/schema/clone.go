@@ -73,3 +73,9 @@ func cloneOntologyValue(source reflect.Value) reflect.Value {
 		return source
 	}
 }
+
+// ClonePropertyValues snapshots a JSON-compatible patch without converting
+// integer amounts to float64 or sharing nested maps and slices with its author.
+func ClonePropertyValues(values map[string]any) map[string]any {
+	return cloneOntologyValue(reflect.ValueOf(values)).Interface().(map[string]any)
+}

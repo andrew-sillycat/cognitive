@@ -626,7 +626,7 @@ func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*C
 		if et.ObjectKind == schema.ObjectKindOperational {
 			return nil, ErrOperationalObjectInDomainGate
 		}
-		if err := schema.ValidateMoneyPatch(et, p.PatchProps); err != nil {
+		if err := model.ValidateStructPatch(et, p.PatchProps); err != nil {
 			return nil, validationErr("%s", err)
 		}
 	case ProposalTargetRelation:
@@ -635,6 +635,9 @@ func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*C
 			if rel.Type == p.TargetType {
 				if rel.LinkKind == schema.LinkKindDerivedClue {
 					return nil, validationErr("derived_clue relation %q cannot be mutated via ChangeProposal", p.TargetType)
+				}
+				if err := model.ValidateRelationStructPatch(rel, p.PatchProps); err != nil {
+					return nil, validationErr("%s", err)
 				}
 				found = true
 				break

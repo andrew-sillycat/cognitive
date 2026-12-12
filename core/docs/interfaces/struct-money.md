@@ -16,7 +16,22 @@
 
 ## 映射预览
 
-[PreviewMoney](../../foundry/factingestion/money_preview.go) 是内部只读函数，尚未开放 HTTP 路由。调用方提供同一条源记录和已选绑定，目标列分别为 registered_capital.currency 与 registered_capital.amount_fen。源列可提供整数字符串。成功预览的分值是十进制字符串。
+在已加载标准本体的服务上，向 `POST /api/cognitive/model/Organization/mappings/preview` 发送以下 JSON。其他实体替换路径中的 Organization。请求最多 1 MiB。row 只包含一条源记录，field_map 只绑定当前金额。该接口调用 [PreviewMoney](../../foundry/factingestion/money_preview.go)，不读取外部连接，不保存映射，不创建提案，也不写入事实。
+
+```json
+{
+  "domain": "reference",
+  "version": "1.0.0",
+  "property": "registered_capital",
+  "field_map": {
+    "ccy": "registered_capital.currency",
+    "fen": "registered_capital.amount_fen"
+  },
+  "row": {"ccy": "CNY", "fen": "5000000000"}
+}
+```
+
+模型域或版本不一致返回 409，客户端应刷新模型。目标未声明、类型非 Money 或映射跨属性返回 422。请求格式错误返回 400。有效预览请求返回 200，调用方须同时检查 errors 为空和 value 非空。成功预览的分值为十进制字符串。
 
 ```json
 {"property":"registered_capital","value":{"currency":"CNY","amount_fen":"5000000000"},"errors":[]}
@@ -30,6 +45,16 @@
 
 浏览器不能直接透传预览值或用 Number 中转大整数。前端接入正式写入前需要无损整数编解码。服务器可以从原始 JSON 整数精确读取，无法恢复上游浮点转换已丢失的精度。
 
+## 嵌套结构和关系
+
+实体和关系共用复合值校验。例子中的 leases 是资产的一整组租约。日期使用 YYYY-MM-DD，可同日起止，长期省略 valid_to。
+
+```json
+{"leases":[{"lessee":"甲","term":{"valid_from":"2026-01-01"},"rent":{"currency":"CNY","amount_fen":120000}}]}
+```
+
+`leases: []` 表示整组清空。不能写入数组下标、单独使用点号更新子字段或传入 null。第二项日期倒挂时返回的错误文本包含 `STRUCT_RANGE leases[1].term.valid_to`，整次写入失败。HTTP 反序列化和数据库回读时，内嵌对象的数字保留为 Go 的 json.Number，让字段校验决定类型。顶层标量和普通数值数组沿用原有 float64 语义。
+
 ## 验证范围
 
-运行 `make test-e2e`。 [Money 测试](../../testing/e2e/money_test.go) 使用 HTTP 处理器、SQLite 和提案协调器，覆盖整值替换、非法写入不改版本、超过 JavaScript 安全整数范围的分值回读及审批生效。尚未覆盖真实 PostgreSQL 实例、浏览器、并发版本冲突、关系属性或数组中的嵌套金额。
+运行 `make test-e2e`。 [Money 测试](../../testing/e2e/money_test.go) 使用 HTTP 处理器、SQLite 和提案协调器，覆盖整值替换、非法写入不改版本、超过 JavaScript 安全整数范围的分值回读及审批生效。[复合值测试](../../testing/e2e/struct_test.go)覆盖关系属性和租约数组的金额回读。[预览测试](../../testing/e2e/money_preview_test.go)覆盖单行组装、缺失币种和模型版本不符。尚未覆盖真实 PostgreSQL 实例、浏览器或并发版本冲突。

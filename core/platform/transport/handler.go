@@ -164,6 +164,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/entities/", s.handleCognitiveEntity)
 	mux.HandleFunc("/api/cognitive/instance/", s.handleInstance)
 	mux.HandleFunc("/api/cognitive/model/validate", s.handleModelValidate)
+	mux.HandleFunc("POST /api/cognitive/model/{entity}/mappings/preview", s.handleMoneyPreview)
 	mux.HandleFunc("/api/cognitive/model/", s.handleModelMappings)
 	mux.HandleFunc("/api/cognitive/data-sources", s.handleDataSources)
 	mux.HandleFunc("/api/cognitive/data-sources/", s.handleDataSourceSchema)

@@ -1,4 +1,4 @@
-// Package propjson preserves exact integer tokens in composite money values.
+// Package propjson preserves JSON number tokens inside composite objects.
 package propjson
 
 import (
@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 )
 
-// Values is used only at JSON boundaries. Ordinary numeric properties keep
+// Values is used only at JSON boundaries. Top-level scalars and scalar arrays keep
 // encoding/json's float64 representation for existing query and rule callers.
 type Values map[string]any
 
@@ -34,16 +34,9 @@ func Normalize(value any) (any, error) {
 	case json.Number:
 		return v.Float64()
 	case map[string]any:
-		for key, item := range v {
-			if key == "amount_fen" {
-				continue
-			}
-			x, err := Normalize(item)
-			if err != nil {
-				return nil, err
-			}
-			v[key] = x
-		}
+		// Leave nested tokens intact until the declared field type is known.
+		// Arbitrary financial field names must work just like Money.amount_fen.
+		return v, nil
 	case []any:
 		for i, item := range v {
 			x, err := Normalize(item)

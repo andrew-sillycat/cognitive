@@ -42,6 +42,14 @@ entity_types:
       leases: {type: "struct[]", struct_ref: LeaseInfo}
 relations:
   - {type: Employment, alias: 任职, source_entity: Person, target_entity: Organization, cardinality: many_to_many, discovery: {mode: explicit}}
-  - {type: Ownership, alias: 持有, source_entity: Organization, target_entity: Asset, cardinality: many_to_many, discovery: {mode: explicit}}
+  - type: Ownership
+    alias: 持有
+    source_entity: Organization
+    target_entity: Asset
+    cardinality: many_to_many
+    discovery: {mode: explicit}
+    properties:
+      - {name: term, type: struct, struct_ref: DateRange}
+      - {name: cost, type: struct, struct_ref: Money}
   - {type: Signing, alias: 签署, source_entity: Organization, target_entity: Contract, cardinality: many_to_many, discovery: {mode: explicit}}
   - {type: Covers, alias: 涉及, source_entity: Contract, target_entity: Asset, cardinality: many_to_many, discovery: {mode: explicit}}

@@ -66,6 +66,14 @@ type RelationWriteRequest struct {
 	Provenance    *provenance.Provenance `json:"-"`
 }
 
+func (r *RelationWriteRequest) UnmarshalJSON(data []byte) error {
+	type wire RelationWriteRequest
+	return json.Unmarshal(data, &struct {
+		*wire
+		Values *propjson.Values `json:"properties"`
+	}{(*wire)(r), (*propjson.Values)(&r.Properties)})
+}
+
 // RelationWriteResponse 关系写入响应
 type RelationWriteResponse struct {
 	RelationID string `json:"relation_id"`
@@ -154,11 +162,11 @@ func (g *ObjectGateway) ValidateIdentity(req ObjectWriteRequest, etDef schema.En
 }
 
 func (g *ObjectGateway) ValidateProps(entityType string, props map[string]any, etDef schema.EntityTypeDef) error {
-	return g.validateProps(entityType, props, etDef)
+	return g.validateProps(g.snapshot.CurrentModel(), entityType, props, etDef)
 }
 
 func (g *ObjectGateway) ValidateRelationProps(relationType string, props map[string]any, relDef *schema.RelationDef) error {
-	return g.validateRelationProps(relationType, props, relDef)
+	return g.validateRelationProps(g.snapshot.CurrentModel(), relationType, props, relDef)
 }
 
 // CreateObject 创建实例（WriteAdmission → 写入 → 事件）
@@ -195,7 +203,7 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 	}
 
 	// 3. 属性校验（type、required、enum）
-	if err := g.validateProps(req.EntityType, req.Props, etDef); err != nil {
+	if err := g.validateProps(model, req.EntityType, req.Props, etDef); err != nil {
 		return nil, err
 	}
 
@@ -326,7 +334,7 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 	}
 
 	// 属性校验
-	if err := g.validateProps(req.EntityType, req.Props, etDef); err != nil {
+	if err := g.validateProps(model, req.EntityType, req.Props, etDef); err != nil {
 		return nil, err
 	}
 
@@ -418,7 +426,7 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 	downstreamCtx := operational.WithoutWriteGrant(ctx)
 
 	// 2. Properties 校验（对照 RelationDef.Properties）
-	if err := g.validateRelationProps(req.RelationType, req.Properties, relDef); err != nil {
+	if err := g.validateRelationProps(model, req.RelationType, req.Properties, relDef); err != nil {
 		return nil, err
 	}
 
@@ -510,7 +518,7 @@ func verifyPropsDoNotContradictIdentity(entityType string, identity map[string]a
 	return nil
 }
 
-func (g *ObjectGateway) validateProps(entityType string, props map[string]any, etDef schema.EntityTypeDef) error {
+func (g *ObjectGateway) validateProps(model *schema.OntologyModel, entityType string, props map[string]any, etDef schema.EntityTypeDef) error {
 	// required 检查
 	for propName, propDef := range etDef.Properties {
 		if propDef.Required {
@@ -526,7 +534,7 @@ func (g *ObjectGateway) validateProps(entityType string, props map[string]any, e
 			return fmt.Errorf("gateway: %s.%s not defined in schema", entityType, propName)
 		}
 	}
-	return schema.ValidateMoneyPatch(etDef, props)
+	return model.ValidateStructPatch(etDef, props)
 }
 
 func (g *ObjectGateway) validateBusinessState(entityType, state string, etDef schema.EntityTypeDef) error {
@@ -550,7 +558,7 @@ func (g *ObjectGateway) findRelationDef(model *schema.OntologyModel, relationTyp
 	return nil
 }
 
-func (g *ObjectGateway) validateRelationProps(relationType string, props map[string]any, relDef *schema.RelationDef) error {
+func (g *ObjectGateway) validateRelationProps(model *schema.OntologyModel, relationType string, props map[string]any, relDef *schema.RelationDef) error {
 	if len(relDef.Properties) == 0 {
 		return nil
 	}
@@ -579,7 +587,7 @@ func (g *ObjectGateway) validateRelationProps(relationType string, props map[str
 			}
 		}
 	}
-	return nil
+	return model.ValidateRelationStructPatch(*relDef, props)
 }
 
 func (g *ObjectGateway) emit(ctx context.Context, event ChangeEvent) {

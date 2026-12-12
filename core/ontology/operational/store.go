@@ -489,7 +489,7 @@ func cloneProposal(p *ChangeProposal) *ChangeProposal {
 		cp.IdentityFields = maps.Clone(p.IdentityFields)
 	}
 	if p.PatchProps != nil {
-		cp.PatchProps = maps.Clone(p.PatchProps)
+		cp.PatchProps = schema.ClonePropertyValues(p.PatchProps)
 	}
 	cp.SourceAnchors = slices.Clone(p.SourceAnchors)
 	cp.ArtifactIDs = slices.Clone(p.ArtifactIDs)
