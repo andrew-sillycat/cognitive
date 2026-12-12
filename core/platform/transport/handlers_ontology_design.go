@@ -19,6 +19,7 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
 	mux.HandleFunc("GET "+designRoot+"/export", s.ontologyDesignHandler("", "export"))
 	mux.HandleFunc("POST "+designRoot+"/reset", s.ontologyDesignHandler("", "reset"))
+	mux.HandleFunc("PATCH "+designRoot+"/relations/{key}/source", s.ontologyDesignHandler("relation_source", "update"))
 	for path, kind := range map[string]string{
 		"/entities":                    "entity",
 		"/entities/{owner}/properties": "property",

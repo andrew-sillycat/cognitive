@@ -27,9 +27,15 @@ import (
 // 驱动无关：取 *sql.DB（PostgreSQL/SQLite 均可，modelpack.Install/ListInstalled 是 *sql.DB 接口），
 // 取 *Live 做热换，取 repoRoot 做导入包落地目录与导出包源目录定位。
 type ModelPackService struct {
+	catalog  RelationCatalog
 	db       *sql.DB
 	snap     *Live
 	repoRoot string // 本地包仓库根目录（装/导出定位包目录）
+}
+
+func (s *ModelPackService) WithRelationCatalog(c RelationCatalog) *ModelPackService {
+	s.catalog = c
+	return s
 }
 
 // NewModelPackService 构造装载工作台服务。
@@ -628,7 +634,7 @@ func (s *ModelPackService) SwitchActive(ctx context.Context, req *SwitchRequest)
 
 	// 后端强校验：跑核对清单。红线 1 只在出现 fail 时拒切；
 	// wait（如 seed 投影 Phase-1 占位）表示该维度本阶段不适用，不阻塞切换。
-	items := s.verifyModel(loaded.Model)
+	items := s.verifyModel(ctx, loaded.Model)
 	anyFail := false
 	for _, it := range items {
 		if it.Status == "fail" {
@@ -641,7 +647,7 @@ func (s *ModelPackService) SwitchActive(ctx context.Context, req *SwitchRequest)
 			Success:      false,
 			OldPreserved: true,
 			Verify:       items,
-			Message:      "核对清单存在 fail 项，拒绝切换，保留旧 active 包（红线 1）",
+			Message:      "模型包未通过核对，已保留当前版本。请查看失败项并修正。",
 		}, nil
 	}
 
@@ -673,12 +679,12 @@ func (s *ModelPackService) Verify(ctx context.Context) (*VerifyResponse, error) 
 	if model == nil {
 		return &VerifyResponse{Items: []VerifyItem{{Item: "active 包", Status: "wait", Detail: "未装载任何包"}}}, nil
 	}
-	return &VerifyResponse{Items: s.verifyModel(model)}, nil
+	return &VerifyResponse{Items: s.verifyModel(ctx, model)}, nil
 }
 
 // verifyModel 跑核对清单：本体注册表/关系规则/能力编排/seed 投影/缓存原子失效。
 // 红线 1：核对失败保留旧包（由 SwitchActive 消费此结果决定是否提交）。
-func (s *ModelPackService) verifyModel(m *schema.OntologyModel) []VerifyItem {
+func (s *ModelPackService) verifyModel(ctx context.Context, m *schema.OntologyModel) []VerifyItem {
 	items := []VerifyItem{
 		{
 			Item:   "本体注册表已重载",
@@ -705,6 +711,15 @@ func (s *ModelPackService) verifyModel(m *schema.OntologyModel) []VerifyItem {
 			Status: "pass",
 			Detail: "SetModel 原子替换，全域下次请求即重读（红线 2）",
 		},
+	}
+	checks := CheckRelationSources(ctx, m, s.catalog)
+	for _, r := range m.Relations {
+		if check, ok := checks[r.Type]; ok {
+			items = append(items, VerifyItem{
+				Item: "多对多来源 · " + r.Type, Status: verifyStatus(check.Status != "blocked", true), Detail: check.Detail,
+			})
+			delete(checks, r.Type)
+		}
 	}
 	return items
 }

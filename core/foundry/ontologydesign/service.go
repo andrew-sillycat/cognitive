@@ -103,31 +103,33 @@ type Property struct {
 }
 
 type Relation struct {
-	Key                string                     `json:"key"`
-	Label              string                     `json:"label"`
-	Source             string                     `json:"source"`
-	Target             string                     `json:"target"`
-	Cardinality        string                     `json:"cardinality"`
-	Description        string                     `json:"description"`
-	Changed            bool                       `json:"changed"`
-	ReadOnly           bool                       `json:"readonly"`
-	Direction          string                     `json:"direction"`
-	AdjudicationMode   string                     `json:"adjudication_mode"`
-	Discovery          string                     `json:"discovery"`
-	Derivation         string                     `json:"derivation"`
-	LinkKind           string                     `json:"link_kind"`
-	SourceTypes        []string                   `json:"source_types,omitempty"`
-	TargetTypes        []string                   `json:"target_types,omitempty"`
-	ForwardLabel       string                     `json:"forward_label"`
-	ReverseLabel       string                     `json:"reverse_label"`
-	ForwardAPI         string                     `json:"forward_api"`
-	ReverseAPI         string                     `json:"reverse_api"`
-	Mapping            *schema.RelationMappingDef `json:"mapping,omitempty"`
-	RelationProperties []RelationProperty         `json:"relation_properties,omitempty"`
-	IdentityProps      []string                   `json:"identity_props,omitempty"`
-	Timeline           bool                       `json:"timeline"`
-	Usages             []RelationUsage            `json:"usages,omitempty"`
-	StructureLock      string                     `json:"structure_lock,omitempty"`
+	SourceCheck        *snapshot.RelationSourceCheck `json:"source_check,omitempty"`
+	CanBindSource      bool                          `json:"can_bind_source,omitempty"`
+	Key                string                        `json:"key"`
+	Label              string                        `json:"label"`
+	Source             string                        `json:"source"`
+	Target             string                        `json:"target"`
+	Cardinality        string                        `json:"cardinality"`
+	Description        string                        `json:"description"`
+	Changed            bool                          `json:"changed"`
+	ReadOnly           bool                          `json:"readonly"`
+	Direction          string                        `json:"direction"`
+	AdjudicationMode   string                        `json:"adjudication_mode"`
+	Discovery          string                        `json:"discovery"`
+	Derivation         string                        `json:"derivation"`
+	LinkKind           string                        `json:"link_kind"`
+	SourceTypes        []string                      `json:"source_types,omitempty"`
+	TargetTypes        []string                      `json:"target_types,omitempty"`
+	ForwardLabel       string                        `json:"forward_label"`
+	ReverseLabel       string                        `json:"reverse_label"`
+	ForwardAPI         string                        `json:"forward_api"`
+	ReverseAPI         string                        `json:"reverse_api"`
+	Mapping            *schema.RelationMappingDef    `json:"mapping,omitempty"`
+	RelationProperties []RelationProperty            `json:"relation_properties,omitempty"`
+	IdentityProps      []string                      `json:"identity_props,omitempty"`
+	Timeline           bool                          `json:"timeline"`
+	Usages             []RelationUsage               `json:"usages,omitempty"`
+	StructureLock      string                        `json:"structure_lock,omitempty"`
 }
 
 // Keep the design API independent of the legacy uppercase JSON keys in drafts.
@@ -147,8 +149,14 @@ type RelationUsage struct {
 }
 
 type Service struct {
-	db   *sqlutil.DB
-	snap snapshot.Provider
+	catalog snapshot.RelationCatalog
+	db      *sqlutil.DB
+	snap    snapshot.Provider
+}
+
+func (s *Service) WithRelationCatalog(c snapshot.RelationCatalog) *Service {
+	s.catalog = c
+	return s
 }
 
 func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider) (*Service, error) {
@@ -224,7 +232,7 @@ func (s *Service) Read(ctx context.Context, tenant string) (*Document, error) {
 	if err != nil {
 		return nil, err
 	}
-	return d.document(), nil
+	return s.designDocument(ctx, d), nil
 }
 
 func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*Document, error) {
@@ -242,6 +250,11 @@ func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*D
 		d.model = schema.CloneOntologyModel(d.published)
 	} else if err := apply(d, c); err != nil {
 		return nil, err
+	}
+	if c.Kind == "relation_source" {
+		if check, ok := snapshot.CheckRelationSources(ctx, d.model, s.catalog)[strings.TrimSpace(c.Key)]; !ok || check.Status == "blocked" {
+			return nil, invalid("无法绑定关联表。%s", check.Detail)
+		}
 	}
 	raw, err := json.Marshal(definitions{Entities: d.model.EntityTypes, Relations: d.model.Relations, Structs: d.model.StructTypes})
 	if err != nil {
@@ -269,7 +282,7 @@ func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*D
 		return nil, ErrConflict
 	}
 	d.revision++
-	return d.document(), nil
+	return s.designDocument(ctx, d), nil
 }
 
 func nonempty(label, fallback string) string {
@@ -343,7 +356,7 @@ func (d *draft) document() *Document {
 			AdjudicationMode: refs.adjudication[r.Type], Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
 			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,
 			ForwardLabel: r.ForwardLabel, ReverseLabel: r.ReverseLabel, ForwardAPI: r.ForwardAPI, ReverseAPI: r.ReverseAPI,
-			Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],
+			CanBindSource: canBindSource(r, orig, counts[r.Type]), Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],
 			Changed: counts[r.Type] == 1 && (!exists || !sameDefinition(orig, r)), ReadOnly: readonly(m, r, counts[r.Type])}
 		for _, prop := range r.Properties {
 			item.RelationProperties = append(item.RelationProperties, RelationProperty(prop))

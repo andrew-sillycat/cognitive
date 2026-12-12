@@ -710,6 +710,8 @@ func main() {
 		log.Fatalf("cognitive-server: migrate dataset catalog: %v", err)
 	}
 	datasetRepo = sqlDatasetRepo
+	modelPackService.WithRelationCatalog(datasetRepo)
+	ontologyDesign.WithRelationCatalog(datasetRepo)
 	factoryReviewService := factory.NewFactoryReviewService(workspaceService)
 	factoryCommitService := factory.NewFactoryCommitService(workspaceService)
 	factoryReleaseService := factory.NewFactoryReleaseService(workspaceService, modelPackService).

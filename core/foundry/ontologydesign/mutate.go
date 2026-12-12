@@ -49,7 +49,7 @@ func apply(d *draft, c Change) error {
 	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
 		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
 	}
-	if c.Kind != "relation" {
+	if c.Kind != "relation" && c.Kind != "relation_source" {
 		if c.AdjudicationMode != nil || c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
 			c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil {
 			return invalid("仅关系允许指定关系配置")
@@ -70,6 +70,8 @@ func apply(d *draft, c Change) error {
 		err = changeProperty(m, c)
 	case "relation":
 		err = d.changeRelation(c)
+	case "relation_source":
+		err = d.bindSource(c)
 	case "struct":
 		err = changeStruct(m, c)
 	default:
