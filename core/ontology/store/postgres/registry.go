@@ -164,8 +164,9 @@ func scanEntity(row *sql.Row) (*registry.Entity, error) {
 		return nil, err
 	}
 	_ = json.Unmarshal(identityJSON, &e.IdentityFields)
-	_ = json.Unmarshal(propsJSON, &e.Props)
-	_ = json.Unmarshal(inlineValuesJSON, &e.InlineValues)
+	if err := e.DecodeStoredValues(propsJSON, inlineValuesJSON); err != nil {
+		return nil, err
+	}
 	_ = json.Unmarshal(featureRefsJSON, &e.FeatureRefs)
 	_ = json.Unmarshal(ossRefsJSON, &e.OSSRefs)
 	_ = json.Unmarshal(ragRefsJSON, &e.RagRefs)
@@ -185,8 +186,9 @@ func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 		return nil, err
 	}
 	_ = json.Unmarshal(identityJSON, &e.IdentityFields)
-	_ = json.Unmarshal(propsJSON, &e.Props)
-	_ = json.Unmarshal(inlineValuesJSON, &e.InlineValues)
+	if err := e.DecodeStoredValues(propsJSON, inlineValuesJSON); err != nil {
+		return nil, err
+	}
 	_ = json.Unmarshal(featureRefsJSON, &e.FeatureRefs)
 	_ = json.Unmarshal(ossRefsJSON, &e.OSSRefs)
 	_ = json.Unmarshal(ragRefsJSON, &e.RagRefs)

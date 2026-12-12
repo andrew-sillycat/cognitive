@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"dintal.io/ontology/propjson"
 	"dintal.io/ontology/schema"
 	"dintal.io/ontology/store/sqlutil"
 )
@@ -1264,7 +1265,9 @@ func scanProposal(sc scanner) (*ChangeProposal, error) {
 		p.AdjudicatedAt = &t
 	}
 	_ = json.Unmarshal([]byte(idJSON), &p.IdentityFields)
-	_ = json.Unmarshal([]byte(patchJSON), &p.PatchProps)
+	if err := json.Unmarshal([]byte(patchJSON), (*propjson.Values)(&p.PatchProps)); err != nil {
+		return nil, err
+	}
 	_ = json.Unmarshal([]byte(anchorsJSON), &p.SourceAnchors)
 	_ = json.Unmarshal([]byte(artsJSON), &p.ArtifactIDs)
 	return &p, nil

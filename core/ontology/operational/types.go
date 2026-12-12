@@ -4,12 +4,14 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
 	"sync/atomic"
 	"time"
 
+	"dintal.io/ontology/propjson"
 	"dintal.io/ontology/schema"
 )
 
@@ -228,6 +230,14 @@ type ChangeProposal struct {
 	AppliedVersion    int64             `json:"applied_version,omitempty"`
 	CreatedAt         time.Time         `json:"created_at"`
 	AdjudicatedAt     *time.Time        `json:"adjudicated_at,omitempty"`
+}
+
+func (r *ChangeProposal) UnmarshalJSON(data []byte) error {
+	type wire ChangeProposal
+	return json.Unmarshal(data, &struct {
+		*wire
+		Values *propjson.Values `json:"patch_props"`
+	}{(*wire)(r), (*propjson.Values)(&r.PatchProps)})
 }
 
 // SealReadiness 实时诊断案卷距离允许执行 SealCase 封签的红线满足度。

@@ -626,6 +626,9 @@ func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*C
 		if et.ObjectKind == schema.ObjectKindOperational {
 			return nil, ErrOperationalObjectInDomainGate
 		}
+		if err := schema.ValidateMoneyPatch(et, p.PatchProps); err != nil {
+			return nil, validationErr("%s", err)
+		}
 	case ProposalTargetRelation:
 		found := false
 		for _, rel := range model.Relations {

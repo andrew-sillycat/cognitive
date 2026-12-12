@@ -11,6 +11,7 @@ import (
 
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/operational"
+	"dintal.io/ontology/propjson"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -30,6 +31,14 @@ type ObjectWriteRequest struct {
 	SourceID       string                 `json:"source_id,omitempty"` // 数据来源标识
 	BusinessState  string                 `json:"business_state,omitempty"`
 	Provenance     *provenance.Provenance `json:"-"`
+}
+
+func (r *ObjectWriteRequest) UnmarshalJSON(data []byte) error {
+	type wire ObjectWriteRequest
+	return json.Unmarshal(data, &struct {
+		*wire
+		Values *propjson.Values `json:"props"`
+	}{(*wire)(r), (*propjson.Values)(&r.Props)})
 }
 
 // ObjectWriteResponse 通用写入响应
@@ -517,7 +526,7 @@ func (g *ObjectGateway) validateProps(entityType string, props map[string]any, e
 			return fmt.Errorf("gateway: %s.%s not defined in schema", entityType, propName)
 		}
 	}
-	return nil
+	return schema.ValidateMoneyPatch(etDef, props)
 }
 
 func (g *ObjectGateway) validateBusinessState(entityType, state string, etDef schema.EntityTypeDef) error {
