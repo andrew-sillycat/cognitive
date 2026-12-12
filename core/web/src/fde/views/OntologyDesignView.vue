@@ -109,15 +109,22 @@
             <div class="table-wrap">
               <table aria-label="对象属性">
                 <thead><tr><th>名称与标识</th><th v-if="entity.data_source">来源列</th><th>类型</th><th>约束</th><th v-if="draft.can_write">操作</th></tr></thead>
-                <tbody>
-                  <tr v-for="p in detailProps.items" :key="p.key">
+                <tbody v-for="p in detailProps.items" :key="p.key">
+                  <tr>
                     <td>
-                      <strong>{{ p.label }}</strong><code>{{ p.key }}</code>
+                      <strong>{{ p.label }}</strong><code v-if="p.key !== p.label">{{ p.key }}</code>
                       <p v-if="p.description">{{ p.description }}</p>
                     </td>
                     <td v-if="entity.data_source"><code>{{ p.source_column || '未映射' }}</code></td>
                     <td>
-                      <button v-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
+                      <button v-if="p.type === 'struct'" class="text struct-toggle" type="button"
+                        :aria-expanded="expandedProperty === p.key" :aria-controls="'struct-fields-' + p.key"
+                        :aria-label="(p.struct_ref || '结构体') + ' 子字段 · ' + p.key"
+                        @click="expandedProperty = expandedProperty === p.key ? undefined : p.key">
+                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5" /></svg>
+                        {{ p.struct_ref || '未解析' }}
+                      </button>
+                      <button v-else-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
                       <code v-else>{{ p.type }}</code>
                     </td>
                     <td><span v-if="entity.primary_keys.includes(p.key)" class="badge">主键</span>
@@ -129,8 +136,16 @@
                         :aria-label="'删除属性 ' + p.key" @click="remove('property', p)">删除</button>
                     </td>
                   </tr>
-                  <tr v-if="!entity.properties.length"><td colspan="4" class="empty">暂无属性</td></tr>
+                  <tr v-if="p.type === 'struct'" v-show="expandedProperty === p.key" :id="'struct-fields-' + p.key" class="struct-row">
+                    <td :colspan="propertyColumnCount">
+                      <StructFieldSummary v-if="expandedProperty === p.key" :definition="draft.structs.find(s => s.key === p.struct_ref)"
+                        :reference="p.struct_ref" :required="p.required">
+                        <button type="button" class="text" @click="openDefinition('struct', p.struct_ref)">查看定义</button>
+                      </StructFieldSummary>
+                    </td>
+                  </tr>
                 </tbody>
+                <tbody v-if="!entity.properties.length"><tr><td :colspan="propertyColumnCount" class="empty">暂无属性</td></tr></tbody>
               </table>
             </div>
             <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
@@ -189,9 +204,9 @@
         </article>
       </div>
       <ObjectTypeWizard v-if="draft.object_wizard && editor?.action === 'create' && editor.kind === 'entity'"
-        :draft="draft" @close="editor = null" @saved="onSaved" @reload="load()" />
+        :draft="draft" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <OntologyDesignEditor v-else-if="editor" :draft="draft" :command="editor" @close="editor = null"
-        @saved="onSaved" @reload="load()" />
+        @saved="onSaved" @reviewed="onReviewed" />
     </template>
   </section>
 </template>
@@ -204,6 +219,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import OntologyDesignEditor from '../components/OntologyDesignEditor.vue'
 import ObjectTypeWizard from '../components/ObjectTypeWizard.vue'
+import StructFieldSummary from '../components/StructFieldSummary.vue'
 import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters } from '../composables/ontologyNavigation'
 import { draftSelectionKey } from '../composables/draftSelection'
 import { DesignError, downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
@@ -224,6 +240,7 @@ watch(draft, doc => {
     : undefined
 })
 const selected = shallowRef<Entry>()
+const expandedProperty = ref<string>()
 const kind = ref<CatalogKind>(definitionCategory(route.query))
 const filters = inject(catalogFiltersKey, () => reactive(emptyCatalogFilters()), true)
 const searchBox = ref<HTMLInputElement>()
@@ -242,6 +259,12 @@ onBeforeUnmount(() => {
   if (draftSelection) draftSelection.value = undefined
 })
 const entity = computed(() => selected.value && 'properties' in selected.value ? selected.value : undefined)
+const propertyColumnCount = computed(() => 3 + Number(!!entity.value?.data_source) + Number(!!draft.value?.can_write))
+watch(expandedProperty, async key => {
+  if (!key) return
+  await nextTick()
+  document.getElementById('struct-fields-' + key)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+})
 const relation = computed(() => selected.value && 'cardinality' in selected.value ? selected.value : undefined)
 const ambiguousRelation = computed(() => !!relation.value && draft.value?.relations.filter(r => r.key === relation.value?.key).length !== 1)
 const struct = computed(() => selected.value && 'fields' in selected.value ? selected.value : undefined)
@@ -331,6 +354,7 @@ function select(which: CatalogKind, key?: string, history: 'push' | 'replace' = 
 }
 
 function setSelection(which: CatalogKind, entry?: Entry, notice = '', history: 'push' | 'replace' = 'replace') {
+  expandedProperty.value = undefined
   if (notice) {
     filters[which] = ''
     lastRow = undefined
@@ -439,15 +463,29 @@ function remove(which: Kind, item: Definition) {
     owner: which === 'property' ? entity.value?.key : undefined }
 }
 
+// Keep the editor mounted. Only a deliberate second save may submit the retained inputs.
+function onReviewed(next: OntologyDraft) {
+  draft.value = next
+  if (selected.value) select(kind.value, selected.value.key)
+}
+
 function onSaved(next: OntologyDraft, change: Command) {
   draft.value = next
   editor.value = null
   showChanges.value = false
   const reset = change.action === 'reset'
   if (reset) select(kind.value, selected.value?.key)
-  else if (change.kind === 'property') select('entity', change.owner)
+  else if (change.kind === 'property') {
+    select('entity', change.owner)
+    if (entity.value?.properties.some(p => p.key === change.key && p.type === 'struct')) expandedProperty.value = change.key
+  }
   else if (change.action === 'delete') setSelection(change.kind, undefined, '已从共享草稿删除该定义。请在目录中重新选择。')
-  else select(change.kind, change.key)
+  else {
+    select(change.kind, change.key)
+    if (change.action === 'create' && change.kind === 'entity') {
+      expandedProperty.value = entity.value?.properties.find(p => p.type === 'struct')?.key
+    }
+  }
   message.success((reset ? '共享草稿已重置' : '共享草稿已保存') + ' · 修订 ' + next.revision)
 }
 
@@ -577,6 +615,10 @@ th:first-child,td:first-child { padding-left: 23px; }
 td:first-child { white-space: normal; min-width: 110px; overflow-wrap: anywhere; }
 td p { font-size: 12px; color: var(--muted); margin-top: 4px; }
 th:last-child,td:last-child { text-align: right; padding-right: 19px; }
+.struct-toggle { display: inline-flex; align-items: center; gap: 3px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.struct-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.struct-row { scroll-margin-block: 16px; }
+.struct-row td { border-top: 0; padding-block: 0 14px; white-space: normal; text-align: left; }
 .linked { display: grid; padding: 0 22px 20px; gap: 8px; }
 .linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; }
 .linked span { font-size: 12px; color: var(--muted); }
@@ -613,6 +655,7 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
   td,td:first-child,td:last-child { border: 0; padding: 0; }
   td:first-child { flex-basis: 100%; }
   td:last-child { margin-left: auto; }
+  .struct-row { border-top: 0; padding-top: 0; }
   .linked button { flex-wrap: wrap; }
 }
 </style>
