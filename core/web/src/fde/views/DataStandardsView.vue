@@ -3,7 +3,8 @@
     <header><h1>Value Types <small>{{ filtered.length }}</small></h1><n-button type="primary" @click="creating=true">＋ 新建 Value Type</n-button></header>
     <div class="toolbar"><n-input v-model:value="search" placeholder="搜索编号、名称…" class="search" /><GroupFilter kind="value_type" /></div>
     <p v-if="error" role="alert" class="error">{{ error }} <n-button size="small" @click="load">重试</n-button></p>
-    <div class="table-wrap"><table><thead><tr><th>Value Type</th><th>ID / Version</th><th>Base Type</th><th>Constraints</th><th>状态</th><th>分组</th></tr></thead><tbody><tr v-for="row in filtered" :key="row.id+'@'+row.version"><td>{{ row.name }}</td><td><code>{{ row.id }}</code><small>{{ row.version }}</small></td><td><code>{{ row.base_type }}</code></td><td><code>{{ JSON.stringify(row.constraints) }}</code></td><td><span class="pill">{{ row.status==='draft'?'草稿':row.status }}</span></td><td><AssetGroups :asset="{kind:'value_type',id:row.id,version:row.version}" @changed="load" /></td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Value Type</th><th>ID / Version</th><th>Base Type</th><th>Constraints</th><th>状态</th><th>分组</th></tr></thead><tbody><tr v-for="row in valuePage.items" :key="row.id+'@'+row.version"><td>{{ row.name }}</td><td><code>{{ row.id }}</code><small>{{ row.version }}</small></td><td><code>{{ row.base_type }}</code></td><td><code>{{ JSON.stringify(row.constraints) }}</code></td><td><span class="pill">{{ row.status==='draft'?'草稿':row.status }}</span></td><td><AssetGroups :asset="{kind:'value_type',id:row.id,version:row.version}" @changed="load" /></td></tr></tbody></table></div>
+    <ListPagination v-bind="valuePage.controls" label="值类型分页" />
     <p v-if="!loading&&!filtered.length&&!error" class="empty">暂无匹配的 Value Types。</p>
     <n-modal v-model:show="creating" preset="card" title="新建 Value Type" style="width:min(520px,94vw)">
       <div class="form"><label>编号<n-input v-model:value="form.id" placeholder="如 CustomerCode" /></label><label>名称<n-input v-model:value="form.name" /></label><label>版本<n-input v-model:value="form.version" /></label><label>Base Type<n-select v-model:value="form.base_type" :options="baseTypes.map(value=>({label:value,value}))" /></label><label>约束（JSON）<n-input v-model:value="constraints" type="textarea" placeholder='{"regex":"^[A-Z]+$"}' /></label><label>来源<n-input v-model:value="form.source" /></label><p v-if="saveError" role="alert" class="error">{{ saveError }}</p></div>
@@ -12,6 +13,8 @@
   </section>
 </template>
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed,onMounted,reactive,ref,watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { NButton,NInput,NModal,NSelect } from 'naive-ui'
@@ -22,6 +25,7 @@ const route=useRoute(),scope=computed(()=>groupScope(route.query)),rows=ref<Valu
 const baseTypes=['string','integer','long','double','decimal','boolean','date','timestamp']
 const form=reactive({id:'',name:'',version:'0.1.0',base_type:'string',source:''})
 const filtered=computed(()=>rows.value.filter(row=>(row.name+' '+row.id).toLowerCase().includes(search.value.toLowerCase())))
+const valuePage = useLocalList(() => filtered.value, () => [search.value, scope.value, route.query.group])
 let requestID=0
 async function load(){const id=++requestID;loading.value=true;error.value='';try{const result=await listValueTypes(scope.value,String(route.query.group||''));if(id===requestID)rows.value=result.items}catch(e){if(id===requestID){rows.value=[];error.value=String(e instanceof Error?e.message:e)}}finally{if(id===requestID)loading.value=false}}
 async function save(){saving.value=true;saveError.value='';try{const rules:unknown=JSON.parse(constraints.value);if(!rules||Array.isArray(rules)||typeof rules!=='object')throw new Error('约束必须为 JSON 对象');await createValueType(scope.value,{...form,constraints:rules as Record<string,unknown>,status:'draft'});creating.value=false;await load()}catch(e){saveError.value=String(e instanceof Error?e.message:e)}finally{saving.value=false}}

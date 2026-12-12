@@ -50,7 +50,7 @@
 <!-- TEMPLATE_PART2 -->
     <div class="model-grid">
       <div
-        v-for="model in models"
+        v-for="model in modelPage.items"
         :key="model.id"
         :class="['model-card', { selected: selectedModelId === model.id, offline: model.status === 'offline' }]"
         @click="selectModel(model.id)">
@@ -73,6 +73,7 @@
         <div class="model-sync">Claw 同步 · {{ model.last_synced }}</div>
       </div>
     </div>
+    <ListPagination v-bind="modelPage.controls" label="模型注册表分页" />
 
     <!-- Model detail panel -->
     <div v-if="modelDetail" class="model-detail">
@@ -98,11 +99,12 @@
       </div>
       <div v-if="modelDetail.bound_capabilities?.length" class="md-bindings">
         <div class="md-bind-title">绑定能力</div>
-        <div v-for="b in modelDetail.bound_capabilities" :key="b.capability" class="md-bind-item">
+        <div v-for="b in capabilityPage.items" :key="b.capability" class="md-bind-item">
           <span class="md-bind-cap">{{ b.capability }}</span>
           <span class="md-bind-role">{{ b.role === 'primary' ? '主模型' : '备选' }}</span>
           <span class="md-bind-scene">{{ b.scenario }}</span>
         </div>
+        <ListPagination v-bind="capabilityPage.controls" label="当前模型绑定能力分页" />
       </div>
       <div class="md-sync">数据来源：Claw 平台自动同步 · 最近同步 {{ modelDetail.last_synced }}</div>
     </div>
@@ -114,7 +116,7 @@
         <tr><th>认知能力</th><th>主模型</th><th>备选模型</th><th>场景</th><th>状态</th></tr>
       </thead>
       <tbody>
-        <tr v-for="b in bindings" :key="b.capability">
+        <tr v-for="b in bindingPage.items" :key="b.capability">
           <td class="bt-cap">{{ b.capability }}</td>
           <td>{{ b.primary_model }}</td>
           <td>{{ b.fallback_model || '—' }}</td>
@@ -124,10 +126,13 @@
       </tbody>
     </table>
     <div v-else class="ai-empty">尚无绑定配置</div>
+    <ListPagination v-bind="bindingPage.controls" label="能力与模型绑定分页" />
   </section>
 </template>
 <!-- SCRIPT_SECTION -->
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { onMounted, ref } from 'vue'
 import { getAiFoundationBindings, getAiFoundationModelDetail, getAiFoundationModels, getAiFoundationSummary, getAiFoundationTracesToday } from '../api/businessMap.api'
@@ -141,6 +146,10 @@ const models = ref<AiModelItemContract[]>([])
 const bindings = ref<AiBindingItemContract[]>([])
 const selectedModelId = ref('')
 const modelDetail = ref<AiModelDetailContract | null>(null)
+
+const modelPage = useLocalList(() => models.value, () => null)
+const bindingPage = useLocalList(() => bindings.value, () => null)
+const capabilityPage = useLocalList(() => modelDetail.value?.bound_capabilities ?? [], () => modelDetail.value?.id)
 
 function formatCalls(n: number): string {
   if (n >= 10000) return (n / 1000).toFixed(1) + 'k'

@@ -151,7 +151,7 @@
     const scope=String(config.scope||'project'),workspace=String(config.workspace||''),release=String(config.release||''),fixture=!!config.fixture;
     const key='cognitive-logic-workbench-v1:'+JSON.stringify([scope,workspace,release,fixture?'demo':'repository']);
     const request=config.apiFetch||fetch.bind(window),controller=new AbortController();
-    let items=[],current=null,tab='business',dirty=false,notice='',error='',loading=true,q='',engineFilter='',statusFilter='',catalogPage=1,trace=[],result=null,pending=false,destroyed=false;
+    let items=[],current=null,tab='business',dirty=false,notice='',error='',loading=true,q='',engineFilter='',statusFilter='',catalogPage=1,catalogPageSize=20,trace=[],result=null,pending=false,destroyed=false;
     let sample='',contextText='{}',testEvidence='',runSerial=0,contractObserver,debugView='preview',nodeInspection=null,runRecords=[],saving=false,editSerial=0,codeRuntimeImage='',legacyCatalog=[];
     const editable=()=>current?.local&&!config.readOnly;
     const canLeave=()=>!dirty||window.confirm('有未保存的 Logic 修改。放弃修改并离开？');
@@ -166,13 +166,26 @@
     const badge=(text,cls='')=>`<span class="lg-badge ${cls}">${esc(text)}</span>`;
     const pubClass=a=>a.local||a.publication==='draft'?'draft':['published','active'].includes(a.publication)?'published':'neutral';
     const pub=a=>a.local?(a.serverSaved?'服务端草稿':'未保存 / 待导入'):a.publication==='published'||a.publication==='active'?'已发布':a.publication==='draft'?'草稿':'未声明发布状态';
+    function pagination(total,pages){
+      return `<nav class="lg-pagination" aria-label="Logic 分页">
+        <span>共 ${total} 条</span>
+        <label>每页 <select name="catalogPageSize" aria-label="每页条数">${[10,20,50].map(size=>`<option ${size===catalogPageSize?'selected':''}>${size}</option>`).join('')}</select> 条</label>
+        <div>
+          <button type="button" data-action="previous" ${catalogPage===1?'disabled':''}>上一页</button>
+          <span aria-live="polite" aria-atomic="true">${catalogPage} / ${pages}</span>
+          <button type="button" data-action="next" ${catalogPage===pages?'disabled':''}>下一页</button>
+        </div>
+      </nav>`;
+    }
     function catalog(){
       const visible=items.filter(a=>(!q||[a.name,a.id,a.intent,a.ability,a.object].join(' ').toLowerCase().includes(q.toLowerCase()))&&(!engineFilter||a.engine===engineFilter)&&(!statusFilter||(statusFilter==='draft'?a.local||a.publication==='draft':a.publication==='published'||a.publication==='active')));
-      const pages=Math.max(1,Math.ceil(visible.length/20));catalogPage=Math.min(catalogPage,pages);const shown=visible.slice((catalogPage-1)*20,catalogPage*20);
+      const pages=Math.max(1,Math.ceil(visible.length/catalogPageSize));
+      catalogPage=Math.min(Math.max(1,catalogPage),pages);
+      const shown=visible.slice((catalogPage-1)*catalogPageSize,catalogPage*catalogPageSize);
       return `<header class="lg-heading"><div><small>本体管理 / Logic</small><h1>业务逻辑 <span>${items.length}</span></h1></div><span class="lg-help" tabindex="0" title="同一 Logic 资产支持规则、代码或可视化编排，共用契约、版本与运行记录。数据访问与执行权限由服务端校验。">?</span></header>
         <div class="lg-toolbar"><input type="search" name="search" aria-label="搜索 Logic" placeholder="搜索名称、标识、业务能力或对象" value="${esc(q)}"><select name="engineFilter" aria-label="驱动引擎"><option value="">引擎：全部</option><option value="rules" ${engineFilter==='rules'?'selected':''}>专家规则</option><option value="code" ${engineFilter==='code'?'selected':''}>代码</option><option value="ai" ${engineFilter==='ai'?'selected':''}>AI 推理</option></select><select name="statusFilter" aria-label="发布状态"><option value="">状态：全部</option><option value="published" ${statusFilter==='published'?'selected':''}>已发布</option><option value="draft" ${statusFilter==='draft'?'selected':''}>草稿</option></select>${btn('futian-template','从模板创建','',!!config.readOnly)}${btn('migrate','导入旧资产','',!!config.readOnly)}${btn('new','＋ 新建 Logic','primary',!!config.readOnly)}</div>
         ${error?`<div class="lg-error" role="alert">${esc(error)} ${btn('retry','重试')}</div>`:''}
-        <div class="lg-table-wrap"><table><thead><tr><th>逻辑名称 / 标识</th><th>I/O 契约</th><th>驱动引擎</th><th>业务能力域</th><th>版本</th><th>发布状态</th></tr></thead><tbody>${shown.map(a=>`<tr><td><button class="lg-link" data-open="${esc(a.id)}">${esc(a.name)}</button><code class="lg-id">${esc(a.id)}</code></td><td><code>${esc(signature(a))}</code></td><td>${badge(a.resolution==='hybrid'?'规则 + AI 兜底':a.engine==='rules'?'规则 / 表达式':a.engine==='code'?'代码':'可视化编排',a.engine)}</td><td>${esc(a.ability)}</td><td><code>${esc(a.version||'—')}</code></td><td>${badge(pub(a),pubClass(a))}</td></tr>`).join('')||`<tr><td colspan="6" class="lg-empty">${loading?'正在读取 Logic…':'没有匹配的 Logic'}</td></tr>`}</tbody></table></div><footer class="lg-footer"><span>${visible.length} 项 · 共享契约、版本与运行记录</span>${pages>1?`<div>${btn('previous','←','',catalogPage===1)} <span>${catalogPage} / ${pages}</span> ${btn('next','→','',catalogPage===pages)}</div>`:''}</footer>`;
+        <div class="lg-table-wrap"><table><thead><tr><th>逻辑名称 / 标识</th><th>I/O 契约</th><th>驱动引擎</th><th>业务能力域</th><th>版本</th><th>发布状态</th></tr></thead><tbody>${shown.map(a=>`<tr><td><button class="lg-link" data-open="${esc(a.id)}">${esc(a.name)}</button><code class="lg-id">${esc(a.id)}</code></td><td><code>${esc(signature(a))}</code></td><td>${badge(a.resolution==='hybrid'?'规则 + AI 兜底':a.engine==='rules'?'规则 / 表达式':a.engine==='code'?'代码':'可视化编排',a.engine)}</td><td>${esc(a.ability)}</td><td><code>${esc(a.version||'—')}</code></td><td>${badge(pub(a),pubClass(a))}</td></tr>`).join('')||`<tr><td colspan="6" class="lg-empty">${loading?'正在读取 Logic…':'没有匹配的 Logic'}</td></tr>`}</tbody></table></div>${pagination(visible.length,pages)}`;
     }
     function migrationDialog(){
       if(config.readOnly)return;
@@ -334,6 +347,11 @@
         }
         clearTest();return;
       }
+      if(el.name==='catalogPageSize'){
+        if(event.type!=='change')return;
+        catalogPageSize=Number(el.value);catalogPage=1;render();
+        host.querySelector('[name="catalogPageSize"]')?.focus();return;
+      }
       if(el.name==='search'||el.name==='engineFilter'||el.name==='statusFilter'){catalogPage=1;if(el.name==='search')q=el.value;if(el.name==='engineFilter')engineFilter=el.value;if(el.name==='statusFilter')statusFilter=el.value;const pos=el.selectionStart;render();const next=host.querySelector(`[name="${el.name}"]`);next?.focus();if(pos!=null&&next?.type==='search')next.setSelectionRange(pos,pos);return;}
       if(!editable())return;
       if(el.name==='ruleMode'){current.ruleMode=el.value;invalidate();render();return;}
@@ -403,7 +421,13 @@
       if(action==='change-mode'){if(canLeave()){if(config.onChangeMode)config.onChangeMode();else{const url=new URL(location.href);url.searchParams.set('ux_mode','change');location.assign(url.href);}}return;}
       if(action==='inspect-config'){void run(true);return;}
       if(b.dataset.testCase!=null){const test=current.tests[Number(b.dataset.testCase)];sample=test[1]||'';trace=[];result=null;notice='已填入样例正文；预期结果不作为实际执行记录。';render();return;}
-      if(action==='previous'||action==='next'){catalogPage+=action==='next'?1:-1;render();return;}
+      if(action==='previous'||action==='next'){
+        catalogPage+=action==='next'?1:-1;
+        render();
+        const pager=host.querySelector('.lg-pagination');
+        (pager.querySelector(`[data-action="${action}"]:enabled`)||pager.querySelector('button:enabled'))?.focus();
+        return;
+      }
       if(action==='futian-template'){captureBuilder();futianTemplate();return;}
       if(action==='new'){createDialog();return;}if(action==='migrate'){migrationDialog();return;}if(action==='fork'){fork();return;}if(action==='save'){save();return;}if(action==='run'){void run();return;}
       if(action==='back'&&canLeave()){const id=current.id;current=null;dirty=false;runSerial++;pending=false;render();config.onSelect?.('');host.querySelector(`[data-open="${CSS.escape(id)}"]`)?.focus();return;}

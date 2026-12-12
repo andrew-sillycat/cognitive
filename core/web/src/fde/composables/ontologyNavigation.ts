@@ -1,3 +1,4 @@
+import { newPageState } from './useLocalList'
 import type { InjectionKey, ShallowRef } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
@@ -13,7 +14,13 @@ export type ResourceCounts = Partial<Record<'interfaces' | 'shared' | 'groups', 
 export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
 
 export function emptyCatalogFilters(base = '') {
-  return { base, entity: '', relation: '', struct: '', property: '', interfaces: '', shared: '' }
+  return {
+    base, entity: '', relation: '', struct: '', property: '', interfaces: '', shared: '',
+    pages: {
+      entity: newPageState(), relation: newPageState(), struct: newPageState(),
+      property: newPageState(), interfaces: newPageState(), shared: newPageState()
+    }
+  }
 }
 export const catalogFiltersKey: InjectionKey<ReturnType<typeof emptyCatalogFilters>> = Symbol('catalogFilters')
 

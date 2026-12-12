@@ -27,8 +27,8 @@ onBeforeRouteUpdate((to,from)=>to.query.scope===from.query.scope&&to.query.works
 watch([()=>route.query.scope,()=>route.query.workspace_id,()=>route.query.ux_mode],install)
 onMounted(async()=>{
  try{
-  if(!document.querySelector('link[data-function-styles]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/function-workbench.css?rev=20261020-consistency';css.dataset.functionStyles='';document.head.append(css)}
-  if(!(window as FunctionWindow).CognitiveFunctionWorkbench)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/function-workbench.js?rev=20261020-consistency';script.onload=()=>resolve();script.onerror=()=>reject(Error('Functions 编辑器加载失败。'));document.head.append(script)})
+  if(!document.querySelector('link[data-function-styles]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/function-workbench.css?rev=20261213-pagination';css.dataset.functionStyles='';document.head.append(css)}
+  if(!(window as FunctionWindow).CognitiveFunctionWorkbench)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/function-workbench.js?rev=20261213-pagination';script.onload=()=>resolve();script.onerror=()=>reject(Error('Functions 编辑器加载失败。'));document.head.append(script)})
   await install()
  }catch(e){error.value=e instanceof Error?e.message:String(e)}
 })

@@ -4,10 +4,13 @@
     <p class="intro">按业务主题归集对象、关系、逻辑和行动等定义。一个定义可以加入多个分组。</p>
     <div v-if="error" class="error" role="alert">{{ error }} <n-button size="small" @click="load">重试</n-button></div>
     <div v-else class="layout">
-      <aside v-if="groups.length"><n-input v-model:value="search" placeholder="搜索分组…" aria-label="搜索分组" /><button v-for="group in filtered" :key="group.id" type="button" :class="{active:selected?.id===group.id}" @click="selectedID=group.id"><span>{{ group.name }}</span><small>{{ group.members.length }}</small></button><p v-if="!loading&&!filtered.length" class="empty">没有匹配的分组。</p></aside>
+      <aside v-if="groups.length"><n-input v-model:value="search" placeholder="搜索分组…" aria-label="搜索分组" /><button v-for="group in groupPage.items" :key="group.id" type="button" :class="{active:selected?.id===group.id}" @click="selectedID=group.id"><span>{{ group.name }}</span><small>{{ group.members.length }}</small></button><p v-if="!loading&&!filtered.length" class="empty">没有匹配的分组。</p>
+        <ListPagination v-bind="groupPage.controls" label="资产分组分页" />
+      </aside>
       <main v-if="selected"><div class="detail-head"><div><h2>{{ selected.name }}</h2><p>{{ selected.description || '暂无说明' }}</p></div><n-button size="small" @click="edit(selected)">维护分组</n-button></div>
         <nav><button v-for="tab in tabs" :key="tab.kind" type="button" :class="{active:kind===tab.kind}" @click="kind=tab.kind">{{ tab.name }} <small>{{ tab.kind==='all'?selected.members.length:selected.counts[tab.kind]||0 }}</small></button></nav>
-        <table><thead><tr><th>资产</th><th>类型</th><th>版本</th><th>操作</th></tr></thead><tbody><tr v-for="member in members" :key="JSON.stringify(member)"><td><router-link :to="memberRoute(member)">{{ member.id }}</router-link></td><td>{{ kindName(member.kind) }}</td><td><code>{{ member.version || '—' }}</code></td><td><AssetGroups :asset="member" @changed="load" /></td></tr></tbody></table>
+        <table><thead><tr><th>资产</th><th>类型</th><th>版本</th><th>操作</th></tr></thead><tbody><tr v-for="member in memberPage.items" :key="JSON.stringify(member)"><td><router-link :to="memberRoute(member)">{{ member.id }}</router-link></td><td>{{ kindName(member.kind) }}</td><td><code>{{ member.version || '—' }}</code></td><td><AssetGroups :asset="member" @changed="load" /></td></tr></tbody></table>
+        <ListPagination v-bind="memberPage.controls" label="分组成员分页" />
         <p v-if="!members.length" class="empty">暂无资产。在对应资产目录使用“调整分组”添加成员。</p>
       </main>
       <div v-else class="empty groups-empty" role="status">{{ loading ? '正在读取分组…' : groups.length ? '请选择分组查看关联定义。' : '当前工作区暂无资产分组。' }}</div>
@@ -19,6 +22,8 @@
   </section>
 </template>
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { resourceCountsKey } from '../composables/ontologyNavigation'
 import { computed,inject,onBeforeUnmount,onMounted,reactive,ref,watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -30,8 +35,10 @@ const groups=ref<AssetGroup[]>([]),selectedID=ref(''),search=ref(''),loading=ref
 const form=reactive({name:'',description:''})
 const tabs:Array<{kind:AssetKind|'all';name:string}>=[{kind:'all',name:'全部'},{kind:'terminology',name:'Terminology'},{kind:'value_type',name:'Value Types'},{kind:'object_type',name:'Object Types'},{kind:'logic',name:'Logic'},{kind:'link_type',name:'Link Types'},{kind:'action_type',name:'Action Types'},{kind:'function',name:'Functions'}]
 const filtered=computed(()=>groups.value.filter(g=>(g.name+' '+g.description).toLowerCase().includes(search.value.toLowerCase())))
-const selected=computed(()=>filtered.value.find(g=>g.id===selectedID.value)||filtered.value[0])
+const groupPage = useLocalList(() => filtered.value, () => [search.value, scope.value])
+const selected = computed(() => groupPage.items.find(g => g.id === selectedID.value) ?? groupPage.items[0])
 const members=computed(()=>selected.value?.members.filter(m=>kind.value==='all'||kind.value===m.kind)||[])
+const memberPage = useLocalList(() => members.value, () => [selected.value?.id, kind.value])
 function kindName(k:string){return tabs.find(t=>t.kind===k)?.name||k}
 function memberRoute(m:AssetRef){const names:Record<string,string>={terminology:'CognitiveGlossary',value_type:'CognitiveDataStandards',object_type:'CognitiveBusinessMap',logic:'CognitiveBusinessMap',link_type:'CognitiveBusinessMap',action_type:'CognitiveBusinessMap',function:'CognitiveFunctions'};const pages:Record<string,string>={object_type:'entities',logic:'logic',link_type:'relations',action_type:'actions'};return {name:names[m.kind],query:{...scope.value,group:selected.value?.id,...(pages[m.kind]?{page:pages[m.kind]}:{})}}}
 const counts = inject(resourceCountsKey)
@@ -71,7 +78,7 @@ header, .detail-head { flex-wrap: wrap; }
 }
 @container (max-width: 740px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  aside { display: flex; align-items: center; gap: 6px; overflow: auto; }
+  aside { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
   aside > * { flex: none; }
   aside .n-input { width: 165px; }
   aside button { width: auto; margin: 0; gap: 6px; }

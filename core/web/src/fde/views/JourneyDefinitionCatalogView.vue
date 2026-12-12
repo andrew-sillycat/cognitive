@@ -28,7 +28,7 @@
     <section v-if="loading" class="empty-state" role="status"><strong>正在读取 Journey 定义</strong><span>从项目草稿和不可变 Release 汇总真实语义资产…</span></section>
     <section v-else-if="!filteredRows.length" class="empty-state"><span class="empty-mark">J</span><strong>{{ rows.length ? '没有匹配的 Journey 定义' : '还没有 Journey 定义' }}</strong></section>
     <section v-else class="journey-list" aria-label="Journey 定义列表">
-      <article v-for="row in filteredRows" :key="row.key" class="journey-card">
+      <article v-for="row in journeyPage.items" :key="row.key" class="journey-card">
         <div class="journey-card-mark">J</div>
         <div class="journey-card-main">
           <div class="journey-title"><h2>{{ row.title }}</h2><span :class="['state-badge', row.published ? 'published' : 'draft']">{{ row.published ? '已发布' : '待确认' }}</span></div>
@@ -37,11 +37,14 @@
         </div>
         <div class="journey-card-side"><span>{{ row.trackedObject || '未声明跟踪对象' }}</span></div>
       </article>
+      <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
     </section>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed, onMounted, ref } from 'vue'
 import { getFactoryWorkspaceCognition, getFactoryWorkspaceDraft, listFactoryWorkspaceReleases, listFactoryWorkspaces, type FactoryReleaseRecord, type FactoryWorkspaceRecord } from '../api/factoryWorkspace.api'
 import { ServiceStateEnum } from '../types'
@@ -83,6 +86,8 @@ const filteredRows = computed(() => {
     return [row.title, row.reason, row.source, row.trackedObject, row.projectName].some(value => value.toLowerCase().includes(keyword))
   })
 })
+
+const journeyPage = useLocalList(() => filteredRows.value, () => [search.value, activeTab.value])
 
 function parseCandidates(raw: string | undefined): Array<Record<string, unknown>> {
   if (!raw) return []

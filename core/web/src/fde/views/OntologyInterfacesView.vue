@@ -36,7 +36,7 @@
           <span>{{ shared ? '声明接口' : '共享属性' }}</span>
           <span>实现对象</span>
         </div>
-        <article v-for="{ contract, property } in rows" :key="JSON.stringify([contract.name, property])">
+        <article v-for="{ contract, property } in page.items" :key="JSON.stringify([contract.name, property])">
           <template v-if="shared">
             <strong><code>{{ property }}</code></strong>
             <router-link :to="{ name: 'CognitiveOntologyInterfaces', query: { ...context, interface: contract.name } }">
@@ -67,11 +67,14 @@
           </div>
         </article>
       </template>
+      <ListPagination v-bind="page.controls" :label="title + '分页'" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { operationalApi, OperationalApiError, type OperationalOverviewResponse } from '../api/operational.api'
@@ -100,6 +103,11 @@ const rows = computed(() => contracts.value.flatMap(contract => {
   return keys.filter(key => search.includes(term.value) || key.toLowerCase().includes(term.value))
     .map(property => ({ contract, property }))
 }))
+
+const interfacePage = useLocalList(() => shared.value ? [] : rows.value, () => filters.interfaces, () => filters.pages.interfaces)
+const sharedPage = useLocalList(() => shared.value ? rows.value : [], () => filters.shared, () => filters.pages.shared)
+const page = computed(() => shared.value ? sharedPage : interfacePage)
+watch(focus, () => { filters.pages[shared.value ? 'shared' : 'interfaces'].offset = 0 })
 
 let request = 0
 async function load() {

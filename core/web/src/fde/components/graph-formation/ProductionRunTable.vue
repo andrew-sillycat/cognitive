@@ -12,7 +12,7 @@
       </div>
       <div v-if="!runs.length" class="pr-empty">尚无正式运行。请从“版本”页选择一个不可变版本启动。</div>
       <div v-else class="pr-list">
-        <article v-for="run in runs" :key="run.id" :class="['pr-card', run.status]">
+        <article v-for="run in runPage.items" :key="run.id" :class="['pr-card', run.status]">
           <button class="pr-summary" type="button" @click="toggleRun(run.id, run.status)">
             <span><small>VERSION</small><b>rev {{ run.revision }}</b></span>
             <span class="pr-id"><small>RUN</small><code>{{ run.id }}</code></span>
@@ -100,11 +100,14 @@
           </div>
         </article>
       </div>
+      <ListPagination v-bind="runPage.controls" label="正式运行记录分页" />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../ListPagination.vue'
+import { useLocalList } from '../../composables/useLocalList'
 import { NButton, NCheckbox, NPopconfirm, NSelect } from 'naive-ui'
 import { computed, ref } from 'vue'
 import type { PipelineArtifactRefContract, PipelineProductionRunsResponse, PipelineProductionRunStatus, PipelineReviewCandidateContract, PipelineRunReviewContract } from '../../api/graphFormation.api'
@@ -120,6 +123,7 @@ const expandedId = ref<string | null>(null)
 const selectedByRun = ref<Record<string, string[]>>({})
 const targetFilterByRun = ref<Record<string, string>>({})
 const runs = computed(() => props.runsResult.data?.items ?? [])
+const runPage = useLocalList(() => runs.value, () => runs.value[0]?.task_id)
 
 function toggleRun(runId: string, status: PipelineProductionRunStatus) {
   const opening = expandedId.value !== runId

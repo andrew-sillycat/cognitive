@@ -16,7 +16,7 @@
         <option value="ofd">ofd</option>
       </select>
       <input v-model="searchQuery" class="inp inp-sm inp-search" placeholder="搜文件名/标签…">
-      <span class="fcnt">显示 {{ filteredFiles.length }} / {{ files.length }}</span>
+      <span class="fcnt">匹配 {{ filteredFiles.length }} / {{ files.length }}</span>
     </div>
     <div class="tbl-wrap">
       <table class="ftbl">
@@ -31,7 +31,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="f in filteredFiles" :key="f.name">
+          <tr v-for="f in filePage.items" :key="f.name">
             <td><span :class="['light-dot', f.status]"></span><span :class="['fstat', f.status]">{{ statusLabel(f.status) }}</span></td>
             <td><div class="fname" :title="f.name">{{ f.name }}</div></td>
             <td><span class="f-ext">.{{ f.ext }}</span></td>
@@ -46,10 +46,13 @@
         </tbody>
       </table>
     </div>
+    <ListPagination v-bind="filePage.controls" label="采集文件分页" />
   </div>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../ListPagination.vue'
+import { useLocalList } from '../../composables/useLocalList'
 import { computed, ref } from 'vue'
 import type { CollectorFileItem, CollectorLight, FileImportance, FileTagKind } from '../../types'
 import { CollectorLightEnum, FileImportanceEnum, FileTagKindEnum } from '../../types'
@@ -68,6 +71,8 @@ const filteredFiles = computed(() => {
     return true
   })
 })
+
+const filePage = useLocalList(() => filteredFiles.value, () => [filterStatus.value, filterType.value, searchQuery.value])
 
 function statusLabel(status: CollectorLight) {
   return { [CollectorLightEnum.Green]: '已完成', [CollectorLightEnum.Yellow]: '进行中', [CollectorLightEnum.Red]: '失败', [CollectorLightEnum.White]: '排队' }[status]

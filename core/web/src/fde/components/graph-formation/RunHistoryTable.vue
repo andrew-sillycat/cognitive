@@ -8,7 +8,7 @@
     <template v-else>
       <div v-if="!runs.length" class="rh-empty">尚无样本试跑。保存并验证当前 revision 后，从设计页启动一次试跑。</div>
       <div v-else class="run-list">
-        <article v-for="run in runs" :key="run.id" :class="['run-card', { expanded: expandedId === run.id }]">
+        <article v-for="run in runPage.items" :key="run.id" :class="['run-card', { expanded: expandedId === run.id }]">
           <button class="run-summary" type="button" @click="expandedId = expandedId === run.id ? null : run.id">
             <span class="run-revision"><small>REVISION</small><b>rev {{ run.revision }}</b></span>
             <span class="run-time"><small>开始时间</small><code>{{ run.result.started_at }}</code></span>
@@ -51,6 +51,7 @@
           </div>
         </article>
       </div>
+      <ListPagination v-bind="runPage.controls" label="样本运行记录分页" />
     </template>
 
     <NDrawer v-model:show="inspectorVisible" placement="bottom" height="min(70vh, 680px)">
@@ -101,6 +102,8 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../ListPagination.vue'
+import { useLocalList } from '../../composables/useLocalList'
 import { NButton, NDrawer, NDrawerContent } from 'naive-ui'
 import { computed, ref } from 'vue'
 import type { GraphFormationRunsResponse, PipelineSampleNodeResultContract, PipelineSampleRunContract } from '../../api/graphFormation.api'
@@ -116,6 +119,7 @@ const inspectorVisible = ref(false)
 const selectedRun = ref<PipelineSampleRunContract | null>(null)
 const selectedNode = ref<PipelineSampleNodeResultContract | null>(null)
 const runs = computed<PipelineSampleRunContract[]>(() => props.runsResult.data?.items ?? [])
+const runPage = useLocalList(() => runs.value, () => runs.value[0]?.task_id)
 const previewRows = computed(() => selectedNode.value?.preview ?? [])
 const previewColumns = computed(() => {
   const keys = new Set<string>()

@@ -45,3 +45,9 @@
 @media(max-width:700px){.fx-modes{grid-template-columns:1fr}.fx-mode-card b small{display:inline;margin-left:5px}.fx-test-fields{grid-template-columns:1fr}.fx-version-layout{grid-template-columns:1fr}.fx-version-detail{padding:18px 0 0;border-left:0;border-top:1px solid var(--fx-line)}.fx-scope-fields{margin-left:23px;padding-left:12px}.fx-diff{grid-template-columns:1fr}.fx-toolbar select{max-width:none}}
 
 .fx-stub pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.fx-pagination,.fx-pagination>div,.fx-pagination label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.fx-pagination{padding:12px 2px;gap:10px 16px;color:#526079;font-size:12px;font-variant-numeric:tabular-nums}
+.fx-pagination>span{margin-right:auto}
+.fx-pagination>div{margin-left:auto}
+.fx-pagination button,.fx-pagination select{height:32px;padding:4px 10px}
+.fx-pagination span{white-space:nowrap}

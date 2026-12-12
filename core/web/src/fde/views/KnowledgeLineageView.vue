@@ -95,13 +95,14 @@
                   <tr><th>项</th><th>来源</th><th>规则</th></tr>
                 </thead>
                 <tbody>
-                  <tr v-for="field in selectedFactAsset?.fields" :key="field.name">
+                  <tr v-for="field in fieldPage.items" :key="field.name">
                     <td><strong>{{ field.name }}</strong></td>
                     <td>{{ field.source }}</td>
                     <td>{{ field.rule }}</td>
                   </tr>
                 </tbody>
               </table>
+              <ListPagination v-bind="fieldPage.controls" label="字段来源分页" />
             </section>
 
             <section class="bridge">
@@ -144,12 +145,13 @@
                   <tr><th>材料</th><th>内容</th></tr>
                 </thead>
                 <tbody>
-                  <tr v-for="material in selectedDesignAsset?.materials" :key="material.name">
+                  <tr v-for="material in materialPage.items" :key="material.name">
                     <td><strong>{{ material.name }}</strong></td>
                     <td>{{ material.content }}</td>
                   </tr>
                 </tbody>
               </table>
+              <ListPagination v-bind="materialPage.controls" label="设计材料分页" />
             </section>
           </template>
         </div>
@@ -214,11 +216,12 @@
           <section class="section">
             <div class="section-title">读取的事实 · projected_facts</div>
             <div class="fact-grid">
-              <button v-for="fact in selectedTrace.facts" :key="fact.name" type="button" class="fact-card" @click="jumpToFact(fact.assetId)">
+              <button v-for="fact in factPage.items" :key="fact.name" type="button" class="fact-card" @click="jumpToFact(fact.assetId)">
                 <strong>{{ fact.name }} = {{ fact.value }}</strong>
                 <p>{{ fact.source }}<br>点击后进入事实来源。</p>
               </button>
             </div>
+            <ListPagination v-bind="factPage.controls" label="投影事实分页" />
             <div class="bridge compact-bridge">
               <div class="bridge-text"><strong>交汇命脉：</strong>projected_facts 必须带 entity_id + property + provenance_ref；裸值无法钻到事实来源。</div>
             </div>
@@ -227,7 +230,7 @@
           <section class="section">
             <div class="section-title">推理链 · rule_evaluations</div>
             <div class="rule-list">
-              <div v-for="rule in selectedTrace.rules" :key="rule.name" :class="['rule-node', rule.status]">
+              <div v-for="rule in rulePage.items" :key="rule.name" :class="['rule-node', rule.status]">
                 <div class="rule-head">
                   <div>
                     <div class="rule-name">{{ rule.status === 'matched' ? '✓' : '✗' }} {{ rule.name }}</div>
@@ -237,6 +240,7 @@
                 </div>
               </div>
             </div>
+            <ListPagination v-bind="rulePage.controls" label="规则评估分页" />
           </section>
 
           <section class="section">
@@ -261,6 +265,7 @@ import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NInput, NSelect } from 'naive-ui'
 import { computed, onMounted, ref, watch } from 'vue'
 import CognitivePageHeader from '../components/CognitivePageHeader.vue'
+import { useLocalList } from '../composables/useLocalList'
 import ListPagination from '../components/ListPagination.vue'
 import { getLineageDesignAssets, getLineageFactAssets, getLineageReasoningTraces } from '../api/lineage.api'
 import { ServiceStateEnum } from '../types'
@@ -493,6 +498,10 @@ const selectedAsset = computed(() => displayedAssets.value.find((asset) => asset
 const selectedFactAsset = computed(() => selectedAsset.value as FactAsset | undefined)
 const selectedDesignAsset = computed(() => selectedAsset.value as DesignAsset | undefined)
 const selectedTrace = computed(() => reasoningTraces.value.find((trace) => trace.id === selectedTraceId.value) ?? reasoningTraces.value[0])
+const fieldPage = useLocalList(() => selectedFactAsset.value?.fields ?? [], () => selectedAsset.value?.id)
+const materialPage = useLocalList(() => selectedDesignAsset.value?.materials ?? [], () => selectedAsset.value?.id)
+const factPage = useLocalList(() => selectedTrace.value?.facts ?? [], () => selectedTrace.value?.id)
+const rulePage = useLocalList(() => selectedTrace.value?.rules ?? [], () => selectedTrace.value?.id)
 const factSourceChain = computed<ChainNode[]>(() => {
   const asset = selectedFactAsset.value
   if (!asset) return []

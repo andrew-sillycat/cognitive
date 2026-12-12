@@ -140,7 +140,7 @@
       <!-- 库表数据源卡片 -->
       <div class="ov-grp-title">🗄 {{ t('cognitive.metadataGovernance.ovGrpDb') }}</div>
       <div v-if="classificationResult.data?.table_cards.length" class="ov-card-grid">
-        <article v-for="card in classificationResult.data.table_cards" :key="card.id" class="ov-class-card">
+        <article v-for="card in tablePage.items" :key="card.id" class="ov-class-card">
           <div class="ov-card-head"><strong>{{ card.name }}</strong><span :class="['status-badge', cardStatusTone(card.status)]">{{ cardStatusLabel(card.status) }}</span></div>
           <div class="ov-card-source">{{ card.src }} · {{ card.src_type }}</div>
           <div class="ov-card-class">{{ card.classification || '未形成分类' }} <small v-if="card.confidence">{{ Math.round(card.confidence * 100) }}%</small></div>
@@ -154,11 +154,12 @@
         </article>
       </div>
       <div v-else class="ov-card-gap compact">当前运行没有可分类的库表对象。</div>
+      <ListPagination v-bind="tablePage.controls" label="库表分类结果分页" />
 
       <!-- 文件数据源卡片 -->
       <div class="ov-grp-title">📁 {{ t('cognitive.metadataGovernance.ovGrpFile') }}</div>
       <div v-if="classificationResult.data?.file_cards.length" class="ov-card-grid">
-        <article v-for="card in classificationResult.data.file_cards" :key="card.id" class="ov-class-card">
+        <article v-for="card in filePage.items" :key="card.id" class="ov-class-card">
           <div class="ov-card-head"><strong>{{ card.name }}</strong><span :class="['status-badge', cardStatusTone(card.status)]">{{ cardStatusLabel(card.status) }}</span></div>
           <div class="ov-card-source">{{ card.src }} · {{ card.src_type }}</div>
           <div class="ov-card-class">{{ card.status === 'content_required' ? '需补正文或文件画像' : (card.classification || '未形成分类') }}</div>
@@ -167,6 +168,7 @@
         </article>
       </div>
       <div v-else class="ov-card-gap compact">当前运行没有文件对象；没有正文的文件不会被强行分类。</div>
+      <ListPagination v-bind="filePage.controls" label="文件分类结果分页" />
 
       <div class="ov-footnote">{{ t('cognitive.metadataGovernance.ovFootnote') }}</div>
     </div>
@@ -221,7 +223,7 @@
           <template v-else>
             <NEmpty v-if="!filteredObjects.length" :description="t('cognitive.businessTwin.service.emptyDescription')" />
             <div
-              v-for="obj in filteredObjects"
+              v-for="obj in sourcePage.items"
               :key="obj.id"
               :class="['entity-list-item', { active: selectedObjectId === obj.id, pending: !obj.biz }]"
               @click="selectObject(obj.id)">
@@ -234,6 +236,7 @@
                 <span class="eli-pct">{{ mappedPct(obj) }}%</span>
               </div>
             </div>
+            <ListPagination v-bind="sourcePage.controls" label="元数据画像来源列表分页" />
           </template>
         </div>
         <div class="entity-detail">
@@ -330,6 +333,8 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { createLogger } from '@dintal/common'
 import { NEmpty, useMessage } from 'naive-ui'
@@ -495,6 +500,7 @@ const filteredObjects = computed<MetadataGovernanceObject[]>(() => {
 })
 
 // ── 选中对象 ────────────────────────────────────────────────────────────
+const sourcePage = useLocalList(() => filteredObjects.value, () => [selectedSrc.value, currentView.value, activeGap.value])
 const selectedObject = computed<MetadataGovernanceObject | null>(() => {
   return allObjects.value.find(o => o.id === selectedObjectId.value) ?? null
 })
@@ -570,6 +576,8 @@ async function decideCard(card: GovernanceClassifyCardContract, decision: 'confi
 }
 
 const classificationReport = computed(() => classificationResult.value.data)
+const tablePage = useLocalList(() => classificationReport.value?.table_cards ?? [], () => classificationReport.value?.run_id)
+const filePage = useLocalList(() => classificationReport.value?.file_cards ?? [], () => classificationReport.value?.run_id)
 const classificationTargets = computed(() => {
   const cards = [...(classificationReport.value?.table_cards ?? []), ...(classificationReport.value?.file_cards ?? [])]
   const domains = domainsResult.value.data?.map(domain => domain.name) ?? []

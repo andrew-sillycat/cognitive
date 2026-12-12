@@ -125,7 +125,7 @@
             <span class="st-col st-col-ops"></span>
           </div>
           <div
-            v-for="pack in listResult.data.items"
+            v-for="pack in packPage.items"
             :key="pack.id"
             :class="['st-row', { current: isCurrentPack(pack.id) }]">
             <span class="st-col st-col-pack">
@@ -162,6 +162,8 @@
           </div>
         </div>
 
+        <ListPagination v-bind="packPage.controls" label="本地模型包分页" />
+
         <!-- 核对清单 + diff -->
         <div class="verify-wrap">
           <div class="verify-col">
@@ -174,12 +176,13 @@
               {{ t('cognitive.modelPackLoading.verifyEmpty') }}
             </div>
             <div v-else class="verify-list">
-              <div v-for="(item, i) in verifyResult.data.items" :key="i" :class="['verify-item', verifyItemClass(item.status)]">
+              <div v-for="(item, i) in verifyPage.items" :key="verifyPage.offset + i" :class="['verify-item', verifyItemClass(item.status)]">
                 <span class="verify-mark">{{ verifyItemMark(item.status) }}</span>
                 <span class="verify-label">{{ item.item }}</span>
                 <span v-if="item.detail" class="verify-detail">{{ item.detail }}</span>
               </div>
             </div>
+            <ListPagination v-bind="verifyPage.controls" label="模型包校验结果分页" />
           </div>
           <div class="verify-col">
             <div class="verify-col-title">{{ t('cognitive.modelPackLoading.diffTitle') }}</div>
@@ -196,12 +199,13 @@
                 <span class="dt-col dt-from">from</span>
                 <span class="dt-col dt-to">to</span>
               </div>
-              <div v-for="(row, i) in diffResult.data.rows" :key="i" class="dt-row">
+              <div v-for="(row, i) in diffPage.items" :key="diffPage.offset + i" class="dt-row">
                 <span class="dt-col dt-dim">{{ row.dimension }}</span>
                 <span :class="['dt-col', 'dt-from', diffCellClass(row.from_value, row.to_value)]">{{ dashIfNull(row.from_value) }}</span>
                 <span :class="['dt-col', 'dt-to', diffCellClass(row.from_value, row.to_value)]">{{ dashIfNull(row.to_value) }}</span>
               </div>
             </div>
+            <ListPagination v-bind="diffPage.controls" label="模型包差异结果分页" />
           </div>
         </div>
       </template>
@@ -270,17 +274,20 @@
       <template v-if="reasonPack">
         <div v-if="reasonPack.reason" class="reason-text">{{ reasonPack.reason }}</div>
         <div v-if="reasonPack.gaps.length" class="reason-gaps">
-          <div v-for="(g, i) in reasonPack.gaps" :key="i" class="reason-gap">
+          <div v-for="(g, i) in gapPage.items" :key="gapPage.offset + i" class="reason-gap">
             <span class="reason-gap-field">{{ g.field }}</span>
             <span class="reason-gap-reason">{{ g.reason }}</span>
           </div>
         </div>
+        <ListPagination v-bind="gapPage.controls" label="模型包兼容性缺口分页" />
       </template>
     </NModal>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { createLogger } from '@dintal/common'
 import { NButton, NEmpty, NInput, NModal, NRadio, NRadioGroup, NSelect, useMessage } from 'naive-ui'
@@ -325,6 +332,7 @@ const GAP_DIFF = { state: ServiceStateEnum.Gap, data: null, message: '' } as Ser
 
 const activeResult = ref<ServiceResult<ModelPackActiveContract>>({ ...GAP_ACTIVE })
 const listResult = ref<ServiceResult<ModelPackListContract>>({ ...GAP_LIST })
+const packPage = useLocalList(() => listResult.value.data?.items ?? [], () => null)
 const verifyResult = ref<ServiceResult<ModelPackVerifyResultContract>>({ ...GAP_VERIFY })
 const diffResult = ref<ServiceResult<ModelPackDiffContract>>({ ...GAP_DIFF })
 
@@ -348,6 +356,10 @@ const switching = ref(false)
 // 原因
 const reasonModalShow = ref(false)
 const reasonPack = ref<ModelPackItemContract | null>(null)
+
+const verifyPage = useLocalList(() => verifyResult.value.data?.items ?? [], () => activeResult.value.data?.id)
+const diffPage = useLocalList(() => diffResult.value.data?.rows ?? [], () => diffResult.value.data)
+const gapPage = useLocalList(() => reasonPack.value?.gaps ?? [], () => reasonPack.value?.id)
 
 // 缓存复位
 const resettingOntology = ref(false)

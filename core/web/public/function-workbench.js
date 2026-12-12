@@ -14,6 +14,7 @@
   function mount(host, config={}) {
     let active=true,rows=[],types=[],groups=[],current=null,saved='',dirty=false,tab='definition',search='',group=config.group||'',filter='all',loading=true,error='',formError='',result=null,resultStamp='',testing=false,saving=false;
     let testInputs='{}',expected='',changeVersion=false,testView='form',modeFilter='all',objectFilter=config.objectType||'',catalog={version:'',objects:[]},catalogError='',scopeSearch='',historyKey='';
+    let catalogPage=1,catalogPageSize=20;
     const events=new AbortController(),requestEvents=new AbortController();
     const ns=new URLSearchParams(config.scope||{scope:'enterprise'}).toString(),storageKey='cognitive-functions-demo-v1:'+ns;
     const fetcher=config.apiFetch||fetch;
@@ -96,6 +97,17 @@
       const versions=rows.filter(d=>d.spec.id===current.spec.id).sort((a,b)=>b.spec.version.localeCompare(a.spec.version,undefined,{numeric:true})),selected=versions.find(d=>keyOf(d)===historyKey)||versions[0];
       return '<section class="fx-history"><div class="fx-version-layout"><aside><h2>版本时间线</h2><ol class="fx-timeline">'+versions.map(d=>'<li class="'+(selected&&keyOf(selected)===keyOf(d)?'selected':'')+'"><button data-action="history" data-key="'+esc(keyOf(d))+'"><strong>'+esc(d.spec.version)+'</strong>'+publication(d)+'<small>r'+d.revision+' · '+esc(d.updated_at?new Date(d.updated_at).toLocaleString():'保存快照')+'</small></button></li>').join('')+'</ol>'+(!versions.length?'<p class="fx-note">保存草稿后显示版本记录。</p>':'')+'</aside><div class="fx-version-detail">'+(selected?'<div class="fx-section-title"><h2>'+esc(selected.spec.version)+' · 保存快照</h2><span class="fx-pill neutral">只读</span></div><code>'+esc(signature(selected))+'</code><details class="fx-contract-snapshot"><summary>查看契约快照</summary><pre>'+esc(JSON.stringify(selected.spec,null,2))+'</pre></details>':'')+'<h2 class="fx-reference-title">引用与影响</h2><div class="fx-reference-gap"><span>Logic</span><span>Action</span><span>Harness / Agent 工具</span></div><p class="fx-note">统一引用索引尚未接入，无法判断依赖数量及影响范围。当前不提供发布或停用操作。</p></div></div></section>';
     }
+    function pagination(total,pages){
+      return `<nav class="fx-pagination" aria-label="Functions 分页">
+        <span>共 ${total} 条</span>
+        <label>每页 <select name="catalogPageSize" aria-label="每页条数">${[10,20,50].map(size=>`<option ${size===catalogPageSize?'selected':''}>${size}</option>`).join('')}</select> 条</label>
+        <div>
+          <button type="button" class="fx-button" data-action="previous" ${catalogPage===1?'disabled':''}>上一页</button>
+          <span aria-live="polite" aria-atomic="true">${catalogPage} / ${pages}</span>
+          <button type="button" class="fx-button" data-action="next" ${catalogPage===pages?'disabled':''}>下一页</button>
+        </div>
+      </nav>`;
+    }
     function render(){
       if(!active)return;
       if(current){
@@ -103,12 +115,27 @@
         if(saving)host.querySelectorAll('input,select,textarea,button').forEach(control=>control.disabled=true);return;
       }
       const list=filtered();
-      host.innerHTML='<header class="fx-heading"><div><small>本体建模</small><h1>Functions <span>'+list.length+'</span></h1></div>'+(readOnly?'<button class="fx-button primary" data-action="change">提出变更</button>':'<button class="fx-button primary" data-action="create">＋ 新建 Function</button>')+'</header><div class="fx-toolbar"><input data-search aria-label="搜索 Functions" placeholder="搜索名称、标识或 I/O 签名…" value="'+esc(search)+'"><select data-object-filter aria-label="关联对象"><option value="">关联对象：全部</option>'+[...new Set(catalog.objects.map(o=>o.id).concat(rows.flatMap(d=>(d.spec.allowed_reads||[]).map(r=>r.object_type)),objectFilter?[objectFilter]:[]))].sort().map(id=>'<option value="'+esc(id)+'" '+(objectFilter===id?'selected':'')+'>'+esc(id)+'</option>').join('')+'</select><select data-mode-filter aria-label="筛选执行模式">'+[['all','全部模式'],['calculation','ƒ 纯计算'],['ontology_query','⚲ 本体查询']].map(([v,l])=>'<option value="'+v+'" '+(modeFilter===v?'selected':'')+'>'+l+'</option>').join('')+'</select><select data-group aria-label="筛选 Groups"><option value="">全部 Groups</option>'+groups.map(g=>'<option value="'+esc(g.id)+'" '+(group===g.id?'selected':'')+'>'+esc(g.name)+'</option>').join('')+'<option value="ungrouped" '+(group==='ungrouped'?'selected':'')+'>未分组</option></select><select data-kind-filter aria-label="筛选实现方式">'+[['all','全部实现'],['expression','Expression'],['python','Python'],['registered','Registered']].map(([v,l])=>'<option value="'+v+'" '+(filter===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+(error?'<p class="fx-error" role="alert">'+esc(error)+' <button data-action="reload" class="fx-text">重试</button></p>':'')+'<div class="fx-table-scroll"><table class="fx-directory"><thead><tr><th>Function</th><th>I/O Signature</th><th>执行模式</th><th>实现方式</th><th>版本</th><th>发布状态</th><th>Groups</th></tr></thead><tbody>'+list.map(d=>'<tr><td><button class="fx-open" data-action="open" data-key="'+esc(keyOf(d))+'">'+esc(d.spec.name)+'</button><code>'+esc(d.spec.id)+'</code></td><td><code>'+esc(signature(d))+'</code></td><td>'+modeBadge(d)+'</td><td><span class="fx-pill '+(status(d)==='未绑定'?'neutral':'')+'">'+esc(status(d))+'</span>'+(status(d)==='未绑定'?'<small class="fx-draft">'+esc({expression:'Expression',python:'Python',registered:'Registered'}[d.implementation.kind])+'</small>':'')+'</td><td><code>'+esc(d.spec.version)+'</code><small class="fx-draft">r'+d.revision+'</small></td><td>'+publication(d)+'</td><td><div class="fx-group-badges">'+membership(d).map(g=>'<span>'+esc(g.name)+'</span>').join('')+'</div><button class="fx-text" data-action="membership" data-key="'+esc(keyOf(d))+'">调整分组</button></td></tr>').join('')+'</tbody></table>'+(!list.length?'<p class="fx-empty">'+(loading?'正在读取 Functions…':error?'读取失败，请重试。':'暂无匹配的 Functions。')+'</p>':'')+'</div>';
+      const pages=Math.max(1,Math.ceil(list.length/catalogPageSize));
+      catalogPage=Math.min(Math.max(1,catalogPage),pages);
+      const shown=list.slice((catalogPage-1)*catalogPageSize,catalogPage*catalogPageSize);
+      host.innerHTML='<header class="fx-heading"><div><small>本体建模</small><h1>Functions <span>'+list.length+'</span></h1></div>'+(readOnly?'<button class="fx-button primary" data-action="change">提出变更</button>':'<button class="fx-button primary" data-action="create">＋ 新建 Function</button>')+'</header><div class="fx-toolbar"><input data-search aria-label="搜索 Functions" placeholder="搜索名称、标识或 I/O 签名…" value="'+esc(search)+'"><select data-object-filter aria-label="关联对象"><option value="">关联对象：全部</option>'+[...new Set(catalog.objects.map(o=>o.id).concat(rows.flatMap(d=>(d.spec.allowed_reads||[]).map(r=>r.object_type)),objectFilter?[objectFilter]:[]))].sort().map(id=>'<option value="'+esc(id)+'" '+(objectFilter===id?'selected':'')+'>'+esc(id)+'</option>').join('')+'</select><select data-mode-filter aria-label="筛选执行模式">'+[['all','全部模式'],['calculation','ƒ 纯计算'],['ontology_query','⚲ 本体查询']].map(([v,l])=>'<option value="'+v+'" '+(modeFilter===v?'selected':'')+'>'+l+'</option>').join('')+'</select><select data-group aria-label="筛选 Groups"><option value="">全部 Groups</option>'+groups.map(g=>'<option value="'+esc(g.id)+'" '+(group===g.id?'selected':'')+'>'+esc(g.name)+'</option>').join('')+'<option value="ungrouped" '+(group==='ungrouped'?'selected':'')+'>未分组</option></select><select data-kind-filter aria-label="筛选实现方式">'+[['all','全部实现'],['expression','Expression'],['python','Python'],['registered','Registered']].map(([v,l])=>'<option value="'+v+'" '+(filter===v?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'+(error?'<p class="fx-error" role="alert">'+esc(error)+' <button data-action="reload" class="fx-text">重试</button></p>':'')+'<div class="fx-table-scroll"><table class="fx-directory"><thead><tr><th>Function</th><th>I/O Signature</th><th>执行模式</th><th>实现方式</th><th>版本</th><th>发布状态</th><th>Groups</th></tr></thead><tbody>'+shown.map(d=>'<tr><td><button class="fx-open" data-action="open" data-key="'+esc(keyOf(d))+'">'+esc(d.spec.name)+'</button><code>'+esc(d.spec.id)+'</code></td><td><code>'+esc(signature(d))+'</code></td><td>'+modeBadge(d)+'</td><td><span class="fx-pill '+(status(d)==='未绑定'?'neutral':'')+'">'+esc(status(d))+'</span>'+(status(d)==='未绑定'?'<small class="fx-draft">'+esc({expression:'Expression',python:'Python',registered:'Registered'}[d.implementation.kind])+'</small>':'')+'</td><td><code>'+esc(d.spec.version)+'</code><small class="fx-draft">r'+d.revision+'</small></td><td>'+publication(d)+'</td><td><div class="fx-group-badges">'+membership(d).map(g=>'<span>'+esc(g.name)+'</span>').join('')+'</div><button class="fx-text" data-action="membership" data-key="'+esc(keyOf(d))+'">调整分组</button></td></tr>').join('')+'</tbody></table>'+(!list.length?'<p class="fx-empty">'+(loading?'正在读取 Functions…':error?'读取失败，请重试。':'暂无匹配的 Functions。')+'</p>':'')+'</div>'+pagination(list.length,pages);
     }
     function update(event){
       const t=event.target;
-      if(t.matches('[data-search]')){search=t.value;const position=t.selectionStart;render();const input=host.querySelector('[data-search]');input.focus();input.setSelectionRange(position,position);return}
-      if(t.matches('[data-group],[data-kind-filter],[data-mode-filter],[data-object-filter]')){if(t.hasAttribute('data-group')){group=t.value;config.onGroup?.(group)}else if(t.hasAttribute('data-mode-filter'))modeFilter=t.value;else if(t.hasAttribute('data-object-filter')){objectFilter=t.value;config.onObject?.(objectFilter)}else filter=t.value;render();return}
+      if(t.name==='catalogPageSize'){
+        catalogPageSize=Number(t.value);catalogPage=1;render();
+        host.querySelector('[name="catalogPageSize"]')?.focus();return;
+      }
+      if(t.matches('[data-search]')){catalogPage=1;search=t.value;const position=t.selectionStart;render();const input=host.querySelector('[data-search]');input.focus();input.setSelectionRange(position,position);return}
+      const selector=['[data-group]','[data-kind-filter]','[data-mode-filter]','[data-object-filter]'].find(attr=>t.matches(attr));
+      if(selector){
+        catalogPage=1;
+        if(t.hasAttribute('data-group')){group=t.value;config.onGroup?.(group)}
+        else if(t.hasAttribute('data-mode-filter'))modeFilter=t.value;
+        else if(t.hasAttribute('data-object-filter')){objectFilter=t.value;config.onObject?.(objectFilter)}
+        else filter=t.value;
+        render();host.querySelector(selector)?.focus();return;
+      }
       if(!current)return;
       if(t.hasAttribute('data-scope-search')){scopeSearch=t.value;const pos=t.selectionStart;render();const input=host.querySelector('[data-scope-search]');input.focus();input.setSelectionRange(pos,pos);return}
       if(t.dataset.test){if(t.dataset.test==='inputs')testInputs=t.value;else expected=t.value;setDirty(dirty);return}
@@ -163,6 +190,13 @@
     host.addEventListener('input',event=>{if(event.target.tagName!=='SELECT'&&!['checkbox','radio'].includes(event.target.type))update(event)},{signal:events.signal});host.addEventListener('change',event=>{if(event.target.tagName==='SELECT'||['checkbox','radio'].includes(event.target.type))update(event)},{signal:events.signal});
     // Select/checkbox input events also fire before change; process them only once.
     host.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button||button.disabled)return;const action=button.dataset.action;
+      if(action==='previous'||action==='next'){
+        catalogPage+=action==='next'?1:-1;
+        render();
+        const pager=host.querySelector('.fx-pagination');
+        (pager.querySelector(`[data-action="${action}"]:enabled`)||pager.querySelector('button:enabled'))?.focus();
+        return;
+      }
       if(action==='create')create();if(action==='reload')void load();if(action==='open'){const d=rows.find(d=>keyOf(d)===button.dataset.key);if(d)select(d)}
       if(action==='back'&&discard()){current=null;setDirty(false);formError='';render();config.onSelect?.('')}
       if(action==='tab'){tab=button.dataset.tab;render()}

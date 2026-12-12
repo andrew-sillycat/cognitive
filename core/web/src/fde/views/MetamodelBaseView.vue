@@ -39,7 +39,7 @@
       <div v-if="draftAssets.length" class="pb-body">
         <div class="pb-queue">
           <div
-            v-for="draft in draftAssets"
+            v-for="draft in draftPage.items"
             :key="draft.id"
             :class="['pb-card', { active: selectedDraftId === draft.id }]"
             @click="selectedDraftId = draft.id">
@@ -47,6 +47,7 @@
             <div class="pb-card-meta">来自 {{ draft.source_files.length }} 个文件 · {{ draft.table_count }} 张表 · {{ draft.field_count }} 字段</div>
             <span class="pb-card-status">{{ draftStatusLabel(draft.status) }}</span>
           </div>
+          <ListPagination v-bind="draftPage.controls" label="待绑定数据源草稿分页" />
         </div>
         <div class="pb-main">
           <div class="pb-section-title">绑定建议</div>
@@ -99,7 +100,7 @@
       <div v-for="group in groupedSources" :key="group.cat" class="cat-section">
         <div class="cat-section-head">
           <span class="cat-label">{{ group.icon }} {{ group.label }}</span>
-          <span class="cat-count">{{ group.items.length }}</span>
+          <span class="cat-count">{{ group.total }}</span>
           <span class="cat-line"></span>
         </div>
         <div class="cat-grid">
@@ -127,6 +128,7 @@
           </div>
         </div>
       </div>
+      <ListPagination v-bind="sourcePage.controls" label="接入数据源分页" />
     </template>
     <div v-else class="catalog-empty">
       <div v-if="listLoading" class="catalog-loading">
@@ -145,8 +147,9 @@
         </div>
         <table class="field-table">
           <thead><tr><th>角色</th><th>级别</th><th>授权人</th><th>过期</th></tr></thead>
-          <tbody><tr v-for="p in permissions" :key="p.role"><td>{{ p.role }}</td><td>{{ p.level }}</td><td>{{ p.granted_by }}</td><td>{{ p.expires }}</td></tr></tbody>
+          <tbody><tr v-for="p in permissionPage.items" :key="p.role"><td>{{ p.role }}</td><td>{{ p.level }}</td><td>{{ p.granted_by }}</td><td>{{ p.expires }}</td></tr></tbody>
         </table>
+        <ListPagination v-bind="permissionPage.controls" label="数据源权限分页" />
       </div>
     </div>
 
@@ -368,6 +371,8 @@
   </section>
 </template>
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { NButton, NDropdown, NInput, NInputNumber, NModal, NSelect, NUpload, useDialog, useMessage } from 'naive-ui'
 import type { UploadFileInfo } from 'naive-ui'
@@ -451,7 +456,7 @@ const filteredSources = computed(() => {
 
 const filteredCount = computed(() => filteredSources.value.length)
 
-const groupedSources = computed(() => {
+const sourceGroups = computed(() => {
   const groups: Record<string, DatasourceItemContract[]> = {}
   filteredSources.value.forEach(s => {
     if (!groups[s.category]) groups[s.category] = []
@@ -465,7 +470,15 @@ const groupedSources = computed(() => {
   }))
 })
 
+const sourcePage = useLocalList(() => sourceGroups.value.flatMap(group => group.items), () => [searchQuery.value, filterCat.value])
+const groupedSources = computed(() => sourceGroups.value.map(group => ({
+  ...group,
+  total: group.items.length,
+  items: sourcePage.items.filter(source => source.category === group.cat)
+})).filter(group => group.items.length))
+
 const draftAssets = ref<DataSupplyDraftAsset[]>([])
+const draftPage = useLocalList(() => draftAssets.value, () => null)
 const selectedDraftId = ref('')
 const draftSourceId = ref<string | null>(null)
 const selectedDraft = computed(() => draftAssets.value.find(draft => draft.id === selectedDraftId.value) || null)
@@ -538,6 +551,7 @@ async function loadDraftAssets() {
 
 const permissionsVisible = ref(false)
 const permissions = ref<DatasourcePermissionContract[]>([])
+const permissionPage = useLocalList(() => permissions.value, () => permissionsVisible.value)
 const testingId = ref('')
 
 async function selectSource(id: string) {

@@ -494,8 +494,9 @@ export function getFactoryRepositoryStatus(): Promise<ServiceResult<FactoryRepos
   return request<FactoryRepositoryStatus>('/api/cognitive/factory/repository')
 }
 
-export function listFactoryDatasets(status = 'parsed'): Promise<ServiceResult<FactoryDatasetCatalogResponse>> {
-  const query = new URLSearchParams({ page_size: '200' })
+export function listFactoryDatasets(status = 'parsed', pagination?: { page: number; pageSize: number }): Promise<ServiceResult<FactoryDatasetCatalogResponse>> {
+  const query = new URLSearchParams({ page_size: String(pagination?.pageSize ?? 200) })
+  if (pagination) query.set('page', String(pagination.page))
   if (status) query.set('status', status)
   return request<FactoryDatasetCatalogResponse>(`/api/cognitive/datasets?${query.toString()}`)
 }

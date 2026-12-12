@@ -58,13 +58,14 @@
           <span class="panel-count">{{ domains.length }} 个领域</span>
         </div>
         <div v-if="domains.length" class="domain-list">
-          <button v-for="domain in domains" :key="domain.name" :class="['domain-row', { selected: domainFilter === domain.name }]" type="button" @click="domainFilter = domain.name">
+          <button v-for="domain in domainPage.items" :key="domain.name" :class="['domain-row', { selected: domainFilter === domain.name }]" type="button" @click="domainFilter = domain.name">
             <span class="domain-name">{{ domain.name }}</span>
             <span class="domain-bar"><i :style="{ width: domainWidth(domain.entity_count) }" /></span>
             <b>{{ domain.entity_count }}</b>
           </button>
         </div>
         <div v-else class="empty-state">等待本体快照</div>
+        <ListPagination v-bind="domainPage.controls" label="企业知识域分页" />
       </article>
 
       <article class="panel graph-panel">
@@ -108,15 +109,16 @@
       <p v-if="diffError" class="diff-error" role="alert">{{ diffError }}</p>
       <section v-if="versionDiff" class="version-diff" aria-label="版本语义差异">
         <p>{{ versionDiff.base_revision || versionDiff.base_release_id }} → {{ versionDiff.target_release_id ? versionDiff.revision : `当前草稿 ${versionDiff.revision}` }}：新增 {{ versionDiff.added }} · 修改 {{ versionDiff.changed }} · 移除 {{ versionDiff.removed }}</p>
-        <details v-for="item in versionDiff.items" :key="item.id" class="diff-entry">
+        <details v-for="item in versionDiffPage.items" :key="item.id" class="diff-entry">
           <summary><span :class="['diff-status', item.status]">{{ item.status === 'added' ? '新增' : item.status === 'removed' ? '移除' : '修改' }}</span> {{ item.title || item.id }} <small>{{ item.kind }} · {{ item.id }}</small></summary>
           <p>{{ item.detail }}</p>
           <div class="diff-sides"><div><b>基线定义</b><pre>{{ item.before ? JSON.stringify(item.before, null, 2) : '此版本没有该定义' }}</pre></div><div><b>目标定义</b><pre>{{ item.after ? JSON.stringify(item.after, null, 2) : '此版本没有该定义' }}</pre></div></div>
         </details>
         <p v-if="!versionDiff.items.length">两个版本的定义相同。</p>
+        <ListPagination v-bind="versionDiffPage.controls" label="版本差异分页" />
       </section>
       <div v-if="filteredReleases.length" class="release-list">
-        <article v-for="release in filteredReleases" :key="`${release.workspace_id}-${release.release_id}`" class="release-row">
+        <article v-for="release in releasePage.items" :key="`${release.workspace_id}-${release.release_id}`" class="release-row">
           <div class="release-main">
             <strong>{{ release.workspace_name }}</strong>
             <small>{{ release.release_id }} · revision {{ release.revision }}</small>
@@ -131,11 +133,12 @@
         </article>
       </div>
       <div v-else-if="!releaseError" class="empty-state release-empty">{{ search ? '没有匹配的版本。' : '当前还没有已发布版本。' }}</div>
+      <ListPagination v-bind="releasePage.controls" label="版本历史分页" />
       <section class="commit-history" aria-label="设计提交历史">
         <div class="commit-history-head"><div><h3>设计提交</h3><p>提交保存工作区草稿的语义检查点；只有通过验证和评审的 Release 才能部署运行。</p></div><span class="panel-count">{{ filteredCommits.length }} 个提交</span></div>
         <div v-if="commitRowsLoading" class="empty-state commit-empty" role="status">正在读取提交历史…</div>
         <div v-else-if="filteredCommits.length" class="commit-list">
-          <article v-for="commit in filteredCommits" :key="`${commit.workspace_id}-${commit.commit_id}`" class="commit-row">
+          <article v-for="commit in commitPage.items" :key="`${commit.workspace_id}-${commit.commit_id}`" class="commit-row">
             <div class="commit-mark">●</div>
             <div class="commit-main"><strong>{{ commit.workspace_name }}</strong><small>{{ commit.commit_id }} · {{ commit.message }}</small></div>
             <div class="commit-meta"><span>分支</span><b>{{ commit.branch }}</b></div>
@@ -145,6 +148,7 @@
           </article>
         </div>
         <div v-else class="empty-state commit-empty">{{ search ? '没有匹配的设计提交。' : '当前还没有设计提交。' }}</div>
+        <ListPagination v-bind="commitPage.controls" label="设计提交历史分页" />
         <div v-if="commitRows.length" class="compare-controls commit-compare-controls">
           <label>项目<select v-model="commitCompareWorkspace"><option value="">选择项目</option><option v-for="project in commitProjects" :key="project.id" :value="project.id">{{ project.name }}</option></select></label>
           <label>基线提交<select v-model="commitCompareBase" :disabled="!commitCompareWorkspace"><option value="">选择基线</option><option v-for="commit in projectCommits" :key="commit.commit_id" :value="commit.commit_id">{{ commit.revision }} · {{ commit.commit_id }}</option></select></label>
@@ -153,12 +157,13 @@
         </div>
         <section v-if="commitDiff" class="version-diff commit-diff" aria-label="设计提交语义差异">
           <p>{{ commitDiff.base_commit_id }} → {{ commitDiff.target_commit_id }}：新增 {{ commitDiff.added }} · 修改 {{ commitDiff.changed }} · 移除 {{ commitDiff.removed }}</p>
-          <details v-for="item in commitDiff.items" :key="item.id" class="diff-entry">
+          <details v-for="item in commitDiffPage.items" :key="item.id" class="diff-entry">
             <summary><span :class="['diff-status', item.status]">{{ item.status === 'added' ? '新增' : item.status === 'removed' ? '移除' : '修改' }}</span> {{ item.title || item.id }} <small>{{ item.kind }} · {{ item.id }}</small></summary>
             <p>{{ item.detail }}</p>
             <div class="diff-sides"><div><b>基线提交</b><pre>{{ item.before ? JSON.stringify(item.before, null, 2) : '此提交没有该定义' }}</pre></div><div><b>目标提交</b><pre>{{ item.after ? JSON.stringify(item.after, null, 2) : '此提交没有该定义' }}</pre></div></div>
           </details>
           <p v-if="!commitDiff.items.length">两个设计提交的定义相同。</p>
+          <ListPagination v-bind="commitDiffPage.controls" label="提交差异分页" />
         </section>
         <div v-if="commitRows.length" class="compare-controls merge-controls">
           <label>合并项目<select v-model="mergeWorkspace"><option value="">选择项目</option><option v-for="project in commitProjects" :key="project.id" :value="project.id">{{ project.name }}</option></select></label>
@@ -191,8 +196,13 @@
           <label class="domain-select">定义类型<select v-model="activeKind"><option value="objects">对象定义</option><option value="relations">关系定义</option></select></label>
           <span class="panel-count">{{ activeKind === 'objects' ? filteredEntities.length : filteredRelations.length }} 项</span>
         </div>
-        <div v-if="activeKind === 'objects'" class="asset-list">
-          <button v-for="entity in filteredEntities" :key="entity.name" :class="['asset-row', { selected: selectedEntity?.name === entity.name }]" type="button" @click="selectEntity(entity)">
+        <div v-if="loadedCount < definitionTotal" class="load-more">
+          <span role="status">已加载 {{ loadedCount }} / {{ definitionTotal }} 项，筛选仅覆盖已加载内容。</span>
+          <button type="button" class="refresh-button" :disabled="loading || loadingMore" @click="loadMore">{{ loadingMore ? '读取中…' : '继续加载' }}</button>
+          <span v-if="loadMoreError" role="alert">{{ loadMoreError }}</span>
+        </div>
+        <div v-if="activeKind === 'objects'" :key="'objects-' + entityPage.offset" class="asset-list">
+          <button v-for="entity in entityPage.items" :key="entity.name" :class="['asset-row', { selected: selectedEntity?.name === entity.name }]" type="button" @click="selectEntity(entity)">
             <span class="asset-mark object-mark">O</span>
             <span class="asset-main"><strong>{{ entity.alias || entity.name }}</strong><small>{{ entity.name }} · {{ entity.domain_label || entity.domain }}</small></span>
             <span class="asset-stat"><b>{{ entity.property_count }}</b><small>属性</small></span>
@@ -202,8 +212,8 @@
           </button>
           <div v-if="!filteredEntities.length" class="empty-state">没有匹配的对象定义</div>
         </div>
-        <div v-else class="asset-list">
-          <button v-for="relation in filteredRelations" :key="relation.name" class="asset-row relation-row" type="button" @click="selectRelation(relation)">
+        <div v-else :key="'relations-' + relationPage.offset" class="asset-list">
+          <button v-for="relation in relationPage.items" :key="relation.name" class="asset-row relation-row" type="button" @click="selectRelation(relation)">
             <span class="asset-mark relation-mark">R</span>
             <span class="asset-main"><strong>{{ relation.name }}</strong><small>{{ relation.source }} <i>→</i> {{ relation.target }}</small></span>
             <span class="relation-cardinality">{{ relation.cardinality }}</span>
@@ -212,6 +222,8 @@
           </button>
           <div v-if="!filteredRelations.length" class="empty-state">没有匹配的关系定义</div>
         </div>
+        <ListPagination v-if="activeKind === 'objects'" v-bind="entityPage.controls" label="对象定义分页" />
+        <ListPagination v-else v-bind="relationPage.controls" label="关系定义分页" />
       </article>
 
       <aside class="panel detail-panel">
@@ -223,9 +235,21 @@
           <div class="detail-section"><span class="detail-label">资产摘要</span><p>{{ selectedEntity.source_summary || '该对象已进入企业本体快照，尚未绑定来源摘要。' }}</p></div>
           <div v-if="detailLoading" class="detail-loading">读取对象细节…</div>
           <template v-else-if="detail">
-            <div class="detail-section"><span class="detail-label">属性（{{ detail.properties.length }}）</span><div class="property-chips"><span v-for="property in detail.properties.slice(0, 8)" :key="property.key">{{ property.label || property.key }}</span></div></div>
-            <div class="detail-section"><span class="detail-label">关联关系（{{ detail.relations.length }}）</span><div class="detail-relations"><span v-for="relation in detail.relations.slice(0, 5)" :key="relation.id">{{ relation.source_entity }} <i>→</i> {{ relation.target_entity }}</span></div></div>
-            <div class="detail-section"><span class="detail-label">数据来源绑定（{{ sourceBindings.length }}）</span><div v-if="sourceBindings.length" class="binding-list"><div v-for="binding in sourceBindings" :key="binding.key"><strong>{{ binding.descriptor.connector_ref }}</strong><small>{{ Object.keys(binding.field_map || {}).length }} 个字段映射</small><code v-if="binding.field_map">{{ formatFieldMap(binding.field_map) }}</code></div></div><p v-else>当前对象没有返回数据源绑定；可在数据中心继续建立字段到业务属性的映射。</p></div>
+            <div class="detail-section">
+              <span class="detail-label">属性（{{ detail.properties.length }}）</span>
+              <div class="property-chips"><span v-for="property in propertyPage.items" :key="property.key">{{ property.label || property.key }}</span></div>
+              <ListPagination v-bind="propertyPage.controls" label="对象属性分页" />
+            </div>
+            <div class="detail-section">
+              <span class="detail-label">关联关系（{{ detail.relations.length }}）</span>
+              <div class="detail-relations"><span v-for="relation in relatedPage.items" :key="relation.id">{{ relation.source_entity }} <i>→</i> {{ relation.target_entity }}</span></div>
+              <ListPagination v-bind="relatedPage.controls" label="关联关系分页" />
+            </div>
+            <div class="detail-section">
+              <span class="detail-label">数据来源绑定（{{ sourceBindings.length }}）</span>
+              <div v-if="sourceBindings.length" class="binding-list"><div v-for="binding in bindingPage.items" :key="binding.key"><strong>{{ binding.descriptor.connector_ref }}</strong><small>{{ Object.keys(binding.field_map || {}).length }} 个字段映射</small><code v-if="binding.field_map">{{ formatFieldMap(binding.field_map) }}</code></div></div><p v-else>当前对象没有返回数据源绑定；可在数据中心继续建立字段到业务属性的映射。</p>
+              <ListPagination v-bind="bindingPage.controls" label="数据来源绑定分页" />
+            </div>
           </template>
           <router-link class="detail-entry" :to="{ name: 'CognitiveObjectExplorer', query: { entity: selectedEntity.name } }">查看完整对象目录 <span>↗</span></router-link>
         </template>
@@ -246,6 +270,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { getBindings, getBusinessMapEntities, getBusinessMapRelations, getBusinessMapSummary, getObjectDetail } from '../api/businessMap.api'
 import { getFactoryWorkspaceDiff, listFactoryWorkspaceCommits, listFactoryWorkspaceReleases, listFactoryWorkspaces, mergeFactoryWorkspaceCommits, type FactoryCommitRecord, type FactoryDiffResponse, type FactoryMergeResponse, type FactoryReleaseRecord } from '../api/factoryWorkspace.api'
 import { getKnowledgeIntoGraphOntologyTypes } from '../api/knowledgeIntoGraph.api'
@@ -380,6 +406,17 @@ const filteredRelations = computed(() => {
     return !token || haystack.includes(token)
   })
 })
+const releasePage = useLocalList(() => filteredReleases.value, () => search.value)
+const commitPage = useLocalList(() => filteredCommits.value, () => search.value)
+const versionDiffPage = useLocalList(() => versionDiff.value?.items ?? [], () => versionDiff.value)
+const commitDiffPage = useLocalList(() => commitDiff.value?.items ?? [], () => commitDiff.value)
+const domainPage = useLocalList(() => domains.value, () => summary.value)
+const entityPage = useLocalList(() => filteredEntities.value, () => [search.value, domainFilter.value])
+const relationPage = useLocalList(() => filteredRelations.value, () => search.value)
+const propertyPage = useLocalList(() => detail.value?.properties ?? [], () => selectedEntity.value)
+const relatedPage = useLocalList(() => detail.value?.relations ?? [], () => selectedEntity.value)
+const bindingPage = useLocalList(() => sourceBindings.value, () => selectedEntity.value)
+
 const graphNodes = computed(() => {
   const positions = [{ x: 90, y: 88 }, { x: 230, y: 45 }, { x: 390, y: 68 }, { x: 520, y: 45 }, { x: 190, y: 165 }, { x: 380, y: 170 }]
   return entities.value.slice(0, positions.length).map((entity, index) => ({ ...entity, ...positions[index]! }))
@@ -415,8 +452,40 @@ function formatFieldMap(fieldMap?: Record<string, string>): string {
   return pairs.join(' · ') || '已登记但暂无字段映射'
 }
 
+const entityTotal = ref(0)
+const relationTotal = ref(0)
+const definitionTotal = computed(() => activeKind.value === 'objects' ? entityTotal.value : relationTotal.value)
+const loadedCount = computed(() => activeKind.value === 'objects' ? entities.value.length : relations.value.length)
+const loadingMore = ref(false)
+const loadMoreError = ref('')
+let definitionRequestId = 0
+function resetLoadMore() {
+  definitionRequestId++
+  loadingMore.value = false
+  loadMoreError.value = ''
+}
+watch(activeKind, resetLoadMore, { flush: 'sync' })
+
+async function loadMore() {
+  if (loading.value || loadingMore.value || loadedCount.value >= definitionTotal.value) return
+  const requestId = ++definitionRequestId
+  const params = { offset: loadedCount.value, limit: 200 }
+  loadingMore.value = true
+  loadMoreError.value = ''
+  const result = activeKind.value === 'objects'
+    ? { kind: 'objects' as const, ...await getBusinessMapEntities(params) }
+    : { kind: 'relations' as const, ...await getBusinessMapRelations(params) }
+  if (requestId !== definitionRequestId) return
+  loadingMore.value = false
+  if (!result.data?.items.length || result.data.total !== definitionTotal.value) {
+    loadMoreError.value = '未能继续读取定义，请刷新快照。'
+  } else if (result.kind === 'objects') entities.value.push(...result.data.items)
+  else relations.value.push(...result.data.items)
+}
+
 async function loadLibrary(): Promise<void> {
   if (loading.value) return
+  resetLoadMore()
   loading.value = true
   errorMessage.value = ''
   releaseError.value = ''
@@ -441,8 +510,14 @@ async function loadLibrary(): Promise<void> {
     listFactoryWorkspaces()
   ])
   if (summaryResult.data) summary.value = summaryResult.data
-  if (entitiesResult.data) entities.value = entitiesResult.data.items
-  if (relationsResult.data) relations.value = relationsResult.data.items
+  if (entitiesResult.data) {
+    entities.value = entitiesResult.data.items
+    entityTotal.value = entitiesResult.data.total
+  }
+  if (relationsResult.data) {
+    relations.value = relationsResult.data.items
+    relationTotal.value = relationsResult.data.total
+  }
   if (snapshotResult.data) snapshot.value = snapshotResult.data.snapshot
   if (workspacesResult.data) {
     const [releaseResults, commitResults] = await Promise.all([
@@ -499,6 +574,7 @@ onMounted(loadLibrary)
 </script>
 
 <style lang="scss" scoped>
+.load-more { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 18px; color:var(--muted); font-size:12px; }
 .compare-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; padding:18px; }
 .compare-controls label { display:grid; flex:1 1 180px; gap:6px; min-width:0; color:var(--muted); font-size:12px; }
 .compare-controls select { width:100%; padding:9px; border:1px solid var(--line); border-radius:6px; color:var(--ink); background:var(--panel); }

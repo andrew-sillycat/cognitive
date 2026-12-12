@@ -62,7 +62,7 @@
               <span class="cfm-grp-cnt">{{ group.items.length }} 条 · 待人裁 {{ group.pending }}</span>
             </div>
             <div
-              v-for="cand in pagedItems(group)"
+              v-for="cand in groupPages[group.key].items"
               :key="cand.id"
               :class="['cfm-card', { decided: cand.verdict != null }]">
               <div :class="['cfm-ico', group.icoClass]">{{ group.icon }}</div>
@@ -107,15 +107,7 @@
                 </template>
               </div>
             </div>
-            <!-- 分页 -->
-            <div v-if="totalPages(group) > 1" class="cfm-page">
-              <span
-                v-for="p in totalPages(group)"
-                :key="p"
-                :class="['pg', { active: currentPage(group.key) === p }]"
-                @click="goPage(group.key, p)">{{ p }}</span>
-              <span>{{ PAGE_SIZE }}/页</span>
-            </div>
+            <ListPagination v-bind="groupPages[group.key].controls" :label="group.label + '分页'" />
             <div v-if="!group.items.length" class="cfm-empty">暂无候选</div>
           </div>
         </template>
@@ -160,8 +152,10 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { NButton, NInput, NModal, NRadio, NRadioGroup } from 'naive-ui'
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import { ServiceStateEnum, type ServiceResult } from '../types'
@@ -185,23 +179,6 @@ function switchTab(tab: { key: SubTab; route?: string }) {
   } else {
     activeTab.value = tab.key
   }
-}
-
-// ── 分页 ──
-const PAGE_SIZE = 5
-const pageMap = reactive<Record<string, number>>({})
-
-function currentPage(key: string) { return pageMap[key] || 1 }
-function goPage(key: string, p: number) { pageMap[key] = p }
-
-function totalPages(group: { items: Candidate[] }) {
-  return Math.max(1, Math.ceil(group.items.length / PAGE_SIZE))
-}
-
-function pagedItems(group: { key: string; items: Candidate[] }) {
-  const page = currentPage(group.key)
-  const start = (page - 1) * PAGE_SIZE
-  return group.items.slice(start, start + PAGE_SIZE)
 }
 
 // ── 入图确认统计 ──
@@ -263,6 +240,15 @@ const candidateGroups = computed(() => {
   }
   return groups.filter(g => g.items.length > 0)
 })
+
+function pageForGroup(key: ClaimType) {
+  return useLocalList(() => candidateGroups.value.find(group => group.key === key)?.items ?? [], () => activeTab.value)
+}
+
+const groupPages = {
+  entity: pageForGroup('entity'), relation: pageForGroup('relation'),
+  attribute: pageForGroup('attribute'), logic: pageForGroup('logic')
+}
 
 function confClass(c: number) {
   if (c >= 0.9) return 'hi'
@@ -600,30 +586,6 @@ onMounted(loadAll)
   &.no:hover { background: rgba(199, 107, 91, 0.1); }
   &.fix { border-color: rgba(168, 155, 140, 0.4); color: #9CA3AF; }
   &.fix:hover { background: rgba(168, 155, 140, 0.1); }
-}
-
-// ── 分页 ──
-.cfm-page {
-  font-size: 10px;
-  color: var(--faint);
-  margin-top: 6px;
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.pg {
-  padding: 2px 8px;
-  border-radius: 5px;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  color: var(--muted);
-
-  &.active {
-    background: var(--graph);
-    color: #fff;
-    border-color: var(--graph);
-  }
 }
 
 .cfm-empty {

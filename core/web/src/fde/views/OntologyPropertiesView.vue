@@ -22,8 +22,8 @@
         <div class="columns" aria-hidden="true">
           <span>属性名称</span><span>所属对象</span><span>类型</span><span>约束</span>
         </div>
-        <router-link v-for="{ owner, property, type } in visible" :key="owner.key + '.' + property.key" class="item"
-          :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: owner.key, modelBase: draft.base } }">
+        <router-link v-for="{ owner, property, type } in propertyPage.items" :key="owner.key + '.' + property.key" class="item"
+          :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: owner.key, focusProperty: property.key, modelBase: draft.base } }">
           <span class="name"><strong>{{ property.label }}</strong><code v-if="property.key !== property.label">{{ property.key }}</code></span>
           <span class="owner">{{ owner.label }}<code v-if="owner.key !== owner.label">{{ owner.key }}</code></span>
           <code class="type">{{ type }}</code>
@@ -32,11 +32,14 @@
         </router-link>
       </template>
       <p v-else role="status">{{ filters.property.trim() ? '没有匹配的属性。' : '共享草稿中暂无对象属性。' }}</p>
+      <ListPagination v-bind="propertyPage.controls" label="属性目录分页" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { DesignError, getOntologyDraft, type OntologyDraft } from '../api/ontologyDesign.api'
@@ -65,6 +68,8 @@ const visible = computed(() => {
   const term = filters.property.trim().toLowerCase()
   return term ? rows.value.filter(row => row.search.includes(term)) : rows.value
 })
+
+const propertyPage = useLocalList(() => visible.value, () => filters.property, () => filters.pages.property)
 
 let request = 0
 async function load() {

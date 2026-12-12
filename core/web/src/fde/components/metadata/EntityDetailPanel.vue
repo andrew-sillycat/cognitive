@@ -85,7 +85,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="f in detailResult.data.fields" :key="f.name">
+          <tr v-for="f in fieldPage.items" :key="f.name">
             <td class="f-name">{{ f.name }}</td>
             <td><input class="field-biz-input" :value="f.biz" :placeholder="t('cognitive.metadataGovernance.fieldBizPlaceholder')" @change="onFieldBizChange(f, $event)"></td>
             <td class="f-type">{{ f.type }}</td>
@@ -101,6 +101,7 @@
         </tbody>
       </table>
       <div v-else class="no-field">{{ t('cognitive.metadataGovernance.noFields') }}</div>
+      <ListPagination v-bind="fieldPage.controls" label="元数据字段分页" />
     </div>
 
     <div v-else-if="activeTab === 'preview'">
@@ -117,8 +118,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(row, ri) in detailResult.data.preview_rows" :key="ri">
-              <td class="preview-row-num">{{ ri + 1 }}</td>
+            <tr v-for="(row, ri) in previewPage.items" :key="previewPage.offset + ri">
+              <td class="preview-row-num">{{ previewPage.offset + ri + 1 }}</td>
               <td v-for="key in previewKeys" :key="key">
                 <span v-if="row[key] === null || row[key] === '' || row[key] === undefined" class="preview-null">null</span>
                 <template v-else>{{ row[key] }}</template>
@@ -127,6 +128,7 @@
           </tbody>
         </table>
       </div>
+      <ListPagination v-bind="previewPage.controls" label="元数据预览行分页" />
     </div>
 
     <!-- 指标详情 tab -->
@@ -186,6 +188,8 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../ListPagination.vue'
+import { useLocalList } from '../../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { computed, ref } from 'vue'
 import ServiceGapState from '../ServiceGapState.vue'
@@ -223,6 +227,8 @@ const emit = defineEmits<{
 }>()
 
 const activeTab = ref<'fields' | 'preview' | 'metrics'>('fields')
+const fieldPage = useLocalList(() => props.detailResult.data?.fields ?? [], () => props.object?.id)
+const previewPage = useLocalList(() => props.detailResult.data?.preview_rows ?? [], () => props.object?.id)
 
 const hasPreviewRows = computed(() => props.detailResult.state === ServiceStateEnum.Ready && !!props.detailResult.data && props.detailResult.data.preview_rows.length > 0)
 const previewKeys = computed<string[]>(() => {

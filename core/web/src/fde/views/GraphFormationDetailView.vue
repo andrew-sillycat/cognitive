@@ -149,7 +149,7 @@
         <b>{{ versionsResult.data?.total || 0 }} 个版本</b>
       </div>
       <div v-if="versionsResult.data?.items.length" class="version-list">
-        <article v-for="version in versionsResult.data.items" :key="version.id" class="version-card">
+        <article v-for="version in versionPage.items" :key="version.id" class="version-card">
           <div class="version-revision"><small>VERSION</small><strong>rev {{ version.revision }}</strong></div>
           <div class="version-main">
             <b>{{ version.definition.metadata.name }}</b>
@@ -166,12 +166,15 @@
         </article>
       </div>
       <div v-else class="versions-empty">尚无已发布版本。保存并验证当前草稿后才能发布。</div>
+      <ListPagination v-bind="versionPage.controls" label="管线版本分页" />
     </section>
 
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { NButton, NPopconfirm, useMessage } from 'naive-ui'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -284,6 +287,7 @@ const canPublish = computed(() => Boolean(
 
 const runsResult = ref<ServiceResult<GraphFormationRunsResponse>>({ state: ServiceStateEnum.Loading, data: null, message: '' })
 const versionsResult = ref<ServiceResult<PipelineVersionsResponse>>({ state: ServiceStateEnum.Loading, data: null, message: '' })
+const versionPage = useLocalList(() => versionsResult.value.data?.items ?? [], () => taskId.value)
 const productionRunsResult = ref<ServiceResult<PipelineProductionRunsResponse>>({ state: ServiceStateEnum.Loading, data: null, message: '' })
 const runReviews = ref<Record<string, ServiceResult<PipelineRunReviewContract>>>({})
 let productionPoller: ReturnType<typeof setInterval> | null = null

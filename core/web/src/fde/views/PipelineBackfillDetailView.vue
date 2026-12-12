@@ -87,7 +87,7 @@
         </header>
 
         <div class="period-list">
-          <article v-for="item in backfill.items" :key="item.id" :class="['period-row', item.state]">
+          <article v-for="item in periodPage.items" :key="item.id" :class="['period-row', item.state]">
             <div class="rail">
               <span>{{ String(item.sequence).padStart(2, '0') }}</span>
               <i />
@@ -169,12 +169,15 @@
             </div>
           </article>
         </div>
+        <ListPagination v-bind="periodPage.controls" label="回填期次分页" />
       </section>
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { NButton, NPopconfirm, NSelect, useMessage } from 'naive-ui'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -205,6 +208,7 @@ let pollTimer: ReturnType<typeof setInterval> | undefined
 
 const backfillId = computed(() => String(route.params.backfillId || ''))
 const backfill = computed(() => result.value.data)
+const periodPage = useLocalList(() => backfill.value?.items ?? [], () => backfillId.value)
 const completedCount = computed(() => backfill.value?.items.filter(item => item.state === 'completed').length ?? 0)
 const progressPercent = computed(() => backfill.value?.items.length ? Math.round(completedCount.value / backfill.value.items.length * 100) : 0)
 const publishedSources = computed(() => backfill.value?.items.filter(item => Boolean(item.revision && item.task_id)) ?? [])

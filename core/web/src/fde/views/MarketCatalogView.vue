@@ -29,7 +29,7 @@
     </div>
 
     <section v-else class="package-grid" aria-label="外部资产包">
-      <article v-for="pkg in packages" :key="pkg.id" class="package-card">
+      <article v-for="pkg in packagePage.items" :key="pkg.id" class="package-card">
         <div class="card-head">
           <strong class="pkg-name">{{ pkg.name }}</strong>
           <span :class="['pkg-status', statusClass(pkg.status)]">{{ statusLabel(pkg.status) }}</span>
@@ -48,11 +48,14 @@
           <button type="button" class="import-button" disabled title="导入流水线尚未接入">导入（未接入）</button>
         </footer>
       </article>
+      <ListPagination v-bind="packagePage.controls" label="外部资产包分页" />
     </section>
   </section>
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { listMarketPackages, type MarketCatalogResponse, type MarketPackage } from '../api/market.api'
@@ -65,6 +68,7 @@ const errorMessage = ref('')
 const catalog = ref<MarketCatalogResponse | null>(null)
 
 const packages = computed<MarketPackage[]>(() => catalog.value?.packages ?? [])
+const packagePage = useLocalList(() => packages.value, () => catalog.value?.provider)
 
 function statusLabel(status: string): string {
   if (status === 'stable' || status === 'released') return '已发布'

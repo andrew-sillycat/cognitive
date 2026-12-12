@@ -43,7 +43,7 @@
         @retry="loadBackfills" />
       <NEmpty v-else-if="!backfillsResult.data?.items.length" size="small" description="暂无历史回填批次；创建后会在这里按期次推进" />
       <div v-else class="backfill-list">
-        <article v-for="backfill in backfillsResult.data.items" :key="backfill.id" class="backfill-card">
+        <article v-for="backfill in backfillPage.items" :key="backfill.id" class="backfill-card">
           <div class="backfill-summary">
             <div>
               <div class="backfill-title-row">
@@ -106,6 +106,7 @@
           </footer>
         </article>
       </div>
+      <ListPagination v-bind="backfillPage.controls" label="历史回填批次分页" />
     </section>
 
     <ServiceGapState
@@ -115,7 +116,7 @@
       @retry="loadTasks" />
     <NEmpty v-else-if="!tasksResult.data?.items.length" description="暂无入图任务" />
     <div v-else class="task-grid">
-      <article v-for="task in tasksResult.data.items" :key="task.id" class="task-card" @click="selectTask(task.id)">
+      <article v-for="task in taskPage.items" :key="task.id" class="task-card" @click="selectTask(task.id)">
         <div class="task-head">
           <div>
             <div class="task-name">{{ task.name }}</div>
@@ -135,6 +136,7 @@
         </div>
       </article>
     </div>
+    <ListPagination v-bind="taskPage.controls" label="入图任务分页" />
 
     <section class="pipeline-panel">
       <div class="pipeline-head">
@@ -322,6 +324,8 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { NAlert, NButton, NDrawer, NDrawerContent, NEmpty, NInput, NSelect, useMessage } from 'naive-ui'
 import { computed, onMounted, ref } from 'vue'
@@ -362,6 +366,8 @@ const message = useMessage()
 
 const tasksResult = ref<ServiceResult<KnowledgeIntoGraphTaskListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/ingest/tasks 未实现' })
 const backfillsResult = ref<ServiceResult<PipelineBackfillListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/ingest/backfills 未实现' })
+const taskPage = useLocalList(() => tasksResult.value.data?.items ?? [], () => null)
+const backfillPage = useLocalList(() => backfillsResult.value.data?.items ?? [], () => null)
 const detailResult = ref<ServiceResult<KnowledgeIntoGraphTaskContract>>({ state: ServiceStateEnum.Empty, data: null, message: '请选择一个入图任务' })
 const inboxResult = ref<ServiceResult<KnowledgeIntoGraphInboxFilesContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/ingest/inbox-files 未实现' })
 const ontologyTypesResult = ref<ServiceResult<KnowledgeIntoGraphOntologyTypesContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/ontology/model-pack/active/types 未实现' })

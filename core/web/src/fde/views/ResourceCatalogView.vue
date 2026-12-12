@@ -60,11 +60,12 @@
         <div v-if="providersLoading" class="provider-empty">正在读取算子状态…</div>
         <div v-else-if="!capabilityProviders.length" class="provider-empty">当前环境未装配任务模型算子。</div>
         <div v-else class="provider-list">
-          <div v-for="p in capabilityProviders" :key="p.ref" class="provider-row">
+          <div v-for="p in providerPage.items" :key="p.ref" class="provider-row">
             <span :class="['provider-state', p.state]">{{ providerStateLabel(p.state) }}</span>
             <span class="provider-name"><b>{{ providerLabel(p.ref) }}</b><small>{{ p.ref }}</small></span>
             <span class="provider-note">{{ p.note || '—' }}</span>
           </div>
+          <ListPagination v-bind="providerPage.controls" label="任务模型算子分页" />
         </div>
       </section>
 
@@ -119,7 +120,7 @@
           v-model:limit="pageSize"
           class="catalog-pagination"
           :total="filteredItems.length"
-          :page-sizes="[10, 20]" />
+          label="资源目录分页" />
       </template>
     </section>
 
@@ -162,8 +163,9 @@
             <header><h2>数据对象</h2><span>{{ selectedItem.object_count }}</span></header>
             <div v-if="detailResult.state === ServiceStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载详情</div>
             <div v-else-if="detailResult.state !== ServiceStateEnum.Ready" class="drawer-inline-state">{{ detailStateLabel }}</div>
-            <div v-else-if="detailObjects.length" class="object-list"><div v-for="object in detailObjects.slice(0, 12)" :key="object.name"><span><b>{{ object.label || object.name }}</b><small>{{ object.name }}</small></span><em>{{ object.fields.length }} 字段</em></div></div>
+            <div v-else-if="detailObjects.length" class="object-list"><div v-for="object in objectPage.items" :key="object.name"><span><b>{{ object.label || object.name }}</b><small>{{ object.name }}</small></span><em>{{ object.fields.length }} 字段</em></div></div>
             <p v-else class="drawer-inline-state">当前资源尚未扫描出数据对象。</p>
+            <ListPagination v-bind="objectPage.controls" label="资源数据对象分页" />
           </section>
 
           <section v-else-if="detailTab === 'schedule'" class="drawer-section">
@@ -182,9 +184,11 @@
             <header><h2>权限与使用</h2><span>{{ selectedItem.type === 'data' ? permissionItems.length : selectedItem.action_refs.length }}</span></header>
             <div v-if="selectedItem.type === 'data' && permissionsResult.state === ServiceStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载权限</div>
             <div v-else-if="selectedItem.type === 'data' && permissionsResult.state !== ServiceStateEnum.Ready" class="drawer-inline-state">权限服务尚未返回可用投影。</div>
-            <div v-else-if="selectedItem.type === 'data' && permissionItems.length" class="permission-list"><div v-for="permission in permissionItems" :key="`${permission.role}-${permission.level}`"><b>{{ permission.role }}</b><span>{{ permission.level }}</span><small>{{ permission.expires || '长期有效' }}</small></div></div>
-            <div v-else-if="selectedItem.type !== 'data' && selectedItem.action_refs.length" class="permission-list"><div v-for="action in selectedItem.action_refs" :key="action"><b>{{ action }}</b><span>Ontology</span><small>声明引用</small></div></div>
+            <div v-else-if="selectedItem.type === 'data' && permissionItems.length" class="permission-list"><div v-for="permission in permissionPage.items" :key="`${permission.role}-${permission.level}`"><b>{{ permission.role }}</b><span>{{ permission.level }}</span><small>{{ permission.expires || '长期有效' }}</small></div></div>
+            <div v-else-if="selectedItem.type !== 'data' && selectedItem.action_refs.length" class="permission-list"><div v-for="action in actionPage.items" :key="action"><b>{{ action }}</b><span>Ontology</span><small>声明引用</small></div></div>
             <p v-else class="drawer-inline-state">当前资源没有附加权限或使用关系。</p>
+            <ListPagination v-if="selectedItem.type === 'data'" v-bind="permissionPage.controls" label="资源权限分页" />
+            <ListPagination v-else v-bind="actionPage.controls" label="资源使用关系分页" />
           </section>
         </div>
       </n-drawer-content>
@@ -205,6 +209,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocalList } from '../composables/useLocalList'
 import { t } from '@dintal/i18n'
 import { NButton, NDrawer, NDrawerContent, NDropdown, NEmpty, NInput, NModal, NSelect, NSpin, useMessage } from 'naive-ui'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
@@ -336,6 +341,9 @@ const emptyDescription = computed(() => {
 const registrySources = computed(() => catalogResult.value.data?.sources ?? [])
 const detailObjects = computed<DatasourceObjectContract[]>(() => detailResult.value.data?.objects ?? detailResult.value.data?.topics ?? [])
 const permissionItems = computed<DatasourcePermissionContract[]>(() => permissionsResult.value.data?.permissions ?? [])
+const objectPage = useLocalList(() => detailObjects.value, () => selectedItem.value?.id)
+const permissionPage = useLocalList(() => permissionItems.value, () => selectedItem.value?.id)
+const actionPage = useLocalList(() => selectedItem.value?.action_refs ?? [], () => selectedItem.value?.id)
 const detailStateLabel = computed(() => detailResult.value.state === ServiceStateEnum.Gap ? '数据源详情接口尚未返回。' : detailResult.value.message || '暂时无法读取资源详情。')
 
 watch([activeType, searchQuery, statusFilter], () => { pageOffset.value = 0 })
@@ -357,6 +365,7 @@ watch(activeType, (value) => {
 onMounted(() => { void loadCatalog(); void loadCapabilityProviders() })
 
 const capabilityProviders = ref<CapabilityProviderItem[]>([])
+const providerPage = useLocalList(() => capabilityProviders.value, () => activeType.value)
 const providersLoading = ref(false)
 const providerNames: Record<string, string> = {
   'document.extract@1': 'Schema 候选抽取',

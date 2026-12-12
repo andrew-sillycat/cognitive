@@ -34,3 +34,9 @@
 
 /* Shared creation dialog and source editor. */
 .lg-create{width:min(520px,calc(100vw - 32px));max-height:85vh;overflow:auto;border:1px solid var(--lg-line);border-radius:12px;padding:26px;background:#fff;color:var(--lg-ink);box-shadow:0 24px 80px #172b4d30}.lg-create::backdrop{background:#172b4d55;backdrop-filter:blur(3px)}.lg-create form{display:grid;gap:18px}.lg-create h2{font-size:20px;letter-spacing:-.3px}.lg-create p{color:#6f7e92;font-size:12px}.lg-create footer{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.lg-workbench textarea.lg-code{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;font-size:12px;line-height:1.7;tab-size:4;min-height:200px;background:#f8fafc}
+.lg-pagination,.lg-pagination>div,.lg-pagination label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lg-pagination{padding:12px 2px;gap:10px 16px;color:#526079;font-size:12px;font-variant-numeric:tabular-nums}
+.lg-pagination>span{margin-right:auto}
+.lg-pagination>div{margin-left:auto}
+.lg-pagination button,.lg-pagination select{height:32px;padding:4px 10px}
+.lg-pagination span{white-space:nowrap}

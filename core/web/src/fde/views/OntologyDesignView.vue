@@ -31,9 +31,10 @@
         </button>
       </div>
       <div v-if="showChanges && draft.dirty" class="changes">
-        <span v-for="c in changes" :key="c">{{ c }}</span>
+        <span v-for="c in changePage.items" :key="c">{{ c }}</span>
         <button v-if="draft.can_write" class="text red" @click="editor = { action: 'reset' }">重置共享草稿</button>
       </div>
+      <ListPagination v-if="showChanges && draft.dirty" v-bind="changePage.controls" label="草稿改动分页" />
       <div class="workspace">
         <section v-if="!selected" class="catalog" aria-label="本体定义目录">
           <div class="catalog-bar">
@@ -51,8 +52,8 @@
               <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '基数' : '字段' }}</span>
               <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '编辑权限' : '引用位置' }}</span>
             </div>
-            <button v-for="(item, i) in visible" :key="item.key + ':' + i" type="button" class="item"
-              :data-index="i" @click="openFromList(item, i)">
+            <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
+              :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i)">
               <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
               <template v-if="'properties' in item">
                 <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
@@ -71,6 +72,7 @@
               </template>
               <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
             </button>
+            <ListPagination v-bind="catalogPage.controls" :label="nouns[kind] + '目录分页'" />
           </div>
           <div v-else class="empty" role="status">
             <p v-if="filters[kind]">没有匹配的定义。</p>
@@ -108,7 +110,7 @@
               <table aria-label="对象属性">
                 <thead><tr><th>名称与标识</th><th v-if="entity.data_source">来源列</th><th>类型</th><th>约束</th><th v-if="draft.can_write">操作</th></tr></thead>
                 <tbody>
-                  <tr v-for="p in entity.properties" :key="p.key">
+                  <tr v-for="p in detailProps.items" :key="p.key">
                     <td>
                       <strong>{{ p.label }}</strong><code>{{ p.key }}</code>
                       <p v-if="p.description">{{ p.description }}</p>
@@ -131,16 +133,18 @@
                 </tbody>
               </table>
             </div>
+            <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
             <div class="section-head">
               <h3>关联关系 <span>{{ connected.length }}</span></h3>
               <button v-if="draft.can_write" class="text" @click="create('relation')">＋ 新建关系</button>
             </div>
             <div class="linked">
-              <button v-for="(r, index) in connected" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
+              <button v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
                 <strong>{{ r.label }}</strong><span>{{ r.source }} → {{ r.target }}　{{ r.cardinality }}</span>
               </button>
               <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
             </div>
+            <ListPagination v-bind="detailLinks.controls" label="关联关系分页" />
           </template>
           <template v-if="struct">
             <div class="section-head"><h3>字段 <span>{{ struct.fields.length }}</span></h3></div>
@@ -148,7 +152,7 @@
               <table aria-label="结构体字段">
                 <thead><tr><th>标识与说明</th><th>类型</th><th>约束</th></tr></thead>
                 <tbody>
-                  <tr v-for="f in struct.fields" :key="f.key">
+                  <tr v-for="f in detailFields.items" :key="f.key">
                     <td><strong>{{ f.key }}</strong><p v-if="f.description">{{ f.description }}</p></td>
                     <td>
                       <button v-if="f.struct_ref" class="text" @click="openDefinition('struct', f.struct_ref)">{{ f.struct_ref }}{{ f.type === 'struct[]' ? '[]' : '' }}</button>
@@ -159,12 +163,14 @@
                 </tbody>
               </table>
             </div>
+            <ListPagination v-bind="detailFields.controls" label="结构体字段分页" />
             <div class="section-head"><h3>引用位置 <span>{{ struct.references.length }}</span></h3></div>
             <div class="linked">
-              <code v-for="(ref, i) in struct.references" :key="i">{{ ref }}</code>
+              <code v-for="(ref, i) in detailRefs.items" :key="i">{{ ref }}</code>
               <p v-if="!struct.references.length" class="muted">暂无引用。可在对象的「新增属性」中选择此结构体。</p>
               <p v-else-if="!struct.builtin" class="muted">引用期间可补充可选字段和修改说明。删除前请先解除引用。</p>
             </div>
+            <ListPagination v-bind="detailRefs.controls" label="结构体引用分页" />
           </template>
           <template v-if="relation">
             <div class="section-head"><h3>关系方向与基数</h3></div>
@@ -191,6 +197,8 @@
 </template>
 
 <script setup lang="ts">
+import ListPagination from '../components/ListPagination.vue'
+import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
@@ -256,6 +264,22 @@ const visible = computed(() => {
   const term = filters[kind.value].trim().toLowerCase()
   return list(kind.value).filter(item => (item.label + ' ' + item.key).toLowerCase().includes(term))
 })
+function pageFor(category: CatalogKind) {
+  return useLocalList(() => category === kind.value ? visible.value : [],
+    () => filters[category], () => filters.pages[category])
+}
+const catalogs = { entity: pageFor('entity'), relation: pageFor('relation'), struct: pageFor('struct') }
+const catalogPage = computed(() => catalogs[kind.value])
+const changePage = useLocalList(() => changes.value, () => draft.value?.revision)
+const detailProps = useLocalList(() => entity.value?.properties ?? [], () => entity.value?.key)
+const detailLinks = useLocalList(() => connected.value, () => entity.value?.key)
+const detailFields = useLocalList(() => struct.value?.fields ?? [], () => struct.value?.key)
+const detailRefs = useLocalList(() => struct.value?.references ?? [], () => struct.value?.key)
+watch([() => entity.value?.key, () => route.query.focusProperty], ([owner, field]) => {
+  if (field && owner === route.query.copilotEntity) {
+    detailProps.reveal(entity.value?.properties.findIndex(p => p.key === field) ?? -1)
+  }
+}, { flush: 'post' })
 const resolve = (key: string) => draft.value?.entities.find(e => e.key === key)
 
 const relationCounts = computed(() => {
@@ -324,6 +348,7 @@ function setSelection(which: CatalogKind, entry?: Entry, notice = '', history: '
   if (route.name === 'CognitiveOntologyDesign') {
     const location = { name: route.name, query: {
       ...route.query, add: undefined, property: undefined, edit: undefined,
+      focusProperty: which === 'entity' && id && id === route.query.copilotEntity ? route.query.focusProperty : undefined,
       category: which, modelBase: draft.value?.base, copilotEntity: which === 'entity' ? id : undefined,
       copilotRelation: which === 'relation' && !ambiguous ? id : undefined,
       struct: which === 'struct' ? id : undefined
