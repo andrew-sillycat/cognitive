@@ -61,6 +61,7 @@ export interface RelationOptions {
 }
 
 export interface DesignRelation extends Definition, RelationOptions {
+  structure_lock?: string
   direction?: string
   discovery?: string
   derivation?: string

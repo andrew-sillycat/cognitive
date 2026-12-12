@@ -2,7 +2,7 @@
 
 评审日期为 2026-12-13。核对范围是 [授信尽调样例 2.1.0](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L314) 中的 12 条有向关系。
 
-**当前基数均应显示“未指定”。** 按现有关系覆盖的业务范围，建议先按多对多（`N:M`）评审，逐条由业务负责人确认。并表需优先确认方向、层级和报告期。建议值仅供讨论，不预选、不回填，也不据此限制查询结果。
+**当前基数均应显示“未声明”。** 按现有关系覆盖的业务范围，建议先按多对多（页面统一显示 `M:N`，兼容模型中的 `N:M`）评审，逐条由业务负责人确认。并表需优先确认方向、层级和报告期。建议值仅供讨论，不预选、不回填，也不据此限制查询结果。
 
 ## 页面应让评审人分清三件事
 
@@ -11,12 +11,12 @@
 | 页面要回答的问题 | 例子与展示建议 |
 | --- | --- |
 | 谁可以参与？ | **起点类型**显示“企业/机构主体、自然人、抵质押物”，终点类型显示“融资与债务项”。起点允许多种类型称为多态。每条具体担保仍有一个起点和一个终点。 |
-| 一方最多能关联多少个不同对方？ | **当前基数**显示“未指定”。甲对应两笔融资，A 对应两个提供方，所以此案例支持“建议多对多，待确认”。只看起点类型数量无法得出这个结论。 |
-| 同一对主体的两份担保怎么分开？ | **关系标识**显示“未指定区分属性”。甲为融资 A 签两份担保合同，仍只对应一笔融资。逐笔保留需另定可核实的合同标识，样例没有声明这项属性。 |
+| 一方最多能关联多少个不同对方？ | **当前基数**显示“未声明”。甲对应两笔融资，A 对应两个提供方，所以此案例支持“建议多对多，待确认”。只看起点类型数量无法得出这个结论。 |
+| 同一对主体的两份担保怎么分开？ | **关系属性**显示“未指定额外的身份属性”。甲为融资 A 签两份担保合同，仍只对应一笔融资。逐笔保留需另定可核实的合同标识，样例没有声明这项属性。 |
 
-基数按起点 → 终点读。`1:N` 允许一个起点关联多个终点，每个终点最多对应一个起点。`N:1` 约束相反，`1:1` 限制两边，`N:M` 允许两边各有多个对方。这四种写法都不能单独说明某条关系必须存在。
+基数按起点 → 终点读。`1:N` 允许一个起点关联多个终点，每个终点最多对应一个起点。`N:1` 约束相反，`1:1` 限制两边，`M:N` 允许两边各有多个对方。这四种写法都不能单独说明某条关系必须存在。
 
-[样例转换说明](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/README.md)和[生成逻辑](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/sample.go#L154)明确保留未声明的基数。8 条关系用 `source_types` 列出允许的起点类型，4 条用 `source_entity` 指定单一起点类型。12 条都用 `target_entity`，也都没有声明 `identity_props`（区分同一对主体多条记录的属性）。[关系元模型](../../../ontology/schema/meta_registry_defs.go#L196)将基数列为必填，“未指定”仅用于呈现样例保留的空值。
+[样例转换说明](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/README.md)和[生成逻辑](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/sample.go#L154)明确保留未声明的基数。8 条关系用 `source_types` 列出允许的起点类型，4 条用 `source_entity` 指定单一起点类型。12 条都用 `target_entity`，也都没有声明 `identity_props`（区分同一对主体多条记录的属性）。[关系元模型](../../../ontology/schema/meta_registry_defs.go#L196)将基数列为必填，“未声明”仅用于呈现样例保留的空值。
 
 ## 逐条建议
 
@@ -24,18 +24,18 @@
 
 | 关系与方向 | 建议基数 | 依据与可能场景 | 业务负责人待确认 |
 | --- | --- | --- | --- |
-| [股权出资](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L315) `equity_ownership` · 企业或自然人 → 企业 | `N:M` | M03–M05 核对股东、比例与实缴额。一个股东可投多家企业，同一企业可有多名股东。 | 股权变更按基准日看当前持股，还是保留历次出资？如何分期？ |
-| [治理任职](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L330) `governance_role` · 自然人 → 企业 | `N:M` | `role_title` 与起止日期描述任职。一人可在多家企业任职，一家企业有多位任职人。 | 哪些职务同一时点限一人？兼任和连任按什么区分？ |
-| [亲属配偶](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L345) `kinship` · 自然人 → 自然人 | `N:M` | `kinship_kind` 同时容纳配偶和其他亲属。两端都可能关联多位亲属。 | 各亲属称谓从哪一方读？配偶是否按有效期另设唯一性检查？ |
-| [实际控制](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L356) `actual_control` · 企业或自然人 → 企业 | `N:M` | 定义要求逐人核实共同控制。一个主体也可能控制多家企业。 | 如何记录共同控制成员的依据、生效期和各自的人工确认结果？ |
-| [合并报表并表](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L375) `consolidation` · 企业 → 企业 | 暂按 `N:M` | M09、M10 要求核对并表范围变动。若包含多层合并，一家企业可能进入多套合并报表，一套报表也可覆盖多家企业。 | 是否仅记同一期唯一直接并表方？若是，母→子可用 `1:N`，子→母可用 `N:1`。样例未指定两端角色或期间字段。 |
-| [融资债权债务](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L390) `credit_obligation` · 企业或自然人 → 融资 | `N:M` | `party_role` 区分申请人、债务人、债权机构。同一融资可有多个参与方，同一主体可参与多笔融资。 | 哪些角色允许多人？同一主体兼有两个角色时是否分别留存？ |
-| [融资增信担保](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L403) `facility_mitigation` · 企业、自然人或押品 → 融资 | `N:M` | 定义按融资分项核查增信方式与金额。一笔融资可由多方增信，同一提供方可覆盖多笔融资。 | 同一押品能否跨融资分项？额度共享时按哪份担保文件分摊？ |
-| [对外担保](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L421) `external_guarantee` · 企业或自然人 → 企业 | `N:M` | 定义要求核对互保路径（参考材料含 M45、M46）。担保方可担保多家企业，被担保企业也可接受多方担保。 | 同一对主体之间有多份合同时如何区分？`nature` 中哪类代表反担保？ |
-| [押品物权归属](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L436) `asset_ownership` · 企业或自然人 → 押品 | `N:M` | `ownership_share_bps` 记录共有份额。一项押品可有多名权利人，一名权利人也可有多项押品。 | 哪些押品类别允许共有？份额缺失或权属变更时按哪一日核对？ |
-| [押品租赁占用](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L449) `asset_lease` · 企业或自然人 → 押品 | `N:M` | M77、M78 核实占用人和租期。一个租户可租多项押品，一项押品可分租给多人。 | 是否记录分租区域、转租与续租？同一租户多份租约如何区分？ |
-| [上下游购销](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L466) `supply_trade` · 企业 → 企业 | `N:M` | `direction` 和 `annual_trade_fen` 记录交易方向和年度金额。一个供应商可有多个客户，客户可有多个供应商。 | 边从谁指向谁？同一对企业双向交易、不同年度如何分开统计？ |
-| [合同签约方](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L481) `contract_party` · 企业或自然人 → 业务合同 | `N:M` | `contract_role` 标明签约角色。一方可签多份合同，一份合同可有多方。 | 同一角色能否有多个签约方？补充协议有无独立合同编号？ |
+| [股权出资](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L315) `equity_ownership` · 企业或自然人 → 企业 | `M:N` | M03–M05 核对股东、比例与实缴额。一个股东可投多家企业，同一企业可有多名股东。 | 股权变更按基准日看当前持股，还是保留历次出资？如何分期？ |
+| [治理任职](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L330) `governance_role` · 自然人 → 企业 | `M:N` | `role_title` 与起止日期描述任职。一人可在多家企业任职，一家企业有多位任职人。 | 哪些职务同一时点限一人？兼任和连任按什么区分？ |
+| [亲属配偶](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L345) `kinship` · 自然人 → 自然人 | `M:N` | `kinship_kind` 同时容纳配偶和其他亲属。两端都可能关联多位亲属。 | 各亲属称谓从哪一方读？配偶是否按有效期另设唯一性检查？ |
+| [实际控制](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L356) `actual_control` · 企业或自然人 → 企业 | `M:N` | 定义要求逐人核实共同控制。一个主体也可能控制多家企业。 | 如何记录共同控制成员的依据、生效期和各自的人工确认结果？ |
+| [合并报表并表](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L375) `consolidation` · 企业 → 企业 | 暂按 `M:N` | M09、M10 要求核对并表范围变动。若包含多层合并，一家企业可能进入多套合并报表，一套报表也可覆盖多家企业。 | 是否仅记同一期唯一直接并表方？若是，母→子可用 `1:N`，子→母可用 `N:1`。样例未指定两端角色或期间字段。 |
+| [融资债权债务](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L390) `credit_obligation` · 企业或自然人 → 融资 | `M:N` | `party_role` 区分申请人、债务人、债权机构。同一融资可有多个参与方，同一主体可参与多笔融资。 | 哪些角色允许多人？同一主体兼有两个角色时是否分别留存？ |
+| [融资增信担保](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L403) `facility_mitigation` · 企业、自然人或押品 → 融资 | `M:N` | 定义按融资分项核查增信方式与金额。一笔融资可由多方增信，同一提供方可覆盖多笔融资。 | 同一押品能否跨融资分项？额度共享时按哪份担保文件分摊？ |
+| [对外担保](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L421) `external_guarantee` · 企业或自然人 → 企业 | `M:N` | 定义要求核对互保路径（参考材料含 M45、M46）。担保方可担保多家企业，被担保企业也可接受多方担保。 | 同一对主体之间有多份合同时如何区分？`nature` 中哪类代表反担保？ |
+| [押品物权归属](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L436) `asset_ownership` · 企业或自然人 → 押品 | `M:N` | `ownership_share_bps` 记录共有份额。一项押品可有多名权利人，一名权利人也可有多项押品。 | 哪些押品类别允许共有？份额缺失或权属变更时按哪一日核对？ |
+| [押品租赁占用](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L449) `asset_lease` · 企业或自然人 → 押品 | `M:N` | M77、M78 核实占用人和租期。一个租户可租多项押品，一项押品可分租给多人。 | 是否记录分租区域、转租与续租？同一租户多份租约如何区分？ |
+| [上下游购销](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L466) `supply_trade` · 企业 → 企业 | `M:N` | `direction` 和 `annual_trade_fen` 记录交易方向和年度金额。一个供应商可有多个客户，客户可有多个供应商。 | 边从谁指向谁？同一对企业双向交易、不同年度如何分开统计？ |
+| [合同签约方](../../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml#L481) `contract_party` · 企业或自然人 → 业务合同 | `M:N` | `contract_role` 标明签约角色。一方可签多份合同，一份合同可有多方。 | 同一角色能否有多个签约方？补充协议有无独立合同编号？ |
 
 ## 推理场景验收
 

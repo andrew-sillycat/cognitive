@@ -15,7 +15,13 @@
           <p v-if="current.data_source">来源 {{ current.data_source }}</p>
           <p v-for="p in current.properties" :key="p.key">{{ p.label }} · {{ describe(p) }}</p>
         </template>
-        <p v-else-if="'cardinality' in current">{{ current.source }} → {{ current.target }} · {{ current.cardinality }}</p>
+        <template v-else-if="'cardinality' in current">
+          <p>{{ current.source }} → {{ current.target }} · {{ current.cardinality || '未声明' }}</p>
+          <p>双向名称　{{ current.forward_label }} {{ current.forward_api }} / {{ current.reverse_label }} {{ current.reverse_api }}</p>
+          <p v-if="current.mapping">映射　{{ Object.values(current.mapping).join(' · ') }}</p>
+          <p>身份属性　{{ current.identity_props?.join(' + ') || '无' }}</p>
+          <p v-for="p in current.relation_properties" :key="p.name">{{ p.name }} · {{ p.struct_ref || p.type }} · {{ p.required ? '必填' : '可选' }} {{ p.description }}</p>
+        </template>
         <template v-else-if="'fields' in current">
           <p v-for="f in current.fields" :key="f.key">{{ describe(f) }}</p>
           <p>引用 {{ current.references.join('、') || '无' }}</p>
@@ -84,12 +90,20 @@ const blocked = computed(() => {
   if (!d.can_write) return '当前草稿已变为只读。'
   if (c.action === 'reset') return '重置会清除其他人的改动，请关闭并刷新后重新检查改动。'
   if (c.kind === 'property' && !owner.value) return '所属对象已删除，请关闭并刷新。'
+  if (c.kind === 'relation' && !!props.draft.relation_design !== !!d.relation_design) return '服务能力已变化，请关闭并刷新后重新编辑。'
   if (c.action === 'create') {
     if (c.kind === 'entity' && !!props.draft.object_wizard !== !!d.object_wizard) return '创建方式已变化，请关闭并刷新后重新编辑。'
     return item ? '这个标识已被使用，请修改标识后再核对。' : ''
   }
   if (!item) return '定义已删除，请关闭并刷新。'
   if (('readonly' in item && item.readonly) || ('builtin' in item && item.builtin)) return '定义已变为只读。'
+  if ('cardinality' in item && d.relation_design) {
+    if (c.action === 'delete' && item.structure_lock) return '此关系已锁定，不能删除。'
+    const before = props.draft.relations.find(r => r.key === item.key)
+    if (JSON.stringify(before) !== JSON.stringify(item)) {
+      return '此关系已被其他人修改。为免覆盖最新名称、映射或属性，请保留所需输入，关闭并刷新后重新编辑。'
+    }
+  }
   if ('fields' in item) {
     const previous = props.draft.structs.find(s => s.key === item.key)
     if (!previous) return '无法核对原结构体，请关闭并刷新后重新编辑。'

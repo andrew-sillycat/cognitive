@@ -475,6 +475,7 @@
   </section>
 </template>
 <script setup lang="ts">
+import { cardinalityCode } from '../composables/relationDesign'
 import { usePagination } from '@dintal/common'
 import { useEventListener } from '@vueuse/core'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
@@ -811,7 +812,7 @@ function getRelationKey(relation: BusinessMapRelationContract) {
 
 let relationTrigger: HTMLElement | null = null
 function relationCardinality(value: string) {
-  return ({ one_to_one: '1:1', one_to_many: '1:N', many_to_one: 'N:1', many_to_many: 'M:N' } as Record<string, string>)[value] || value || '未声明'
+  return cardinalityCode(value) || '未声明'
 }
 function setRelationDetail(show: boolean) {
   relationDetailVisible.value = show
