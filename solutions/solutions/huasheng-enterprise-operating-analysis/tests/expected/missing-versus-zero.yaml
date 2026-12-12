@@ -1,0 +1,3 @@
+case: missing-versus-zero
+expect:
+  zero_and_missing_are_distinct: true

@@ -1,0 +1,4 @@
+case: evidence-gate
+expect:
+  candidate_fact_publishable: false
+  verified_fact_requires_evidence: true

@@ -68,3 +68,11 @@ node_modules/
 
 # 模型包暂仅保留本地，不上传
 /model_packs/
+
+# Local and restricted solution evidence
+/solutions/**/samples/_local/
+/solutions/**/samples/extracted/analysis/
+/solutions/**/samples/extracted/runs/
+
+# Local distribution archive duplicates the indexed screenshots.
+/insight/reports/2026-12-12-Palantir-功能截图.zip

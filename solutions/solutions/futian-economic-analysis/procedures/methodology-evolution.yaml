@@ -1,0 +1,34 @@
+api_version: cognitive.io/v1alpha1
+kind: ProcedureDefinition
+
+metadata:
+  id: futian-methodology-evolution
+  solution_ref: solution://futian-economic-analysis
+  version: 0.1.0
+  status: preview
+  name: 年度指标与分析方法演进
+
+spec:
+  input: new-report-structure-profile
+  output: methodology-revision-or-no-change
+  steps:
+    - id: fingerprint
+      name: 计算指标集合、表头语义、公式、比较基线和章节结构指纹
+    - id: compare-current
+      name: 与当前有效 MethodologyRevision 对比
+    - id: classify-change
+      name: 识别新增、删除、更名、替换、拆分、合并和不可比变化
+      output: methodology-change-candidate
+    - id: propose-bridges
+      name: 生成可比性桥接候选，不自动批准
+    - id: replay-golden-cases
+      name: 回放跨年度金标和历史发布样例
+      failure: reject_change
+    - id: domain-review
+      name: 业务专家确认语义、有效期和变更原因
+      kind: human_gate
+      required: true
+    - id: publish-revision
+      name: 发布新方法修订并保留前序版本
+      uses: action://publish-methodology-revision@1.0.0
+

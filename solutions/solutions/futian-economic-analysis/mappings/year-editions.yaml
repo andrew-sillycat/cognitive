@@ -1,0 +1,103 @@
+api_version: cognitive.io/v1alpha1
+kind: YearEditionCatalog
+
+metadata:
+  id: futian-economic-analysis-year-editions
+  solution_ref: solution://futian-economic-analysis
+  version: 0.1.0
+  evidence_scope: 统计内参样本（2021-2026）
+
+spec:
+  series:
+    id: futian-economic-operation
+    region_ref: region://cn-44-03-04
+    name: 福田区经济运行分析序列
+  editions:
+    - analysis_year: 2021
+      edition_version: 0.1.0
+      indicator_set_ref: indicator-set://futian-economic-analysis/observed-2021-40@0.1.0
+      expected_indicator_count: 40
+      mapping_state: partial
+      method_signature:
+        comparison_baselines: [annual_target, prior_year]
+        analysis_focus: [ten_industries, weak_links, key_enterprises, recommendations]
+        report_pattern: annual_review
+      evidence:
+        - {report_alias: 福田区2021年经济运行情况报告, locator: pages 1 and 11-12}
+
+    - analysis_year: 2022
+      edition_version: 0.1.0
+      indicator_set_ref: indicator-set://futian-economic-analysis/observed-2022-41@0.1.0
+      expected_indicator_count: 41
+      mapping_state: partial
+      method_signature:
+        comparison_baselines: [annual_target, month_1_9, city]
+        analysis_focus: [target_completion, city_gap, pulling_coefficient]
+        report_pattern: annual_target_review
+      evidence:
+        - {report_alias: 2022年福田区经济运行情况报告, locator: pages 26-27}
+
+    - analysis_year: 2023
+      edition_version: 0.1.0
+      indicator_set_ref: indicator-set://futian-economic-analysis/observed-2023-41@0.1.0
+      expected_indicator_count: 41
+      mapping_state: partial
+      method_signature:
+        comparison_baselines: [period_target, previous_month, half_year]
+        analysis_focus: [ten_industry_pull, indicator_delta, contribution_ranking]
+        report_pattern: cumulative_month_analysis
+      evidence:
+        - {report_alias: 2023年1-9月经济运行情况分析报告, locator: pages 1 and 68-69}
+
+    - analysis_year: 2024
+      edition_version: 0.1.0
+      indicator_set_ref: indicator-set://futian-economic-analysis/observed-2024-39@0.1.0
+      expected_indicator_count: 39
+      mapping_state: mapped
+      method_signature:
+        comparison_baselines: [half_year_target, previous_month, quarter, city]
+        analysis_focus: [overall_judgement, center_city_benchmark, cause_and_advice, forecast]
+        report_pattern: cumulative_month_monitoring
+      evidence:
+        - {report_alias: 2024年1-5月经济运行监测情况, locator: pages 1 and 21-22}
+
+    - analysis_year: 2025
+      edition_version: 0.2.0
+      indicator_set_ref: indicator-set://economic-monitoring/standard-2025-39@1.0.0
+      expected_indicator_count: 39
+      mapping_state: mapped
+      revisions:
+        - revision: "2025.1"
+          effective_from: 2025-01-01
+          effective_to: 2025-02-28
+          indicator_set_ref: indicator-set://futian-economic-analysis/observed-2025-m02-39@0.1.0
+          change_reason: 年初沿用上一口径，保留居民服务业工资和房地产业工资指标
+        - revision: "2025.2"
+          effective_from: 2025-03-01
+          indicator_set_ref: indicator-set://economic-monitoring/standard-2025-39@1.0.0
+          change_reason: 核算指标发生新增、删除、替换和名称规范化
+      method_signature:
+        comparison_baselines: [previous_period, prior_year, city, five_year_average]
+        analysis_focus: [trend, contribution, attribution, benchmark, value_added_rate, five_year_review]
+        report_pattern: cumulative_and_annual_analysis
+      evidence:
+        - {report_alias: 2025年1-9月经济运行分析, locator: pages 1 and 39-40}
+        - {report_alias: 2025年经济运行分析报告, locator: pages 1 and 27-28}
+
+    - analysis_year: 2026
+      edition_version: 0.1.0
+      indicator_set_ref: indicator-set://economic-monitoring/standard-2025-39@1.0.0
+      expected_indicator_count: 39
+      mapping_state: provisional_continuity
+      method_signature:
+        comparison_baselines: [prior_year, same_period_five_year, city, national, peer_city]
+        analysis_focus: [value_added_rate, industry_structure, targeted_recruitment_scenario]
+        report_pattern: monitoring_with_action_scenarios
+      evidence:
+        - {report_alias: 2026年1-3月经济运行监测情况, locator: pages 1 and 25-26}
+      open_issue: 完整 2026 指标附件尚需逐项核对后确认延续关系
+
+  invariants:
+    - mapping_state 为 partial 或 provisional_continuity 的年度不得宣称全量口径已确认
+    - release 必须引用当时生效的 revision，而不是只引用 analysis_year
+

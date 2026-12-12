@@ -1,0 +1,80 @@
+api_version: cognitive.io/v1alpha1
+kind: OntologyProjection
+
+metadata:
+  id: economic-monitoring-ontology-projection
+  owner_domain: domain://economic-monitoring
+  version: 0.2.0
+  metamodel_epoch: cognitive-center-v0.2
+
+spec:
+  object_defaults:
+    storage_primary: registry
+    attachments: obs
+    conflict_strategy: human_review
+    lifecycle_state: experimental
+
+  object_bindings:
+    - id: indicator-fact
+      primary_display: indicator_version_id
+      intent_visibility: primary
+    - id: industry-performance
+      primary_display: industry_id
+      intent_visibility: primary
+    - id: monitoring-release
+      primary_display: period_id
+      intent_visibility: primary
+    - id: analysis-claim
+      primary_display: statement
+      intent_visibility: primary
+      semantic_properties: [statement]
+    - id: indicator-definition-version
+      primary_display: name
+      intent_visibility: primary
+      semantic_properties: [name, statistical_scope]
+    - id: source-artifact
+      primary_display: title
+      intent_visibility: supporting
+      semantic_properties: [title]
+    - id: evidence
+      primary_display: evidence_id
+      intent_visibility: internal
+
+  logic_bindings:
+    - id: period-growth-delta
+      applies_to: indicator-fact
+      logic_type: calculation
+      intent: 比较同一指标概念、地区和主体的当前增速与可比基线增速，形成百分点变化。
+      resolution: deterministic
+    - id: indicator-contribution-score
+      applies_to: contribution-result
+      logic_type: calculation
+      intent: 使用已确认的增速变化和拉动系数计算贡献分值，并完整保存输入和公式版本。
+      resolution: deterministic
+    - id: comparability-gate
+      applies_to: comparability-bridge
+      logic_type: validation
+      intent: 判断两个指标口径和统计上下文能否直接比较、桥接、重述或必须断开。
+      resolution: deterministic
+    - id: trend-segment-builder
+      applies_to: trend-segment
+      logic_type: inference
+      intent: 依据可比性门禁将跨期指标事实切分成可解释的连续趋势段。
+      resolution: deterministic
+    - id: contributor-ranking
+      applies_to: contribution-result
+      logic_type: calculation
+      intent: 在同一发布、目标指标和逻辑版本内识别主要拉动项与拖累项。
+      resolution: deterministic
+    - id: movement-assessment
+      applies_to: assessment
+      logic_type: inference
+      intent: 结合指标偏好方向和容忍区间，将数值变化解释为向好、稳定、承压或未知。
+      resolution: deterministic
+
+  action_bindings:
+    - {id: publish-methodology-revision, target_entity: methodology-revision, runtime_owner: cognitive-orchestration}
+    - {id: confirm-indicator-facts, target_entity: indicator-fact, runtime_owner: cognitive-orchestration}
+    - {id: publish-monitoring-release, target_entity: monitoring-release, runtime_owner: cognitive-orchestration}
+    - {id: restate-comparable-series, target_entity: trend-segment, runtime_owner: cognitive-orchestration}
+    - {id: publish-analysis-report, target_entity: report-version, runtime_owner: cognitive-orchestration}

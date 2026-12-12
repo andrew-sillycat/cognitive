@@ -1,0 +1,150 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+
+metadata:
+  id: economic-monitoring-definitions
+  owner_domain: domain://economic-monitoring
+  version: 0.1.0
+
+spec:
+  definitions:
+    - id: economic-monitoring-series
+      name: 经济运行分析序列
+      aggregate_role: reference_root
+      description: 某地区持续多年的经济监测与分析主线，只保存身份、范围和年度版本引用。
+      identity: [tenant_id, region_id, series_code]
+      attributes:
+        - {name: tenant_id, type: "string", required: true}
+        - {name: region_id, type: "ref:region", required: true}
+        - {name: series_code, type: "string", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: valid_from, type: "date", required: true}
+        - {name: valid_to, type: "date", required: false}
+      invariants:
+        - 同一地区和 series_code 只能有一条有效序列身份
+        - 序列不内嵌跨年度事实
+
+    - id: economic-analysis-year-edition
+      name: 年度经济分析版本
+      aggregate_role: aggregate_root
+      description: 某分析年度采用的指标体系、方法、比较政策和分析规程的治理边界。
+      identity: [series_id, analysis_year, edition_version]
+      attributes:
+        - {name: series_id, type: "ref:economic-monitoring-series", required: true}
+        - {name: analysis_year, type: "integer", required: true}
+        - {name: edition_version, type: "semver", required: true}
+        - {name: default_indicator_set_id, type: "ref:indicator-set-edition", required: true}
+        - {name: default_methodology_revision_id, type: "ref:methodology-revision", required: true}
+        - {name: status, type: "enum:draft|active|superseded", required: true}
+        - {name: change_reason, type: "string", required: true}
+      invariants:
+        - 同一年度只能有一个 active edition
+        - 年度内口径变化必须新增 methodology revision
+        - 已被期次发布引用的 edition 不得原位修改
+
+    - id: methodology-revision
+      name: 分析方法修订
+      aggregate_role: entity
+      parent: economic-analysis-year-edition
+      description: 在明确生效区间内绑定指标、公式、比较基线、评价规则和分析规程版本。
+      identity: [year_edition_id, revision]
+      attributes:
+        - {name: year_edition_id, type: "ref:economic-analysis-year-edition", required: true}
+        - {name: revision, type: "string", required: true}
+        - {name: effective_from, type: "date", required: true}
+        - {name: effective_to, type: "date", required: false}
+        - {name: indicator_set_id, type: "ref:indicator-set-edition", required: true}
+        - {name: formula_set_version, type: "string", required: true}
+        - {name: comparison_policy_version, type: "string", required: true}
+        - {name: assessment_policy_version, type: "string", required: true}
+        - {name: procedure_version, type: "string", required: true}
+        - {name: change_reason, type: "string", required: true}
+      invariants:
+        - 同一年度修订的有效期不得重叠
+        - 每个 monitoring release 必须绑定唯一有效修订
+
+    - id: indicator-set-edition
+      name: 指标体系版本
+      aggregate_role: entity
+      parent: economic-analysis-year-edition
+      description: 某个有效区间内正式采用的指标口径版本集合，而非固定数量的字段列表。
+      identity: [set_code, version]
+      attributes:
+        - {name: set_code, type: "string", required: true}
+        - {name: version, type: "semver", required: true}
+        - {name: indicator_version_ids, type: "list:ref:indicator-definition-version", required: true}
+        - {name: expected_indicator_count, type: "integer", required: true}
+        - {name: effective_from, type: "date", required: true}
+        - {name: effective_to, type: "date", required: false}
+      invariants:
+        - expected_indicator_count 必须等于去重后的 indicator_version_ids 数量
+        - 发布后只能由新版本替代
+
+    - id: indicator-concept
+      name: 指标概念
+      aggregate_role: definition
+      description: 跨年度相对稳定的业务观察概念，例如证券交易活跃度或软件业营收增长。
+      identity: [concept_code]
+      attributes:
+        - {name: concept_code, type: "string", required: true}
+        - {name: canonical_name, type: "string", required: true}
+        - {name: business_meaning, type: "string", required: true}
+        - {name: preferred_direction, type: "enum:higher_better|lower_better|target_band|descriptive", required: true}
+
+    - id: indicator-definition-version
+      name: 指标口径版本
+      aggregate_role: definition_version
+      description: 指标概念在特定时期的正式名称、统计范围、单位、频率和聚合规则。
+      identity: [indicator_code, version]
+      attributes:
+        - {name: indicator_code, type: "string", required: true}
+        - {name: version, type: "semver", required: true}
+        - {name: concept_id, type: "ref:indicator-concept", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: industry_id, type: "ref:industry-definition", required: true}
+        - {name: statistical_scope, type: "string", required: true}
+        - {name: default_unit, type: "string", required: true}
+        - {name: aggregation_type, type: "enum:sum|period_end|average|weighted_average|ratio|formula|non_additive", required: true}
+        - {name: valid_from, type: "date", required: true}
+        - {name: valid_to, type: "date", required: false}
+
+    - id: industry-definition
+      name: 行业定义
+      aggregate_role: definition
+      description: 经济核算使用的行业身份；行业占比、增速和拉动力属于事实，不是定义属性。
+      identity: [industry_code, version]
+      attributes:
+        - {name: industry_code, type: "string", required: true}
+        - {name: version, type: "semver", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: valid_from, type: "date", required: true}
+        - {name: valid_to, type: "date", required: false}
+
+    - id: period
+      name: 统计期间
+      aggregate_role: value_object
+      description: 支持月度累计、季度、年度和对比基线，不允许将重叠累计期间相加。
+      identity: [period_code]
+      attributes:
+        - {name: period_code, type: "string", required: true}
+        - {name: year, type: "integer", required: true}
+        - {name: start_month, type: "integer", required: true}
+        - {name: end_month, type: "integer", required: true}
+        - {name: period_type, type: "enum:cumulative_month|quarter|year|point_in_time", required: true}
+      invariants:
+        - cumulative_month 的 start_month 必须为 1
+
+    - id: comparability-bridge
+      name: 可比性桥接
+      aggregate_role: governed_relation
+      description: 显式声明两个指标口径之间能否直接比较、桥接、重算或必须断开。
+      identity: [from_indicator_version, to_indicator_version, bridge_version]
+      attributes:
+        - {name: from_indicator_version, type: "ref:indicator-definition-version", required: true}
+        - {name: to_indicator_version, type: "ref:indicator-definition-version", required: true}
+        - {name: bridge_version, type: "semver", required: true}
+        - {name: comparability, type: "enum:direct|bridged|restated|broken", required: true}
+        - {name: mapping_logic_ref, type: "ref:logic", required: false}
+        - {name: reason, type: "string", required: true}
+        - {name: reviewed_by, type: "string", required: true}
+

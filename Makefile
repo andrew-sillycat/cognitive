@@ -1,44 +1,27 @@
-GO ?= go
-IMAGE ?= cognitive:local
-ARGS ?=
+# Run product tasks from core so config, model packs and runtime paths stay local.
+.DEFAULT_GOAL := build
+CORE_TARGETS := build test vet layout layout-test archive-test check run image \
+                onto-model-setup onto-model onto-model-test
 
-.PHONY: build test vet layout layout-test archive-test check run image
-build:
-	mkdir -p bin
-	CGO_ENABLED=0 $(GO) build -trimpath -o bin/cognitive-server ./cmd/cognitive
+.PHONY: $(CORE_TARGETS) web web-check web-build solutions-check solutions-check-local insight-check
+$(CORE_TARGETS):
+	$(MAKE) -C core $@
 
-test:
-	$(GO) test ./ontology/... ./...
+web:
+	cd core && pnpm dev:web
 
-vet:
-	$(GO) vet ./ontology/... ./...
+web-check:
+	cd core && pnpm --filter @dintal/web type-check
 
-layout:
-	python3 scripts/check_layout.py
+web-build:
+	cd core && pnpm build:prod:web
 
-layout-test:
-	python3 scripts/test_check_layout.py
+solutions-check:
+	cd solutions && ruby scripts/validate.rb --portable
+	cd solutions && python3 -m unittest discover -s scripts -p 'test_*.py'
 
-archive-test:
-	python3 scripts/test_archive_helper.py
+solutions-check-local: solutions-check
+	cd solutions && ruby scripts/validate.rb
 
-check: layout layout-test archive-test vet test build
-
-run: build
-	./bin/cognitive-server $(ARGS)
-
-image:
-	docker build -f deploy/Dockerfile -t $(IMAGE) .
-
-.PHONY: onto-model-setup onto-model
-onto-model-setup:
-	python3.11 -m venv tools/onto-model/.venv
-	tools/onto-model/.venv/bin/python -m pip install -r tools/onto-model/backend/requirements.txt
-	cd tools/onto-model/frontend && npm ci --ignore-scripts && npm run typecheck && npm run build
-
-onto-model:
-	cd tools/onto-model/backend && ../.venv/bin/python app.py
-
-.PHONY: onto-model-test
-onto-model-test:
-	tools/onto-model/.venv/bin/python -m unittest discover -s tools/onto-model/backend -p test_integration.py
+insight-check:
+	python3 insight/competitors/palantir/案例验证.py

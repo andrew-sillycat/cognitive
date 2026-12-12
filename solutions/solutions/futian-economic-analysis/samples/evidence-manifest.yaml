@@ -1,0 +1,91 @@
+api_version: cognitive.io/v1alpha1
+kind: EvidenceSampleManifest
+
+metadata:
+  id: futian-economic-analysis-source-samples
+  solution_ref: solution://futian-economic-analysis
+  version: 0.1.0
+  created_at: 2026-07-18T11:11:08+08:00
+  data_classification: restricted_local
+
+spec:
+  storage_policy:
+    originals: samples/_local/originals
+    extraction_working_runs: samples/_local/runs
+    complete_extraction_archive: samples/extracted/runs
+    originals_git_tracked: false
+    extraction_archive_git_tracked: true
+    distributable: false
+  extraction:
+    latest_run: samples/_local/runs/20260718T113549+0800-extract-v0.1.1
+    previous_run: samples/_local/runs/20260718T113305+0800-extract-v0.1.0
+    tracked_full_runs:
+      - samples/extracted/runs/20260718T113305+0800-extract-v0.1.0
+      - samples/extracted/runs/20260718T113549+0800-extract-v0.1.1
+    extractor: ../../scripts/extract_solution_samples.py@0.1.1
+    tracked_summary: samples/extracted/latest-run-summary.json
+    tracked_schema_snapshot: samples/extracted/2025-m03-indicator-schema.jsonl
+  analysis:
+    database: samples/extracted/analysis/economic-analysis.sqlite
+    builder: ../../scripts/build_sample_analysis_store.py@0.1.1
+    queries: samples/extracted/analysis/examples.sql
+    data_classification: restricted_local
+    distributable: false
+    exports:
+      - path: samples/extracted/analysis/latest-indicator-candidates.csv
+        row_count: 39
+      - path: samples/extracted/analysis/latest-indicator-values-long.csv
+        row_count: 429
+      - path: samples/extracted/analysis/latest-industry-candidates.csv
+        row_count: 22
+  samples:
+    - id: report-2021-annual
+      local_path: samples/_local/originals/2021-annual-40-indicators.pdf
+      media_type: application/pdf
+      bytes: 5784513
+      sha256: fa698b7bcda1671a92e083a64503dc9e8d8b2a458227a2d3a24e0790c06009eb
+      report_period: 2021-Y
+      expected_indicator_count: 40
+      purpose: 验证年度报告、40 项指标语义和早期印刷 PDF Profile
+
+    - id: report-2022-annual
+      local_path: samples/_local/originals/2022-annual-41-indicators.pdf
+      media_type: application/pdf
+      bytes: 12355389
+      sha256: df079d5f9d5c203fa77b83f6e952a45ce83e8d3f4c081180fa3a134296e9f448
+      report_period: 2022-Y
+      expected_indicator_count: 41
+      purpose: 验证 41 项指标、目标/完成/全市/拉动力结构
+
+    - id: report-2024-m05
+      local_path: samples/_local/originals/2024-m05-39-indicators.pdf
+      media_type: application/pdf
+      bytes: 11625007
+      sha256: 4e84f3e32be201c6c05349f2e971bc58294d3dc6a7d1fa39ebd28a421aadfa54
+      report_period: 2024-M01-M05
+      expected_indicator_count: 39
+      purpose: 验证 41 到 39 项的年度断点及横向旋转表格
+
+    - id: report-2025-m09
+      local_path: samples/_local/originals/2025-m09-39-indicators.pdf
+      media_type: application/pdf
+      bytes: 6336094
+      sha256: 8d59b0268d3e38db7542a0397fc99bc60284cd17c10c48d4db2b4e1f66a232ed
+      report_period: 2025-M01-M09
+      expected_indicator_count: 39
+      purpose: 验证现代 39 项指标、页面文本和字段级溯源
+
+    - id: report-2025-m03-docx
+      local_path: samples/_local/originals/2025-m03-native-tables.docx
+      media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      bytes: 139565
+      sha256: eca9c066738ff079ba9de6a4fa3ca35eb99efc9953b89a3768a84a3828130488
+      report_period: 2025-M01-M03
+      expected_indicator_count: 39
+      purpose: 验证原生 DOCX 段落、18 张表和年内方法修订
+
+  invariants:
+    - 实际文件必须通过 sha256 校验后才能进入回归运行
+    - 原件不得进入 Git 或解决方案分发物
+    - 脱敏输出不得包含企业明细和报告全文
+    - samples/extracted/runs 和 samples/extracted/analysis 为受限本地分析资产，不得进入激活包或公开分发物

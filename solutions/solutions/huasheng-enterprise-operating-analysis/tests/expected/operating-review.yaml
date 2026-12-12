@@ -1,0 +1,5 @@
+case: operating-review-route
+expect:
+  journey: operating-review
+  first_state: review-requested
+  report_requires: [snapshot_locked, evidence_closed, human_review]

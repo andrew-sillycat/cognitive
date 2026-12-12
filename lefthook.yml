@@ -5,7 +5,8 @@ pre-commit:
   parallel: true
   commands:
     lint:
-      glob: "*.{js,ts,vue,json,md}"
+      root: "core/"
+      glob: "**/*.{js,ts,vue,json,md}"
       run: npx ultracite fix {staged_files}
       stage_fixed: true
 

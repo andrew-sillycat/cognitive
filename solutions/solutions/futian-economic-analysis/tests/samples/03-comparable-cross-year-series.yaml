@@ -1,0 +1,19 @@
+api_version: cognitive.io/v1alpha1
+kind: ExampleScenario
+
+metadata:
+  id: sample-comparable-cross-year-series
+  name: 可直接比较的跨年指标趋势
+  data_classification: synthetic
+  provenance: generated_for_contract_test
+
+spec:
+  concept: securities-trading-volume-growth
+  region_id: synthetic-district
+  facts:
+    - {fact_id: F-2023, indicator_version: "indicator://FIN-02@2023", period: 2023-Y, measure_type: growth_rate, value: 6.0, unit: percent, quality_state: verified}
+    - {fact_id: F-2024, indicator_version: "indicator://FIN-02@2024", period: 2024-Y, measure_type: growth_rate, value: 8.0, unit: percent, quality_state: verified}
+    - {fact_id: F-2025, indicator_version: "indicator://FIN-02@2025", period: 2025-Y, measure_type: growth_rate, value: 12.5, unit: percent, quality_state: verified}
+  bridges:
+    - {from: "indicator://FIN-02@2023", to: "indicator://FIN-02@2024", comparability: direct}
+    - {from: "indicator://FIN-02@2024", to: "indicator://FIN-02@2025", comparability: direct}

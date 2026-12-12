@@ -1,0 +1,14 @@
+api_version: cognitive.io/v1alpha1
+kind: SolutionLock
+
+metadata:
+  solution: replace-with-solution-id
+  solution_version: 0.1.0
+  generated_at: null
+
+resolved:
+  domains: []
+  capabilities: []
+  skills: []
+  mcps: []
+  tools: []

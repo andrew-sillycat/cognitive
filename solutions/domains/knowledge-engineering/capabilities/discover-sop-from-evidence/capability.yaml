@@ -1,0 +1,49 @@
+api_version: cognitive.io/v1alpha1
+kind: Capability
+
+metadata:
+  id: discover-sop-from-evidence
+  name: 从多材料发现 SOP
+  version: 0.1.0
+  status: preview
+  owner_domain: domain://knowledge-engineering
+  summary: 从文档、模板、访谈、修改记录和运行日志发现可审核的 Procedure 候选
+
+spec:
+  runtime:
+    handler: go://dintal.io/harvest/sopdiscovery
+    execution: deterministic_pipeline
+  operations:
+    - id: extract-sop-evidence
+      kind: llm
+      cardinality: per_source
+      output: SourceExtraction
+    - id: normalize-and-group
+      kind: deterministic
+      output: EvidenceGroup[]
+    - id: synthesize-sop-candidate
+      kind: llm
+      cardinality: per_source_set
+      output: Synthesis
+    - id: validate-candidate
+      kind: deterministic
+      output: ProcedureCandidate
+    - id: confirm-candidate
+      kind: human_gate
+      output: ProcedureDefinition
+  input:
+    required: [procedure_id, domain_ref, name, sources]
+    source_kinds: [document, template, interview, revision, operation_log]
+  defaults:
+    min_pattern_sources: 2
+    evidence_required: true
+  governance:
+    mode: propose_only
+    candidate_status: awaiting_confirmation
+    confirmation_output_status: draft
+    publish_via: change_proposal
+  security:
+    source_material_is_untrusted: true
+    arbitrary_executable_payloads: false
+    secret_fields_allowed: false
+

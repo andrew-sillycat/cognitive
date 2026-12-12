@@ -1,0 +1,14 @@
+api_version: cognitive.io/v1alpha1
+kind: SemanticContract
+metadata:
+  id: enterprise-operating-analysis-public
+  domain_ref: domain://enterprise-operating-analysis
+  version: 0.1.0
+spec:
+  exports:
+    objects: [enterprise, business-group, business-unit, business-track, customer, opportunity, project, contract, receivable, period, metric-definition, metric-observation, risk-issue, decision, action-item, evidence, business-review, topic, data-snapshot, report-artifact]
+    logic: [achievement-rate, collection-rate, track-pressure-level, contribution-ranking, topic-priority]
+    policies: [evidence-before-claim, scope-before-calculation, immutable-published-review, high-risk-human-gate]
+    actions: [create-data-snapshot, confirm-metric-facts, confirm-management-decision, publish-operating-report, close-action-item]
+    relations: [enterprise-contains-group, group-contains-unit, track-classifies-opportunity, track-classifies-project, customer-owns-opportunity, opportunity-converts-contract, contract-covers-project, project-serves-customer, contract-generates-receivable, metric-observes-object, metric-observes-track, metric-observes-period, metric-uses-definition, risk-affects-object, risk-supported-by-evidence, decision-based-on-risk, decision-requires-action, review-has-topic, review-uses-snapshot, review-produces-report, report-supported-by-evidence]
+  runtime_projection: {ref: ../projections/ontology-v0.1.yaml, metamodel_epoch: cognitive-center-v0.2}

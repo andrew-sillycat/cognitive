@@ -1,0 +1,130 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+
+metadata:
+  id: economic-monitoring-analysis
+  owner_domain: domain://economic-monitoring
+  version: 0.1.0
+
+spec:
+  definitions:
+    - id: trend-segment
+      name: 趋势段
+      aggregate_role: analytical_result
+      description: 在同一可比口径内连续的时间序列片段，口径断点必须切分为新的趋势段。
+      identity: [series_key, segment_version]
+      attributes:
+        - {name: series_key, type: "string", required: true}
+        - {name: segment_version, type: "integer", required: true}
+        - {name: indicator_concept_id, type: "ref:indicator-concept", required: true}
+        - {name: fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: comparability_state, type: "enum:direct|bridged|restated", required: true}
+        - {name: bridge_refs, type: "list:ref:comparability-bridge", required: false}
+        - {name: break_reason, type: "string", required: false}
+
+    - id: contribution-result
+      name: 贡献结果
+      aggregate_role: analytical_result
+      description: 基于已确认事实和版本化公式得到的拉动、拖累或贡献排序结果。
+      identity: [release_id, subject_id, target_metric, logic_version]
+      attributes:
+        - {name: release_id, type: "ref:monitoring-release", required: true}
+        - {name: subject_id, type: "ref:any-business-subject", required: true}
+        - {name: target_metric, type: "string", required: true}
+        - {name: logic_version, type: "semver", required: true}
+        - {name: baseline_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: current_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: contribution_value, type: "decimal", required: true}
+        - {name: unit, type: "string", required: true}
+        - {name: direction, type: "enum:pull|drag|neutral", required: true}
+        - {name: logic_ref, type: "ref:logic", required: true}
+        - {name: calculation_trace_ref, type: "ref:calculation-trace", required: true}
+
+    - id: benchmark-result
+      name: 地区对标结果
+      aggregate_role: analytical_result
+      description: 在可比性门禁通过后形成的地区差值、排名和分位结果。
+      identity: [subject_fact_id, comparison_context_id]
+      attributes:
+        - {name: subject_fact_id, type: "ref:indicator-fact", required: true}
+        - {name: comparison_context_id, type: "string", required: true}
+        - {name: comparator_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: delta, type: "decimal", required: false}
+        - {name: rank, type: "integer", required: false}
+        - {name: comparability_state, type: "enum:comparable|mapped|blocked", required: true}
+        - {name: policy_ref, type: "ref:policy", required: true}
+
+    - id: assessment
+      name: 运行评价
+      aggregate_role: analytical_result
+      description: 将数值变化解释为向好、稳定、承压、异常或混合，不能用颜色直接替代。
+      identity: [subject_fact_id, baseline_fact_id, assessment_rule_version]
+      attributes:
+        - {name: subject_fact_id, type: "ref:indicator-fact", required: true}
+        - {name: baseline_fact_id, type: "ref:indicator-fact", required: true}
+        - {name: assessment_rule_version, type: "semver", required: true}
+        - {name: movement, type: "enum:up|down|flat|unknown", required: true}
+        - {name: assessment, type: "enum:improving|stable|deteriorating|mixed|unknown", required: true}
+        - {name: rule_ref, type: "ref:logic", required: true}
+
+    - id: analysis-claim
+      name: 分析主张
+      aggregate_role: governed_claim
+      description: 对现象、影响和原因的可审核陈述，保存强度、证据和审核状态。
+      identity: [claim_id]
+      attributes:
+        - {name: claim_id, type: "string", required: true}
+        - {name: claim_type, type: "enum:observation|contributing_factor|risk|benchmark|recommendation_basis", required: true}
+        - {name: subject_ref, type: "ref:any-business-subject", required: true}
+        - {name: period_id, type: "ref:period", required: true}
+        - {name: statement, type: "string", required: true}
+        - {name: assertion_level, type: "enum:document_asserted|rule_derived|model_hypothesis|human_confirmed|external_supported", required: true}
+        - {name: supporting_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: evidence_refs, type: "list:ref:evidence", required: true}
+        - {name: review_state, type: "enum:candidate|confirmed|rejected", required: true}
+
+    - id: risk-signal
+      name: 风险信号
+      aggregate_role: analytical_result
+      description: 由事实、评价和原因主张形成的持续监测对象。
+      identity: [risk_code, subject_ref, detected_period]
+      attributes:
+        - {name: risk_code, type: "string", required: true}
+        - {name: subject_ref, type: "ref:any-business-subject", required: true}
+        - {name: detected_period, type: "ref:period", required: true}
+        - {name: severity, type: "enum:low|medium|high", required: true}
+        - {name: assessment_refs, type: "list:ref:assessment", required: true}
+        - {name: claim_refs, type: "list:ref:analysis-claim", required: true}
+        - {name: status, type: "enum:open|monitoring|resolved", required: true}
+
+    - id: recommendation
+      name: 建议方案
+      aggregate_role: governed_proposal
+      description: 针对已确认问题、风险或结构差距提出的行动建议，不等同于已执行动作。
+      identity: [recommendation_id, version]
+      attributes:
+        - {name: recommendation_id, type: "string", required: true}
+        - {name: version, type: "integer", required: true}
+        - {name: target_refs, type: "list:ref:any-business-subject", required: true}
+        - {name: problem_claim_refs, type: "list:ref:analysis-claim", required: true}
+        - {name: proposal, type: "string", required: true}
+        - {name: expected_effect, type: "string", required: false}
+        - {name: evidence_refs, type: "list:ref:evidence", required: true}
+        - {name: review_state, type: "enum:candidate|confirmed|adopted|rejected", required: true}
+
+    - id: report-version
+      name: 分析报告版本
+      aggregate_role: aggregate_root
+      description: 分析对象、事实和结论的可交付投影；报告不是权威事实库。
+      identity: [report_code, version]
+      attributes:
+        - {name: report_code, type: "string", required: true}
+        - {name: version, type: "integer", required: true}
+        - {name: release_id, type: "ref:monitoring-release", required: true}
+        - {name: claim_ids, type: "list:ref:analysis-claim", required: true}
+        - {name: recommendation_ids, type: "list:ref:recommendation", required: false}
+        - {name: rendered_artifact_ref, type: "ref:source-artifact", required: false}
+        - {name: status, type: "enum:draft|reviewed|published|superseded", required: true}
+      invariants:
+        - published 报告必须绑定 published monitoring release
+        - 报告修订必须新建 version

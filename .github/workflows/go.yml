@@ -11,8 +11,8 @@ jobs:
         with:
           go-version: '1.26.x'
           cache-dependency-path: |
-            ontology/go.sum
-            go.sum
+            core/ontology/go.sum
+            core/go.sum
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
