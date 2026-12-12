@@ -1,0 +1,3 @@
+platform/transport
+--- PASS: TestFactoryEvidenceUsesVerifiedFactoryPermission
+--- PASS: TestFactoryWorkspaceAndCognitionRoutesUseVerifiedPermissions
