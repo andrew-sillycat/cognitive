@@ -142,6 +142,15 @@ relations:
     source_entity: CreditSubject
     target_entity: CreditFacility
     cardinality: N:M
+    forward_label: 参与融资
+    reverse_label: 融资参与方
+    forward_api: facilities
+    reverse_api: participants
+    mapping:
+      mode: join_table
+      dataset: credit-obligations
+      source_field: party_id
+      target_field: facility_id
     identity_props: [role]
     properties:
       - { name: role, type: string, required: true }
@@ -194,6 +203,16 @@ logic:
 	}
 	if clueRel == nil || clueRel.LinkKind != schema.LinkKindDerivedClue || clueRel.Derivation.Mode != "property_match" || clueRel.Derivation.SourceProperty != "contact_phone" {
 		t.Fatalf("derived_clue derivation lost during LoadPack: %+v", clueRel)
+	}
+	i := slices.IndexFunc(pack.Model.Relations, func(r schema.RelationDef) bool { return r.Type == "credit_obligation" })
+	if i < 0 {
+		t.Fatal("missing credit_obligation")
+	}
+	rel := pack.Model.Relations[i]
+	want := schema.RelationMappingDef{Mode: "join_table", Dataset: "credit-obligations", SourceField: "party_id", TargetField: "facility_id"}
+	if rel.ForwardLabel != "参与融资" || rel.ReverseLabel != "融资参与方" || rel.ForwardAPI != "facilities" || rel.ReverseAPI != "participants" ||
+		rel.Mapping == nil || *rel.Mapping != want || !slices.Equal(rel.IdentityProps, []string{"role"}) || clueRel.Mapping != nil {
+		t.Fatalf("relation metadata did not survive LoadPack: %+v", rel)
 	}
 
 	// Verify M9: polymorphic expansion records on concrete entities and NEVER creates a phantom entity for 0-impl interface.

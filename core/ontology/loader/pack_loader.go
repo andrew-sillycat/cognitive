@@ -812,6 +812,11 @@ type rawRelation struct {
 	TargetTypes   []string                     `yaml:"target_types,omitempty"`
 	Cardinality   string                       `yaml:"cardinality"`
 	Direction     string                       `yaml:"direction,omitempty"`
+	ForwardLabel  string                       `yaml:"forward_label,omitempty"`
+	ReverseLabel  string                       `yaml:"reverse_label,omitempty"`
+	ForwardAPI    string                       `yaml:"forward_api,omitempty"`
+	ReverseAPI    string                       `yaml:"reverse_api,omitempty"`
+	Mapping       *schema.RelationMappingDef   `yaml:"mapping,omitempty"`
 	Timeline      bool                         `yaml:"timeline,omitempty"`
 	IdentityProps []string                     `yaml:"identity_props,omitempty"`
 	TruthPolicy   *schema.TruthPolicyDef       `yaml:"truth_policy,omitempty"`
@@ -858,6 +863,11 @@ func mergeRelationsFile(b []byte, model *schema.OntologyModel) error {
 			TargetTypes:   r.TargetTypes,
 			Cardinality:   r.Cardinality,
 			Direction:     r.Direction,
+			ForwardLabel:  r.ForwardLabel,
+			ReverseLabel:  r.ReverseLabel,
+			ForwardAPI:    r.ForwardAPI,
+			ReverseAPI:    r.ReverseAPI,
+			Mapping:       r.Mapping,
 			Timeline:      r.Timeline,
 			IdentityProps: r.IdentityProps,
 			TruthPolicy:   r.TruthPolicy,

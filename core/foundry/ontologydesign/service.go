@@ -121,6 +121,7 @@ type Relation struct {
 	IdentityProps      []string                   `json:"identity_props,omitempty"`
 	Timeline           bool                       `json:"timeline"`
 	Usages             []RelationUsage            `json:"usages,omitempty"`
+	StructureLock      string                     `json:"structure_lock,omitempty"`
 }
 
 // Keep the design API independent of the legacy uppercase JSON keys in drafts.
@@ -319,6 +320,7 @@ func (d *draft) document() *Document {
 	}
 	slices.Sort(doc.RemovedEntities)
 	original := map[string]schema.RelationDef{}
+	refs := indexRelations(m)
 	counts := map[string]int{}
 	for _, r := range b.Relations {
 		original[r.Type] = r
@@ -333,7 +335,7 @@ func (d *draft) document() *Document {
 			Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
 			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,
 			ForwardLabel: r.ForwardLabel, ReverseLabel: r.ReverseLabel, ForwardAPI: r.ForwardAPI, ReverseAPI: r.ReverseAPI,
-			Mapping: r.Mapping, Usages: relationUsages(m, r),
+			Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],
 			Changed: counts[r.Type] == 1 && (!exists || !sameDefinition(orig, r)), ReadOnly: readonly(m, r, counts[r.Type])}
 		for _, prop := range r.Properties {
 			item.RelationProperties = append(item.RelationProperties, RelationProperty(prop))

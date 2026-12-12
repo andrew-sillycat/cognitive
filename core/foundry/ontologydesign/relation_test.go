@@ -192,6 +192,11 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 		reject(t, s, d, c, ErrInvalid)
 	}
 	d = change(t, s, d, via)
+	for _, r := range d.Relations {
+		if r.Key == via.Key && r.StructureLock != "" || r.Key != via.Key && !strings.Contains(r.StructureLock, via.Key) {
+			t.Fatalf("bad bridge lock: %+v", r)
+		}
+	}
 	for _, c := range []Change{
 		{Kind: "property", Action: "delete", Owner: "Assignment", Key: "employee"},
 		{Kind: "property", Action: "update", Owner: "Assignment", Key: "company", Type: "int"},
@@ -202,6 +207,11 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 		reject(t, s, d, c, ErrInvalid)
 	}
 	d = change(t, s, d, Change{Kind: "relation", Action: "delete", Key: "membership"})
+	for _, r := range d.Relations {
+		if r.StructureLock != "" {
+			t.Fatalf("stale bridge lock: %+v", r)
+		}
+	}
 	d = change(t, s, d, Change{Kind: "relation", Action: "delete", Key: "holder"})
 	d = change(t, s, d, Change{Kind: "property", Action: "delete", Owner: "Assignment", Key: "employee"})
 	inverse := Change{Kind: "relation", Action: "create", Key: "assignments", Label: "岗位", Source: "Company", Target: "Assignment", Cardinality: "one_to_many",
@@ -244,7 +254,7 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 		!poly.ReadOnly || len(poly.SourceTypes) != 2 || len(poly.TargetTypes) != 2 {
 		t.Fatalf("legacy projection: %+v", d)
 	}
-	for _, field := range []string{"direction", "discovery", "derivation", "link_kind", "source_types", "target_types", "usages"} {
+	for _, field := range []string{"direction", "discovery", "derivation", "link_kind", "source_types", "target_types", "usages", "structure_lock"} {
 		var c Change
 		dec := json.NewDecoder(strings.NewReader(`{"` + field + `":null}`))
 		dec.DisallowUnknownFields()
@@ -279,4 +289,81 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 	c.Action = "update"
 	c.Mapping = &schema.RelationMappingDef{Mode: "join_table", Dataset: "table", SourceField: "user", TargetField: "company"}
 	reject(t, s, d, c, ErrInvalid)
+}
+
+func TestInlineRuleProtectedWithoutExternalReferences(t *testing.T) {
+	for _, tc := range []struct{ pack, key string }{
+		{"auto_retail", "competes_with"},
+		{"corporate_credit_dd", "implicit_affiliation"},
+	} {
+		t.Run(tc.key, func(t *testing.T) {
+			m, err := loader.LoadYAML("../../ontology/testdata/model_packs/" + tc.pack + "/ontology.yaml")
+			if err != nil {
+				t.Fatal(err)
+			}
+			s := openStore(t, ":memory:", snapshot.NewLive(m))
+			d := read(t, s, "a")
+			index := slices.IndexFunc(d.Relations, func(r Relation) bool { return r.Key == tc.key })
+			if index < 0 {
+				t.Fatal("fixture missing relation")
+			}
+			r := d.Relations[index]
+			if r.ReadOnly || !strings.Contains(r.StructureLock, "规则") || len(r.Usages) != 0 {
+				t.Fatalf("inline rule must protect only structure, without synthetic usages: %+v", r)
+			}
+			reject(t, s, d, Change{Kind: "relation", Action: "delete", Key: r.Key}, ErrInvalid)
+			c := Change{Kind: "relation", Action: "update", Key: r.Key, Label: r.Label, Description: r.Description, Source: r.Source, Target: r.Target, Cardinality: "1:1"}
+			reject(t, s, d, c, ErrInvalid)
+			c.Cardinality = r.Cardinality
+			newAPI := "newAPI"
+			c.ForwardAPI = &newAPI
+			reject(t, s, d, c, ErrInvalid)
+			forward, reverse := "正向说明", "反向说明"
+			c.ForwardAPI, c.ForwardLabel, c.ReverseLabel = nil, &forward, &reverse
+			d = change(t, s, d, c)
+			data, err := s.Export(t.Context(), "a", d.Base, d.Revision)
+			if err != nil {
+				t.Fatal(err)
+			}
+			after, err := loader.Parse(data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			i, _ := findRelation(m, tc.key)
+			want := m.Relations[i]
+			want.ForwardLabel, want.ReverseLabel = forward, reverse
+			if !reflect.DeepEqual(after.Relations[i], want) {
+				t.Fatalf("rule changed after renaming: %+v", after.Relations[i])
+			}
+		})
+	}
+}
+
+func TestRelationStructureLocksAreScoped(t *testing.T) {
+	m := exampleModel()
+	for _, key := range []string{"read_by", "write_to", "condition", "requires_review", "uses_policy", "with_answer", "free"} {
+		m.Relations = append(m.Relations, schema.RelationDef{Type: key, SourceEntity: "User", TargetEntity: "Company", Cardinality: "M:N"})
+	}
+	m.Relations[4].TruthPolicy = &schema.TruthPolicyDef{}
+	m.Relations[5].AnswerView = &schema.RelationAnswerView{Verbalize: "{target.contact}"}
+	m.Operational = &schema.OperationalSpecDef{}
+	m.Operational.ProposalPolicy.HumanOnlyRelations = []string{"requires_review"}
+	m.Logic = []schema.LogicDef{{ID: "risk", Name: "关联判断", LogicType: "inference", Intent: "判定风险", AppliesTo: "User",
+		Reads: []string{"relation://read_by", "read_by.role", "free_other"}, Writes: []string{"write_to[]"},
+		Condition: &schema.LogicConditionDef{All: []schema.LogicPredicateDef{{Fact: "condition.date"}}}}}
+	s := openStore(t, ":memory:", snapshot.NewLive(m))
+	d := read(t, s, "a")
+	for _, r := range d.Relations {
+		if r.Key == "free" {
+			if r.StructureLock != "" || len(r.Usages) > 0 {
+				t.Fatalf("unrelated lock: %+v", r)
+			}
+			continue
+		}
+		if r.StructureLock == "" || ((r.Key == "read_by" || r.Key == "write_to") && len(r.Usages) != 1) {
+			t.Fatalf("missing lock or duplicate usage: %+v", r)
+		}
+		reject(t, s, d, Change{Kind: "relation", Action: "delete", Key: r.Key}, ErrInvalid)
+	}
+	change(t, s, d, Change{Kind: "relation", Action: "delete", Key: "free"})
 }

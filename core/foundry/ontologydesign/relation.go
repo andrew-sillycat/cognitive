@@ -93,15 +93,9 @@ func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r 
 			return invalid("关系属性 %s 的说明过长或包含非法字符", p.Name)
 		}
 	}
-	if c.Action == "update" && (topologyChanged || mappingChanged || propertiesChanged || prev.Timeline != r.Timeline) {
-		if dep := dependency(m, c); dep != "" {
-			return invalid("关系 %s 仍被 %s 引用，不能直接修改关系结构", c.Key, dep)
-		}
-		if prev.Derivation != (schema.RelationDerivationDef{}) || prev.Discovery.Rule != "" ||
-			prev.Discovery.Mode != "" && prev.Discovery.Mode != "explicit" || prev.LinkKind == schema.LinkKindDerivedClue ||
-			prev.TruthPolicy != nil || prev.AnswerView != nil || len(prev.Projections) > 0 {
-			return invalid("关系包含推理、核验或输出规则，修改关系结构请使用完整模型包")
-		}
+	apiChanged := prev.ForwardAPI != r.ForwardAPI || prev.ReverseAPI != r.ReverseAPI
+	if c.Action == "update" && (topologyChanged || mappingChanged || propertiesChanged || apiChanged || prev.Timeline != r.Timeline) {
+		return checkRelationStructure(m, c)
 	}
 	return nil
 }
@@ -166,32 +160,4 @@ func validateRelationProperties(m *schema.OntologyModel, prev, r schema.Relation
 		delete(props, name)
 	}
 	return nil
-}
-
-// Only project actual model references. A discovery expression that has no
-// corresponding logic definition must never be presented as runnable logic.
-func relationUsages(m *schema.OntologyModel, r schema.RelationDef) []RelationUsage {
-	var uses []RelationUsage
-	ref := func(v string) bool {
-		v = strings.TrimPrefix(v, "relation://")
-		return v == r.Type || strings.HasPrefix(v, r.Type+".") || v == r.Type+"[]"
-	}
-	for _, l := range m.Logic {
-		if l.ID == "" {
-			continue
-		}
-		add := func(role string) {
-			uses = append(uses, RelationUsage{Key: l.ID, Label: nonempty(l.Name, l.ID), Role: role})
-		}
-		if slices.ContainsFunc(l.Reads, ref) {
-			add("reads")
-		}
-		if slices.ContainsFunc(l.Writes, ref) {
-			add("writes")
-		}
-		if r.Derivation.Rule == l.ID || r.Discovery.Rule == l.ID {
-			add("rule")
-		}
-	}
-	return uses
 }

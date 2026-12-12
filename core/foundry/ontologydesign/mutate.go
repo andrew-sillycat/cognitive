@@ -228,8 +228,8 @@ func changeRelation(m *schema.OntologyModel, c Change) error {
 			return invalid("多态或重名关系请在完整模型包中编辑")
 		}
 		if c.Action == "delete" {
-			if dep := dependency(m, c); dep != "" {
-				return invalid("关系 %s 仍被 %s 引用", c.Key, dep)
+			if err := checkRelationStructure(m, c); err != nil {
+				return err
 			}
 			m.Relations = slices.Delete(m.Relations, index, index+1)
 			return nil

@@ -127,13 +127,6 @@ func dependency(m *schema.OntologyModel, c Change) string {
 			}
 		}
 	}
-	if c.Kind == "relation" {
-		if i, _ := findRelation(m, key); i >= 0 {
-			if usages := relationUsages(m, m.Relations[i]); len(usages) > 0 {
-				return "逻辑 " + usages[0].Key
-			}
-		}
-	}
 	for _, l := range m.Logic {
 		uses := ref
 		expr := mentions
