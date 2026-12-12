@@ -18,7 +18,7 @@ const relation = {
   forward_label: '申报合同', reverse_label: '申报企业',
   forward_api: 'declared_contracts', reverse_api: 'applicant_companies',
   mapping: { mode: 'join_table', dataset: 'credit_contracts', source_field: 'org_id', target_field: 'contract_id' },
-  identity_props: ['case_no']
+  identity_props: ['case_no'], relation_properties: [{ name: 'case_no', type: 'string', required: true }]
 }
 const rows = [
   'org_id,contract_id,case_no',
@@ -38,8 +38,6 @@ const dialog = page => page.getByRole('dialog')
 const next = page => button(dialog(page), '下一步').click()
 const heading = (page, name) => page.locator('.details').getByRole('heading', { name, exact: true }).waitFor()
 const errors = []
-const writes = []
-let expected
 
 async function shot(page, name) {
   assert.deepEqual(errors, [])
@@ -49,13 +47,8 @@ async function shot(page, name) {
   await page.screenshot({ path: join(shots, name + '.png'), animations: 'disabled' })
 }
 
-function checkDefinition(link, label) {
-  for (const [key, value] of Object.entries({ ...relation, label })) assert.deepEqual(link[key], value, key)
-  assert.equal(link.relation_properties.length, 1)
-  const [property] = link.relation_properties
-  assert.equal(property.name, 'case_no')
-  assert.equal(property.type, 'string')
-  assert.equal(property.required, true)
+function checkDefinition(link, spec) {
+  for (const [key, value] of Object.entries(spec)) assert.deepEqual(link[key], value, key)
 }
 
 async function checkSample(page, identity) {
@@ -97,7 +90,9 @@ async function editTitle(page, label) {
   await next(page)
 }
 
-try {
+async function openDemo() {
+  const writes = []
+  let expected
   const context = await browser.newContext({
     locale: 'zh-CN', reducedMotion: 'reduce', serviceWorkers: 'block', viewport: { width: 1440, height: 960 }
   })
@@ -148,7 +143,7 @@ try {
       assert.equal(body.action, write.method === 'POST' ? 'create' : 'update')
       assert.equal(body.base, initial.base)
       assert.equal(body.revision, write.revision)
-      checkDefinition(body, write.label)
+      checkDefinition(body, write.spec)
       assert.doesNotMatch(req.postData(), /ent_org_|ent_contract_|C10[1-5]/, 'Sample must stay in the browser')
       writes.push(write.method)
       return route.continue()
@@ -158,27 +153,32 @@ try {
     }
   })
 
-  async function save(page, revision, label, status) {
-    const method = revision ? 'PATCH' : 'POST'
-    const url = root + '/relations' + (revision ? '/' + relation.key : '')
-    expected = { page, method, url, revision, label }
+  async function save(page, revision, spec, status) {
+    const method = status === 201 ? 'POST' : 'PATCH'
+    const url = root + '/relations' + (method === 'POST' ? '' : '/' + spec.key)
+    expected = { page, method, url, revision, spec }
     const [response] = await Promise.all([
       page.waitForResponse(r => r.url() === url && r.request().method() === method),
       button(dialog(page), '保存草稿').click()
     ])
     assert.deepEqual(errors, [])
     assert.equal(response.status(), status, method + ' ' + url)
-    console.log(method, 'revision', revision, '→', status)
+    console.log(method, spec.key, 'revision', revision, '→', status)
     if (status === 409) return
     const doc = await response.json()
     assert.equal(doc.base, initial.base)
     assert.equal(doc.revision, revision + 1)
     assert.ok(doc.dirty)
-    checkDefinition(doc.relations.find(r => r.key === relation.key), label)
-    await heading(page, label)
+    checkDefinition(doc.relations.find(r => r.key === spec.key), spec)
+    await heading(page, spec.label)
     await dialog(page).waitFor({ state: 'hidden' })
   }
 
+  return { context, initial, published, read, writes, save }
+}
+
+async function verifyJoin() {
+  const { context, initial, read, writes, save, published } = await openDemo()
   const page = await context.newPage()
   await page.goto(entry)
   const studio = page.locator('.studio')
@@ -270,7 +270,7 @@ try {
   await form.getByText(relation.label).first().waitFor()
   await shot(page, '06-relation-review')
   assert.deepEqual(writes, [])
-  await save(page, 0, relation.label, 201)
+  await save(page, 0, relation, 201)
   await page.waitForURL(/copilotRelation=declared_contract/)
   await page.reload()
   await heading(page, relation.label)
@@ -301,8 +301,8 @@ try {
   const latest = '授信申请关联的合同'
   await editTitle(page, local)
   await editTitle(second, latest)
-  await save(second, 1, latest, 200)
-  await save(page, 1, local, 409)
+  await save(second, 1, { ...relation, label: latest }, 200)
+  await save(page, 1, { ...relation, label: local }, 409)
   const review = form.getByRole('region', { name: '核对草稿修订' })
   await review.getByRole('alert').waitFor()
   assert.equal(await button(form, '保存草稿').count(), 0)
@@ -316,17 +316,179 @@ try {
   const result = await read(root)
   assert.equal(result.revision, 2)
   assert.equal(result.base, initial.base)
-  checkDefinition(result.relations.find(r => r.key === relation.key), latest)
+  checkDefinition(result.relations.find(r => r.key === relation.key), { ...relation, label: latest })
   assert.deepEqual(result.relations.filter(r => r.key !== relation.key), initial.relations)
   assert.equal((await read(published)).base, initial.base)
-  const isolated = await browser.newContext()
-  const independent = await isolated.request.get(root, { maxRedirects: 0 })
-  assert.equal(independent.status(), 200)
-  assert.deepEqual(await independent.json(), initial, 'A second session must see the unmodified sample')
-  await isolated.close()
   assert.deepEqual(writes, ['POST', 'PATCH', 'PATCH'])
   assert.deepEqual(errors, [])
-  console.log('Relation filters, paging, paths, join mapping, identity, draft reload and 409 protection passed.')
+  await context.close()
+  return initial
+}
+
+async function checkLayout(page, name) {
+  const clipped = await page.locator([
+    '.cognitive-topbar', '.ontology-rail', '.studio', '.catalog', '.catalog-bar', '.item',
+    '.details', '.relation-details section', '.hop', 'dialog[open]', 'dialog .body', 'dialog fieldset'
+  ].join(',')).evaluateAll(elements => elements.flatMap(el => {
+    const { left, right } = el.getBoundingClientRect()
+    if (!el.clientWidth || (left >= -1 && right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1)) return []
+    return [el.className || el.tagName]
+  }))
+  assert.deepEqual(clipped, [], name + ' horizontal clipping')
+  await shot(page, name)
+}
+
+async function verifyMethods(base) {
+  // A fresh cookie starts at revision zero even after the two-tab conflict above.
+  const { context, initial, read, writes, save, published } = await openDemo()
+  assert.deepEqual(initial, base)
+  const page = await context.newPage()
+  const form = dialog(page)
+  const input = name => field(form, name)
+  const details = page.locator('.details')
+  const back = () => button(page, '← 返回关系列表').click()
+  const role = initial.relations.find(r => r.key === 'governance_role')
+  const direct = {
+    key: 'contract_applicant', label: '合同申报企业', source: 'BusinessContract',
+    target: 'Organization', cardinality: 'N:1', mapping: { mode: 'direct' }
+  }
+  // This is a schema-only example for contracts and facilities that share an identifier.
+  const foreign = {
+    key: 'matching_facility', label: '同号融资契约', source: 'BusinessContract',
+    target: 'CreditFacility', cardinality: 'N:1',
+    mapping: { mode: 'foreign_key', source_field: 'contract_no', target_field: 'facility_id' }
+  }
+  const bridge = {
+    key: 'facility_via_contract', label: '通过合同关联融资', source: direct.target,
+    target: foreign.target, cardinality: 'M:N',
+    mapping: { mode: 'backing_object', bridge_entity: direct.source, source_link: direct.key, target_link: foreign.key }
+  }
+  const begin = async (method, link) => {
+    await button(page, '＋ 新建关系').click()
+    await form.getByRole('button', { name: new RegExp('^' + method) }).click()
+    await input('起点对象').selectOption(link.source)
+    await input('终点对象').selectOption(link.target)
+    if (method === '外键') assert.equal(await input('关系基数').locator('option[value="M:N"]').count(), 0)
+    if (method === '中间对象') assert.ok(await input('关系基数').isDisabled())
+    else await input('关系基数').selectOption(link.cardinality)
+    assert.equal(await input('关系基数').inputValue(), link.cardinality)
+    await next(page)
+  }
+  const finish = async (link, revision) => {
+    await next(page)
+    await input('关系名称').fill(link.label)
+    await input('唯一标识').fill(link.key)
+    await next(page)
+    await save(page, revision, link, 201)
+    await page.waitForURL(url => url.hash.includes('copilotRelation=' + link.key))
+    await page.reload()
+    await heading(page, link.label)
+    checkDefinition((await read(root)).relations.find(r => r.key === link.key), link)
+  }
+
+  await page.setViewportSize({ width: 800, height: 940 })
+  await page.goto(entry)
+  await page.locator('.catalog .item').first().waitFor()
+  const rail = page.locator('aside.ontology-rail')
+  await rail.getByRole('link', { name: '关系类型' }).waitFor()
+  assert.ok((await rail.boundingBox()).width > 100)
+  assert.ok(await page.locator('.studio').evaluate(el =>
+    el.getBoundingClientRect().left >= document.querySelector('aside.ontology-rail').getBoundingClientRect().right))
+  await checkLayout(page, '10-sidebar-800')
+  await button(page, '收起本体功能栏').click()
+  await button(page, '展开本体功能栏').waitFor()
+  assert.ok((await rail.boundingBox()).width < 100)
+  await button(page, '展开本体功能栏').click()
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await button(page, '本体功能').waitFor()
+  await button(page, '切换到夜间模式').click()
+  await page.locator('html[data-theme="dark"]').waitFor()
+  await checkLayout(page, '11-dark-catalog-390')
+  await page.locator('.catalog .item', { hasText: role.key }).click()
+  await heading(page, role.label)
+  await button(page, '编辑关系').click()
+  assert.equal(await input('关系基数').inputValue(), '')
+  await input('关系基数').selectOption('M:N')
+  await checkLayout(page, '12-dark-wizard-390')
+  await next(page)
+  await next(page)
+  for (const [i, prop] of role.relation_properties.entries()) {
+    assert.equal(await input('属性标识 ' + (i + 1)).inputValue(), prop.name)
+  }
+  await input('属性标识 3').scrollIntoViewIfNeeded()
+  await checkLayout(page, '13-dark-properties-390')
+  await next(page)
+  const { key, label, source, target } = role
+  await save(page, 0, { key, label, source, target, cardinality: 'M:N' }, 200)
+  await page.reload()
+  await heading(page, role.label)
+  await details.getByText('多对多 M:N', { exact: true }).waitFor()
+  await page.locator('html[data-theme="dark"]').waitFor()
+  await checkLayout(page, '14-dark-saved-390')
+  const edited = { ...role, changed: true, cardinality: 'M:N' }
+  assert.deepEqual((await read(root)).relations.find(r => r.key === role.key), edited)
+  await button(page, '切换到日间模式').click()
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await back()
+
+  // No bridge is possible until two distinct, correctly oriented N:1 relationships exist.
+  await begin('中间对象', bridge)
+  await form.getByText(/没有满足条件的中间对象/).waitFor()
+  assert.equal(await input('中间对象').locator('option:enabled').count(), 0)
+  await button(form, '取消').click()
+  await begin('直接关系', direct)
+  await finish(direct, 1)
+  await details.getByText('直接关系', { exact: true }).waitFor()
+  await shot(page, '15-direct-saved')
+  await back()
+  await begin('外键', foreign)
+  assert.equal(await input('终点字段').inputValue(), foreign.mapping.target_field)
+  await input('起点字段').selectOption('amount_fen')
+  await next(page)
+  await form.getByRole('alert').filter({ hasText: /类型相同/ }).waitFor()
+  assert.deepEqual(writes, ['PATCH', 'POST'])
+  await shot(page, '15-invalid-foreign-key')
+  await input('起点字段').selectOption(foreign.mapping.source_field)
+  await finish(foreign, 2)
+  await details.getByText('BusinessContract.contract_no', { exact: true }).waitFor()
+  await details.getByText('CreditFacility.facility_id', { exact: true }).waitFor()
+  await shot(page, '16-foreign-key')
+  await back()
+  await begin('中间对象', bridge)
+  await input('中间对象').selectOption(bridge.mapping.bridge_entity)
+  assert.deepEqual(await input('起点关系').locator('option:enabled').evaluateAll(opts => opts.map(o => o.value)), [direct.key])
+  assert.deepEqual(await input('终点关系').locator('option:enabled').evaluateAll(opts => opts.map(o => o.value)), [foreign.key])
+  await input('起点关系').selectOption(bridge.mapping.source_link)
+  await input('终点关系').selectOption(bridge.mapping.target_link)
+  await shot(page, '17-bridge-links')
+  await finish(bridge, 3)
+  await details.getByText('中间对象', { exact: true }).waitFor()
+  for (const leg of [direct, foreign]) await details.getByText(leg.key, { exact: true }).waitFor()
+  await shot(page, '18-bridge-saved')
+  await back()
+  await field(page, '按关系基数筛选').selectOption('M:N')
+  const results = () => page.locator('.catalog .item code').allTextContents()
+  assert.deepEqual((await results()).sort(), [bridge.key, role.key].sort())
+  await field(page, '按建立方式筛选').selectOption('backing_object')
+  assert.deepEqual(await results(), [bridge.key])
+  const final = await read(root)
+  assert.equal(final.revision, 4)
+  assert.equal(final.relations.length, initial.relations.length + 3)
+  for (const link of [edited, direct, foreign, bridge]) {
+    checkDefinition(final.relations.find(r => r.key === link.key), link)
+  }
+  assert.deepEqual(final.relations.filter(r => !r.changed), base.relations.filter(r => r.key !== role.key))
+  assert.deepEqual(writes, ['PATCH', 'POST', 'POST', 'POST'])
+  assert.equal((await read(published)).base, initial.base)
+  assert.deepEqual(errors, [])
+  await context.close()
+}
+
+try {
+  const base = await verifyJoin()
+  await verifyMethods(base)
+  console.log('All four mapping modes, cardinality edits, 409 protection, draft isolation and responsive layouts passed.')
 } catch (error) {
   if (errors.length) console.error(errors)
   throw error
