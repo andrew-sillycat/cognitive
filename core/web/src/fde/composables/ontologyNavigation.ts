@@ -2,14 +2,18 @@ import type { InjectionKey, ShallowRef } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
 type Category = 'entity' | 'relation' | 'struct'
-export type OntologySection = Category | 'overview' | 'values' | 'logic' | 'actions' | 'functions' | 'journeys'
+export type OntologySection = Category | 'shared' | 'interfaces' | 'properties' | 'groups' | 'overview' | 'values' | 'logic' | 'actions' | 'functions' | 'journeys'
 
 // The sidebar reflects only the open editor's draft, never a second fetch or cached counts from another model.
 export type DefinitionCounts = Record<Category, number>
 export const definitionCountsKey: InjectionKey<ShallowRef<DefinitionCounts | undefined>> = Symbol('definitionCounts')
 
+// Only show counts reported by the corresponding model or workspace, never inferred from draft field names.
+export type ResourceCounts = Partial<Record<'interfaces' | 'shared' | 'groups', number>>
+export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
+
 export function emptyCatalogFilters(base = '') {
-  return { base, entity: '', relation: '', struct: '' }
+  return { base, entity: '', relation: '', struct: '', property: '', interfaces: '', shared: '' }
 }
 export const catalogFiltersKey: InjectionKey<ReturnType<typeof emptyCatalogFilters>> = Symbol('catalogFilters')
 
@@ -20,6 +24,10 @@ export function definitionCategory(query: LocationQuery): Category {
 
 const sections: Record<string, OntologySection> = {
   CognitiveOntologyDesign: 'entity',
+  CognitiveOntologyProperties: 'properties',
+  CognitiveSharedProperties: 'shared',
+  CognitiveOntologyInterfaces: 'interfaces',
+  CognitiveGroups: 'groups',
   CognitiveOntologyAiDesign: 'overview',
   CognitiveOntologyDefinitionLibrary: 'overview',
   CognitiveDataStandards: 'values',

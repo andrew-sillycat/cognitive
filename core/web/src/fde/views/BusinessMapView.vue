@@ -436,7 +436,7 @@
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">Action Types <span class="title-count">{{ actionCount }}</span></h1>
+              <h1 class="page-title">行动类型 <span v-if="actionsResult.data" class="title-count">{{ actionCount }}</span></h1>
             </div>
           </div>
           <div class="filter-row">
@@ -445,8 +445,10 @@
             <n-select v-model:value="selectedActionStatus" class="filter-select" :options="actionStatusOptions" />
           </div>
         </div>
+        <p v-if="actionsResult.state === ServiceStateEnum.Empty || (actionsResult.state === ServiceStateEnum.Ready && actionsResult.data?.total === 0)"
+          role="status" class="action-empty">{{ actionObjectType || actionKeyword || selectedActionStatus !== 'all' ? '没有符合筛选条件的行动类型。' : '当前模型暂无行动类型。' }}</p>
         <ServiceGapState
-          v-if="actionsResult.state !== ServiceStateEnum.Ready || !actionsResult.data"
+          v-else-if="actionsResult.state !== ServiceStateEnum.Ready || !actionsResult.data"
           :state="actionsResult.state"
           :message="actionsResult.message"
           @retry="loadActions" />
@@ -1177,6 +1179,16 @@ void loadBizGraph()
   }
 }
 
+.action-empty {
+  background: var(--panel);
+  color: var(--muted);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 40px 14px;
+  font-size: 14px;
+  margin: 12px 0;
+}
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-6); margin-bottom: var(--spacing-8); }
 .readonly-badge { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .filter-search { max-width: 200px; min-width: 140px; }

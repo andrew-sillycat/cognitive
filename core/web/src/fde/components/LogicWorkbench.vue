@@ -25,7 +25,7 @@ watch(contextKey,install)
 onMounted(async()=>{
   try{
     if(!document.querySelector('link[data-logic-styles]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/logic-workbench.css?rev=20261020-native-logic';css.dataset.logicStyles='';document.head.append(css)}
-    if(!(window as LogicWindow).CognitiveLogicWorkbench)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/logic-workbench.js?rev=20261020-native-logic';script.onload=()=>resolve();script.onerror=()=>reject(Error('Logic 编辑器加载失败。'));document.head.append(script)})
+    if(!(window as LogicWindow).CognitiveLogicWorkbench)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/logic-workbench.js?rev=20261213-ontology';script.onload=()=>resolve();script.onerror=()=>reject(Error('Logic 编辑器加载失败。'));document.head.append(script)})
     install()
   }catch(e){error.value=e instanceof Error?e.message:String(e)}
 })

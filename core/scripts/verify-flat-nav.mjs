@@ -30,7 +30,7 @@ try {
   const features = page.getByRole('navigation', { name: '本体功能', exact: true })
   const feature = name => features.getByRole('link', { name, exact: true })
   const featureToggle = button('本体功能')
-  const featureNames = ['本体总览', '对象类型', '关系类型', '结构体', '值类型', '规则', '行动', '函数', '业务旅程']
+  const featureNames = ['本体总览', '对象类型', '属性目录', '共享属性', '关系类型', '接口类型', '结构体', '值类型', '业务逻辑', '行动类型', '函数', '业务旅程', '资产分组']
   const rail = page.locator('aside#ontology-features')
   const expectExpandedRail = async name => {
     await expectFeature(name)
@@ -65,7 +65,7 @@ try {
   const checkContext = href => {
     const q = new URLSearchParams(href.split('?')[1])
     for (const [key, value] of new URLSearchParams(context)) assert.equal(q.get(key), value, key + ' in ' + href)
-    for (const key of ['copilotEntity', 'copilotRelation', 'struct', 'add', 'edit', 'property', 'review']) {
+    for (const key of ['copilotEntity', 'copilotRelation', 'struct', 'add', 'edit', 'property', 'review', 'interface']) {
       assert.equal(q.has(key), false, key + ' leaked to ' + href)
     }
   }
@@ -313,8 +313,12 @@ try {
   await checkTarget('已发布对象', /page=entities/)
   await checkTarget('已发布关系', /page=relations/)
   await checkTarget('管理分组', /settings\/groups/)
-  await checkTarget('规则', /page=logic/, features)
-  await checkTarget('行动', /page=actions/, features)
+  await checkTarget('属性目录', /ontology\/properties/, features)
+  await checkTarget('共享属性', /ontology\/shared-properties/, features)
+  await checkTarget('接口类型', /ontology\/interfaces/, features)
+  await checkTarget('资产分组', /settings\/groups/, features)
+  await checkTarget('业务逻辑', /page=logic/, features)
+  await checkTarget('行动类型', /page=actions/, features)
   await checkTarget('函数', /ontology\/functions/, features)
   await checkTarget('业务旅程', /ontology\/journeys/, features)
   await shot('ontology-overview')
@@ -349,7 +353,39 @@ try {
   await switchApp('系统设置', '本体管理')
   await search.waitFor()
   await search.fill('Organi')
-  for (const name of ['规则', '行动', '函数', '业务旅程', '对象类型']) {
+  await page.setViewportSize(tablet)
+  await feature('属性目录').click()
+  await expectExpandedRail('属性目录')
+  const propSearch = page.getByRole('searchbox', { name: '搜索属性名称、标识、对象或类型' })
+  await propSearch.fill('Organization.')
+  const property = page.locator('.properties a.item').first()
+  await property.waitFor()
+  await shot('attributes')
+  const owner = new URLSearchParams((await property.getAttribute('href')).split('?')[1]).get('copilotEntity')
+  assert.ok(owner)
+  await property.click()
+  await page.waitForURL(url => new URLSearchParams(url.hash.split('?')[1]).get('copilotEntity') === owner)
+  await details.waitFor()
+  await page.goBack()
+  await property.waitFor()
+  assert.equal(await propSearch.inputValue(), 'Organization.')
+  for (const [label, selector, shotName] of [
+    ['业务逻辑', '.lg-heading h1', 'logic'],
+    ['行动类型', '.page-title', 'actions'],
+    ['资产分组', '.groups-page h1 span', 'groups'],
+    ['接口类型', '.contracts .catalog', 'interfaces-live'],
+    ['共享属性', '.contracts .catalog', 'shared-live']
+  ]) {
+    await feature(label).click()
+    await expectExpandedRail(label)
+    await page.locator(selector).waitFor()
+    checkContext(page.url())
+    await shot(shotName)
+  }
+  await feature('对象类型').click()
+  await page.setViewportSize(desktop)
+  await search.waitFor()
+  for (const name of ['函数', '业务旅程', '对象类型']) {
     await feature(name).click()
     await expectFeature(name)
     checkContext(page.url())

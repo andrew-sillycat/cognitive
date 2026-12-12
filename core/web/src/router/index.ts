@@ -72,6 +72,21 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/OntologyDesignView.vue')
       },
       {
+        path: 'ontology/shared-properties',
+        name: 'CognitiveSharedProperties',
+        component: () => import('@/fde/views/OntologyInterfacesView.vue')
+      },
+      {
+        path: 'ontology/interfaces',
+        name: 'CognitiveOntologyInterfaces',
+        component: () => import('@/fde/views/OntologyInterfacesView.vue')
+      },
+      {
+        path: 'ontology/properties',
+        name: 'CognitiveOntologyProperties',
+        component: () => import('@/fde/views/OntologyPropertiesView.vue')
+      },
+      {
         path: 'ontology/ai-design',
         name: 'CognitiveOntologyAiDesign',
         component: () => import('@/fde/views/OntologyAiDesignView.vue')

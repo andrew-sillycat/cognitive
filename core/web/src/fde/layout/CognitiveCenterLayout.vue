@@ -48,7 +48,7 @@
 
     <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
-        <router-view :key="route.name === 'CognitiveOntologyDesign' || route.name === 'CognitiveSceneViews' ? identityKey : undefined" />
+        <router-view :key="identityBoundView ? identityKey : undefined" />
       </n-config-provider>
     </main>
     <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
@@ -65,7 +65,7 @@ import { computed, nextTick, onMounted, provide, reactive, ref, shallowRef, watc
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
 import OntologyNav from '../components/OntologyNav.vue'
-import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, type DefinitionCounts } from '../composables/ontologyNavigation'
+import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import GlobalCopilot from '../components/GlobalCopilot.vue'
 import { draftSelectionKey } from '../composables/draftSelection'
@@ -77,14 +77,20 @@ provide(definitionCountsKey, definitionCounts)
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
+const identityBoundView = computed(() => [
+  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGroups', 'CognitiveSceneViews'
+].includes(String(route.name)))
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
   return JSON.stringify([claims?.iss, claims?.sub, claims?.tenant_id, claims?.org_id, claims?.permissions, auth.user?.roles])
 })
 // Keep searches in memory while visiting sibling definitions. Never carry them into another workspace.
+const resourceCounts = reactive<ResourceCounts>({})
+provide(resourceCountsKey, resourceCounts)
 const catalogFilters = reactive(emptyCatalogFilters())
 provide(catalogFiltersKey, catalogFilters)
 watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
+  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.groups = undefined
   Object.assign(catalogFilters, emptyCatalogFilters())
 })
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))

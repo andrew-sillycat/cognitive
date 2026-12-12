@@ -55,7 +55,7 @@ const route = useRoute()
 const context = computed(() => workspaceQuery(route.query))
 const items = [
   {
-    name: 'CognitiveOntologyDesign', label: '本体管理', description: '管理对象、关系、结构体和行为定义',
+    name: 'CognitiveOntologyDesign', label: '本体管理', description: '管理对象、属性、接口、关系、逻辑与行动',
     icon: 'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
     related: ontologyRoutes
   },
@@ -86,9 +86,9 @@ const items = [
     related: ['CognitiveAiWorkbench', 'CognitiveAgentChat']
   },
   {
-    name: 'CognitiveFactorySettings', label: '系统设置', description: '管理模型、分组、发布和权限',
+    name: 'CognitiveFactorySettings', label: '系统设置', description: '管理模型、发布和权限',
     icon: 'M3 7h3m6 0h9M3 17h9m6 0h3M6 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm6 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z',
-    related: ['CognitiveAiFoundation', 'CognitiveGroups', 'CognitivePermissionGovernance',
+    related: ['CognitiveAiFoundation', 'CognitivePermissionGovernance',
       'CognitiveEnterpriseOntologyLibrary', 'CognitiveRuleCenter']
   }
 ]
