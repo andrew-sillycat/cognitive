@@ -14,11 +14,14 @@ page.setDefaultTimeout(6500)
 const errors = []
 page.on('pageerror', e => errors.push(e.message))
 const types = ['Device', 'Station'].map((name, i) => ({ name, alias: i ? '站点' : '设备', domain: i ? '站务' : '设施' }))
+types.push(...Array.from({ length: 200 }, (_, i) => ({ name: 'Meter' + i, alias: '仪表' + i, domain: '仪表' })))
 const nodes = Array.from({ length: 48 }, (_, i) => ({
   type: 'inst', id: 'I:' + i, instance_id: 'D-' + i, entity_type_key: 'Device',
   label: '样例 · 水泵 ' + i, quality: i % 2 ? 'pending_review' : 'verified',
   properties: [{ key: '区域', value: '北区' }, { key: '机房', value: '机房 ' + i }]
 }))
+nodes[2].properties.push(...Array.from({ length: 21 }, (_, i) => ({ key: '字段' + i, value: '值' + i, source: '来源' + i })))
+nodes[2].relations = Array.from({ length: 21 }, (_, i) => ({ name: '关系' + i, target: '对象' + i, direction: 'outgoing' }))
 const station = { ...nodes[0], entity_type_key: 'Station', label: '样例 · 北站' }
 let status = 200
 let delayed = false
@@ -29,11 +32,22 @@ await page.route('**/*', async route => {
   const reply = json => route.fulfill({ json })
   if (url.pathname.endsWith('/business-map/entities')) {
     if (url.searchParams.get('workspace_id') === 'denied') return route.fulfill({ status: 403, body: '' })
-    return reply({ items: types, total: 2 })
+    const offset = Number(url.searchParams.get('offset'))
+    const limit = Number(url.searchParams.get('limit'))
+    const keyword = url.searchParams.get('keyword') || ''
+    const matches = types.filter(type => type.name.includes(keyword))
+    return reply({ items: matches.slice(offset, offset + limit), total: matches.length })
   }
   if (url.pathname.endsWith('/instance-graph/timeline')) {
     const id = url.searchParams.get('instance_id')
     if (id === 'D-0') await new Promise(resolve => setTimeout(resolve, 450))
+    if (id === 'D-2') {
+      const offset = Number(url.searchParams.get('cursor') || 0)
+      const limit = Number(url.searchParams.get('limit'))
+      const events = Array.from({ length: 22 }, (_, i) => ({ id: String(i), title: i ? '记录 ' + i : '活动 D-2', occurred_at: '2026-01-01' }))
+      return reply({ instance_id: id, entity_type_key: 'Device', total: events.length - offset,
+        events: events.slice(offset, offset + limit), next_cursor: offset + limit < events.length ? String(offset + limit) : null })
+    }
     return reply({ instance_id: id, entity_type_key: 'Device', total: 1, events: [{ id, title: '活动 ' + id, occurred_at: '2026-01-01' }] })
   }
   if (url.pathname.endsWith('/instance-graph')) {
@@ -58,23 +72,30 @@ try {
   await waitText('清除筛选')
   await search.fill('水泵')
   await quality.selectOption('verified')
-  assert.equal(await rows.count(), 24)
+  const directory = page.locator('.ox-instance-directory')
+  const nextPage = container => container.locator('.pager-nav button:last-child').click()
+  assert.equal(await rows.count(), 20)
+  await nextPage(directory)
+  assert.equal(await rows.count(), 4)
+  assert.equal(await rows.first().getAttribute('data-instance'), 'D-40')
   await shot('desktop-list')
-  const row = rows.nth(18)
+  const row = rows.nth(2)
   for (const back of ['page','browser']) {
     await row.evaluate(el => el.scrollIntoView({ block: 'center' }))
     const y = (await row.boundingBox()).y
     await row.press('Enter')
     await title.waitFor()
-    assert.equal(await title.innerText(), '样例 · 水泵 36')
-    for (const param of ['workspace_id=demo','scope=group','group=demo','ux_mode=review','instance=D-36','type=Device']) assert.ok(page.url().includes(param))
+    assert.equal(await title.innerText(), '样例 · 水泵 44')
+    for (const param of ['workspace_id=demo','scope=group','group=demo','ux_mode=review','instance=D-44','type=Device']) assert.ok(page.url().includes(param))
     if (back === 'page') await page.getByText('← 返回结果').click()
     else await page.goBack()
-    await page.waitForFunction(() => document.activeElement?.dataset.instance === 'D-36')
+    await page.waitForFunction(() => document.activeElement?.dataset.instance === 'D-44')
     assert.equal(await search.inputValue(), '水泵')
     assert.equal(await quality.inputValue(), 'verified')
     assert.ok(Math.abs((await row.boundingBox()).y - y) < 4)
   }
+  await directory.locator('.pager-nav button:first-child').click()
+  assert.equal(await rows.first().getAttribute('data-instance'), 'D-0')
   await rows.first().click()
   await page.getByText('活动', { exact: true }).click()
   await page.getByLabel('切换结果中的实例').selectOption('D-2')
@@ -84,6 +105,16 @@ try {
   await waitText('活动 D-2')
   assert.equal(await title.innerText(), '样例 · 水泵 2')
   assert.ok(page.url().includes('instance=D-2'))
+  await page.getByText('继续加载活动').click()
+  await waitText('记录 21')
+  assert.equal(await page.locator('.ox-timeline article').count(), 2)
+  for (const [tab, ref] of [['关系', 'relation'], ['证据', 'evidence']]) {
+    await page.locator('.ox-instance-tabs button').filter({ hasText: tab }).click()
+    const records = page.locator('.ox-record-list')
+    await nextPage(records)
+    assert.equal(await records.locator('article').count(), 1)
+    assert.equal(await records.locator('code').innerText(), ref + '://D-2/21')
+  }
   await page.getByText('概览', { exact: true }).click()
   await shot('desktop-detail')
   await page.setViewportSize({ width: 390, height: 844 })
@@ -112,7 +143,8 @@ try {
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
   assert.equal(await search.inputValue(), '水泵')
   assert.equal(await quality.inputValue(), '')
-  assert.equal(await rows.count(), 48)
+  assert.equal(await rows.count(), 20)
+  assert.equal(await rows.first().getAttribute('data-instance'), 'D-0')
   assert.equal(await page.locator('.ox-instance-table tr:focus').count(), 0)
 
   await page.goto(link('type=Station&instance=D-0'))
@@ -135,6 +167,20 @@ try {
   const scope = page.getByLabel('检索范围')
   const activeGroup = page.locator('.ox-facet.active span')
   const switcher = page.getByLabel('切换结果中的实例')
+  await page.getByText('继续加载类型').click()
+  await page.getByText('202 个类型', { exact: true }).waitFor()
+  const typeCards = page.locator('.ox-type-card')
+  assert.equal(await typeCards.count(), 20)
+  await nextPage(page.locator('.ox-content'))
+  assert.match(await typeCards.first().innerText(), /Meter18/)
+  await page.locator('.ox-home-tabs button').nth(1).click()
+  await nextPage(page.locator('.ox-content'))
+  assert.equal(await rows.first().getAttribute('data-instance'), 'D-20')
+  await rows.first().click()
+  await title.waitFor()
+  await page.getByText('← 返回结果').click()
+  await page.waitForFunction(() => document.activeElement?.dataset.instance === 'D-20')
+  assert.equal(await page.getByText('继续加载类型').count(), 0)
   await homeSearch.fill('北站')
   await page.locator('.ox-search-submit').click()
   await rows.first().click()
@@ -211,7 +257,8 @@ try {
   await rows.first().waitFor()
   assert.equal(await search.inputValue(), '')
   assert.equal(await quality.inputValue(), '')
-  assert.equal(await rows.count(), 48)
+  assert.equal(await rows.count(), 20)
+  assert.equal(await rows.first().getAttribute('data-instance'), 'D-0')
   for (status of [403,500,204]) {
     await page.goto(link('type=Station&instance=D-0'))
     await page.reload()
