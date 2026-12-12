@@ -50,14 +50,14 @@ type UpsertResult struct {
 
 // UpsertMapping declared 自审批写回一条 binding。actor = 发起的 FDE。
 func (s *MappingService) UpsertMapping(ctx context.Context, entityType, actor string, b *schema.SourceMappingDef) (*UpsertResult, error) {
-	et, _, err := s.lookupEntity(entityType)
+	et, model, err := s.lookupEntity(entityType)
 	if err != nil {
 		return nil, err
 	}
 	if b == nil || b.Key == "" {
 		return nil, fmt.Errorf("mapping: binding key is required")
 	}
-	report := modelcheck.ValidateMapping(entityType, et, b)
+	report := modelcheck.ValidateModelMapping(model, entityType, et, b)
 	if !report.OK {
 		return &UpsertResult{Applied: false, Validation: report}, nil
 	}
@@ -70,11 +70,11 @@ func (s *MappingService) UpsertMapping(ctx context.Context, entityType, actor st
 
 // ValidateBinding 只体检不写回（bindings/validate 端点）。
 func (s *MappingService) ValidateBinding(ctx context.Context, entityType string, b *schema.SourceMappingDef) (*modelcheck.ModelValidationReport, error) {
-	et, _, err := s.lookupEntity(entityType)
+	et, model, err := s.lookupEntity(entityType)
 	if err != nil {
 		return nil, err
 	}
-	return modelcheck.ValidateMapping(entityType, et, b), nil
+	return modelcheck.ValidateModelMapping(model, entityType, et, b), nil
 }
 
 // DeleteMapping 删除一条 binding；不存在返回 (false, nil)。
@@ -102,4 +102,29 @@ func defaultActor(actor string) string {
 		return "FDE"
 	}
 	return actor
+}
+
+// AssembleMapping applies a saved binding to exactly one supplied source row.
+// Saved overrides take precedence over a same-key binding in the active model.
+func (s *MappingService) AssembleMapping(ctx context.Context, entity, key string, row map[string]any) (map[string]any, error) {
+	et, m, err := s.lookupEntity(entity)
+	if err != nil {
+		return nil, err
+	}
+	b, err := s.store.GetMapping(ctx, entity, key)
+	if err != nil {
+		return nil, err
+	}
+	if b == nil {
+		for i := range et.BoundMappings {
+			if et.BoundMappings[i].Key == key {
+				b = &et.BoundMappings[i]
+				break
+			}
+		}
+	}
+	if b == nil {
+		return nil, fmt.Errorf("mapping %q not found", key)
+	}
+	return m.AssembleSourceRow(entity, *b, row)
 }

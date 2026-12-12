@@ -539,6 +539,9 @@ func checkEntityVerificationExtensions(
 		}
 		checkStructRefClosure(m, ploc, "property.struct", pd.Type, pd.StructRef, r)
 		checkTruthPolicy(ploc+".truth_policy", pd.TruthPolicy, materialCodes, mappingKeys, r)
+		if err := schema.CompositePolicyError(pd); err != nil {
+			r.add(SeverityError, "truth_policy.incompatible", ploc+".truth_policy", "%v", err)
+		}
 	}
 
 	// 校验按需激活属性组 PropertyGroups

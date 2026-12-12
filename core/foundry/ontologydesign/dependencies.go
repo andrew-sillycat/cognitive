@@ -222,7 +222,7 @@ func localPropertyReference(e schema.EntityTypeDef, key string) string {
 	for _, b := range e.BoundMappings {
 		for _, mapping := range []map[string]string{b.FieldMap, b.IdentityMap} {
 			for _, field := range mapping {
-				if field == key {
+				if field == key || strings.HasPrefix(field, key+".") {
 					return "来源映射 " + b.Key
 				}
 			}

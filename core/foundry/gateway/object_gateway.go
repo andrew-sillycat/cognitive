@@ -23,6 +23,7 @@ import (
 
 // ObjectWriteRequest 通用写入请求
 type ObjectWriteRequest struct {
+	ExpectedSeq    *int64                 `json:"expected_seq,omitempty"`
 	EntityType     string                 `json:"entity_type"`
 	ID             string                 `json:"id,omitempty"` // 更新时必填，创建时可空（自动生成）
 	TenantID       string                 `json:"tenant_id"`
@@ -246,7 +247,7 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 		BusinessState:  firstNonEmpty(req.BusinessState, etDef.States.Default),
 		SchemaVersion:  model.Version,
 	}
-	if err := g.store.UpsertEntity(downstreamCtx, entity); err != nil {
+	if err := g.putEntity(downstreamCtx, entity, req.ExpectedSeq); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
 	if err := g.recordProvenance(downstreamCtx, id, req.Provenance); err != nil {
@@ -338,6 +339,9 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 		return nil, err
 	}
 
+	if req.ExpectedSeq != nil && (existing == nil || existing.Seq != *req.ExpectedSeq || existing.EntityType != req.EntityType) {
+		return nil, fmt.Errorf("%w: entity version changed", operational.ErrProposalStateConflict)
+	}
 	// 幂等检查
 	propsJSON, _ := json.Marshal(req.Props)
 	contentHash := fmt.Sprintf("%x", sha256.Sum256(propsJSON))[:16]
@@ -372,7 +376,7 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 		BusinessState:  req.BusinessState,
 		SchemaVersion:  model.Version,
 	}
-	if err := g.store.UpsertEntity(downstreamCtx, entity); err != nil {
+	if err := g.putEntity(downstreamCtx, entity, req.ExpectedSeq); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
 	if err := g.recordProvenance(downstreamCtx, req.ID, req.Provenance); err != nil {
@@ -636,4 +640,26 @@ func firstNonEmpty(values ...string) string {
 		}
 	}
 	return ""
+}
+
+type conditionalEntityWriter interface {
+	PutIfSeq(context.Context, *registry.Entity, int64) (bool, error)
+}
+
+func (g *ObjectGateway) putEntity(ctx context.Context, e *registry.Entity, expected *int64) error {
+	if expected == nil {
+		return g.store.UpsertEntity(ctx, e)
+	}
+	store, ok := g.store.(conditionalEntityWriter)
+	if !ok {
+		return fmt.Errorf("gateway: conditional writes unavailable")
+	}
+	applied, err := store.PutIfSeq(ctx, e, *expected)
+	if err != nil {
+		return err
+	}
+	if !applied {
+		return fmt.Errorf("%w: expected entity version %d", operational.ErrProposalStateConflict, *expected)
+	}
+	return nil
 }

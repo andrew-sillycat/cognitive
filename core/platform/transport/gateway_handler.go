@@ -105,6 +105,9 @@ func (s *server) handleCreateRelation(w http.ResponseWriter, r *http.Request) {
 }
 
 func gatewayErrorHTTPStatus(err error) int {
+	if errors.Is(err, operational.ErrProposalStateConflict) {
+		return http.StatusConflict
+	}
 	if errors.Is(err, operational.ErrProposalWriteGateRequired) ||
 		errors.Is(err, operational.ErrOperationalObjectInDomainGate) {
 		return http.StatusForbidden

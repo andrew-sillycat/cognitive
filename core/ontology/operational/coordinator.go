@@ -604,6 +604,19 @@ func (c *Coordinator) EvaluateRuleWaiverTelemetry(ctx context.Context, tenantID,
 
 // --- 4. ChangeProposal 唯一受控变更提案单与写门禁闭环 ---
 
+func (p *ChangeProposal) HasCompositePatch(et schema.EntityTypeDef) bool {
+	for key := range p.PatchProps {
+		if schema.IsStructTypeRef(et.Properties[key].Type) {
+			return true
+		}
+	}
+	return false
+}
+
+type proposalVersionReader interface {
+	ProposalBaseSeq(context.Context, *ChangeProposal) (int64, error)
+}
+
 func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*ChangeProposal, error) {
 	model, spec, err := c.activeSpec()
 	if err != nil {
@@ -657,6 +670,26 @@ func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*C
 	}
 
 	out := cloneProposal(p)
+	if err := out.resolveTruth(model, false); err != nil {
+		return nil, err
+	}
+	if out.ExpectedSeq != nil && (*out.ExpectedSeq < 0 || out.TargetKind != ProposalTargetEntity) {
+		return nil, validationErr("expected_seq requires an entity and a nonnegative version")
+	}
+	if out.TargetKind == ProposalTargetEntity && out.HasCompositePatch(model.EntityTypes[out.TargetType]) {
+		reader, ok := c.applier.(proposalVersionReader)
+		if !ok {
+			return nil, validationErr("cannot verify entity version for a composite proposal")
+		}
+		seq, err := reader.ProposalBaseSeq(ctx, out)
+		if err != nil {
+			return nil, err
+		}
+		if out.ExpectedSeq != nil && *out.ExpectedSeq != seq {
+			return nil, fmt.Errorf("%w: entity version changed", ErrProposalStateConflict)
+		}
+		out.ExpectedSeq = &seq
+	}
 	// M4: 缺省一律按阻断级（Blocking=true）处理；高风险写门禁模式下物理锁定 Blocking=true。
 	isHighRisk := model.Governance != nil && strings.TrimSpace(model.Governance.RiskTier) == schema.RiskTierHighRiskDecision
 	if isHighRisk || spec.ProposalPolicy.EnforceProposalWriteGate {
@@ -754,6 +787,9 @@ func (c *Coordinator) AcceptAndApplyProposal(ctx context.Context, tenantID, prop
 		return nil, err
 	}
 
+	if err := p.resolveTruth(model, true); err != nil {
+		return nil, err
+	}
 	gov := evaluateProposalGovernance(model, p)
 	if gov.humanOnly && adjudicatorKind != schema.ActorKindHuman {
 		return nil, fmt.Errorf("%w: target %s:%s is human_only", ErrHumanAdjudicationRequired, p.TargetKind, p.TargetType)

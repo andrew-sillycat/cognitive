@@ -127,3 +127,52 @@ func TestObjectWizardProjectionOmitsDescriptors(t *testing.T) {
 		t.Fatalf("source projection was unsafe or incomplete: %v", err)
 	}
 }
+
+func TestSourceFieldsPersistAcrossDraftReload(t *testing.T) {
+	m, err := loader.LoadYAML("../../testing/reference-ontology/ontology.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	snap := snapshot.NewLive(m)
+	path := filepath.Join(t.TempDir(), "source.db")
+	s := openStore(t, path, snap)
+	input := leaseObject()
+	fields := map[string]string{"currency": "币种", "amount_fen": "金额分"}
+	input.Properties = append(input.Properties, Property{Key: "deposit", Label: "押金", Type: "struct", StructRef: "Money", SourceFields: fields}, Property{Key: "leases", Label: "记录", Type: "struct[]", StructRef: "LeaseInfo", SourceColumn: "记录JSON"})
+	d := change(t, s, read(t, s, "a"), input)
+	if err := s.db.Raw().Close(); err != nil {
+		t.Fatal(err)
+	}
+	s = openStore(t, path, snap)
+	reloaded := read(t, s, "a")
+	if !reflect.DeepEqual(d, reloaded) {
+		t.Fatal("draft changed after reopening")
+	}
+	var count int
+	for _, e := range reloaded.Entities {
+		if e.Key == input.Key {
+			for _, p := range e.Properties {
+				if p.Key == "deposit" && reflect.DeepEqual(p.SourceFields, fields) {
+					count++
+				}
+				if p.Key == "leases" && p.SourceColumn == "记录JSON" {
+					count++
+				}
+			}
+		}
+	}
+	if count != 2 {
+		t.Fatal("missing composite mappings")
+	}
+	raw, err := s.Export(t.Context(), "a", d.Base, d.Revision)
+	if err != nil {
+		t.Fatal(err)
+	}
+	exported, err := loader.Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if exported.EntityTypes["Lease"].BoundMappings[0].FieldMap["金额分"] != "deposit.amount_fen" {
+		t.Fatal("missing subpath")
+	}
+}

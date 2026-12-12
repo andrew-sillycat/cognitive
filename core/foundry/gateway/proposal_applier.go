@@ -52,6 +52,15 @@ func (a *GatewayProposalApplier) ApplyEntityProposal(ctx context.Context, propos
 		}
 	}
 
+	if proposal.ExpectedSeq == nil && proposal.HasCompositePatch(etDef) {
+		return "", 0, fmt.Errorf("%w: missing base version, resubmit the proposal", operational.ErrProposalStateConflict)
+	}
+	if proposal.ExpectedSeq != nil {
+		expected := *proposal.ExpectedSeq
+		if (existing == nil && expected != 0) || (existing != nil && (expected == 0 || existing.Seq != expected)) {
+			return "", 0, fmt.Errorf("%w: expected entity version %d, review again", operational.ErrProposalStateConflict, expected)
+		}
+	}
 	mergedProps := make(map[string]any, len(proposal.PatchProps))
 	identityFields := maps.Clone(proposal.IdentityFields)
 	businessState := ""
@@ -84,6 +93,7 @@ func (a *GatewayProposalApplier) ApplyEntityProposal(ctx context.Context, propos
 	}
 
 	req := ObjectWriteRequest{
+		ExpectedSeq:    proposal.ExpectedSeq,
 		ID:             targetID,
 		EntityType:     proposal.TargetType,
 		TenantID:       proposal.TenantID,
@@ -199,3 +209,22 @@ func buildProposalProvenance(p *operational.ChangeProposal) *provenance.Provenan
 }
 
 var _ operational.DomainMutationApplier = (*GatewayProposalApplier)(nil)
+
+// ProposalBaseSeq records the version at submission, never at approval.
+func (a *GatewayProposalApplier) ProposalBaseSeq(ctx context.Context, p *operational.ChangeProposal) (int64, error) {
+	id := strings.TrimSpace(p.TargetEntityID)
+	if id == "" {
+		if len(p.IdentityFields) == 0 {
+			return 0, fmt.Errorf("proposal requires a target id or identity")
+		}
+		id = GenerateEntityID(p.TargetType, p.IdentityFields)
+	}
+	current, err := a.gateway.store.GetEntity(operational.WithoutWriteGrant(ctx), id)
+	if err != nil || current == nil {
+		return 0, err
+	}
+	if current.TenantID != p.TenantID || current.EntityType != p.TargetType {
+		return 0, fmt.Errorf("proposal target mismatch")
+	}
+	return current.Seq, nil
+}

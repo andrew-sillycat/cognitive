@@ -46,7 +46,7 @@ func (s *IngestService) RunPipelineSample(ctx context.Context, taskID string, re
 	if err != nil {
 		return nil, err
 	}
-	runResult := pipeline.RunSampleWithExecutors(ctx, *definition, *plan, ingestTaskSampleSource{task: task}, s.executors, limit)
+	runResult := pipeline.RunSampleWithModel(ctx, *definition, *plan, ingestTaskSampleSource{task: task}, s.executors, limit, s.currentPipelineOntology())
 	run := pipeline.PipelineSampleRun{
 		ID:       fmt.Sprintf("sample-%s-r%d-%d", taskID, revision, time.Now().UnixNano()),
 		TaskID:   taskID,

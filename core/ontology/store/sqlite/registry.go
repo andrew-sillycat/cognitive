@@ -27,19 +27,49 @@ func (s *RegistryStore) Get(ctx context.Context, id string) (*registry.Entity, e
 }
 
 func (s *RegistryStore) Put(ctx context.Context, e *registry.Entity) error {
+	_, err := s.putEntity(ctx, e, nil)
+	return err
+}
+
+// PutIfSeq performs the version check and mutation in the same SQL statement.
+func (s *RegistryStore) PutIfSeq(ctx context.Context, e *registry.Entity, expected int64) (bool, error) {
+	if expected < 0 || e.Seq != expected+1 {
+		return false, fmt.Errorf("invalid expected entity version")
+	}
+	return s.putEntity(ctx, e, &expected)
+}
+
+func (s *RegistryStore) putEntity(ctx context.Context, e *registry.Entity, expected *int64) (bool, error) {
 	e.NormalizeFeatureStorage()
 	identity, _ := json.Marshal(e.IdentityFields)
-	props, _ := json.Marshal(e.Props)
+	props, err := json.Marshal(e.Props)
+	if err != nil {
+		return false, err
+	}
 	inlineValues, _ := json.Marshal(e.InlineValues)
 	featureRefs, _ := json.Marshal(e.FeatureRefs)
 	ossRefs, _ := json.Marshal(e.OSSRefs)
 	ragRefs, _ := json.Marshal(e.RagRefs)
-	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO entity (id,entity_type,tenant_id,source_id,identity_fields,props,inline_values,feature_refs,schema_release_ref,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs)
-		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-		 ON CONFLICT(id) DO UPDATE SET source_id=excluded.source_id,identity_fields=excluded.identity_fields,props=excluded.props,inline_values=excluded.inline_values,feature_refs=excluded.feature_refs,schema_release_ref=excluded.schema_release_ref,content_hash=excluded.content_hash,seq=excluded.seq,lifecycle_state=excluded.lifecycle_state,sync_state=excluded.sync_state,business_state=excluded.business_state,schema_version=excluded.schema_version,oss_refs=excluded.oss_refs,rag_refs=excluded.rag_refs`,
-		e.ID, e.EntityType, e.TenantID, nullStr(e.SourceID), identity, props, inlineValues, featureRefs, nullStr(e.SchemaReleaseRef), e.ContentHash, e.Seq, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs)
-	return err
+	var result sql.Result
+	if expected != nil && *expected > 0 {
+		result, err = s.db.ExecContext(ctx, `UPDATE entity SET source_id=?,identity_fields=?,props=?,inline_values=?,feature_refs=?,schema_release_ref=?,content_hash=?,seq=?,lifecycle_state=?,sync_state=?,business_state=?,schema_version=?,oss_refs=?,rag_refs=? WHERE id=? AND tenant_id=? AND entity_type=? AND seq=?`,
+			nullStr(e.SourceID), identity, props, inlineValues, featureRefs, nullStr(e.SchemaReleaseRef), e.ContentHash, e.Seq, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs, e.ID, e.TenantID, e.EntityType, *expected)
+	} else {
+		query :=
+			`INSERT INTO entity (id,entity_type,tenant_id,source_id,identity_fields,props,inline_values,feature_refs,schema_release_ref,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+		if expected == nil {
+			query += ` ON CONFLICT(id) DO UPDATE SET source_id=excluded.source_id,identity_fields=excluded.identity_fields,props=excluded.props,inline_values=excluded.inline_values,feature_refs=excluded.feature_refs,schema_release_ref=excluded.schema_release_ref,content_hash=excluded.content_hash,seq=excluded.seq,lifecycle_state=excluded.lifecycle_state,sync_state=excluded.sync_state,business_state=excluded.business_state,schema_version=excluded.schema_version,oss_refs=excluded.oss_refs,rag_refs=excluded.rag_refs`
+		} else {
+			query += ` ON CONFLICT(id) DO NOTHING`
+		}
+		result, err = s.db.ExecContext(ctx, query, e.ID, e.EntityType, e.TenantID, nullStr(e.SourceID), identity, props, inlineValues, featureRefs, nullStr(e.SchemaReleaseRef), e.ContentHash, e.Seq, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs)
+	}
+	if err != nil {
+		return false, err
+	}
+	rows, err := result.RowsAffected()
+	return rows == 1, err
 }
 
 func (s *RegistryStore) FindByIdentity(ctx context.Context, entityType string, identity map[string]any) (*registry.Entity, error) {

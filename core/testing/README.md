@@ -27,4 +27,4 @@
 
 依赖行业方案的测试和专用辅助函数放入独立的 Go 测试文件，首行使用 `//go:build industry`，与包声明空一行。新增验收包时同步更新 core/Makefile 的 test-industry 包列表。依赖开发机安装资产时用 localpack 标签。不能因缺少文件而静默跳过。禁止把生产数据、受限原件或本地安装包复制到公共样例。
 
-[金额写入测试](e2e/money_test.go)覆盖顶层 Money 的整值替换、提案审批与 SQLite 精确回读，详见[金额接口说明](../docs/interfaces/struct-money.md)。[复合值写入](e2e/struct_test.go)覆盖租约数组和持有关系，[金额预览](e2e/money_preview_test.go)验证只读接口。冲突裁决和浏览器交互仍需独立用例。
+[金额写入测试](e2e/money_test.go)覆盖顶层 Money 的整值替换、提案审批与 SQLite 精确回读，详见[金额接口说明](../docs/interfaces/struct-money.md)。[复合值写入](e2e/struct_test.go)覆盖租约数组和持有关系，[金额预览](e2e/money_preview_test.go)验证只读接口。[集成测试](integration/composite_test.go)覆盖多源提案与版本冲突。浏览器交互仍需独立用例。

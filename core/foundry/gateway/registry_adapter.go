@@ -44,3 +44,12 @@ func (a *RegistryGatewayAdapter) DeleteEntity(ctx context.Context, id string) er
 func (a *RegistryGatewayAdapter) UpsertRelation(ctx context.Context, rel *registry.RelationInstance) error {
 	return a.store.PutRelation(ctx, rel)
 }
+
+// PutIfSeq never falls back to a read followed by an unconditional write.
+func (a *RegistryGatewayAdapter) PutIfSeq(ctx context.Context, e *registry.Entity, seq int64) (bool, error) {
+	store, ok := a.store.(conditionalEntityWriter)
+	if !ok {
+		return false, errors.New("registry does not support conditional writes")
+	}
+	return store.PutIfSeq(ctx, e, seq)
+}

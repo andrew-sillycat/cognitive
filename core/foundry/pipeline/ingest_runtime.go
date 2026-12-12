@@ -38,7 +38,7 @@ func NewStructuredPipelineRuntimeAdapters(store PipelineRowArtifactStore, tasks 
 		if err != nil {
 			return nil, err
 		}
-		rows, handled, err := ExecuteBuiltinRows(request.Node, request.Target, inputs)
+		rows, handled, err := ExecuteBuiltinRowsWithModel(request.Node, request.Target, inputs, snapshot.CurrentModel())
 		if err != nil {
 			return nil, err
 		}

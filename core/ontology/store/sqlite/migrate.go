@@ -51,6 +51,8 @@ func firstLine(s string) string {
 // the terminal schema gains optional columns. Fresh databases already contain
 // these columns, so duplicate-column errors are intentionally ignored above.
 var additiveMigrations = []string{
+	`ALTER TABLE op_change_proposal ADD COLUMN expected_seq BIGINT`,
+	`ALTER TABLE op_change_proposal ADD COLUMN truth_json TEXT`,
 	`ALTER TABLE entity_type_def ADD COLUMN object_views TEXT`,
 	`ALTER TABLE entity_type_def ADD COLUMN projections TEXT`,
 	`ALTER TABLE entity_type_def ADD COLUMN property_groups TEXT`,

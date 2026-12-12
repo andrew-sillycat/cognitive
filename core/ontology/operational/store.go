@@ -491,6 +491,18 @@ func cloneProposal(p *ChangeProposal) *ChangeProposal {
 	if p.PatchProps != nil {
 		cp.PatchProps = schema.ClonePropertyValues(p.PatchProps)
 	}
+	if p.Truth != nil {
+		cp.Truth = make(map[string]CompositeEvidence, len(p.Truth))
+		for k, e := range p.Truth {
+			e.Candidates = schema.ClonePropertyValues(e.Candidates)
+			e.Decision.Comparisons = maps.Clone(e.Decision.Comparisons)
+			cp.Truth[k] = e
+		}
+	}
+	if p.ExpectedSeq != nil {
+		seq := *p.ExpectedSeq
+		cp.ExpectedSeq = &seq
+	}
 	cp.SourceAnchors = slices.Clone(p.SourceAnchors)
 	cp.ArtifactIDs = slices.Clone(p.ArtifactIDs)
 	if p.AdjudicatedAt != nil {
@@ -1021,19 +1033,26 @@ func (s *SQLStore) InsertProposal(ctx context.Context, p *ChangeProposal) error 
 		return err
 	}
 	idJSON, _ := json.Marshal(p.IdentityFields)
-	patchJSON, _ := json.Marshal(p.PatchProps)
+	patchJSON, err := json.Marshal(p.PatchProps)
+	if err != nil {
+		return err
+	}
+	truthJSON, err := json.Marshal(p.Truth)
+	if err != nil {
+		return err
+	}
 	anchorsJSON, _ := json.Marshal(p.SourceAnchors)
 	artsJSON, _ := json.Marshal(p.ArtifactIDs)
 	res, err := tx.ExecContext(ctx,
-		`INSERT INTO op_change_proposal (id, tenant_id, case_id, target_kind, target_type, target_entity_id, identity_fields, relation_from_id, relation_to_id, patch_props, source_anchors, artifact_ids, blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, created_at, adjudicated_at)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		`INSERT INTO op_change_proposal (id, tenant_id, case_id, target_kind, target_type, target_entity_id, identity_fields, relation_from_id, relation_to_id, patch_props, source_anchors, artifact_ids, blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, expected_seq, truth_json, created_at, adjudicated_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		 ON CONFLICT (tenant_id, id) DO NOTHING`,
 		p.ID, p.TenantID, p.CaseID, p.TargetKind, p.TargetType, p.TargetEntityID,
 		string(idJSON), p.RelationFromID, p.RelationToID, string(patchJSON),
 		string(anchorsJSON), string(artsJSON), p.Blocking,
 		p.ProposedByKind, p.ProposedByID, p.Status,
 		p.AdjudicatedByKind, p.AdjudicatedByID, p.AdjudicationNote,
-		p.AppliedObjectID, p.AppliedVersion,
+		p.AppliedObjectID, p.AppliedVersion, p.ExpectedSeq, string(truthJSON),
 		formatTime(p.CreatedAt), formatOptionalTime(p.AdjudicatedAt),
 	)
 	if err != nil {
@@ -1145,7 +1164,7 @@ func (s *SQLStore) CompleteAcceptedProposal(ctx context.Context, tenantID, propo
 
 func (s *SQLStore) GetProposal(ctx context.Context, tenantID, proposalID string) (*ChangeProposal, error) {
 	row := s.db.QueryRowContext(ctx,
-		`SELECT id, tenant_id, case_id, target_kind, target_type, target_entity_id, COALESCE(CAST(identity_fields AS TEXT),'{}'), relation_from_id, relation_to_id, COALESCE(CAST(patch_props AS TEXT),'{}'), COALESCE(CAST(source_anchors AS TEXT),'[]'), COALESCE(CAST(artifact_ids AS TEXT),'[]'), blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, CAST(created_at AS TEXT), CAST(adjudicated_at AS TEXT)
+		`SELECT id, tenant_id, case_id, target_kind, target_type, target_entity_id, COALESCE(CAST(identity_fields AS TEXT),'{}'), relation_from_id, relation_to_id, COALESCE(CAST(patch_props AS TEXT),'{}'), COALESCE(CAST(source_anchors AS TEXT),'[]'), COALESCE(CAST(artifact_ids AS TEXT),'[]'), blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, expected_seq, COALESCE(truth_json,'{}'), CAST(created_at AS TEXT), CAST(adjudicated_at AS TEXT)
 		 FROM op_change_proposal WHERE tenant_id = ? AND id = ?`,
 		tenantID, proposalID,
 	)
@@ -1162,7 +1181,7 @@ func (s *SQLStore) ListCaseProposals(ctx context.Context, tenantID, caseID strin
 
 func queryCaseProposals(ctx context.Context, q sqlutil.Executor, tenantID, caseID string) ([]*ChangeProposal, error) {
 	rows, err := q.QueryContext(ctx,
-		`SELECT id, tenant_id, case_id, target_kind, target_type, target_entity_id, COALESCE(CAST(identity_fields AS TEXT),'{}'), relation_from_id, relation_to_id, COALESCE(CAST(patch_props AS TEXT),'{}'), COALESCE(CAST(source_anchors AS TEXT),'[]'), COALESCE(CAST(artifact_ids AS TEXT),'[]'), blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, CAST(created_at AS TEXT), CAST(adjudicated_at AS TEXT)
+		`SELECT id, tenant_id, case_id, target_kind, target_type, target_entity_id, COALESCE(CAST(identity_fields AS TEXT),'{}'), relation_from_id, relation_to_id, COALESCE(CAST(patch_props AS TEXT),'{}'), COALESCE(CAST(source_anchors AS TEXT),'[]'), COALESCE(CAST(artifact_ids AS TEXT),'[]'), blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, expected_seq, COALESCE(truth_json,'{}'), CAST(created_at AS TEXT), CAST(adjudicated_at AS TEXT)
 		 FROM op_change_proposal WHERE tenant_id = ? AND case_id = ? ORDER BY id`,
 		tenantID, caseID,
 	)
@@ -1250,13 +1269,13 @@ func scanIssue(sc scanner) (*IssueAlert, error) {
 
 func scanProposal(sc scanner) (*ChangeProposal, error) {
 	var p ChangeProposal
-	var idJSON, patchJSON, anchorsJSON, artsJSON, createdAt string
+	var idJSON, patchJSON, truthJSON, anchorsJSON, artsJSON, createdAt string
 	var adjudicatedAt sql.NullString
 	if err := sc.Scan(&p.ID, &p.TenantID, &p.CaseID, &p.TargetKind, &p.TargetType, &p.TargetEntityID,
 		&idJSON, &p.RelationFromID, &p.RelationToID, &patchJSON, &anchorsJSON, &artsJSON,
 		&p.Blocking, &p.ProposedByKind, &p.ProposedByID, &p.Status,
 		&p.AdjudicatedByKind, &p.AdjudicatedByID, &p.AdjudicationNote,
-		&p.AppliedObjectID, &p.AppliedVersion, &createdAt, &adjudicatedAt); err != nil {
+		&p.AppliedObjectID, &p.AppliedVersion, &p.ExpectedSeq, &truthJSON, &createdAt, &adjudicatedAt); err != nil {
 		return nil, err
 	}
 	p.CreatedAt = parseStoredTime(createdAt)
@@ -1266,6 +1285,9 @@ func scanProposal(sc scanner) (*ChangeProposal, error) {
 	}
 	_ = json.Unmarshal([]byte(idJSON), &p.IdentityFields)
 	if err := json.Unmarshal([]byte(patchJSON), (*propjson.Values)(&p.PatchProps)); err != nil {
+		return nil, err
+	}
+	if err := json.Unmarshal([]byte(truthJSON), &p.Truth); err != nil {
 		return nil, err
 	}
 	_ = json.Unmarshal([]byte(anchorsJSON), &p.SourceAnchors)

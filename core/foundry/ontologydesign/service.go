@@ -77,13 +77,14 @@ type Entity struct {
 }
 
 type Property struct {
-	Key          string `json:"key"`
-	Label        string `json:"label"`
-	Type         string `json:"type"`
-	StructRef    string `json:"struct_ref,omitempty"`
-	Description  string `json:"description"`
-	Required     bool   `json:"required"`
-	SourceColumn string `json:"source_column,omitempty"`
+	Key          string            `json:"key"`
+	Label        string            `json:"label"`
+	Type         string            `json:"type"`
+	StructRef    string            `json:"struct_ref,omitempty"`
+	Description  string            `json:"description"`
+	Required     bool              `json:"required"`
+	SourceColumn string            `json:"source_column,omitempty"`
+	SourceFields map[string]string `json:"source_fields,omitempty"`
 }
 
 type Relation struct {
@@ -264,7 +265,7 @@ func (d *draft) document() *Document {
 				label = nonempty(p.Semantic.Alias, label)
 				desc = nonempty(p.Semantic.Description, desc)
 			}
-			item.Properties = append(item.Properties, Property{Key: name, Label: nonempty(label, name), Type: p.Type, StructRef: p.StructRef, Description: desc, Required: p.Required, SourceColumn: columns[name]})
+			item.Properties = append(item.Properties, Property{Key: name, Label: nonempty(label, name), Type: p.Type, StructRef: p.StructRef, Description: desc, Required: p.Required, SourceColumn: columns[name], SourceFields: sourceFields(e, name, columns)})
 		}
 		sort.Slice(item.Properties, func(i, j int) bool { return item.Properties[i].Key < item.Properties[j].Key })
 		doc.Entities = append(doc.Entities, item)

@@ -55,6 +55,22 @@ func initializeProperties(m *schema.OntologyModel, e *schema.EntityTypeDef, c Ch
 			}
 			prop.Supply = schema.SupplyDef{Kind: schema.SupplySourced, Descriptor: map[string]string{"source_ref": c.DataSource}}
 		}
+		if len(p.SourceFields) > 0 {
+			if c.DataSource == "" || p.Type != schema.ValueTypeStruct || p.SourceColumn != "" {
+				return invalid("请为复合属性选择整列或子字段映射")
+			}
+			for path, src := range p.SourceFields {
+				col := strings.TrimSpace(src)
+				if !sourceColumn.MatchString(col) || path == "" {
+					return invalid("无效的源列或子字段")
+				}
+				if _, dup := binding.FieldMap[col]; dup {
+					return invalid("源列 %q 重复映射", col)
+				}
+				binding.FieldMap[col] = p.Key + "." + path
+			}
+			prop.Supply = schema.SupplyDef{Kind: schema.SupplySourced, Descriptor: map[string]string{"source_ref": c.DataSource}}
+		}
 		e.Properties[p.Key] = prop
 	}
 	pk, ok := e.Properties[c.PrimaryKey]
@@ -72,6 +88,9 @@ func initializeProperties(m *schema.OntologyModel, e *schema.EntityTypeDef, c Ch
 	if c.DataSource != "" {
 		if len(binding.IdentityMap) == 0 {
 			return invalid("主键必须映射到数据集中的一列")
+		}
+		if err := m.CheckMappingPaths(*e, binding.FieldMap); err != nil {
+			return invalid("%v", err)
 		}
 		e.BoundMappings = []schema.SourceMappingDef{binding}
 	}
@@ -94,4 +113,21 @@ func entitySource(e schema.EntityTypeDef) (string, map[string]string) {
 		columns[property] = col
 	}
 	return mapping.Key, columns
+}
+
+func sourceFields(e schema.EntityTypeDef, key string, columns map[string]string) map[string]string {
+	if e.Properties[key].Type != schema.ValueTypeStruct {
+		return nil
+	}
+	var out map[string]string
+	for dst, col := range columns {
+		if _, literal := e.Properties[dst]; literal || col == "" || !strings.HasPrefix(dst, key+".") {
+			continue
+		}
+		if out == nil {
+			out = map[string]string{}
+		}
+		out[strings.TrimPrefix(dst, key+".")] = col
+	}
+	return out
 }

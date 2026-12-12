@@ -9,11 +9,16 @@
 // 编译为执行计划。两者边界明确，不再让前端固定拓扑冒充引擎约束。
 package pipeline
 
-import "context"
+import (
+	"context"
+	"dintal.io/ontology/propjson"
+)
 
 // Row 是算子间流动的一行数据。键是字段名，值是字段值。
 // 算子「吃 Row 吐 Row」——除 Load 外都不碰身份。
 type Row map[string]any
+
+func (r *Row) UnmarshalJSON(data []byte) error { return (*propjson.Values)(r).UnmarshalJSON(data) }
 
 // RowSet 是一批行。多源在 Join 汇合成单一 RowSet 后线性流动。
 type RowSet struct {

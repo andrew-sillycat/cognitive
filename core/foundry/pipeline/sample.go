@@ -2,7 +2,9 @@ package pipeline
 
 import (
 	"context"
+	"dintal.io/ontology/schema"
 	"fmt"
+	"maps"
 	"regexp"
 	"sort"
 	"strconv"
@@ -128,6 +130,10 @@ func RunSample(ctx context.Context, def Definition, plan ExecutionPlan, provider
 
 // RunSampleWithExecutors 执行内置算子，并只对宿主显式注入的扩展实现开放样本调用。
 func RunSampleWithExecutors(ctx context.Context, def Definition, plan ExecutionPlan, provider SampleSourceProvider, executors SampleExecutorRegistry, limit int) SampleRunResult {
+	return RunSampleWithModel(ctx, def, plan, provider, executors, limit, nil)
+}
+
+func RunSampleWithModel(ctx context.Context, def Definition, plan ExecutionPlan, provider SampleSourceProvider, executors SampleExecutorRegistry, limit int, model *schema.OntologyModel) SampleRunResult {
 	if limit <= 0 {
 		limit = 50
 	}
@@ -160,7 +166,7 @@ func RunSampleWithExecutors(ctx context.Context, def Definition, plan ExecutionP
 			if targetErr != nil {
 				err = targetErr
 			} else {
-				nodeOutputs, err = executeSampleNode(ctx, planned, nodeTarget, inputs, provider, executors, limit)
+				nodeOutputs, err = executeSampleNode(ctx, planned, nodeTarget, inputs, provider, executors, limit, model)
 			}
 			nodeResult := SampleNodeResult{
 				NodeID: planned.Node.ID, OperatorRef: planned.Node.OperatorRef, Status: "success",
@@ -194,7 +200,7 @@ func RunSampleWithExecutors(ctx context.Context, def Definition, plan ExecutionP
 	return finishSampleRun(result, started, "success", "")
 }
 
-func executeSampleNode(ctx context.Context, planned PlannedNode, target OntologyTarget, inputs map[string][][]Row, provider SampleSourceProvider, executors SampleExecutorRegistry, limit int) (map[string][]Row, error) {
+func executeSampleNode(ctx context.Context, planned PlannedNode, target OntologyTarget, inputs map[string][][]Row, provider SampleSourceProvider, executors SampleExecutorRegistry, limit int, model *schema.OntologyModel) (map[string][]Row, error) {
 	node, descriptor := planned.Node, planned.Descriptor
 	switch node.OperatorRef {
 	case "source.table@1", "source.file@1", "source.document@1":
@@ -211,7 +217,7 @@ func executeSampleNode(ctx context.Context, planned PlannedNode, target Ontology
 		}
 		return map[string][]Row{port: rows}, nil
 	}
-	if outputs, handled, err := ExecuteBuiltinRows(node, target, inputs); handled {
+	if outputs, handled, err := ExecuteBuiltinRowsWithModel(node, target, inputs, model); handled {
 		return outputs, err
 	}
 	switch node.OperatorRef {
@@ -249,6 +255,10 @@ func executeSampleNode(ctx context.Context, planned PlannedNode, target Ontology
 // source、质量门禁和 sink 由宿主分别处理：生产质量门禁必须读取当前本体，sink 必须
 // 经过 WriteGrant，因此它们不能复用样本预览逻辑。
 func ExecuteBuiltinRows(node DefinitionNode, target OntologyTarget, inputs map[string][][]Row) (map[string][]Row, bool, error) {
+	return ExecuteBuiltinRowsWithModel(node, target, inputs, nil)
+}
+
+func ExecuteBuiltinRowsWithModel(node DefinitionNode, target OntologyTarget, inputs map[string][][]Row, model *schema.OntologyModel) (map[string][]Row, bool, error) {
 	switch node.OperatorRef {
 	case "transform.select@1":
 		mappings, err := parseArrowMappings(configString(node.Config, "projection"))
@@ -282,7 +292,7 @@ func ExecuteBuiltinRows(node DefinitionNode, target OntologyTarget, inputs map[s
 	case "knowledge.identity@1":
 		return map[string][]Row{"records": cloneRows(flattenSampleInputs(inputs["records"]))}, true, nil
 	case "knowledge.entity-map@1":
-		return map[string][]Row{"candidates": mapEntityCandidates(flattenSampleInputs(inputs["records"]), target, configString(node.Config, "field_map"))}, true, nil
+		return map[string][]Row{"candidates": mapEntityCandidates(flattenSampleInputs(inputs["records"]), target, configString(node.Config, "field_map"), model)}, true, nil
 	case "knowledge.relation-map@1":
 		return map[string][]Row{"candidates": mapRelationCandidates(flattenSampleInputs(inputs["records"]), target, configString(node.Config, "source_identity"), configString(node.Config, "target_identity"))}, true, nil
 	default:
@@ -610,7 +620,7 @@ func dedupSampleRows(rows []Row, keySpec, keep string) ([]Row, error) {
 	return out, nil
 }
 
-func mapEntityCandidates(rows []Row, target OntologyTarget, spec string) []Row {
+func mapEntityCandidates(rows []Row, target OntologyTarget, spec string, model *schema.OntologyModel) []Row {
 	mappings, err := parseArrowMappings(spec)
 	if err != nil {
 		return []Row{{"_sample_issue": err.Error()}}
@@ -620,6 +630,19 @@ func mapEntityCandidates(rows []Row, target OntologyTarget, spec string) []Row {
 		candidate := copySampleMetadata(row)
 		candidate["_candidate_kind"] = "entity"
 		candidate["_target_ref"] = target.Ref
+		if model != nil {
+			entity := strings.TrimPrefix(target.Ref, "entity://")
+			if _, ok := model.EntityTypes[entity]; ok {
+				props, e := model.AssembleSourceRow(entity, schema.SourceMappingDef{FieldMap: mappings}, row)
+				if e != nil {
+					candidate["_sample_issue"] = e.Error()
+				} else {
+					maps.Copy(candidate, props)
+				}
+				out = append(out, candidate)
+				continue
+			}
+		}
 		for source, property := range mappings {
 			if value, ok := row[source]; ok {
 				candidate[property] = value

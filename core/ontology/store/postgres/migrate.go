@@ -50,6 +50,8 @@ func isAlreadyAppliedErr(err error) bool {
 
 // alterMigrations 供已有 PostgreSQL 实例平滑升级列定义（全部使用 ADD COLUMN IF NOT EXISTS 保证幂等）。
 var alterMigrations = []string{
+	`ALTER TABLE op_change_proposal ADD COLUMN IF NOT EXISTS expected_seq BIGINT`,
+	`ALTER TABLE op_change_proposal ADD COLUMN IF NOT EXISTS truth_json TEXT`,
 	`ALTER TABLE model_pack ADD COLUMN IF NOT EXISTS content_hash VARCHAR(64) NOT NULL DEFAULT ''`,
 	`ALTER TABLE model_pack ADD COLUMN IF NOT EXISTS model_pack_type VARCHAR(32) NOT NULL DEFAULT 'l1_solution_package'`,
 	`ALTER TABLE model_pack ADD COLUMN IF NOT EXISTS cognitive_domains JSONB`,

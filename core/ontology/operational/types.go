@@ -206,30 +206,32 @@ func (a SourceAnchorRef) HasCompleteFiveAnchors() bool {
 // ChangeProposal 受控变更提案单（严肃核验域修改领域实体属性或关系的唯一合法写门禁载体）。
 // 缺省一律按阻断级（Blocking=true）处理；任何 Pending 或 Applying 提案未收口前均禁止封签案卷（M4）。
 type ChangeProposal struct {
-	ID                string            `json:"id"`
-	TenantID          string            `json:"tenant_id"`
-	CaseID            string            `json:"case_id"`
-	TargetKind        string            `json:"target_kind"` // entity | relation
-	TargetType        string            `json:"target_type"` // EntityType 或 RelationType
-	TargetEntityID    string            `json:"target_entity_id,omitempty"`
-	IdentityFields    map[string]any    `json:"identity_fields,omitempty"`
-	RelationFromID    string            `json:"relation_from_id,omitempty"`
-	RelationToID      string            `json:"relation_to_id,omitempty"`
-	PatchProps        map[string]any    `json:"patch_props"`
-	SourceAnchors     []SourceAnchorRef `json:"source_anchors,omitempty"`
-	ArtifactIDs       []string          `json:"artifact_ids,omitempty"`
-	Blocking          bool              `json:"blocking"`
-	NonBlocking       bool              `json:"non_blocking,omitempty"` // 仅在非高风险模式下显式置 true 才允许非阻断
-	ProposedByKind    string            `json:"proposed_by_kind"`       // deterministic_pipeline | agent | human
-	ProposedByID      string            `json:"proposed_by_id"`
-	Status            string            `json:"status"` // Pending -> Applying -> Accepted | Rejected | Superseded
-	AdjudicatedByKind string            `json:"adjudicated_by_kind,omitempty"`
-	AdjudicatedByID   string            `json:"adjudicated_by_id,omitempty"`
-	AdjudicationNote  string            `json:"adjudication_note,omitempty"`
-	AppliedObjectID   string            `json:"applied_object_id,omitempty"`
-	AppliedVersion    int64             `json:"applied_version,omitempty"`
-	CreatedAt         time.Time         `json:"created_at"`
-	AdjudicatedAt     *time.Time        `json:"adjudicated_at,omitempty"`
+	Truth             map[string]CompositeEvidence `json:"truth,omitempty"`
+	ExpectedSeq       *int64                       `json:"expected_seq,omitempty"` // 0=create only; positive=exact entity revision.
+	ID                string                       `json:"id"`
+	TenantID          string                       `json:"tenant_id"`
+	CaseID            string                       `json:"case_id"`
+	TargetKind        string                       `json:"target_kind"` // entity | relation
+	TargetType        string                       `json:"target_type"` // EntityType 或 RelationType
+	TargetEntityID    string                       `json:"target_entity_id,omitempty"`
+	IdentityFields    map[string]any               `json:"identity_fields,omitempty"`
+	RelationFromID    string                       `json:"relation_from_id,omitempty"`
+	RelationToID      string                       `json:"relation_to_id,omitempty"`
+	PatchProps        map[string]any               `json:"patch_props"`
+	SourceAnchors     []SourceAnchorRef            `json:"source_anchors,omitempty"`
+	ArtifactIDs       []string                     `json:"artifact_ids,omitempty"`
+	Blocking          bool                         `json:"blocking"`
+	NonBlocking       bool                         `json:"non_blocking,omitempty"` // 仅在非高风险模式下显式置 true 才允许非阻断
+	ProposedByKind    string                       `json:"proposed_by_kind"`       // deterministic_pipeline | agent | human
+	ProposedByID      string                       `json:"proposed_by_id"`
+	Status            string                       `json:"status"` // Pending -> Applying -> Accepted | Rejected | Superseded
+	AdjudicatedByKind string                       `json:"adjudicated_by_kind,omitempty"`
+	AdjudicatedByID   string                       `json:"adjudicated_by_id,omitempty"`
+	AdjudicationNote  string                       `json:"adjudication_note,omitempty"`
+	AppliedObjectID   string                       `json:"applied_object_id,omitempty"`
+	AppliedVersion    int64                        `json:"applied_version,omitempty"`
+	CreatedAt         time.Time                    `json:"created_at"`
+	AdjudicatedAt     *time.Time                   `json:"adjudicated_at,omitempty"`
 }
 
 func (r *ChangeProposal) UnmarshalJSON(data []byte) error {

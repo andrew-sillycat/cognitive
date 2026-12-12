@@ -10,6 +10,10 @@ import (
 // et 是该 mapping 所属的实体定义（取自当前模型快照），binding 是待写入的草案。
 // 永远返回非 nil report；error 级 issue 表示该写回会破坏单对象约束或闭合，应拒绝落库。
 func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.SourceMappingDef) *ModelValidationReport {
+	return ValidateModelMapping(&schema.OntologyModel{}, ename, et, binding)
+}
+
+func ValidateModelMapping(m *schema.OntologyModel, ename string, et *schema.EntityTypeDef, binding *schema.SourceMappingDef) *ModelValidationReport {
 	r := &ModelValidationReport{}
 	if et == nil {
 		r.add(SeverityError, "mapping.entity_unknown", "entity."+ename, "entity_type %q not found in current model", ename)
@@ -24,7 +28,7 @@ func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.Sou
 	// 复用 checkBoundMappings 的单条逻辑：临时把待写 mapping 当作该实体的唯一 bound_source。
 	probe := *et
 	probe.BoundMappings = []schema.SourceMappingDef{*binding}
-	checkBoundMappings(ename, &probe, r)
+	checkBoundMappings(m, ename, &probe, r)
 	r.OK = r.Errors == 0
 	return r
 }
@@ -49,7 +53,7 @@ func checkEntities(m *schema.OntologyModel, logicIDs, functionIDs, materialCodes
 		checkPropertySchedule(ename, &et, r)
 		checkFederatedFeatures(ename, &et, r)
 		checkObjectViewsAndProjections(ename, &et, r)
-		checkBoundMappings(ename, &et, r)
+		checkBoundMappings(m, ename, &et, r)
 		checkEntityVerificationExtensions(m, ename, &et, mappingKeys, materialCodes, slotIDs, r)
 	}
 }
@@ -134,7 +138,7 @@ func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs, funct
 //	entity.{E}.bound_source.{key}.binds_entity          binds_entity 字段
 //	entity.{E}.bound_source.{key}.field_map.{src}       field_map 某源字段行
 //	entity.{E}.bound_source.{key}.identity_map.{idf}    identity_map 某目标 identity 字段
-func checkBoundMappings(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+func checkBoundMappings(m *schema.OntologyModel, ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
 	for _, bs := range et.BoundMappings {
 		loc := fmt.Sprintf("entity.%s.bound_source.%s", ename, bs.Key)
 		if bs.Key == "" {
@@ -145,9 +149,16 @@ func checkBoundMappings(ename string, et *schema.EntityTypeDef, r *ModelValidati
 			r.add(SeverityError, "mapping.cross_entity", loc+".binds_entity", "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
 		}
 		// field_map 目标必须是属主实体的属性。location 定位到出错的源字段行。
-		for src, dst := range bs.FieldMap {
-			if _, ok := et.Properties[dst]; !ok {
-				r.add(SeverityError, "mapping.field_map_dangling", loc+".field_map."+src, "field_map %q→%q target is not a property of %s", src, dst, ename)
+		if err := m.CheckMappingPaths(*et, bs.FieldMap); err != nil {
+			found := false
+			for src, dst := range bs.FieldMap {
+				if _, _, e := m.MappingPath(*et, dst); e != nil {
+					r.add(SeverityError, "mapping.field_map_dangling", loc+".field_map."+src, "%v", e)
+					found = true
+				}
+			}
+			if !found {
+				r.add(SeverityError, "mapping.field_map_conflict", loc+".field_map", "%v", err)
 			}
 		}
 		// identity_map 目标应覆盖 identity_fields。location 定位到未覆盖的 identity 字段。
