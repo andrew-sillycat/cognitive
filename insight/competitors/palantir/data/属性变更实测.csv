@@ -1,0 +1,33 @@
+﻿场景,操作,修订号增量,服务返回
+none,label,1,<nil>
+none,required,1,<nil>
+none,type,1,<nil>
+none,delete,1,<nil>
+mapping,label,1,<nil>
+mapping,required,1,<nil>
+mapping,type,0,本体设计校验失败: 属性 Company.contact 仍被 来源映射 erp 引用
+mapping,delete,0,本体设计校验失败: 属性 Company.contact 仍被 来源映射 erp 引用
+model,label,1,<nil>
+model,required,1,<nil>
+model,type,0,本体设计校验失败: 属性 Company.contact 仍被 模型任务 profile 引用
+model,delete,0,本体设计校验失败: 属性 Company.contact 仍被 模型任务 profile 引用
+interface,label,1,<nil>
+interface,required,1,<nil>
+interface,type,0,本体设计校验失败: 属性 Company.contact 仍被 接口 Provider 引用
+interface,delete,0,本体设计校验失败: 属性 Company.contact 仍被 接口 Provider 引用
+action,label,1,<nil>
+action,required,1,<nil>
+action,type,0,本体设计校验失败: 属性 Company.contact 仍被 动作 issue 引用
+action,delete,0,本体设计校验失败: 属性 Company.contact 仍被 动作 issue 引用
+function,label,1,<nil>
+function,required,1,<nil>
+function,type,0,本体设计校验失败: 属性 Company.contact 仍被 函数 lookup 引用
+function,delete,0,本体设计校验失败: 属性 Company.contact 仍被 函数 lookup 引用
+all,label,1,<nil>
+all,required,1,<nil>
+all,type,0,本体设计校验失败: 属性 Company.contact 仍被 来源映射 erp 引用
+all,delete,0,本体设计校验失败: 属性 Company.contact 仍被 来源映射 erp 引用
+literal,label,1,<nil>
+literal,required,1,<nil>
+literal,type,0,本体设计校验失败: 属性 Company.contact 仍被 动作 issue 引用
+literal,delete,0,本体设计校验失败: 属性 Company.contact 仍被 动作 issue 引用

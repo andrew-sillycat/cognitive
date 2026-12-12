@@ -1,0 +1,6 @@
+﻿输入,ValidateEntity,validateProps
+missing,false,false
+null,true,false
+empty,true,false
+spaces,true,true
+normal,true,true

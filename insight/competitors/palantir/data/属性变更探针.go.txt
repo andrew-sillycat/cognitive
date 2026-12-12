@@ -1,0 +1,62 @@
+package ontologydesign
+
+import (
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/schema"
+	"errors"
+	"testing"
+)
+
+func TestResearchPropertyImpact(t *testing.T) {
+	for _, scenario := range []string{"none", "mapping", "model", "interface", "action", "function", "all", "literal"} {
+		for _, op := range []string{"label", "required", "type", "delete"} {
+			t.Run(scenario+"/"+op, func(t *testing.T) {
+				m := exampleModel()
+				enabled := func(name string) bool { return scenario == name || scenario == "all" }
+				if enabled("mapping") {
+					e := m.EntityTypes["Company"]
+					e.BoundMappings = []schema.SourceMappingDef{{Key: "erp", BindsEntity: "Company", FieldMap: map[string]string{"salesperson": "contact"}}}
+					m.EntityTypes["Company"] = e
+				}
+				if enabled("model") {
+					m.ModelVersions = []schema.ModelVersionDef{{ID: "v1", CapabilityProfiles: []schema.ModelCapabilityProfileDef{{ID: "profile", EntityTypes: []string{"Company"}, Properties: []string{"contact"}}}}}
+				}
+				if enabled("interface") {
+					m.Interfaces = []schema.InterfaceDef{{Name: "Provider", Implementations: []schema.InterfaceImplDef{{EntityType: "Company", PropertyBindings: map[string]string{"name": "contact"}}}}}
+				}
+				if enabled("action") || scenario == "literal" {
+					expr := "contact != ''"
+					if scenario == "literal" {
+						expr = "code == 'contact'"
+					}
+					m.Actions = []schema.ActionDef{{ID: "issue", TargetEntity: "Company", Preconditions: []string{expr}}}
+				}
+				if enabled("function") {
+					m.Functions = []schema.FunctionSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "lookup"}, AllowedReads: []schema.FunctionReadScope{{ObjectType: "Company", Properties: []string{"contact"}}}}}
+				}
+				s := openStore(t, ":memory:", snapshot.NewLive(m))
+				d := read(t, s, "a")
+				c := Change{Kind: "property", Action: "update", Key: "contact", Owner: "Company", Label: "联系人", Type: "string", Base: d.Base, Revision: d.Revision}
+				switch op {
+				case "label":
+					c.Label = "销售代表"
+				case "required":
+					c.Required = true
+				case "type":
+					c.Type = "int"
+				case "delete":
+					c.Action = "delete"
+				}
+				_, err := s.Change(t.Context(), "a", "alice", c)
+				delta := read(t, s, "a").Revision - d.Revision
+				if err != nil && !errors.Is(err, ErrInvalid) {
+					t.Fatal(err)
+				}
+				if (err == nil && delta != 1) || (err != nil && delta != 0) {
+					t.Fatalf("revision drift %d", delta)
+				}
+				t.Logf("RESULT|%s|%s|%d|%v", scenario, op, delta, err)
+			})
+		}
+	}
+}

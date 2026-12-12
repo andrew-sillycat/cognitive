@@ -1,0 +1,23 @@
+package gateway
+
+import (
+	"dintal.io/ontology/schema"
+	"dintal.io/ontology/validation"
+	"testing"
+)
+
+func TestResearchRequiredValues(t *testing.T) {
+	def := schema.EntityTypeDef{IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"code": {Type: "string", Required: true}, "contact": {Type: "string", Required: true}}}
+	for _, v := range []struct {
+		name string
+		val  any
+	}{{"missing", nil}, {"null", nil}, {"empty", ""}, {"spaces", "   "}, {"normal", "李明"}} {
+		input := map[string]any{"code": "C1"}
+		if v.name != "missing" {
+			input["contact"] = v.val
+		}
+		a := validation.ValidateEntity(&def, input).Passed
+		b := new(ObjectGateway).validateProps("Company", input, def) == nil
+		t.Logf("CHECK|%s|%t|%t", v.name, a, b)
+	}
+}
