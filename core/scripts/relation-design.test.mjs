@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  cardinalityCode, cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationMethod, relationStatus
+  cardinalityCode, cardinalityDescription, cardinalityFilterKey, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationMethod, relationStatus
 } from '../web/src/fde/composables/relationDesign.ts'
 
 const post = { key: 'post', label: '任职', source: 'Person', target: 'Company', cardinality: 'M:N',
-  forward_label: '任职企业', reverse_label: '任职人员', discovery: 'explicit' }
+  direction: 'directed', forward_label: '任职企业', reverse_label: '任职人员', discovery: 'explicit' }
 const control = { key: 'control', label: '控制', source: 'Person / Company', target: 'Company', cardinality: '',
   source_types: ['Person', 'Company'], discovery: 'explicit_human_only' }
 
@@ -52,8 +52,21 @@ test('preserves rule-based and human-only discovery when there is no explicit ma
   assert.equal(relationMethod(control), 'direct')
   assert.equal(relationMethod({ discovery: 'rule_based' }), 'derived')
   assert.equal(relationMethod({ link_kind: 'derived_clue' }), 'derived')
-  assert.equal(relationStatus({ cardinality: '1:1' }), '待定来源')
+  assert.equal(relationStatus({ ...post, discovery: undefined }), '待定来源')
   assert.equal(relationMethod({ ...post, mapping: { mode: 'join_table' } }), 'join_table')
+})
+
+test('does not label incomplete legacy relations as defined or count unsupported codes as valid', () => {
+  assert.equal(relationStatus(post), '已定义')
+  for (const field of ['key', 'label', 'source', 'target', 'forward_label', 'reverse_label', 'direction']) {
+    assert.equal(relationStatus({ ...post, [field]: '  ' }), '待补定义', field)
+  }
+  assert.equal(relationStatus({ ...post, direction: 'outgoing' }), '待补定义')
+  assert.equal(relationStatus({ ...post, source_types: ['Person', 'Person'] }), '待补定义')
+  assert.equal(relationStatus({ ...post, cardinality: 'other' }), '待补数量关系')
+  assert.equal(cardinalityFilterKey('other'), 'unset')
+  assert.equal(cardinalityFilterKey('1:M'), '1:N')
+  assert.equal(cardinalityFilterKey('M:1'), 'N:1')
 })
 
 test('traversal follows only matching types and distinguishes the two directions', () => {

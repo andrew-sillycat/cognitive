@@ -49,7 +49,7 @@
               </select>
               <select v-model="filters.links.status" aria-label="按关系状态筛选">
                 <option value="">全部状态</option>
-                <option v-for="state in ['待定来源','已定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
+                <option v-for="state in ['已定义','待补定义','待定来源','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
               </select>
               <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
             </template>
@@ -229,7 +229,7 @@
 <script setup lang="ts">
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
-import { cardinalities, cardinalityCode, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methodHelp, relationMethod, relationStatus, sources } from '../composables/relationDesign'
+import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methodHelp, relationMethod, relationStatus, sources } from '../composables/relationDesign'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
@@ -292,13 +292,13 @@ const quantityFilters = computed(() => {
   const links = matchingLinks.value
   const counts = new Map<string, number>()
   for (const link of links) {
-    const code = cardinalityCode(link.cardinality) || 'unset'
+    const code = cardinalityFilterKey(link.cardinality)
     counts.set(code, (counts.get(code) ?? 0) + 1)
   }
   const options = [{ value: '', label: '全部', count: links.length },
     ...Object.keys(cardinalities).map(value => ({ value, label: cardinalityLabel(value), count: counts.get(value) ?? 0 }))]
   if (counts.has('unset') || filters.links.cardinality === 'unset') {
-    options.push({ value: 'unset', label: '未填写', count: counts.get('unset') ?? 0 })
+    options.push({ value: 'unset', label: '待补数量关系', count: counts.get('unset') ?? 0 })
   }
   return options
 })
@@ -340,7 +340,7 @@ const matchingLinks = computed(() => {
 const visible = computed<Entry[]>(() => {
   if (kind.value === 'relation') {
     const code = filters.links.cardinality
-    return code ? matchingLinks.value.filter(item => code === (cardinalityCode(item.cardinality) || 'unset')) : matchingLinks.value
+    return code ? matchingLinks.value.filter(item => code === cardinalityFilterKey(item.cardinality)) : matchingLinks.value
   }
   const term = filters[kind.value].trim().toLowerCase()
   return list(kind.value).filter(item => (item.label + ' ' + item.key).toLowerCase().includes(term))

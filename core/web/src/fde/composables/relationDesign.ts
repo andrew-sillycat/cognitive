@@ -10,6 +10,10 @@ const aliases = new Map(Object.entries({
 export function cardinalityCode(value: string) {
   return aliases.get(value) ?? value
 }
+export function cardinalityFilterKey(value: string) {
+  const code = cardinalityCode(value)
+  return Object.keys(cardinalities).includes(code) ? code : 'unset'
+}
 export function cardinalityLabel(value: string) {
   const code = cardinalityCode(value)
   return Object.keys(cardinalities).includes(code) ? code + ' ' + cardinalities[code] : code || '未填写'
@@ -58,11 +62,19 @@ export const methodHelp = {
   unknown: '当前模型没有说明两端如何关联。'
 }
 export function relationStatus(r: DesignRelation) {
-  return !r.cardinality ? '待补数量关系' : relationMethod(r) === 'unknown' ? '待定来源' : '已定义'
+  if (cardinalityFilterKey(r.cardinality) === 'unset') return '待补数量关系'
+  const complete = [r.key, r.label, r.forward_label, r.reverse_label].every(value => value?.trim()) &&
+    ['directed', 'undirected', 'bidirectional'].includes(r.direction ?? '') &&
+    (['source', 'target'] as const).every(side => {
+      const keys = endpointKeys(r, side)
+      return keys.length > 0 && keys.every(key => key.trim()) && new Set(keys).size === keys.length
+    })
+  if (!complete) return '待补定义'
+  return relationMethod(r) === 'unknown' ? '待定来源' : '已定义'
 }
 export function endpointKeys(r: DesignRelation, side: 'source' | 'target') {
   const types = side === 'source' ? r.source_types : r.target_types
-  return types?.length ? types : r[side].split(' / ').filter(Boolean)
+  return types?.length ? types : (r[side] || '').split(' / ').filter(Boolean)
 }
 export function directedName(r: DesignRelation, reverse: boolean) {
   return (reverse ? r.reverse_label : r.forward_label) || (reverse ? '未填写反向名称' : '未填写正向名称')
