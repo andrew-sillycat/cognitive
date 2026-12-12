@@ -289,6 +289,9 @@ relations:
     source_types: [Organization, NaturalPerson]
     target_entity: Organization
     cardinality: N:M
+    direction: directed
+    forward_label: 被投资企业
+    reverse_label: 股东
     identity_props: [as_of_period]
     properties:
       - name: as_of_period
@@ -306,6 +309,9 @@ relations:
     source_types: [Organization, NaturalPerson]
     target_entity: Organization
     cardinality: N:M
+    direction: directed
+    forward_label: 实际控制的企业
+    reverse_label: 实际控制人
     truth_policy:
       authority_order: [M04]
       resolution_strategy: exact_consensus
@@ -322,6 +328,9 @@ relations:
     source_entity: GuaranteeProvider
     target_entity: CreditFacility
     cardinality: N:M
+    direction: directed
+    forward_label: 获担保的融资项
+    reverse_label: 担保提供方
     identity_props: [guarantee_mode]
     properties:
       - name: guarantee_mode
@@ -335,6 +344,9 @@ relations:
     source_entity: Organization
     target_entity: FinancialSnapshot
     cardinality: "1:N"
+    direction: directed
+    forward_label: 财务截面
+    reverse_label: 所属企业
 
   - type: implicit_affiliation
     alias: 隐性关联风险线索
@@ -342,6 +354,9 @@ relations:
     source_entity: Organization
     target_entity: Organization
     cardinality: N:M
+    direction: undirected
+    forward_label: 疑似关联企业
+    reverse_label: 疑似关联企业
     discovery:
       mode: rule_based
       rule: shared_contact_or_exec_overlap

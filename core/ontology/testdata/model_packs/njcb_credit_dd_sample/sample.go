@@ -48,6 +48,23 @@ type pack struct {
 
 type record map[string]any
 
+// These choices belong to the sample, not the source pack. Count distinct
+// counterparties across all periods, including changes in consolidation scope.
+var reviewedRelations = map[string]struct{ cardinality, forward, reverse string }{
+	"equity_ownership":    {"M:N", "被投资企业", "出资股东"},
+	"governance_role":     {"M:N", "任职企业", "任职人员"},
+	"kinship":             {"M:N", "亲属或配偶", "亲属或配偶"},
+	"actual_control":      {"M:N", "实际控制的企业", "实际控制人"},
+	"consolidation":       {"M:N", "纳入合并范围的企业", "并表方"},
+	"credit_obligation":   {"M:N", "参与融资", "融资参与方"},
+	"facility_mitigation": {"M:N", "获增信的融资项", "增信主体或押品"},
+	"external_guarantee":  {"M:N", "被担保企业", "对外担保方"},
+	"asset_ownership":     {"M:N", "持有的押品", "押品权利人"},
+	"asset_lease":         {"M:N", "租用或占用的押品", "承租人或占用人"},
+	"supply_trade":        {"M:N", "下游客户", "上游供应商"},
+	"contract_party":      {"M:N", "签署的合同", "合同签约方"},
+}
+
 func structName(name string) string {
 	if name == "SourceAnchor" {
 		return "NjcbSourceAnchor"
@@ -153,13 +170,17 @@ func project(p pack) record {
 	}
 	var relations []record
 	for _, l := range p.DomainLinks {
-		// The source has no cardinality. Leave it unspecified.
+		rel, ok := reviewedRelations[l.Code]
+		if !ok {
+			log.Fatalf("Unreviewed relation %q", l.Code)
+		}
 		desc := l.ReviewNote + " 参考材料 " + strings.Join(l.EvidenceMaterials, "、") + "。"
 		if len(l.LegacyAliases) > 0 {
 			desc += " 旧标识 " + strings.Join(l.LegacyAliases, "、") + "。"
 		}
 		r := record{
 			"type": l.Code, "alias": l.Name, "description": desc, "direction": "directed",
+			"cardinality": rel.cardinality, "forward_label": rel.forward, "reverse_label": rel.reverse,
 			"discovery": record{"mode": l.DiscoveryMode},
 		}
 		endpoint(r, "source", l.FromTypes)
@@ -244,6 +265,11 @@ func main() {
 		props += len(e.Properties)
 	}
 	for _, e := range m.Relations {
+		want, ok := reviewedRelations[e.Type]
+		if !ok || e.Direction != "directed" || e.Cardinality != want.cardinality ||
+			e.ForwardLabel != want.forward || e.ReverseLabel != want.reverse {
+			log.Fatalf("Unexpected relation %q: %q %q %q %q", e.Type, e.Direction, e.Cardinality, e.ForwardLabel, e.ReverseLabel)
+		}
 		edgeProps += len(e.Properties)
 	}
 	for _, s := range m.StructTypes {

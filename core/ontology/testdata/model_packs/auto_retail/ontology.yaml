@@ -215,6 +215,9 @@ relations:
     source_entity: Brand
     target_entity: VehicleTrim
     cardinality: one_to_many
+    direction: directed
+    forward_label: 生产的车型配置
+    reverse_label: 所属品牌
     discovery:
       mode: explicit
   - type: authorizes
@@ -222,6 +225,9 @@ relations:
     source_entity: Brand
     target_entity: Dealer
     cardinality: one_to_many
+    direction: directed
+    forward_label: 授权经销商
+    reverse_label: 授权品牌
     discovery:
       mode: explicit
   - type: competes_with
@@ -229,6 +235,9 @@ relations:
     source_entity: VehicleTrim
     target_entity: VehicleTrim
     cardinality: many_to_many
+    direction: undirected
+    forward_label: 竞品车型配置
+    reverse_label: 竞品车型配置
     discovery:
       mode: rule_based
       rule: "same_segment AND ABS(price_gap) < 15"
@@ -245,6 +254,9 @@ relations:
     source_entity: VehicleTrim
     target_entity: Campaign
     cardinality: many_to_many
+    direction: directed
+    forward_label: 适用活动
+    reverse_label: 适用车型配置
     discovery:
       mode: rule_based
       rule: "campaign.brand == vehicle.brand"

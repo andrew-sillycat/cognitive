@@ -313,25 +313,30 @@ interfaces:
     name: GuaranteeProvider
 relations:
   - alias: 股权出资
+    cardinality: M:N
     description: 核对章程、股东名册及出资凭证，区分出资比例和实缴金额。申报书要求重点说明出资比例 20%（含）以上的股东背景及历次股权变更。持股比例不能单独证明实际控制权。 参考材料 M03、M04、M05。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 被投资企业
     properties:
       - name: share_bps
         type: rate_bps
       - name: paid_in_fen
         type: money_fen
+    reverse_label: 出资股东
     source_types:
       - Organization
       - NaturalPerson
     target_entity: Organization
     type: equity_ownership
   - alias: 治理任职
+    cardinality: M:N
     description: 对照工商登记、章程及任职资料，核实职务和任期。法定代表人、实际控制人及受益所有人应分别核实。 参考材料 M01、M03、M06、M07。 旧标识 governance_rep。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 任职企业
     properties:
       - name: role_title
         type: string
@@ -339,25 +344,31 @@ relations:
         type: date
       - name: valid_to
         type: date
+    reverse_label: 任职人员
     source_entity: NaturalPerson
     target_entity: Organization
     type: governance_role
   - alias: 亲属配偶
+    cardinality: M:N
     description: 核对关系双方身份。身份证件或个人征信中的姓名线索不得单独作为亲属关系证明。 参考材料 M06、M39。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 亲属或配偶
     properties:
       - name: kinship_kind
         type: string
+    reverse_label: 亲属或配偶
     source_entity: NaturalPerson
     target_entity: NaturalPerson
     type: kinship
   - alias: 实际控制
+    cardinality: M:N
     description: 认定实控人时，沿集团股权架构逐层核对章程与股东名册，记录控制方式和认定依据。共同控制须逐人核实。持股比例、法定代表人或受益所有人身份均不能单独证明实际控制权。 参考材料 M03、M04、M08。
     direction: directed
     discovery:
       mode: explicit_human_only
+    forward_label: 实际控制的企业
     properties:
       - name: control_kind
         type: string
@@ -365,6 +376,7 @@ relations:
         type: string
       - name: beneficial_bps
         type: rate_bps
+    reverse_label: 实际控制人
     source_types:
       - Organization
       - NaturalPerson
@@ -373,10 +385,12 @@ relations:
       adjudication_mode: human_only
     type: actual_control
   - alias: 合并报表并表
+    cardinality: M:N
     description: 对照审计附注核查合并范围变动，区分合并与母公司本部口径。并表范围与持股关系应分别核实。 参考材料 M09、M10。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 纳入合并范围的企业
     properties:
       - name: revenue_share_bps
         type: rate_bps
@@ -384,27 +398,33 @@ relations:
         type: rate_bps
       - name: change_kind
         type: string
+    reverse_label: 并表方
     source_entity: Organization
     target_entity: Organization
     type: consolidation
   - alias: 融资债权债务
+    cardinality: M:N
     description: 逐笔区分申请人、存续债务人和债权机构，按融资品种核对余额、期限及敞口。 参考材料 M38、M39、M40、M41、M42、M43、M44、M74、M75。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 参与融资
     properties:
       - name: party_role
         type: string
+    reverse_label: 融资参与方
     source_types:
       - Organization
       - NaturalPerson
     target_entity: CreditFacility
     type: credit_obligation
   - alias: 融资增信担保
+    cardinality: M:N
     description: 按融资分项核查增信方式、金额及授权。公司章程用于查决策权限，须另核决议及担保文件。本笔增信不计入借款人对外担保。 参考材料 M03、M47、M48、M49、M50、M57、M58、M76。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 获增信的融资项
     properties:
       - name: nature
         type: string
@@ -412,6 +432,7 @@ relations:
         type: money_fen
       - name: resolution_verified
         type: bool
+    reverse_label: 增信主体或押品
     source_types:
       - Organization
       - NaturalPerson
@@ -419,38 +440,46 @@ relations:
     target_entity: CreditFacility
     type: facility_mitigation
   - alias: 对外担保
+    cardinality: M:N
     description: 从担保方追至被担保企业，核对担保金额、性质与互保路径。净对外担保敞口应剔除反担保。 参考材料 M09、M38、M39、M45、M46。 旧标识 guarantee。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 被担保企业
     properties:
       - name: nature
         type: string
       - name: amount_fen
         type: money_fen
+    reverse_label: 对外担保方
     source_types:
       - Organization
       - NaturalPerson
     target_entity: Organization
     type: external_guarantee
   - alias: 押品物权归属
+    cardinality: M:N
     description: 按押品类别核实权利人和共有份额，另行核查抵质押登记、顺位及在先担保。 参考材料 M51、M52、M53、M54、M55、M62。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 持有的押品
     properties:
       - name: ownership_share_bps
         type: rate_bps
+    reverse_label: 押品权利人
     source_types:
       - Organization
       - NaturalPerson
     target_entity: CollateralAsset
     type: asset_ownership
   - alias: 押品租赁占用
+    cardinality: M:N
     description: 核实押品占用人、租期、租金及破租承诺。现场照片只能辅助核实占用情况，须另查租约与承诺原文。 参考材料 M77、M78。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 租用或占用的押品
     properties:
       - name: lease_end_date
         type: date
@@ -458,16 +487,19 @@ relations:
         type: money_fen
       - name: has_waiver_letter
         type: bool
+    reverse_label: 承租人或占用人
     source_types:
       - Organization
       - NaturalPerson
     target_entity: CollateralAsset
     type: asset_lease
   - alias: 上下游购销
+    cardinality: M:N
     description: 分别核查供应商和客户，结合购销台账、发票和流水比对交易方向、金额与集中度。 参考材料 M27、M28、M30、M31、M32、M33、M37。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 下游客户
     properties:
       - name: direction
         type: string
@@ -475,17 +507,21 @@ relations:
         type: money_fen
       - name: share_bps
         type: rate_bps
+    reverse_label: 上游供应商
     source_entity: Organization
     target_entity: Organization
     type: supply_trade
   - alias: 合同签约方
+    cardinality: M:N
     description: 核对签约主体、合同角色及补充协议，结合签收、验收和收付款记录核实履约情况。 参考材料 M27、M28、M29、M66。
     direction: directed
     discovery:
       mode: explicit
+    forward_label: 签署的合同
     properties:
       - name: contract_role
         type: string
+    reverse_label: 合同签约方
     source_types:
       - Organization
       - NaturalPerson
