@@ -423,6 +423,10 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 	if err := validateSolutionActionTargets(model); err != nil {
 		return nil, err
 	}
+	normalizeGovernanceAndOperational(model)
+	if err := enforceModelCheck(model); err != nil {
+		return nil, err
+	}
 	sort.Strings(tracked)
 	tracked = uniqueSolutionPaths(catalogRoot, tracked)
 	model.Source.ContentHash = hex.EncodeToString(hash.Sum(nil))

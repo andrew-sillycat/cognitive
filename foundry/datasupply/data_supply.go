@@ -12,7 +12,7 @@ import (
 // --- T-005 数据供给页面后端 ---
 
 // DataSupplyStore 数据源注册表持久化接口。
-// 生产注入 MySQL 实现；测试可喂内存实现。
+// 生产注入 PostgreSQL / SQLite 实现；测试可喂内存实现。
 type DataSupplyStore interface {
 	ListAll(ctx context.Context) ([]*DataSourceRecord, error)
 	GetByID(ctx context.Context, id string) (*DataSourceRecord, error)

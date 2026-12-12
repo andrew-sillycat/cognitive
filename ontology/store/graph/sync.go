@@ -20,7 +20,7 @@ type SyncConfig struct {
 	Ontology *schema.OntologyModel
 }
 
-// Syncer 负责将 MySQL 中 verified 的实体/关系同步到图库
+// Syncer 负责将关系库中 active 的领域实体/关系同步到商业图库（物理排除作业运营对象与受控字典）
 type Syncer struct {
 	graph    Store
 	registry registry.RegistryStore
@@ -71,6 +71,9 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 // SyncRelation 同步单条关系到图库
 func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstance) error {
 	if !s.projectsRelation(rel.RelationType) {
+		return s.graph.DeleteEdge(ctx, rel.ID)
+	}
+	if s.endpointExcludedFromGraph(ctx, rel.FromEntityID) || s.endpointExcludedFromGraph(ctx, rel.ToEntityID) {
 		return s.graph.DeleteEdge(ctx, rel.ID)
 	}
 	if rel.LifecycleState != registry.LifecycleActive {
@@ -154,12 +157,34 @@ func (s *Syncer) entityToNode(e *registry.Entity) *Node {
 	}
 }
 
+func (s *Syncer) endpointExcludedFromGraph(ctx context.Context, entityID string) bool {
+	if s.registry == nil || entityID == "" {
+		return false
+	}
+	ent, err := s.registry.Get(ctx, entityID)
+	if err != nil {
+		// Fail-closed on registry lookup errors so unreadable endpoints never leak into business graph.
+		return true
+	}
+	if ent == nil {
+		return false
+	}
+	return !s.projectsEntity(ent.EntityType)
+}
+
 func (s *Syncer) projectsEntity(entityType string) bool {
+	// 平台保留作业运营对象（DDCase / DocumentArtifact / IssueAlert / ChangeProposal）物理禁入商业图谱。
+	if schema.IsReservedOperationalTypeName(entityType) {
+		return false
+	}
 	if s.config.Ontology == nil {
 		return true
 	}
 	entity, ok := s.config.Ontology.EntityTypes[entityType]
 	if !ok {
+		return false
+	}
+	if entity.ObjectKind == schema.ObjectKindOperational || entity.ObjectKind == schema.ObjectKindDict {
 		return false
 	}
 	for _, projection := range entity.Projections {
@@ -274,7 +299,8 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range outRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence && s.projectsRelation(rel.RelationType) {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence &&
+			s.projectsRelation(rel.RelationType) && !s.endpointExcludedFromGraph(ctx, rel.ToEntityID) {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}
@@ -289,7 +315,8 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range inRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence && s.projectsRelation(rel.RelationType) {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence &&
+			s.projectsRelation(rel.RelationType) && !s.endpointExcludedFromGraph(ctx, rel.FromEntityID) {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}

@@ -22,14 +22,14 @@ import (
 	"strings"
 	"time"
 
-	_ "github.com/go-sql-driver/mysql"
+	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/modelpack"
-	"dintal.io/ontology/store/mysql"
+	"dintal.io/ontology/store/postgres"
 )
 
-const defaultDSN = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
+const defaultDSN = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -127,7 +127,7 @@ func cmdInstanceInit(args []string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
-	adminDB, err := sql.Open("mysql", *adminDSN)
+	adminDB, err := sql.Open(postgres.DriverName, *adminDSN)
 	if err != nil {
 		emitErr(*jsonOut, "instance:open-admin", err)
 		os.Exit(1)
@@ -138,7 +138,7 @@ func cmdInstanceInit(args []string) {
 		os.Exit(1)
 	}
 
-	instanceReport, err := mysql.EnsureInstance(ctx, adminDB, mysql.InstanceConfig{
+	instanceReport, err := postgres.EnsureInstance(ctx, adminDB, postgres.InstanceConfig{
 		Name:        *instance,
 		AdminDSN:    *adminDSN,
 		AppUser:     *appUser,
@@ -150,7 +150,7 @@ func cmdInstanceInit(args []string) {
 		os.Exit(1)
 	}
 
-	db, err := sql.Open("mysql", instanceReport.AppDSN)
+	db, err := sql.Open(postgres.DriverName, instanceReport.AppDSN)
 	if err != nil {
 		emitErr(*jsonOut, "instance:open-app", err)
 		os.Exit(1)
@@ -160,7 +160,7 @@ func cmdInstanceInit(args []string) {
 		emitErr(*jsonOut, "instance:ping-app", fmt.Errorf("%w (DSN=%s)", err, instanceReport.AppDSN))
 		os.Exit(1)
 	}
-	if err := mysql.Migrate(ctx, db); err != nil {
+	if err := postgres.Migrate(ctx, db); err != nil {
 		emitErr(*jsonOut, "instance:migrate", err)
 		os.Exit(1)
 	}
@@ -285,7 +285,7 @@ func cmdInstall(args []string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
-	db, err := sql.Open("mysql", *dsn)
+	db, err := sql.Open(postgres.DriverName, *dsn)
 	if err != nil {
 		emitErr(*jsonOut, "install:open", err)
 		os.Exit(1)
@@ -296,7 +296,7 @@ func cmdInstall(args []string) {
 		os.Exit(1)
 	}
 	if *migrate {
-		if err := mysql.Migrate(ctx, db); err != nil {
+		if err := postgres.Migrate(ctx, db); err != nil {
 			emitErr(*jsonOut, "install:migrate", err)
 			os.Exit(1)
 		}
@@ -365,7 +365,7 @@ func cmdSeed(args []string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
-	db, err := sql.Open("mysql", *dsn)
+	db, err := sql.Open(postgres.DriverName, *dsn)
 	if err != nil {
 		emitErr(*jsonOut, "seed:open", err)
 		os.Exit(1)
@@ -408,7 +408,7 @@ func cmdList(args []string) {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 
-	db, err := sql.Open("mysql", *dsn)
+	db, err := sql.Open(postgres.DriverName, *dsn)
 	if err != nil {
 		emitErr(*jsonOut, "list:open", err)
 		os.Exit(1)

@@ -5,10 +5,11 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+
+	"dintal.io/ontology/schema"
 )
 
-// SchemaStore 镜像 mysql.SchemaStore。
-// 本文件全部是 SELECT + UPDATE，无 MySQL 特有 DML，逐行原样移植即可。
+// SchemaStore 镜像 postgres.SchemaStore。
 // COALESCE / json.Unmarshal 在 SQLite 侧行为一致。
 type SchemaStore struct {
 	db *sql.DB
@@ -22,6 +23,7 @@ func NewSchemaStore(db *sql.DB) *SchemaStore {
 
 type EntityTypeDefRow struct {
 	Name             string
+	ObjectKind       string
 	Alias            string
 	Description      string
 	NLDefinition     string
@@ -37,7 +39,7 @@ type EntityTypeDefRow struct {
 }
 
 func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT name,COALESCE(alias,''),COALESCE(description,''),COALESCE(nl_definition,''),domain,identity_fields,COALESCE(conflict_strategy,''),COALESCE(storage_primary,''),schema_version,embedding_vec,COALESCE(object_views,'[]'),COALESCE(projections,'[]'),COALESCE(property_groups,'[]') FROM entity_type_def")
+	rows, err := s.db.QueryContext(ctx, "SELECT name,COALESCE(object_kind,'entity'),COALESCE(alias,''),COALESCE(description,''),COALESCE(nl_definition,''),domain,identity_fields,COALESCE(conflict_strategy,''),COALESCE(storage_primary,''),schema_version,embedding_vec,COALESCE(object_views,'[]'),COALESCE(projections,'[]'),COALESCE(property_groups,'[]') FROM entity_type_def")
 	if err != nil {
 		return nil, err
 	}
@@ -47,7 +49,7 @@ func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow,
 		var r EntityTypeDefRow
 		var idf []byte
 		var embVec []byte
-		rows.Scan(&r.Name, &r.Alias, &r.Description, &r.NLDefinition, &r.Domain, &idf, &r.ConflictStrategy, &r.StoragePrimary, &r.SchemaVersion, &embVec, &r.ObjectViews, &r.Projections, &r.PropertyGroups)
+		rows.Scan(&r.Name, &r.ObjectKind, &r.Alias, &r.Description, &r.NLDefinition, &r.Domain, &idf, &r.ConflictStrategy, &r.StoragePrimary, &r.SchemaVersion, &embVec, &r.ObjectViews, &r.Projections, &r.PropertyGroups)
 		json.Unmarshal(idf, &r.IdentityFields)
 		r.EmbeddingVec = embVec
 		result = append(result, &r)
@@ -418,6 +420,35 @@ func (s *SchemaStore) ListSlotProfiles(ctx context.Context) ([]*SlotProfileDefRo
 		result = append(result, &r)
 	}
 	return result, rows.Err()
+}
+
+type OperationalSpecDefRow struct {
+	Domain        string
+	Spec          schema.OperationalSpecDef
+	SchemaVersion string
+}
+
+func (s *SchemaStore) GetOperationalSpec(ctx context.Context, domain string) (*OperationalSpecDefRow, error) {
+	if domain == "" {
+		domain = "default"
+	}
+	var r OperationalSpecDefRow
+	var caseJ, artJ, issueJ, propJ []byte
+	err := s.db.QueryRowContext(ctx,
+		"SELECT domain,case_policy,artifact_policy,issue_policy,proposal_policy,schema_version FROM operational_spec_def WHERE domain=?",
+		domain,
+	).Scan(&r.Domain, &caseJ, &artJ, &issueJ, &propJ, &r.SchemaVersion)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	_ = json.Unmarshal(caseJ, &r.Spec.CasePolicy)
+	_ = json.Unmarshal(artJ, &r.Spec.ArtifactPolicy)
+	_ = json.Unmarshal(issueJ, &r.Spec.IssuePolicy)
+	_ = json.Unmarshal(propJ, &r.Spec.ProposalPolicy)
+	return &r, nil
 }
 
 // UpdateEmbedding 更新本体定义表的 embedding_vec 列

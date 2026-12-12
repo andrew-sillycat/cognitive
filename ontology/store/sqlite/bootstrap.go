@@ -37,9 +37,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			return fmt.Errorf("entity type %s: %w", name, err)
 		}
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,object_views,projections,property_groups,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET alias=excluded.alias,description=excluded.description,conflict_strategy=excluded.conflict_strategy,object_views=excluded.object_views,projections=excluded.projections,property_groups=excluded.property_groups,schema_version=excluded.schema_version`,
-			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), mustJSON(td.PropertyGroups), m.Version)
+			`INSERT INTO entity_type_def (name,object_kind,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,object_views,projections,property_groups,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET object_kind=excluded.object_kind,alias=excluded.alias,description=excluded.description,conflict_strategy=excluded.conflict_strategy,object_views=excluded.object_views,projections=excluded.projections,property_groups=excluded.property_groups,schema_version=excluded.schema_version`,
+			name, defaultStr(td.ObjectKind, schema.ObjectKindEntity), td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), mustJSON(td.PropertyGroups), m.Version)
 		if err != nil {
 			return err
 		}
@@ -93,6 +93,15 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			`INSERT INTO slot_profile_def (id,name,description,target_kind,target_ref,relation_endpoint,role_filter,required_materials,optional_materials,logic_refs,schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,description=excluded.description,target_kind=excluded.target_kind,target_ref=excluded.target_ref,relation_endpoint=excluded.relation_endpoint,role_filter=excluded.role_filter,required_materials=excluded.required_materials,optional_materials=excluded.optional_materials,logic_refs=excluded.logic_refs,schema_version=excluded.schema_version`,
 			sp.ID, sp.Name, sp.Description, sp.TargetKind, sp.TargetRef, sp.RelationEndpoint, sp.RoleFilter, mustJSON(sp.RequiredMaterials), mustJSON(sp.OptionalMaterials), mustJSON(sp.LogicRefs), m.Version); err != nil {
+			return err
+		}
+	}
+
+	if opSpec, ok := m.EffectiveOperationalSpec(); ok {
+		if _, err := db.ExecContext(ctx,
+			`INSERT INTO operational_spec_def (domain,case_policy,artifact_policy,issue_policy,proposal_policy,schema_version)
+			 VALUES (?,?,?,?,?,?) ON CONFLICT(domain) DO UPDATE SET case_policy=excluded.case_policy,artifact_policy=excluded.artifact_policy,issue_policy=excluded.issue_policy,proposal_policy=excluded.proposal_policy,schema_version=excluded.schema_version,updated_at=datetime('now')`,
+			defaultStr(m.Domain, "default"), mustJSON(opSpec.CasePolicy), mustJSON(opSpec.ArtifactPolicy), mustJSON(opSpec.IssuePolicy), mustJSON(opSpec.ProposalPolicy), m.Version); err != nil {
 			return err
 		}
 	}

@@ -2,10 +2,12 @@ package transport
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 
 	foundrygateway "dintal.io/harvest/foundry/gateway"
+	"dintal.io/ontology/operational"
 )
 
 // --- /api/objects 通用 CRUD Gateway ---
@@ -67,7 +69,7 @@ func (s *server) handleCreateObject(w http.ResponseWriter, r *http.Request) {
 	}
 	resp, err := s.deps.ObjectGateway.CreateObject(r.Context(), req)
 	if err != nil {
-		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]string{"error": err.Error()})
+		writeJSONStatus(w, gatewayErrorHTTPStatus(err), map[string]string{"error": err.Error()})
 		return
 	}
 	writeJSONStatus(w, http.StatusCreated, resp)
@@ -82,7 +84,7 @@ func (s *server) handleUpdateObject(w http.ResponseWriter, r *http.Request, id s
 	req.ID = id
 	resp, err := s.deps.ObjectGateway.UpdateObject(r.Context(), req)
 	if err != nil {
-		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]string{"error": err.Error()})
+		writeJSONStatus(w, gatewayErrorHTTPStatus(err), map[string]string{"error": err.Error()})
 		return
 	}
 	writeJSONStatus(w, http.StatusOK, resp)
@@ -96,10 +98,18 @@ func (s *server) handleCreateRelation(w http.ResponseWriter, r *http.Request) {
 	}
 	resp, err := s.deps.ObjectGateway.CreateRelation(r.Context(), req)
 	if err != nil {
-		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]string{"error": err.Error()})
+		writeJSONStatus(w, gatewayErrorHTTPStatus(err), map[string]string{"error": err.Error()})
 		return
 	}
 	writeJSONStatus(w, http.StatusCreated, resp)
+}
+
+func gatewayErrorHTTPStatus(err error) int {
+	if errors.Is(err, operational.ErrProposalWriteGateRequired) ||
+		errors.Is(err, operational.ErrOperationalObjectInDomainGate) {
+		return http.StatusForbidden
+	}
+	return http.StatusUnprocessableEntity
 }
 
 func writeJSONStatus(w http.ResponseWriter, code int, v any) {

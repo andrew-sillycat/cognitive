@@ -5,9 +5,12 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"reflect"
 	"time"
 
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/operational"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -78,9 +81,15 @@ type ChangeListener interface {
 	OnChange(ctx context.Context, event ChangeEvent)
 }
 
+// GatewayEntityReader 仅暴露网关底层的只读实体查询能力（供 pipeline preflight 检查），
+// 物理阻断外部调用方直接获取写接口绕过网关门禁（M8）。
+type GatewayEntityReader interface {
+	GetEntity(ctx context.Context, id string) (*registry.Entity, error)
+}
+
 // GatewayStore 网关需要的存储接口（由 ontology store 实现）
 type GatewayStore interface {
-	GetEntity(ctx context.Context, id string) (*registry.Entity, error)
+	GatewayEntityReader
 	UpsertEntity(ctx context.Context, entity *registry.Entity) error
 	DeleteEntity(ctx context.Context, id string) error
 	UpsertRelation(ctx context.Context, rel *registry.RelationInstance) error
@@ -125,10 +134,9 @@ func (g *ObjectGateway) AddListener(l ChangeListener) {
 	g.listeners = append(g.listeners, l)
 }
 
-// Store exposes the narrow registry adapter for Foundry pipeline stages that
-// need a read-before-write check. Callers should still use CreateObject,
-// UpdateObject and CreateRelation for mutations.
-func (g *ObjectGateway) Store() GatewayStore { return g.store }
+// Reader exposes a strictly read-only entity lookup view for Foundry pipeline
+// preflight checks; all mutations must go through CreateObject, UpdateObject or CreateRelation.
+func (g *ObjectGateway) Reader() GatewayEntityReader { return g.store }
 
 // ValidateIdentity and ValidateProps are reusable write-admission checks for
 // pipeline preflight; they do not write state.
@@ -150,15 +158,30 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 	if model == nil {
 		return nil, fmt.Errorf("gateway: ontology model not loaded")
 	}
+	if schema.IsReservedOperationalTypeName(req.EntityType) {
+		return nil, fmt.Errorf("gateway: %w (%s)", operational.ErrOperationalObjectInDomainGate, req.EntityType)
+	}
 
-	// 1. EntityType 存在性
+	// 1. EntityType 存在性与作业空间物理隔离
 	etDef, ok := model.EntityTypes[req.EntityType]
 	if !ok {
 		return nil, fmt.Errorf("gateway: entity_type %q not defined in ontology", req.EntityType)
 	}
+	if etDef.ObjectKind == schema.ObjectKindOperational {
+		return nil, fmt.Errorf("gateway: %w (%s)", operational.ErrOperationalObjectInDomainGate, req.EntityType)
+	}
+	// 先做非破坏性门禁预检（避免无凭证裸调暴露内部字段细节），算完精确 ID 后原子一次性消费凭证。
+	if model.RequiresProposalWriteGate() {
+		if _, err := operational.VerifyWriteGrant(ctx, req.TenantID, operational.ProposalTargetEntity, req.EntityType); err != nil {
+			return nil, fmt.Errorf("gateway: %w", err)
+		}
+	}
 
-	// 2. Identity fields 齐备
+	// 2. Identity fields 齐备且与 Props 一致
 	if err := g.validateIdentity(req, etDef); err != nil {
+		return nil, err
+	}
+	if err := verifyPropsDoNotContradictIdentity(req.EntityType, req.IdentityFields, req.Props, etDef); err != nil {
 		return nil, err
 	}
 
@@ -180,6 +203,14 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 		id = GenerateEntityID(req.EntityType, req.IdentityFields)
 	}
 
+	// 5b. 原子单次消费绑定精确目标实例的写凭证，并剥离下游上下文防重放泄漏（M2）。
+	if model.RequiresProposalWriteGate() {
+		if _, err := operational.ConsumeWriteGrant(ctx, req.TenantID, operational.ProposalTargetEntity, req.EntityType, id, ""); err != nil {
+			return nil, fmt.Errorf("gateway: %w", err)
+		}
+	}
+	downstreamCtx := operational.WithoutWriteGrant(ctx)
+
 	// 6. Content hash
 	propsJSON, _ := json.Marshal(req.Props)
 	contentHash := fmt.Sprintf("%x", sha256.Sum256(propsJSON))[:16]
@@ -198,15 +229,15 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 		BusinessState:  firstNonEmpty(req.BusinessState, etDef.States.Default),
 		SchemaVersion:  model.Version,
 	}
-	if err := g.store.UpsertEntity(ctx, entity); err != nil {
+	if err := g.store.UpsertEntity(downstreamCtx, entity); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
-	if err := g.recordProvenance(ctx, id, req.Provenance); err != nil {
+	if err := g.recordProvenance(downstreamCtx, id, req.Provenance); err != nil {
 		return nil, err
 	}
 
-	// 8. 变更事件
-	g.emit(ctx, ChangeEvent{
+	// 8. 变更事件（下游监听器仅拿到已剥离写凭证的 downstreamCtx）
+	g.emit(downstreamCtx, ChangeEvent{
 		EventType:  "object_created",
 		EntityType: req.EntityType,
 		EntityID:   id,
@@ -235,21 +266,59 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 	if req.ID == "" {
 		return nil, fmt.Errorf("gateway: id is required for update")
 	}
+	if schema.IsReservedOperationalTypeName(req.EntityType) {
+		return nil, fmt.Errorf("gateway: %w (%s)", operational.ErrOperationalObjectInDomainGate, req.EntityType)
+	}
 
 	etDef, ok := model.EntityTypes[req.EntityType]
 	if !ok {
 		return nil, fmt.Errorf("gateway: entity_type %q not defined", req.EntityType)
 	}
+	if etDef.ObjectKind == schema.ObjectKindOperational {
+		return nil, fmt.Errorf("gateway: %w (%s)", operational.ErrOperationalObjectInDomainGate, req.EntityType)
+	}
+	if model.RequiresProposalWriteGate() {
+		if _, err := operational.ConsumeWriteGrant(ctx, req.TenantID, operational.ProposalTargetEntity, req.EntityType, req.ID, ""); err != nil {
+			return nil, fmt.Errorf("gateway: %w", err)
+		}
+	}
+	downstreamCtx := operational.WithoutWriteGrant(ctx)
+
+	// 取现有实例（先校验租户与身份不可变性）
+	existing, err := g.store.GetEntity(downstreamCtx, req.ID)
+	if err != nil {
+		return nil, fmt.Errorf("gateway: get existing: %w", err)
+	}
+	if existing != nil {
+		if existing.TenantID != "" {
+			if req.TenantID == "" {
+				req.TenantID = existing.TenantID
+			} else if existing.TenantID != req.TenantID {
+				return nil, fmt.Errorf("gateway: entity %q belongs to another tenant", req.ID)
+			}
+		}
+		if len(req.IdentityFields) == 0 {
+			req.IdentityFields = maps.Clone(existing.IdentityFields)
+		} else {
+			for _, idKey := range etDef.IdentityFields {
+				if oldVal, had := existing.IdentityFields[idKey]; had {
+					if newVal, given := req.IdentityFields[idKey]; !given || !reflect.DeepEqual(oldVal, newVal) {
+						return nil, fmt.Errorf("gateway: immutable identity_field %q on %s cannot be mutated on update", idKey, req.EntityType)
+					}
+				}
+			}
+		}
+	}
+	if err := g.validateIdentity(req, etDef); err != nil {
+		return nil, err
+	}
+	if err := verifyPropsDoNotContradictIdentity(req.EntityType, req.IdentityFields, req.Props, etDef); err != nil {
+		return nil, err
+	}
 
 	// 属性校验
 	if err := g.validateProps(req.EntityType, req.Props, etDef); err != nil {
 		return nil, err
-	}
-
-	// 取现有实例
-	existing, err := g.store.GetEntity(ctx, req.ID)
-	if err != nil {
-		return nil, fmt.Errorf("gateway: get existing: %w", err)
 	}
 
 	// 幂等检查
@@ -286,18 +355,18 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 		BusinessState:  req.BusinessState,
 		SchemaVersion:  model.Version,
 	}
-	if err := g.store.UpsertEntity(ctx, entity); err != nil {
+	if err := g.store.UpsertEntity(downstreamCtx, entity); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
-	if err := g.recordProvenance(ctx, req.ID, req.Provenance); err != nil {
+	if err := g.recordProvenance(downstreamCtx, req.ID, req.Provenance); err != nil {
 		return nil, err
 	}
 
 	// Timeline: 对 shape=series_ref/windowed 的属性，只在值变化时追加观测
-	g.recordTimeline(ctx, req.ID, req.Props, existing, etDef, req.SourceID)
+	g.recordTimeline(downstreamCtx, req.ID, req.Props, existing, etDef, req.SourceID)
 
 	// 变更事件
-	g.emit(ctx, ChangeEvent{
+	g.emit(downstreamCtx, ChangeEvent{
 		EventType:  "object_updated",
 		EntityType: req.EntityType,
 		EntityID:   req.ID,
@@ -324,11 +393,20 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		return nil, fmt.Errorf("gateway: ontology model not loaded")
 	}
 
-	// 1. RelationType 存在性
+	// 1. RelationType 存在性与派生线索边/受控写门禁
 	relDef := g.findRelationDef(model, req.RelationType)
 	if relDef == nil {
 		return nil, fmt.Errorf("gateway: relation_type %q not defined", req.RelationType)
 	}
+	if relDef.LinkKind == schema.LinkKindDerivedClue && req.DiscoveryMode != "rule_based" {
+		return nil, fmt.Errorf("gateway: relation_type %q has link_kind=derived_clue and can only be emitted by rule_based engine", req.RelationType)
+	}
+	if model.RequiresProposalWriteGate() {
+		if _, err := operational.ConsumeWriteGrant(ctx, req.TenantID, operational.ProposalTargetRelation, req.RelationType, req.FromEntityID, req.ToEntityID); err != nil {
+			return nil, fmt.Errorf("gateway: %w", err)
+		}
+	}
+	downstreamCtx := operational.WithoutWriteGrant(ctx)
 
 	// 2. Properties 校验（对照 RelationDef.Properties）
 	if err := g.validateRelationProps(req.RelationType, req.Properties, relDef); err != nil {
@@ -354,21 +432,21 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		ReviewState:    req.ReviewState,
 		ReviewedAt:     req.ReviewedAt,
 	}
-	if err := g.store.UpsertRelation(ctx, rel); err != nil {
+	if err := g.store.UpsertRelation(downstreamCtx, rel); err != nil {
 		return nil, fmt.Errorf("gateway: write relation: %w", err)
 	}
 	if req.Provenance != nil && g.provenance != nil {
-		if err := g.recordProvenance(ctx, relID, req.Provenance); err != nil {
+		if err := g.recordProvenance(downstreamCtx, relID, req.Provenance); err != nil {
 			return nil, err
 		}
 		rel.ProvenanceRefs = append(rel.ProvenanceRefs, req.Provenance.ID)
-		if err := g.store.UpsertRelation(ctx, rel); err != nil {
+		if err := g.store.UpsertRelation(downstreamCtx, rel); err != nil {
 			return nil, fmt.Errorf("gateway: attach relation provenance: %w", err)
 		}
 	}
 
 	// 5. 变更事件
-	g.emit(ctx, ChangeEvent{
+	g.emit(downstreamCtx, ChangeEvent{
 		EventType:  "relation_created",
 		EntityType: req.RelationType,
 		EntityID:   relID,
@@ -404,6 +482,20 @@ func (g *ObjectGateway) validateIdentity(req ObjectWriteRequest, etDef schema.En
 		}
 		if _, ok := req.IdentityFields[idField]; !ok {
 			return fmt.Errorf("gateway: identity field %q missing", idField)
+		}
+	}
+	return nil
+}
+
+func verifyPropsDoNotContradictIdentity(entityType string, identity map[string]any, props map[string]any, etDef schema.EntityTypeDef) error {
+	if len(props) == 0 || len(identity) == 0 {
+		return nil
+	}
+	for _, idField := range etDef.IdentityFields {
+		idVal, hasID := identity[idField]
+		propVal, hasProp := props[idField]
+		if hasID && hasProp && !reflect.DeepEqual(idVal, propVal) {
+			return fmt.Errorf("gateway: prop %q contradicts immutable identity_field on %s", idField, entityType)
 		}
 	}
 	return nil

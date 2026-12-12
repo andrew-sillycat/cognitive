@@ -11,6 +11,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"dintal.io/ontology/store/sqlutil"
 	"github.com/google/uuid"
 )
 
@@ -58,9 +59,9 @@ type Actor struct {
 	ID    string
 	Admin bool
 }
-type Service struct{ db *sql.DB }
+type Service struct{ db *sqlutil.DB }
 
-// NewService uses portable SQL for SQLite and MySQL. No synthetic groups or
+// NewService uses portable SQL for SQLite and PostgreSQL. No synthetic groups or
 // category-derived memberships are inserted during server startup.
 func NewService(ctx context.Context, db *sql.DB) (*Service, error) {
 	for _, ddl := range []string{
@@ -71,7 +72,7 @@ func NewService(ctx context.Context, db *sql.DB) (*Service, error) {
 			return nil, fmt.Errorf("groups schema: %w", err)
 		}
 	}
-	return &Service{db: db}, nil
+	return &Service{db: sqlutil.Wrap(db)}, nil
 }
 func (s *Service) List(ctx context.Context, ns string) ([]Group, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT id,name,description,owner,revision,updated_at FROM ontology_group WHERE namespace=? ORDER BY name_key,id`, ns)
@@ -257,7 +258,7 @@ func (s *Service) Delete(ctx context.Context, ns, id string, actor Actor, revisi
 	}
 	return tx.Commit()
 }
-func replaceMembers(ctx context.Context, tx *sql.Tx, ns, id string, members []AssetRef) error {
+func replaceMembers(ctx context.Context, tx *sqlutil.Tx, ns, id string, members []AssetRef) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM ontology_group_member WHERE namespace=? AND group_id=?`, ns, id); err != nil {
 		return err
 	}

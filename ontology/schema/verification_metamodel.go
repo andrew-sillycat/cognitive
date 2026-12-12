@@ -342,30 +342,39 @@ func (m *OntologyModel) IsEntityOrInterface(name string) bool {
 	return ok
 }
 
-// ExpandSubjectTypes 将 EntityType 或 Interface 名称展开为具体的实现 EntityType 列表。
+// ExpandSubjectTypes 将 EntityType 或 Interface 名称递归展开为具体的实现 EntityType 列表（带环保护）。
 func (m *OntologyModel) ExpandSubjectTypes(name string) []string {
 	if m == nil || name == "" {
 		return nil
 	}
-	if _, ok := m.EntityTypes[name]; ok {
-		return []string{name}
-	}
-	iface, ok := m.InterfaceByName(name)
-	if !ok {
-		return nil
-	}
-	out := make([]string, 0, len(iface.Implementations))
-	seen := make(map[string]struct{}, len(iface.Implementations))
-	for _, impl := range iface.Implementations {
-		if impl.EntityType == "" {
-			continue
+	var out []string
+	seenEntities := make(map[string]struct{})
+	visitedIfaces := make(map[string]struct{})
+	var visit func(ref string)
+	visit = func(ref string) {
+		if ref == "" {
+			return
 		}
-		if _, dup := seen[impl.EntityType]; dup {
-			continue
+		if _, ok := m.EntityTypes[ref]; ok {
+			if _, dup := seenEntities[ref]; !dup {
+				seenEntities[ref] = struct{}{}
+				out = append(out, ref)
+			}
+			return
 		}
-		seen[impl.EntityType] = struct{}{}
-		out = append(out, impl.EntityType)
+		if _, seenIface := visitedIfaces[ref]; seenIface {
+			return
+		}
+		iface, ok := m.InterfaceByName(ref)
+		if !ok {
+			return
+		}
+		visitedIfaces[ref] = struct{}{}
+		for _, impl := range iface.Implementations {
+			visit(impl.EntityType)
+		}
 	}
+	visit(name)
 	return out
 }
 

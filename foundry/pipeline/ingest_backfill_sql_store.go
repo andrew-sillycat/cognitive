@@ -7,12 +7,14 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // 回填 SQL 持久化自 cognitive/ingest_pipeline_backfill_sql_store.go 迁入 foundry/pipeline。
 
 type SQLPipelineBackfillStore struct {
-	db      *sql.DB
+	db      *sqlutil.DB
 	dialect string
 }
 
@@ -20,7 +22,7 @@ func NewSQLPipelineBackfillStore(ctx context.Context, db *sql.DB, dialect string
 	if db == nil {
 		return nil, fmt.Errorf("pipeline backfill store: db required")
 	}
-	store := &SQLPipelineBackfillStore{db: db, dialect: dialect}
+	store := &SQLPipelineBackfillStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
 	var ddl string
 	switch dialect {
 	case PipelineStoreSQLite:
@@ -32,26 +34,23 @@ func NewSQLPipelineBackfillStore(ctx context.Context, db *sql.DB, dialect string
 			created_at TEXT NOT NULL,
 			updated_at TEXT NOT NULL
 		)`
-	case PipelineStoreMySQL:
+	case PipelineStorePostgres:
 		ddl = `CREATE TABLE IF NOT EXISTS pipeline_backfill (
 			id VARCHAR(191) PRIMARY KEY,
 			tenant_id VARCHAR(191) NOT NULL,
-			backfill_json JSON NOT NULL,
+			backfill_json JSONB NOT NULL,
 			revision INT NOT NULL,
-			created_at TIMESTAMP(6) NOT NULL,
-			updated_at TIMESTAMP(6) NOT NULL,
-			INDEX idx_pipeline_backfill_tenant_created(tenant_id, created_at)
-		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+			created_at TIMESTAMPTZ NOT NULL,
+			updated_at TIMESTAMPTZ NOT NULL
+		)`
 	default:
 		return nil, fmt.Errorf("pipeline backfill store: unsupported dialect %q", dialect)
 	}
 	if _, err := db.ExecContext(ctx, ddl); err != nil {
 		return nil, fmt.Errorf("pipeline backfill store migrate: %w", err)
 	}
-	if dialect == PipelineStoreSQLite {
-		if _, err := db.ExecContext(ctx, `CREATE INDEX IF NOT EXISTS idx_pipeline_backfill_tenant_created ON pipeline_backfill(tenant_id, created_at DESC)`); err != nil {
-			return nil, fmt.Errorf("pipeline backfill store index: %w", err)
-		}
+	if _, err := db.ExecContext(ctx, `CREATE INDEX IF NOT EXISTS idx_pipeline_backfill_tenant_created ON pipeline_backfill(tenant_id, created_at DESC)`); err != nil {
+		return nil, fmt.Errorf("pipeline backfill store index: %w", err)
 	}
 	return store, nil
 }

@@ -4,11 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"time"
+
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // 督查场景种子数据（纯数据，无 receiver 依赖）。
-// 原先挂在 MySQLDataSupplyStore 上的 duchaObjects / gongwenObjects / SeedDucha 种子构造，
-// 抽成包级自由函数，供 MySQL 与 SQLite 两套 store 共用同一份种子源，避免双写漂移。
+// 抽成包级自由函数，供 PostgreSQL 与 SQLite 两套 store 共用同一份种子源，避免双写漂移。
 // 仅搬运字面量，未改任何字段或映射。
 
 // buildDuchaObjects 督查编码系统 20 表 · 180 字段 · 映射 120/180。
@@ -357,7 +358,7 @@ func buildDuchaSeeds(now time.Time, m func(string) *string) []*DataSourceRecord 
 	}
 }
 
-// seedDuchaPermissions 写入 3 条数据源的权限种子。与 mysql 版一致：忽略单行插入错误。
+// seedDuchaPermissions 写入 3 条数据源的权限种子（忽略单行插入错误）。
 func seedDuchaPermissions(ctx context.Context, db *sql.DB) error {
 	perms := []struct {
 		sourceID string
@@ -375,10 +376,11 @@ func seedDuchaPermissions(ctx context.Context, db *sql.DB) error {
 		}},
 	}
 
+	d := sqlutil.DetectDialect(db)
+	q := sqlutil.Rebind(d, `INSERT INTO data_source_permission (source_id, role, level, granted_by, expires) VALUES (?, ?, ?, ?, ?)`)
 	for _, p := range perms {
 		for _, perm := range p.perms {
-			db.ExecContext(ctx, `INSERT INTO data_source_permission (source_id, role, level, granted_by, expires) VALUES (?, ?, ?, ?, ?)`,
-				p.sourceID, perm.Role, perm.Level, perm.GrantedBy, perm.Expires)
+			_, _ = db.ExecContext(ctx, q, p.sourceID, perm.Role, perm.Level, perm.GrantedBy, perm.Expires)
 		}
 	}
 	return nil

@@ -13,8 +13,8 @@ import (
 func newWorkspaceService(ctx context.Context, storeKind string, db *sql.DB) *fdeworkspace.WorkspaceService {
 	var store workspace.Store
 	switch storeKind {
-	case "mysql":
-		store = workspace.NewMySQLStore(db)
+	case "postgres", "postgresql":
+		store = workspace.NewPostgresStore(db)
 	default:
 		store = workspace.NewSQLiteStore(db)
 	}

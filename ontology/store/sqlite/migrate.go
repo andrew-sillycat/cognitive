@@ -80,6 +80,8 @@ var additiveMigrations = []string{
 	`ALTER TABLE fact_assertion ADD COLUMN graph_ref TEXT NOT NULL DEFAULT 'default'`,
 	`ALTER TABLE fact_assertion ADD COLUMN layer TEXT NOT NULL DEFAULT 'abox'`,
 	`ALTER TABLE fact_assertion ADD COLUMN value_kind TEXT NOT NULL DEFAULT 'literal'`,
+	`ALTER TABLE entity_type_def ADD COLUMN object_kind TEXT NOT NULL DEFAULT 'entity'`,
+	`ALTER TABLE op_dd_case ADD COLUMN reviewer_assigned_by TEXT NOT NULL DEFAULT ''`,
 }
 
 // terminalSchema 是 migrations + alterMigrations 合并后的最终建表 DDL，已做 SQLite 方言转换。
@@ -188,6 +190,7 @@ var terminalSchema = []string{
 
 	`CREATE TABLE IF NOT EXISTS entity_type_def (
 		name            TEXT PRIMARY KEY,
+		object_kind     TEXT NOT NULL DEFAULT 'entity',
 		alias           TEXT,
 		description     TEXT,
 		nl_definition   TEXT,
@@ -350,6 +353,16 @@ var terminalSchema = []string{
 		logic_refs         TEXT,
 		schema_version     TEXT NOT NULL,
 		created_at         TEXT NOT NULL DEFAULT (datetime('now'))
+	)`,
+
+	`CREATE TABLE IF NOT EXISTS operational_spec_def (
+		domain          TEXT PRIMARY KEY,
+		case_policy     TEXT NOT NULL,
+		artifact_policy TEXT NOT NULL,
+		issue_policy    TEXT NOT NULL,
+		proposal_policy TEXT NOT NULL,
+		schema_version  TEXT NOT NULL,
+		updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 	)`,
 
 	`CREATE TABLE IF NOT EXISTS storage_binding_def (
@@ -860,4 +873,95 @@ var terminalSchema = []string{
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_entity_evidence ON entity_evidence_ref (entity_type, entity_id)`,
 	`CREATE INDEX IF NOT EXISTS idx_evidence_ref_node ON entity_evidence_ref (evidence_node_id)`,
+
+	// ── 作业运营对象独立命名空间（Operational Namespace，与客户商业图谱物理分仓）──
+	`CREATE TABLE IF NOT EXISTS op_dd_case (
+		id                     TEXT NOT NULL,
+		tenant_id              TEXT NOT NULL,
+		branch_org_id          TEXT NOT NULL DEFAULT '',
+		subject_entity_id      TEXT NOT NULL,
+		title                  TEXT NOT NULL DEFAULT '',
+		owner_actor_id         TEXT NOT NULL,
+		reviewer_actor_id      TEXT NOT NULL DEFAULT '',
+		reviewer_assigned_by   TEXT NOT NULL DEFAULT '',
+		status                 TEXT NOT NULL CHECK (status IN ('Draft','InReview','Mitigating','ReadyToSeal','Sealed')),
+		sealed_snapshot_digest TEXT NOT NULL DEFAULT '',
+		sealed_at              TEXT,
+		created_at             TEXT NOT NULL DEFAULT (datetime('now')),
+		updated_at             TEXT NOT NULL DEFAULT (datetime('now')),
+		PRIMARY KEY (tenant_id, id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_dd_case_tenant_branch ON op_dd_case (tenant_id, branch_org_id, status)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_dd_case_subject ON op_dd_case (tenant_id, subject_entity_id)`,
+
+	`CREATE TABLE IF NOT EXISTS op_document_artifact (
+		id                     TEXT NOT NULL,
+		tenant_id              TEXT NOT NULL,
+		case_id                TEXT NOT NULL,
+		material_code          TEXT NOT NULL,
+		content_hash           TEXT NOT NULL,
+		storage_uri            TEXT NOT NULL,
+		collected_at           TEXT NOT NULL,
+		expires_at             TEXT,
+		status                 TEXT NOT NULL CHECK (status IN ('Uploaded','Parsed','Valid','Expired','Superseded')),
+		metadata_json          TEXT,
+		reuse_authorized_cases TEXT,
+		created_at             TEXT NOT NULL DEFAULT (datetime('now')),
+		updated_at             TEXT NOT NULL DEFAULT (datetime('now')),
+		PRIMARY KEY (tenant_id, id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_artifact_case ON op_document_artifact (tenant_id, case_id, material_code)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_artifact_hash ON op_document_artifact (tenant_id, content_hash)`,
+
+	`CREATE TABLE IF NOT EXISTS op_issue_alert (
+		id                TEXT NOT NULL,
+		tenant_id         TEXT NOT NULL,
+		case_id           TEXT NOT NULL,
+		gap_kind          TEXT NOT NULL CHECK (gap_kind IN ('DataGap','ConflictGap','RiskAlert','DecisionGap')),
+		severity          TEXT NOT NULL DEFAULT 'medium',
+		blocking          INTEGER NOT NULL DEFAULT 1,
+		rule_id           TEXT NOT NULL DEFAULT '',
+		subject_entity_id TEXT NOT NULL DEFAULT '',
+		description       TEXT NOT NULL,
+		status            TEXT NOT NULL CHECK (status IN ('Open','Investigating','Resolved','Waived')),
+		mitigation_json   TEXT,
+		resolved_by_kind  TEXT NOT NULL DEFAULT '',
+		resolved_by_actor TEXT NOT NULL DEFAULT '',
+		waiver_reason     TEXT NOT NULL DEFAULT '',
+		waived_by_actor   TEXT NOT NULL DEFAULT '',
+		waived_by_role    TEXT NOT NULL DEFAULT '',
+		created_at        TEXT NOT NULL DEFAULT (datetime('now')),
+		resolved_at       TEXT,
+		PRIMARY KEY (tenant_id, id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_issue_case_status ON op_issue_alert (tenant_id, case_id, status)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_issue_rule ON op_issue_alert (tenant_id, rule_id, status)`,
+
+	`CREATE TABLE IF NOT EXISTS op_change_proposal (
+		id                  TEXT NOT NULL,
+		tenant_id           TEXT NOT NULL,
+		case_id             TEXT NOT NULL,
+		target_kind         TEXT NOT NULL CHECK (target_kind IN ('entity','relation')),
+		target_type         TEXT NOT NULL,
+		target_entity_id    TEXT NOT NULL DEFAULT '',
+		identity_fields     TEXT,
+		relation_from_id    TEXT NOT NULL DEFAULT '',
+		relation_to_id      TEXT NOT NULL DEFAULT '',
+		patch_props         TEXT NOT NULL,
+		source_anchors      TEXT,
+		artifact_ids        TEXT,
+		blocking            INTEGER NOT NULL DEFAULT 1,
+		proposed_by_kind    TEXT NOT NULL,
+		proposed_by_id      TEXT NOT NULL,
+		status              TEXT NOT NULL CHECK (status IN ('Pending','Applying','Accepted','Rejected','Superseded')),
+		adjudicated_by_kind TEXT NOT NULL DEFAULT '',
+		adjudicated_by_id   TEXT NOT NULL DEFAULT '',
+		adjudication_note   TEXT NOT NULL DEFAULT '',
+		applied_object_id   TEXT NOT NULL DEFAULT '',
+		applied_version     INTEGER NOT NULL DEFAULT 0,
+		created_at          TEXT NOT NULL DEFAULT (datetime('now')),
+		adjudicated_at      TEXT,
+		PRIMARY KEY (tenant_id, id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_proposal_case_status ON op_change_proposal (tenant_id, case_id, status)`,
 }

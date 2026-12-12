@@ -9,6 +9,7 @@ import (
 
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 type indexData struct {
@@ -333,14 +334,15 @@ func handleProvenance(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	ctx := r.Context()
 	// 获取所有溯源记录
-	provs, _ := provStore.GetByEntity(context.Background(), entityID)
+	provs, _ := provStore.GetByEntity(ctx, entityID)
 
 	// 获取关联的 source_registry 信息
 	var sources []map[string]string
 	for _, p := range provs {
 		if p.Origin.SourceID != "" {
-			row := db.QueryRow("SELECT id,name,COALESCE(url,''),source_type,trust_level FROM source_registry WHERE id=?", p.Origin.SourceID)
+			row := sqlutil.QueryRowPostgres(ctx, db, "SELECT id,name,COALESCE(url,''),source_type,trust_level FROM source_registry WHERE id=?", p.Origin.SourceID)
 			var id, name, url, stype, trust string
 			if row.Scan(&id, &name, &url, &stype, &trust) == nil {
 				sources = append(sources, map[string]string{"id": id, "name": name, "url": url, "type": stype, "trust": trust})
@@ -351,12 +353,13 @@ func handleProvenance(w http.ResponseWriter, r *http.Request) {
 	// 获取 mutations
 	var mutations []map[string]string
 	for _, p := range provs {
-		rows, err := db.Query("SELECT mutation_type,actor,COALESCE(reason,''),mutated_at FROM provenance_mutation WHERE provenance_id=? ORDER BY mutated_at", p.ID)
+		rows, err := sqlutil.QueryPostgres(ctx, db, "SELECT mutation_type,actor,COALESCE(reason,''),mutated_at::text FROM provenance_mutation WHERE provenance_id=? ORDER BY mutated_at", p.ID)
 		if err == nil {
 			for rows.Next() {
 				var mt, actor, reason, t string
-				rows.Scan(&mt, &actor, &reason, &t)
-				mutations = append(mutations, map[string]string{"type": mt, "actor": actor, "reason": reason, "time": t, "property": p.PropertyName})
+				if rows.Scan(&mt, &actor, &reason, &t) == nil {
+					mutations = append(mutations, map[string]string{"type": mt, "actor": actor, "reason": reason, "time": t, "property": p.PropertyName})
+				}
 			}
 			rows.Close()
 		}
@@ -364,14 +367,15 @@ func handleProvenance(w http.ResponseWriter, r *http.Request) {
 
 	// 获取关系
 	var relations []map[string]string
-	rows, err := db.Query("SELECT relation_type, to_entity_id, discovery_mode, confidence FROM entity_relation WHERE from_entity_id=?", entityID)
+	rows, err := sqlutil.QueryPostgres(ctx, db, "SELECT relation_type, to_entity_id, COALESCE(run_id,'explicit'), confidence FROM entity_relation WHERE from_entity_id=?", entityID)
 	if err == nil {
 		defer rows.Close()
 		for rows.Next() {
 			var rt, toID, dm string
 			var conf float64
-			rows.Scan(&rt, &toID, &dm, &conf)
-			relations = append(relations, map[string]string{"type": rt, "to": toID, "mode": dm, "confidence": fmt.Sprintf("%.2f", conf)})
+			if rows.Scan(&rt, &toID, &dm, &conf) == nil {
+				relations = append(relations, map[string]string{"type": rt, "to": toID, "mode": dm, "confidence": fmt.Sprintf("%.2f", conf)})
+			}
 		}
 	}
 

@@ -11,14 +11,14 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // 本文件自 cognitive/ingest_task_sql_store.go 迁入 foundry/factingestion。
-// SQL 方言常量复用 foundry/pipeline 的 PipelineStoreSQLite/MySQL（factingestion→pipeline
-// 为既定单向依赖，不再另设第三份方言常量副本）。
+// SQL 方言常量复用 foundry/pipeline 的 PipelineStoreSQLite/Postgres。
 
 type SQLIngestTaskStore struct {
-	db      *sql.DB
+	db      *sqlutil.DB
 	dialect string
 }
 
@@ -36,7 +36,7 @@ func NewSQLIngestTaskStore(ctx context.Context, db *sql.DB, dialect string) (*SQ
 	if db == nil {
 		return nil, fmt.Errorf("ingest task store: db required")
 	}
-	store := &SQLIngestTaskStore{db: db, dialect: dialect}
+	store := &SQLIngestTaskStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
 	var statements []string
 	switch dialect {
 	case pipeline.PipelineStoreSQLite:
@@ -50,15 +50,17 @@ func NewSQLIngestTaskStore(ctx context.Context, db *sql.DB, dialect string) (*SQ
 			)`,
 			`CREATE INDEX IF NOT EXISTS idx_ingest_task_tenant_created ON ingest_task(tenant_id, created_at DESC)`,
 		}
-	case pipeline.PipelineStoreMySQL:
-		statements = []string{`CREATE TABLE IF NOT EXISTS ingest_task (
-			id VARCHAR(191) PRIMARY KEY,
-			tenant_id VARCHAR(191) NOT NULL,
-			task_json JSON NOT NULL,
-			created_at TIMESTAMP(6) NOT NULL,
-			updated_at TIMESTAMP(6) NOT NULL,
-			INDEX idx_ingest_task_tenant_created(tenant_id, created_at)
-		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`}
+	case pipeline.PipelineStorePostgres:
+		statements = []string{
+			`CREATE TABLE IF NOT EXISTS ingest_task (
+				id VARCHAR(191) PRIMARY KEY,
+				tenant_id VARCHAR(191) NOT NULL,
+				task_json JSONB NOT NULL,
+				created_at TIMESTAMPTZ NOT NULL,
+				updated_at TIMESTAMPTZ NOT NULL
+			)`,
+			`CREATE INDEX IF NOT EXISTS idx_ingest_task_tenant_created ON ingest_task(tenant_id, created_at DESC)`,
+		}
 	default:
 		return nil, fmt.Errorf("ingest task store: unsupported dialect %q", dialect)
 	}

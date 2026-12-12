@@ -4,23 +4,23 @@ import (
 	"context"
 
 	"dintal.io/harvest/aip/trace"
-	mysqlstore "dintal.io/ontology/store/mysql"
+	pgstore "dintal.io/ontology/store/postgres"
 )
 
 // 运行时留痕的 cmd 适配器（T-020 Phase 2）：把 trace.RuleTrace/ActionLog 与 ontology
-// mysqlstore 的 row 类型互译，满足 trace.RuleTraceStore / ActionLogStore 接口。
+// pgstore 的 row 类型互译，满足 trace.RuleTraceStore / ActionLogStore 接口。
 // harvest 不直接持有 *sql.DB；DB 归 ontology store 管，cmd 只做装配 + 翻译（照 timeline_store.go）。
 
 // --- RuleTraceStore 适配 ---
 
 type ruleTraceStoreAdapter struct {
-	store *mysqlstore.RuleTraceStore
+	store *pgstore.RuleTraceStore
 }
 
 func (a ruleTraceStoreAdapter) Append(ctx context.Context, traces []trace.RuleTrace) error {
-	rows := make([]mysqlstore.RuleTraceRow, 0, len(traces))
+	rows := make([]pgstore.RuleTraceRow, 0, len(traces))
 	for _, t := range traces {
-		rows = append(rows, mysqlstore.RuleTraceRow{
+		rows = append(rows, pgstore.RuleTraceRow{
 			TraceID:         t.TraceID,
 			RuleID:          t.RuleID,
 			RuleName:        t.RuleName,
@@ -67,7 +67,7 @@ func (a ruleTraceStoreAdapter) Get(ctx context.Context, traceID string) (*trace.
 	return &t, nil
 }
 
-func ruleTraceFromRow(r mysqlstore.RuleTraceRow) trace.RuleTrace {
+func ruleTraceFromRow(r pgstore.RuleTraceRow) trace.RuleTrace {
 	return trace.RuleTrace{
 		TraceID:         r.TraceID,
 		RuleID:          r.RuleID,
@@ -95,19 +95,19 @@ func ruleTraceFromRow(r mysqlstore.RuleTraceRow) trace.RuleTrace {
 // --- ActionLogStore 适配 ---
 
 type actionLogStoreAdapter struct {
-	store *mysqlstore.ActionLogStore
+	store *pgstore.ActionLogStore
 }
 
 func (a actionLogStoreAdapter) Append(ctx context.Context, logs []trace.ActionLog) error {
-	rows := make([]mysqlstore.ActionLogRow, 0, len(logs))
+	rows := make([]pgstore.ActionLogRow, 0, len(logs))
 	for _, l := range logs {
-		effects := make([]mysqlstore.ActionEffectRow, 0, len(l.EffectsIntent))
+		effects := make([]pgstore.ActionEffectRow, 0, len(l.EffectsIntent))
 		for _, e := range l.EffectsIntent {
-			effects = append(effects, mysqlstore.ActionEffectRow{
+			effects = append(effects, pgstore.ActionEffectRow{
 				EffectType: e.EffectType, Target: e.Target, Expression: e.Expression,
 			})
 		}
-		rows = append(rows, mysqlstore.ActionLogRow{
+		rows = append(rows, pgstore.ActionLogRow{
 			LogID:           l.LogID,
 			ActionID:        l.ActionID,
 			ActionName:      l.ActionName,

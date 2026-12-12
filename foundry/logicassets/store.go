@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"dintal.io/ontology/store/sqlutil"
 )
 
 var ErrConflict = errors.New("logic draft changed; reload before saving")
@@ -39,7 +41,7 @@ type Draft struct {
 	UpdatedBy string `json:"updated_by"`
 }
 
-type Store struct{ db *sql.DB }
+type Store struct{ db *sqlutil.DB }
 
 func NewStore(ctx context.Context, db *sql.DB) (*Store, error) {
 	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_logic_draft (
@@ -63,7 +65,7 @@ func NewStore(ctx context.Context, db *sql.DB) (*Store, error) {
 			return nil, err
 		}
 	}
-	return &Store{db: db}, nil
+	return &Store{db: sqlutil.Wrap(db)}, nil
 }
 
 func (s *Store) GetDraft(ctx context.Context, space, id string) (*Draft, error) {

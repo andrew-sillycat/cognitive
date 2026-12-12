@@ -255,7 +255,7 @@ func validatePipelineReferenceClosure(ctx context.Context, gateway *foundrygatew
 					}
 					cached, ok := persisted[referenceID]
 					if !ok {
-						entity, loadErr := gateway.Store().GetEntity(ctx, referenceID)
+						entity, loadErr := gateway.Reader().GetEntity(ctx, referenceID)
 						cached = persistedReference{entity: entity, err: loadErr}
 						persisted[referenceID] = cached
 					}
@@ -502,7 +502,7 @@ func upsertPipelineEntities(ctx context.Context, gateway *foundrygateway.ObjectG
 	}
 	receipts := make([]Row, 0, len(pending))
 	for _, item := range pending {
-		existing, err := gateway.Store().GetEntity(ctx, item.id)
+		existing, err := gateway.Reader().GetEntity(ctx, item.id)
 		if err != nil {
 			return nil, fmt.Errorf("graph upsert preflight: %w", err)
 		}
@@ -541,11 +541,11 @@ func upsertPipelineRelations(ctx context.Context, gateway *foundrygateway.Object
 		if fromID == "" || fromID == "<nil>" || toID == "" || toID == "<nil>" {
 			return nil, fmt.Errorf("accepted relation candidate %d has no canonical endpoint ids", index)
 		}
-		from, err := gateway.Store().GetEntity(ctx, fromID)
+		from, err := gateway.Reader().GetEntity(ctx, fromID)
 		if err != nil || from == nil {
 			return nil, fmt.Errorf("accepted relation candidate %d source endpoint %q is unavailable", index, fromID)
 		}
-		to, err := gateway.Store().GetEntity(ctx, toID)
+		to, err := gateway.Reader().GetEntity(ctx, toID)
 		if err != nil || to == nil {
 			return nil, fmt.Errorf("accepted relation candidate %d target endpoint %q is unavailable", index, toID)
 		}

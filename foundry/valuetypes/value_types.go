@@ -10,6 +10,8 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"dintal.io/ontology/store/sqlutil"
 )
 
 var ErrInvalid = errors.New("invalid Value Type")
@@ -26,14 +28,14 @@ type ValueType struct {
 	Status      string         `json:"status"`
 	UpdatedAt   string         `json:"updated_at"`
 }
-type Service struct{ db *sql.DB }
+type Service struct{ db *sqlutil.DB }
 
 func NewService(ctx context.Context, db *sql.DB) (*Service, error) {
 	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_value_type(namespace VARCHAR(64) NOT NULL,id VARCHAR(192) NOT NULL,version VARCHAR(80) NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(namespace,id,version))`)
 	if err != nil {
 		return nil, err
 	}
-	return &Service{db}, nil
+	return &Service{sqlutil.Wrap(db)}, nil
 }
 func (s *Service) List(ctx context.Context, ns string) ([]ValueType, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT payload FROM ontology_value_type WHERE namespace=? ORDER BY id,version`, ns)

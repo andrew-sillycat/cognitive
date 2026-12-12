@@ -6,13 +6,14 @@ import (
 	"encoding/json"
 	"fmt"
 
+	"dintal.io/ontology/store/sqlutil"
 	"github.com/google/uuid"
 )
 
 // SQLEntityTypeProposalStore 保存对象创建草稿/审批提案，避免服务重启后丢失。
 // 正式进入本体快照仍由审批和发布流程负责；这里只保存可审查的提交请求。
 type SQLEntityTypeProposalStore struct {
-	db      *sql.DB
+	db      *sqlutil.DB
 	dialect string
 }
 
@@ -20,7 +21,7 @@ func NewSQLEntityTypeProposalStore(ctx context.Context, db *sql.DB, dialect stri
 	if db == nil {
 		return nil, fmt.Errorf("entity type proposal store: db required")
 	}
-	store := &SQLEntityTypeProposalStore{db: db, dialect: dialect}
+	store := &SQLEntityTypeProposalStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
 	var ddl string
 	switch dialect {
 	case PipelineStoreSQLite:
@@ -30,13 +31,13 @@ func NewSQLEntityTypeProposalStore(ctx context.Context, db *sql.DB, dialect stri
 			status TEXT NOT NULL,
 			created_at TEXT NOT NULL DEFAULT (datetime('now'))
 		)`
-	case PipelineStoreMySQL:
+	case PipelineStorePostgres:
 		ddl = `CREATE TABLE IF NOT EXISTS entity_type_proposal (
 			approval_id VARCHAR(191) PRIMARY KEY,
-			request_json JSON NOT NULL,
+			request_json JSONB NOT NULL,
 			status VARCHAR(32) NOT NULL,
-			created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`
+			created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+		)`
 	default:
 		return nil, fmt.Errorf("entity type proposal store: unsupported dialect %q", dialect)
 	}

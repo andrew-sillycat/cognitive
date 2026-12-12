@@ -10,13 +10,14 @@ import (
 	"net/http"
 	"strings"
 
-	_ "github.com/go-sql-driver/mysql"
+	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/runtime"
-	mysqlstore "dintal.io/ontology/store/mysql"
+	pgstore "dintal.io/ontology/store/postgres"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 //go:embed templates/*.html
@@ -26,13 +27,13 @@ var (
 	tmpl      *template.Template
 	kernel    *runtime.Kernel
 	store     registry.RegistryStore
-	provStore *mysqlstore.ProvenanceStore
+	provStore *pgstore.ProvenanceStore
 	db        *sql.DB
 )
 
 func main() {
 	var err error
-	db, err = sql.Open("mysql", "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true")
+	db, err = sql.Open(pgstore.DriverName, "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -43,8 +44,8 @@ func main() {
 		log.Fatal(err)
 	}
 	kernel = runtime.NewKernel(model)
-	store = mysqlstore.NewRegistryStore(db)
-	provStore = mysqlstore.NewProvenanceStore(db)
+	store = pgstore.NewRegistryStore(db)
+	provStore = pgstore.NewProvenanceStore(db)
 
 	seedData()
 
@@ -62,7 +63,7 @@ func main() {
 	http.HandleFunc("/schema-graph", handleSchemaGraph)
 	http.HandleFunc("/provenance/", handleProvenance)
 
-	fmt.Println("ontology-viewer running at http://localhost:8080 (MySQL)")
+	fmt.Println("ontology-viewer running at http://localhost:8080 (PostgreSQL)")
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 
@@ -147,25 +148,29 @@ func seedData() {
 	}
 
 	// Seed L0 tables: schema_version, model_pack, source_registry, entity_relation
-	db.ExecContext(ctx, `INSERT IGNORE INTO schema_version (version,domain,ontology_hash,compatible_from,changes_summary) VALUES
-		('1.0','auto_retail','abc123','1.0','["initial release"]'),
-		('1.1','auto_retail','def456','1.0','["added Campaign entity","added CompeteRelation"]'),
-		('1.2','auto_retail','ghi789','1.1','["added Affordance","added CognitiveRule","added Plasticity"]')`)
+	db.ExecContext(ctx, `INSERT INTO schema_version (version,domain,ontology_hash,compatible_from,changes_summary) VALUES
+		('1.0','auto_retail','abc123','1.0','["initial release"]'::jsonb),
+		('1.1','auto_retail','def456','1.0','["added Campaign entity","added CompeteRelation"]'::jsonb),
+		('1.2','auto_retail','ghi789','1.1','["added Affordance","added CognitiveRule","added Plasticity"]'::jsonb)
+		ON CONFLICT (version) DO NOTHING`)
 
-	db.ExecContext(ctx, `INSERT IGNORE INTO model_pack (id,name,domain,version) VALUES
-		('auto_retail_v1','汽车零售本体','auto_retail','1.2')`)
+	db.ExecContext(ctx, `INSERT INTO model_pack (id,name,domain,version) VALUES
+		('auto_retail_v1','汽车零售本体','auto_retail','1.2')
+		ON CONFLICT (id) DO NOTHING`)
 
-	db.ExecContext(ctx, `INSERT IGNORE INTO source_registry (id,name,url,source_type,trust_level,freshness_class,connector_type,target_entity) VALUES
+	db.ExecContext(ctx, `INSERT INTO source_registry (id,name,url,source_type,trust_level,freshness_class,connector_type,target_entity) VALUES
 		('src_official','厂商官网API','https://api.example.com','api','official','7d','api_extract','VehicleTrim'),
 		('src_autohome','汽车之家','https://www.autohome.com.cn','web_static','industry','24h','playwright_extract','VehicleTrim'),
 		('src_dealer','经销商系统','https://dealer.example.com','api','official','1h','api_extract','Dealer'),
-		('src_social','懂车帝UGC','https://www.dongchedi.com','social','ugc','24h','playwright_extract','VehicleTrim')`)
+		('src_social','懂车帝UGC','https://www.dongchedi.com','social','ugc','24h','playwright_extract','VehicleTrim')
+		ON CONFLICT (id) DO NOTHING`)
 
 	// Seed business_event
-	db.ExecContext(ctx, `INSERT IGNORE INTO business_event (id,event_type,occurred_at,detected_at,source_mode,confidence,properties,related_entities) VALUES
-		(1,'PriceChanged','2024-11-01 10:00:00','2024-11-01 10:05:00','explicit',1.0,'{"old_price":25.98,"new_price":23.98,"change_reason":"官方降价"}','[{"role":"subject","entity_type":"VehicleTrim","id":"比亚迪汉"}]'),
-		(2,'CampaignStarted','2024-11-15 00:00:00','2024-11-15 08:00:00','explicit',1.0,'{"discount_amount":2.0}','[{"role":"subject","entity_type":"Campaign","id":"CP-2024-001"},{"role":"context","entity_type":"Brand","id":"比亚迪"}]'),
-		(3,'NewModelLaunched','2024-12-28 10:00:00','2024-12-28 10:30:00','explicit',1.0,'{"launch_date":"2024-12-28"}','[{"role":"subject","entity_type":"VehicleTrim","id":"小米SU7 Ultra"},{"role":"context","entity_type":"Brand","id":"小米"}]')`)
+	db.ExecContext(ctx, `INSERT INTO business_event (id,event_type,occurred_at,detected_at,source_mode,confidence,properties,related_entities) VALUES
+		(1,'PriceChanged','2024-11-01 10:00:00Z','2024-11-01 10:05:00Z','explicit',1.0,'{"old_price":25.98,"new_price":23.98,"change_reason":"官方降价"}'::jsonb,'[{"role":"subject","entity_type":"VehicleTrim","id":"比亚迪汉"}]'::jsonb),
+		(2,'CampaignStarted','2024-11-15 00:00:00Z','2024-11-15 08:00:00Z','explicit',1.0,'{"discount_amount":2.0}'::jsonb,'[{"role":"subject","entity_type":"Campaign","id":"CP-2024-001"},{"role":"context","entity_type":"Brand","id":"比亚迪"}]'::jsonb),
+		(3,'NewModelLaunched','2024-12-28 10:00:00Z','2024-12-28 10:30:00Z','explicit',1.0,'{"launch_date":"2024-12-28"}'::jsonb,'[{"role":"subject","entity_type":"VehicleTrim","id":"小米SU7 Ultra"},{"role":"context","entity_type":"Brand","id":"小米"}]'::jsonb)
+		ON CONFLICT (id) DO NOTHING`)
 
 	// entity_relation: brand→vehicle, vehicle→dealer relationships
 	for _, v := range vehicles {
@@ -173,15 +178,21 @@ func seedData() {
 		series := v["model_series"].(string)
 		brandID := registry.ComputeEntityID("Brand", map[string]any{"name": brand})
 		vehID := registry.ComputeEntityID("VehicleTrim", map[string]any{"brand": brand, "model_series": series, "year": v["year"], "trim_name": v["trim_name"]})
-		db.ExecContext(ctx, `INSERT IGNORE INTO entity_relation (from_entity_id,relation_type,to_entity_id,discovery_mode,confidence) VALUES (?,?,?,?,?)`,
-			brandID, "produces", vehID, "explicit", 1.0)
+		relID := registry.ComputeRelationID("produces", brandID, vehID)
+		if _, err := sqlutil.ExecPostgres(ctx, db, `INSERT INTO entity_relation (relation_id,from_entity_id,relation_type,to_entity_id,confidence) VALUES (?,?,?,?,?) ON CONFLICT (relation_id) DO NOTHING`,
+			relID, brandID, "produces", vehID, 1.0); err != nil {
+			log.Printf("seed produces relation: %v", err)
+		}
 	}
 	for _, d := range dealers {
 		brand := d["brand"].(string)
 		brandID := registry.ComputeEntityID("Brand", map[string]any{"name": brand})
 		dealerID := registry.ComputeEntityID("Dealer", map[string]any{"dealer_code": d["dealer_code"]})
-		db.ExecContext(ctx, `INSERT IGNORE INTO entity_relation (from_entity_id,relation_type,to_entity_id,discovery_mode,confidence) VALUES (?,?,?,?,?)`,
-			brandID, "authorizes", dealerID, "explicit", 1.0)
+		relID := registry.ComputeRelationID("authorizes", brandID, dealerID)
+		if _, err := sqlutil.ExecPostgres(ctx, db, `INSERT INTO entity_relation (relation_id,from_entity_id,relation_type,to_entity_id,confidence) VALUES (?,?,?,?,?) ON CONFLICT (relation_id) DO NOTHING`,
+			relID, brandID, "authorizes", dealerID, 1.0); err != nil {
+			log.Printf("seed authorizes relation: %v", err)
+		}
 	}
 	// compete relations
 	for _, c := range competes {
@@ -201,8 +212,11 @@ func seedData() {
 		if srcID != "" && tgtID != "" {
 			ctype := c["compete_type"].(string)
 			score := c["overlap_score"].(float64)
-			db.ExecContext(ctx, `INSERT IGNORE INTO entity_relation (from_entity_id,relation_type,to_entity_id,properties,discovery_mode,confidence) VALUES (?,?,?,?,?,?)`,
-				srcID, "competes_with", tgtID, fmt.Sprintf(`{"compete_type":"%s"}`, ctype), "rule_based", score)
+			relID := registry.ComputeRelationID("competes_with", srcID, tgtID)
+			if _, err := sqlutil.ExecPostgres(ctx, db, `INSERT INTO entity_relation (relation_id,from_entity_id,relation_type,to_entity_id,properties,confidence) VALUES (?,?,?,?,?,?) ON CONFLICT (relation_id) DO NOTHING`,
+				relID, srcID, "competes_with", tgtID, fmt.Sprintf(`{"compete_type":"%s"}`, ctype), score); err != nil {
+				log.Printf("seed competes_with relation: %v", err)
+			}
 		}
 	}
 }

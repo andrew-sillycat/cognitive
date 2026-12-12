@@ -12,6 +12,7 @@ import (
 
 	"dintal.io/harvest/foundry/cluster"
 	"dintal.io/ontology/schema"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // GovernanceClassificationStore persists classification runs and human
@@ -136,7 +137,7 @@ func (s *MemGovernanceClassificationStore) ListDecisions(_ context.Context, runI
 // the payload together makes the contract forward compatible while the
 // indexed identity/status fields remain available for operational queries.
 type SQLGovernanceClassificationStore struct {
-	db      *sql.DB
+	db      *sqlutil.DB
 	dialect string
 }
 
@@ -144,7 +145,7 @@ func NewSQLGovernanceClassificationStore(ctx context.Context, db *sql.DB, dialec
 	if db == nil {
 		return nil, fmt.Errorf("governance classification: nil database")
 	}
-	s := &SQLGovernanceClassificationStore{db: db, dialect: dialect}
+	s := &SQLGovernanceClassificationStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
 	if err := s.ensureSchema(ctx); err != nil {
 		return nil, err
 	}
@@ -152,7 +153,7 @@ func NewSQLGovernanceClassificationStore(ctx context.Context, db *sql.DB, dialec
 }
 
 func (s *SQLGovernanceClassificationStore) ensureSchema(ctx context.Context) error {
-	// VARCHAR/TEXT/LONGTEXT are accepted by both MySQL and SQLite. Avoid
+	// VARCHAR/TEXT are standard across PostgreSQL and SQLite. Avoid
 	// dialect-specific timestamp functions; the application writes RFC3339.
 	statements := []string{
 		`CREATE TABLE IF NOT EXISTS governance_classification_run (
@@ -161,7 +162,7 @@ func (s *SQLGovernanceClassificationStore) ensureSchema(ctx context.Context) err
 			algorithm VARCHAR(128) NOT NULL,
 			algorithm_version VARCHAR(32) NOT NULL,
 			source_scope TEXT NOT NULL,
-			run_json LONGTEXT NOT NULL,
+			run_json TEXT NOT NULL,
 			started_at VARCHAR(64) NOT NULL,
 			completed_at VARCHAR(64) NOT NULL
 		)`,
@@ -170,7 +171,7 @@ func (s *SQLGovernanceClassificationStore) ensureSchema(ctx context.Context) err
 			run_id VARCHAR(128) NOT NULL,
 			card_id VARCHAR(256) NOT NULL,
 			decision VARCHAR(32) NOT NULL,
-			decision_json LONGTEXT NOT NULL,
+			decision_json TEXT NOT NULL,
 			created_at VARCHAR(64) NOT NULL
 		)`,
 	}

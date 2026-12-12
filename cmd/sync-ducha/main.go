@@ -1,4 +1,4 @@
-// Command sync-ducha 从督查源库（ducha_system MySQL）同步实例数据到认知中心 ontology 库。
+// Command sync-ducha 从督查源库（ducha_system PostgreSQL）同步实例数据到认知中心 ontology 库。
 //
 // 按 model_pack ontology.yaml 的 bound_mappings.field_map 做字段映射，
 // 通过 ontology registry 接口写入 entity 表。幂等（基于 GUID 做 UPSERT）。
@@ -16,15 +16,17 @@ import (
 	"strings"
 	"time"
 
-	_ "github.com/go-sql-driver/mysql"
+	_ "github.com/jackc/pgx/v5/stdlib"
 
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/schema"
+	pgstore "dintal.io/ontology/store/postgres"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 const (
-	defaultSrcDSN = "root@tcp(127.0.0.1:3306)/ducha_system?parseTime=true"
-	defaultDstDSN = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
+	defaultSrcDSN = "postgres://postgres@127.0.0.1:5432/ducha_system?sslmode=disable"
+	defaultDstDSN = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
 	defaultModel  = "model_packs/ducha/ontology.yaml"
 	defaultTenant = ""
 )
@@ -56,13 +58,13 @@ func main() {
 
 	ctx := context.Background()
 
-	srcDB, err := sql.Open("mysql", *srcDSN)
+	srcDB, err := sql.Open(pgstore.DriverName, *srcDSN)
 	if err != nil {
 		log.Fatalf("open source db: %v", err)
 	}
 	defer srcDB.Close()
 
-	dstDB, err := sql.Open("mysql", *dstDSN)
+	dstDB, err := sql.Open(pgstore.DriverName, *dstDSN)
 	if err != nil {
 		log.Fatalf("open dest db: %v", err)
 	}
@@ -263,14 +265,14 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 		}
 
 		// UPSERT
-		_, err := dstDB.ExecContext(ctx, `
+		_, err := sqlutil.ExecPostgres(ctx, dstDB, `
 			INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props, content_hash, seq, lifecycle_state, schema_version, fetched_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'active', '1.0', ?)
-			ON DUPLICATE KEY UPDATE
-				props = VALUES(props),
-				content_hash = VALUES(content_hash),
+			ON CONFLICT (id) DO UPDATE SET
+				props = EXCLUDED.props,
+				content_hash = EXCLUDED.content_hash,
 				lifecycle_state = 'active',
-				fetched_at = VALUES(fetched_at),
+				fetched_at = EXCLUDED.fetched_at,
 				updated_at = NOW()
 		`, id, m.EntityType, tenantID, m.SourceKey, identJSON, propsJSON, contentHash, time.Now())
 		if err != nil {
@@ -316,13 +318,12 @@ func syncRelations(ctx context.Context, srcDB, dstDB *sql.DB, model *schema.Onto
 
 	count := 0
 	for _, spec := range specs {
-		// 从 ontology entity 表读出 child 实例的 FK
-		rows, err := dstDB.QueryContext(ctx, `
-			SELECT id, JSON_UNQUOTE(JSON_EXTRACT(props, ?)) as fk_val
+		rows, err := sqlutil.QueryPostgres(ctx, dstDB, `
+			SELECT id, props->>? as fk_val
 			FROM entity
 			WHERE entity_type = ? AND tenant_id = ?
-			  AND JSON_EXTRACT(props, ?) IS NOT NULL
-		`, "$."+spec.fkField, spec.toType, tenantID, "$."+spec.fkField)
+			  AND props->>? IS NOT NULL
+		`, spec.fkField, spec.toType, tenantID, spec.fkField)
 		if err != nil {
 			log.Printf("warning: query relations for %s: %v", spec.relType, err)
 			continue
@@ -345,10 +346,10 @@ func syncRelations(ctx context.Context, srcDB, dstDB *sql.DB, model *schema.Onto
 				continue
 			}
 
-			_, err := dstDB.ExecContext(ctx, `
-				INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id, discovery_mode, lifecycle_state, confidence, schema_version)
-				VALUES (?, ?, ?, ?, ?, 'explicit', 'active', 1.0, '1.0')
-				ON DUPLICATE KEY UPDATE updated_at = NOW()
+			_, err := sqlutil.ExecPostgres(ctx, dstDB, `
+				INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id, lifecycle_state, confidence, schema_version)
+				VALUES (?, ?, ?, ?, ?, 'active', 1.0, '1.0')
+				ON CONFLICT (relation_id) DO NOTHING
 			`, relID, tenantID, parentID, spec.relType, childID)
 			if err != nil {
 				log.Printf("warning: upsert relation %s: %v", relID, err)

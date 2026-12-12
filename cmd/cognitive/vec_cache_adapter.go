@@ -14,15 +14,15 @@ type vecCacheAdapter struct {
 	store vecstore.Store
 }
 
-// newSemanticVecCache 按存储后端构造向量缓存。sqlite/mysql 各自实现,nil = 禁用缓存。
+// newSemanticVecCache 按存储后端构造向量缓存。sqlite/postgres 各自实现,nil = 禁用缓存。
 // 返回 *vecCacheAdapter(同时实现 intent.VectorCache 和 Migrate)。
 func newSemanticVecCache(storeKind string, db *sql.DB) *vecCacheAdapter {
 	var s vecstore.Store
 	switch storeKind {
 	case "sqlite":
 		s = vecstore.NewSQLiteStore(db)
-	case "mysql":
-		s = vecstore.NewMySQLStore(db)
+	case "postgres", "postgresql":
+		s = vecstore.NewPostgresStore(db)
 	default:
 		return nil
 	}

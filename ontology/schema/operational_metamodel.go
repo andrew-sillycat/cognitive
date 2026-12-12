@@ -1,10 +1,24 @@
 package schema
 
-import "slices"
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
 
 // ObjectKindOperational 作业运营对象分档 — 驻留平台作业空间（案卷、收件文档、风险/缺口工单、受控变更提案），
 // 单向引用领域业务对象，物理禁止进入客户商业关系图谱（onto_graph）。
 const ObjectKindOperational = "operational"
+
+// ValidObjectKind 校验 EntityTypeDef.ObjectKind 是否属于受控枚举值。
+func ValidObjectKind(kind string) bool {
+	switch kind {
+	case "", ObjectKindEntity, ObjectKindDomain, ObjectKindDict, ObjectKindOperational:
+		return true
+	default:
+		return false
+	}
+}
 
 // 平台四大标准作业运营对象保留类型名（禁止领域 EntityTypes 同名遮蔽或作为商业图谱关系端点）。
 const (
@@ -66,6 +80,7 @@ const (
 	IssueStatusWaived        = "Waived"
 
 	ProposalStatusPending    = "Pending"
+	ProposalStatusApplying   = "Applying"
 	ProposalStatusAccepted   = "Accepted"
 	ProposalStatusRejected   = "Rejected"
 	ProposalStatusSuperseded = "Superseded"
@@ -140,7 +155,7 @@ func (m *OntologyModel) EffectiveOperationalSpec() (OperationalSpecDef, bool) {
 	if m == nil {
 		return OperationalSpecDef{}, false
 	}
-	isHighRisk := m.Governance != nil && m.Governance.RiskTier == RiskTierHighRiskDecision
+	isHighRisk := m.Governance != nil && strings.TrimSpace(m.Governance.RiskTier) == RiskTierHighRiskDecision
 	if m.Operational == nil {
 		if isHighRisk {
 			return DefaultHighRiskOperationalSpec(), true
@@ -148,6 +163,11 @@ func (m *OntologyModel) EffectiveOperationalSpec() (OperationalSpecDef, bool) {
 		return OperationalSpecDef{}, false
 	}
 	spec := *m.Operational
+	spec.CasePolicy.IsolationScope = strings.TrimSpace(spec.CasePolicy.IsolationScope)
+	spec.IssuePolicy.HighWaiverRateThreshold = strings.TrimSpace(spec.IssuePolicy.HighWaiverRateThreshold)
+	spec.IssuePolicy.WaiverApproverRoles = trimStringSlice(m.Operational.IssuePolicy.WaiverApproverRoles)
+	spec.ProposalPolicy.HumanOnlyRelations = trimStringSlice(m.Operational.ProposalPolicy.HumanOnlyRelations)
+	spec.ProposalPolicy.HumanOnlyProperties = trimStringSlice(m.Operational.ProposalPolicy.HumanOnlyProperties)
 	if spec.CasePolicy.IsolationScope == "" {
 		if isHighRisk {
 			spec.CasePolicy.IsolationScope = CaseIsolationBranchOrg
@@ -162,6 +182,19 @@ func (m *OntologyModel) EffectiveOperationalSpec() (OperationalSpecDef, bool) {
 	return spec, true
 }
 
+func trimStringSlice(in []string) []string {
+	if len(in) == 0 {
+		return nil
+	}
+	out := make([]string, 0, len(in))
+	for _, s := range in {
+		if t := strings.TrimSpace(s); t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
 // RequiresProposalWriteGate 判断当前模型是否物理锁死领域对象裸 CRUD 写通道、强制经由 ChangeProposal 落库。
 func (m *OntologyModel) RequiresProposalWriteGate() bool {
 	spec, ok := m.EffectiveOperationalSpec()
@@ -173,18 +206,22 @@ func (m *OntologyModel) IsHumanOnlyProperty(entityType, propKey string) bool {
 	if m == nil {
 		return false
 	}
+	entityType = strings.TrimSpace(entityType)
+	propKey = strings.TrimSpace(propKey)
 	if et, ok := m.EntityTypes[entityType]; ok {
-		if pd, exists := et.Properties[propKey]; exists && pd.TruthPolicy != nil && pd.TruthPolicy.AdjudicationMode == AdjudicationHumanOnly {
+		if pd, exists := et.Properties[propKey]; exists && pd.TruthPolicy != nil && strings.TrimSpace(pd.TruthPolicy.AdjudicationMode) == AdjudicationHumanOnly {
 			return true
 		}
-		if fd, exists := et.Features[propKey]; exists && fd.TruthPolicy != nil && fd.TruthPolicy.AdjudicationMode == AdjudicationHumanOnly {
+		if fd, exists := et.Features[propKey]; exists && fd.TruthPolicy != nil && strings.TrimSpace(fd.TruthPolicy.AdjudicationMode) == AdjudicationHumanOnly {
 			return true
 		}
 	}
 	if m.Operational != nil {
 		qualified := entityType + "." + propKey
-		if slices.Contains(m.Operational.ProposalPolicy.HumanOnlyProperties, qualified) {
-			return true
+		for _, item := range m.Operational.ProposalPolicy.HumanOnlyProperties {
+			if strings.TrimSpace(item) == qualified {
+				return true
+			}
 		}
 	}
 	return false
@@ -195,13 +232,46 @@ func (m *OntologyModel) IsHumanOnlyRelation(relationType string) bool {
 	if m == nil {
 		return false
 	}
+	relationType = strings.TrimSpace(relationType)
 	for _, rel := range m.Relations {
-		if rel.Type == relationType && rel.TruthPolicy != nil && rel.TruthPolicy.AdjudicationMode == AdjudicationHumanOnly {
+		if rel.Type == relationType && rel.TruthPolicy != nil && strings.TrimSpace(rel.TruthPolicy.AdjudicationMode) == AdjudicationHumanOnly {
 			return true
 		}
 	}
-	if m.Operational != nil && slices.Contains(m.Operational.ProposalPolicy.HumanOnlyRelations, relationType) {
-		return true
+	if m.Operational != nil {
+		for _, item := range m.Operational.ProposalPolicy.HumanOnlyRelations {
+			if strings.TrimSpace(item) == relationType {
+				return true
+			}
+		}
 	}
 	return false
+}
+
+// ValidateActionActor 在运行时校验给定主体类别（deterministic_pipeline / agent / human）是否获准触发指定 Action。
+func (m *OntologyModel) ValidateActionActor(actionID, actorKind string) error {
+	actorKind = strings.TrimSpace(actorKind)
+	if !ValidActorKind(actorKind) {
+		return fmt.Errorf("invalid actor_kind %q", actorKind)
+	}
+	if m == nil {
+		return nil
+	}
+	isHighRisk := m.Governance != nil && strings.TrimSpace(m.Governance.RiskTier) == RiskTierHighRiskDecision
+	for i := range m.Actions {
+		act := &m.Actions[i]
+		if act.ID != actionID {
+			continue
+		}
+		allowed := trimStringSlice(act.Governance.AllowedActorKinds)
+		if len(allowed) > 0 && !slices.Contains(allowed, actorKind) {
+			return fmt.Errorf("actor_kind %q is not permitted for action %q (allowed=%v)", actorKind, actionID, allowed)
+		}
+		if isHighRisk && actorKind == ActorKindAgent && !act.Governance.RequiresApproval {
+			return fmt.Errorf("actor_kind %q cannot execute action %q without human approval in %s models",
+				actorKind, actionID, RiskTierHighRiskDecision)
+		}
+		return nil
+	}
+	return fmt.Errorf("action %q not defined in ontology", actionID)
 }

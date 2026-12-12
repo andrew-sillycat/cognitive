@@ -10,7 +10,7 @@ import (
 )
 
 // MemDatasetRepo 是 IDatasetRepository 的内存实现。
-// 用于测试与未接 MySQL 的本地运行；MySQL/SQLite 适配器后续按 spec §11 D1 排期
+// 用于测试与内存模式的本地运行；生产走 SQLDatasetRepo（PostgreSQL/SQLite）。
 // （含破坏性 migration，属 PLM 待拍板，本期不做）。
 type MemDatasetRepo struct {
 	mu sync.RWMutex

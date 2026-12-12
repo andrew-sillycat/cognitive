@@ -11,7 +11,7 @@ import (
 )
 
 // MappingStore 抽象 SourceMapping 写回所需的最小持久化依赖。
-// 生产注入 *mysqlstore.MappingStore；测试可喂内存实现。cognitive 不持有 *sql.DB。
+// 生产注入 *pgstore.MappingStore / *sqlitestore.MappingStore；测试可喂内存实现。cognitive 不持有 *sql.DB。
 type MappingStore interface {
 	GetMapping(ctx context.Context, entityType, key string) (*schema.SourceMappingDef, error)
 	ListMappings(ctx context.Context, entityType string) ([]*schema.SourceMappingDef, error)

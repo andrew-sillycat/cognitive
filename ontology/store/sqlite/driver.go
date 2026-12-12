@@ -1,4 +1,4 @@
-// Package sqlite 是 dintal-ontology/store/mysql 的 SQLite 镜像实现。
+// Package sqlite 是 dintal.io/ontology/store/postgres 的 SQLite 镜像实现。
 //
 // 设计前提：认知中心下沉到 claw 进程内后，本体库改用单文件 SQLite（modernc.org/sqlite，
 // 纯 Go 无 CGo），与 claw 原生 statsdb/codesearch 同款驱动，消除 go-sql-driver/mysql 这条

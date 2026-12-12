@@ -1,0 +1,235 @@
+package transport_test
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	foundrygateway "dintal.io/harvest/foundry/gateway"
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/platform/authn"
+	"dintal.io/harvest/platform/transport"
+	"dintal.io/ontology/operational"
+	"dintal.io/ontology/registry"
+	"dintal.io/ontology/schema"
+)
+
+type memTransportGatewayStore struct {
+	entities  map[string]*registry.Entity
+	relations map[string]*registry.RelationInstance
+}
+
+func (s *memTransportGatewayStore) GetEntity(_ context.Context, id string) (*registry.Entity, error) {
+	return s.entities[id], nil
+}
+func (s *memTransportGatewayStore) UpsertEntity(_ context.Context, e *registry.Entity) error {
+	s.entities[e.ID] = e
+	return nil
+}
+func (s *memTransportGatewayStore) DeleteEntity(_ context.Context, id string) error {
+	delete(s.entities, id)
+	return nil
+}
+func (s *memTransportGatewayStore) UpsertRelation(_ context.Context, r *registry.RelationInstance) error {
+	s.relations[r.ID] = r
+	return nil
+}
+
+func TestOperationalHTTPTransport_EnforcesBranchIsolationSoDAndDefaultBlockingProposals(t *testing.T) {
+	model := &schema.OntologyModel{
+		Version: "1.0.0",
+		Domain:  "credit_dd",
+		Governance: &schema.GovernanceDef{
+			RiskTier: schema.RiskTierHighRiskDecision,
+		},
+		Operational: &schema.OperationalSpecDef{
+			CasePolicy: schema.CasePolicyDef{
+				IsolationScope:     schema.CaseIsolationBranchOrg,
+				RequireSoDReviewer: true,
+			},
+			ArtifactPolicy: schema.ArtifactPolicyDef{
+				EnforceMaterialCatalog:  true,
+				AllowCrossCaseReuseAuth: true,
+			},
+			IssuePolicy: schema.IssueAlertPolicyDef{
+				RequireThreeLayerMitigationOnHighRisk: true,
+				WaiverApproverRoles:                   []string{"ROLE_CRO"},
+				HighWaiverRateThreshold:               "0.20",
+			},
+			ProposalPolicy: schema.ProposalPolicyDef{
+				EnforceProposalWriteGate: true,
+			},
+		},
+		MaterialCatalog: []schema.MaterialSpecDef{
+			{Code: "M01", Name: "营业执照", MaxAgeDays: 365},
+		},
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Organization": {
+				IdentityFields:   []string{"credit_code"},
+				ConflictStrategy: schema.ConflictStrategyConflictGap,
+				Properties: map[string]schema.PropertyDef{
+					"credit_code": {Type: "string", Required: true},
+					"name":        {Type: "string"},
+				},
+			},
+		},
+	}
+	snap := snapshot.NewLive(model)
+	gwStore := &memTransportGatewayStore{
+		entities:  make(map[string]*registry.Entity),
+		relations: make(map[string]*registry.RelationInstance),
+	}
+	gw := foundrygateway.NewObjectGateway(snap, gwStore)
+	coord := operational.NewCoordinator(snap, operational.NewMemoryStore(), foundrygateway.NewGatewayProposalApplier(gw))
+
+	handler := transport.NewHandler(transport.Deps{
+		ObjectGateway: gw,
+		Operational:   coord,
+		Snapshot:      snap,
+	})
+
+	doOIDC := func(method, path string, p authn.Principal, body any) *httptest.ResponseRecorder {
+		var raw []byte
+		if body != nil {
+			raw, _ = json.Marshal(body)
+		}
+		req := httptest.NewRequest(method, path, bytes.NewReader(raw))
+		req.Header.Set("Content-Type", "application/json")
+		req = req.WithContext(authn.WithPrincipal(req.Context(), p))
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		return rec
+	}
+
+	rmBranch1 := authn.Principal{Subject: "rm-alice", TenantID: "bank-t1", OrgID: "branch-01"}
+	mgrBranch1 := authn.Principal{Subject: "mgr-lead", TenantID: "bank-t1", OrgID: "branch-01", Roles: []string{"ROLE_DD_MANAGER"}}
+	revBranch1 := authn.Principal{Subject: "rev-bob", TenantID: "bank-t1", OrgID: "branch-01"}
+	attackerBranch2 := authn.Principal{Subject: "mgr-other", TenantID: "bank-t1", OrgID: "branch-02", Roles: []string{"ROLE_DD_MANAGER", "ROLE_CRO"}}
+
+	// 1. Direct POST /api/objects is blocked with 403 Forbidden in L3
+	directResp := doOIDC(http.MethodPost, "/api/objects", rmBranch1, map[string]any{
+		"entity_type":     "Organization",
+		"tenant_id":       "bank-t1",
+		"identity_fields": map[string]any{"credit_code": "91440300MA5D001"},
+		"props":           map[string]any{"credit_code": "91440300MA5D001", "name": "直写企图"},
+	})
+	if directResp.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 Forbidden on direct /api/objects write, got %d: %s", directResp.Code, directResp.Body.String())
+	}
+
+	// 2. Create case in branch-01; owner cannot self-assign reviewer (M1)
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases", rmBranch1, map[string]any{
+		"id":                "case-br-1",
+		"branch_org_id":     "branch-01",
+		"subject_entity_id": "org-1",
+		"title":             "支行隔离与SoD授信核验",
+	}); rec.Code != http.StatusCreated {
+		t.Fatalf("create case status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/reviewer", rmBranch1, map[string]any{
+		"reviewer_actor_id": "rev-bob",
+	}); rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 when non-manager owner tries to assign reviewer, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/reviewer", mgrBranch1, map[string]any{
+		"reviewer_actor_id": "rev-bob",
+	}); rec.Code != http.StatusOK {
+		t.Fatalf("manager assign reviewer status=%d body=%s", rec.Code, rec.Body.String())
+	}
+
+	// 3. B1 Cross-branch isolation across EVERY read & mutation route (attacker in branch-02, even with ROLE_DD_MANAGER & query override!)
+	crossBranchAttempts := []struct {
+		name   string
+		method string
+		path   string
+		body   any
+	}{
+		{"get_with_query_override", http.MethodGet, "/api/operational/cases/case-br-1?branch_org_id=branch-01", nil},
+		{"hijack_reviewer", http.MethodPost, "/api/operational/cases/case-br-1/reviewer", map[string]any{"reviewer_actor_id": "mgr-other"}},
+		{"advance_status", http.MethodPost, "/api/operational/cases/case-br-1/status", map[string]any{"status": "InReview"}},
+		{"seal_case", http.MethodPost, "/api/operational/cases/case-br-1/seal", map[string]any{}},
+		{"register_artifact", http.MethodPost, "/api/operational/artifacts", map[string]any{"id": "art-x", "case_id": "case-br-1", "material_code": "M01", "content_hash": "h", "storage_uri": "oss://x"}},
+		{"open_issue", http.MethodPost, "/api/operational/issues", map[string]any{"id": "iss-x", "case_id": "case-br-1", "gap_kind": "DataGap", "description": "x"}},
+		{"submit_proposal", http.MethodPost, "/api/operational/proposals", map[string]any{"id": "prop-x", "case_id": "case-br-1", "target_kind": "entity", "target_type": "Organization", "patch_props": map[string]any{"name": "x"}}},
+	}
+	for _, attempt := range crossBranchAttempts {
+		rec := doOIDC(attempt.method, attempt.path, attackerBranch2, attempt.body)
+		if rec.Code != http.StatusForbidden {
+			t.Fatalf("cross-branch %s must return 403 Forbidden, got %d: %s", attempt.name, rec.Code, rec.Body.String())
+		}
+	}
+
+	// 4. Register artifact + issue + proposal WITHOUT specifying "blocking" field in JSON (M4: must default to blocking=true!)
+	if rec := doOIDC(http.MethodPost, "/api/operational/artifacts", rmBranch1, map[string]any{
+		"id":            "art-http-1",
+		"case_id":       "case-br-1",
+		"material_code": "M01",
+		"content_hash":  "sha256:m01http",
+		"storage_uri":   "oss://dd/m01.pdf",
+	}); rec.Code != http.StatusCreated {
+		t.Fatalf("register artifact status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/proposals", rmBranch1, map[string]any{
+		"id":              "prop-http-1",
+		"case_id":         "case-br-1",
+		"target_kind":     "entity",
+		"target_type":     "Organization",
+		"identity_fields": map[string]any{"credit_code": "91440300MA5D001"},
+		"patch_props":     map[string]any{"name": "深圳授信核验企业"},
+		// intentionally omit "blocking" field to verify M4 fail-closed default!
+		"source_anchors": []map[string]any{{
+			"artifact_id":      "art-http-1",
+			"page_or_sheet":    "p1",
+			"region_or_cell":   "header",
+			"raw_quote":        "深圳授信核验企业",
+			"content_hash":     "sha256:m01http",
+			"readback_matched": true,
+		}},
+	}); rec.Code != http.StatusCreated {
+		t.Fatalf("submit proposal status=%d body=%s", rec.Code, rec.Body.String())
+	}
+
+	// Cross-branch accept/reject on existing proposal in branch-01 must also return 403 (B1)
+	if rec := doOIDC(http.MethodPost, "/api/operational/proposals/prop-http-1/accept", attackerBranch2, map[string]any{}); rec.Code != http.StatusForbidden {
+		t.Fatalf("cross-branch proposal accept must return 403, got %d", rec.Code)
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/proposals/prop-http-1/reject", attackerBranch2, map[string]any{}); rec.Code != http.StatusForbidden {
+		t.Fatalf("cross-branch proposal reject must return 403, got %d", rec.Code)
+	}
+
+	// Advance to InReview; attempting to seal while prop-http-1 (submitted without "blocking") is still Pending MUST fail with 409 Conflict (M4)!
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/status", revBranch1, map[string]any{
+		"status": "InReview",
+	}); rec.Code != http.StatusOK {
+		t.Fatalf("advance status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/seal", revBranch1, map[string]any{}); rec.Code != http.StatusConflict {
+		t.Fatalf("expected 409 Conflict sealing with pending default-blocking proposal, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	// Minor 6: Malformed JSON body on /seal must return 400 Bad Request
+	malformedReq := httptest.NewRequest(http.MethodPost, "/api/operational/cases/case-br-1/seal", strings.NewReader("{bad-json"))
+	malformedReq = malformedReq.WithContext(authn.WithPrincipal(malformedReq.Context(), revBranch1))
+	malformedRec := httptest.NewRecorder()
+	handler.ServeHTTP(malformedRec, malformedReq)
+	if malformedRec.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 Bad Request on malformed seal JSON, got %d", malformedRec.Code)
+	}
+
+	// Assigned reviewer rev-bob in branch-01 accepts proposal -> entity lands in gwStore, then seals case!
+	acceptRec := doOIDC(http.MethodPost, "/api/operational/proposals/prop-http-1/accept", revBranch1, map[string]any{
+		"note": "独立复核通过",
+	})
+	if acceptRec.Code != http.StatusOK || len(gwStore.entities) != 1 {
+		t.Fatalf("accept proposal status=%d entities=%d body=%s", acceptRec.Code, len(gwStore.entities), acceptRec.Body.String())
+	}
+
+	sealRec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/seal", revBranch1, nil)
+	if sealRec.Code != http.StatusOK || !strings.Contains(sealRec.Body.String(), "sha256:") {
+		t.Fatalf("seal case status=%d body=%s", sealRec.Code, sealRec.Body.String())
+	}
+}

@@ -8,9 +8,9 @@ import (
 	"time"
 )
 
-// SQLiteTermStore 业务词汇 SQLite 持久化。镜像 MySQLTermStore，满足同一 TermStore 接口。
+// SQLiteTermStore 业务词汇 SQLite 持久化。镜像 PostgresTermStore，满足同一 TermStore 接口。
 //
-// 与 mysql 版差异（仅方言）：
+// 与 postgres 版差异（仅方言）：
 //   - 1× NOW() → datetime('now')：Update 的 updated_at 列（应用层填时戳，SQLite 无 ON UPDATE）
 type SQLiteTermStore struct {
 	db *sql.DB
@@ -83,8 +83,8 @@ func (s *SQLiteTermStore) Update(ctx context.Context, t *GlossaryTerm) error {
 	return err
 }
 
-// SQLiteBusinessDomainStore 业务领域 SQLite 持久化。镜像 MySQLBusinessDomainStore，
-// 满足同一 BusinessDomainStore 接口。无 MySQL 专有 DML（Create 的 updated_at 在 Go 层设置）。
+// SQLiteBusinessDomainStore 业务领域 SQLite 持久化。镜像 PostgresBusinessDomainStore，
+// 满足同一 BusinessDomainStore 接口。
 type SQLiteBusinessDomainStore struct {
 	db *sql.DB
 }

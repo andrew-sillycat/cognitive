@@ -2,9 +2,9 @@
 //
 // 数据通路（架构 [认知中心] §1.6）：
 //   - L0 EntityType / Property / Relation / Rule —— 通过 [本体契约] 加载 model_pack YAML
-//   - L1 Entity / RelationInstance               —— 通过 [事实消费] OAG，背后 = MySQL `entity` / `entity_relation`
+//   - L1 Entity / RelationInstance               —— 通过 [事实消费] OAG，背后 = PostgreSQL/SQLite `entity` / `entity_relation`
 //
-// 不再走内存仓库；启动需要可达的 MySQL。
+// 不再走内存仓库；启动需要可达的 PostgreSQL（或 --store=sqlite）。
 package main
 
 import (
@@ -14,13 +14,14 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"time"
 
-	_ "github.com/go-sql-driver/mysql"
+	_ "github.com/jackc/pgx/v5/stdlib"
 	"gopkg.in/yaml.v3"
 
 	aipask "dintal.io/harvest/aip/ask"
@@ -70,29 +71,30 @@ import (
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
+	"dintal.io/ontology/operational"
 	"dintal.io/ontology/schema"
 	graphsync "dintal.io/ontology/store/graph"
 	memgraphstore "dintal.io/ontology/store/graph/memgraph"
-	mysqlstore "dintal.io/ontology/store/mysql"
+	pgstore "dintal.io/ontology/store/postgres"
 	sqlitestore "dintal.io/ontology/store/sqlite"
 
 	_ "modernc.org/sqlite"
 )
 
 const (
-	defaultDSN                  = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
+	defaultDSN                  = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
 	defaultModelPack            = "model_packs/futian-oa-drafting-v0.2"
 	defaultListenAddr           = ":9902"
 	defaultLLMConfig            = "config.yaml"
 	defaultSQLiteDSN            = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
-	envDSN                      = "HARVEST_MYSQL_DSN"
+	envDSN                      = "HARVEST_POSTGRES_DSN"
 	envListenAddr               = "HARVEST_LISTEN_ADDR"
 	envModelPack                = "HARVEST_MODEL_PACK"
 	envLLMConfig                = "HARVEST_LLM_CONFIG"
 	envAgentopsBaseURL          = "HARVEST_AGENTOPS_BASE_URL"
 	envAgentopsPubKey           = "HARVEST_AGENTOPS_PUBLIC_KEY"
 	envAgentopsSecKey           = "HARVEST_AGENTOPS_SECRET_KEY"
-	envStore                    = "HARVEST_STORE"             // mysql | sqlite
+	envStore                    = "HARVEST_STORE"             // postgres | sqlite
 	envMCPSecret                = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
 	envMCPTenant                = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
 	envSQLiteDSN                = "HARVEST_SQLITE_DSN"
@@ -112,12 +114,12 @@ const (
 )
 
 func main() {
-	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "MySQL DSN, env "+envDSN)
+	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "PostgreSQL DSN, env "+envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack)
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
-	storeKind := flag.String("store", envOr(envStore, "mysql"), "Storage driver: mysql|sqlite (sqlite for local T-025 testing without MySQL), env "+envStore)
+	storeKind := flag.String("store", envOr(envStore, "postgres"), "Storage driver: postgres|sqlite (sqlite for local testing without PostgreSQL), env "+envStore)
 	sqliteDSN := flag.String("sqlite-dsn", envOr(envSQLiteDSN, defaultSQLiteDSN), "SQLite DSN when --store=sqlite, env "+envSQLiteDSN)
 	operatorPacks := flag.String("operator-packs", envOr(envOperatorPacks, "operator_packs"), "Path to declarative pipeline operator packs, env "+envOperatorPacks)
 	pipelineArtifacts := flag.String("pipeline-artifacts", envOr(envPipelineArtifacts, "pipeline_artifacts"), "Path to immutable pipeline row artifacts, env "+envPipelineArtifacts)
@@ -140,10 +142,7 @@ func main() {
 
 	ctx := context.Background()
 
-	// 装配存储后端。mysql = 生产路径（不变）；sqlite = 本地 T-025 换包端点端到端测试，
-	// 不起 MySQL —— ontology 有完整 store/sqlite 镜像（纯 Go modernc.org/sqlite）。
-	// SQLite 下 memgraph/data_supply/vocabulary(NOW() 方言) 等不支持的部分软禁用（log warning，不 fatal），
-	// T-025 的 8 端点只依赖 model_pack 表 + LiveSnapshot + 本地包目录，不受影响。
+	// 装配存储后端。postgres = 生产路径；sqlite = 本地单文件端到端测试。
 	storage := newStorageAdapter(*storeKind)
 	db, err := storage.open(ctx, *dsn, *sqliteDSN)
 	if err != nil {
@@ -202,7 +201,7 @@ func main() {
 	regStore := storage.registryStore(db)
 	oagService := oag.NewService(model, regStore, regStore)
 
-	// 图同步：MySQL → Memgraph（仅在图库可用时执行）
+	// 图同步：PostgreSQL → Memgraph（仅在图库可用时执行）
 	if graphStore != nil {
 		syncer := graphsync.NewSyncer(graphStore, regStore, regStore, graphsync.SyncConfig{
 			MinConfidence: 0.5,
@@ -339,21 +338,16 @@ func main() {
 	if agentopsClient != nil {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
-	// QA 索引（Ask 留痕）：mysql 落库；sqlite 下软禁用为内存 noop（T-025 端点不依赖）。
 	var qaIndex aipask.QAIndexWriter
 	if storage.kind() == "sqlite" {
 		qaIndex = noopQAIndexWriter{}
 	} else {
-		qaIndex = &mysqlQAIndexAdapter{store: mysqlstore.NewQAIndexStore(db)}
+		qaIndex = &postgresQAIndexAdapter{store: pgstore.NewQAIndexStore(db)}
 	}
 
-	// 装配 cognitive 服务层，投影成 /api/cognitive/... 路由（transport 层）。
-	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
-	// 单个 MappingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
 	bindingStore := storage.bindingStore(db)
 	overlayStore := entityworkbench.NewMemOverlayStore()
 	proposalStore := entityworkbench.NewMemProposalStore()
-	// 数据源字段 schema 缓存：两后端一律持久化（进程重启不丢）；构造失败降级内存兜底。
 	var schemaCache foundrydatasupply.DataSourceSchemaCache = foundrydatasupply.NewMemSchemaCache()
 	if storage.kind() == "sqlite" {
 		if sc, err := foundrydatasupply.NewSQLiteSchemaCache(ctx, db); err != nil {
@@ -362,8 +356,8 @@ func main() {
 			schemaCache = sc
 		}
 	} else {
-		if sc, err := foundrydatasupply.NewMySQLSchemaCache(ctx, db); err != nil {
-			log.Printf("warning: mysql schema cache init failed, falling back to in-memory: %v", err)
+		if sc, err := foundrydatasupply.NewPostgresSchemaCache(ctx, db); err != nil {
+			log.Printf("warning: postgres schema cache init failed, falling back to in-memory: %v", err)
 		} else {
 			schemaCache = sc
 		}
@@ -373,15 +367,11 @@ func main() {
 		log.Fatalf("cognitive-server: entity type proposal store: %v", err)
 	}
 	aiWorkbenchStore := factory.NewMemAIWorkbenchStore()
-	// 业务词汇/术语服务(供 Deps 与 AI 工作台 L1 指标类比复用同一实例)
-	// 持 LiveSnapshot —— 换包后术语页即见新模型（vocabulary 热换修复）。
-	// SQLite 下 term/business-domain store 含 NOW() 方言，写路径会失败 —— 传 nil 软禁用
-	// （VocabularyService 在 store==nil 时返回空列表，不 panic）；T-025 端点不碰这两张表。
 	var termStore glossary.TermStore
 	var domainStore glossary.BusinessDomainStore
 	if storage.kind() != "sqlite" {
-		termStore = glossary.NewMySQLTermStore(db)
-		domainStore = glossary.NewMySQLBusinessDomainStore(db)
+		termStore = glossary.NewPostgresTermStore(db)
+		domainStore = glossary.NewPostgresBusinessDomainStore(db)
 	}
 	vocabularyService := glossary.NewVocabularyService(snap, termStore, domainStore, chatClient)
 	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
@@ -446,7 +436,6 @@ func main() {
 		ingestService.WithPipelineBackfillStore(backfillStore)
 	}
 
-	// 数据源注册表：mysql/sqlite 各用同接口实现；SeedDucha 在 sqlite 下走 SQLiteDataSupplyStore（已修 NOW()→datetime('now')）。
 	var dataSupplyStore foundrydatasupply.DataSupplyStore
 	if storage.kind() == "sqlite" {
 		sqliteDS := foundrydatasupply.NewSQLiteDataSupplyStore(db)
@@ -455,11 +444,11 @@ func main() {
 		}
 		dataSupplyStore = sqliteDS
 	} else {
-		mysqlDS := foundrydatasupply.NewMySQLDataSupplyStore(db)
-		if err := mysqlDS.SeedDucha(ctx); err != nil {
+		pgDS := foundrydatasupply.NewPostgresDataSupplyStore(db)
+		if err := pgDS.SeedDucha(ctx); err != nil {
 			log.Printf("warning: seed ducha datasources: %v", err)
 		}
-		dataSupplyStore = mysqlDS
+		dataSupplyStore = pgDS
 	}
 	dataSupplyService := foundrydatasupply.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
 	businessResourceService := catalog.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
@@ -473,8 +462,6 @@ func main() {
 	governanceProjection.WithDataSupply(dataSupplyStore)
 	registerHTTPBusinessResource(resourceRuntimeRegistry, model.Version)
 
-	// 源域术语库 (Glossary, T-029)：术语可写落库(SQLite/MySQL 各一套，SQLite 不软禁用)，
-	// 字典从模型包派生(只读)。store 构造失败不致命，降级 mem 保进程可启动。
 	var sourceTermStore glossary.SourceTermStore
 	if storage.kind() == "sqlite" {
 		if st, err := glossary.NewSQLiteSourceTermStore(ctx, db); err != nil {
@@ -484,8 +471,8 @@ func main() {
 			sourceTermStore = st
 		}
 	} else {
-		if st, err := glossary.NewMySQLSourceTermStore(ctx, db); err != nil {
-			log.Printf("warning: source_term mysql store, fallback to mem: %v", err)
+		if st, err := glossary.NewPostgresSourceTermStore(ctx, db); err != nil {
+			log.Printf("warning: source_term postgres store, fallback to mem: %v", err)
 			sourceTermStore = glossary.NewMemSourceTermStore()
 		} else {
 			sourceTermStore = st
@@ -518,7 +505,7 @@ func main() {
 
 	assetStore := foundryassets.NewMemAssetStore()
 	assetService := foundryassets.NewAssetService(snap, assetStore)
-	// 实例时间线 / 能力运行 / 留痕：mysql 落 ontology store；sqlite 下软禁用为内存 noop
+	// 实例时间线 / 能力运行 / 留痕：postgres 落 ontology store；sqlite 下软禁用为内存 noop
 	// （这些功能路径在本地换包测试中不被 T-025 八端点触碰；保持 Deps 可装配、进程可启动）。
 	var instanceTimeline *instances.InstanceTimelineService
 	var capRunStore capruntime.CapabilityRunStore
@@ -530,10 +517,10 @@ func main() {
 		ruleTraceStore = trace.NewMemRuleTraceStore()
 		actionLogStore = trace.NewMemActionLogStore()
 	} else {
-		instanceTimeline = instances.NewInstanceTimelineService(ontologyTimelineStore{store: mysqlstore.NewEventStore(db)})
-		capRunStore = mysqlstore.NewCapabilityRunStore(db)
-		ruleTraceStore = ruleTraceStoreAdapter{store: mysqlstore.NewRuleTraceStore(db)}
-		actionLogStore = actionLogStoreAdapter{store: mysqlstore.NewActionLogStore(db)}
+		instanceTimeline = instances.NewInstanceTimelineService(ontologyTimelineStore{store: pgstore.NewEventStore(db)})
+		capRunStore = pgstore.NewCapabilityRunStore(db)
+		ruleTraceStore = ruleTraceStoreAdapter{store: pgstore.NewRuleTraceStore(db)}
+		actionLogStore = actionLogStoreAdapter{store: pgstore.NewActionLogStore(db)}
 	}
 	capEngine := capruntime.NewCapabilityEngine(snap, oagClient, capRunStore)
 
@@ -547,14 +534,19 @@ func main() {
 
 	twinService := newTwinService(snap, oagClient, dataSupplyStore, bindingStore)
 
-	// 通用 CRUD Gateway — 所有写入操作的统一入口
+	// 通用 CRUD Gateway 与作业运营对象空间受控提案协调器（严肃核验域唯一合法写门禁）
 	gatewayStore := foundrygateway.NewRegistryGatewayAdapter(regStore)
 	objectGateway := foundrygateway.NewObjectGateway(snap, gatewayStore)
 	if storage.kind() == "sqlite" {
 		objectGateway.SetProvenanceRecorder(sqlitestore.NewProvenanceStore(db))
 	} else {
-		objectGateway.SetProvenanceRecorder(mysqlstore.NewProvenanceStore(db))
+		objectGateway.SetProvenanceRecorder(pgstore.NewProvenanceStore(db))
 	}
+	operationalCoordinator := operational.NewCoordinator(
+		snap,
+		operational.NewSQLStore(db),
+		foundrygateway.NewGatewayProposalApplier(objectGateway),
+	)
 	pipelineArtifactStore, err := pipeline.NewFilePipelineArtifactStore(*pipelineArtifacts)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize pipeline artifact store: %v", err)
@@ -694,25 +686,19 @@ func main() {
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 
 	// T-025 模型包装载工作台（8 端点）：依赖 model_pack 表（驱动无关）+ LiveSnapshot（热换）+
-	// 当前 model-pack 目录作导入导出的本地落点。SQLite/MySQL 均可装配。
+	// 当前 model-pack 目录作导入导出的本地落点。SQLite/PostgreSQL 均可装配。
 	modelPackService := snapshot.NewModelPackService(db, snap, *modelPack)
 
 	dataSourceSvc := foundrydatasupply.NewDataSourceService(snap, bindingStore, schemaCache)
 
-	// Workspace 存储层(SQLite/MySQL 共用主 db)
-	workspaceService := newWorkspaceService(ctx, *storeKind, db)
+	// Workspace 存储层(SQLite/PostgreSQL 共用主 db)
+	workspaceService := newWorkspaceService(ctx, storage.kind(), db)
 	var datasetRepo datasupplyports.IDatasetRepository
-	if *storeKind == "sqlite" {
-		sqlDatasetRepo := datasupplyinfra.NewSQLDatasetRepo(db)
-		if err := sqlDatasetRepo.Migrate(ctx); err != nil {
-			log.Fatalf("cognitive-server: migrate dataset catalog: %v", err)
-		}
-		datasetRepo = sqlDatasetRepo
-	} else {
-		// MySQL receives the memory adapter until its dataset migration is
-		// introduced; the design-time validation contract remains unchanged.
-		datasetRepo = datasupplyinfra.NewMemDatasetRepo()
+	sqlDatasetRepo := datasupplyinfra.NewSQLDatasetRepo(db)
+	if err := sqlDatasetRepo.Migrate(ctx); err != nil {
+		log.Fatalf("cognitive-server: migrate dataset catalog: %v", err)
 	}
+	datasetRepo = sqlDatasetRepo
 	factoryReviewService := factory.NewFactoryReviewService(workspaceService)
 	factoryCommitService := factory.NewFactoryCommitService(workspaceService)
 	factoryReleaseService := factory.NewFactoryReleaseService(workspaceService, modelPackService).
@@ -805,6 +791,7 @@ func main() {
 		GraphTraverse:      graphTraverse,
 		Vocabulary:         vocabularyService,
 		ObjectGateway:      objectGateway,
+		Operational:        operationalCoordinator,
 		Workspace:          workspaceService,
 		KnowledgeEvolution: factingestion.NewKnowledgeEvolutionService(ingestService),
 		Evidence:           evidence.NewService(&evidenceStoreAdapter{db: db}),
@@ -881,7 +868,7 @@ func main() {
 		collector.NewUnconfiguredLister(), // 待接 T-026 OBS connector
 		collector.NewUnconfiguredParser(), // 待接 blob 取文件 + AnalyzeFile
 		collector.NewChatLLMProfiler(chatClient),
-		datasetRepo, // 待接 MySQL（Dataset migration 拍板后）
+		datasetRepo, // PostgreSQL / SQLite 持久化 Dataset 目录
 		collectorTax,
 		func() string { return fmt.Sprintf("ds-%d", time.Now().UnixNano()) },
 	)
@@ -961,7 +948,7 @@ func main() {
 		log.Fatalf("cognitive-server: configure API authentication: %v", err)
 	}
 	httpSrv := &http.Server{Addr: *addr, Handler: serverHandler}
-	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, mysql=%s, auth=%s)", displayAddr(*addr), model.Domain, model.Version, redactDSN(*dsn), authMode)
+	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, store=%s, dsn=%s, auth=%s)", displayAddr(*addr), model.Domain, model.Version, storage.kind(), redactDSN(*dsn), authMode)
 	if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("cognitive-server: %v", err)
 	}
@@ -1073,8 +1060,11 @@ func displayAddr(addr string) string {
 	return net.JoinHostPort(host, port)
 }
 
-// redactDSN 隐藏密码字段，只回显 user@host/db。
+// redactDSN 隐藏密码字段，支持 postgres://user:pass@host/db 与传统 DSN。
 func redactDSN(dsn string) string {
+	if u, err := url.Parse(dsn); err == nil && u.Scheme != "" {
+		return u.Redacted()
+	}
 	at := strings.Index(dsn, "@")
 	colon := strings.Index(dsn, ":")
 	if at == -1 || colon == -1 || colon >= at {

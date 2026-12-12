@@ -39,6 +39,7 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/modelcatalog"
+	"dintal.io/ontology/operational"
 )
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
@@ -71,6 +72,7 @@ type Deps struct {
 	GraphTraverse      *graph.TraverseService
 	Vocabulary         *glossary.VocabularyService
 	ObjectGateway      *foundrygateway.ObjectGateway
+	Operational        *operational.Coordinator
 	InstanceTimeline   *instances.InstanceTimelineService
 	LogicList          *aiplogic.LogicListService
 	LogicDryRun        *aiplogic.LogicDryRunService
@@ -214,6 +216,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/objects/", s.handleObjectGateway)
 	mux.HandleFunc("/api/objects", s.handleObjectGatewayRoot)
 	mux.HandleFunc("/api/relations", s.handleRelationGateway)
+	mux.HandleFunc("/api/operational/", s.handleOperational)
 	mux.HandleFunc("/api/ai-workbench/sessions", s.handleAIWorkbenchSessionsRoot)
 	mux.HandleFunc("/api/ai-workbench/sessions/", s.handleAIWorkbenchSessions)
 	mux.HandleFunc("/api/ai-workbench/proposals/", s.handleAIWorkbenchProposalConfirm)

@@ -20,8 +20,8 @@ type MappingStore = foundrydatasupply.MappingStore
 type ValidationError = platformerrors.ValidationError
 
 const (
-	PipelineStoreSQLite = "sqlite"
-	PipelineStoreMySQL  = "mysql"
+	PipelineStoreSQLite   = "sqlite"
+	PipelineStorePostgres = "postgres"
 )
 
 func newAgentDefaultConstraints(tenantID string, limit int) ontologyoag.Constraints {

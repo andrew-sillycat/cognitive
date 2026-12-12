@@ -9,6 +9,7 @@ import (
 
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/ports"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // SQLDatasetRepo persists the dataset catalog and its immutable profile
@@ -16,10 +17,15 @@ import (
 // denormalized payload keeps the domain value objects intact while indexed
 // columns support the data-center filters used by the UI.
 type SQLDatasetRepo struct {
-	db *sql.DB
+	db *sqlutil.DB
 }
 
-func NewSQLDatasetRepo(db *sql.DB) *SQLDatasetRepo { return &SQLDatasetRepo{db: db} }
+func NewSQLDatasetRepo(db *sql.DB) *SQLDatasetRepo {
+	if db == nil {
+		return &SQLDatasetRepo{}
+	}
+	return &SQLDatasetRepo{db: sqlutil.Wrap(db)}
+}
 
 func (r *SQLDatasetRepo) Migrate(ctx context.Context) error {
 	if r == nil || r.db == nil {
@@ -33,7 +39,7 @@ func (r *SQLDatasetRepo) Migrate(ctx context.Context) error {
 		status         VARCHAR(64) NOT NULL,
 		revision       VARCHAR(255),
 		digest         VARCHAR(255),
-		payload_json   LONGTEXT NOT NULL,
+		payload_json   TEXT NOT NULL,
 		created_at     VARCHAR(64),
 		updated_at     VARCHAR(64)
 	)`)

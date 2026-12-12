@@ -16,6 +16,7 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/schema"
+	"dintal.io/ontology/store/sqlutil"
 )
 
 var ErrInvalid = errors.New("invalid function contract")
@@ -38,7 +39,7 @@ type Definition struct {
 	BindingStatus  string              `json:"binding_status"`
 }
 type Service struct {
-	db     *sql.DB
+	db     *sqlutil.DB
 	values *valuetypes.Service
 	model  snapshot.Provider
 }
@@ -48,7 +49,7 @@ func NewService(ctx context.Context, db *sql.DB, values *valuetypes.Service, mod
 	if err != nil {
 		return nil, err
 	}
-	return &Service{db: db, values: values, model: model}, nil
+	return &Service{db: sqlutil.Wrap(db), values: values, model: model}, nil
 }
 func (s *Service) Get(ctx context.Context, ns, id, version string) (*Definition, error) {
 	var raw string

@@ -8,17 +8,20 @@ import (
 
 	"dintal.io/harvest/foundry/evidence"
 	"dintal.io/harvest/foundry/factingestion"
+	"dintal.io/ontology/store/sqlutil"
 )
 
-// evidenceStoreAdapter 直接持有 *sql.DB 实现 evidence.Store。
-// SQL 语句与 ontology/store/{sqlite,mysql}/evidence_store.go 一致，
-// 避免 harvest 反向 import ontology store 私有类型。
+// evidenceStoreAdapter 持有 *sql.DB 实现 evidence.Store（通过 sqlutil 自适应 SQLite 与 PostgreSQL 占位符）。
 type evidenceStoreAdapter struct {
 	db *sql.DB
 }
 
+func (s *evidenceStoreAdapter) wrap() *sqlutil.DB {
+	return sqlutil.Wrap(s.db)
+}
+
 func (s *evidenceStoreAdapter) CreateNode(ctx context.Context, n *evidence.Node) error {
-	_, err := s.db.ExecContext(ctx,
+	_, err := s.wrap().ExecContext(ctx,
 		`INSERT INTO evidence_node (id, def_id, source_uri, chunk_index, content_hash, schema_version)
 		 VALUES (?, ?, ?, ?, ?, ?)`,
 		n.ID, n.DefID, n.SourceURI, n.ChunkIndex, n.ContentHash, n.SchemaVersion)
@@ -31,8 +34,8 @@ func (s *evidenceStoreAdapter) CreateNode(ctx context.Context, n *evidence.Node)
 func (s *evidenceStoreAdapter) GetNode(ctx context.Context, id string) (*evidence.Node, error) {
 	var n evidence.Node
 	var chunkIdx sql.NullInt64
-	err := s.db.QueryRowContext(ctx,
-		`SELECT id, def_id, source_uri, chunk_index, content_hash, schema_version, created_at
+	err := s.wrap().QueryRowContext(ctx,
+		`SELECT id, def_id, source_uri, chunk_index, COALESCE(content_hash,''), schema_version, CAST(created_at AS TEXT)
 		 FROM evidence_node WHERE id = ?`, id).
 		Scan(&n.ID, &n.DefID, &n.SourceURI, &chunkIdx, &n.ContentHash, &n.SchemaVersion, &n.CreatedAt)
 	if err != nil {
@@ -46,8 +49,8 @@ func (s *evidenceStoreAdapter) GetNode(ctx context.Context, id string) (*evidenc
 }
 
 func (s *evidenceStoreAdapter) ListNodesBySource(ctx context.Context, sourceURI string) ([]*evidence.Node, error) {
-	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, def_id, source_uri, chunk_index, content_hash, schema_version, created_at
+	rows, err := s.wrap().QueryContext(ctx,
+		`SELECT id, def_id, source_uri, chunk_index, COALESCE(content_hash,''), schema_version, CAST(created_at AS TEXT)
 		 FROM evidence_node WHERE source_uri = ? ORDER BY chunk_index`, sourceURI)
 	if err != nil {
 		return nil, err
@@ -73,7 +76,7 @@ func (s *evidenceStoreAdapter) LinkEvidence(ctx context.Context, ref *evidence.R
 	if ref.CreatedAt == "" {
 		ref.CreatedAt = time.Now().UTC().Format(time.RFC3339)
 	}
-	_, err := s.db.ExecContext(ctx,
+	_, err := s.wrap().ExecContext(ctx,
 		`INSERT INTO entity_evidence_ref (id, entity_type, entity_id, property_key, evidence_node_id, confidence, created_at)
 		 VALUES (?, ?, ?, ?, ?, ?, ?)`,
 		ref.ID, ref.EntityType, ref.EntityID, ref.PropertyKey, ref.EvidenceNodeID, ref.Confidence, ref.CreatedAt)
@@ -84,8 +87,8 @@ func (s *evidenceStoreAdapter) LinkEvidence(ctx context.Context, ref *evidence.R
 }
 
 func (s *evidenceStoreAdapter) ListEvidenceForEntity(ctx context.Context, entityType, entityID string) ([]*evidence.Ref, error) {
-	rows, err := s.db.QueryContext(ctx,
-		`SELECT id, entity_type, entity_id, property_key, evidence_node_id, confidence, created_at
+	rows, err := s.wrap().QueryContext(ctx,
+		`SELECT id, entity_type, entity_id, property_key, evidence_node_id, confidence, CAST(created_at AS TEXT)
 		 FROM entity_evidence_ref WHERE entity_type = ? AND entity_id = ? ORDER BY created_at`,
 		entityType, entityID)
 	if err != nil {

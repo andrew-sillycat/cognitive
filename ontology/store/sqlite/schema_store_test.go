@@ -126,6 +126,15 @@ func TestSchemaStoreAndInstallerRoundTripPhase1Metadata(t *testing.T) {
 	model := &schema.OntologyModel{
 		Version: "1.0.0",
 		Domain:  "credit_dd",
+		Governance: &schema.GovernanceDef{
+			RiskTier: schema.RiskTierHighRiskDecision,
+		},
+		Operational: &schema.OperationalSpecDef{
+			CasePolicy:     schema.CasePolicyDef{IsolationScope: schema.CaseIsolationBranchOrg, RequireSoDReviewer: true},
+			ArtifactPolicy: schema.ArtifactPolicyDef{EnforceMaterialCatalog: true, AllowCrossCaseReuseAuth: true},
+			IssuePolicy:    schema.IssueAlertPolicyDef{RequireThreeLayerMitigationOnHighRisk: true, WaiverApproverRoles: []string{"cro"}, HighWaiverRateThreshold: "0.20"},
+			ProposalPolicy: schema.ProposalPolicyDef{EnforceProposalWriteGate: true, HumanOnlyProperties: []string{"Organization.reg_capital"}},
+		},
 		StructTypes: map[string]schema.StructTypeDef{
 			"LeaseInfo": {
 				Alias: "租赁状态",
@@ -295,5 +304,11 @@ func TestSchemaStoreAndInstallerRoundTripPhase1Metadata(t *testing.T) {
 	}
 	if rels, err := installStore.ListRelationTypes(ctx); err != nil || len(rels) != 1 || len(rels[0].SourceTypes) != 1 {
 		t.Fatalf("modelpack.Install relation source_types persistence failed: %+v, %v", rels, err)
+	}
+	if opRow, err := store.GetOperationalSpec(ctx, "credit_dd"); err != nil || opRow == nil || !opRow.Spec.ProposalPolicy.EnforceProposalWriteGate {
+		t.Fatalf("SyncModelToDB operational_spec_def round-trip failed: %+v, err=%v", opRow, err)
+	}
+	if opRow, err := installStore.GetOperationalSpec(ctx, "credit_dd"); err != nil || opRow == nil || len(opRow.Spec.IssuePolicy.WaiverApproverRoles) != 1 {
+		t.Fatalf("modelpack.Install operational_spec_def round-trip failed: %+v, err=%v", opRow, err)
 	}
 }

@@ -3,6 +3,7 @@ package loader
 import (
 	"fmt"
 	"os"
+	"strings"
 
 	"dintal.io/ontology/modelcheck"
 	"dintal.io/ontology/schema"
@@ -75,10 +76,45 @@ func normalizeModel(m *schema.OntologyModel) error {
 		}
 		m.EntityTypes[etName] = et
 	}
+	normalizeGovernanceAndOperational(m)
 	normalizeCalculationFunctions(m)
 	normalizeSolutionAssets(m)
 	normalizeDictionaries(m)
 	return nil
+}
+
+// normalizeGovernanceAndOperational 修剪治理分级、作业策略与动作主体白名单的首尾空白，
+// 确保静态 modelcheck 与运行时精确匹配不会因首尾空格产生门禁漂移。
+func normalizeGovernanceAndOperational(m *schema.OntologyModel) {
+	if m == nil {
+		return
+	}
+	if m.Governance != nil {
+		m.Governance.RiskTier = strings.TrimSpace(m.Governance.RiskTier)
+	}
+	for name, et := range m.EntityTypes {
+		et.ObjectKind = strings.TrimSpace(et.ObjectKind)
+		et.ConflictStrategy = strings.TrimSpace(et.ConflictStrategy)
+		m.EntityTypes[name] = et
+	}
+	if m.Operational != nil {
+		m.Operational.CasePolicy.IsolationScope = strings.TrimSpace(m.Operational.CasePolicy.IsolationScope)
+		m.Operational.IssuePolicy.HighWaiverRateThreshold = strings.TrimSpace(m.Operational.IssuePolicy.HighWaiverRateThreshold)
+		for i := range m.Operational.IssuePolicy.WaiverApproverRoles {
+			m.Operational.IssuePolicy.WaiverApproverRoles[i] = strings.TrimSpace(m.Operational.IssuePolicy.WaiverApproverRoles[i])
+		}
+		for i := range m.Operational.ProposalPolicy.HumanOnlyRelations {
+			m.Operational.ProposalPolicy.HumanOnlyRelations[i] = strings.TrimSpace(m.Operational.ProposalPolicy.HumanOnlyRelations[i])
+		}
+		for i := range m.Operational.ProposalPolicy.HumanOnlyProperties {
+			m.Operational.ProposalPolicy.HumanOnlyProperties[i] = strings.TrimSpace(m.Operational.ProposalPolicy.HumanOnlyProperties[i])
+		}
+	}
+	for i := range m.Actions {
+		for j := range m.Actions[i].Governance.AllowedActorKinds {
+			m.Actions[i].Governance.AllowedActorKinds[j] = strings.TrimSpace(m.Actions[i].Governance.AllowedActorKinds[j])
+		}
+	}
 }
 
 // normalizeCalculationFunctions migrates the legacy derived-property shape in

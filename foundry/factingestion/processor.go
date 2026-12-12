@@ -5,9 +5,12 @@ import (
 	"fmt"
 	"time"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/supplyruntime"
+	"dintal.io/ontology/operational"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
+	"dintal.io/ontology/schema"
 )
 
 type IdentityExtractor interface {
@@ -43,6 +46,7 @@ func (r StaticFieldPolicyResolver) Resolve(entityType, fieldPath string) FieldPo
 }
 
 type Processor struct {
+	snapshot     snapshot.Provider
 	registry     registry.RegistryStore
 	provenance   provenance.Tracker
 	relations    RelationStore
@@ -59,6 +63,7 @@ type Processor struct {
 }
 
 type ProcessorConfig struct {
+	Snapshot     snapshot.Provider
 	Registry     registry.RegistryStore
 	Provenance   provenance.Tracker
 	Relations    RelationStore
@@ -105,7 +110,7 @@ func NewProcessor(cfg ProcessorConfig) *Processor {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
-	return &Processor{registry: cfg.Registry, provenance: cfg.Provenance, relations: cfg.Relations, observations: cfg.Observations, ledger: cfg.Ledger, traces: cfg.Traces, reviews: cfg.Reviews, evaluator: cfg.Evaluator, identity: cfg.Identity, fields: cfg.Fields, gate: cfg.TrustGate, evidence: cfg.Evidence, now: cfg.Now}
+	return &Processor{snapshot: cfg.Snapshot, registry: cfg.Registry, provenance: cfg.Provenance, relations: cfg.Relations, observations: cfg.Observations, ledger: cfg.Ledger, traces: cfg.Traces, reviews: cfg.Reviews, evaluator: cfg.Evaluator, identity: cfg.Identity, fields: cfg.Fields, gate: cfg.TrustGate, evidence: cfg.Evidence, now: cfg.Now}
 }
 
 func (p *Processor) Handoff(ctx context.Context, req supplyruntime.HandoffRequest) (supplyruntime.HandoffAck, error) {
@@ -181,6 +186,12 @@ func (p *Processor) processEntity(ctx context.Context, handoffID string, req sup
 	}
 	entity := &registry.Entity{ID: entityID, EntityType: cand.EntityType, IdentityFields: identity, Props: cloneMap(cand.Props), ContentHash: registry.ComputeContentHash(cand.Props), LifecycleState: quality, SyncState: registry.SyncPending, SourceID: prov.Origin.SourceID, CreatedAt: now, UpdatedAt: now}
 	if p.registry != nil {
+		if schema.IsReservedOperationalTypeName(cand.EntityType) {
+			return "", operational.ErrOperationalObjectInDomainGate
+		}
+		if p.snapshot != nil && p.snapshot.CurrentModel() != nil && p.snapshot.CurrentModel().RequiresProposalWriteGate() {
+			return "", operational.ErrProposalWriteGateRequired
+		}
 		if existing, err := p.registry.FindByIdentity(ctx, cand.EntityType, identity); err == nil && existing != nil {
 			if existing.ContentHash == entity.ContentHash {
 				entry.CandidateState = CandidateStateSuperseded

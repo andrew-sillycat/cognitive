@@ -9,13 +9,13 @@ import (
 )
 
 // SQLiteDataSupplyStore 数据源注册表的 SQLite 持久化实现。
-// 镜像 MySQLDataSupplyStore，满足同一 DataSupplyStore 接口。
+// 镜像 PostgresDataSupplyStore，满足同一 DataSupplyStore 接口。
 //
-// 与 mysql 版差异（仅方言）：
-//   - 3× NOW() → datetime('now')：UpdateStatus / Update / UpdateSchema 的 updated_at 列
-//     （应用层填时戳，见 plan §更新策略；SQLite 无 ON UPDATE CURRENT_TIMESTAMP）
+// 与 postgres 版差异（仅方言）：
+//   - ? 占位符 vs $1..$N，NOW() → datetime('now')
+//   - INSERT 后取自增 id 走 LastInsertId()（PG 走 RETURNING id）
 //
-// 字段语义、label 列读写、Update/Delete 方法、SeedDucha 种子全部与 mysql 版一致。
+// 字段语义、label 列读写、Update/Delete 方法、SeedDucha 种子全部与 postgres 版一致。
 // 种子数据走 seed_ducha.go 的包级自由函数，两套 store 同源。
 type SQLiteDataSupplyStore struct {
 	db *sql.DB
@@ -308,7 +308,7 @@ func (s *SQLiteDataSupplyStore) scanSourceRow(row *sql.Row) (*DataSourceRecord, 
 	return rec, nil
 }
 
-// SeedDucha 督查场景种子数据（仅在表空时写入）。种子源与 mysql 版同源（seed_ducha.go）。
+// SeedDucha 督查场景种子数据（仅在表空时写入）。种子源与 postgres 版同源（seed_ducha.go）。
 func (s *SQLiteDataSupplyStore) SeedDucha(ctx context.Context) error {
 	var count int
 	s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM data_source`).Scan(&count)

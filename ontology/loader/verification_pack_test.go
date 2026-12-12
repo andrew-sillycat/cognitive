@@ -322,4 +322,29 @@ interfaces:
 	if _, err := LoadPack(dirEscape); err == nil || !strings.Contains(err.Error(), "inside pack root") {
 		t.Fatalf("expected LoadPack to reject ../ path escape, got: %v", err)
 	}
+
+	// OperationalFile round-trip & reserved operational type rejection in LoadPack (Phase 2)
+	dirOp := writeMinimalPack(t, "operational_file: ontology/operational.yaml\n", "", "", "conflict_gap")
+	if err := os.WriteFile(filepath.Join(dirOp, "ontology", "operational.yaml"), []byte(`
+operational:
+  case_policy:
+    isolation_scope: branch_org
+    require_sod_reviewer: true
+  issue_policy:
+    require_three_layer_mitigation_on_high_risk: true
+    waiver_approver_roles: [cro]
+    high_waiver_rate_threshold: "0.15"
+  proposal_policy:
+    enforce_proposal_write_gate: true
+    human_only_properties: [Org.id]
+`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	loadedOp, err := LoadPack(dirOp)
+	if err != nil {
+		t.Fatalf("LoadPack with operational_file failed: %v", err)
+	}
+	if loadedOp.Model.Operational == nil || !loadedOp.Model.RequiresProposalWriteGate() || !loadedOp.Model.IsHumanOnlyProperty("Org", "id") {
+		t.Fatalf("operational_file not merged properly: %+v", loadedOp.Model.Operational)
+	}
 }

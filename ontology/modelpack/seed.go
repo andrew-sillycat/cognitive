@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"dintal.io/ontology/store/sqlutil"
 	"gopkg.in/yaml.v3"
 )
 
@@ -83,6 +84,7 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 		return report, nil
 	}
 
+	d := sqlutil.DetectDialect(db)
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -93,12 +95,12 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 
 	for _, sf := range seeds {
 		for _, e := range sf.SeedEntities {
-			if err := writeSeedEntity(ctx, tx, e, sourceID, manifest.Version); err != nil {
+			if err := writeSeedEntity(ctx, tx, d, e, sourceID, manifest.Version); err != nil {
 				return nil, fmt.Errorf("entity %s: %w", e.ID, err)
 			}
 		}
 		for _, r := range sf.SeedRelations {
-			if err := writeSeedRelation(ctx, tx, r, manifest.Version); err != nil {
+			if err := writeSeedRelation(ctx, tx, d, r, manifest.Version); err != nil {
 				return nil, fmt.Errorf("relation %s: %w", r.ID, err)
 			}
 		}
@@ -107,40 +109,39 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 	return report, tx.Commit()
 }
 
-func writeSeedEntity(ctx context.Context, tx *sql.Tx, e SeedEntity, sourceID, version string) error {
+func writeSeedEntity(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, e SeedEntity, sourceID, version string) error {
 	identity := extractIdentity(e.Props)
 	identityJSON, _ := json.Marshal(identity)
 	propsJSON, _ := json.Marshal(e.Props)
 	contentHash := computeEntityHash(e.EntityType, e.Props)
 	lifecycle := mapLifecycleState(e.LifecycleState)
 
-	_, err := tx.ExecContext(ctx,
+	_, err := execDialect(ctx, tx, d,
 		`INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props,
 		                     content_hash, lifecycle_state, sync_state, business_state, schema_version)
 		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'synced', '', ?)
-		 ON DUPLICATE KEY UPDATE
-		   props=VALUES(props),
-		   content_hash=VALUES(content_hash),
-		   lifecycle_state=VALUES(lifecycle_state),
-		   sync_state=VALUES(sync_state),
-		   schema_version=VALUES(schema_version)`,
+		 ON CONFLICT (id) DO UPDATE SET
+		   props=EXCLUDED.props,
+		   content_hash=EXCLUDED.content_hash,
+		   lifecycle_state=EXCLUDED.lifecycle_state,
+		   sync_state=EXCLUDED.sync_state,
+		   schema_version=EXCLUDED.schema_version`,
 		e.ID, e.EntityType, "default", sourceID, identityJSON, propsJSON,
 		contentHash, lifecycle, version,
 	)
 	return err
 }
 
-func writeSeedRelation(ctx context.Context, tx *sql.Tx, r SeedRelation, version string) error {
+func writeSeedRelation(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, r SeedRelation, version string) error {
 	propsJSON, _ := json.Marshal(r.Props)
-	_, err := tx.ExecContext(ctx,
+	_, err := execDialect(ctx, tx, d,
 		`INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id,
-		                              properties, discovery_mode, lifecycle_state, schema_version)
-		 VALUES (?, 'default', ?, ?, ?, ?, 'explicit', 'active', ?)
-		 ON DUPLICATE KEY UPDATE
-		   properties=VALUES(properties),
-		   discovery_mode=VALUES(discovery_mode),
-		   lifecycle_state=VALUES(lifecycle_state),
-		   schema_version=VALUES(schema_version)`,
+		                              properties, lifecycle_state, schema_version)
+		 VALUES (?, 'default', ?, ?, ?, ?, 'active', ?)
+		 ON CONFLICT (relation_id) DO UPDATE SET
+		   properties=EXCLUDED.properties,
+		   lifecycle_state=EXCLUDED.lifecycle_state,
+		   schema_version=EXCLUDED.schema_version`,
 		r.ID, r.Source, r.RelationType, r.Target, propsJSON, version,
 	)
 	return err

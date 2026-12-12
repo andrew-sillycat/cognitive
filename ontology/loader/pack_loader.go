@@ -113,6 +113,16 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
+	if manifest.OperationalFile != "" {
+		bytes, err := readPackSubfile(rootPath, manifest.OperationalFile, "operational")
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeOperationalFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.OperationalFile, err)
+		}
+	}
+
 	if manifest.StructTypesFile != "" {
 		bytes, err := readPackSubfile(rootPath, manifest.StructTypesFile, "struct types")
 		if err != nil {
@@ -369,7 +379,8 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		return nil, err
 	}
 
-	// 统一静态完整性与高风险核验门禁（与 LoadYAML / Kernel.Apply 同源，存在 Error 一律拒绝加载）
+	// 统一归一化与静态完整性/高风险核验门禁（与 LoadYAML / Kernel.Apply 同源，存在 Error 一律拒绝加载）
+	normalizeGovernanceAndOperational(model)
 	if err := enforceModelCheck(model); err != nil {
 		return nil, err
 	}
@@ -476,6 +487,26 @@ func mergeGovernanceFile(b []byte, model *schema.OntologyModel) error {
 	}
 	g := *file.Governance
 	model.Governance = &g
+	return nil
+}
+
+type operationalFile struct {
+	Operational *schema.OperationalSpecDef `yaml:"operational"`
+}
+
+func mergeOperationalFile(b []byte, model *schema.OntologyModel) error {
+	if model.Operational != nil {
+		return fmt.Errorf("operational declared multiple times")
+	}
+	var file operationalFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	if file.Operational == nil {
+		return fmt.Errorf("operational block is empty")
+	}
+	op := *file.Operational
+	model.Operational = &op
 	return nil
 }
 

@@ -107,7 +107,7 @@ const (
 	IngestModeModeling = "modeling"
 )
 
-// IngestTaskStore 任务持久化。Phase 1 Mem，生产换 MySQL（接口不变）。
+// IngestTaskStore 任务持久化。测试用 Mem，生产走 SQLIngestTaskStore（PostgreSQL/SQLite）。
 type IngestTaskStore interface {
 	Create(ctx context.Context, t *IngestTask) error
 	Get(ctx context.Context, id string) (*IngestTask, error)

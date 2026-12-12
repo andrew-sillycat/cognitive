@@ -7,19 +7,21 @@ import (
 	"fmt"
 	"sort"
 	"time"
+
+	"dintal.io/ontology/store/sqlutil"
 )
 
 // SQLScheduleStore persists the rich harvest schedule contract as JSON while
-// keeping the table schema independent from the MySQL/SQLite dialect.
+// keeping the table schema independent from the PostgreSQL/SQLite dialect.
 type SQLScheduleStore struct {
-	db *sql.DB
+	db *sqlutil.DB
 }
 
 func NewSQLScheduleStore(ctx context.Context, db *sql.DB) (*SQLScheduleStore, error) {
 	if db == nil {
 		return nil, fmt.Errorf("harvestschedule: database is nil")
 	}
-	store := &SQLScheduleStore{db: db}
+	store := &SQLScheduleStore{db: sqlutil.Wrap(db)}
 	if _, err := db.ExecContext(ctx, `
 CREATE TABLE IF NOT EXISTS harvest_schedule (
   id VARCHAR(191) PRIMARY KEY,

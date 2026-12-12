@@ -73,6 +73,7 @@ func ValidateModel(m *schema.OntologyModel) *ModelValidationReport {
 
 	checkModelHeader(m, report)
 	checkGovernanceAndEvidenceNodes(m, report)
+	checkOperationalNamespace(m, report)
 	checkStructTypes(m, report)
 	checkInterfaces(m, report)
 	checkStorageBindings(m, report)

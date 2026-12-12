@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// MemTermStore 内存实现的 TermStore（开发期用，后续替换为 MySQL）
+// MemTermStore 内存实现的 TermStore（测试/降级用，生产走 PostgreSQL/SQLite）
 type MemTermStore struct {
 	mu    sync.RWMutex
 	items []GlossaryTerm

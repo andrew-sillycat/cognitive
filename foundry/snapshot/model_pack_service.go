@@ -24,7 +24,7 @@ import (
 // 职责：本地实例换包工作台 8 端点的业务层 —— 导入/导出/换包测试/核对/diff/缓存兜底。
 // 不是市场（市场归 T-013）。兼容性判定全在本服务（红线 4）。
 //
-// 驱动无关：取 *sql.DB（MySQL/SQLite 均可，modelpack.Install/ListInstalled 是 *sql.DB 接口），
+// 驱动无关：取 *sql.DB（PostgreSQL/SQLite 均可，modelpack.Install/ListInstalled 是 *sql.DB 接口），
 // 取 *Live 做热换，取 repoRoot 做导入包落地目录与导出包源目录定位。
 type ModelPackService struct {
 	db       *sql.DB

@@ -41,8 +41,8 @@ func countPrimaryDomainEntities(entities map[string]schema.EntityTypeDef) int {
 	count := 0
 	for _, et := range entities {
 		switch et.ObjectKind {
-		case schema.ObjectKindDict, schema.ObjectKindDomain:
-			// 受控字典与分类类目不计入主业务领域实体上限。
+		case schema.ObjectKindDict, schema.ObjectKindDomain, schema.ObjectKindOperational:
+			// 受控字典、分类类目与作业运营对象不计入主业务领域实体上限。
 			continue
 		default:
 			count++
@@ -141,7 +141,7 @@ func checkGovernanceAndEvidenceNodes(m *schema.OntologyModel, r *ModelValidation
 		names := sortedEntityNames(m.EntityTypes)
 		for _, ename := range names {
 			et := m.EntityTypes[ename]
-			if et.ObjectKind == schema.ObjectKindDict {
+			if et.ObjectKind == schema.ObjectKindDict || et.ObjectKind == schema.ObjectKindOperational {
 				continue
 			}
 			loc := fmt.Sprintf("entity.%s.conflict_strategy", ename)

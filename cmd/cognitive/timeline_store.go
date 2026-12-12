@@ -5,15 +5,15 @@ import (
 
 	aipask "dintal.io/harvest/aip/ask"
 	instances "dintal.io/harvest/foundry/instances"
-	mysqlstore "dintal.io/ontology/store/mysql"
+	pgstore "dintal.io/ontology/store/postgres"
 )
 
 type ontologyTimelineStore struct {
-	store *mysqlstore.EventStore
+	store *pgstore.EventStore
 }
 
 func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query instances.TimelineEventQuery) ([]instances.TimelineEventRecord, int, error) {
-	records, total, err := s.store.QueryTimelineEvents(ctx, mysqlstore.TimelineEventQuery{
+	records, total, err := s.store.QueryTimelineEvents(ctx, pgstore.TimelineEventQuery{
 		InstanceID:    query.InstanceID,
 		EntityTypeKey: query.EntityTypeKey,
 		Limit:         query.Limit,
@@ -47,7 +47,7 @@ func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query in
 	return out, total, nil
 }
 
-func convertTimelineEvidenceRefs(refs []mysqlstore.TimelineEvidenceRef) []instances.TimelineEvidenceRef {
+func convertTimelineEvidenceRefs(refs []pgstore.TimelineEvidenceRef) []instances.TimelineEvidenceRef {
 	if len(refs) == 0 {
 		return nil
 	}
@@ -58,16 +58,14 @@ func convertTimelineEvidenceRefs(refs []mysqlstore.TimelineEvidenceRef) []instan
 	return out
 }
 
-// mysqlQAIndexAdapter 把 mysqlstore.QAIndexStore 适配到 aipask.QAIndexWriter。
-// aipask.QAIndexRecord 已改为后端无关类型，此处翻译为 mysqlstore 同名 record。
-type mysqlQAIndexAdapter struct {
-	store *mysqlstore.QAIndexStore
+type postgresQAIndexAdapter struct {
+	store *pgstore.QAIndexStore
 }
 
-func (a *mysqlQAIndexAdapter) Insert(ctx context.Context, records []aipask.QAIndexRecord) error {
-	rows := make([]mysqlstore.QAIndexRecord, 0, len(records))
+func (a *postgresQAIndexAdapter) Insert(ctx context.Context, records []aipask.QAIndexRecord) error {
+	rows := make([]pgstore.QAIndexRecord, 0, len(records))
 	for _, r := range records {
-		rows = append(rows, mysqlstore.QAIndexRecord{
+		rows = append(rows, pgstore.QAIndexRecord{
 			TraceID:    r.TraceID,
 			TenantID:   r.TenantID,
 			EntityType: r.EntityType,
