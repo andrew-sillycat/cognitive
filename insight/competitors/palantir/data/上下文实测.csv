@@ -1,0 +1,12 @@
+﻿场景,追问模型调用数,携带历史轮数,服务结果
+entity,1,1,ok
+relation,1,1,ok
+same_version,1,1,ok
+new_version,1,0,ok
+domain,1,0,ok
+draft3,1,1,ok
+draft4,1,0,ok
+owner,0,NA,conversation not found
+unknown,0,NA,unknown published definition
+new_chat,1,0,ok
+wide,1,1,ok

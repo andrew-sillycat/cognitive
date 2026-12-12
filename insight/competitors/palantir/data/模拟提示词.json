@@ -1,0 +1,68 @@
+{
+  "entity": {
+    "history": [
+      {
+        "question": "旧问题标记",
+        "answer": "旧回答标记"
+      }
+    ],
+    "published_definitions": "生效本体 example · 1\n实体 发票（Invoice）\n字段 0 个　",
+    "question": "请解释当前定义"
+  },
+  "relation": {
+    "history": [
+      {
+        "question": "旧问题标记",
+        "answer": "旧回答标记"
+      }
+    ],
+    "published_definitions": "生效本体 example · 1\n关系 owns　Person / Organization → Account 1:N\n关系字段 0 个　",
+    "question": "请解释当前定义"
+  },
+  "same_version": {
+    "history": [
+      {
+        "question": "旧问题标记",
+        "answer": "旧回答标记"
+      }
+    ],
+    "published_definitions": "生效本体 example · 1\n实体 新定义（Account）\n字段 0 个　\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "new_version": {
+    "published_definitions": "生效本体 example · 2\n实体 账户（Account）\n标识字段　id\n字段 1 个　id（string · 必填）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "domain": {
+    "published_definitions": "生效本体 other · 1\n实体 账户（Account）\n标识字段　id\n字段 1 个　id（string · 必填）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "draft3": {
+    "history": [
+      {
+        "question": "旧问题标记",
+        "answer": "旧回答标记"
+      }
+    ],
+    "published_definitions": "生效本体 example · 1\n实体 账户（Account）\n标识字段　id\n字段 1 个　id（string · 必填）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "draft4": {
+    "published_definitions": "生效本体 example · 1\n实体 账户（Account）\n标识字段　id\n字段 1 个　id（string · 必填）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "new_chat": {
+    "published_definitions": "生效本体 example · 1\n实体 账户（Account）\n标识字段　id\n字段 1 个　id（string · 必填）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  },
+  "wide": {
+    "history": [
+      {
+        "question": "旧问题标记",
+        "answer": "旧回答标记"
+      }
+    ],
+    "published_definitions": "生效本体 example · 1\n实体 Account\n字段 21 个　a00（string）、a01（string）、a02（string）、a03（string）、a04（string）、a05（string）、a06（string）、a07（string）、a08（string）、a09（string）、a10（string）、a11（string）、a12（string）、a13（string）、a14（string）、a15（string）、a16（string）、a17（string）、a18（string）、a19（string） 等（仅列前 20 项）\n直接关联　owns　Person / Organization → Account 1:N",
+    "question": "请解释当前定义"
+  }
+}

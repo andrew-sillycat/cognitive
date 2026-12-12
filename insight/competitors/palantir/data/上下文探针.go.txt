@@ -1,0 +1,99 @@
+package copilot
+
+import (
+	"context"
+	"dintal.io/ontology/schema"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestResearchContext(t *testing.T) {
+	for _, mode := range []string{"entity", "relation", "same_version", "new_version", "domain", "draft3", "draft4", "owner", "unknown", "new_chat", "wide"} {
+		var prompts []string
+		s, live := openCopilot(t, chatFunc(func(_ context.Context, p string) (string, error) {
+			prompts = append(prompts, p)
+			return "旧回答标记", nil
+		}))
+		account := &Reference{Kind: "entity", ID: "Account"}
+		first, err := s.Send(t.Context(), "a", Request{Message: "旧问题标记", Context: account})
+		if err != nil {
+			t.Fatal(err)
+		}
+		q := Request{ConversationID: first.ID, Context: account, Message: "请解释当前定义"}
+		m := *live.CurrentModel()
+		m.EntityTypes = map[string]schema.EntityTypeDef{"Account": m.EntityTypes["Account"], "Invoice": {Alias: "发票"}}
+		owner := "a"
+		var expected error
+		switch mode {
+		case "entity":
+			q.Context = &Reference{Kind: "entity", ID: "Invoice"}
+		case "relation":
+			q.Context = &Reference{Kind: "relation", ID: "owns"}
+		case "same_version":
+			m.EntityTypes["Account"] = schema.EntityTypeDef{Alias: "新定义"}
+		case "new_version":
+			m.Version = "2"
+		case "domain":
+			m.Domain = "other"
+		case "draft3", "draft4":
+			n := 3
+			if mode == "draft4" {
+				n = 4
+			}
+			for i := 0; i < n; i++ {
+				_, e := s.Send(t.Context(), "a", Request{ConversationID: first.ID, Context: &Reference{Kind: "draft_entity", ID: "Account"}, Message: "草稿问题", LocalSummary: "草稿标记"})
+				if e != nil {
+					t.Fatal(e)
+				}
+			}
+		case "owner":
+			owner = "b"
+			expected = ErrNotFound
+		case "unknown":
+			q.Context = &Reference{Kind: "entity", ID: "Missing"}
+			expected = ErrUnknownRef
+		case "new_chat":
+			q.ConversationID = ""
+		case "wide":
+			p := map[string]schema.PropertyDef{"z_deadline": {Type: "date", Required: true}}
+			for i := 0; i < 20; i++ {
+				p[fmt.Sprintf("a%02d", i)] = schema.PropertyDef{Type: "string"}
+			}
+			m.EntityTypes["Account"] = schema.EntityTypeDef{Properties: p}
+		}
+		live.SetModel(&m)
+		_, err = s.Send(t.Context(), owner, q)
+		if !errors.Is(err, expected) {
+			t.Fatal(mode, err)
+		}
+		if err != nil {
+			if len(prompts) != 1 {
+				t.Fatal(mode)
+			}
+			t.Logf("CTX|%s|0|NA|%v", mode, err)
+			continue
+		}
+		if len(prompts) != 2 {
+			t.Fatal(mode)
+		}
+		var payload struct {
+			History []map[string]string
+			Def     string `json:"published_definitions"`
+		}
+		if e := json.Unmarshal([]byte(prompts[1]), &payload); e != nil {
+			t.Fatal(e)
+		}
+		want := map[string]int{"entity": 1, "relation": 1, "same_version": 1, "draft3": 1, "wide": 1}[mode]
+		if len(payload.History) != want || strings.Contains(prompts[1], "草稿") {
+			t.Fatal(mode, prompts[1])
+		}
+		if mode == "wide" && (strings.Contains(payload.Def, "z_deadline") || !strings.Contains(payload.Def, "仅列前 20 项")) {
+			t.Fatal(payload.Def)
+		}
+		t.Logf("CTX|%s|1|%d|ok", mode, len(payload.History))
+		t.Logf("RAW|%s|%s", mode, prompts[1])
+	}
+}
