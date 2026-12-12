@@ -181,6 +181,9 @@ entity_types:
 
 relations:
   - type: equity_ownership
+    direction: directed
+    forward_label: 被投资企业
+    reverse_label: 股东
     alias: 股权出资
     source_entity: CreditSubject
     target_entity: Organization
@@ -189,6 +192,9 @@ relations:
       - { name: share_bps, type: rate_bps, required: true }
       - { name: paid_in_fen, type: money_fen }
   - type: governance_role
+    direction: directed
+    forward_label: 任职企业
+    reverse_label: 任职人员
     alias: 治理任职
     source_entity: NaturalPerson
     target_entity: Organization
@@ -197,6 +203,9 @@ relations:
     properties:
       - { name: role, type: string, required: true }
   - type: actual_control
+    direction: directed
+    forward_label: 受控或受益企业
+    reverse_label: 控制人或受益人
     alias: 实际控制与受益
     source_entity: CreditSubject
     target_entity: Organization
@@ -205,6 +214,9 @@ relations:
       adjudication_mode: human_only
       require_five_anchors: true
   - type: facility_mitigation
+    direction: directed
+    forward_label: 增信融资项
+    reverse_label: 增信提供方
     alias: 融资增信担保
     source_entity: GuaranteeProvider
     target_entity: CreditFacility
@@ -213,6 +225,9 @@ relations:
       - { name: nature, type: string, required: true }
       - { name: amount_fen, type: money_fen }
   - type: external_guarantee
+    direction: directed
+    forward_label: 被担保企业
+    reverse_label: 担保方
     alias: 对外担保
     source_entity: CreditSubject
     target_entity: Organization
@@ -226,6 +241,9 @@ relations:
       resolution_strategy: conservative_max
       max_source_age_days: 30
   - type: implicit_affiliation
+    direction: undirected
+    forward_label: 疑似关联方
+    reverse_label: 疑似关联方
     alias: 疑似隐性关联线索
     link_kind: derived_clue
     source_entity: CreditSubject

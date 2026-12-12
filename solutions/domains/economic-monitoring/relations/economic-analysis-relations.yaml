@@ -13,6 +13,9 @@ spec:
       from: economic-monitoring-series
       to: economic-analysis-year-edition
       cardinality: one_to_many
+      direction: directed
+      forward_label: 年度版本
+      reverse_label: 所属监测序列
       semantics: 序列按年度发布方法和知识版本
 
     - id: year-edition-has-methodology-revision
@@ -20,6 +23,9 @@ spec:
       from: economic-analysis-year-edition
       to: methodology-revision
       cardinality: one_to_many
+      direction: directed
+      forward_label: 方法修订
+      reverse_label: 所属年度版本
       semantics: 年度内允许出现不重叠的口径修订
 
     - id: year-edition-uses-indicator-set
@@ -27,6 +33,9 @@ spec:
       from: economic-analysis-year-edition
       to: indicator-set-edition
       cardinality: many_to_one
+      direction: directed
+      forward_label: 采用的指标集版本
+      reverse_label: 采用该指标集的年度版本
       semantics: 年度分析默认使用一个指标体系版本
 
     - id: methodology-revision-uses-indicator-set
@@ -34,6 +43,9 @@ spec:
       from: methodology-revision
       to: indicator-set-edition
       cardinality: many_to_one
+      direction: directed
+      forward_label: 绑定的指标集版本
+      reverse_label: 引用该指标集的方法修订
       semantics: 每次方法修订绑定精确指标体系
 
     - id: release-belongs-to-year-edition
@@ -41,6 +53,9 @@ spec:
       from: monitoring-release
       to: economic-analysis-year-edition
       cardinality: many_to_one
+      direction: directed
+      forward_label: 所属年度版本
+      reverse_label: 监测发布
       semantics: 月度、季度和年度发布都归属一个年度版本
 
     - id: release-uses-methodology-revision
@@ -48,6 +63,9 @@ spec:
       from: monitoring-release
       to: methodology-revision
       cardinality: many_to_one
+      direction: directed
+      forward_label: 采用的方法修订
+      reverse_label: 采用该修订的发布
       semantics: 发布必须锁定其统计截止日有效的方法修订
 
     - id: indicator-set-includes-version
@@ -55,6 +73,9 @@ spec:
       from: indicator-set-edition
       to: indicator-definition-version
       cardinality: many_to_many
+      direction: directed
+      forward_label: 收录的指标版本
+      reverse_label: 所属指标集版本
       semantics: 指标体系由不可变指标口径版本组成
 
     - id: indicator-version-implements-concept
@@ -62,6 +83,9 @@ spec:
       from: indicator-definition-version
       to: indicator-concept
       cardinality: many_to_one
+      direction: directed
+      forward_label: 对应指标概念
+      reverse_label: 实现该概念的版本
       semantics: 多个历史口径可以实现同一个稳定业务概念
 
     - id: indicator-version-belongs-to-industry
@@ -69,6 +93,9 @@ spec:
       from: indicator-definition-version
       to: industry-definition
       cardinality: many_to_one
+      direction: directed
+      forward_label: 所属行业
+      reverse_label: 行业指标版本
       semantics: 指标口径归属于其统计行业
 
     - id: indicator-version-transition
@@ -76,6 +103,9 @@ spec:
       from: indicator-definition-version
       to: indicator-definition-version
       cardinality: many_to_many
+      direction: directed
+      forward_label: 关联的口径版本
+      reverse_label: 引用本口径的版本
       relation_types:
         - same_as
         - renamed_from
@@ -90,6 +120,9 @@ spec:
       from: comparability-bridge
       to: indicator-definition-version
       cardinality: many_to_many
+      direction: directed
+      forward_label: 涉及的指标版本
+      reverse_label: 可比性桥接记录
       semantics: 人工审核的桥接决定历史口径如何进入同一趋势
 
     - id: release-includes-indicator-fact
@@ -97,6 +130,9 @@ spec:
       from: monitoring-release
       to: indicator-fact
       cardinality: many_to_many
+      direction: directed
+      forward_label: 发布的指标事实
+      reverse_label: 收录该事实的发布
       semantics: 发布通过事实清单锁定采用的事实版本
       invariants:
         - 只允许 verified 事实
@@ -106,6 +142,9 @@ spec:
       from: monitoring-release
       to: industry-performance
       cardinality: one_to_many
+      direction: directed
+      forward_label: 行业表现
+      reverse_label: 所属监测发布
       semantics: 发布锁定十大行业运行快照
 
     - id: indicator-fact-observes-indicator-version
@@ -113,6 +152,9 @@ spec:
       from: indicator-fact
       to: indicator-definition-version
       cardinality: many_to_one
+      direction: directed
+      forward_label: 采用的指标版本
+      reverse_label: 对应指标事实
       semantics: 事实必须引用当期有效的指标口径
 
     - id: indicator-fact-observed-in-period
@@ -120,6 +162,9 @@ spec:
       from: indicator-fact
       to: period
       cardinality: many_to_one
+      direction: directed
+      forward_label: 统计期
+      reverse_label: 当期指标事实
       semantics: 数值与统计期间分离
 
     - id: indicator-fact-supports-industry-analysis
@@ -127,6 +172,9 @@ spec:
       from: indicator-fact
       to: industry-performance
       cardinality: many_to_many
+      direction: directed
+      forward_label: 支撑的行业表现
+      reverse_label: 依据的指标事实
       relation_type: supports_analysis_of
       semantics: 核算指标事实用于解释行业运行，不是行业静态属性
 
@@ -135,6 +183,9 @@ spec:
       from: trend-segment
       to: indicator-fact
       cardinality: one_to_many
+      direction: directed
+      forward_label: 分段内的指标事实
+      reverse_label: 所属趋势分段
       semantics: 趋势段只能包含直接可比或已批准桥接的事实
 
     - id: contribution-derived-from-fact
@@ -142,6 +193,9 @@ spec:
       from: contribution-result
       to: indicator-fact
       cardinality: many_to_many
+      direction: directed
+      forward_label: 计算依据的指标事实
+      reverse_label: 派生贡献结果
       relation_type: derived_from
       semantics: 贡献结果保存所有输入事实和计算 Trace
 
@@ -150,6 +204,9 @@ spec:
       from: contribution-result
       to: industry-performance
       cardinality: many_to_one
+      direction: directed
+      forward_label: 解释的行业表现
+      reverse_label: 贡献结果
       relation_type: contributes_to
       semantics: 拉动或拖累结果用于解释行业变化
 
@@ -158,6 +215,9 @@ spec:
       from: analysis-claim
       to: any-business-subject
       cardinality: many_to_many
+      direction: directed
+      forward_label: 解释的观察主体
+      reverse_label: 相关分析主张
       relation_types: [explains, contributes_to, associated_with, may_explain]
       semantics: 未经人工确认不得使用强因果 causes
 
@@ -166,6 +226,9 @@ spec:
       from: analysis-claim
       to: indicator-fact
       cardinality: many_to_many
+      direction: directed
+      forward_label: 支撑事实
+      reverse_label: 支持的分析主张
       relation_type: supported_by
       semantics: 主张至少引用一个已确认事实
 
@@ -174,6 +237,9 @@ spec:
       from: risk-signal
       to: assessment
       cardinality: many_to_many
+      direction: directed
+      forward_label: 依据的评估
+      reverse_label: 相关风险信号
       relation_type: based_on
 
     - id: recommendation-addresses-risk
@@ -181,6 +247,9 @@ spec:
       from: recommendation
       to: risk-signal
       cardinality: many_to_many
+      direction: directed
+      forward_label: 响应的风险信号
+      reverse_label: 应对建议
       relation_type: addresses
 
     - id: report-projects-release
@@ -188,5 +257,8 @@ spec:
       from: report-version
       to: monitoring-release
       cardinality: many_to_one
+      direction: directed
+      forward_label: 对应监测发布
+      reverse_label: 相关报告版本
       relation_type: projects
       semantics: 报告是发布快照的投影，不反向成为事实源

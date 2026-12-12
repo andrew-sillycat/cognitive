@@ -11,6 +11,9 @@ spec:
     from: enterprise
     to: business-group
     cardinality: one_to_many
+    direction: directed
+    forward_label: 业务群
+    reverse_label: 所属企业
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -19,6 +22,9 @@ spec:
     from: business-group
     to: business-unit
     cardinality: one_to_many
+    direction: directed
+    forward_label: 业务单元
+    reverse_label: 所属业务群
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -27,6 +33,9 @@ spec:
     from: business-track
     to: opportunity
     cardinality: one_to_many
+    direction: directed
+    forward_label: 赛道商机
+    reverse_label: 所属赛道
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -35,6 +44,9 @@ spec:
     from: business-track
     to: project
     cardinality: one_to_many
+    direction: directed
+    forward_label: 赛道项目
+    reverse_label: 所属赛道
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -43,6 +55,9 @@ spec:
     from: customer
     to: opportunity
     cardinality: one_to_many
+    direction: directed
+    forward_label: 客户商机
+    reverse_label: 所属客户
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -51,6 +66,9 @@ spec:
     from: opportunity
     to: contract
     cardinality: one_to_one
+    direction: directed
+    forward_label: 转化合同
+    reverse_label: 来源商机
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -59,6 +77,9 @@ spec:
     from: contract
     to: project
     cardinality: one_to_many
+    direction: directed
+    forward_label: 覆盖项目
+    reverse_label: 所属合同
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -67,6 +88,9 @@ spec:
     from: project
     to: customer
     cardinality: many_to_one
+    direction: directed
+    forward_label: 服务客户
+    reverse_label: 服务项目
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -75,6 +99,9 @@ spec:
     from: contract
     to: receivable
     cardinality: one_to_many
+    direction: directed
+    forward_label: 应收款项
+    reverse_label: 来源合同
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -83,6 +110,9 @@ spec:
     from: metric-observation
     to: enterprise
     cardinality: many_to_one
+    direction: directed
+    forward_label: 观测企业
+    reverse_label: 企业指标观测
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -91,6 +121,9 @@ spec:
     from: metric-observation
     to: business-track
     cardinality: many_to_one
+    direction: directed
+    forward_label: 观测赛道
+    reverse_label: 赛道指标观测
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -99,6 +132,9 @@ spec:
     from: metric-observation
     to: period
     cardinality: many_to_one
+    direction: directed
+    forward_label: 观测期间
+    reverse_label: 期间指标观测
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -107,6 +143,9 @@ spec:
     from: metric-observation
     to: metric-definition
     cardinality: many_to_one
+    direction: directed
+    forward_label: 使用的指标定义
+    reverse_label: 对应指标观测
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -115,6 +154,9 @@ spec:
     from: risk-issue
     to: project
     cardinality: many_to_many
+    direction: directed
+    forward_label: 受影响项目
+    reverse_label: 项目风险
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -123,6 +165,9 @@ spec:
     from: risk-issue
     to: evidence
     cardinality: many_to_many
+    direction: directed
+    forward_label: 风险证据
+    reverse_label: 佐证的风险
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -131,6 +176,9 @@ spec:
     from: decision
     to: risk-issue
     cardinality: many_to_many
+    direction: directed
+    forward_label: 依据的风险
+    reverse_label: 相关决策
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -139,6 +187,9 @@ spec:
     from: decision
     to: action-item
     cardinality: one_to_many
+    direction: directed
+    forward_label: 行动事项
+    reverse_label: 来源决策
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -147,6 +198,9 @@ spec:
     from: business-review
     to: topic
     cardinality: one_to_many
+    direction: directed
+    forward_label: 复盘主题
+    reverse_label: 所属复盘
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -155,6 +209,9 @@ spec:
     from: business-review
     to: data-snapshot
     cardinality: many_to_one
+    direction: directed
+    forward_label: 使用的数据快照
+    reverse_label: 引用快照的复盘
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -163,6 +220,9 @@ spec:
     from: business-review
     to: report-artifact
     cardinality: one_to_many
+    direction: directed
+    forward_label: 产出报告
+    reverse_label: 来源复盘
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []
@@ -171,6 +231,9 @@ spec:
     from: report-artifact
     to: evidence
     cardinality: many_to_many
+    direction: directed
+    forward_label: 引用证据
+    reverse_label: 引用证据的报告
     evidence_class: proposed
     review_status: requires_source_review
     source_refs: []

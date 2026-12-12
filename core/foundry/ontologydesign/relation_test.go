@@ -131,6 +131,28 @@ func TestRequiredRelationDefinition(t *testing.T) {
 	reject(t, s, d, Change{Kind: "entity", Action: "update", Key: "Company", Direction: relationText("directed")}, ErrInvalid)
 }
 
+func TestExportRejectsAmbiguousOrDanglingRelations(t *testing.T) {
+	rel := schema.RelationDef{Type: "membership", Alias: "任职", SourceEntity: "User", TargetEntity: "Company", Direction: "directed", Cardinality: "M:N", ForwardLabel: "任职于", ReverseLabel: "聘任"}
+	dangling, ambiguous := rel, rel
+	dangling.TargetEntity = "Missing"
+	ambiguous.SourceEntity, ambiguous.SourceTypes = "", []string{"User", "User"}
+	for issue, relations := range map[string][]schema.RelationDef{
+		"type_duplicate":   {rel, rel},
+		"target_dangling":  {dangling},
+		"source_duplicate": {ambiguous},
+	} {
+		t.Run(issue, func(t *testing.T) {
+			m := exampleModel()
+			m.Relations = relations
+			s := openStore(t, ":memory:", snapshot.NewLive(m))
+			d := read(t, s, "a")
+			if b, err := s.Export(t.Context(), "a", d.Base, d.Revision); !errors.Is(err, ErrInvalid) || len(b) > 0 || !strings.Contains(err.Error(), "[relation."+issue+"]") {
+				t.Fatalf("invalid export: %s %v", b, err)
+			}
+		})
+	}
+}
+
 func TestIncompleteLegacyRelationRequiresRepair(t *testing.T) {
 	m := exampleModel()
 	m.Relations = []schema.RelationDef{{Type: "membership", SourceEntity: "User", TargetEntity: "Company", Cardinality: "unknown"}}

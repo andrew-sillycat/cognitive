@@ -180,75 +180,101 @@ func checkPolicyPacks(m *schema.OntologyModel, logicIDs map[string]struct{}, r *
 	}
 }
 
+// ValidateRelationDefinitions protects persistence and draft export without
+// requiring unrelated parts of a draft to be ready for publication.
+func ValidateRelationDefinitions(m *schema.OntologyModel) error {
+	if m == nil {
+		return fmt.Errorf("model is nil")
+	}
+	seen := make(map[string]struct{}, len(m.Relations))
+	var report ModelValidationReport
+	for i, rel := range m.Relations {
+		checkRelationDefinition(m, i, rel, seen, &report)
+	}
+	for _, issue := range report.Issues {
+		if issue.Severity == SeverityError {
+			return fmt.Errorf("[%s] %s: %s", issue.Code, issue.Location, issue.Message)
+		}
+	}
+	return nil
+}
+
+func checkRelationDefinition(m *schema.OntologyModel, i int, rel schema.RelationDef, seenTypes map[string]struct{}, r *ModelValidationReport) string {
+	loc := fmt.Sprintf("relations[%d]", i)
+	if rel.Type != "" {
+		loc = "relation." + rel.Type
+		if _, dup := seenTypes[rel.Type]; dup {
+			r.add(SeverityError, "relation.type_duplicate", loc, "关系标识 %q 重复，请改用接口、联合类型或独立标识", rel.Type)
+		}
+		seenTypes[rel.Type] = struct{}{}
+	}
+	for _, issue := range schema.RelationDefinitionIssues(rel) {
+		r.add(SeverityError, issue.Code, loc, "%s", issue.Message)
+	}
+
+	// 起点校验：支持单一 EntityType/Interface (source_entity) 或受控联合类型 (source_types)，二者互斥。
+	switch {
+	case rel.SourceEntity != "" && len(rel.SourceTypes) > 0:
+		r.add(SeverityError, "relation.source_ambiguous", loc, "specify either source_entity or source_types, not both")
+	case rel.SourceEntity == "" && len(rel.SourceTypes) == 0:
+		r.add(SeverityError, "relation.source_missing", loc, "source_entity or source_types is required")
+	case rel.SourceEntity != "":
+		if !m.IsEntityOrInterface(rel.SourceEntity) {
+			r.add(SeverityError, "relation.source_dangling", loc, "source_entity %q is neither a declared entity_type nor an interface", rel.SourceEntity)
+		}
+	default:
+		seenSrc := make(map[string]struct{}, len(rel.SourceTypes))
+		for _, st := range rel.SourceTypes {
+			if strings.TrimSpace(st) == "" {
+				r.add(SeverityError, "relation.source_missing", loc, "source_types cannot contain empty entries")
+				continue
+			}
+			if _, dup := seenSrc[st]; dup {
+				r.add(SeverityError, "relation.source_duplicate", loc, "duplicate entry %q in source_types", st)
+				continue
+			}
+			seenSrc[st] = struct{}{}
+			if !m.IsEntityOrInterface(st) {
+				r.add(SeverityError, "relation.source_dangling", loc, "source_types entry %q is neither a declared entity_type nor an interface", st)
+			}
+		}
+	}
+
+	// 终点校验：支持单一 EntityType/Interface (target_entity) 或受控联合类型 (target_types)，二者互斥。
+	switch {
+	case rel.TargetEntity != "" && len(rel.TargetTypes) > 0:
+		r.add(SeverityError, "relation.target_ambiguous", loc, "specify either target_entity or target_types, not both")
+	case rel.TargetEntity == "" && len(rel.TargetTypes) == 0:
+		r.add(SeverityError, "relation.target_missing", loc, "target_entity or target_types is required")
+	case rel.TargetEntity != "":
+		if !m.IsEntityOrInterface(rel.TargetEntity) {
+			r.add(SeverityError, "relation.target_dangling", loc, "target_entity %q is neither a declared entity_type nor an interface", rel.TargetEntity)
+		}
+	default:
+		seenDst := make(map[string]struct{}, len(rel.TargetTypes))
+		for _, tt := range rel.TargetTypes {
+			if strings.TrimSpace(tt) == "" {
+				r.add(SeverityError, "relation.target_missing", loc, "target_types cannot contain empty entries")
+				continue
+			}
+			if _, dup := seenDst[tt]; dup {
+				r.add(SeverityError, "relation.target_duplicate", loc, "duplicate entry %q in target_types", tt)
+				continue
+			}
+			seenDst[tt] = struct{}{}
+			if !m.IsEntityOrInterface(tt) {
+				r.add(SeverityError, "relation.target_dangling", loc, "target_types entry %q is neither a declared entity_type nor an interface", tt)
+			}
+		}
+	}
+
+	return loc
+}
+
 func checkRelations(m *schema.OntologyModel, materialCodes map[string]struct{}, allMappingKeys map[string]schema.SourceMappingDef, r *ModelValidationReport) {
 	seenTypes := make(map[string]struct{}, len(m.Relations))
 	for i, rel := range m.Relations {
-		loc := fmt.Sprintf("relations[%d]", i)
-		if rel.Type != "" {
-			loc = "relation." + rel.Type
-			if _, dup := seenTypes[rel.Type]; dup {
-				r.add(SeverityWarning, "relation.type_duplicate", loc, "relation type %q is declared multiple times; consider using interface or source_types/target_types polymorphic endpoints", rel.Type)
-			}
-			seenTypes[rel.Type] = struct{}{}
-		} else {
-			r.add(SeverityError, "relation.type_missing", loc, "relation type is required")
-		}
-
-		// 起点校验：支持单一 EntityType/Interface (source_entity) 或受控联合类型 (source_types)，二者互斥。
-		switch {
-		case rel.SourceEntity != "" && len(rel.SourceTypes) > 0:
-			r.add(SeverityError, "relation.source_ambiguous", loc, "specify either source_entity or source_types, not both")
-		case rel.SourceEntity == "" && len(rel.SourceTypes) == 0:
-			r.add(SeverityError, "relation.source_missing", loc, "source_entity or source_types is required")
-		case rel.SourceEntity != "":
-			if !m.IsEntityOrInterface(rel.SourceEntity) {
-				r.add(SeverityError, "relation.source_dangling", loc, "source_entity %q is neither a declared entity_type nor an interface", rel.SourceEntity)
-			}
-		default:
-			seenSrc := make(map[string]struct{}, len(rel.SourceTypes))
-			for _, st := range rel.SourceTypes {
-				if strings.TrimSpace(st) == "" {
-					r.add(SeverityError, "relation.source_missing", loc, "source_types cannot contain empty entries")
-					continue
-				}
-				if _, dup := seenSrc[st]; dup {
-					r.add(SeverityError, "relation.source_duplicate", loc, "duplicate entry %q in source_types", st)
-					continue
-				}
-				seenSrc[st] = struct{}{}
-				if !m.IsEntityOrInterface(st) {
-					r.add(SeverityError, "relation.source_dangling", loc, "source_types entry %q is neither a declared entity_type nor an interface", st)
-				}
-			}
-		}
-
-		// 终点校验：支持单一 EntityType/Interface (target_entity) 或受控联合类型 (target_types)，二者互斥。
-		switch {
-		case rel.TargetEntity != "" && len(rel.TargetTypes) > 0:
-			r.add(SeverityError, "relation.target_ambiguous", loc, "specify either target_entity or target_types, not both")
-		case rel.TargetEntity == "" && len(rel.TargetTypes) == 0:
-			r.add(SeverityError, "relation.target_missing", loc, "target_entity or target_types is required")
-		case rel.TargetEntity != "":
-			if !m.IsEntityOrInterface(rel.TargetEntity) {
-				r.add(SeverityError, "relation.target_dangling", loc, "target_entity %q is neither a declared entity_type nor an interface", rel.TargetEntity)
-			}
-		default:
-			seenDst := make(map[string]struct{}, len(rel.TargetTypes))
-			for _, tt := range rel.TargetTypes {
-				if strings.TrimSpace(tt) == "" {
-					r.add(SeverityError, "relation.target_missing", loc, "target_types cannot contain empty entries")
-					continue
-				}
-				if _, dup := seenDst[tt]; dup {
-					r.add(SeverityError, "relation.target_duplicate", loc, "duplicate entry %q in target_types", tt)
-					continue
-				}
-				seenDst[tt] = struct{}{}
-				if !m.IsEntityOrInterface(tt) {
-					r.add(SeverityError, "relation.target_dangling", loc, "target_types entry %q is neither a declared entity_type nor an interface", tt)
-				}
-			}
-		}
+		loc := checkRelationDefinition(m, i, rel, seenTypes, r)
 
 		// LinkKind 校验与规则派生线索边约束
 		switch rel.LinkKind {

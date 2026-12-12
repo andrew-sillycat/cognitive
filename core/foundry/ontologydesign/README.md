@@ -25,7 +25,7 @@
 
 ### 关系类型定义
 
-草稿返回 `relation_contract: true` 时，新建和更新关系都要有关系标识 `key`、名称 `label`、起点 `source`、终点 `target`、数量关系 `cardinality`、方向 `direction`、正向名称 `forward_label` 和反向名称 `reverse_label`。更新时以路径中的标识为准。数量关系可用 `1:1`、`1:N`、`N:1`、`M:N`，兼容 `N:M` 及英文别名。方向可用 `directed`、`undirected`，也兼容 `bidirectional`。
+草稿返回 `relation_contract: true` 时，新建和更新关系都要有关系标识 `key`、名称 `label`、起点 `source`、终点 `target`、数量关系 `cardinality`、方向 `direction`、正向名称 `forward_label` 和反向名称 `reverse_label`。更新时以路径中的标识为准。数量关系可用 `1:1`、`1:N`、`N:1`、`M:N`，兼容 `N:M`、`1:M`、`M:1` 及英文别名。方向可用 `directed`、`undirected`，也兼容 `bidirectional`。
 
 旧客户端更新时如果省略方向、正向名称或反向名称，服务会保留已有值。传空字符串、空白或 `null` 会返回 `422`。结构锁定的关系可修改名称，不能更改方向。读取旧草稿时缺项保持为空，保存该关系和导出整个草稿前需要补齐。多态、重名关系或涉及结构锁的修复需在完整模型包中完成。
 

@@ -114,3 +114,37 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 		t.Fatalf("solution provenance is incomplete: hash=%q files=%d", loaded.ContentHash, len(loaded.Files))
 	}
 }
+
+// TestIndustryRelationCatalogProjection isolates the relation contract from
+// unrelated validation of solution-specific property types.
+func TestIndustryRelationCatalogProjection(t *testing.T) {
+	paths, err := filepath.Glob("../../../solutions/domains/*/relations/*.yaml")
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("relation catalogs unavailable: %v", err)
+	}
+	for _, path := range paths {
+		t.Run(filepath.Base(path), func(t *testing.T) {
+			data, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var model schema.OntologyModel
+			assets := []loadedSolutionAsset{
+				{Kind: "OntologyProjection", Data: []byte("spec: {}")},
+				{Kind: "RelationCatalog", Path: path, Data: data},
+			}
+			if err := compileSolutionDomain(&model, "test", assets); err != nil {
+				t.Fatal(err)
+			}
+			if len(model.Relations) == 0 {
+				t.Fatal("no relations projected")
+			}
+			for _, r := range model.Relations {
+				if err := schema.ValidateRelationDefinition(r); err != nil {
+					t.Error(err)
+				}
+			}
+			t.Logf("projected %d complete relation definitions", len(model.Relations))
+		})
+	}
+}

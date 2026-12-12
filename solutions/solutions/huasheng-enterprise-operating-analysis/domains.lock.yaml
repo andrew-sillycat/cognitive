@@ -10,7 +10,7 @@ resolved:
     version: 0.1.0
     contract: public
     source: "../../domains/enterprise-operating-analysis/releases/0.1.0/release.yaml"
-    digest: sha256:56137c13c5705e08b7d30c7b8e4b7e9eaea09c65039d96c38a3bb509fc0eadfe
+    digest: sha256:787e87f047932d8bc37da635ad7c4518fad4f1cd01aabaa095d8fac3705ea34b
   capabilities: []
   skills: []
   mcps: []

@@ -41,14 +41,16 @@ func validOperationalTestBaseModel() *schema.OntologyModel {
 		},
 		Relations: []schema.RelationDef{
 			{
-				Type:         "actual_control",
+				Type:      "actual_control",
+				Direction: "directed", ForwardLabel: "实际控制的企业", ReverseLabel: "实际控制人",
 				Alias:        "实际控制",
 				SourceTypes:  []string{"Organization", "NaturalPerson"},
 				TargetEntity: "Organization",
 				Cardinality:  "N:M",
 			},
 			{
-				Type:         "implicit_affiliation",
+				Type:      "implicit_affiliation",
+				Direction: "undirected", ForwardLabel: "疑似关联企业", ReverseLabel: "疑似关联企业",
 				Alias:        "隐性关联线索",
 				LinkKind:     schema.LinkKindDerivedClue,
 				SourceEntity: "Organization",
@@ -132,7 +134,8 @@ func TestOperationalChecks_EnforceGraphIsolationAndL3DomainPurity(t *testing.T) 
 		},
 	}
 	m2.Relations = append(m2.Relations, schema.RelationDef{
-		Type:         "tracks_org",
+		Type:      "tracks_org",
+		Direction: "directed", ForwardLabel: "核查企业", ReverseLabel: "核查工单",
 		Alias:        "关联企业",
 		SourceEntity: "ReviewTicket",
 		TargetEntity: "Organization",

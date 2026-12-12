@@ -161,7 +161,17 @@ def validate_runtime_projection(solution_dir, manifest)
     relation_definitions = assets
       .select { |_path, asset| asset["kind"] == "RelationCatalog" }
       .flat_map { |path, asset| (asset.dig("spec", "definitions") || []).map { |definition| [path, definition] } }
+    relation_ids = relation_definitions.map { |_path, definition| definition["id"] }
+    assert(relation_ids.compact.uniq.length == relation_definitions.length, "#{release_path}: relation ids must be present and unique")
+    cardinalities = %w[1:1 1:N N:1 M:N N:M 1:M M:1 one_to_one one_to_many many_to_one many_to_many]
     relation_definitions.each do |path, definition|
+      id = definition["id"]
+      %w[id name forward_label reverse_label].each do |field|
+        value = definition[field]
+        assert(value.is_a?(String) && !value.strip.empty?, "#{path}: relation #{id} requires #{field}")
+      end
+      assert(cardinalities.include?(definition["cardinality"]), "#{path}: relation #{id} has missing or invalid cardinality")
+      assert(%w[directed undirected bidirectional].include?(definition["direction"]), "#{path}: relation #{id} has missing or invalid direction")
       assert(object_ids.include?(definition["from"]), "#{path}: relation #{definition['id']} has unknown from #{definition['from']}")
       assert(object_ids.include?(definition["to"]), "#{path}: relation #{definition['id']} has unknown to #{definition['to']}")
     end

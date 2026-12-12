@@ -11,9 +11,9 @@ func RelationCardinalityCode(value string) string {
 	switch value {
 	case "1:1", "one_to_one":
 		return "1:1"
-	case "1:N", "one_to_many":
+	case "1:N", "1:M", "one_to_many":
 		return "1:N"
-	case "N:1", "many_to_one":
+	case "N:1", "M:1", "many_to_one":
 		return "N:1"
 	case "M:N", "N:M", "many_to_many":
 		return "M:N"

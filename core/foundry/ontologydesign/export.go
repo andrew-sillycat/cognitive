@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"dintal.io/ontology/modelcheck"
 	"gopkg.in/yaml.v3"
 )
 
@@ -19,10 +19,8 @@ func (s *Service) Export(ctx context.Context, tenant, base string, revision int)
 	if base != d.base || revision != d.revision {
 		return nil, ErrConflict
 	}
-	for _, r := range d.model.Relations {
-		if err := schema.ValidateRelationDefinition(r); err != nil {
-			return nil, invalid("无法导出，%v", err)
-		}
+	if err := modelcheck.ValidateRelationDefinitions(d.model); err != nil {
+		return nil, invalid("无法导出，%v", err)
 	}
 	for _, b := range d.model.StorageBindings {
 		if b.ValidateDeploymentNeutral() != nil {

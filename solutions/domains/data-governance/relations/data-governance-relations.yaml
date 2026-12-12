@@ -13,6 +13,9 @@ spec:
       from: data-standard
       to: business-term
       cardinality: many_to_one
+      direction: directed
+      forward_label: 细化的业务术语
+      reverse_label: 对应数据标准
       relation_type: refines
       semantics: 数据标准落地一个业务术语，复用其标准名与同义词；一个术语可对应多个数据标准（不同口径或格式）。
       invariants:
@@ -23,6 +26,9 @@ spec:
       from: data-standard
       to: code-set
       cardinality: many_to_one
+      direction: directed
+      forward_label: 使用码表
+      reverse_label: 引用标准
       relation_type: constrained_by
       semantics: 值域为码表型的数据标准引用一个码表版本作为取值范围。
       invariants:
@@ -33,6 +39,9 @@ spec:
       from: code-set
       to: code-set-item
       cardinality: one_to_many
+      direction: directed
+      forward_label: 码值项
+      reverse_label: 所属码表
       relation_type: contains
       semantics: 码表由不可变的码值项组成。
 
@@ -41,6 +50,9 @@ spec:
       from: data-standard
       to: object-attribute
       cardinality: many_to_many
+      direction: directed
+      forward_label: 约束的对象属性
+      reverse_label: 适用数据标准
       relation_type: binds
       semantics: 数据标准约束对象属性的类型、值域与口径；多个对象属性可引用同一数据标准以保证一致。
 
@@ -49,6 +61,9 @@ spec:
       from: business-term
       to: business-term
       cardinality: many_to_many
+      direction: directed
+      forward_label: 关联术语
+      reverse_label: 引用本术语的术语
       relation_types:
         - broader_than
         - narrower_than

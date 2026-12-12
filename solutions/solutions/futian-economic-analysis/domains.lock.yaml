@@ -12,7 +12,7 @@ resolved:
       version: 0.2.0
       contract: public
       source: ../../domains/economic-monitoring/releases/0.2.0/release.yaml
-      digest: sha256:89cbe45aa223dfa61a4277645f3e851f429d729e4ad0ac4f6304b2e04d6a45df
+      digest: sha256:141d1bcaa147b09193e8f0557214da3f1efae6a9fe36bd17339f71713cd89bb8
   capabilities:
     - ref: capability://discover-sop-from-evidence
       version: 0.1.0

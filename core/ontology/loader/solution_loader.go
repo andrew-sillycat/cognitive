@@ -148,6 +148,9 @@ type solutionRelationCatalog struct {
 }
 
 type solutionRelationDefinition struct {
+	Direction     string                 `yaml:"direction"`
+	ForwardLabel  string                 `yaml:"forward_label"`
+	ReverseLabel  string                 `yaml:"reverse_label"`
 	ID            string                 `yaml:"id"`
 	Name          string                 `yaml:"name"`
 	From          string                 `yaml:"from"`
@@ -590,7 +593,13 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 				if len(relation.Invariants) > 0 {
 					description += "；约束：" + strings.Join(relation.Invariants, "；")
 				}
-				model.Relations = append(model.Relations, schema.RelationDef{Type: relation.ID, Alias: alias, Description: description, SourceEntity: relation.From, TargetEntity: relation.To, Cardinality: relation.Cardinality, Direction: "directed", Discovery: schema.RelationDiscovery{Mode: "explicit"}, Projections: relation.Projections})
+				model.Relations = append(model.Relations, schema.RelationDef{
+					Type: relation.ID, Alias: alias, Description: description,
+					SourceEntity: relation.From, TargetEntity: relation.To,
+					Cardinality: relation.Cardinality, Direction: relation.Direction,
+					ForwardLabel: relation.ForwardLabel, ReverseLabel: relation.ReverseLabel,
+					Discovery: schema.RelationDiscovery{Mode: "explicit"}, Projections: relation.Projections,
+				})
 			}
 		case "StorageBindingCatalog":
 			var catalog solutionStorageBindingCatalog

@@ -464,6 +464,10 @@ entity_types:
         required: true
 relations:
   - type: owns
+    alias: 拥有
+    direction: directed
+    forward_label: 拥有产品
+    reverse_label: 所属组织
     source_entity: Org
     target_entity: Product
     cardinality: one_to_many

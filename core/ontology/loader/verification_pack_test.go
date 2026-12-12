@@ -135,13 +135,14 @@ entities:
         validation: { required: true }
 `)
 
-	mustWrite("ontology/relations.yaml", `
+	const relations = `
 relations:
   credit_obligation:
     alias: 融资债权债务
     source_entity: CreditSubject
     target_entity: CreditFacility
     cardinality: N:M
+    direction: directed
     forward_label: 参与融资
     reverse_label: 融资参与方
     forward_api: facilities
@@ -156,6 +157,9 @@ relations:
       - { name: role, type: string, required: true }
   implicit_affiliation:
     alias: 疑似隐性关联线索
+    direction: undirected
+    forward_label: 疑似关联企业
+    reverse_label: 疑似关联企业
     link_kind: derived_clue
     source_entity: Organization
     target_entity: Organization
@@ -164,7 +168,8 @@ relations:
       mode: property_match
       source_property: contact_phone
       target_property: contact_phone
-`)
+`
+	mustWrite("ontology/relations.yaml", relations)
 
 	mustWrite("ontology/logic.yaml", `
 logic:
@@ -231,6 +236,10 @@ logic:
 		if !slices.Contains(usage.UsedByLogics, "LOGIC-SUBJECT-CHECK") {
 			t.Errorf("%s.UsedByLogics missing LOGIC-SUBJECT-CHECK: %v", entityName, usage.UsedByLogics)
 		}
+	}
+	mustWrite("ontology/relations.yaml", strings.Replace(relations, "cardinality: N:M", "", 1))
+	if _, err := LoadPack(dir); err == nil || !strings.Contains(err.Error(), "[relation.cardinality_missing]") {
+		t.Fatalf("pack with missing quantity constraint: %v", err)
 	}
 }
 
