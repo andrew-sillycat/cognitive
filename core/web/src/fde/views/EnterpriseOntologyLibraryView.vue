@@ -227,7 +227,7 @@
             <div class="detail-section"><span class="detail-label">关联关系（{{ detail.relations.length }}）</span><div class="detail-relations"><span v-for="relation in detail.relations.slice(0, 5)" :key="relation.id">{{ relation.source_entity }} <i>→</i> {{ relation.target_entity }}</span></div></div>
             <div class="detail-section"><span class="detail-label">数据来源绑定（{{ sourceBindings.length }}）</span><div v-if="sourceBindings.length" class="binding-list"><div v-for="binding in sourceBindings" :key="binding.key"><strong>{{ binding.descriptor.connector_ref }}</strong><small>{{ Object.keys(binding.field_map || {}).length }} 个字段映射</small><code v-if="binding.field_map">{{ formatFieldMap(binding.field_map) }}</code></div></div><p v-else>当前对象没有返回数据源绑定；可在数据中心继续建立字段到业务属性的映射。</p></div>
           </template>
-          <router-link class="detail-entry" :to="{ name: 'CognitiveObjectExplorer', query: { entity: selectedEntity.name } }">查看完整对象目录 <span>↗</span></router-link>
+          <router-link class="detail-entry" :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery($route.query), type: selectedEntity.name } }">查看完整对象目录 <span>↗</span></router-link>
         </template>
         <template v-else-if="selectedRelation">
           <div class="detail-kicker"><span class="asset-mark relation-mark">R</span><span>RELATION DEFINITION</span><button type="button" aria-label="关闭关系详情" @click="clearDetail">×</button></div>
@@ -246,6 +246,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import { getBindings, getBusinessMapEntities, getBusinessMapRelations, getBusinessMapSummary, getObjectDetail } from '../api/businessMap.api'
 import { getFactoryWorkspaceDiff, listFactoryWorkspaceCommits, listFactoryWorkspaceReleases, listFactoryWorkspaces, mergeFactoryWorkspaceCommits, type FactoryCommitRecord, type FactoryDiffResponse, type FactoryMergeResponse, type FactoryReleaseRecord } from '../api/factoryWorkspace.api'
 import { getKnowledgeIntoGraphOntologyTypes } from '../api/knowledgeIntoGraph.api'
