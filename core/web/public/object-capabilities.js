@@ -47,6 +47,6 @@
     window.addEventListener('storage',()=>void load(),{signal:events.signal});
     void load();return{setTab(value,notify=true){if(tabs.some(t=>t[0]===value)){tab=value;render();if(notify)config.onTabChange?.(tab)}},destroy(){active=false;events.abort();host.replaceChildren()}};
   }
-  function relations(rows){return '<div class="oc-panel oc-table-scroll"><table><thead><tr><th>Link Type</th><th>源对象</th><th></th><th>目标对象</th><th>基数</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(r.name||r.id)+'</b><code>'+esc(r.id)+'</code></td><td><code>'+esc(r.source)+'</code></td><td>→</td><td><code>'+esc(r.target)+'</code></td><td><code>'+esc(r.cardinality)+'</code></td></tr>').join('')+'</tbody></table>'+(!rows.length?'<div class="oc-empty">当前快照没有匹配关系声明</div>':'')+'</div>'}
+  function relations(rows){return '<div class="oc-panel oc-table-scroll"><table><thead><tr><th>Link Type</th><th>源对象</th><th></th><th>目标对象</th><th>数量关系</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(r.name||r.id)+'</b><code>'+esc(r.id)+'</code></td><td><code>'+esc(r.source)+'</code></td><td>→</td><td><code>'+esc(r.target)+'</code></td><td><code>'+esc(r.cardinality)+'</code></td></tr>').join('')+'</tbody></table>'+(!rows.length?'<div class="oc-empty">当前快照没有匹配关系声明</div>':'')+'</div>'}
   window.CognitiveObjectCapabilities={mount,relations};
 })();

@@ -50,6 +50,7 @@ export interface RelationProperty {
 }
 
 export interface RelationOptions {
+  direction?: string
   mapping?: RelationMapping
   forward_label?: string
   reverse_label?: string
@@ -62,7 +63,6 @@ export interface RelationOptions {
 
 export interface DesignRelation extends Definition, RelationOptions {
   structure_lock?: string
-  direction?: string
   discovery?: string
   derivation?: string
   link_kind?: string
@@ -78,6 +78,7 @@ export interface DesignRelation extends Definition, RelationOptions {
 
 export interface OntologyDraft {
   relation_design?: boolean
+  relation_contract?: boolean
   object_wizard?: boolean
   sample_model?: boolean
   domain: string
@@ -136,7 +137,7 @@ async function request(path = '', init?: RequestInit) {
 
 async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> {
   const doc = await (await request(path, init)).json()
-  // A running pre-Struct server can still edit objects and links. New servers
+  // A running pre-Struct server can still edit objects and existing links. New servers
   // always return the built-ins, even when the model has no custom structs.
   if (doc && doc.structs === undefined && doc.removed_structs === undefined) {
     doc.structs = []
@@ -152,7 +153,13 @@ export function getOntologyDraft() {
   return readDraft()
 }
 
-export function saveOntologyDraft({ base, revision }: OntologyDraft, edit: Command) {
+export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {
+  const { base, revision } = draft
+  if (edit.action !== 'reset' && edit.kind === 'relation' && !(draft.relation_design && draft.relation_contract)) {
+    if (edit.action === 'create') throw new Error('请升级本体服务后再新建关系。')
+    // Older servers reject unknown fields, even if the direction did not change.
+    edit = { ...edit, direction: undefined }
+  }
   let path = '/reset'
   let method = 'POST'
   if (edit.action !== 'reset') {

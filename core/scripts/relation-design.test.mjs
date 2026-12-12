@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  cardinalityCode, cardinalityLabel, directedName, endpointKeys, nextHops, relationMethod, relationStatus
+  cardinalityCode, cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationMethod, relationStatus
 } from '../web/src/fde/composables/relationDesign.ts'
 
 const post = { key: 'post', label: '任职', source: 'Person', target: 'Company', cardinality: 'M:N',
@@ -12,13 +12,40 @@ const control = { key: 'control', label: '控制', source: 'Person / Company', t
 test('recognizes aliases without guessing the cardinality of polymorphic links', () => {
   for (const code of ['M:N', 'N:M', 'many_to_many']) {
     assert.equal(cardinalityCode(code), 'M:N')
-    assert.equal(cardinalityLabel(code), '多对多 M:N')
+    assert.equal(cardinalityLabel(code), 'M:N 多对多')
   }
-  assert.equal(cardinalityLabel(control.cardinality), '未声明')
-  assert.equal(relationStatus(control), '待补基数')
+  assert.equal(cardinalityLabel(control.cardinality), '未填写')
+  assert.equal(relationStatus(control), '待补数量关系')
   assert.deepEqual(endpointKeys(control, 'source'), ['Person', 'Company'])
   assert.deepEqual(endpointKeys({ source: 'Person / Company' }, 'source'), control.source_types)
   assert.equal(cardinalityLabel('custom'), 'custom')
+})
+
+test('code-first labels explain both ends without swapping 1:N and N:1', () => {
+  const rows = [
+    ['1:1', 'one_to_one', '一对一', '每个甲最多关联一个乙，每个乙最多关联一个甲。'],
+    ['1:N', 'one_to_many', '一对多', '每个甲可关联多个乙，每个乙最多关联一个甲。'],
+    ['N:1', 'many_to_one', '多对一', '每个甲最多关联一个乙，每个乙可关联多个甲。'],
+    ['M:N', 'many_to_many', '多对多', '每个甲可关联多个乙，每个乙可关联多个甲。']
+  ]
+  for (const [code, alias, label, description] of rows) {
+    assert.equal(cardinalityLabel(code), code + ' ' + label)
+    assert.equal(cardinalityLabel(alias), code + ' ' + label)
+    assert.equal(cardinalityDescription(alias, '甲', '乙'), description)
+  }
+  assert.equal(cardinalityDescription('N:1', '企业', '企业'), '每个起点对象最多关联一个终点对象，每个终点对象可关联多个起点对象。')
+  assert.equal(cardinalityDescription('', '甲', '乙'), '')
+  assert.equal(cardinalityDescription('unknown', '甲', '乙'), '')
+})
+
+test('distinguishes directed, undirected and legacy bidirectional without inventing names or directions', () => {
+  for (const [value, label, symbol] of [['directed', '有向', '→'], ['undirected', '无向', '—'],
+    ['bidirectional', '双向', '↔'], [undefined, '未填写方向', '·']]) {
+    assert.equal(directionLabel(value), label)
+    assert.equal(directionSymbol(value), symbol)
+  }
+  assert.equal(directedName(control, false), '未填写正向名称')
+  assert.equal(directedName(control, true), '未填写反向名称')
 })
 
 test('preserves rule-based and human-only discovery when there is no explicit mapping', () => {

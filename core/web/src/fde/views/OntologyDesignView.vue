@@ -16,7 +16,7 @@
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
           {{ downloading ? '导出中…' : '导出草稿 YAML' }}
         </button>
-        <button v-if="!selected && draft?.can_write && (kind !== 'struct' || draft.structs.length)" class="primary" :disabled="loading" @click="create(kind)">
+        <button v-if="!selected && draft?.can_write && (kind !== 'struct' || draft.structs.length)" class="primary" :disabled="loading || (kind === 'relation' && !canCreateRelation)" @click="create(kind)">
           ＋ 新建{{ nouns[kind] }}
         </button>
       </div>
@@ -43,30 +43,33 @@
               <input ref="searchBox" v-model="filters[kind]" type="search" :placeholder="kind === 'relation' ? '搜索关系、两端对象或 API 名称' : '搜索名称或标识'" aria-label="搜索名称或标识" />
             </label>
             <template v-if="kind === 'relation'">
-              <select v-model="filters.links.cardinality" aria-label="按关系基数筛选">
-                <option value="">全部基数</option>
-                <option v-for="(name, code) in cardinalities" :key="code" :value="code">{{ name }} {{ code }}</option>
-                <option value="unset">未声明</option>
-              </select>
-              <select v-model="filters.links.method" aria-label="按建立方式筛选">
-                <option value="">全部建立方式</option>
+              <select v-model="filters.links.method" aria-label="按关联方式筛选">
+                <option value="">全部关联方式</option>
                 <option v-for="(name, mode) in sources" :key="mode" :value="mode">{{ name }}</option>
               </select>
               <select v-model="filters.links.status" aria-label="按关系状态筛选">
                 <option value="">全部状态</option>
-                <option v-for="state in ['待补基数','待定来源','已定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
+                <option v-for="state in ['待定来源','已定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
               </select>
               <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
             </template>
             <span class="muted" role="status">{{ hasFilters ? '匹配' : '共' }} {{ visible.length }} 项</span>
           </div>
+          <div v-if="kind === 'relation'" class="quantities" role="group" aria-label="按数量关系筛选">
+            <span>数量关系</span>
+            <button v-for="choice in quantityFilters" :key="choice.value" type="button"
+              :aria-pressed="filters.links.cardinality === choice.value" @click="filters.links.cardinality = choice.value">
+              {{ choice.label }} <small>{{ choice.count }}</small>
+            </button>
+          </div>
+          <p v-if="kind === 'relation' && draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
           <p v-if="selectionNotice" class="notice" role="status">{{ selectionNotice }}</p>
           <div v-if="visible.length" class="items">
             <div class="columns" aria-hidden="true">
               <span>{{ nouns[kind] }}名称</span>
-              <span>{{ kind === 'entity' ? '主键' : kind === 'relation' ? '起点 → 终点' : '来源' }}</span>
-              <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '基数' : '字段' }}</span>
-              <span v-if="kind === 'relation'">建立方式</span>
+              <span>{{ kind === 'entity' ? '主键' : kind === 'relation' ? '起点与终点' : '来源' }}</span>
+              <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '数量关系' : '字段' }}</span>
+              <span v-if="kind === 'relation'">如何关联</span>
               <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '状态' : '引用位置' }}</span>
             </div>
             <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
@@ -78,9 +81,10 @@
                 <span>{{ relationCounts.get(item.key) || 0 }} 条关系</span>
               </template>
               <template v-else-if="'cardinality' in item">
-                <span class="ends">{{ endpoint(item, 'source') }} <span>→</span> {{ endpoint(item, 'target') }}</span>
+                <span class="ends">{{ endpoint(item, 'source') }} <span :aria-label="directionLabel(item.direction)">{{ directionSymbol(item.direction) }}</span> {{ endpoint(item, 'target') }}
+                  <small>{{ directionLabel(item.direction) }}</small></span>
                 <span :class="{ multiplicity: !!item.cardinality }">{{ cardinalityLabel(item.cardinality) }}</span>
-                <span>{{ sources[relationMethod(item)] }}</span>
+                <span :title="methodHelp[relationMethod(item)]">{{ relationMethod(item) === 'direct' ? '直接提供记录' : sources[relationMethod(item)] }}</span>
                 <span class="link-state">{{ relationStatus(item) }}<small>{{ access(item) }}</small></span>
               </template>
               <template v-else>
@@ -95,9 +99,6 @@
           <div v-else class="empty" role="status">
             <template v-if="hasFilters">
               <p>没有匹配的定义。</p>
-              <p v-if="kind === 'relation' && filters.links.cardinality === 'M:N' && !draft.relations.some(r => cardinalityCode(r.cardinality) === 'M:N')">
-                当前模型没有明确声明为多对多的关系。未声明基数的关系不会自动计入。
-              </p>
             </template>
             <p v-else-if="kind === 'entity'">暂无对象类型。{{ draft.can_write ? '可从「新建对象」开始，先定义一条记录代表什么，再指定主键和属性。' : '' }}</p>
             <p v-else>暂无{{ nouns[kind] }}。</p>
@@ -174,11 +175,12 @@
             <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
             <div class="section-head">
               <h3>关联关系 <span>{{ connected.length }}</span></h3>
-              <button v-if="draft.can_write" class="text" @click="create('relation')">＋ 新建关系</button>
+              <button v-if="draft.can_write" class="text" :disabled="!canCreateRelation" @click="create('relation')">＋ 新建关系</button>
             </div>
+            <p v-if="draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
             <div class="linked">
               <button v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
-                <strong>{{ r.label }}</strong><span>{{ endpoint(r, 'source') }} → {{ endpoint(r, 'target') }}　{{ cardinalityLabel(r.cardinality) }}</span>
+                <strong>{{ r.label }}</strong><span>{{ endpoint(r, 'source') }} {{ directionSymbol(r.direction) }} {{ endpoint(r, 'target') }}　{{ cardinalityLabel(r.cardinality) }}</span>
               </button>
               <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
             </div>
@@ -227,7 +229,7 @@
 <script setup lang="ts">
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
-import { cardinalities, cardinalityCode, cardinalityLabel, endpointKeys, relationMethod, relationStatus, sources } from '../composables/relationDesign'
+import { cardinalities, cardinalityCode, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methodHelp, relationMethod, relationStatus, sources } from '../composables/relationDesign'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
@@ -284,6 +286,22 @@ watch(expandedProperty, async key => {
 const relation = computed(() => selected.value && 'cardinality' in selected.value ? selected.value : undefined)
 const ambiguousRelation = computed(() => !!relation.value && draft.value?.relations.filter(r => r.key === relation.value?.key).length !== 1)
 const struct = computed(() => selected.value && 'fields' in selected.value ? selected.value : undefined)
+const canCreateRelation = computed(() => !!(draft.value?.relation_design && draft.value.relation_contract))
+const upgradeNotice = '当前服务无法保存完整的关系方向与双向名称。请升级本体服务后再新建关系。'
+const quantityFilters = computed(() => {
+  const links = matchingLinks.value
+  const counts = new Map<string, number>()
+  for (const link of links) {
+    const code = cardinalityCode(link.cardinality) || 'unset'
+    counts.set(code, (counts.get(code) ?? 0) + 1)
+  }
+  const options = [{ value: '', label: '全部', count: links.length },
+    ...Object.keys(cardinalities).map(value => ({ value, label: cardinalityLabel(value), count: counts.get(value) ?? 0 }))]
+  if (counts.has('unset') || filters.links.cardinality === 'unset') {
+    options.push({ value: 'unset', label: '未填写', count: counts.get('unset') ?? 0 })
+  }
+  return options
+})
 const connected = computed(() => draft.value?.relations.filter(r =>
   [r.source, r.target].some(side => side.split(' / ').includes(entity.value?.key ?? ''))) ?? [])
 const changes = computed(() => {
@@ -308,18 +326,24 @@ function clearLinkFilters() {
   filters.relation = ''
   filters.links = emptyCatalogFilters().links
 }
-const visible = computed(() => {
-  const term = filters[kind.value].trim().toLowerCase()
-  const { cardinality, method, status } = filters.links
-  return list(kind.value).filter(item => {
-    if (!('cardinality' in item)) return (item.label + ' ' + item.key).toLowerCase().includes(term)
-    if (cardinality && cardinality !== (cardinalityCode(item.cardinality) || 'unset')) return false
+const matchingLinks = computed(() => {
+  const term = filters.relation.trim().toLowerCase()
+  const { method, status } = filters.links
+  return (draft.value?.relations ?? []).filter(item => {
     if (method && method !== relationMethod(item)) return false
     if (status && status !== relationStatus(item) && status !== access(item)) return false
     return !term || [item.label, item.key, item.source, item.target, endpoint(item, 'source'), endpoint(item, 'target'),
       item.forward_label, item.reverse_label, item.forward_api, item.reverse_api, cardinalityLabel(item.cardinality),
       item.mapping?.dataset].join(' ').toLowerCase().includes(term)
   })
+})
+const visible = computed<Entry[]>(() => {
+  if (kind.value === 'relation') {
+    const code = filters.links.cardinality
+    return code ? matchingLinks.value.filter(item => code === (cardinalityCode(item.cardinality) || 'unset')) : matchingLinks.value
+  }
+  const term = filters[kind.value].trim().toLowerCase()
+  return list(kind.value).filter(item => (item.label + ' ' + item.key).toLowerCase().includes(term))
 })
 function pageFor(category: CatalogKind) {
   return useLocalList(() => category === kind.value ? visible.value : [],
@@ -467,13 +491,15 @@ function create(which: Kind) {
   } else if (which === 'struct') {
     editor.value = { ...fields, kind: which, fields: [{ key: '', type: 'string', required: false, description: '' }] }
   } else {
+    if (!canCreateRelation.value) {
+      message.warning(upgradeNotice)
+      return
+    }
     if (!draft.value?.entities.length) {
       message.warning('请先创建一个对象。')
       return
     }
-    const match = kind.value === 'relation' && filters.links.cardinality !== 'unset' ? filters.links.cardinality : ''
-    editor.value = { ...fields, kind: which, source: entity.value?.key || '', target: '',
-      cardinality: draft.value.relation_design ? match : '1:N' }
+    editor.value = { ...fields, kind: which, source: entity.value?.key || '', target: '', cardinality: '' }
   }
 }
 
@@ -665,13 +691,21 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .relations .catalog-search { flex: 1 1 220px; max-width: 420px; min-width: 0; }
 .relations select { padding: 7px 8px; font-size: 13px; height: 36px; }
 .relations .catalog-bar .muted { margin-left: auto; }
+.quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 20px; font-size: 13px; color: var(--muted); }
+.quantities span { margin-right: 6px; }
+.quantities button { padding: 5px 9px; }
+.quantities small { margin-left: 4px; font-size: 12px; }
+.quantities [aria-pressed=true] { background: var(--accent-soft); color: var(--blue); border-color: currentColor; }
+.quantities [aria-pressed=true] small { color: inherit; }
 .relations .ends span { color: var(--blue); }
+.relations .ends small { display: block; font-size: 11px; }
+button.primary:disabled, button.text:disabled { opacity: .6; }
 .relations .name code { font-size: 11.5px; }
 .multiplicity { font-weight: 550; color: var(--blue); font-variant-numeric: tabular-nums; }
 .link-state small { display: block; font-size: 11px; }
 @container (min-width: 540px) {
   .relations .item, .relations .columns {
-    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1.58fr) minmax(82px, .72fr) minmax(58px, .68fr) minmax(54px, .55fr) 14px;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1.58fr) minmax(82px, .72fr) minmax(82px, .68fr) minmax(54px, .55fr) 14px;
   }
 }
 @container (max-width: 790px) {
@@ -679,7 +713,11 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
   .relations .item, .relations .columns { gap: 8px; padding-inline: 14px; }
 }
 @container (max-width: 539px) {
+  .quantities { padding-inline: 14px; }
+  .quantities span { width: 100%; }
+  .quantities button { font-size: 12px; padding: 5px 7px; }
   .relations .ends { width: 100%; }
+  .relations .ends small { display: inline; margin-left: 6px; }
   .link-state small { display: inline; margin-left: 6px; }
   .relations select { max-width: 45%; font-size: 12px; padding-inline: 4px; }
 }

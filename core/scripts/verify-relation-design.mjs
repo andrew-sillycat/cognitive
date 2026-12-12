@@ -14,7 +14,7 @@ if (shots) await mkdir(shots, { recursive: true })
 
 const relation = {
   key: 'declared_contract', label: '授信申报合同',
-  source: 'Organization', target: 'BusinessContract', cardinality: 'M:N',
+  source: 'Organization', target: 'BusinessContract', cardinality: 'M:N', direction: 'directed',
   forward_label: '申报合同', reverse_label: '申报企业',
   forward_api: 'declared_contracts', reverse_api: 'applicant_companies',
   mapping: { mode: 'join_table', dataset: 'credit_contracts', source_field: 'org_id', target_field: 'contract_id' },
@@ -38,6 +38,15 @@ const dialog = page => page.getByRole('dialog')
 const next = page => button(dialog(page), '下一步').click()
 const heading = (page, name) => page.locator('.details').getByRole('heading', { name, exact: true }).waitFor()
 const errors = []
+const quantities = page => page.getByRole('group', { name: '按数量关系筛选' })
+const filterQuantity = (page, code) => quantities(page).getByRole('button', { name: new RegExp('^' + code + ' ') }).click()
+async function required(page, name) {
+  const input = field(dialog(page), name)
+  assert.equal(await input.inputValue(), '', name + ' must start empty')
+  assert.ok(await input.evaluate(el => el.required && el.validity.valueMissing), name)
+  await next(page)
+  assert.ok(await input.evaluate(el => el === document.activeElement), 'Expected focus on ' + name)
+}
 
 async function shot(page, name) {
   assert.deepEqual(errors, [])
@@ -77,6 +86,7 @@ async function editTitle(page, label) {
   await button(page, '编辑关系').click()
   const form = dialog(page)
   await form.getByRole('heading', { name: '编辑关系' }).waitFor()
+  assert.equal(await field(form, '关系方向').inputValue(), relation.direction)
   await next(page)
   await next(page)
   assert.ok(await field(form, '唯一标识').isDisabled())
@@ -111,10 +121,11 @@ async function openDemo() {
   assert.ok(session?.httpOnly && session.domain === '127.0.0.1', 'Expected isolated loopback demo session')
   assert.equal(initial.domain, 'njcb_corporate_credit_dd')
   assert.equal(initial.version, '2.1.0')
-  assert.ok(initial.sample_model && initial.relation_design && initial.can_write && !initial.dirty)
+  assert.ok(initial.sample_model && initial.relation_design && initial.relation_contract && initial.can_write && !initial.dirty)
   assert.equal(initial.revision, 0)
   assert.equal(initial.relations.length, 12)
-  assert.ok(initial.relations.every(r => !r.cardinality && r.key !== relation.key))
+  assert.ok(initial.relations.every(r => r.cardinality === 'M:N' && r.key !== relation.key &&
+    r.direction === 'directed' && r.label.trim() && r.forward_label.trim() && r.reverse_label.trim()))
   assert.equal(initial.relations.filter(r => r.readonly).length, 8)
   const published = origin + '/api/cognitive/scene-views'
   assert.equal((await read(published)).base, initial.base)
@@ -185,12 +196,19 @@ async function verifyJoin() {
   const items = studio.locator('.catalog .item')
   const details = studio.locator('.details')
   const search = field(studio, '搜索名称或标识')
-  const byCard = field(studio, '按关系基数筛选')
-  const byMethod = field(studio, '按建立方式筛选')
+  const byMethod = field(studio, '按关联方式筛选')
   const byState = field(studio, '按关系状态筛选')
   const pager = studio.getByRole('navigation', { name: '关系目录分页' })
   const keys = () => items.locator('.name code').allTextContents()
-  await byCard.selectOption('unset')
+  await quantities(page).waitFor()
+  for (const name of ['1:1 一对一 0', '1:N 一对多 0', 'N:1 多对一 0', 'M:N 多对多 12']) {
+    await button(quantities(page), name).waitFor()
+  }
+  await filterQuantity(page, 'M:N')
+  assert.equal(await items.count(), 12)
+  assert.deepEqual(await items.locator('.multiplicity').allTextContents(), Array(12).fill('M:N 多对多'))
+  assert.doesNotMatch(await studio.innerText(), /未声明|待补基数|待补数量关系/)
+  await shot(page, '01-relation-catalog')
   await field(pager, '每页条数').selectOption('10')
   assert.equal(await items.count(), 10)
   const first = await keys()
@@ -199,36 +217,48 @@ async function verifyJoin() {
   assert.deepEqual([...first, ...await keys()].sort(), initial.relations.map(r => r.key).sort())
   await byState.selectOption('可编辑')
   assert.deepEqual((await keys()).sort(), initial.relations.filter(r => !r.readonly).map(r => r.key).sort())
+  await button(quantities(page), 'M:N 多对多 4').waitFor()
   await byState.selectOption('只读')
   assert.equal(await items.count(), 8)
-  await shot(page, '01-relation-catalog')
+  await shot(page, '01-readonly-catalog')
   await search.fill('融资增信担保')
   assert.deepEqual(await keys(), ['facility_mitigation'])
   await items.click()
   await heading(page, '融资增信担保')
   assert.equal(await button(details, '编辑关系').count(), 0)
-  await details.getByText(/端点类型的数量不代表关系基数/).waitFor()
+  await details.getByText('M:N 多对多', { exact: true }).waitFor()
+  await details.getByText(/每个起点对象可关联多个终点对象/).waitFor()
+  assert.equal(await details.locator('.endpoint').first().getByRole('button').count(), 3)
+  await details.getByRole('heading', { name: '如何关联' }).waitFor()
   await details.getByRole('heading', { name: '路径预览' }).waitFor()
+  await shot(page, '02-polymorphic-detail')
   const path = details.locator('.route')
-  assert.match(await path.innerText(), /抵质押物.*融资增信担保.*融资与债务项/s)
+  assert.match(await path.innerText(), /抵质押物.*获增信的融资项.*融资与债务项/s)
   await details.locator('.hop', { hasText: 'credit_obligation' }).waitFor()
   await button(details, '反向').click()
-  assert.match(await path.innerText(), /融资与债务项.*融资增信担保.*抵质押物/s)
+  assert.match(await path.innerText(), /融资与债务项.*增信主体或押品.*抵质押物/s)
   await shot(page, '02-reverse-path')
   await button(studio, '← 返回关系列表').click()
   await button(studio, '清除筛选').click()
-  await byCard.selectOption('M:N')
+  await filterQuantity(page, '1:1')
   await studio.getByText('没有匹配的定义。').waitFor()
-  await button(studio, '清除筛选').click()
 
   const form = dialog(page)
   const input = name => field(form, name)
   await button(studio, '＋ 新建关系').click()
   await form.getByRole('heading', { name: '新建关系' }).waitFor()
-  await form.getByRole('button', { name: /关联表/ }).click()
+  await required(page, '起点对象')
   await input('起点对象').selectOption(relation.source)
+  await required(page, '终点对象')
   await input('终点对象').selectOption(relation.target)
-  assert.equal(await input('关系基数').inputValue(), relation.cardinality)
+  await required(page, '关系方向')
+  await input('关系方向').selectOption(relation.direction)
+  await required(page, '数量关系')
+  assert.deepEqual(await input('数量关系').locator('option:enabled').allTextContents(),
+    ['1:1 一对一', '1:N 一对多', 'N:1 多对一', 'M:N 多对多'])
+  await form.getByRole('button', { name: /^关联表/ }).click()
+  assert.equal(await input('数量关系').inputValue(), relation.cardinality)
+  assert.ok(await input('数量关系').isDisabled())
   await shot(page, '03-join-endpoints')
   await next(page)
   const mapping = form.getByRole('region', { name: '关联表映射' })
@@ -246,9 +276,16 @@ async function verifyJoin() {
   await checkSample(page, false)
   await next(page)
 
+  await required(page, '关系名称')
   await input('关系名称').fill(relation.label)
+  await required(page, '唯一标识')
   await input('唯一标识').fill(relation.key)
+  await required(page, '正向名称')
   await input('正向名称').fill(relation.forward_label)
+  await required(page, '反向名称')
+  await input('反向名称').fill('   ')
+  await next(page)
+  assert.ok(await input('反向名称').isVisible(), 'Blank names must not pass validation')
   await input('反向名称').fill(relation.reverse_label)
   await input('正向 API').fill(relation.forward_api)
   await input('反向 API').fill(relation.reverse_api)
@@ -275,7 +312,7 @@ async function verifyJoin() {
   await page.reload()
   await heading(page, relation.label)
   for (const value of [relation.mapping.dataset, relation.mapping.source_field, relation.mapping.target_field,
-    relation.forward_api, relation.reverse_api, '多对多 M:N', '必填 · 身份']) {
+    relation.forward_api, relation.reverse_api, 'M:N 多对多', '必填 · 身份']) {
     await details.getByText(value, { exact: true }).waitFor()
   }
   assert.match(await path.innerText(), /企业\/机构主体.*申报合同.*业务合同/s)
@@ -283,8 +320,8 @@ async function verifyJoin() {
   await button(details, '反向').click()
   assert.match(await path.innerText(), /业务合同.*申报企业.*企业\/机构主体/s)
   await button(studio, '← 返回关系列表').click()
-  await byCard.selectOption('M:N')
-  assert.deepEqual(await keys(), [relation.key])
+  await filterQuantity(page, 'M:N')
+  assert.equal(await items.count(), 13)
   await byMethod.selectOption('join_table')
   await byState.selectOption('可编辑')
   await search.fill(relation.reverse_api)
@@ -350,17 +387,20 @@ async function verifyMethods(base) {
   const role = initial.relations.find(r => r.key === 'governance_role')
   const direct = {
     key: 'contract_applicant', label: '合同申报企业', source: 'BusinessContract',
-    target: 'Organization', cardinality: 'N:1', mapping: { mode: 'direct' }
+    target: 'Organization', cardinality: 'N:1', direction: 'directed', mapping: { mode: 'direct' },
+    forward_label: '申报企业', reverse_label: '已申报合同'
   }
   // This is a schema-only example for contracts and facilities that share an identifier.
   const foreign = {
     key: 'matching_facility', label: '同号融资契约', source: 'BusinessContract',
-    target: 'CreditFacility', cardinality: 'N:1',
+    target: 'CreditFacility', cardinality: 'N:1', direction: 'directed',
+    forward_label: '同号融资', reverse_label: '同号合同',
     mapping: { mode: 'foreign_key', source_field: 'contract_no', target_field: 'facility_id' }
   }
   const bridge = {
     key: 'facility_via_contract', label: '通过合同关联融资', source: direct.target,
-    target: foreign.target, cardinality: 'M:N',
+    target: foreign.target, cardinality: 'M:N', direction: 'directed',
+    forward_label: '合同关联融资', reverse_label: '合同关联企业',
     mapping: { mode: 'backing_object', bridge_entity: direct.source, source_link: direct.key, target_link: foreign.key }
   }
   const begin = async (method, link) => {
@@ -368,16 +408,19 @@ async function verifyMethods(base) {
     await form.getByRole('button', { name: new RegExp('^' + method) }).click()
     await input('起点对象').selectOption(link.source)
     await input('终点对象').selectOption(link.target)
-    if (method === '外键') assert.equal(await input('关系基数').locator('option[value="M:N"]').count(), 0)
-    if (method === '中间对象') assert.ok(await input('关系基数').isDisabled())
-    else await input('关系基数').selectOption(link.cardinality)
-    assert.equal(await input('关系基数').inputValue(), link.cardinality)
+    await input('关系方向').selectOption(link.direction)
+    if (method === '外键') assert.equal(await input('数量关系').locator('option[value="M:N"]').count(), 0)
+    if (method === '中间对象') assert.ok(await input('数量关系').isDisabled())
+    else await input('数量关系').selectOption(link.cardinality)
+    assert.equal(await input('数量关系').inputValue(), link.cardinality)
     await next(page)
   }
   const finish = async (link, revision) => {
     await next(page)
     await input('关系名称').fill(link.label)
     await input('唯一标识').fill(link.key)
+    await input('正向名称').fill(link.forward_label)
+    await input('反向名称').fill(link.reverse_label)
     await next(page)
     await save(page, revision, link, 201)
     await page.waitForURL(url => url.hash.includes('copilotRelation=' + link.key))
@@ -408,8 +451,9 @@ async function verifyMethods(base) {
   await page.locator('.catalog .item', { hasText: role.key }).click()
   await heading(page, role.label)
   await button(page, '编辑关系').click()
-  assert.equal(await input('关系基数').inputValue(), '')
-  await input('关系基数').selectOption('M:N')
+  assert.equal(await input('数量关系').inputValue(), 'M:N')
+  assert.equal(await input('关系方向').inputValue(), role.direction)
+  await input('数量关系').selectOption('1:N')
   await checkLayout(page, '12-dark-wizard-390')
   await next(page)
   await next(page)
@@ -419,14 +463,14 @@ async function verifyMethods(base) {
   await input('属性标识 3').scrollIntoViewIfNeeded()
   await checkLayout(page, '13-dark-properties-390')
   await next(page)
-  const { key, label, source, target } = role
-  await save(page, 0, { key, label, source, target, cardinality: 'M:N' }, 200)
+  const { key, label, source, target, direction, forward_label, reverse_label } = role
+  await save(page, 0, { key, label, source, target, direction, forward_label, reverse_label, cardinality: '1:N' }, 200)
   await page.reload()
   await heading(page, role.label)
-  await details.getByText('多对多 M:N', { exact: true }).waitFor()
+  await details.getByText('1:N 一对多', { exact: true }).waitFor()
   await page.locator('html[data-theme="dark"]').waitFor()
   await checkLayout(page, '14-dark-saved-390')
-  const edited = { ...role, changed: true, cardinality: 'M:N' }
+  const edited = { ...role, changed: true, cardinality: '1:N' }
   assert.deepEqual((await read(root)).relations.find(r => r.key === role.key), edited)
   await button(page, '切换到日间模式').click()
   await page.setViewportSize({ width: 1440, height: 960 })
@@ -467,10 +511,14 @@ async function verifyMethods(base) {
   for (const leg of [direct, foreign]) await details.getByText(leg.key, { exact: true }).waitFor()
   await shot(page, '18-bridge-saved')
   await back()
-  await field(page, '按关系基数筛选').selectOption('M:N')
   const results = () => page.locator('.catalog .item code').allTextContents()
-  assert.deepEqual((await results()).sort(), [bridge.key, role.key].sort())
-  await field(page, '按建立方式筛选').selectOption('backing_object')
+  await filterQuantity(page, '1:N')
+  assert.deepEqual(await results(), [role.key])
+  await filterQuantity(page, 'N:1')
+  assert.deepEqual((await results()).sort(), [direct.key, foreign.key].sort())
+  await filterQuantity(page, 'M:N')
+  assert.deepEqual((await results()).sort(), [bridge.key, ...initial.relations.filter(r => r.key !== role.key).map(r => r.key)].sort())
+  await field(page, '按关联方式筛选').selectOption('backing_object')
   assert.deepEqual(await results(), [bridge.key])
   await button(page, '清除筛选').click()
   await field(page, '按关系状态筛选').selectOption('结构锁定')
@@ -479,7 +527,7 @@ async function verifyMethods(base) {
   await details.getByText(/结构已锁定/).waitFor()
   assert.equal(await button(details, '删除').count(), 0)
   await button(details, '编辑关系').click()
-  for (const name of ['起点对象', '终点对象', '关系基数']) assert.ok(await input(name).isDisabled())
+  for (const name of ['起点对象', '终点对象', '关系方向', '数量关系']) assert.ok(await input(name).isDisabled())
   await next(page)
   assert.ok(await input('起点字段').isDisabled())
   await next(page)
@@ -499,10 +547,63 @@ async function verifyMethods(base) {
   await context.close()
 }
 
+async function verifyDirection(base) {
+  // Use a third disposable session to exercise an undirected definition and an explicit edit.
+  const { context, initial, writes, save, read, published } = await openDemo()
+  assert.deepEqual(initial, base)
+  const page = await context.newPage()
+  const form = dialog(page)
+  const input = name => field(form, name)
+  const pair = { key: 'person_pair', label: '人员配对', source: 'NaturalPerson', target: 'NaturalPerson',
+    direction: 'undirected', cardinality: '1:1', forward_label: '配对人', reverse_label: '配对人', mapping: { mode: 'direct' } }
+  await page.goto(entry)
+  await button(page, '＋ 新建关系').click()
+  assert.equal(await input('关系方向').locator('option[value="bidirectional"]').count(), 0)
+  await input('起点对象').selectOption(pair.source)
+  await input('终点对象').selectOption(pair.target)
+  await input('关系方向').selectOption(pair.direction)
+  await input('数量关系').selectOption(pair.cardinality)
+  await next(page)
+  await next(page)
+  await input('关系名称').fill(pair.label)
+  await input('唯一标识').fill(pair.key)
+  await input('正向名称').fill(pair.forward_label)
+  await input('反向名称').fill(pair.reverse_label)
+  await next(page)
+  await save(page, 0, pair, 201)
+  await page.waitForURL(/copilotRelation=person_pair/)
+  await page.reload()
+  await heading(page, pair.label)
+  const details = page.locator('.details')
+  await details.getByText('1:1 一对一', { exact: true }).waitFor()
+  await details.getByText('无向', { exact: true }).waitFor()
+  assert.equal(await details.locator('.connector svg path').count(), 1)
+  await shot(page, '19-undirected-pair')
+  await button(page, '编辑关系').click()
+  assert.equal(await input('关系方向').inputValue(), 'undirected')
+  await input('关系方向').selectOption('directed')
+  await next(page)
+  await next(page)
+  await input('正向名称').fill('受邀人')
+  await input('反向名称').fill('邀请人')
+  await next(page)
+  await save(page, 1, { ...pair, direction: 'directed', forward_label: '受邀人', reverse_label: '邀请人' }, 200)
+  await details.getByText('有向', { exact: true }).waitFor()
+  assert.equal(await details.locator('.connector svg path').count(), 2)
+  await button(page, '← 返回关系列表').click()
+  await filterQuantity(page, '1:1')
+  assert.deepEqual(await page.locator('.catalog .item code').allTextContents(), [pair.key])
+  assert.deepEqual(writes, ['POST', 'PATCH'])
+  assert.equal((await read(published)).base, initial.base)
+  assert.deepEqual(errors, [])
+  await context.close()
+}
+
 try {
   const base = await verifyJoin()
   await verifyMethods(base)
-  console.log('All four mapping modes, cardinality edits, 409 protection, draft isolation and responsive layouts passed.')
+  await verifyDirection(base)
+  console.log('All four mapping modes and cardinalities, required fields, direction edits, locks, 409 protection, draft isolation and responsive layouts passed.')
 } catch (error) {
   if (errors.length) console.error(errors)
   throw error

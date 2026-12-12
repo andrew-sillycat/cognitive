@@ -16,7 +16,7 @@
           <p v-for="p in current.properties" :key="p.key">{{ p.label }} · {{ describe(p) }}</p>
         </template>
         <template v-else-if="'cardinality' in current">
-          <p>{{ current.source }} → {{ current.target }} · {{ current.cardinality || '未声明' }}</p>
+          <p>{{ current.source }} {{ directionSymbol(current.direction) }} {{ current.target }} · {{ directionLabel(current.direction) }} · {{ cardinalityLabel(current.cardinality) }}</p>
           <p>双向名称　{{ current.forward_label }} {{ current.forward_api }} / {{ current.reverse_label }} {{ current.reverse_api }}</p>
           <p v-if="current.mapping">映射　{{ Object.values(current.mapping).join(' · ') }}</p>
           <p>身份属性　{{ current.identity_props?.join(' + ') || '无' }}</p>
@@ -40,6 +40,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
+import { cardinalityLabel, directionLabel, directionSymbol } from '../composables/relationDesign'
 import { getOntologyDraft, type Command, type OntologyDraft, type StructField } from '../api/ontologyDesign.api'
 
 const props = defineProps<{ draft: OntologyDraft; command: Command; message: string }>()
@@ -90,7 +91,8 @@ const blocked = computed(() => {
   if (!d.can_write) return '当前草稿已变为只读。'
   if (c.action === 'reset') return '重置会清除其他人的改动，请关闭并刷新后重新检查改动。'
   if (c.kind === 'property' && !owner.value) return '所属对象已删除，请关闭并刷新。'
-  if (c.kind === 'relation' && !!props.draft.relation_design !== !!d.relation_design) return '服务能力已变化，请关闭并刷新后重新编辑。'
+  if (c.kind === 'relation' && (!!props.draft.relation_design !== !!d.relation_design ||
+    !!props.draft.relation_contract !== !!d.relation_contract)) return '服务能力已变化，请关闭并刷新后重新编辑。'
   if (c.action === 'create') {
     if (c.kind === 'entity' && !!props.draft.object_wizard !== !!d.object_wizard) return '创建方式已变化，请关闭并刷新后重新编辑。'
     return item ? '这个标识已被使用，请修改标识后再核对。' : ''

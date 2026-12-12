@@ -358,7 +358,7 @@
         <template v-else>
           <div class="rel-list-col">
             <table class="index-table relation-index-table">
-              <thead><tr><th>关系</th><th>源 → 目标</th><th>基数</th><th>发现模式</th></tr></thead>
+              <thead><tr><th>关系</th><th>源 → 目标</th><th>数量关系</th><th>发现模式</th></tr></thead>
               <tbody>
                 <tr
                   v-for="relation in (relationsResult.data.items ?? [])"
@@ -376,7 +376,7 @@
                     <span class="relation-arrow">→</span>
                     <span>{{ getRelationLabelGap(relation.target, '缺少目标对象中文名') }}</span>
                   </td>
-                  <td>{{ relationCardinality(relation.cardinality) }}</td>
+                  <td>{{ cardinalityLabel(relation.cardinality) }}</td>
                   <td><span :class="['table-tag', relation.discovery_mode]">{{ getRelationLabelGap(relation.discovery_mode_label, '缺少发现模式中文名') }}</span></td>
                 </tr>
               </tbody>
@@ -397,7 +397,7 @@
                 <div class="rel-graph">
                   <div class="rel-node"><i></i><span>{{ selectedRelation.source }}</span></div>
                   <div class="rel-edge">
-                    <span class="rel-cardinality">{{ relationCardinality(selectedRelation.cardinality) }}</span>
+                    <span class="rel-cardinality">{{ cardinalityLabel(selectedRelation.cardinality) }}</span>
                     <span class="rel-arrow-line"></span>
                     <span class="rel-edge-label">{{ selectedRelation.name }}</span>
                   </div>
@@ -475,7 +475,7 @@
   </section>
 </template>
 <script setup lang="ts">
-import { cardinalityCode } from '../composables/relationDesign'
+import { cardinalityLabel } from '../composables/relationDesign'
 import { usePagination } from '@dintal/common'
 import { useEventListener } from '@vueuse/core'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
@@ -811,9 +811,6 @@ function getRelationKey(relation: BusinessMapRelationContract) {
 }
 
 let relationTrigger: HTMLElement | null = null
-function relationCardinality(value: string) {
-  return cardinalityCode(value) || '未声明'
-}
 function setRelationDetail(show: boolean) {
   relationDetailVisible.value = show
   if (!show && relationTrigger?.isConnected) relationTrigger.focus({ preventScroll: true })

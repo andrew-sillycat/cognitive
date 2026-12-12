@@ -309,26 +309,80 @@ try {
   await save('DELETE', properties + '/repair_cost', { kind: price.kind, key: price.key, owner: price.owner }, () => equipment.properties.pop())
   await absent(button('编辑属性 repair_cost'))
 
+  // Neither of the old service versions can create a complete relation.
+  const writesBeforeLink = writes
+  await disabled(button('＋ 新建关系'))
+  await details.getByText(/请升级本体服务后再新建关系/).waitFor()
+  draft.relation_design = true
+  await page.goto(entry + '?category=relation&add=relation')
+  await studio.getByRole('heading', { name: '关系类型' }).waitFor()
+  await disabled(button('＋ 新建关系'))
+  await absent(dialog)
+  assert.equal(writes, writesBeforeLink)
+
+  draft.relation_contract = true
+  await open('对象类型', equipment.key)
+  await button('刷新').click()
+  await heading(update.label)
   await button('＋ 新建关系').click()
-  await fillDefinition('关系', '由员工负责', 'managed_by')
   assert.equal(await input('起点对象').inputValue(), equipment.key)
   await input('终点对象').selectOption('Person')
-  await input('关系基数').selectOption('N:1')
+  await input('关系方向').selectOption('directed')
+  await input('数量关系').selectOption('N:1')
+  await next()
+  await next()
+  await fillDefinition('关系', '由员工负责', 'managed_by')
+  await input('正向名称').fill('负责人')
+  await input('反向名称').fill('负责设备')
+  await next()
   const link = { kind: 'relation', key: 'managed_by', source: equipment.key, target: person.key }
-  await save('POST', '/relations', { ...link, label: '由员工负责', cardinality: 'N:1' }, body => {
-    const { key, label, source, target, cardinality, description } = body
-    draft.relations.push({ key, label, source, target, cardinality, description, changed: true, readonly: false })
+  const names = { forward_label: '负责人', reverse_label: '负责设备' }
+  await save('POST', '/relations', { ...link, ...names, direction: 'directed', label: '由员工负责', cardinality: 'N:1' }, body => {
+    const { key, label, source, target, cardinality, direction, description, mapping } = body
+    draft.relations.push({ key, label, source, target, cardinality, direction, description, mapping, ...names, changed: true, readonly: false })
   })
   await heading('由员工负责')
+
+  // An imported bidirectional definition may be renamed without changing its direction.
+  draft.relations[0].direction = 'bidirectional'
+  await page.reload()
+  await heading('由员工负责')
+  await button('编辑关系').click()
+  assert.equal(await input('关系方向').inputValue(), 'bidirectional')
+  await next()
+  await next()
+  await input('关系名称').fill('负责设备的员工')
+  await next()
+  await save('PATCH', '/relations/managed_by', { ...link, ...names, direction: 'bidirectional', label: '负责设备的员工' },
+    body => { draft.relations[0].label = body.label })
+
+  // The previous wizard understands labels and mappings but rejects direction.
+  delete draft.relation_contract
+  await page.reload()
+  await heading('负责设备的员工')
+  await button('编辑关系').click()
+  await disabled(input('关系方向'))
+  await next()
+  await next()
+  await input('关系名称').fill('设备负责人')
+  await next()
+  await save('PATCH', '/relations/managed_by', { ...link, ...names, direction: undefined, label: '设备负责人' },
+    body => { draft.relations[0].label = body.label })
+
+  // The oldest editor sends only the original relation fields.
+  delete draft.relation_design
+  await page.reload()
+  await heading('设备负责人')
   await button('编辑关系').click()
   await disabled(input('唯一标识'))
   await input('关系名称').fill('设备责任人')
-  await input('关系基数').selectOption('1:1')
-  await save('PATCH', '/relations/managed_by', { ...link, label: '设备责任人', cardinality: '1:1' }, body => {
+  await input('数量关系').selectOption('1:1')
+  await save('PATCH', '/relations/managed_by', { ...link, label: '设备责任人', cardinality: '1:1',
+    direction: undefined, forward_label: undefined, reverse_label: undefined, mapping: undefined }, body => {
     Object.assign(draft.relations[0], { label: body.label, cardinality: body.cardinality })
   })
   await heading('设备责任人')
-  await details.getByText('1:1', { exact: true }).waitFor()
+  await details.getByText('1:1 一对一', { exact: true }).waitFor()
   await shot('07-relation')
   await open('对象类型', equipment.key)
   await button('删除', details).click()

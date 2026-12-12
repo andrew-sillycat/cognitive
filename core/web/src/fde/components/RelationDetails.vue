@@ -1,12 +1,16 @@
 <template>
   <div class="relation-details">
-    <section aria-label="关系方向与基数">
-      <header><h3>关系方向与基数</h3><span>{{ relation.direction === 'undirected' ? '无向' : relation.direction === 'directed' ? '有向' : '' }}</span></header>
+    <section aria-label="方向与数量关系">
+      <header><h3>方向与数量关系</h3><span>{{ directionLabel(relation.direction) }}</span></header>
       <div class="diagram">
         <template v-for="(side, i) in sides" :key="side">
           <div v-if="i" class="connector">
-            <b>{{ cardinalities[code] ? cardinalities[code] + ' ' : '' }}<span>{{ code || '未声明' }}</span></b>
-            <svg aria-hidden="true" viewBox="0 0 100 12"><path d="M0 6h99"/><path v-if="relation.direction !== 'undirected'" d="M92 1l7 5-7 5"/></svg>
+            <b>{{ cardinalityLabel(relation.cardinality) }}</b>
+            <svg aria-hidden="true" viewBox="0 0 100 12">
+              <path d="M0 6h99"/>
+              <path v-if="relation.direction === 'directed' || relation.direction === 'bidirectional'" d="M92 1l7 5-7 5"/>
+              <path v-if="relation.direction === 'bidirectional'" d="M8 1l-7 5 7 5"/>
+            </svg>
           </div>
           <div class="endpoint">
             <small>{{ i ? '终点' : '起点' }}{{ endpointKeys(relation, side).length > 1 ? ' · 联合类型' : '' }}</small>
@@ -17,15 +21,17 @@
         </template>
       </div>
       <div class="directions">
-        <span>正向　{{ relation.forward_label || relation.label }} <code>{{ relation.forward_api }}</code></span>
-        <span>反向　{{ relation.reverse_label || '未命名' }} <code>{{ relation.reverse_api }}</code></span>
+        <span>正向　{{ directedName(relation, false) }} <code>{{ relation.forward_api }}</code></span>
+        <span>反向　{{ directedName(relation, true) }} <code>{{ relation.reverse_api }}</code></span>
       </div>
+      <p v-if="explanation">{{ explanation }}</p>
+      <p v-else-if="!relation.cardinality">模型未填写两端可关联的对象数量，无法仅凭对象类型推断。</p>
       <p v-if="relation.readonly">此关系包含联合端点、接口或重名定义。请在完整模型包中编辑。</p>
       <p v-else-if="relation.structure_lock">{{ relation.structure_lock }}。结构已锁定，不能删除此关系。</p>
-      <p v-if="!relation.cardinality">尚未声明每一端可关联多少个对象。端点类型的数量不代表关系基数。</p>
     </section>
     <section v-if="draft.relation_design">
-      <header><h3>建立方式</h3><b>{{ sources[relationMethod(relation)] }}</b></header>
+      <header><h3>如何关联</h3><b>{{ sources[method] }}</b></header>
+      <p>{{ methodHelp[method] }}</p>
       <p v-if="mapping?.mode === 'join_table'">关联表 <code>{{ mapping.dataset }}</code>　起点 ID 列 <code>{{ mapping.source_field }}</code>　终点 ID 列 <code>{{ mapping.target_field }}</code></p>
       <p v-else-if="mapping?.mode === 'foreign_key'"><code>{{ relation.source }}.{{ mapping.source_field }}</code> = <code>{{ relation.target }}.{{ mapping.target_field }}</code></p>
       <p v-else-if="mapping?.mode === 'backing_object'">通过 {{ label(mapping.bridge_entity || '') }} 连接　<code>{{ mapping.source_link }}</code> 与 <code>{{ mapping.target_link }}</code></p>
@@ -59,10 +65,10 @@
         </div>
       </header>
       <p>按端点类型查找可继续访问的关系。路径只表示类型可以衔接，具体结论仍需实例和规则验证。</p>
-      <div class="route">{{ start }} <b>→ {{ directedName(relation, reverse) }} →</b> {{ end }}</div>
+      <div class="route">{{ start }} <b>{{ pathSymbol }} {{ directedName(relation, reverse) }} {{ pathSymbol }}</b> {{ end }}</div>
       <button v-for="(hop,i) in paths.items" :key="i" class="hop" :disabled="hop.link === relation" @click="emit('relation', hop.link)">
         <span>{{ hop.via.map(label).join(' / ') }}</span>
-        <span>{{ hop.reverse ? '←' : '→' }} {{ directedName(hop.link, hop.reverse) }}<small>{{ hop.reverse ? '反向' : '正向' }} · {{ hop.link.key }}</small></span>
+        <span>{{ hop.link.direction === 'directed' && hop.reverse ? '←' : directionSymbol(hop.link.direction) }} {{ directedName(hop.link, hop.reverse) }}<small>{{ hop.reverse ? '反向' : '正向' }} · {{ hop.link.key }}</small></span>
         <span>{{ hop.to.map(label).join(' / ') }}</span>
       </button>
       <p v-if="!paths.items.length">该方向暂无其他可衔接的关系。</p>
@@ -75,7 +81,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import type { DesignRelation, OntologyDraft } from '../api/ontologyDesign.api'
-import { cardinalities, cardinalityCode, directedName, endpointKeys, nextHops, relationMethod, sources } from '../composables/relationDesign'
+import { cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, methodHelp, nextHops, relationMethod, sources } from '../composables/relationDesign'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from './ListPagination.vue'
@@ -86,7 +92,12 @@ const route = useRoute()
 const entities = computed(() => new Map(props.draft.entities.map(e => [e.key, e.label])))
 const label = (k: string) => entities.value.get(k) ?? k
 const sides = ['source', 'target'] as const
-const code = computed(() => cardinalityCode(props.relation.cardinality))
+const method = computed(() => relationMethod(props.relation))
+const explanation = computed(() => {
+  const r = props.relation
+  const single = sides.every(side => endpointKeys(r, side).length === 1)
+  return cardinalityDescription(r.cardinality, single ? label(r.source) : '起点对象', single ? label(r.target) : '终点对象')
+})
 const mapping = computed(() => props.relation.mapping)
 const discovery = computed(() => {
   const d = props.relation.discovery
@@ -95,6 +106,7 @@ const discovery = computed(() => {
 })
 const useLabel = (role: string) => role === 'reads' ? '读取' : role === 'writes' ? '写入' : '规则引用'
 const reverse = ref(false)
+const pathSymbol = computed(() => directionSymbol(props.relation.direction))
 watch(() => props.relation, () => { reverse.value = false })
 const start = computed(() => endpointKeys(props.relation, reverse.value ? 'target' : 'source').map(label).join(' / '))
 const end = computed(() => endpointKeys(props.relation, reverse.value ? 'source' : 'target').map(label).join(' / '))

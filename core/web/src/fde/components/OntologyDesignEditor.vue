@@ -24,7 +24,7 @@
               <p v-for="p in deletion.properties" :key="p.key">{{ display(p) }}</p>
             </details>
             <p v-if="links.length" class="blocked">有 {{ links.length }} 条关系仍在引用此对象，请先处理关系。</p>
-            <p v-for="(r, i) in links" :key="i">{{ display(r) }} · {{ r.source }} → {{ r.target }}</p>
+            <p v-for="(r, i) in links" :key="i">{{ display(r) }} · {{ r.source }} {{ directionSymbol(r.direction) }} {{ r.target }}</p>
             <p v-if="!links.length">当前草稿中未发现直接关联的关系。</p>
           </template>
           <template v-else-if="'fields' in deletion">
@@ -32,7 +32,7 @@
             <p v-for="f in deletion.fields" :key="f.key">{{ f.key }} · {{ f.struct_ref || f.type }}</p>
           </template>
           <p v-else-if="'cardinality' in deletion">
-            将移除 {{ deletion.source }} → {{ deletion.target }}（{{ deletion.cardinality }}）这条关系，保留两端对象。
+            将移除 {{ deletion.source }} {{ directionSymbol(deletion.direction) }} {{ deletion.target }}（{{ cardinalityLabel(deletion.cardinality) }}）这条关系，保留两端对象。
           </p>
           <p v-else>
             将从 {{ owner?.label }} 移除{{ deletion.required ? '必填' : '可选' }}属性 {{ deletion.key }}（{{ deletion.type }}）。
@@ -118,10 +118,11 @@
               </select>
             </label>
           </div>
-          <label>关系基数
-            <select v-model="form.cardinality" aria-label="关系基数" required>
-              <option v-for="(name, key) in cardinalities" :key="key" :value="key">{{ name }}</option>
-              <option v-if="form.cardinality && !(form.cardinality in cardinalities)" :value="form.cardinality">{{ form.cardinality }}</option>
+          <label>数量关系
+            <select v-model="form.cardinality" aria-label="数量关系" required>
+              <option value="" disabled>选择数量关系</option>
+              <option v-for="(_, key) in cardinalities" :key="key" :value="key">{{ cardinalityLabel(key) }}</option>
+              <option v-if="form.cardinality && !(form.cardinality in cardinalities)" :value="form.cardinality">{{ cardinalityLabel(form.cardinality) }}</option>
             </select>
           </label>
         </template>
@@ -144,6 +145,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { DesignError, saveOntologyDraft, type Command, type Definition, type OntologyDraft } from '../api/ontologyDesign.api'
+import { cardinalities, cardinalityLabel, directionSymbol } from '../composables/relationDesign'
 import StructFieldSummary from './StructFieldSummary.vue'
 import OntologyPropertyType from './OntologyPropertyType.vue'
 import OntologyDraftConflict from './OntologyDraftConflict.vue'
@@ -168,9 +170,6 @@ const example = {
   relation: { label: '例如，属于', key: 'belongs_to' }
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
-const cardinalities: Record<string, string> = {
-  '1:1': '一对一　1:1', '1:N': '一对多　1:N', 'N:1': '多对一　N:1', 'M:N': '多对多　M:N'
-}
 const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
 const propertyTypes = computed(() => props.draft.structs.length ? [...scalarTypes, 'struct', 'struct[]'] : scalarTypes)
 const isStruct = (type?: string) => type === 'struct' || type === 'struct[]'
@@ -227,7 +226,7 @@ const cannotSave = computed(() => {
   const item = deletion.value
   if (!item) return true
   if ('fields' in item) return item.builtin || !!item.references.length
-  if ('cardinality' in item) return item.readonly
+  if ('cardinality' in item) return item.readonly || !!item.structure_lock
   if ('properties' in item) return !!links.value.length
   return !!item.source_column || owner.value?.primary_display === item.key || !!owner.value?.primary_keys.includes(item.key)
 })

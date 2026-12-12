@@ -216,7 +216,7 @@
           <button v-for="relation in relationPage.items" :key="relation.name" class="asset-row relation-row" type="button" @click="selectRelation(relation)">
             <span class="asset-mark relation-mark">R</span>
             <span class="asset-main"><strong>{{ relation.name }}</strong><small>{{ relation.source }} <i>→</i> {{ relation.target }}</small></span>
-            <span class="relation-cardinality">{{ relation.cardinality }}</span>
+            <span class="relation-cardinality">{{ cardinalityLabel(relation.cardinality) }}</span>
             <span :class="['relation-mode', relation.discovery_mode]">{{ relation.discovery_mode_label }}</span>
             <span class="asset-arrow">→</span>
           </button>
@@ -257,7 +257,7 @@
           <div class="detail-kicker"><span class="asset-mark relation-mark">R</span><span>RELATION DEFINITION</span><button type="button" aria-label="关闭关系详情" @click="clearDetail">×</button></div>
           <h2>{{ selectedRelation.name }}</h2>
           <div class="relation-path"><strong>{{ selectedRelation.source }}</strong><span>→</span><strong>{{ selectedRelation.target }}</strong></div>
-          <div class="detail-badges"><span>{{ selectedRelation.cardinality }}</span><span>{{ selectedRelation.discovery_mode_label }}</span></div>
+          <div class="detail-badges"><span>{{ cardinalityLabel(selectedRelation.cardinality) }}</span><span>{{ selectedRelation.discovery_mode_label }}</span></div>
           <div class="detail-section"><span class="detail-label">治理说明</span><p>{{ selectedRelation.discovery_mode === 'declared' ? '该关系由企业本体明确声明，可被方案直接引用。' : '该关系来自推断发现，需要在发布前由领域专家确认。' }}</p></div>
           <router-link class="detail-entry" :to="{ name: 'CognitiveBusinessMap', query: { page: 'relations' } }">进入关系目录 <span>↗</span></router-link>
         </template>
@@ -275,6 +275,7 @@ import { useLocalList } from '../composables/useLocalList'
 import { getBindings, getBusinessMapEntities, getBusinessMapRelations, getBusinessMapSummary, getObjectDetail } from '../api/businessMap.api'
 import { getFactoryWorkspaceDiff, listFactoryWorkspaceCommits, listFactoryWorkspaceReleases, listFactoryWorkspaces, mergeFactoryWorkspaceCommits, type FactoryCommitRecord, type FactoryDiffResponse, type FactoryMergeResponse, type FactoryReleaseRecord } from '../api/factoryWorkspace.api'
 import { getKnowledgeIntoGraphOntologyTypes } from '../api/knowledgeIntoGraph.api'
+import { cardinalityLabel } from '../composables/relationDesign'
 import type { BusinessMapEntityContract, BusinessMapRelationContract, BusinessMapSummaryContract, ObjectDetailContract, SourceBindingContract } from '../types'
 
 const loading = ref(false)

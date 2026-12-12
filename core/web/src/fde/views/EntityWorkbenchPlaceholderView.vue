@@ -183,6 +183,7 @@ import { cognitiveFetch } from '../api/cognitiveFetch'
 import { groupScope } from '../api/groups.api'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
+import { cardinalityLabel as relationCardinalityLabel } from '../composables/relationDesign'
 import OntologyDefinitionPath from '../components/OntologyDefinitionPath.vue'
 
 type SectionKey = 'boundary' | 'identity' | 'features' | 'relations' | 'bindings' | 'views' | 'projections' | 'release'
@@ -436,13 +437,13 @@ async function installCapabilities(initialTab=String(route.query.tab||'schema'))
 }
 watch([relationsHost, () => relationPage.items], ([host, rows]) => {
   const runtime = (window as Window & { CognitiveObjectCapabilities?: ObjectHub }).CognitiveObjectCapabilities
-  if (host && capabilityData.value && runtime) host.innerHTML = runtime.relations(rows)
+  if (host && capabilityData.value && runtime) host.innerHTML = runtime.relations(rows.map(r => ({ ...r, cardinality: relationCardinalityLabel(r.cardinality) })))
 }, { flush: 'post' })
 watch([()=>route.params.entityType,()=>route.query.scope,()=>route.query.workspace_id],()=>{activeSection.value='boundary';capabilityData.value=undefined;void loadWorkbench();void installCapabilities()})
 onMounted(async()=>{
  void loadWorkbench()
  if(!document.querySelector('link[data-object-capabilities]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/object-capabilities.css?rev=20261020-consistency';css.dataset.objectCapabilities='';document.head.append(css)}
- try{if(!(window as Window & {CognitiveObjectCapabilities?:ObjectHub}).CognitiveObjectCapabilities)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/object-capabilities.js?rev=20261020-consistency';script.onload=()=>resolve();script.onerror=()=>reject(Error('对象能力视图加载失败'));document.head.append(script)});await installCapabilities()}catch(e){message.error(e instanceof Error?e.message:String(e))}
+ try{if(!(window as Window & {CognitiveObjectCapabilities?:ObjectHub}).CognitiveObjectCapabilities)await new Promise<void>((resolve,reject)=>{const script=document.createElement('script');script.src='/object-capabilities.js?rev=20261213-relation';script.onload=()=>resolve();script.onerror=()=>reject(Error('对象能力视图加载失败'));document.head.append(script)});await installCapabilities()}catch(e){message.error(e instanceof Error?e.message:String(e))}
 })
 onBeforeUnmount(()=>{capabilityDisposed=true;workbenchLoad++;capabilityView?.destroy()})
 </script>

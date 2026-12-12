@@ -12,14 +12,16 @@
       </ol>
       <div class="body" ref="body">
         <fieldset v-if="step === 0">
-          <legend>选择建立方式</legend>
+          <legend>两端对象如何关联？</legend>
           <div class="pair choices">
             <button v-for="(name, mode) in methods" :key="mode" type="button" :aria-pressed="mode === mapping.mode"
               :disabled="!!locked && mode !== mapping.mode" @click="choose(mode)">
-              <strong>{{ mode === 'direct' && derived ? sources.derived : name }}</strong><small>{{ mode === 'direct' && derived ? '沿用已有推理规则' : help[mode] }}</small>
+              <strong>{{ mode === 'direct' && derived ? sources.derived : name }}</strong><small>{{ mode === 'direct' && derived ? methodHelp.derived : methodHelp[mode] }}</small>
             </button>
           </div>
           <p v-if="locked">{{ locked }}。可修改名称与说明，关系结构和 API 标识已锁定。</p>
+          <p v-if="!draft.relation_contract">当前服务仅支持保留原有方向。请升级本体服务后再修改方向。</p>
+          <p v-else>起点、终点、关系方向和数量关系都必须填写。</p>
           <div class="pair">
             <label>起点对象
               <select v-model="form.source" aria-label="起点对象" :disabled="!!locked" required>
@@ -34,18 +36,28 @@
               </select>
             </label>
           </div>
-          <label>关系基数
-            <select v-model="form.cardinality" aria-label="关系基数" :disabled="many || !!locked" required>
-              <option value="" disabled>未声明，请选择两端的数量关系</option>
-              <option v-for="code in allowed" :key="code" :value="code">{{ cardinalityLabel(code) }}</option>
-            </select>
-          </label>
+          <div class="pair">
+            <label>关系方向
+              <select v-model="form.direction" aria-label="关系方向" :disabled="!!locked || !draft.relation_contract" required>
+                <option value="" disabled>选择方向</option>
+                <option value="directed">有向 · 从起点指向终点</option>
+                <option value="undirected">无向 · 两端不分先后</option>
+                <option v-if="existing?.direction === 'bidirectional'" value="bidirectional">双向 · 沿用已有定义</option>
+              </select>
+            </label>
+            <label>数量关系
+              <select v-model="form.cardinality" aria-label="数量关系" :disabled="many || !!locked" required>
+                <option value="" disabled>选择数量关系</option>
+                <option v-for="code in allowed" :key="code" :value="code">{{ cardinalityLabel(code) }}</option>
+              </select>
+            </label>
+          </div>
           <div v-if="source && target && form.cardinality" class="example">{{ explanation }}</div>
         </fieldset>
 
         <fieldset v-if="source && target && (step === 1 || (mapping.mode === 'join_table' && visitedMapping))"
           v-show="step === 1" :disabled="step !== 1 || !!locked">
-          <legend>{{ source.label }} → {{ target.label }}　{{ cardinalityLabel(form.cardinality) }}</legend>
+          <legend>{{ source.label }} {{ directionSymbol(form.direction) }} {{ target.label }}　{{ cardinalityLabel(form.cardinality) }}</legend>
           <RelationJoinMapping v-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
             :source="source" :target="target" :identity-props="identityProps" />
           <template v-else-if="mapping.mode === 'foreign_key'">
@@ -91,15 +103,16 @@
 
         <fieldset v-if="step === 2">
           <legend>业务语义</legend>
+          <p>关系名称、唯一标识、正向名称和反向名称必填。API 标识可选。</p>
           <div class="pair">
             <label>关系名称<input v-model.trim="form.label" aria-label="关系名称" required maxlength="256" placeholder="例如，任职" /></label>
             <label>唯一标识<input v-model.trim="form.key" aria-label="唯一标识" :disabled="!!existing" :pattern="pattern" required maxlength="128" placeholder="employment" /></label>
           </div>
-          <p>正向从{{ source?.label }}查{{ target?.label }}，反向从{{ target?.label }}查{{ source?.label }}。以下名称和 API 标识可选。</p>
+          <p>正向从{{ source?.label }}查{{ target?.label }}，反向从{{ target?.label }}查{{ source?.label }}。请分别填写从两端查看时的业务名称。</p>
           <div class="pair">
-            <label>正向名称<input v-model.trim="form.forward_label" maxlength="256" placeholder="任职企业" /></label>
+            <label>正向名称<input v-model.trim="form.forward_label" required maxlength="256" placeholder="任职企业" /></label>
             <label>正向 API<input v-model.trim="form.forward_api" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employers" /></label>
-            <label>反向名称<input v-model.trim="form.reverse_label" maxlength="256" placeholder="任职人员" /></label>
+            <label>反向名称<input v-model.trim="form.reverse_label" required maxlength="256" placeholder="任职人员" /></label>
             <label>反向 API<input v-model.trim="form.reverse_api" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employees" /></label>
           </div>
           <label>业务说明（选填）<textarea v-model.trim="form.description" rows="2" maxlength="8192" /></label>
@@ -136,11 +149,11 @@
 
         <fieldset v-if="step === 3">
           <legend>{{ form.label }} · {{ form.key }}</legend>
-          <div class="example">{{ source?.label }}　→　{{ target?.label }}　·　{{ cardinalityLabel(form.cardinality) }}</div>
+          <div class="example">{{ source?.label }}　{{ directionSymbol(form.direction) }}　{{ target?.label }}　·　{{ directionLabel(form.direction) }}　·　{{ cardinalityLabel(form.cardinality) }}</div>
           <dl>
-            <dt>建立方式</dt><dd>{{ derived ? sources.derived : methods[mapping.mode] }}　{{ mappingText }}</dd>
-            <dt>正向访问</dt><dd>{{ form.forward_label || form.label }}　<code>{{ form.forward_api }}</code></dd>
-            <dt>反向访问</dt><dd>{{ form.reverse_label || '未命名' }}　<code>{{ form.reverse_api }}</code></dd>
+            <dt>如何关联</dt><dd>{{ derived ? sources.derived : methods[mapping.mode] }}　{{ mappingText }}</dd>
+            <dt>正向访问</dt><dd>{{ form.forward_label }}　<code>{{ form.forward_api }}</code></dd>
+            <dt>反向访问</dt><dd>{{ form.reverse_label }}　<code>{{ form.reverse_api }}</code></dd>
             <dt>关系属性</dt><dd>{{ rows.map(p => p.name).join('、') || '无' }}</dd>
             <dt>身份属性</dt><dd>{{ identityProps.join(' + ') || '未指定' }}</dd>
             <dt>时间线</dt><dd>{{ form.timeline ? '记录' : '不记录' }}</dd>
@@ -164,7 +177,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { DesignError, saveOntologyDraft, type Command, type DesignEntity, type DesignRelation, type Edit, type OntologyDraft,
   type RelationMapping, type RelationProperty } from '../api/ontologyDesign.api'
-import { cardinalities, cardinalityCode, cardinalityLabel, methods, relationMethod, sources } from '../composables/relationDesign'
+import { cardinalities, cardinalityCode, cardinalityDescription, cardinalityLabel, directionLabel, directionSymbol, methodHelp, methods, relationMethod, sources } from '../composables/relationDesign'
 import { useLocalList } from '../composables/useLocalList'
 import ListPagination from './ListPagination.vue'
 import RelationJoinMapping from './RelationJoinMapping.vue'
@@ -174,7 +187,7 @@ const props = defineProps<{ draft: OntologyDraft; command: Edit }>()
 const emit = defineEmits<{ close: []; saved: [draft: OntologyDraft, change: Command]; reviewed: [draft: OntologyDraft] }>()
 const existing = props.command.action === 'update' ? props.draft.relations.find(r => r.key === props.command.key) : undefined
 const form = ref({
-  ...props.command, cardinality: cardinalityCode(props.command.cardinality || ''),
+  ...props.command, direction: existing?.direction || '', cardinality: cardinalityCode(props.command.cardinality || ''),
   forward_label: existing?.forward_label || '', reverse_label: existing?.reverse_label || '',
   forward_api: existing?.forward_api || '', reverse_api: existing?.reverse_api || '', timeline: !!existing?.timeline
 })
@@ -182,13 +195,7 @@ const mapping = ref<RelationMapping>(existing?.mapping ? { ...existing.mapping }
 const derived = existing && relationMethod(existing) === 'derived'
 const locked = existing?.structure_lock || ((derived || existing?.discovery === 'explicit_human_only' || existing?.usages?.length)
   ? '此关系有规则或人工确认要求' : '')
-const steps = ['建立方式','字段映射','关系语义','核对保存']
-const help = {
-  direct: '直接提供关系记录，支持所有基数',
-  foreign_key: '通过主键和另一端的属性关联',
-  join_table: '用数据集中的两列 ID 建立多对多',
-  backing_object: '通过两条已有关系连接两端'
-}
+const steps = ['如何关联','字段映射','关系语义','核对保存']
 const pattern = '[A-Za-z_][A-Za-z0-9_]{0,127}'
 const idPattern = new RegExp('^' + pattern + '$')
 const dialog = ref<HTMLDialogElement>()
@@ -203,13 +210,19 @@ const source = computed(() => props.draft.entities.find(e => e.key === form.valu
 const target = computed(() => props.draft.entities.find(e => e.key === form.value.target))
 const many = computed(() => ['backing_object', 'join_table'].includes(mapping.value.mode))
 const allowed = computed(() => Object.keys(cardinalities).filter(c => many.value ? c === 'M:N' : mapping.value.mode === 'direct' || c !== 'M:N'))
-const explanation = computed(() => {
-  const code = form.value.cardinality
-  const a = source.value?.label, b = target.value?.label
-  if (!cardinalities[code]) return '保留已有基数 ' + code
-  return '每个' + a + (code.endsWith(':1') ? '最多关联一个' : '可关联多个') + b + '，每个' + b +
-    (code.startsWith('1:') ? '最多关联一个' : '可关联多个') + a + '。'
-})
+const explanation = computed(() => cardinalityDescription(form.value.cardinality, source.value?.label || '起点对象', target.value?.label || '终点对象'))
+function endpointError() {
+  if (!source.value || !target.value) return '请选择关系两端的对象。'
+  const { direction, cardinality } = form.value
+  const compatible = direction === 'bidirectional' && direction === existing?.direction
+  if (props.draft.relation_contract && !compatible && !['directed', 'undirected'].includes(direction)) {
+    return locked ? '此关系已锁定，请先在完整模型包中补充方向。' : '请选择关系方向。'
+  }
+  if (!allowed.value.includes(cardinality)) {
+    return locked ? '此关系已锁定，请先在完整模型包中补充数量关系。' : '请选择适用于当前关联方式的数量关系。'
+  }
+  return ''
+}
 function choose(mode: RelationMapping['mode']) {
   if (mode === mapping.value.mode) return
   mapping.value = { mode }
@@ -302,7 +315,8 @@ function properties(): RelationProperty[] {
   }))
 }
 function semanticError() {
-  if (!form.value.key || !form.value.label) return '请填写关系名称和标识。'
+  if (!form.value.key.trim() || !form.value.label?.trim()) return '请填写关系名称和标识。'
+  if (!form.value.forward_label.trim() || !form.value.reverse_label.trim()) return '请分别填写正向名称和反向名称。'
   if (!existing && props.draft.relations.some(r => r.key === form.value.key)) return '关系标识已被使用，请换一个标识。'
   if (form.value.forward_api && form.value.forward_api === form.value.reverse_api) return '正向和反向 API 名称不能相同。'
   const names = new Set<string>()
@@ -344,9 +358,9 @@ function go(i: number) {
 async function advance() {
   if (busy.value || (stale.value && step.value === 3)) return
   error.value = ''
-  if (step.value === 0 && (!source.value || !target.value)) error.value = '请选择关系两端的对象。'
-  if (!locked && (step.value === 1 || step.value === 3)) error.value = mappingError()
-  if (step.value === 2) error.value = semanticError()
+  if (step.value === 0 || step.value === 3) error.value = endpointError()
+  if (!error.value && !locked && (step.value === 1 || step.value === 3)) error.value = mappingError()
+  if (!error.value && (step.value === 2 || step.value === 3)) error.value = semanticError()
   if (error.value) return
   if (step.value < 3) return go(step.value + 1)
   busy.value = true
