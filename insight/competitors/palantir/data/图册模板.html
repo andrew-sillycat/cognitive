@@ -5,11 +5,11 @@
 </style>
 <header><a href="#home">Palantir　/　功能与架构</a><a href="#d/时间语义">时间语义实测</a><a href="#d/属性血缘">属性血缘实测</a><a href="#d/语义上下文">语义上下文实测</a><a href="#d/工具边界">工具边界实测</a><a href="#d/动作执行">动作执行实测</a><a href="#d/模型切换">模型切换实测</a><a href="#d/属性变更">属性变更实测</a><a href="#d/六模块">六个核心模块</a><a href="#d/跨域架构与案例">架构与案例</a><a href="#d/Cognitive对照">代码与测试</a><a href="#d/GLOSSARY">术语表</a><a href="#d/技术洞察">技术洞察</a><a href="#d/专利地图">专利地图</a><a href="研究矩阵.csv" download>下载矩阵 ↓</a></header>
 <main></main><script>
-const rows=@@DATA@@,docs=@@DOCS@@,main=document.querySelector('main'),topics=@@TOPICS@@,domains=[...new Set(rows.map(r=>r[1]))].sort(),pins=[59,27,54,86,12,1]
+const rows=@@DATA@@,docs=@@DOCS@@,main=document.querySelector('main'),rounds=@@ROUNDS@@,topics=@@TOPICS@@,domains=[...new Set(rows.map(r=>r[1]))].sort(),pins=[59,27,54,86,12,1]
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),link=(url,t)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(t)+' ↗</a>',doc=k=>'<a href="#d/'+k+'">'+k+'</a>'
 let state=['','','',''],offset=0,shown=[]
 function home(){
-main.innerHTML='<div class="eyebrow">COGNITIVE　 /　 2026.12.12</div><h1>从操作界面追到业务结果</h1><p>150 个研究条目　·　366 份界面图　·　9 个专题　·　3 个业务案例</p><div class="chapters">'+topics.map(doc).join('')+'</div><div class="bar"><input aria-label="搜索" placeholder="搜索功能、任务、模型或验收条件">'+[domains,topics,['有图','缺图','核心六项']].map((a,i)=>'<select aria-label="'+['功能域','专题','材料'][i]+'"><option value="">全部'+['功能域','专题','材料'][i]+'</option>'+a.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>').join('')+'<button>重置</button></div><div id="status" class="muted"></div><div class="grid"></div>'
+main.innerHTML='<div class="eyebrow">COGNITIVE　 /　 2026.12.12</div><h1>从操作界面追到业务结果</h1><p>150 个研究条目　·　366 份界面图　·　9 个专题　·　3 个业务案例</p><div class="chapters">'+topics.map(doc).join('')+'</div><div class="chapters">'+rounds.map(doc).join('')+'</div><div class="bar"><input aria-label="搜索" placeholder="搜索功能、任务、模型或验收条件">'+[domains,topics,['有图','缺图','核心六项']].map((a,i)=>'<select aria-label="'+['功能域','专题','材料'][i]+'"><option value="">全部'+['功能域','专题','材料'][i]+'</option>'+a.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>').join('')+'<button>重置</button></div><div id="status" class="muted"></div><div class="grid"></div>'
 const controls=[...main.querySelectorAll('input,select')]
 function draw(){
 state=controls.map(n=>n.value)
@@ -32,7 +32,7 @@ function route(){
 let [,kind,k,j]=decodeURIComponent(location.hash).split(/[#\/]/)
 if(kind==='m'&&rows[k-1])detail(rows[k-1],Math.max(0,Math.min((+j||1)-1,rows[k-1][25].length-1)))
 else if(kind==='d'&&Object.hasOwn(docs,k)){
-main.innerHTML='<article>'+back+'<a href="#d/跨域架构与案例">跨域架构</a></div>'+docs[k]+'<div class="chapters">'+topics.map(doc).join('')+'</div></article>'
+main.innerHTML='<article>'+back+'<a href="#d/跨域架构与案例">跨域架构</a></div>'+docs[k]+'<div class="chapters">'+topics.map(doc).join('')+'</div><div class="chapters">'+rounds.map(doc).join('')+'</div></article>'
 main.querySelectorAll('pre:has(.language-mermaid)').forEach(pre=>{
 let code=pre.textContent,t=code.includes('classDiagram')?'资源 → 修订 → 依赖清单 → 固定运行版本':code.includes('stateDiagram')?'草稿 → 检查 → 发布 → 弃用 → 退役':code.includes('sequenceDiagram')?'页面或智能体 → 动作服务 → 授权与规则 → 外部执行 → 回执核对':'源数据 → 管道 → 业务对象 → 页面或智能体 → 动作裁决 → 业务回执'
 let wrap=document.createElement('div');wrap.innerHTML='<div class="flow">'+t+'</div><details><summary>查看 Mermaid 图定义</summary></details>';pre.replaceWith(wrap);wrap.lastChild.append(pre)})

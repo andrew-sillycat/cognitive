@@ -1,0 +1,32 @@
+package gateway
+
+import (
+	"dintal.io/harvest/foundry/cluster"
+	"sort"
+	"strings"
+	"testing"
+)
+
+func TestResearchIdentity(t *testing.T) {
+	for _, pair := range [][2]any{{"F7", "F7"}, {"F7", "f7"}, {"F7", " F7"}, {"007", 7}, {"7", 7}} {
+		id := func(x any) string { return GenerateEntityID("Factory", map[string]any{"code": x}) }
+		t.Logf("ID %T:%v %T:%v equal=%t", pair[0], pair[0], pair[1], pair[1], id(pair[0]) == id(pair[1]))
+	}
+	v := map[string][]float64{"A": {1, 0}, "B": {0.8, 0.6}, "C": {0.28, 0.96}}
+	for _, order := range []string{"ABC", "ACB", "BAC", "BCA", "CAB", "CBA"} {
+		var items []cluster.ClusterItem
+		for _, c := range strings.Split(order, "") {
+			items = append(items, cluster.ClusterItem{ID: c, Vec: v[c]})
+		}
+		groups, e := cluster.ByEmbedding(items, .75)
+		if e != nil {
+			t.Fatal(e)
+		}
+		var ids []string
+		for _, g := range groups {
+			sort.Strings(g.Members)
+			ids = append(ids, strings.Join(g.Members, ""))
+		}
+		t.Logf("CLUSTER %s %v", order, ids)
+	}
+}

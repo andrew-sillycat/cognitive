@@ -1,0 +1,13 @@
+foundry/gateway
+research_id_test.go:13: ID string:F7 string:F7 equal=true
+research_id_test.go:13: ID string:F7 string:f7 equal=false
+research_id_test.go:13: ID string:F7 string: F7 equal=false
+research_id_test.go:13: ID string:007 int:7 equal=false
+research_id_test.go:13: ID string:7 int:7 equal=false
+research_id_test.go:30: CLUSTER ABC [AB C]
+research_id_test.go:30: CLUSTER ACB [BC A]
+research_id_test.go:30: CLUSTER BAC [AB C]
+research_id_test.go:30: CLUSTER BCA [BC A]
+research_id_test.go:30: CLUSTER CAB [BC A]
+research_id_test.go:30: CLUSTER CBA [BC A]
+--- PASS: TestResearchIdentity

@@ -21,10 +21,12 @@ for r in matrix:
     records.append([*r,images])
 assert sum(len(r[-1]) for r in records)==len(pics)
 files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行','工具边界','语义上下文','属性血缘','时间语义','技术洞察','专利地图']]+sorted(Path('专题').glob('*.md'))
+rounds=sorted(Path('研读').glob('*.md'))
+files+=rounds
 texts=[]
 for f in files:
     s=f.read_text()
-    if f.parent.name=='专题':
+    if f.parent.name in ('专题','研读'):
         s=s.replace('](../','](')
     if f.stem=='技术洞察':
         s=s.replace('](专利地图.md)','](#d/专利地图)')
@@ -40,6 +42,6 @@ for f,h in zip(files,html):
 def encode(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 template=Path('data/图册模板.html').read_text()
-out=template.replace('@@TOPICS@@',encode([f.stem.split('-',1)[-1] for f in files if f.parent.name=='专题'])).replace('@@DATA@@',encode(records)).replace('@@DOCS@@',encode(docs))
+out=template.replace('@@ROUNDS@@',encode([p.stem for p in rounds])).replace('@@TOPICS@@',encode([f.stem.split('-',1)[-1] for f in files if f.parent.name=='专题'])).replace('@@DATA@@',encode(records)).replace('@@DOCS@@',encode(docs))
 Path('index.html').write_text(out)
 print(len(records),len(pics),len(docs))
