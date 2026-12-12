@@ -26,17 +26,26 @@
       </div>
       <p v-if="explanation">{{ explanation }}</p>
       <p v-else-if="!relation.cardinality">模型未填写两端可关联的对象数量，无法仅凭对象类型推断。</p>
-      <p v-if="relation.readonly">此关系包含联合端点、接口或重名定义。请在完整模型包中编辑。</p>
+      <p v-if="relation.readonly">{{ readOnlyReason }}，请在完整模型包中编辑。</p>
       <p v-else-if="relation.structure_lock">{{ relation.structure_lock }}。结构已锁定，不能删除此关系。</p>
     </section>
     <section v-if="draft.relation_design">
-      <header><h3>如何关联</h3><b>{{ sources[method] }}</b></header>
-      <p>{{ methodHelp[method] }}</p>
-      <p v-if="mapping?.mode === 'join_table'">关联表 <code>{{ mapping.dataset }}</code>　起点 ID 列 <code>{{ mapping.source_field }}</code>　终点 ID 列 <code>{{ mapping.target_field }}</code></p>
+      <header><h3>关系建模与来源</h3></header>
+      <dl class="axes">
+        <div><dt>关系建模</dt><dd>{{ models[model] }}</dd><dd class="help">{{ modelHelp[model] }}</dd></div>
+        <div><dt>数据来源</dt><dd>{{ sources[source] }}</dd><dd class="help">{{ sourceHelp[source] }}</dd></div>
+        <div><dt>确认机制</dt><dd>{{ confirmations[confirmation] }}</dd><dd class="help">{{ confirmationHelp[confirmation] }}</dd></div>
+      </dl>
+      <p v-if="mapping?.mode === 'join_table'">关联数据集 <code>{{ mapping.dataset }}</code>　起点 ID 列 <code>{{ mapping.source_field }}</code>　终点 ID 列 <code>{{ mapping.target_field }}</code></p>
       <p v-else-if="mapping?.mode === 'foreign_key'"><code>{{ relation.source }}.{{ mapping.source_field }}</code> = <code>{{ relation.target }}.{{ mapping.target_field }}</code></p>
-      <p v-else-if="mapping?.mode === 'backing_object'">通过 {{ label(mapping.bridge_entity || '') }} 连接　<code>{{ mapping.source_link }}</code> 与 <code>{{ mapping.target_link }}</code></p>
-      <p v-if="relation.discovery || relation.derivation">发现方式　{{ discovery }}<span v-if="relation.derivation">　派生方式　{{ relation.derivation }}</span></p>
-      <p v-if="mapping && mapping.mode !== 'direct'">这里显示映射定义。保存草稿不会运行数据管道或创建业务关系。</p>
+      <p v-else-if="mapping?.mode === 'backing_object'">中间对象　{{ label(mapping.bridge_entity || '') }}　<code>{{ mapping.source_link }}</code> 与 <code>{{ mapping.target_link }}</code></p>
+      <p v-if="relation.derivation">推导方式　<code>{{ relation.derivation }}</code></p>
+      <p v-if="mapping && mapping.mode !== 'direct'">此处展示模型定义。保存草稿不会导入记录、调用接口或执行推理。</p>
+      <details v-if="model === 'ordinary' && cardinalityCode(relation.cardinality) === 'M:N'" class="many-example">
+        <summary>多对多如何记录？</summary>
+        <p>示例 · 每行是一条独立关系。甲关联两个终点，A 也关联两个起点。</p>
+        <div class="example-records"><span v-for="pair in ['甲 → A','甲 → B','乙 → A']" :key="pair">{{ pair }}</span></div>
+      </details>
     </section>
     <section v-if="draft.relation_design">
       <header><h3>关系属性 <small>{{ relation.relation_properties?.length || 0 }}</small></h3><span v-if="relation.timeline">记录时间线</span></header>
@@ -81,7 +90,7 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import type { DesignRelation, OntologyDraft } from '../api/ontologyDesign.api'
-import { cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, methodHelp, nextHops, relationMethod, sources } from '../composables/relationDesign'
+import { cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, cardinalityCode, models, modelHelp, nextHops, relationModel, relationSource, sources, sourceHelp, confirmationMode, confirmations, confirmationHelp } from '../composables/relationDesign'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from './ListPagination.vue'
@@ -92,18 +101,21 @@ const route = useRoute()
 const entities = computed(() => new Map(props.draft.entities.map(e => [e.key, e.label])))
 const label = (k: string) => entities.value.get(k) ?? k
 const sides = ['source', 'target'] as const
-const method = computed(() => relationMethod(props.relation))
+const model = computed(() => relationModel(props.relation))
+const source = computed(() => relationSource(props.relation))
+const confirmation = computed(() => confirmationMode(props.relation))
+const readOnlyReason = computed(() => {
+  const r = props.relation
+  if (r.source_types?.length || r.target_types?.length) return '此关系使用联合类型'
+  if (props.draft.relations.filter(other => other.key === r.key).length > 1) return '当前模型存在重复的关系标识'
+  return '此关系使用接口或当前编辑器不支持的端点'
+})
 const explanation = computed(() => {
   const r = props.relation
   const single = sides.every(side => endpointKeys(r, side).length === 1)
   return cardinalityDescription(r.cardinality, single ? label(r.source) : '起点对象', single ? label(r.target) : '终点对象')
 })
 const mapping = computed(() => props.relation.mapping)
-const discovery = computed(() => {
-  const d = props.relation.discovery
-  if (d === 'rule_based' || d === 'rule') return '按规则发现'
-  return d === 'explicit' ? '显式指定' : d === 'explicit_human_only' ? '仅人工确认' : d || '未指定'
-})
 const useLabel = (role: string) => role === 'reads' ? '读取' : role === 'writes' ? '写入' : '规则引用'
 const reverse = ref(false)
 const pathSymbol = computed(() => directionSymbol(props.relation.direction))
@@ -129,6 +141,15 @@ button, a { font: inherit; color: var(--blue); border: 0; background: transparen
 button:disabled { cursor: default; color: var(--ink); }
 button:hover:not(:disabled), a:hover { text-decoration: underline; }
 button:focus-visible { outline: 2px solid var(--blue); }
+.axes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 22px; margin: 12px 0 0; }
+.axes dt, .axes .help { font-size: 12px; color: var(--muted); }
+.axes dd { margin: 4px 0 0; font-weight: 600; }
+.axes .help { line-height: 1.6; font-weight: 400; }
+.many-example { margin-top: 14px; }
+.many-example summary { cursor: pointer; color: var(--blue); width: fit-content; }
+.example-records { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.example-records span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 4px; }
+@container (max-width: 650px) { .axes { grid-template-columns: 1fr; } }
 .diagram { display: grid; grid-template-columns: minmax(0,1fr) minmax(72px,18%) minmax(0,1fr); align-items: center; gap: 12px; margin: 14px 0; }
 .endpoint { display: grid; gap: 6px; align-self: stretch; padding: 12px 16px; border: 1px solid var(--line); background: var(--paper-2); border-radius: 7px; }
 .endpoint button, .property span:first-child { display: flex; gap: 2px 10px; flex-wrap: wrap; align-items: center; }

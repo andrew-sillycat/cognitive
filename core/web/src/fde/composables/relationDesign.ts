@@ -1,4 +1,4 @@
-import type { DesignRelation, RelationMapping } from '../api/ontologyDesign.api'
+import type { Adjudication, DesignRelation, RelationMapping } from '../api/ontologyDesign.api'
 
 export const cardinalities: Record<string, string> = {
   '1:1': '一对一', '1:N': '一对多', 'N:1': '多对一', 'M:N': '多对多'
@@ -43,23 +43,51 @@ export function directionSymbol(direction?: string) {
   return '·'
 }
 
-export const methods: Record<RelationMapping['mode'], string> = {
-  direct: '直接关系', foreign_key: '外键', join_table: '关联表', backing_object: '中间对象'
+export const models = { ordinary: '普通关系', backing_object: '对象支撑关系' } as const
+export const modelHelp = {
+  ordinary: '每条记录关联两个对象，可在关系上记录属性。',
+  backing_object: '通过中间对象的两条 N:1 关系连接两端。中间对象有自己的标识。'
 }
-export function relationMethod(r: DesignRelation) {
-  if (r.mapping) return r.mapping.mode
+export const sources = {
+  unconfigured: '尚未配置', foreign_key: '外键映射', join_table: '关联数据集', manual: '人工录入',
+  api: 'API 写入', derived: '规则推导', backing_object: '通过中间对象', direct: '旧版记录（来源未细分）'
+}
+export const sourceHelp: Record<keyof typeof sources, string> = {
+  unconfigured: '可先定义关系，稍后再指定记录来自哪里。',
+  manual: '由录入人逐条指定起点和终点，并填写关系属性。',
+  api: '由业务系统提交两端对象的标识和关系属性。',
+  foreign_key: '一端提供主键，另一端提供与其匹配的单值字段。',
+  join_table: '每行记录一对对象标识。一个对象可以在多行中出现。',
+  backing_object: '由中间对象分别指向起点和终点，沿两条关系查询。',
+  derived: '由模型中已有的规则推导，规则需在完整模型包中维护。',
+  direct: '旧版模型声明了独立的关系记录，但没有区分录入渠道。'
+}
+export const confirmations = {
+  unconfigured: '未指定', auto_if_anchored: '满足条件自动生效', human_confirm: '人工复核', human_only: '仅人工认定'
+}
+export const confirmationHelp: Record<Adjudication, string> = {
+  unconfigured: '没有单独指定确认机制，不能据此认定为自动生效。',
+  auto_if_anchored: '要求证据锚点齐全、原文回读一致且无冲突。',
+  human_confirm: '允许系统提出候选关系，需由人工复核确认。',
+  human_only: '必须由人作出认定，系统不能代替认定。'
+}
+export function relationModel(r: DesignRelation) {
+  return r.mapping?.mode === 'backing_object' ? 'backing_object' : 'ordinary'
+}
+// Discovery describes how an assertion is made. It does not identify an input channel.
+export function relationSource(r: DesignRelation): keyof typeof sources {
+  if (r.mapping && Object.hasOwn(sources, r.mapping.mode)) return r.mapping.mode
   if (r.link_kind === 'derived_clue' || r.derivation || r.discovery === 'rule' || r.discovery === 'rule_based') return 'derived'
-  if (r.discovery === 'explicit' || r.discovery === 'explicit_human_only') return 'direct'
-  return 'unknown'
+  return 'unconfigured'
 }
-export const sources = { ...methods, derived: '规则派生', unknown: '未指定' }
-export const methodHelp = {
-  direct: '由系统或人工直接提供两端对象的关联记录。',
-  foreign_key: '将一端的主键与另一端的字段按值匹配。',
-  join_table: '用同一行中的两列对象 ID 关联起点和终点。',
-  backing_object: '通过同一中间对象的两条 N:1 关系连接两端。',
-  derived: '由本体中已有的规则推导出两端的关系。',
-  unknown: '当前模型没有说明两端如何关联。'
+export function confirmationMode(r: DesignRelation): Adjudication {
+  if (r.discovery === 'explicit_human_only') return 'human_only'
+  const mode = r.adjudication_mode
+  return mode && Object.hasOwn(confirmations, mode) ? mode : 'unconfigured'
+}
+export function supportsCardinality(mode: RelationMapping['mode'], code: string) {
+  if (mode === 'join_table' || mode === 'backing_object') return code === 'M:N'
+  return mode !== 'foreign_key' || ['1:1','1:N','N:1'].includes(code)
 }
 export function relationStatus(r: DesignRelation) {
   if (cardinalityFilterKey(r.cardinality) === 'unset') return '待补数量关系'
@@ -70,7 +98,7 @@ export function relationStatus(r: DesignRelation) {
       return keys.length > 0 && keys.every(key => key.trim()) && new Set(keys).size === keys.length
     })
   if (!complete) return '待补定义'
-  return relationMethod(r) === 'unknown' ? '待定来源' : '已定义'
+  return '已定义'
 }
 export function endpointKeys(r: DesignRelation, side: 'source' | 'target') {
   const types = side === 'source' ? r.source_types : r.target_types

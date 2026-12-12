@@ -12,11 +12,11 @@
       </ol>
       <div class="body" ref="body">
         <fieldset v-if="step === 0">
-          <legend>两端对象如何关联？</legend>
+          <legend>关系建模</legend>
           <div class="pair choices">
-            <button v-for="(name, mode) in methods" :key="mode" type="button" :aria-pressed="mode === mapping.mode"
-              :disabled="!!locked && mode !== mapping.mode" @click="choose(mode)">
-              <strong>{{ mode === 'direct' && derived ? sources.derived : name }}</strong><small>{{ mode === 'direct' && derived ? methodHelp.derived : methodHelp[mode] }}</small>
+            <button v-for="(name, kind) in models" :key="kind" type="button" :aria-pressed="kind === model"
+              :disabled="!!locked" @click="chooseModel(kind)">
+              <strong>{{ name }}</strong><small>{{ modelHelp[kind] }}</small>
             </button>
           </div>
           <p v-if="locked">{{ locked }}。可修改名称与说明，关系结构和 API 标识已锁定。</p>
@@ -46,7 +46,7 @@
               </select>
             </label>
             <label>数量关系
-              <select v-model="form.cardinality" aria-label="数量关系" :disabled="many || !!locked" required>
+              <select v-model="form.cardinality" aria-label="数量关系" :disabled="model === 'backing_object' || !!locked" required>
                 <option value="" disabled>选择数量关系</option>
                 <option v-for="code in allowed" :key="code" :value="code">{{ cardinalityLabel(code) }}</option>
               </select>
@@ -58,7 +58,33 @@
         <fieldset v-if="source && target && (step === 1 || (mapping.mode === 'join_table' && visitedMapping))"
           v-show="step === 1" :disabled="step !== 1 || !!locked">
           <legend>{{ source.label }} {{ directionSymbol(form.direction) }} {{ target.label }}　{{ cardinalityLabel(form.cardinality) }}</legend>
-          <RelationJoinMapping v-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
+          <div class="pair axes">
+            <label>数据来源
+              <select aria-label="数据来源" :value="sourceMode" :disabled="derived || model === 'backing_object'"
+                @change="changeSource(($event.target as HTMLSelectElement).value as RelationMapping['mode'])">
+                <option v-if="model === 'backing_object'" value="backing_object">{{ sources.backing_object }}</option>
+                <option v-else-if="derived" value="derived">{{ sources.derived }}</option>
+                <template v-else>
+                  <option value="unconfigured" :disabled="!!existing?.mapping && !draft.relation_axes">{{ sources.unconfigured }}</option>
+                  <option v-if="existing?.mapping?.mode === 'direct'" value="direct">{{ sources.direct }}</option>
+                  <option v-for="key in sourceChoices" :key="key" :value="key" :disabled="!supportsCardinality(key, form.cardinality)">
+                    {{ sources[key] }}{{ supportsCardinality(key, form.cardinality) ? '' : key === 'join_table' ? '（仅 M:N）' : '（不适用 M:N）' }}
+                  </option>
+                </template>
+              </select>
+              <small>{{ sourceHelp[sourceMode] }}</small>
+            </label>
+            <label>确认机制
+              <select v-model="confirmation" aria-label="确认机制" :disabled="!canSetPolicy">
+                <option v-for="(name, key) in confirmations" :key="key" :value="key">{{ name }}</option>
+              </select>
+              <small v-if="!draft.relation_axes">当前服务不支持编辑确认机制。</small>
+              <small v-else-if="!draft.relation_policy_enabled && !locked">请先在模型中设置治理风险等级。</small>
+              <small v-else>{{ confirmationHelp[confirmation] }}</small>
+            </label>
+          </div>
+          <p v-if="!supportsCardinality(mapping.mode, form.cardinality)" role="alert" class="error">原数据来源不适用于当前数量关系，请重新选择来源或返回上一步修改。</p>
+          <RelationJoinMapping v-else-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
             :source="source" :target="target" :identity-props="identityProps" />
           <template v-else-if="mapping.mode === 'foreign_key'">
             <p>选取类型一致的两列。单值的一端使用主键，一对一关系至少一端使用主键。</p>
@@ -92,8 +118,7 @@
             </div>
           </template>
           <template v-else>
-            <p v-if="derived">由原模型中的规则推导，当前只调整语义信息。</p>
-            <p v-else>由业务系统、人工或数据管道直接提供两个对象之间的关系。此处只定义关系，不导入记录。</p>
+            <p v-if="!derived && !locked">本页仅定义来源，不执行数据写入。规则推导需在完整模型包中配置。</p>
             <div class="pair">
               <div class="example" v-for="(e,i) in [source,target]" :key="i">{{ e.label }} · 主键 <code>{{ e.primary_keys.join(' + ') || '未指定' }}</code></div>
             </div>
@@ -151,14 +176,16 @@
           <legend>{{ form.label }} · {{ form.key }}</legend>
           <div class="example">{{ source?.label }}　{{ directionSymbol(form.direction) }}　{{ target?.label }}　·　{{ directionLabel(form.direction) }}　·　{{ cardinalityLabel(form.cardinality) }}</div>
           <dl>
-            <dt>如何关联</dt><dd>{{ derived ? sources.derived : methods[mapping.mode] }}　{{ mappingText }}</dd>
+            <dt>关系建模</dt><dd>{{ models[model] }}</dd>
+            <dt>数据来源</dt><dd>{{ sources[sourceMode] }}　{{ mappingText }}</dd>
+            <dt>确认机制</dt><dd>{{ confirmations[confirmation] }}</dd>
             <dt>正向访问</dt><dd>{{ form.forward_label }}　<code>{{ form.forward_api }}</code></dd>
             <dt>反向访问</dt><dd>{{ form.reverse_label }}　<code>{{ form.reverse_api }}</code></dd>
             <dt>关系属性</dt><dd>{{ rows.map(p => p.name).join('、') || '无' }}</dd>
             <dt>身份属性</dt><dd>{{ identityProps.join(' + ') || '未指定' }}</dd>
             <dt>时间线</dt><dd>{{ form.timeline ? '记录' : '不记录' }}</dd>
           </dl>
-          <p v-if="mapping.mode === 'join_table' && identityProps.length">身份属性已变更时，可返回「字段映射」按同名列再次核对样本。</p>
+          <p v-if="mapping.mode === 'join_table' && identityProps.length">身份属性已变更时，可返回「来源与确认」按同名列再次核对样本。</p>
           <p>只保存到共享草稿。此操作不会发布本体、创建业务关系或执行推理。</p>
         </fieldset>
         <OntologyDraftConflict v-if="stale" :draft="draft" :command="form" :message="error" @reviewed="reviewed" />
@@ -176,8 +203,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { DesignError, saveOntologyDraft, type Command, type DesignEntity, type DesignRelation, type Edit, type OntologyDraft,
-  type RelationMapping, type RelationProperty } from '../api/ontologyDesign.api'
-import { cardinalities, cardinalityCode, cardinalityDescription, cardinalityLabel, directionLabel, directionSymbol, methodHelp, methods, relationMethod, sources } from '../composables/relationDesign'
+  type Adjudication, type RelationMapping, type RelationProperty } from '../api/ontologyDesign.api'
+import { cardinalities, cardinalityCode, cardinalityDescription, cardinalityLabel, directionLabel, directionSymbol, models, modelHelp, relationSource, sources, sourceHelp, confirmationMode, confirmations, confirmationHelp, supportsCardinality } from '../composables/relationDesign'
 import { useLocalList } from '../composables/useLocalList'
 import ListPagination from './ListPagination.vue'
 import RelationJoinMapping from './RelationJoinMapping.vue'
@@ -191,11 +218,18 @@ const form = ref({
   forward_label: existing?.forward_label || '', reverse_label: existing?.reverse_label || '',
   forward_api: existing?.forward_api || '', reverse_api: existing?.reverse_api || '', timeline: !!existing?.timeline
 })
-const mapping = ref<RelationMapping>(existing?.mapping ? { ...existing.mapping } : { mode: 'direct' })
-const derived = existing && relationMethod(existing) === 'derived'
+const mapping = ref<RelationMapping>(existing?.mapping ? { ...existing.mapping } : { mode: 'unconfigured' })
+const derived = !!existing && relationSource(existing) === 'derived'
+const model = computed(() => mapping.value.mode === 'backing_object' ? 'backing_object' : 'ordinary')
+const sourceMode = computed(() => derived ? 'derived' : mapping.value.mode)
+const initialConfirmation = existing ? confirmationMode(existing) : 'unconfigured'
+const confirmation = ref<Adjudication>(initialConfirmation)
+const canSetPolicy = computed(() => props.draft.relation_axes && props.draft.relation_policy_enabled && !locked)
+const sourceChoices = computed<RelationMapping['mode'][]>(() => props.draft.relation_axes
+  ? ['foreign_key', 'join_table', 'manual', 'api'] : ['foreign_key', 'join_table'])
 const locked = existing?.structure_lock || ((derived || existing?.discovery === 'explicit_human_only' || existing?.usages?.length)
   ? '此关系有规则或人工确认要求' : '')
-const steps = ['如何关联','字段映射','关系语义','核对保存']
+const steps = ['关系建模','来源与确认','关系语义','核对保存']
 const pattern = '[A-Za-z_][A-Za-z0-9_]{0,127}'
 const idPattern = new RegExp('^' + pattern + '$')
 const dialog = ref<HTMLDialogElement>()
@@ -208,8 +242,7 @@ const stale = ref(false)
 const error = ref('')
 const source = computed(() => props.draft.entities.find(e => e.key === form.value.source))
 const target = computed(() => props.draft.entities.find(e => e.key === form.value.target))
-const many = computed(() => ['backing_object', 'join_table'].includes(mapping.value.mode))
-const allowed = computed(() => Object.keys(cardinalities).filter(c => many.value ? c === 'M:N' : mapping.value.mode === 'direct' || c !== 'M:N'))
+const allowed = computed(() => model.value === 'backing_object' ? ['M:N'] : Object.keys(cardinalities))
 const explanation = computed(() => cardinalityDescription(form.value.cardinality, source.value?.label || '起点对象', target.value?.label || '终点对象'))
 function endpointError() {
   if (!source.value || !target.value) return '请选择关系两端的对象。'
@@ -223,12 +256,30 @@ function endpointError() {
   }
   return ''
 }
-function choose(mode: RelationMapping['mode']) {
-  if (mode === mapping.value.mode) return
-  mapping.value = { mode }
+function chooseModel(kind: keyof typeof models) {
+  if (kind === model.value || locked) return
+  const backing = kind === 'backing_object'
+  mapping.value = { mode: backing ? 'backing_object' : 'unconfigured' }
+  if (backing) form.value.cardinality = 'M:N'
   visitedMapping.value = false
-  if (many.value) form.value.cardinality = 'M:N'
-  else if (!allowed.value.includes(form.value.cardinality)) form.value.cardinality = ''
+}
+function changeSource(mode: RelationMapping['mode']) {
+  if (locked || mode === mapping.value.mode) return
+  mapping.value = { mode }
+  error.value = ''
+  initializeMapping()
+}
+function initializeMapping() {
+  const m = mapping.value
+  if (!locked && m.mode === 'foreign_key' && source.value && target.value) {
+    m.source_field ??= requiresKey(0) ? fkOptions(source.value,0)[0]?.key ?? '' : ''
+    m.target_field ??= requiresKey(1) ? fkOptions(target.value,1)[0]?.key ?? '' : ''
+  }
+  if (!locked && m.mode === 'backing_object') {
+    m.bridge_entity ??= ''
+    m.source_link ??= ''
+    m.target_link ??= ''
+  }
 }
 function isKey(e: DesignEntity, key?: string) { return e.primary_keys.length === 1 && e.primary_keys[0] === key }
 function requiresKey(i: number) { return form.value.cardinality === (i ? 'N:1' : '1:N') }
@@ -271,6 +322,8 @@ watch(() => [form.value.source, form.value.target, form.value.cardinality], () =
 function mappingError() {
   const a = source.value, b = target.value, m = mapping.value
   if (!a || !b) return '请重新选择有效的起点与终点。'
+  if (!supportsCardinality(m.mode, form.value.cardinality)) return '请重新选择与数量关系相符的数据来源。'
+  if (m.mode === 'unconfigured' && existing?.mapping && !props.draft.relation_axes) return '当前服务不支持清除数据来源，请重新选择。'
   if (m.mode === 'join_table') return join.value?.validate() ?? '请核对关联表。'
   if (m.mode === 'foreign_key') {
     const left = fkOptions(a,0).find(p => p.key === m.source_field)
@@ -342,16 +395,7 @@ function go(i: number) {
   step.value = i
   if (i === 1) {
     visitedMapping.value = true
-    const m = mapping.value
-    if (!locked && m.mode === 'foreign_key' && source.value && target.value) {
-      m.source_field ??= requiresKey(0) ? fkOptions(source.value,0)[0]?.key ?? '' : ''
-      m.target_field ??= requiresKey(1) ? fkOptions(target.value,1)[0]?.key ?? '' : ''
-    }
-    if (!locked && m.mode === 'backing_object') {
-      m.bridge_entity ??= ''
-      m.source_link ??= ''
-      m.target_link ??= ''
-    }
+    initializeMapping()
   }
   if (body.value) body.value.scrollTop = 0
 }
@@ -366,7 +410,9 @@ async function advance() {
   busy.value = true
   try {
     const edit: Edit = {
-      ...form.value, mapping: locked ? existing?.mapping : mapping.value,
+      ...form.value,
+      mapping: locked ? existing?.mapping : mapping.value.mode !== 'unconfigured' || existing?.mapping ? mapping.value : undefined,
+      adjudication_mode: canSetPolicy.value && confirmation.value !== initialConfirmation ? confirmation.value : undefined,
       relation_properties: properties(), identity_props: identityProps.value,
       cardinality: existing && cardinalityCode(existing.cardinality) === form.value.cardinality ? existing.cardinality : form.value.cardinality
     }
@@ -406,6 +452,8 @@ button:hover:not(:disabled), button[aria-pressed=true] { color: var(--blue); bor
 button[aria-pressed=true] { background: var(--accent-soft); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 ol button:disabled { opacity: 1; }
+.axes { align-items: start; }
+.axes small { line-height: 1.55; }
 .choices button { display: grid; text-align: left; gap: 3px; padding: 12px; }
 label { display: grid; gap: 5px; min-width: 0; }
 .example, .attribute { border-radius: 6px; background: var(--paper-2); padding: 12px; }

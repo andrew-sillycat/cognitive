@@ -18,7 +18,8 @@
         <template v-else-if="'cardinality' in current">
           <p>{{ current.source }} {{ directionSymbol(current.direction) }} {{ current.target }} · {{ directionLabel(current.direction) }} · {{ cardinalityLabel(current.cardinality) }}</p>
           <p>双向名称　{{ current.forward_label }} {{ current.forward_api }} / {{ current.reverse_label }} {{ current.reverse_api }}</p>
-          <p v-if="current.mapping">映射　{{ Object.values(current.mapping).join(' · ') }}</p>
+          <p>{{ models[relationModel(current)] }} · 数据来源　{{ sources[relationSource(current)] }} · 确认机制　{{ confirmations[confirmationMode(current)] }}</p>
+          <p v-if="current.mapping && Object.keys(current.mapping).length > 1">映射　{{ Object.values(current.mapping).slice(1).join(' · ') }}</p>
           <p>身份属性　{{ current.identity_props?.join(' + ') || '无' }}</p>
           <p v-for="p in current.relation_properties" :key="p.name">{{ p.name }} · {{ p.struct_ref || p.type }} · {{ p.required ? '必填' : '可选' }} {{ p.description }}</p>
         </template>
@@ -40,7 +41,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
-import { cardinalityLabel, directionLabel, directionSymbol } from '../composables/relationDesign'
+import { cardinalityLabel, directionLabel, directionSymbol, models, relationModel, sources, relationSource, confirmations, confirmationMode } from '../composables/relationDesign'
 import { getOntologyDraft, type Command, type OntologyDraft, type StructField } from '../api/ontologyDesign.api'
 
 const props = defineProps<{ draft: OntologyDraft; command: Command; message: string }>()
@@ -92,7 +93,7 @@ const blocked = computed(() => {
   if (c.action === 'reset') return '重置会清除其他人的改动，请关闭并刷新后重新检查改动。'
   if (c.kind === 'property' && !owner.value) return '所属对象已删除，请关闭并刷新。'
   if (c.kind === 'relation' && (!!props.draft.relation_design !== !!d.relation_design ||
-    !!props.draft.relation_contract !== !!d.relation_contract)) return '服务能力已变化，请关闭并刷新后重新编辑。'
+    !!props.draft.relation_axes !== !!d.relation_axes || !!props.draft.relation_contract !== !!d.relation_contract)) return '服务能力已变化，请关闭并刷新后重新编辑。'
   if (c.action === 'create') {
     if (c.kind === 'entity' && !!props.draft.object_wizard !== !!d.object_wizard) return '创建方式已变化，请关闭并刷新后重新编辑。'
     return item ? '这个标识已被使用，请修改标识后再核对。' : ''

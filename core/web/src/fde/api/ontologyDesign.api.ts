@@ -31,7 +31,7 @@ export interface DesignEntity extends Definition {
 }
 
 export interface RelationMapping {
-  mode: 'direct' | 'join_table' | 'foreign_key' | 'backing_object'
+  mode: 'direct' | 'join_table' | 'foreign_key' | 'backing_object' | 'manual' | 'api' | 'unconfigured'
   dataset?: string
   source_field?: string
   target_field?: string
@@ -49,7 +49,10 @@ export interface RelationProperty {
   enum?: string[]
 }
 
+export type Adjudication = 'auto_if_anchored' | 'human_confirm' | 'human_only' | 'unconfigured'
+
 export interface RelationOptions {
+  adjudication_mode?: Adjudication | ''
   direction?: string
   mapping?: RelationMapping
   forward_label?: string
@@ -79,6 +82,8 @@ export interface DesignRelation extends Definition, RelationOptions {
 export interface OntologyDraft {
   relation_design?: boolean
   relation_contract?: boolean
+  relation_axes?: boolean
+  relation_policy_enabled?: boolean
   object_wizard?: boolean
   sample_model?: boolean
   domain: string

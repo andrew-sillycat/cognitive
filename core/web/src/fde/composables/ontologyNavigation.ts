@@ -16,7 +16,7 @@ export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceC
 export function emptyCatalogFilters(base = '') {
   return {
     base, entity: '', relation: '', struct: '', property: '', interfaces: '', shared: '',
-    links: { cardinality: '', method: '', status: '' },
+    links: { cardinality: '', model: '', source: '', confirmation: '', status: '' },
     pages: {
       entity: newPageState(), relation: newPageState(), struct: newPageState(),
       property: newPageState(), interfaces: newPageState(), shared: newPageState()

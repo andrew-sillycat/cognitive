@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  cardinalityCode, cardinalityDescription, cardinalityFilterKey, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationMethod, relationStatus
+  cardinalityCode, cardinalityDescription, cardinalityFilterKey, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationModel, relationSource, confirmationMode, supportsCardinality, relationStatus
 } from '../web/src/fde/composables/relationDesign.ts'
 
 const post = { key: 'post', label: '任职', source: 'Person', target: 'Company', cardinality: 'M:N',
@@ -48,12 +48,32 @@ test('distinguishes directed, undirected and legacy bidirectional without invent
   assert.equal(directedName(control, true), '未填写反向名称')
 })
 
-test('preserves rule-based and human-only discovery when there is no explicit mapping', () => {
-  assert.equal(relationMethod(control), 'direct')
-  assert.equal(relationMethod({ discovery: 'rule_based' }), 'derived')
-  assert.equal(relationMethod({ link_kind: 'derived_clue' }), 'derived')
-  assert.equal(relationStatus({ ...post, discovery: undefined }), '待定来源')
-  assert.equal(relationMethod({ ...post, mapping: { mode: 'join_table' } }), 'join_table')
+test('models, sources and adjudication are independent even for human-only discovery', () => {
+  assert.equal(relationModel(control), 'ordinary')
+  assert.equal(relationSource(control), 'unconfigured')
+  assert.equal(confirmationMode(control), 'human_only')
+  assert.equal(relationSource(post), 'unconfigured')
+  assert.equal(confirmationMode(post), 'unconfigured')
+  assert.equal(relationStatus(post), '已定义')
+  assert.equal(relationSource({ discovery: 'rule_based' }), 'derived')
+  assert.equal(relationSource({ link_kind: 'derived_clue' }), 'derived')
+  assert.equal(relationSource({ mapping: {mode: 'direct'} }), 'direct')
+  assert.equal(confirmationMode({ ...control, adjudication_mode: 'auto_if_anchored' }), 'human_only')
+  for (const mode of ['manual', 'api', 'foreign_key', 'join_table', 'backing_object']) {
+    const link = { ...post, mapping: { mode }, adjudication_mode: 'human_confirm' }
+    assert.equal(relationSource(link), mode)
+    assert.equal(confirmationMode(link), 'human_confirm')
+    assert.equal(relationModel(link), mode === 'backing_object' ? 'backing_object' : 'ordinary')
+  }
+})
+
+test('cardinality restricts mappings without assuming an input channel', () => {
+  for (const code of ['1:1','1:N','N:1','M:N']) {
+    for (const mode of ['api','unconfigured','manual']) assert.ok(supportsCardinality(mode, code))
+    assert.equal(supportsCardinality('foreign_key', code), code !== 'M:N')
+    assert.equal(supportsCardinality('join_table', code), code === 'M:N')
+    assert.equal(supportsCardinality('backing_object', code), code === 'M:N')
+  }
 })
 
 test('does not label incomplete legacy relations as defined or count unsupported codes as valid', () => {

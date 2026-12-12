@@ -43,13 +43,21 @@
               <input ref="searchBox" v-model="filters[kind]" type="search" :placeholder="kind === 'relation' ? '搜索关系、两端对象或 API 名称' : '搜索名称或标识'" aria-label="搜索名称或标识" />
             </label>
             <template v-if="kind === 'relation'">
-              <select v-model="filters.links.method" aria-label="按关联方式筛选">
-                <option value="">全部关联方式</option>
-                <option v-for="(name, mode) in sources" :key="mode" :value="mode">{{ name }}</option>
+              <select v-model="filters.links.model" aria-label="按关系建模筛选">
+                <option value="">全部建模方式</option>
+                <option v-for="(name, key) in models" :key="key" :value="key">{{ name }}</option>
+              </select>
+              <select v-model="filters.links.source" aria-label="按数据来源筛选">
+                <option value="">全部数据来源</option>
+                <option v-for="(name, key) in sources" :key="key" :value="key">{{ name }}</option>
+              </select>
+              <select v-model="filters.links.confirmation" aria-label="按确认机制筛选">
+                <option value="">全部确认机制</option>
+                <option v-for="(name, key) in confirmations" :key="key" :value="key">{{ name }}</option>
               </select>
               <select v-model="filters.links.status" aria-label="按关系状态筛选">
                 <option value="">全部状态</option>
-                <option v-for="state in ['已定义','待补定义','待定来源','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
+                <option v-for="state in ['已定义','待补定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
               </select>
               <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
             </template>
@@ -69,7 +77,9 @@
               <span>{{ nouns[kind] }}名称</span>
               <span>{{ kind === 'entity' ? '主键' : kind === 'relation' ? '起点与终点' : '来源' }}</span>
               <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '数量关系' : '字段' }}</span>
-              <span v-if="kind === 'relation'">如何关联</span>
+              <template v-if="kind === 'relation'">
+                <span>关系建模</span><span>数据来源</span><span>确认机制</span>
+              </template>
               <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '状态' : '引用位置' }}</span>
             </div>
             <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
@@ -84,7 +94,9 @@
                 <span class="ends">{{ endpoint(item, 'source') }} <span :aria-label="directionLabel(item.direction)">{{ directionSymbol(item.direction) }}</span> {{ endpoint(item, 'target') }}
                   <small>{{ directionLabel(item.direction) }}</small></span>
                 <span :class="{ multiplicity: !!item.cardinality }">{{ cardinalityLabel(item.cardinality) }}</span>
-                <span :title="methodHelp[relationMethod(item)]">{{ relationMethod(item) === 'direct' ? '直接提供记录' : sources[relationMethod(item)] }}</span>
+                <span class="model-kind">{{ models[relationModel(item)] }}</span>
+                <span class="source-kind" :title="sourceHelp[relationSource(item)]">{{ sources[relationSource(item)] }}</span>
+                <span class="policy-kind" :title="confirmationHelp[confirmationMode(item)]">{{ confirmations[confirmationMode(item)] }}</span>
                 <span class="link-state">{{ relationStatus(item) }}<small>{{ access(item) }}</small></span>
               </template>
               <template v-else>
@@ -229,7 +241,7 @@
 <script setup lang="ts">
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
-import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methodHelp, relationMethod, relationStatus, sources } from '../composables/relationDesign'
+import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, models, relationModel, relationSource, relationStatus, sources, sourceHelp, confirmationMode, confirmations, confirmationHelp } from '../composables/relationDesign'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
@@ -328,13 +340,15 @@ function clearLinkFilters() {
 }
 const matchingLinks = computed(() => {
   const term = filters.relation.trim().toLowerCase()
-  const { method, status } = filters.links
+  const { model, source, confirmation, status } = filters.links
   return (draft.value?.relations ?? []).filter(item => {
-    if (method && method !== relationMethod(item)) return false
+    if (model && model !== relationModel(item)) return false
+    if (source && source !== relationSource(item)) return false
+    if (confirmation && confirmation !== confirmationMode(item)) return false
     if (status && status !== relationStatus(item) && status !== access(item)) return false
     return !term || [item.label, item.key, item.source, item.target, endpoint(item, 'source'), endpoint(item, 'target'),
       item.forward_label, item.reverse_label, item.forward_api, item.reverse_api, cardinalityLabel(item.cardinality),
-      item.mapping?.dataset].join(' ').toLowerCase().includes(term)
+      item.mapping?.dataset, models[relationModel(item)], sources[relationSource(item)], confirmations[confirmationMode(item)]].join(' ').toLowerCase().includes(term)
   })
 })
 const visible = computed<Entry[]>(() => {
@@ -689,7 +703,8 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .empty { text-align: center; padding: 30px 12px; }
 .relations .catalog-bar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
 .relations .catalog-search { flex: 1 1 220px; max-width: 420px; min-width: 0; }
-.relations select { padding: 7px 8px; font-size: 13px; height: 36px; }
+.relations select { padding: 7px 8px; font-size: 13px; height: 36px; max-width: 142px; }
+.relations .catalog-bar select:has(option:not([value=""]):checked) { border-color: var(--blue); color: var(--blue); }
 .relations .catalog-bar .muted { margin-left: auto; }
 .quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 20px; font-size: 13px; color: var(--muted); }
 .quantities span { margin-right: 6px; }
@@ -703,14 +718,27 @@ button.primary:disabled, button.text:disabled { opacity: .6; }
 .relations .name code { font-size: 11.5px; }
 .multiplicity { font-weight: 550; color: var(--blue); font-variant-numeric: tabular-nums; }
 .link-state small { display: block; font-size: 11px; }
-@container (min-width: 540px) {
+@container (min-width: 930px) {
   .relations .item, .relations .columns {
-    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1.58fr) minmax(82px, .72fr) minmax(82px, .68fr) minmax(54px, .55fr) 14px;
+    grid-template-columns: minmax(135px,1.4fr) minmax(160px,1.8fr) minmax(81px,.78fr) minmax(80px,.78fr) minmax(78px,.85fr) minmax(82px,.91fr) minmax(55px,.54fr) 12px;
+    gap: 12px; padding-inline: 18px;
   }
 }
-@container (max-width: 790px) {
+@container (max-width: 929px) {
   .relations .catalog-search { flex-basis: 100%; max-width: none; }
-  .relations .item, .relations .columns { gap: 8px; padding-inline: 14px; }
+  .relations .columns { display: none; }
+  .relations .item { display: grid; grid-template-columns: minmax(120px,1.1fr) minmax(0,1.9fr) 96px 62px 12px; gap: 6px 12px; padding: 13px 16px; }
+  .relations .ends { grid-column: 2; grid-row: 1; }
+  .relations .name { grid-row: 1; }
+  .relations .multiplicity { grid-column: 3; grid-row: 1; }
+  .relations .link-state { grid-column: 4; grid-row: 1; }
+  .relations .arrow-icon { grid-column: 5; grid-row: 1; }
+  .relations .model-kind { grid-column: 1; }
+  .relations .source-kind { grid-column: 2; }
+  .relations .policy-kind { grid-column: 3 / 5; }
+  .relations .model-kind, .relations .source-kind, .relations .policy-kind { font-size: 12px; }
+  .relations .source-kind::before { content: "来源 · "; }
+  .relations .policy-kind::before { content: "确认 · "; }
 }
 @container (max-width: 539px) {
   .quantities { padding-inline: 14px; }
@@ -719,7 +747,10 @@ button.primary:disabled, button.text:disabled { opacity: .6; }
   .relations .ends { width: 100%; }
   .relations .ends small { display: inline; margin-left: 6px; }
   .link-state small { display: inline; margin-left: 6px; }
-  .relations select { max-width: 45%; font-size: 12px; padding-inline: 4px; }
+  .relations select { flex: 1 0 45%; min-width: 0; max-width: calc(50% - 4px); font-size: 12px; padding-inline: 4px; }
+  .relations .item { display: flex; padding: 14px 32px 14px 14px; }
+  .relations .item .ends { order: 0; }
+  .relations .link-state { width: 100%; }
 }
 @container (max-width: 710px) {
   .catalog-bar { padding: 12px 14px; }
