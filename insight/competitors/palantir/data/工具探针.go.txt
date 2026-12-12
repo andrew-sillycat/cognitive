@@ -1,0 +1,64 @@
+package mcp
+
+import (
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/schema"
+	"sort"
+	"strings"
+	"testing"
+)
+
+func TestResearchTool(t *testing.T) {
+	eval := &fakeLogicEval{}
+	reg := newRegistry()
+	m := sampleModel()
+	m.Functions = []schema.FunctionSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "cost_summary"}}}
+	m.Actions = []schema.ActionDef{{ID: "dispatch"}}
+	live := snapshot.NewLive(m)
+	refresh := func() { reg.ReplaceDynamic(BuildLogicTools(live.CurrentModel(), eval)) }
+	record := func(stage, want string) {
+		var names []string
+		for _, tool := range reg.Tools() {
+			names = append(names, tool.Name)
+		}
+		sort.Strings(names)
+		got := strings.Join(names, ",")
+		if got != want {
+			t.Fatalf("%s: %s", stage, got)
+		}
+		if got == "" {
+			got = "none"
+		}
+		t.Logf("CAT|%s|%d|%s", stage, len(names), got)
+	}
+	const both = "logic_calc_cost,logic_validate_state"
+	refresh()
+	record("mixed", both)
+	next := sampleModel()
+	next.Logic = next.Logic[1:]
+	live.SetModel(next)
+	record("changed", both)
+	refresh()
+	record("rebuilt", "logic_validate_state")
+	live.SetModel(&schema.OntologyModel{Functions: m.Functions, Actions: m.Actions})
+	record("no_logic", "logic_validate_state")
+	refresh()
+	record("cleared", "")
+	blank := sampleModel()
+	blank.Logic[0].Intent = " "
+	live.SetModel(blank)
+	refresh()
+	record("blank_intent", "logic_validate_state")
+	live.SetModel(m)
+	refresh()
+	h, ok := reg.lookup("logic_calc_cost")
+	if !ok {
+		t.Fatal("tool missing")
+	}
+	if !h.handler(t.Context(), nil).IsError || eval.lastRef != "" {
+		t.Fatal("expected missing identity to stop evaluation")
+	}
+	if h.handler(WithAuth(t.Context(), AuthContext{TenantID: "research", Subject: "tester"}), nil).IsError || eval.lastRef != "calc_cost" {
+		t.Fatal("expected test evaluator")
+	}
+}

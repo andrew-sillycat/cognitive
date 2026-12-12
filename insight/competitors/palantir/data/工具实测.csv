@@ -1,0 +1,7 @@
+﻿阶段,工具数量,动态工具名
+mixed,2,"logic_calc_cost,logic_validate_state"
+changed,2,"logic_calc_cost,logic_validate_state"
+rebuilt,1,logic_validate_state
+no_logic,1,logic_validate_state
+cleared,0,none
+blank_intent,1,logic_validate_state

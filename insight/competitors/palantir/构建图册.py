@@ -20,7 +20,7 @@ for r in matrix:
     assert len(images)==int(r[4])
     records.append([*r,images])
 assert sum(len(r[-1]) for r in records)==len(pics)
-files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行']]+sorted(Path('专题').glob('*.md'))
+files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行','工具边界']]+sorted(Path('专题').glob('*.md'))
 texts=[]
 for f in files:
     s=f.read_text()
@@ -38,6 +38,6 @@ for f,h in zip(files,html):
 def encode(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 template=Path('data/图册模板.html').read_text()
-out=template.replace('@@DATA@@',encode(records)).replace('@@DOCS@@',encode(docs))
+out=template.replace('@@TOPICS@@',encode([f.stem.split('-',1)[-1] for f in files if f.parent.name=='专题'])).replace('@@DATA@@',encode(records)).replace('@@DOCS@@',encode(docs))
 Path('index.html').write_text(out)
 print(len(records),len(pics),len(docs))
