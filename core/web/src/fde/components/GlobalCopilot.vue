@@ -151,6 +151,7 @@ const context = computed<CopilotContext | undefined>(() => {
   // Explorer links identify records. Never attach a definition from a stale or mixed link.
   if (route.name === 'CognitiveObjectExplorer') return
   if (scene.value) return scene.value
+  if (route.name === 'CognitivePublishedScene') return
   if (route.name === 'CognitiveOntologyDesign') return draftSelection?.value
   const { copilotEntity, copilotRelation } = route.query
   if (typeof copilotEntity === 'string' && copilotEntity) return { kind: 'entity', id: copilotEntity }
@@ -208,7 +209,12 @@ function reset() {
 }
 
 function report(err: unknown) {
-  if (err instanceof CopilotError && (err.status === 401 || err.status === 403 || err.code === 'not_found')) reset()
+  const denied = err instanceof CopilotError && (err.status === 401 || err.status === 403)
+  if (scene.value && err instanceof CopilotError && (denied || ['view_changed', 'invalid_view', 'view_missing'].includes(err.code ?? ''))) {
+    if (!denied) discardScene()
+    window.dispatchEvent(new CustomEvent('cognitive:view-invalidated'))
+  }
+  if (denied || (err instanceof CopilotError && err.code === 'not_found')) reset()
   error.value = err instanceof CopilotError ? err.message : '助手服务暂时无法连接，请检查会话记录后重试。'
 }
 
@@ -296,7 +302,7 @@ function discardScene() {
 // Only identifiers cross the page boundary. The server resolves and checks
 // the published revision and reconstructs the visible fields and evidence.
 async function inspectView(event: Event) {
-  if (route.name !== 'CognitiveSceneViews' || busy.value) return
+  if ((route.name !== 'CognitiveSceneViews' && route.name !== 'CognitivePublishedScene') || busy.value) return
   const detail = (event as CustomEvent).detail
   if (!detail?.viewId || !detail.base || !detail.recordId || !detail.revision) return
   const reference: CopilotContext = {

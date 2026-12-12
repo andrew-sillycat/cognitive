@@ -97,6 +97,14 @@
           <h2>{{ current.published_name || current.name }}</h2>
           <span class="badge">{{ current.published_revision ? '已发布 · v' + current.published_revision : '草稿' }}</span>
           <div class="grow actions-gap"></div>
+          <router-link v-if="current.published_revision && stamp && !busy" class="run-link"
+            :to="publishedSceneLink(route.query, current.id, catalog.base, current.published_revision, stamp)">
+            打开发布版
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3 8h10m-4-4 4 4-4 4"/>
+            </svg>
+          </router-link>
+          <span v-else-if="linkError" role="alert" class="muted">{{ linkError }}</span>
           <template v-if="catalog.can_write">
             <button :disabled="busy" @click="edit(current)">编辑视图</button>
             <button class="danger" :disabled="busy" @click="remove(current)">删除</button>
@@ -158,17 +166,33 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { onBeforeRouteLeave } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { publicationStamp, publishedSceneLink } from '../composables/publishedSceneLink'
 import { useMessage } from 'naive-ui'
 import {
   sceneCatalog, sceneRecords, SceneError, type SceneCatalog, type SceneField, type SceneRecord,
   type SceneView, type ViewAction, type ViewDraft
 } from '../api/sceneViews.api'
 
+const route = useRoute()
 const message = useMessage()
 const catalog = shallowRef<SceneCatalog>()
 const current = shallowRef<SceneView>()
+const stamp = ref('')
+const linkError = ref('')
+watch(current, async (view, _, cleanup) => {
+  stamp.value = linkError.value = ''
+  if (!view?.published_revision) return
+  let cancelled = false
+  cleanup(() => { cancelled = true })
+  try {
+    const value = await publicationStamp(view)
+    if (!cancelled) stamp.value = value
+  } catch {
+    if (!cancelled) linkError.value = '无法生成发布链接，请使用安全连接。'
+  }
+})
 const draft = ref<ViewDraft>()
 const preview = ref(false)
 const busy = ref(false)
@@ -365,6 +389,8 @@ button:disabled { opacity:.52; cursor:not-allowed }
 :focus-visible { outline:2px solid var(--sv-blue); outline-offset:2px }
 button.primary { background:var(--sv-blue); color:var(--sv-on); border-color:transparent; padding-inline:14px }
 button.primary:hover:not(:disabled) { background:var(--sv-blue); color:var(--sv-on); filter:brightness(.94) }
+.run-link { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; color:var(--sv-on); background:var(--sv-blue); font-size:13px; font-weight:500; border-radius:6px; text-decoration:none }
+.run-link:hover { filter:brightness(.94) }
 button.ask { color:var(--sv-blue); background:var(--sv-selected); border-color:transparent }
 button.ask:hover:not(:disabled) { border-color:var(--sv-blue) }
 button.danger { border-color:transparent; color:var(--sv-danger) }

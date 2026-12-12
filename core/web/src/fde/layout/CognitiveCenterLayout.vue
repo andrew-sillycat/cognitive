@@ -44,7 +44,7 @@
 
     <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
-        <router-view :key="route.name === 'CognitiveOntologyDesign' || route.name === 'CognitiveSceneViews' ? identityKey : undefined" />
+        <router-view :key="identityScoped ? identityKey : undefined" />
       </n-config-provider>
     </main>
     <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
@@ -70,6 +70,7 @@ const route = useRoute()
 provide(draftSelectionKey, shallowRef())
 const definitionCounts = shallowRef<DefinitionCounts>()
 provide(definitionCountsKey, definitionCounts)
+const identityScoped = computed(() => ['CognitiveOntologyDesign', 'CognitiveSceneViews', 'CognitivePublishedScene'].includes(String(route.name)))
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()

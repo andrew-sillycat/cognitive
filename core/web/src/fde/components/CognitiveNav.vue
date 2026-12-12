@@ -66,6 +66,7 @@ const items = [
   },
   {
     name: 'CognitiveSceneViews', label: '场景视图', description: '配置、发布和使用场景视图',
+    related: ['CognitivePublishedScene'],
     icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M10 9v12'
   },
   {
