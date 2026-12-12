@@ -116,6 +116,9 @@ type RelationTypeDefRow struct {
 	TargetEntity  string
 	TargetTypes   []string
 	Cardinality   string
+	Direction     string
+	ForwardLabel  string
+	ReverseLabel  string
 	IdentityProps []string
 	TruthPolicy   json.RawMessage
 	DiscoveryMode string
@@ -127,7 +130,12 @@ type RelationTypeDefRow struct {
 }
 
 func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT type,COALESCE(alias,''),COALESCE(description,''),COALESCE(link_kind,'domain_fact'),source_entity,COALESCE(source_types,'[]'),target_entity,COALESCE(target_types,'[]'),cardinality,COALESCE(identity_props,'[]'),COALESCE(truth_policy,'null'),discovery_mode,COALESCE(discovery_rule,''),COALESCE(derivation,'{}'),COALESCE(properties,'[]'),embedding_vec,COALESCE(projections,'[]') FROM relation_type_def")
+	rows, err := s.db.QueryContext(ctx, `SELECT type,COALESCE(alias,''),COALESCE(description,''),COALESCE(link_kind,'domain_fact'),
+		source_entity,COALESCE(source_types,'[]'),target_entity,COALESCE(target_types,'[]'),
+		cardinality,COALESCE(direction,''),COALESCE(forward_label,''),COALESCE(reverse_label,''),
+		COALESCE(identity_props,'[]'),COALESCE(truth_policy,'null'),discovery_mode,COALESCE(discovery_rule,''),
+		COALESCE(derivation,'{}'),COALESCE(properties,'[]'),embedding_vec,COALESCE(projections,'[]')
+		FROM relation_type_def`)
 	if err != nil {
 		return nil, err
 	}
@@ -135,15 +143,21 @@ func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDef
 	var result []*RelationTypeDefRow
 	for rows.Next() {
 		var r RelationTypeDefRow
-		var srcTypes, dstTypes, idProps, embVec []byte
-		rows.Scan(&r.Type, &r.Alias, &r.Description, &r.LinkKind, &r.SourceEntity, &srcTypes, &r.TargetEntity, &dstTypes, &r.Cardinality, &idProps, &r.TruthPolicy, &r.DiscoveryMode, &r.DiscoveryRule, &r.Derivation, &r.Properties, &embVec, &r.Projections)
+		// Legacy rows may store JSON as TEXT or BLOB. Scan both into byte slices.
+		var srcTypes, dstTypes, idProps, truth, derivation, properties, projections []byte
+		if err := rows.Scan(&r.Type, &r.Alias, &r.Description, &r.LinkKind,
+			&r.SourceEntity, &srcTypes, &r.TargetEntity, &dstTypes,
+			&r.Cardinality, &r.Direction, &r.ForwardLabel, &r.ReverseLabel, &idProps,
+			&truth, &r.DiscoveryMode, &r.DiscoveryRule, &derivation, &properties, &r.EmbeddingVec, &projections); err != nil {
+			return nil, err
+		}
 		_ = json.Unmarshal(srcTypes, &r.SourceTypes)
 		_ = json.Unmarshal(dstTypes, &r.TargetTypes)
 		_ = json.Unmarshal(idProps, &r.IdentityProps)
-		r.EmbeddingVec = embVec
+		r.TruthPolicy, r.Derivation, r.Properties, r.Projections = truth, derivation, properties, projections
 		result = append(result, &r)
 	}
-	return result, nil
+	return result, rows.Err()
 }
 
 // === LogicDef ===

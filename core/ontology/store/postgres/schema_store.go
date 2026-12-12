@@ -111,6 +111,9 @@ type RelationTypeDefRow struct {
 	TargetEntity  string
 	TargetTypes   []string
 	Cardinality   string
+	Direction     string
+	ForwardLabel  string
+	ReverseLabel  string
 	IdentityProps []string
 	TruthPolicy   json.RawMessage
 	DiscoveryMode string
@@ -122,7 +125,12 @@ type RelationTypeDefRow struct {
 }
 
 func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDefRow, error) {
-	rows, err := pgQuery(ctx, s.db, "SELECT type,COALESCE(alias,''),COALESCE(description,''),COALESCE(link_kind,'domain_fact'),source_entity,COALESCE(source_types,'[]'::jsonb),target_entity,COALESCE(target_types,'[]'::jsonb),cardinality,COALESCE(identity_props,'[]'::jsonb),truth_policy,discovery_mode,COALESCE(discovery_rule,''),COALESCE(derivation,'{}'::jsonb),COALESCE(properties,'[]'::jsonb),embedding_vec,COALESCE(projections,'[]'::jsonb) FROM relation_type_def")
+	rows, err := pgQuery(ctx, s.db, `SELECT type,COALESCE(alias,''),COALESCE(description,''),COALESCE(link_kind,'domain_fact'),
+		source_entity,COALESCE(source_types,'[]'::jsonb),target_entity,COALESCE(target_types,'[]'::jsonb),
+		cardinality,COALESCE(direction,''),COALESCE(forward_label,''),COALESCE(reverse_label,''),
+		COALESCE(identity_props,'[]'::jsonb),COALESCE(truth_policy,'null'::jsonb),discovery_mode,COALESCE(discovery_rule,''),
+		COALESCE(derivation,'{}'::jsonb),COALESCE(properties,'[]'::jsonb),embedding_vec,COALESCE(projections,'[]'::jsonb)
+		FROM relation_type_def`)
 	if err != nil {
 		return nil, err
 	}
@@ -131,7 +139,10 @@ func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDef
 	for rows.Next() {
 		var r RelationTypeDefRow
 		var srcTypes, dstTypes, idProps, embVec []byte
-		if err := rows.Scan(&r.Type, &r.Alias, &r.Description, &r.LinkKind, &r.SourceEntity, &srcTypes, &r.TargetEntity, &dstTypes, &r.Cardinality, &idProps, &r.TruthPolicy, &r.DiscoveryMode, &r.DiscoveryRule, &r.Derivation, &r.Properties, &embVec, &r.Projections); err != nil {
+		if err := rows.Scan(&r.Type, &r.Alias, &r.Description, &r.LinkKind,
+			&r.SourceEntity, &srcTypes, &r.TargetEntity, &dstTypes,
+			&r.Cardinality, &r.Direction, &r.ForwardLabel, &r.ReverseLabel, &idProps,
+			&r.TruthPolicy, &r.DiscoveryMode, &r.DiscoveryRule, &r.Derivation, &r.Properties, &embVec, &r.Projections); err != nil {
 			return nil, err
 		}
 		_ = json.Unmarshal(srcTypes, &r.SourceTypes)

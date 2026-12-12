@@ -20,6 +20,11 @@ func TestSchemaStorePersistsFederatedDefinitions(t *testing.T) {
 	if err := Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
+	var required int
+	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM pragma_table_info('relation_type_def')
+		WHERE name IN ('direction','forward_label','reverse_label') AND "notnull" = 1 AND dflt_value IS NULL`).Scan(&required); err != nil || required != 3 {
+		t.Fatalf("new relation table requires direction and both labels without defaults: %d, %v", required, err)
+	}
 
 	model := &schema.OntologyModel{
 		Version: "1.0", Domain: "telemetry",
@@ -45,7 +50,8 @@ func TestSchemaStorePersistsFederatedDefinitions(t *testing.T) {
 			Freshness: "5m", Consistency: schema.ConsistencySnapshot, Capabilities: []string{"range"},
 		}},
 		Relations: []schema.RelationDef{{
-			Type: "CONNECTED_TO", SourceEntity: "Sensor", TargetEntity: "Sensor", Cardinality: "N:M",
+			Type: "CONNECTED_TO", Alias: "传感器互联", SourceEntity: "Sensor", TargetEntity: "Sensor", Cardinality: "N:M",
+			Direction: "undirected", ForwardLabel: "连接", ReverseLabel: "连接",
 			Discovery:   schema.RelationDiscovery{Mode: "explicit"},
 			Projections: []schema.ProjectionDef{{Target: schema.ProjectionGraph, Mode: schema.ProjectionIdentityAndRelation}},
 		}},
@@ -80,7 +86,8 @@ func TestSchemaStorePersistsFederatedDefinitions(t *testing.T) {
 		t.Fatalf("storage bindings: %#v, %v", bindings, err)
 	}
 	relations, err := store.ListRelationTypes(ctx)
-	if err != nil || len(relations) != 1 || !bytes.Contains(relations[0].Projections, []byte("graph")) {
+	if err != nil || len(relations) != 1 || relations[0].Direction != "undirected" || relations[0].ForwardLabel != "连接" ||
+		relations[0].ReverseLabel != "连接" || !bytes.Contains(relations[0].Projections, []byte("graph")) {
 		t.Fatalf("relation definitions: %#v, %v", relations, err)
 	}
 }
@@ -204,6 +211,9 @@ func TestSchemaStoreAndInstallerRoundTripPhase1Metadata(t *testing.T) {
 				SourceTypes:   []string{"CreditSubject"},
 				TargetTypes:   []string{"Organization"},
 				Cardinality:   "1:N",
+				Direction:     "directed",
+				ForwardLabel:  "合并报表包含",
+				ReverseLabel:  "纳入合并报表",
 				IdentityProps: []string{"period"},
 				TruthPolicy: &schema.TruthPolicyDef{
 					AuthorityOrder:   []string{"M38"},
@@ -302,13 +312,82 @@ func TestSchemaStoreAndInstallerRoundTripPhase1Metadata(t *testing.T) {
 	if sp, err := installStore.ListSlotProfiles(ctx); err != nil || len(sp) != 1 {
 		t.Fatalf("modelpack.Install slot_profiles persistence failed: %+v, %v", sp, err)
 	}
-	if rels, err := installStore.ListRelationTypes(ctx); err != nil || len(rels) != 1 || len(rels[0].SourceTypes) != 1 {
-		t.Fatalf("modelpack.Install relation source_types persistence failed: %+v, %v", rels, err)
+	if rels, err := installStore.ListRelationTypes(ctx); err != nil || len(rels) != 1 || len(rels[0].SourceTypes) != 1 ||
+		rels[0].Direction != "directed" || rels[0].ForwardLabel != "合并报表包含" || rels[0].ReverseLabel != "纳入合并报表" {
+		t.Fatalf("modelpack.Install relation persistence failed: %+v, %v", rels, err)
 	}
 	if opRow, err := store.GetOperationalSpec(ctx, "credit_dd"); err != nil || opRow == nil || !opRow.Spec.ProposalPolicy.EnforceProposalWriteGate {
 		t.Fatalf("SyncModelToDB operational_spec_def round-trip failed: %+v, err=%v", opRow, err)
 	}
 	if opRow, err := installStore.GetOperationalSpec(ctx, "credit_dd"); err != nil || opRow == nil || len(opRow.Spec.IssuePolicy.WaiverApproverRoles) != 1 {
 		t.Fatalf("modelpack.Install operational_spec_def round-trip failed: %+v, err=%v", opRow, err)
+	}
+}
+
+func TestLegacyRelationDefinitions(t *testing.T) {
+	ctx := t.Context()
+	db, err := Open(ctx, ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	// This table predates the two labels. Never infer them from the alias or
+	// replace a historical direction until a validated definition is supplied.
+	if _, err := db.ExecContext(ctx, `CREATE TABLE relation_type_def (
+		type TEXT PRIMARY KEY, alias TEXT, description TEXT, source_entity TEXT, target_entity TEXT,
+		cardinality TEXT, direction TEXT DEFAULT 'outgoing', discovery_mode TEXT, discovery_rule TEXT,
+		confidence_threshold REAL, properties TEXT, embedding_vec BLOB, schema_version TEXT);
+		INSERT INTO relation_type_def (type,alias,source_entity,target_entity,cardinality,discovery_mode)
+		VALUES ('parent','母公司','Company','Company','1:1','explicit')`); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if err := Migrate(ctx, db); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func(cardinality, direction, forward, reverse string) {
+		t.Helper()
+		rows, err := NewSchemaStore(db).ListRelationTypes(ctx)
+		if err != nil || len(rows) != 1 {
+			t.Fatalf("read relations: %v, %v", rows, err)
+		}
+		r := rows[0]
+		if r.Cardinality != cardinality || r.Direction != direction || r.ForwardLabel != forward || r.ReverseLabel != reverse {
+			t.Fatalf("unexpected stored relation: %+v", r)
+		}
+	}
+	check("1:1", "outgoing", "", "")
+	m := &schema.OntologyModel{Domain: "sales", Version: "1",
+		EntityTypes: map[string]schema.EntityTypeDef{"Company": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}}},
+		Relations: []schema.RelationDef{{Type: "parent", Alias: "母公司", SourceEntity: "Company", TargetEntity: "Company",
+			Cardinality: "N:1", ForwardLabel: "母公司为", ReverseLabel: "子公司为"}}}
+	in := &modelpack.InstallInput{Model: m, Manifest: &modelpack.Manifest{Name: "sales", Version: "1", Industry: "sales", ModelPackType: modelpack.PackTypeL1Solution}, ContentHash: "test"}
+	if err := SyncModelToDB(ctx, db, m); err == nil {
+		t.Fatal("sync accepted missing direction")
+	}
+	for _, dryRun := range []bool{true, false} {
+		if _, err := modelpack.Install(ctx, db, in, dryRun); err == nil {
+			t.Fatal("install accepted missing direction")
+		}
+	}
+	if rows, err := NewSchemaStore(db).ListEntityTypes(ctx); err != nil || len(rows) != 0 {
+		t.Fatalf("partial sync before relation validation: %v, %v", rows, err)
+	}
+	check("1:1", "outgoing", "", "")
+	r := &m.Relations[0]
+	r.Direction = "directed"
+	if err := SyncModelToDB(ctx, db, m); err != nil {
+		t.Fatal(err)
+	}
+	check("N:1", "directed", "母公司为", "子公司为")
+	r.Cardinality, r.Direction, r.ForwardLabel, r.ReverseLabel = "1:N", "bidirectional", "控股", "受控于"
+	if _, err := modelpack.Install(ctx, db, in, false); err != nil {
+		t.Fatal(err)
+	}
+	check("1:N", "bidirectional", "控股", "受控于")
+	m.Relations = append(m.Relations, *r)
+	if _, err := modelpack.Install(ctx, db, in, false); err == nil {
+		t.Fatal("a matching content hash must not bypass duplicate relation validation")
 	}
 }

@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"dintal.io/ontology/loader"
+	"dintal.io/ontology/modelcheck"
 	"dintal.io/ontology/schema"
 )
 
@@ -31,6 +32,9 @@ func Bootstrap(ctx context.Context, db *sql.DB, modelPackPath string) (*schema.O
 // 与 mysql 版差异：ON DUPLICATE KEY UPDATE col=VALUES(col) → ON CONFLICT(主键) DO UPDATE SET col=excluded.col；
 // INSERT IGNORE → INSERT OR IGNORE。各 ON CONFLICT 目标列见行内注释（均对应 migrate.go 的唯一约束）。
 func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) error {
+	if err := modelcheck.ValidateRelationDefinitions(m); err != nil {
+		return err
+	}
 	// entity_type_def — PK name
 	for name, td := range m.EntityTypes {
 		if err := td.NormalizeObjectFeatures(); err != nil {
@@ -119,9 +123,21 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 	// relation_type_def — PK type
 	for _, rel := range m.Relations {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO relation_type_def (type,alias,description,link_kind,source_entity,source_types,target_entity,target_types,cardinality,direction,identity_props,truth_policy,discovery_mode,discovery_rule,derivation,confidence_threshold,properties,projections,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(type) DO UPDATE SET alias=excluded.alias,description=excluded.description,link_kind=excluded.link_kind,source_entity=excluded.source_entity,source_types=excluded.source_types,target_entity=excluded.target_entity,target_types=excluded.target_types,direction=excluded.direction,identity_props=excluded.identity_props,truth_policy=excluded.truth_policy,discovery_mode=excluded.discovery_mode,discovery_rule=excluded.discovery_rule,derivation=excluded.derivation,properties=excluded.properties,projections=excluded.projections,schema_version=excluded.schema_version`,
-			rel.Type, rel.Alias, rel.Description, defaultStr(rel.LinkKind, schema.LinkKindDomainFact), rel.SourceEntity, mustJSON(rel.SourceTypes), rel.TargetEntity, mustJSON(rel.TargetTypes), rel.Cardinality, defaultStr(rel.Direction, "outgoing"), mustJSON(rel.IdentityProps), mustJSON(rel.TruthPolicy), defaultStr(rel.Discovery.Mode, "explicit"), rel.Discovery.Rule, mustJSON(rel.Derivation), rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
+			`INSERT INTO relation_type_def (type,alias,description,link_kind,source_entity,source_types,target_entity,target_types,
+			 cardinality,direction,forward_label,reverse_label,identity_props,truth_policy,discovery_mode,discovery_rule,
+			 derivation,confidence_threshold,properties,projections,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+			 ON CONFLICT (type) DO UPDATE SET alias=excluded.alias,description=excluded.description,link_kind=excluded.link_kind,
+			 source_entity=excluded.source_entity,source_types=excluded.source_types,target_entity=excluded.target_entity,target_types=excluded.target_types,
+			 cardinality=excluded.cardinality,direction=excluded.direction,forward_label=excluded.forward_label,reverse_label=excluded.reverse_label,
+			 identity_props=excluded.identity_props,truth_policy=excluded.truth_policy,discovery_mode=excluded.discovery_mode,
+			 discovery_rule=excluded.discovery_rule,derivation=excluded.derivation,properties=excluded.properties,
+			 projections=excluded.projections,schema_version=excluded.schema_version`,
+			rel.Type, rel.Alias, rel.Description, defaultStr(rel.LinkKind, schema.LinkKindDomainFact),
+			rel.SourceEntity, mustJSON(rel.SourceTypes), rel.TargetEntity, mustJSON(rel.TargetTypes),
+			rel.Cardinality, rel.Direction, rel.ForwardLabel, rel.ReverseLabel, mustJSON(rel.IdentityProps), mustJSON(rel.TruthPolicy),
+			defaultStr(rel.Discovery.Mode, "explicit"), rel.Discovery.Rule, mustJSON(rel.Derivation), rel.Discovery.ConfidenceThreshold,
+			mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
 		if err != nil {
 			return err
 		}

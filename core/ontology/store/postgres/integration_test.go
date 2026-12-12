@@ -61,11 +61,36 @@ func TestPostgresLiveIntegration_WhenDSNProvided(t *testing.T) {
 				},
 			},
 		},
+		Relations: []schema.RelationDef{{
+			Type: "pg_parent", Alias: "母公司", SourceEntity: "Organization", TargetEntity: "Organization",
+			Cardinality: "1:1", Direction: "directed", ForwardLabel: "母公司为", ReverseLabel: "子公司为",
+		}},
 	}
 	if err := postgres.SyncModelToDB(ctx, db, model); err != nil {
 		t.Fatalf("SyncModelToDB: %v", err)
 	}
 	schemaStore := postgres.NewSchemaStore(db)
+	rel := &model.Relations[0]
+	rel.Cardinality, rel.Direction, rel.ForwardLabel, rel.ReverseLabel = "N:1", "bidirectional", "隶属", "下辖"
+	if err := postgres.SyncModelToDB(ctx, db, model); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := schemaStore.ListRelationTypes(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, row := range rows {
+		if row.Type == rel.Type {
+			found = true
+			if row.Direction != rel.Direction || row.Cardinality != rel.Cardinality || row.ForwardLabel != rel.ForwardLabel || row.ReverseLabel != rel.ReverseLabel {
+				t.Fatalf("relation update did not round-trip: %+v", row)
+			}
+		}
+	}
+	if !found {
+		t.Fatal("missing relation")
+	}
 	if opRow, err := schemaStore.GetOperationalSpec(ctx, "pg_credit_dd"); err != nil || opRow == nil || !opRow.Spec.ProposalPolicy.EnforceProposalWriteGate {
 		t.Fatalf("GetOperationalSpec failed: %+v, err=%v", opRow, err)
 	}

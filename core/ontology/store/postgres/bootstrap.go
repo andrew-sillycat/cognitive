@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"dintal.io/ontology/loader"
+	"dintal.io/ontology/modelcheck"
 	"dintal.io/ontology/schema"
 )
 
@@ -26,6 +27,9 @@ func Bootstrap(ctx context.Context, db *sql.DB, modelPackPath string) (*schema.O
 
 // SyncModelToDB 将 OntologyModel 同步到 PostgreSQL L0 定义表（幂等）。
 func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) error {
+	if err := modelcheck.ValidateRelationDefinitions(m); err != nil {
+		return err
+	}
 	for name, td := range m.EntityTypes {
 		if err := td.NormalizeObjectFeatures(); err != nil {
 			return fmt.Errorf("entity type %s: %w", name, err)
@@ -118,10 +122,21 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 
 	for _, rel := range m.Relations {
 		_, err := pgExec(ctx, db,
-			`INSERT INTO relation_type_def (type,alias,description,link_kind,source_entity,source_types,target_entity,target_types,cardinality,direction,identity_props,truth_policy,discovery_mode,discovery_rule,derivation,confidence_threshold,properties,projections,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-			 ON CONFLICT (type) DO UPDATE SET alias=EXCLUDED.alias,description=EXCLUDED.description,link_kind=EXCLUDED.link_kind,source_entity=EXCLUDED.source_entity,source_types=EXCLUDED.source_types,target_entity=EXCLUDED.target_entity,target_types=EXCLUDED.target_types,direction=EXCLUDED.direction,identity_props=EXCLUDED.identity_props,truth_policy=EXCLUDED.truth_policy,discovery_mode=EXCLUDED.discovery_mode,discovery_rule=EXCLUDED.discovery_rule,derivation=EXCLUDED.derivation,properties=EXCLUDED.properties,projections=EXCLUDED.projections,schema_version=EXCLUDED.schema_version`,
-			rel.Type, rel.Alias, rel.Description, defaultStr(rel.LinkKind, schema.LinkKindDomainFact), rel.SourceEntity, mustJSON(rel.SourceTypes), rel.TargetEntity, mustJSON(rel.TargetTypes), rel.Cardinality, defaultStr(rel.Direction, "outgoing"), mustJSON(rel.IdentityProps), mustJSON(rel.TruthPolicy), defaultStr(rel.Discovery.Mode, "explicit"), rel.Discovery.Rule, mustJSON(rel.Derivation), rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
+			`INSERT INTO relation_type_def (type,alias,description,link_kind,source_entity,source_types,target_entity,target_types,
+			 cardinality,direction,forward_label,reverse_label,identity_props,truth_policy,discovery_mode,discovery_rule,
+			 derivation,confidence_threshold,properties,projections,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+			 ON CONFLICT (type) DO UPDATE SET alias=excluded.alias,description=excluded.description,link_kind=excluded.link_kind,
+			 source_entity=excluded.source_entity,source_types=excluded.source_types,target_entity=excluded.target_entity,target_types=excluded.target_types,
+			 cardinality=excluded.cardinality,direction=excluded.direction,forward_label=excluded.forward_label,reverse_label=excluded.reverse_label,
+			 identity_props=excluded.identity_props,truth_policy=excluded.truth_policy,discovery_mode=excluded.discovery_mode,
+			 discovery_rule=excluded.discovery_rule,derivation=excluded.derivation,properties=excluded.properties,
+			 projections=excluded.projections,schema_version=excluded.schema_version`,
+			rel.Type, rel.Alias, rel.Description, defaultStr(rel.LinkKind, schema.LinkKindDomainFact),
+			rel.SourceEntity, mustJSON(rel.SourceTypes), rel.TargetEntity, mustJSON(rel.TargetTypes),
+			rel.Cardinality, rel.Direction, rel.ForwardLabel, rel.ReverseLabel, mustJSON(rel.IdentityProps), mustJSON(rel.TruthPolicy),
+			defaultStr(rel.Discovery.Mode, "explicit"), rel.Discovery.Rule, mustJSON(rel.Derivation), rel.Discovery.ConfidenceThreshold,
+			mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
 		if err != nil {
 			return err
 		}

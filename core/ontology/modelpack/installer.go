@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strings"
 
+	"dintal.io/ontology/modelcheck"
 	"dintal.io/ontology/schema"
 	"dintal.io/ontology/store/sqlutil"
 )
@@ -51,6 +52,9 @@ func execDialect(ctx context.Context, ex sqlutil.Executor, d sqlutil.Dialect, qu
 func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*InstallReport, error) {
 	if in == nil || in.Manifest == nil || in.Model == nil {
 		return nil, fmt.Errorf("install: input is nil")
+	}
+	if err := modelcheck.ValidateRelationDefinitions(in.Model); err != nil {
+		return nil, fmt.Errorf("install: %w", err)
 	}
 	m := in.Manifest
 	d := sqlutil.DetectDialect(db)
@@ -227,23 +231,16 @@ func writeOperationalSpec(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, _ 
 
 func writeRelations(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("type",
-		[]string{"alias", "description", "link_kind", "source_entity", "source_types", "target_entity", "target_types", "cardinality", "direction", "identity_props", "truth_policy", "discovery_mode", "discovery_rule", "derivation", "properties", "projections", "schema_version"})
+		[]string{"alias", "description", "link_kind", "source_entity", "source_types", "target_entity", "target_types", "cardinality", "direction", "forward_label", "reverse_label", "identity_props", "truth_policy", "discovery_mode", "discovery_rule", "derivation", "properties", "projections", "schema_version"})
 	for _, r := range m.Relations {
-		if r.SourceEntity == "" && len(r.SourceTypes) == 0 {
-			return fmt.Errorf("relation %s: source_entity or source_types is required", r.Type)
-		}
-		if r.TargetEntity == "" && len(r.TargetTypes) == 0 {
-			return fmt.Errorf("relation %s: target_entity or target_types is required", r.Type)
-		}
 		_, err := execDialect(ctx, tx, d,
-			`INSERT INTO relation_type_def (type, alias, description, link_kind, source_entity, source_types, target_entity, target_types, cardinality, direction, identity_props, truth_policy, discovery_mode, discovery_rule, derivation, properties, projections, schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
+			`INSERT INTO relation_type_def (type, alias, description, link_kind, source_entity, source_types, target_entity, target_types, cardinality, direction, forward_label, reverse_label, identity_props, truth_policy, discovery_mode, discovery_rule, derivation, properties, projections, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			r.Type, r.Alias, r.Description,
 			defaultStr(r.LinkKind, schema.LinkKindDomainFact),
 			r.SourceEntity, mustJSON(r.SourceTypes),
 			r.TargetEntity, mustJSON(r.TargetTypes),
-			r.Cardinality,
-			defaultStr(r.Direction, "outgoing"),
+			r.Cardinality, r.Direction, r.ForwardLabel, r.ReverseLabel,
 			mustJSON(r.IdentityProps),
 			mustJSON(r.TruthPolicy),
 			defaultStr(r.Discovery.Mode, "explicit"),
