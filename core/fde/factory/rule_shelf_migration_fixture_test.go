@@ -1,3 +1,5 @@
+//go:build industry
+
 package factory
 
 import (

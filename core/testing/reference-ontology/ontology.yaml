@@ -1,0 +1,47 @@
+version: "1.0.0"
+domain: reference
+struct_types:
+  LeaseInfo:
+    alias: 租赁情况
+    fields:
+      lessee: {type: string, required: true}
+      term: {type: struct, struct_ref: DateRange, required: true}
+      rent: {type: struct, struct_ref: Money}
+entity_types:
+  Organization:
+    alias: 企业
+    identity_fields: [code]
+    properties:
+      code: {type: string, required: true}
+      name: {type: string, required: true}
+      registered_capital: {type: struct, struct_ref: Money}
+    bound_mappings:
+      - key: registry
+        binds_entity: Organization
+        identity_map: {org_code: code}
+        field_map: {org_code: code, name: name}
+  Person:
+    alias: 人员
+    identity_fields: [person_id]
+    properties:
+      person_id: {type: string, required: true}
+      name: {type: string}
+  Contract:
+    alias: 合同
+    identity_fields: [contract_id]
+    properties:
+      contract_id: {type: string, required: true}
+      term: {type: struct, struct_ref: DateRange}
+      amount: {type: struct, struct_ref: Money}
+  Asset:
+    alias: 资产
+    identity_fields: [asset_id]
+    properties:
+      asset_id: {type: string, required: true}
+      evaluated_value: {type: struct, struct_ref: Money}
+      leases: {type: "struct[]", struct_ref: LeaseInfo}
+relations:
+  - {type: Employment, alias: 任职, source_entity: Person, target_entity: Organization, cardinality: many_to_many, discovery: {mode: explicit}}
+  - {type: Ownership, alias: 持有, source_entity: Organization, target_entity: Asset, cardinality: many_to_many, discovery: {mode: explicit}}
+  - {type: Signing, alias: 签署, source_entity: Organization, target_entity: Contract, cardinality: many_to_many, discovery: {mode: explicit}}
+  - {type: Covers, alias: 涉及, source_entity: Contract, target_entity: Asset, cardinality: many_to_many, discovery: {mode: explicit}}

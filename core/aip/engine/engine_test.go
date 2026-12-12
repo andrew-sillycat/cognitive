@@ -15,11 +15,12 @@ func testModel() *schema.OntologyModel {
 		Domain:  "automotive",
 		EntityTypes: map[string]schema.EntityTypeDef{
 			"VehicleRecall": {
-				Description: "汽车召回",
+				Description:    "汽车召回",
+				IdentityFields: []string{"brand", "model", "recall_date"},
 				Properties: map[string]schema.PropertyDef{
-					"brand":       {Type: "string", Description: "品牌"},
-					"model":       {Type: "string", Description: "车型"},
-					"recall_date": {Type: "date", Description: "召回日期"},
+					"brand":       {Type: "string", Required: true, Description: "品牌"},
+					"model":       {Type: "string", Required: true, Description: "车型"},
+					"recall_date": {Type: "date", Required: true, Description: "召回日期"},
 				},
 			},
 		},

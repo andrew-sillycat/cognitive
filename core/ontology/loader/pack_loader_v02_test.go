@@ -1,3 +1,5 @@
+//go:build localpack
+
 package loader
 
 import (

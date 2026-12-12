@@ -3,8 +3,8 @@ package snapshot
 import (
 	"context"
 	"database/sql"
+	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 
@@ -13,17 +13,40 @@ import (
 	sqlitestore "dintal.io/ontology/store/sqlite"
 )
 
-// futianPackDir 返回测试用 futian-v0.2 包的绝对路径。
-// 该包 requires.metamodel_epoch=cognitive-center-v0.2 与snapshot 包 EngineMetamodelEpoch 一致，
-// ontology_engine_version=">=0.2.0" 与 EngineOntologyVersion 一致 → 应判 native_compatible。
-func futianPackDir(t *testing.T) string {
+// Build a minimal, writable pack without relying on developer-installed assets.
+func testPackDir(t *testing.T) string {
 	t.Helper()
-	_, thisFile, _, ok := runtime.Caller(0)
-	if !ok {
-		t.Fatal("runtime.Caller failed")
+	dir := filepath.Join(t.TempDir(), "reference-pack")
+	if err := os.MkdirAll(filepath.Join(dir, "ontology"), 0700); err != nil {
+		t.Fatal(err)
 	}
-	// foundry/snapshot/model_pack_service_test.go → ../../model_packs/futian-oa-drafting-v0.2
-	return filepath.Join(filepath.Dir(thisFile), "..", "..", "model_packs", "futian-oa-drafting-v0.2")
+	files := map[string]string{
+		"manifest.yaml": `name: reference-pack
+version: "1.0.0"
+industry: reference
+model_pack_type: l1_solution_package
+requires:
+  metamodel_epoch: cognitive-center-v0.2
+  ontology_engine_version: ">=0.2.0"
+cognitive_domains: [{key: reference, label: 合成样例}]
+entities: [Organization]
+`,
+		"ontology/entities-core.yaml": `entities:
+  Organization:
+    alias: 企业
+    description: 用于验证包切换的合成企业。
+    cognitive_domain: reference
+    identity: {fields: [code]}
+    properties:
+      code: {type: string, validation: {required: true}}
+`,
+	}
+	for file, body := range files {
+		if err := os.WriteFile(filepath.Join(dir, file), []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
 }
 
 // newSQLiteTestDB 起一个内存 SQLite 库并迁移好认知中心 schema。
@@ -41,7 +64,7 @@ func newSQLiteTestDB(t *testing.T) *sql.DB {
 	return db
 }
 
-// loadModelOnce 用 loader.LoadPack 读 futian 包模型（给 LiveSnapshot 喂初值）。
+// loadModelOnce 用 loader.LoadPack 读 reference 包模型（给 LiveSnapshot 喂初值）。
 func loadModelOnce(t *testing.T, dir string) *schema.OntologyModel {
 	t.Helper()
 	loaded, err := loader.LoadPack(dir)
@@ -55,7 +78,11 @@ func loadModelOnce(t *testing.T, dir string) *schema.OntologyModel {
 // Verify 全 pass → Export zip 不含实例数据 → Diff 同包空 → InvalidateCache 重读。
 // 红线覆盖：3 不自动激活、4 后端判 load_status、5 export 无实例、1+2 switch 过核对且原子重读。
 func TestT025_ModelPackFlow(t *testing.T) {
-	dir := futianPackDir(t)
+	checkPackFlow(t, testPackDir(t))
+}
+
+func checkPackFlow(t *testing.T, dir string) {
+	t.Helper()
 	ctx := context.Background()
 	db := newSQLiteTestDB(t)
 
@@ -76,19 +103,19 @@ func TestT025_ModelPackFlow(t *testing.T) {
 	// 红线 3：import 不自动激活 —— Import 不应改动 active 指针。
 	modelBeforeImport := snap.CurrentModel()
 
-	// --- 2. List：见 futian 包且 native_compatible ---
+	// --- 2. List：见 reference 包且 native_compatible ---
 	list, err := svc.ListPacks(ctx)
 	if err != nil {
 		t.Fatalf("ListPacks: %v", err)
 	}
 	var found *PackListItem
 	for i := range list.Items {
-		if list.Items[i].Name == "futian-oa-drafting-v0.2" {
+		if list.Items[i].Name == filepath.Base(dir) {
 			found = &list.Items[i]
 		}
 	}
 	if found == nil {
-		t.Fatalf("ListPacks: futian pack not in list (%d items)", len(list.Items))
+		t.Fatalf("ListPacks: reference pack not in list (%d items)", len(list.Items))
 	}
 	if found.LoadStatus != LoadStatusNativeCompatible {
 		t.Fatalf("list load_status = %q, want native_compatible", found.LoadStatus)
@@ -108,8 +135,8 @@ func TestT025_ModelPackFlow(t *testing.T) {
 	if !sw.Success {
 		t.Fatalf("SwitchActive failed (old_preserved=%v): %s", sw.OldPreserved, sw.Message)
 	}
-	if sw.Active == nil || sw.Active.Name != "futian-oa-drafting-v0.2" {
-		t.Fatalf("SwitchActive active = %+v, want futian", sw.Active)
+	if sw.Active == nil || sw.Active.Name != filepath.Base(dir) {
+		t.Fatalf("SwitchActive active = %+v, want reference", sw.Active)
 	}
 
 	// --- 1. GetActive：反映切换后 ---
@@ -117,8 +144,8 @@ func TestT025_ModelPackFlow(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetActive: %v", err)
 	}
-	if active == nil || active.Name != "futian-oa-drafting-v0.2" {
-		t.Fatalf("GetActive = %+v, want futian after switch", active)
+	if active == nil || active.Name != filepath.Base(dir) {
+		t.Fatalf("GetActive = %+v, want reference after switch", active)
 	}
 	if active.Stats.Entities == 0 {
 		t.Fatalf("GetActive stats: entities=0")
@@ -169,16 +196,20 @@ func TestT025_ModelPackFlow(t *testing.T) {
 	if !ir.Success {
 		t.Fatalf("InvalidateCache failed: %s", ir.Message)
 	}
-	// 重读后 active 仍在、仍是 futian
+	// 重读后 active 仍在、仍是 reference
 	active2, _ := svc.GetActive(ctx)
-	if active2 == nil || active2.Name != "futian-oa-drafting-v0.2" {
+	if active2 == nil || active2.Name != filepath.Base(dir) {
 		t.Fatalf("InvalidateCache: active lost after re-read = %+v", active2)
 	}
 }
 
 // TestT025_SwitchRejectsUnloadable 红线1：候选包不可装载时拒绝切换、保留旧 active。
 func TestT025_SwitchRejectsUnloadable(t *testing.T) {
-	dir := futianPackDir(t)
+	checkRejectedSwitch(t, testPackDir(t))
+}
+
+func checkRejectedSwitch(t *testing.T, dir string) {
+	t.Helper()
 	ctx := context.Background()
 	db := newSQLiteTestDB(t)
 

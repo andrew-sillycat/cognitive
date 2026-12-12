@@ -10,7 +10,28 @@ build:
 	CGO_ENABLED=0 $(GO) build -trimpath -o bin/cognitive-server ./cmd/cognitive
 
 test:
-	$(GO) test ./ontology/... ./...
+	$(GO) test -count=1 ./ontology/... ./...
+
+.PHONY: test-unit test-contract test-integration test-e2e test-industry test-localpack
+test-unit:
+	@packages="$$($(GO) list ./ontology/... ./...)" || exit 1; \
+	$(GO) test $$(printf '%s\n' "$$packages" | grep -v '^dintal.io/harvest/testing/')
+
+test-contract:
+	$(GO) test -count=1 ./testing/contracts
+
+test-integration:
+	$(GO) test -count=1 ./testing/integration
+
+test-e2e:
+	$(GO) test -count=1 ./testing/e2e
+
+# Industry acceptance reads the sibling solutions project, never a local copy.
+test-industry:
+	$(GO) test -count=1 -tags industry ./ontology/loader ./foundry/factingestion ./foundry/pipeline ./foundry/catalog ./aip/logic ./fde/factory
+
+test-localpack:
+	$(GO) test -count=1 -tags localpack ./ontology/loader ./foundry/snapshot
 
 vet:
 	$(GO) vet ./ontology/... ./...
