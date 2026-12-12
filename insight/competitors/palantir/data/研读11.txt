@@ -1,0 +1,6 @@
+ontology/conflict
+--- PASS: TestConflictResolution_HighestTrust
+--- PASS: TestConflictResolution_LatestWins
+--- PASS: TestConflictResolution_NoConflict
+--- PASS: TestConflictResolution_TrustTiebreaker
+--- PASS: TestConflictResolution_FailClosedOnHumanReviewAndUnknownStrategies
