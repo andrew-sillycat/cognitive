@@ -1,0 +1,21 @@
+﻿事件日,方向,分类,标题,原文,证据边界,核对日
+2026-12-06,本体,新建,gogoymh/ontology-anything,https://github.com/gogoymh/ontology-anything,GitHub created_at UTC，功能据项目自述,2026-12-13
+2026-12-07,本体,新建,HKUST-KnowComp/OntologyBench,https://github.com/HKUST-KnowComp/OntologyBench,GitHub created_at UTC，功能据项目自述,2026-12-13
+2026-12-07,本体,版本,AWS v0.4.0,https://github.com/aws/context-ontology-accelerator/releases/tag/v0.4.0,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-08,本体,版本,Semantica v0.8.0,https://github.com/semantica-agi/semantica/releases/tag/v0.8.0,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-12,本体,版本,OntoBricks v0.9.5,https://github.com/databrickslabs/ontobricks/releases/tag/v0.9.5,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-07,本体,论文,OntologyBench,https://arxiv.org/abs/2612.10226,arXiv v1 摘要，未复现,2026-12-13
+2026-12-06,本体,论文,VerbaOnto,https://arxiv.org/abs/2612.09365,arXiv v1 摘要，未复现,2026-12-13
+2026-12-07,本体,论文,Executable Ontology,https://arxiv.org/abs/2612.10909,arXiv v1 摘要，未复现,2026-12-13
+2026-12-08,本体,论文,AMISecOnto,https://arxiv.org/abs/2612.13916,arXiv v1 摘要，未复现,2026-12-13
+2026-12-10,本体,论文,EL 与 ELI,https://arxiv.org/abs/2612.17234,arXiv v1 摘要，未复现,2026-12-13
+2026-12-10,本体,论文,DL-Lite 与规划,https://arxiv.org/abs/2612.17000,arXiv v1 摘要，未复现,2026-12-13
+2026-12-10,RAG,论文,化学 KCP,https://arxiv.org/abs/2612.16751,arXiv v1 摘要，未复现,2026-12-13
+2026-12-08,RAG,论文,post-graph-rag,https://arxiv.org/abs/2612.14093,arXiv v1 摘要，未复现,2026-12-13
+2026-12-10,RAG,论文,Search-Engine Bench,https://arxiv.org/abs/2612.16984,arXiv v1 摘要，未复现,2026-12-13
+2026-12-07,RAG,版本,RAGFlow v1.1.0,https://github.com/infiniflow/ragflow/releases/tag/v1.1.0,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-05,Agent,论文,Skill Adherence,https://arxiv.org/abs/2612.08883,arXiv v1 摘要，未复现,2026-12-13
+2026-12-09,Agent,预发布,OpenAI Agents Python v1.0.0-alpha.6,https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-12,Agent,版本,LangGraph 1.3.3,https://github.com/langchain-ai/langgraph/releases/tag/1.3.3,GitHub published_at UTC 与发行说明,2026-12-13
+2026-12-08,产业,厂商公告,Immuta 发布代理授权能力,https://www.prnewswire.com/news-releases/immuta-introduces-autonomous-authorization-to-give-ai-agents-the-right-data-for-the-right-person-at-the-moment-they-need-it-302957443.html,未独立验证客户成效,2026-12-13
+2026-12-09,产业,厂商公告,ZoomInfo 宣布 Gemini 插件,https://zoominfotechnologiesinc.gcs-web.com/node/16786/pdf#page=1,未独立验证客户成效,2026-12-13
