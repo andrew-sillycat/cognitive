@@ -1,0 +1,53 @@
+package sqlite
+
+import (
+	"dintal.io/ontology/fact"
+	"testing"
+	"time"
+)
+
+func TestResearchTime(t *testing.T) {
+	ctx := t.Context()
+	db, e := Open(ctx, "file:time_research?mode=memory&cache=shared")
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	if e = Migrate(ctx, db); e != nil {
+		t.Fatal(e)
+	}
+	s := NewFactStore(db)
+	day := func(d int) time.Time { return time.Date(2026, 1, d, 0, 0, 0, 0, time.UTC) }
+	end := day(21)
+	add := func(id, v string, start, record int, to *time.Time) {
+		e := s.Append(ctx, &fact.Assertion{ID: id, TenantID: "demo", ObjectRef: "lease", PropertyRef: "state", Status: "confirmed", Value: v, ValidFrom: day(start), RecordedAt: day(record), ValidTo: to})
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+	check := func(stage string, b, k int, want string) {
+		got, e := s.At(ctx, "demo", "lease", "state", day(b))
+		if e != nil || got == nil {
+			t.Fatal(e)
+		}
+		var ref string
+		e = db.QueryRowContext(ctx, "SELECT id FROM fact_assertion WHERE tenant_id='demo' AND graph_ref='default' AND layer=? AND object_ref='lease' AND property_ref='state' AND valid_from<=? AND (valid_to IS NULL OR valid_to>?) AND recorded_at<=? ORDER BY valid_from DESC,recorded_at DESC,id DESC LIMIT 1", fact.LayerABox, day(b), day(b), day(k)).Scan(&ref)
+		if e != nil || ref != want {
+			t.Fatal(ref, e)
+		}
+		t.Logf("TIME|%s|%d|%d|%s|%s|%t", stage, b, k, got.ID, ref, got.ID == ref)
+	}
+	add("A", "vacant", 1, 1, nil)
+	check("initial", 15, 15, "A")
+	add("B", "leased", 10, 18, &end)
+	check("late", 9, 18, "A")
+	check("late", 10, 15, "A")
+	check("late", 15, 15, "A")
+	check("late", 15, 18, "B")
+	check("late", 21, 21, "A")
+	add("C", "disputed", 10, 20, &end)
+	check("corrected", 15, 15, "A")
+	check("corrected", 15, 18, "B")
+	check("corrected", 15, 20, "C")
+	check("corrected", 21, 21, "A")
+}

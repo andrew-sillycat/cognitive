@@ -1,0 +1,11 @@
+﻿阶段,业务日,记录截止日,At结果,双时间对照,一致
+initial,15,15,A,A,true
+late,9,18,A,A,true
+late,10,15,B,A,false
+late,15,15,B,A,false
+late,15,18,B,B,true
+late,21,21,A,A,true
+corrected,15,15,C,A,false
+corrected,15,18,C,B,false
+corrected,15,20,C,C,true
+corrected,21,21,A,A,true
