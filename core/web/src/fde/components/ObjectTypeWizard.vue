@@ -4,7 +4,7 @@
       <header>
         <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
         <h2 id="create-object">新建对象类型</h2>
-        <small>本体草稿 · 修订 {{ draft.revision }}</small>
+        <small>共享草稿 · 修订 {{ draft.revision }}</small>
         <button class="close" type="button" :disabled="busy" aria-label="关闭" @click="close">×</button>
       </header>
       <ol aria-label="创建步骤">
@@ -12,7 +12,7 @@
           <b>{{ i < step ? '✓' : i + 1 }}</b>{{ name }}
         </li>
       </ol>
-      <main :key="step">
+      <main>
         <h3 ref="heading" tabindex="-1">{{ ['实例从哪里来？', '一条记录代表什么？', source ? '将来源列映射到对象属性' : '定义属性与业务身份', '检查对象的展示效果'][step] }}</h3>
         <template v-if="step === 0">
           <p>选择数据来生成属性和预览实例，也可以先定义对象，稍后接入数据。</p>
@@ -54,21 +54,21 @@
         <template v-else-if="step === 1">
           <p>让业务人员能识别这个对象。类型标识用于 API 和关系引用，保存后固定。</p>
           <div class="pair">
-            <label>对象名称<input v-model.trim="label" aria-label="对象名称" maxlength="256" placeholder="例如，押品租约" /></label>
-            <label>类型标识<input v-model.trim="key" aria-label="类型标识" maxlength="128" placeholder="CollateralLease" />
+            <label>对象名称<input v-model.trim="label" aria-label="对象名称" maxlength="256" placeholder="例如，设备" /></label>
+            <label>类型标识<input v-model.trim="key" aria-label="类型标识" maxlength="128" placeholder="Equipment" />
               <small>使用字母、数字和下划线，不能以数字开头。</small>
             </label>
           </div>
           <label>业务说明（选填）<textarea v-model.trim="description" aria-label="业务说明" maxlength="8192" rows="3" placeholder="说明每个实例代表的业务单位，如何识别，以及何时发生变化。" /></label>
           <div class="explain">
             <strong>什么时候需要独立对象？</strong>
-            <p>一处厂房可以有多份租约。若要逐份检索、续签、关联承租人，就给每份租约独立编号。只要描述厂房当前的出租状态时，可直接使用押品上的租赁信息结构体。</p>
+            <p>每台设备有独立编号，需要单独检索和关联负责人，适合建成对象。安装地址只描述设备的位置时，可用结构体保存城市、街道和门牌号。</p>
           </div>
         </template>
         <template v-else-if="step === 2">
           <p>{{ label }} · {{ selected.length }} 个已选属性。主键用于区分实例，标题属性决定列表和检索结果中的显示名称。</p>
           <div class="pair">
-            <label>主键<select v-model="primary" aria-label="主键">
+            <label>主键<select v-model="primary" aria-label="主键" :aria-invalid="!!keyIssue">
               <option value="" disabled>选择唯一标识</option>
               <option v-for="(c,i) in pkOptions" :key="i" :value="c.key">{{ c.label }} · {{ c.key }}</option>
             </select></label>
@@ -80,25 +80,26 @@
           <div class="scroll fields">
             <table class="mapping" aria-label="属性映射">
               <thead><tr><th>选用</th><th v-if="source">来源列</th><th>属性名称</th><th>属性标识</th><th>类型</th><th>必填</th></tr></thead>
-              <tbody>
-                <tr v-for="(c, i) in columns" :key="i">
+              <tbody v-for="(c, i) in columns" :key="i">
+                <tr>
                   <td data-label="选用"><input v-model="c.include" type="checkbox" :aria-label="'选用 ' + (c.source_column || c.label || i+1)" /></td>
                   <td v-if="source" data-label="来源列">{{ c.source_column || '手动添加' }}</td>
                   <td data-label="属性名称"><input v-model.trim="c.label" :aria-label="'属性名称 ' + (i+1)" :disabled="!c.include" maxlength="256" /></td>
                   <td data-label="属性标识"><input :value="c.key" :aria-label="'属性标识 ' + (i+1)" :disabled="!c.include" maxlength="128" @input="rename(c, ($event.target as HTMLInputElement).value.trim())" /></td>
                   <td data-label="类型">
-                    <select v-model="c.type" :aria-label="'属性类型 ' + (i+1)" :disabled="!c.include">
-                      <option v-for="t in types" :key="t">{{ t }}</option>
-                      <template v-if="!c.source_column && draft.structs.length">
-                        <option value="struct">结构体</option><option value="struct[]">结构体数组</option>
-                      </template>
-                    </select>
-                    <select v-if="isStruct(c)" v-model="c.struct_ref" :aria-label="'引用结构体 ' + (i+1)" :disabled="!c.include">
+                    <OntologyPropertyType v-model:type="c.type" v-model:reference="c.struct_ref"
+                      :types="types" :structs="c.source_column ? [] : draft.structs" :aria-label="'属性类型 ' + (i+1)" :disabled="!c.include" />
+                    <select v-if="isStruct(c) && !(c.type === 'struct' && c.struct_ref === 'Money' && hasMoney)" v-model="c.struct_ref" :aria-label="'引用结构体 ' + (i+1)" :disabled="!c.include">
                       <option :value="undefined" disabled>选择结构体</option>
-                      <option v-for="s in draft.structs" :key="s.key" :value="s.key">{{ s.label }} · {{ s.key }}</option>
+                      <option v-for="s in draft.structs" :key="s.key" :value="s.key">{{ s.label === s.key ? s.key : s.key + ' · ' + s.label }}</option>
                     </select>
                   </td>
                   <td data-label="必填"><input type="checkbox" :aria-label="'必填 ' + (i+1)" :checked="c === pk || c.required" :disabled="!c.include || c === pk" @change="c.required = !c.required" /></td>
+                </tr>
+                <tr v-if="c.include && c.type === 'struct' && c.struct_ref" class="struct-row">
+                  <td :colspan="source ? 6 : 5">
+                    <StructFieldSummary :definition="draft.structs.find(s => s.key === c.struct_ref)" :reference="c.struct_ref" :required="c.required" />
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -118,7 +119,7 @@
                 <dt>逻辑来源</dt><dd>{{ source || '暂不绑定' }}</dd>
                 <dt>主键</dt><dd>{{ pk?.label }} · {{ primary }}</dd>
                 <dt>标题属性</dt><dd>{{ display?.label }} · {{ title }}</dd>
-                <dt>保存位置</dt><dd>{{ draft.domain }} · 当前租户草稿</dd>
+                <dt>保存位置</dt><dd>{{ draft.domain }} · 当前租户共享草稿</dd>
               </dl>
             </section>
             <section class="instance">
@@ -131,18 +132,21 @@
               <h4>{{ valueAt(records[previewIndex] || {}, display) || '〔' + display?.label + '〕' }}</h4>
               <code>{{ key }} / {{ valueAt(records[previewIndex] || {}, pk) || primary }}</code>
               <dl><template v-for="c in selected" :key="c.key">
-                <dt>{{ c.label }}</dt><dd>{{ valueAt(records[previewIndex] || {}, c) || (isStruct(c) ? c.struct_ref : records.length ? '—' : c.type) }}</dd>
+                <dt>{{ c.label }}</dt>
+                <dd v-if="c.type === 'struct'">{{ c.struct_ref }} · {{ c.required ? '属性必填' : '属性可选' }}<small v-if="records.length">（未映射）</small></dd>
+                <dd v-else>{{ valueAt(records[previewIndex] || {}, c) || (isStruct(c) ? c.struct_ref : records.length ? '—' : c.type) }}</dd>
               </template></dl>
             </section>
           </div>
         </template>
+        <OntologyDraftConflict v-if="stale" :draft="draft" :command="{ action: 'create', kind: 'entity', key }"
+          :message="error" @reviewed="reviewed" />
       </main>
-      <div v-if="error || (check && (step > 0 || fileName))" class="issue" role="alert">{{ error || check }}</div>
+      <div v-if="(!stale && error) || (check && (step > 0 || fileName))" class="issue" role="alert">{{ (!stale && error) || check }}</div>
       <footer>
         <button type="button" :disabled="busy" @click="close">取消</button>
-        <button v-if="step > 0 && !stale" type="button" :disabled="busy" @click="move(-1)">上一步</button>
-        <button v-if="stale" type="button" class="primary" @click="emit('reload')">放弃输入并刷新</button>
-        <button v-else type="submit" class="primary" :disabled="!!check || busy">{{ step < 3 ? '下一步' : busy ? '正在保存…' : '保存到草稿' }}</button>
+        <button v-if="step > 0" type="button" :disabled="busy" @click="move(-1)">上一步</button>
+        <button v-if="step < 3 || !stale" type="submit" class="primary" :disabled="!!check || busy">{{ step < 3 ? '下一步' : busy ? '正在保存…' : '保存到草稿' }}</button>
       </footer>
     </form>
   </dialog>
@@ -151,10 +155,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { analyzeDatasourceFile } from '../api/businessMap.api'
+import StructFieldSummary from './StructFieldSummary.vue'
+import OntologyPropertyType from './OntologyPropertyType.vue'
+import OntologyDraftConflict from './OntologyDraftConflict.vue'
 import { DesignError, saveOntologyDraft, type DesignProperty, type Edit, type OntologyDraft } from '../api/ontologyDesign.api'
 
 const props = defineProps<{ draft: OntologyDraft }>()
-const emit = defineEmits<{ close: []; saved: [draft: OntologyDraft, change: Edit]; reload: [] }>()
+const emit = defineEmits<{ close: []; saved: [draft: OntologyDraft, change: Edit]; reviewed: [draft: OntologyDraft] }>()
 const dialog = ref<HTMLDialogElement>()
 const heading = ref<HTMLElement>()
 const steps = ['数据来源', '业务定义', '属性与身份', '预览与保存']
@@ -183,6 +190,7 @@ const columns = ref<Column[]>([])
 const primary = ref('')
 const title = ref('')
 const types = ['string', 'text', 'int', 'int64', 'decimal', 'float', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json']
+const hasMoney = computed(() => props.draft.structs.some(s => s.builtin && s.key === 'Money'))
 const selected = computed(() => columns.value.filter(c => c.include))
 const mapped = computed(() => columns.value.filter(c => c.source_column))
 const pkOptions = computed(() => selected.value.filter(c => ['string', 'int'].includes(c.type) && (mode.value === 'manual' || c.source_column)))
@@ -199,7 +207,8 @@ function column(key: string, label: string, source_column?: string, type = 'stri
 function choose(next: Mode) {
   if (busy.value) return
   mode.value = next
-  error.value = fileName.value = label.value = key.value = description.value = source.value = ''
+  if (!stale.value) error.value = ''
+  fileName.value = label.value = key.value = description.value = source.value = ''
   total.value = 0
   records.value = []
   if (next === 'example') {
@@ -260,7 +269,7 @@ async function upload(event: Event) {
     source.value = suggestKey(stem, 'source_data')
     label.value = stem
     key.value = source.value.split('_').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('')
-    records.value = data.rows ?? []
+    records.value = (data.rows ?? []).slice(0, 100)
     total.value = data.row_count
     columns.value = data.fields.map((f, index) => {
       const type = f.type === 'integer' ? 'int' : f.type === 'boolean' ? 'bool' : types.includes(f.type) ? f.type : 'string'
@@ -286,16 +295,17 @@ function valueAt(row: Row, c?: Column) {
 const keyIssue = computed(() => {
   if (!pk.value) return '请选择一个稳定的字符串或整数属性作为主键。'
   if (!pk.value.source_column) return ''
-  const seen = new Set<string>()
+  const seen = new Map<string, number>()
   for (const [index, row] of records.value.entries()) {
     let value = valueAt(row, pk.value)
     if (!value) return '第 ' + (index + 1) + ' 条样本的主键为空，请更换主键或修正来源。'
     if (pk.value.type === 'int') {
-      if (!/^-?\d+$/.test(value) || !Number.isSafeInteger(Number(value))) return '主键含非整数或超出安全范围的值，请选择字符串类型。'
+      if (!/^-?\d+$/.test(value) || !Number.isSafeInteger(Number(value))) return '第 ' + (index + 1) + ' 条样本的主键超出安全整数范围或格式不符，请选择字符串类型。'
       value = String(Number(value))
     }
-    if (seen.has(value)) return '主键重复。第 ' + (index + 1) + ' 条样本与此前记录使用了同一标识，请重新选择。'
-    seen.add(value)
+    const first = seen.get(value)
+    if (first !== undefined) return '主键重复。第 ' + first + ' 条和第 ' + (index + 1) + ' 条样本的「' + pk.value.label + '」相同，请更换主键或修正来源。'
+    seen.set(value, index + 1)
   }
   return ''
 })
@@ -312,6 +322,7 @@ const check = computed(() => {
     const ids = new Set<string>()
     for (const c of selected.value) {
       if (isStruct(c) && !c.struct_ref) return '请选择要引用的结构体。'
+      if (isStruct(c) && !props.draft.structs.some(s => s.key === c.struct_ref)) return '无法解析结构体引用，请刷新本体。'
       if (!valid.test(c.key) || !c.label) return '每个已选属性都需要名称和有效标识。'
       if (ids.has(c.key)) return '属性标识重复，请为每个属性设置唯一标识。'
       if (c.source_column && !validColumn.test(c.source_column)) return '来源列名含不支持的字符，请取消勾选或修正文件。'
@@ -324,14 +335,15 @@ const check = computed(() => {
 })
 const previewIndex = ref(0)
 function move(delta: number) {
-  error.value = ''
+  if (!stale.value) error.value = ''
   step.value += delta
   previewIndex.value = 0
   void nextTick(() => { heading.value?.focus(); heading.value?.scrollIntoView({ block: 'nearest' }) })
 }
 async function submit() {
-  if (busy.value || stale.value || check.value) return
+  if (busy.value || check.value || !props.draft.can_write) return
   if (step.value < 3) return move(1)
+  if (stale.value) return
   const command: Edit = {
     action: 'create', kind: 'entity', key: key.value, label: label.value, description: description.value,
     primary_key: primary.value, primary_display: title.value, data_source: source.value || undefined,
@@ -350,6 +362,13 @@ async function submit() {
   } finally {
     busy.value = false
   }
+}
+function reviewed(next: OntologyDraft) {
+  emit('reviewed', next)
+  stale.value = false
+  error.value = ''
+  // Recheck identity and references against the reviewed definition set.
+  if (step.value === 3) move(-1)
 }
 function close() {
   if (!busy.value && (step.value === 0 || window.confirm('放弃此次对象类型配置？'))) emit('close')
@@ -381,6 +400,7 @@ li[aria-current] { font-weight:600; color:var(--blue); box-shadow:0 2px var(--bl
 li b { display:grid; place-items:center; border-radius:50%; background:var(--paper); width:23px; height:23px; font-size:12px; }
 li[aria-current] b { background:#2156c2; color:white; }
 .done b { color:var(--blue); background:var(--accent-soft); }
+main > .conflict { margin-top: 14px; }
 main { padding:24px 28px 28px; overflow-y:auto; min-height:min(390px,42dvh); overscroll-behavior:contain; }
 h3 { font-size:21px; line-height:1.45; font-weight:600; outline:none; }
 small,p,code,dt { color:var(--muted); font-size:13px; font-weight:400; }
@@ -413,7 +433,9 @@ td { border-top:1px solid var(--line); max-width:300px; overflow:hidden; text-ov
 .mapping :is(td,th):is(:first-child,:last-child) { width:55px; text-align:center; }
 .mapping :is(input:not([type=checkbox]),select) { min-width:118px; font-size:13px; padding:6px 8px; }
 .mapping input:not([type=checkbox]) { min-width:142px; }
-.mapping select + select { display:block; max-width:184px; margin-top:5px; }
+.mapping select + select { display:block; max-width:240px; text-overflow:ellipsis; margin-top:5px; }
+.fields:has(.struct-row) { max-height:none; }
+.mapping .struct-row td:only-child { width:auto; max-width:none; white-space:normal; border:0; padding-block:0 10px; }
 .add { border:0; margin:6px 0; color:var(--blue); padding:5px 0; }
 .explain,.instance { border-radius:8px; padding:17px 19px; background:var(--paper-2); }
 .explain { margin-top:24px; }
@@ -433,7 +455,10 @@ footer button:first-child { margin-right:auto; border-color:transparent; }
   .mapping, .mapping tbody { display:block; }
   .mapping thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden; }
   .mapping tr { display:grid; grid-template-columns:1fr 1fr; padding:10px; gap:10px; }
-  .mapping tr + tr { border-top:1px solid var(--line); }
+  .mapping tbody + tbody { border-top:1px solid var(--line); }
+  .mapping tr.struct-row { display:block; padding-top:0; }
+  .mapping tr.struct-row td:only-child { display:block; padding:0; }
+  .mapping tr.struct-row td::before { display:none; }
   .mapping tr td[data-label] { display:block; width:auto; padding:0; border:0; text-align:left; }
   .mapping td::before { content:attr(data-label); display:block; font-size:12px; margin-bottom:4px; color:var(--muted); }
   .mapping tr :is(input:not([type=checkbox]),select) { min-width:0; }

@@ -3,17 +3,43 @@
     <form :inert="busy" :aria-busy="busy" @submit.prevent="submit">
       <header>
         <div>
-          <small>本体草稿　/　修订 {{ draft.revision }}</small>
+          <small>共享草稿　/　修订 {{ draft.revision }}</small>
           <h2 id="editor-title">{{ title }}</h2>
         </div>
         <button type="button" aria-label="关闭" :disabled="busy" @click="close">×</button>
       </header>
 
-      <p v-if="form.action === 'reset'">将移除本租户当前模型的全部未发布改动，恢复至 {{ draft.domain }} · {{ draft.version }}。此操作会影响共同编辑者。</p>
+      <template v-if="form.action === 'reset'">
+        <p>将清除当前租户所有协作者在此模型下保存的未发布改动。重置后无法在这里找回，建议先导出草稿。</p>
+        <p>草稿将与生效本体 {{ draft.domain }} · {{ draft.version }}（{{ draft.base.slice(0, 8) }}）一致。生效本体和业务记录保持不变。</p>
+      </template>
       <template v-else-if="form.action === 'delete'">
-        <p>确定从草稿删除{{ nouns[form.kind] }}「{{ form.label }}」？</p>
+        <p>从草稿删除{{ nouns[form.kind] }}「{{ deletion?.label || form.label }}」？</p>
         <code>{{ form.owner ? form.owner + '.' : '' }}{{ form.key }}</code>
-        <p class="help">{{ form.kind === 'entity' ? '其下的属性会一起移除。' : '' }}服务端将检查引用。已发布模型和业务实例保持不变。</p>
+        <section v-if="deletion" class="impact" aria-label="删除影响">
+          <template v-if="'properties' in deletion">
+            <p>将同时移除 {{ deletion.properties.length }} 个属性{{ deletion.data_source ? '和来源映射 ' + deletion.data_source : '' }}。</p>
+            <details v-if="deletion.properties.length">
+              <summary>查看属性</summary>
+              <p v-for="p in deletion.properties" :key="p.key">{{ display(p) }}</p>
+            </details>
+            <p v-if="links.length" class="blocked">有 {{ links.length }} 条关系仍在引用此对象，请先处理关系。</p>
+            <p v-for="(r, i) in links" :key="i">{{ display(r) }} · {{ r.source }} → {{ r.target }}</p>
+            <p v-if="!links.length">当前草稿中未发现直接关联的关系。</p>
+          </template>
+          <template v-else-if="'fields' in deletion">
+            <p>将移除 {{ deletion.fields.length }} 个字段，当前草稿显示 {{ deletion.references.length }} 处引用。</p>
+            <p v-for="f in deletion.fields" :key="f.key">{{ f.key }} · {{ f.struct_ref || f.type }}</p>
+          </template>
+          <p v-else-if="'cardinality' in deletion">
+            将移除 {{ deletion.source }} → {{ deletion.target }}（{{ deletion.cardinality }}）这条关系，保留两端对象。
+          </p>
+          <p v-else>
+            将从 {{ owner?.label }} 移除{{ deletion.required ? '必填' : '可选' }}属性 {{ deletion.key }}（{{ deletion.type }}）。
+            <span v-if="deletion.struct_ref">保留结构体 {{ deletion.struct_ref }}。</span>
+          </p>
+        </section>
+        <p class="help">这里只列出当前草稿可见的影响。服务端会检查本体内部引用，视图和外部应用的依赖需另行核对。生效本体和业务记录保持不变。</p>
       </template>
       <template v-else>
         <p v-if="form.owner" class="help">所属对象　{{ form.owner }}</p>
@@ -32,19 +58,20 @@
         <template v-if="form.kind === 'property'">
           <div class="pair">
             <label>属性类型
-              <select v-model="form.type" aria-label="属性类型" required :disabled="isKey || fixedRef">
-                <option v-for="type in propertyTypes" :key="type" :value="type">{{ type }}</option>
-              </select>
+              <OntologyPropertyType v-model:type="form.type" v-model:reference="form.struct_ref"
+                :types="scalarTypes" :structs="draft.structs" aria-label="属性类型" :disabled="!!typeProtection" />
             </label>
-            <label class="check"><input v-model="form.required" :disabled="isKey" type="checkbox" />必填</label>
+            <label class="check"><input v-model="form.required" :disabled="isKey" type="checkbox" />属性必填</label>
           </div>
-          <label v-if="isStruct(form.type)">引用结构体
-            <select v-model="form.struct_ref" aria-label="引用结构体" required :disabled="isKey || fixedRef">
+          <label v-if="isStruct(form.type) && !(form.type === 'struct' && propertyStruct?.builtin && propertyStruct.key === 'Money')">引用结构体
+            <select v-model="form.struct_ref" aria-label="引用结构体" required :disabled="!!typeProtection">
               <option :value="undefined" disabled>选择结构体</option>
-              <option v-for="s in draft.structs" :key="s.key" :value="s.key">{{ display(s) }}</option>
+              <option v-for="s in draft.structs" :key="s.key" :value="s.key">{{ s.label === s.key ? s.key : s.key + ' · ' + s.label }}</option>
             </select>
           </label>
-          <p v-if="isKey" class="help">主键的类型和必填设置受保护。</p>
+          <StructFieldSummary v-if="form.type === 'struct' && form.struct_ref"
+            :definition="propertyStruct" :reference="form.struct_ref" :required="!!form.required" />
+          <p v-if="typeProtection" class="help">{{ typeProtection }}</p>
         </template>
         <template v-if="form.kind === 'struct' && form.fields">
           <div class="field-heading">
@@ -55,7 +82,7 @@
           <section v-for="(f, index) in form.fields" :key="index" class="field">
             <div class="columns">
               <label>字段标识
-                <input v-model.trim="f.key" required :pattern="pattern" maxlength="128" :disabled="originals.has(f)" placeholder="例如，annual_rent_fen" />
+                <input v-model.trim="f.key" required :pattern="pattern" maxlength="128" :disabled="originals.has(f)" placeholder="例如，city" />
               </label>
               <label>字段类型
                 <select v-model="f.type" required :disabled="inUse && originals.has(f)">
@@ -102,12 +129,12 @@
           <textarea v-model.trim="form.description" rows="3" maxlength="8192" placeholder="说明定义、使用范围或业务口径" />
         </label>
       </template>
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <OntologyDraftConflict v-if="stale" :draft="draft" :command="form" :message="error" @reviewed="reviewed" />
+      <p v-else-if="error" ref="errorNotice" class="error" role="alert">{{ error }}</p>
       <footer>
         <button type="button" :disabled="busy" @click="close">取消</button>
-        <button v-if="stale" type="button" class="primary" @click="emit('reload')">放弃本次输入并刷新</button>
-        <button v-else type="submit" :class="danger ? 'danger' : 'primary'" :disabled="busy">
-          {{ busy ? '正在提交…' : form.action === 'reset' ? '确认恢复' : danger ? '确认删除' : '保存草稿' }}
+        <button v-if="!stale" type="submit" :class="danger ? 'danger' : 'primary'" :disabled="cannotSave">
+          {{ busy ? '正在提交…' : form.action === 'reset' ? '确认重置' : danger ? '确认删除' : '保存草稿' }}
         </button>
       </footer>
     </form>
@@ -115,51 +142,99 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { DesignError, saveOntologyDraft, type Command, type Definition, type OntologyDraft } from '../api/ontologyDesign.api'
+import StructFieldSummary from './StructFieldSummary.vue'
+import OntologyPropertyType from './OntologyPropertyType.vue'
+import OntologyDraftConflict from './OntologyDraftConflict.vue'
 
 const props = defineProps<{ draft: OntologyDraft; command: Command }>()
 const emit = defineEmits<{
   close: []
   saved: [draft: OntologyDraft, change: Command]
-  reload: []
+  reviewed: [draft: OntologyDraft]
 }>()
 const dialog = ref<HTMLDialogElement>()
 const form = ref<Command>({ ...props.command })
 const busy = ref(false)
 const error = ref('')
+const errorNotice = ref<HTMLElement>()
 const stale = ref(false)
 const nouns = { entity: '对象', property: '属性', relation: '关系', struct: '结构体' }
 const example = {
   entity: { label: '例如，企业', key: 'Company' },
   property: { label: '例如，企业名称', key: 'company_name' },
-  struct: { label: '例如，租约信息', key: 'LeaseInfo' },
-  relation: { label: '例如，持有股权', key: 'holds_equity' }
+  struct: { label: '例如，地址', key: 'PostalAddress' },
+  relation: { label: '例如，属于', key: 'belongs_to' }
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
 const cardinalities: Record<string, string> = {
   '1:1': '一对一　1:1', '1:N': '一对多　1:N', 'N:1': '多对一　N:1', 'M:N': '多对多　M:N'
 }
-const propertyTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
-if (props.draft.structs.length) propertyTypes.push('struct', 'struct[]')
+const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
+const propertyTypes = computed(() => props.draft.structs.length ? [...scalarTypes, 'struct', 'struct[]'] : scalarTypes)
 const isStruct = (type?: string) => type === 'struct' || type === 'struct[]'
-const fixedRef = props.command.action === 'update' && !!props.command.struct_ref
+const owner = computed(() => {
+  const c = props.command
+  if (c.action !== 'reset' && c.kind === 'property') return props.draft.entities.find(e => e.key === c.owner)
+})
+const isKey = computed(() => {
+  const c = props.command
+  return c.action === 'update' && !!owner.value?.primary_keys.includes(c.key)
+})
+const typeProtection = computed(() => {
+  const c = props.command
+  if (c.action !== 'update' || !owner.value) return ''
+  const property = owner.value.properties.find(p => p.key === c.key)
+  if (isKey.value) return '主键的类型和必填设置受保护。'
+  if (owner.value.primary_display === c.key) return '标题属性不能删除或更改类型。'
+  if (property?.source_column) return '已映射来源列「' + property.source_column + '」，不能删除或更改类型。'
+  if (property?.struct_ref) return '已保存的结构体引用和属性类型不能更改。'
+  return ''
+})
+const propertyStruct = computed(() => {
+  const c = form.value
+  if (c.action === 'reset' || c.kind !== 'property' || !isStruct(c.type)) return
+  return props.draft.structs.find(s => s.key === c.struct_ref)
+})
+const missingStruct = computed(() => {
+  const c = form.value
+  return (c.action === 'create' || c.action === 'update') && c.kind === 'property' && isStruct(c.type) && !propertyStruct.value
+})
 const originals = new Set(form.value.action === 'update' ? form.value.fields : [])
 const inUse = computed(() => {
   const c = props.command
   return c.action === 'update' && c.kind === 'struct' && !!props.draft.structs.find(s => s.key === c.key)?.references.length
 })
-if (props.command.action !== 'reset' && props.command.type && !propertyTypes.includes(props.command.type)) {
-  propertyTypes.push(props.command.type)
-}
-const isKey = computed(() => {
+const deletion = computed(() => {
   const c = props.command
-  return c.action === 'update' && c.kind === 'property' && props.draft.entities.find(e => e.key === c.owner)?.primary_keys.includes(c.key)
+  if (c.action !== 'delete') return
+  switch (c.kind) {
+    case 'entity': return props.draft.entities.find(e => e.key === c.key)
+    case 'property': return owner.value?.properties.find(p => p.key === c.key)
+    case 'relation': return props.draft.relations.find(r => r.key === c.key)
+    case 'struct': return props.draft.structs.find(s => s.key === c.key)
+  }
+})
+const links = computed(() => {
+  const c = props.command
+  if (c.action !== 'delete' || c.kind !== 'entity') return []
+  return props.draft.relations.filter(r => [r.source, r.target].some(side => side.split(' / ').includes(c.key)))
+})
+const cannotSave = computed(() => {
+  if (!props.draft.can_write || busy.value || stale.value || missingStruct.value) return true
+  if (form.value.action !== 'delete') return false
+  const item = deletion.value
+  if (!item) return true
+  if ('fields' in item) return item.builtin || !!item.references.length
+  if ('cardinality' in item) return item.readonly
+  if ('properties' in item) return !!links.value.length
+  return !!item.source_column || owner.value?.primary_display === item.key || !!owner.value?.primary_keys.includes(item.key)
 })
 const danger = computed(() => ['delete', 'reset'].includes(form.value.action))
 const title = computed(() => {
   const item = form.value
-  if (item.action === 'reset') return '恢复到已发布版本'
+  if (item.action === 'reset') return '重置共享草稿'
   return { create: '新建', update: '编辑', delete: '删除' }[item.action] + nouns[item.kind]
 })
 
@@ -171,8 +246,14 @@ function close() {
   if (!busy.value) emit('close')
 }
 
+function reviewed(next: OntologyDraft) {
+  emit('reviewed', next)
+  stale.value = false
+  error.value = ''
+}
+
 async function submit() {
-  if (busy.value || stale.value) return
+  if (cannotSave.value) return
   busy.value = true
   error.value = ''
   try {
@@ -186,6 +267,8 @@ async function submit() {
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '未能确认保存结果，请刷新后核对。'
     stale.value = reason instanceof DesignError && [404, 409].includes(reason.status)
+    await nextTick()
+    errorNotice.value?.scrollIntoView({ block: 'nearest' })
   } finally {
     busy.value = false
   }
@@ -197,11 +280,15 @@ onMounted(() => dialog.value?.showModal())
 <style scoped>
 dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(490px, 94vw); max-height: 92dvh; background: var(--panel); color: var(--ink); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 90px #0003; }
 dialog::backdrop { background: #0f172a65; }
-form { display: grid; gap: 15px; padding: 24px; font-size: 14px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 24px; font-size: 14px; }
 header, footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 h2 { font-size: 19px; font-weight: 650; margin: 3px 0 0; }
 small, .help { color: var(--muted); font-size: 12px; }
-p { margin: 0; overflow-wrap: anywhere; }
+p, code { margin: 0; overflow-wrap: anywhere; }
+.impact { min-width: 0; display: grid; gap: 6px; background: var(--paper-2); padding: 12px; border-radius: 8px; font-size: 13px; }
+.impact details { max-height: 22dvh; overflow: auto; }
+.impact summary { cursor: pointer; color: var(--blue); }
+.blocked { color: var(--danger); }
 label { font-size: 13px; font-weight: 550; display: grid; gap: 5px; min-width: 0; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .check { display: flex; align-items: center; margin-top: 20px; }
@@ -215,6 +302,9 @@ label { font-size: 13px; font-weight: 550; display: grid; gap: 5px; min-width: 0
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .columns .check { margin-top: 0; }
   form { padding: 16px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair .check { margin-top: 0; }
+  button, input:not([type="checkbox"]), select { min-height: 40px; }
 }
 input, select, textarea, button { border-radius: 7px; border: 1px solid var(--line); padding: 8px 11px; font: inherit; color: inherit; background: var(--panel); }
 input:not([type="checkbox"]), select, textarea { box-sizing: border-box; width: 100%; min-width: 0; font-size: 14px; font-weight: 400; }
@@ -225,7 +315,12 @@ textarea { resize: vertical; }
 button { cursor: pointer; }
 header button { font-size: 20px; line-height: 1; border: 0; }
 footer { justify-content: flex-end; margin-top: 3px; }
-.primary, .danger { color: #fff; background: #1d56c4; border-color: transparent; }
-.danger { background: #be3030; }
-.error { color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, transparent); padding: 9px 12px; border-radius: 6px; }
+form:has(.struct-fields) { gap: 12px; padding-bottom: 0; }
+form:has(.struct-fields) footer {
+  position: sticky; bottom: 0; background: var(--panel); border-top: 1px solid var(--line);
+  padding-block: 12px; margin-top: 0;
+}
+.primary:not(:disabled), .danger:not(:disabled) { color: #fff; background: #1d56c4; border-color: transparent; }
+.danger:not(:disabled) { background: #be3030; }
+.error { scroll-margin-bottom: 68px; color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, transparent); padding: 9px 12px; border-radius: 6px; }
 </style>
