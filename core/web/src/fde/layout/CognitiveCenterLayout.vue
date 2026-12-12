@@ -1,52 +1,29 @@
 <template>
-  <main :class="['cognitive-center-layout', { 'nav-collapsed': compactNav }]">
-    <aside ref="sidebarRef" class="cognitive-sidebar" :inert="copilotModal" :aria-label="t('cognitive.nav.sidebarLabel')">
-      <div class="sidebar-brand">
-        <button
-          class="product-trigger"
-          type="button"
-          :aria-label="t('cognitive.nav.brandName')"
-          aria-controls="cognitive-product-menu"
-          :aria-expanded="productMenuOpen"
-          @click="productMenuOpen = !productMenuOpen">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span class="brand-copy">
-            <strong>{{ t('cognitive.nav.brandName') }}</strong>
-            <small>{{ t('cognitive.nav.brandTagline') }}</small>
-          </span>
-          <svg class="product-caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-
-        <Transition name="product-menu">
-          <section
-            v-if="productMenuOpen"
-            id="cognitive-product-menu"
-            class="product-menu"
-            :aria-label="t('cognitive.nav.shell.productMenuTitle')">
-            <span class="product-menu-title">{{ t('cognitive.nav.shell.productMenuTitle') }}</span>
-            <router-link class="product-option" :to="{ name: 'CognitiveAiFoundation' }" @click="closeProductMenu">
-              <span class="product-option-icon" aria-hidden="true">模</span>
-              <span>
-                <strong>{{ t('cognitive.nav.shell.modelAiFoundation') }}</strong>
-                <small>{{ t('cognitive.nav.shell.modelAiFoundationDesc') }}</small>
-              </span>
-              <i aria-hidden="true">›</i>
-            </router-link>
-            <router-link class="product-option" :to="{ name: 'CognitiveOntologyDesign' }" @click="closeProductMenu">
-              <span class="product-option-icon" aria-hidden="true">本</span>
-              <span>
-                <strong>{{ t('cognitive.nav.shell.ontologyDesign') }}</strong>
-                <small>{{ t('cognitive.nav.shell.ontologyDesignDesc') }}</small>
-              </span>
-              <i aria-hidden="true">›</i>
-            </router-link>
-          </section>
-        </Transition>
+  <div class="cognitive-center-layout" :class="{ 'has-ontology': inOntology, 'compact-ontology': compactOntology }">
+    <header class="cognitive-topbar" :inert="copilotModal">
+      <div v-if="!inOntology || !mobileOntology" class="brand" :title="t('cognitive.nav.brandName')">
+        <svg aria-hidden="true" viewBox="0 0 28 28" width="26" height="26">
+          <path d="M23 8 14 3 4.5 8.5v11L14 25l9-5.5" stroke="currentColor" stroke-width="4" fill="none" />
+          <circle cx="14" cy="14" r="3.4" fill="currentColor" />
+        </svg>
+        <strong>{{ t('cognitive.nav.brandName') }}</strong>
       </div>
 
-      <CognitiveNav :collapsed="compactNav" />
+      <OntologyNav v-if="inOntology" :counts="definitionCounts" :mobile="mobileOntology" :collapsed="compactOntology"
+        :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
+      <CognitiveNav
+        :open="panel === 'apps'"
+        @toggle="panel = panel === 'apps' ? undefined : 'apps'"
+        @dismiss="panel = undefined"
+        @navigate="enterApp" />
 
-      <footer class="sidebar-footer">
+      <div class="utilities">
+        <button class="theme-control" type="button" :title="isDark ? '切换到日间模式' : '切换到夜间模式'" :aria-label="isDark ? '切换到日间模式' : '切换到夜间模式'" @click="toggleDark()">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
+            <path v-if="isDark" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M7.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z" />
+            <path v-else d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z" />
+          </svg>
+        </button>
         <button
           ref="copilotTrigger"
           class="copilot-trigger"
@@ -55,60 +32,56 @@
           aria-label="全局助手"
           aria-controls="global-copilot"
           :aria-expanded="copilotOpen"
-          @click="copilotOpen = !copilotOpen">
+          @click="panel = copilotOpen ? undefined : 'copilot'">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
             <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4Z" />
             <path d="M18 2Q18 6 14 6Q18 6 18 10Q18 6 22 6Q18 6 18 2Z" />
           </svg>
           <span>全局助手</span>
         </button>
-        <button class="utility-icon theme-control" type="button" :title="isDark ? '切换到日间模式' : '切换到夜间模式'" :aria-label="isDark ? '切换到日间模式' : '切换到夜间模式'" @click="toggleDark()">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path v-if="isDark" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M7.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z" />
-            <path v-else d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z" />
-          </svg>
-        </button>
-        <button
-          v-if="!mobile"
-          class="collapse-control"
-          :aria-label="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
-          type="button"
-          :title="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
-          @click="toggleNavigation">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16m7-11-3 3 3 3" /></svg>
-          <b>{{ navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav') }}</b>
-        </button>
-      </footer>
-    </aside>
+      </div>
+    </header>
 
-    <section class="cognitive-main" :class="{ 'copilot-docked': copilotOpen && !copilotModal, 'ontology-modeling': isModeling }" :inert="copilotModal">
+    <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
         <router-view :key="route.name === 'CognitiveOntologyDesign' || route.name === 'CognitiveSceneViews' ? identityKey : undefined" />
       </n-config-provider>
-    </section>
-    <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="copilotOpen = true" @close="closeCopilot" />
-  </main>
+    </main>
+    <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { parseJWT, useAuthStore } from '@dintal/auth'
 import { t } from '@dintal/i18n'
 import { useTheme } from '@dintal/design-system'
-import { onClickOutside, onKeyStroke, useMediaQuery } from '@vueuse/core'
+import { useMediaQuery } from '@vueuse/core'
 import { NConfigProvider } from 'naive-ui'
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, provide, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
+import OntologyNav from '../components/OntologyNav.vue'
+import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, type DefinitionCounts } from '../composables/ontologyNavigation'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import GlobalCopilot from '../components/GlobalCopilot.vue'
-
-const NAV_COLLAPSE_STORAGE_KEY = 'dintal-global-nav-collapsed'
+import { draftSelectionKey } from '../composables/draftSelection'
 
 const route = useRoute()
+provide(draftSelectionKey, shallowRef())
+const definitionCounts = shallowRef<DefinitionCounts>()
+provide(definitionCountsKey, definitionCounts)
+const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
   return JSON.stringify([claims?.iss, claims?.sub, claims?.tenant_id, claims?.org_id, claims?.permissions, auth.user?.roles])
+})
+// Keep searches in memory while visiting sibling definitions. Never carry them into another workspace.
+const catalogFilters = reactive(emptyCatalogFilters())
+provide(catalogFiltersKey, catalogFilters)
+watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
+  Object.assign(catalogFilters, emptyCatalogFilters())
 })
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {
@@ -120,51 +93,39 @@ onMounted(() => {
   document.head.append(style)
 })
 const { isDark, toggleDark } = useTheme()
-const sidebarRef = ref<HTMLElement | null>(null)
-const productMenuOpen = ref(false)
-const navCollapsed = ref(readCollapsedState())
-const mobile = useMediaQuery('(max-width: 760px)')
-const compactNav = computed(() => navCollapsed.value || mobile.value)
+const main = ref<HTMLElement>()
 const copilotTrigger = ref<HTMLButtonElement>()
-const copilotOpen = ref(false)
+const panel = ref<'apps' | 'copilot'>()
+const copilotOpen = computed(() => panel.value === 'copilot')
 const narrowViewport = useMediaQuery('(max-width: 1199px)')
 const copilotModal = computed(() => copilotOpen.value && narrowViewport.value)
+const copilotDocked = computed(() => copilotOpen.value && !narrowViewport.value)
 
-function closeCopilot(): void {
-  copilotOpen.value = false
+const collapseOntology = ref(false)
+const mobileOntology = useMediaQuery('(max-width: 860px)')
+const compactOntology = computed(() => !mobileOntology.value && (collapseOntology.value || copilotDocked.value))
+
+function enterApp() {
+  panel.value = undefined
+  void focusPage()
+}
+
+async function focusPage() {
+  await nextTick()
+  window.scrollTo(0, 0)
+  main.value?.focus({ preventScroll: true })
+}
+
+function closeCopilot() {
+  panel.value = undefined
   nextTick(() => copilotTrigger.value?.focus())
 }
 
-onClickOutside(sidebarRef, closeProductMenu)
-onKeyStroke('Escape', closeProductMenu)
-watch(() => route.fullPath, closeProductMenu)
 watch(isDark, syncThemeAttribute, { immediate: true })
-
-function readCollapsedState(): boolean {
-  try {
-    return window.localStorage.getItem(NAV_COLLAPSE_STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function closeProductMenu(): void {
-  productMenuOpen.value = false
-}
 
 function syncThemeAttribute(dark: boolean): void {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   document.documentElement.classList.toggle('dark', dark)
-}
-
-function toggleNavigation(): void {
-  navCollapsed.value = !navCollapsed.value
-  closeProductMenu()
-  try {
-    window.localStorage.setItem(NAV_COLLAPSE_STORAGE_KEY, navCollapsed.value ? '1' : '0')
-  } catch {
-    // Storage can be unavailable in hardened browser contexts; the UI still works for this session.
-  }
 }
 
 </script>
@@ -173,9 +134,10 @@ function toggleNavigation(): void {
 .cognitive-center-layout {
   position: relative;
   min-height: 100vh;
-  --cognitive-nav-expanded: 196px;
-  --cognitive-nav-collapsed: 58px;
-  --cognitive-sidebar-width: var(--cognitive-nav-expanded);
+  --app-header-height: 54px;
+  --app-content-height: calc(100dvh - var(--app-header-height));
+  box-sizing: border-box;
+  padding-top: var(--app-header-height);
   --copilot-width: clamp(340px, 26vw, 420px);
   --ink: #111827;
   --muted: #6b7280;
@@ -213,15 +175,10 @@ function toggleNavigation(): void {
   --card-pad: 12px 14px;
   color: var(--ink);
   background: var(--paper);
-  overflow-x: hidden;
-
+  overflow-x: clip;
 }
 
-.cognitive-center-layout.nav-collapsed {
-  --cognitive-sidebar-width: var(--cognitive-nav-collapsed);
-}
-
-.cognitive-sidebar {
+.cognitive-topbar {
   --nav-paper: #fff;
   --nav-hover: #f5f7fa;
   --nav-line: #dfe4eb;
@@ -231,34 +188,45 @@ function toggleNavigation(): void {
   --nav-blue: #2156c2;
   --nav-selected: #e6eeff;
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 0 auto;
   z-index: var(--z-sticky, 1000);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  width: var(--cognitive-sidebar-width);
-  border-right: 1px solid var(--nav-line);
+  display: flex;
+  align-items: center;
+  height: var(--app-header-height);
+  box-sizing: border-box;
+  padding: 0 var(--content-x);
+  gap: 12px;
+  border-bottom: 1px solid var(--nav-line);
   background: var(--nav-paper);
   color: var(--nav-body);
-  font: 400 14px/1.45 system-ui, sans-serif;
-  transition: width 180ms ease;
+  font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
 
-  svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex: none;
-  }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 20px;
+  border-right: 1px solid var(--nav-line);
+  font-size: 17px;
+  letter-spacing: -.4px;
+  color: var(--nav-ink);
+  svg { color: var(--nav-blue); }
+}
+
+.utilities {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
   button {
     display: flex;
     align-items: center;
-    gap: 9px;
+    justify-content: center;
+    gap: 7px;
     min-height: 36px;
-    padding: 0 10px;
+    min-width: 36px;
+    padding: 0;
     border: 0;
     border-radius: 6px;
     background: transparent;
@@ -266,171 +234,59 @@ function toggleNavigation(): void {
     font: inherit;
     cursor: pointer;
     &:hover { background: var(--nav-hover); }
-    &[aria-expanded='true'] { background: var(--nav-selected); color: var(--nav-blue); }
+    &:focus-visible { outline: 2px solid var(--nav-blue); outline-offset: -2px; }
   }
-  :is(button, a):focus-visible { outline: 2px solid var(--nav-blue); outline-offset: -2px; }
-}
-.sidebar-brand {
-  padding: 8px;
-  border-bottom: 1px solid var(--nav-line);
-}
-.product-trigger { width: 100%; height: 46px; text-align: left; }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 30px;
-  height: 30px;
-  border-radius: 7px;
-  background: #2156c2;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-}
-.brand-copy {
-  min-width: 0;
-  display: grid;
-  strong { color: var(--nav-ink); font-size: 15px; }
-  small {
-    color: var(--nav-sub);
-    font-size: 12px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-.product-caret { margin-left: auto; color: var(--nav-sub); }
-.product-trigger[aria-expanded='true'] .product-caret { transform: rotate(180deg); }
-
-.product-menu {
-  position: fixed;
-  top: 9px;
-  left: calc(var(--cognitive-sidebar-width) + 8px);
-  z-index: 1200;
-  width: min(318px, calc(100vw - 74px));
-  padding: 9px;
-  border: 1px solid var(--nav-line);
-  border-radius: 8px;
-  background: var(--nav-paper);
-  box-shadow: 0 14px 55px rgba(17, 24, 39, 0.14);
-  transition: left 180ms ease;
-}
-
-.product-menu-title {
-  display: block;
-  padding: 5px 7px 8px;
-  color: var(--nav-sub);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.product-option {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
-  gap: 9px;
-  align-items: center;
-  padding: 9px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  color: var(--nav-body);
-  text-decoration: none;
-  transition: border-color 140ms ease, background 140ms ease;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--nav-line);
-    outline: none;
-    background: var(--nav-hover);
-  }
-
-  strong {
-    display: block;
-    color: var(--nav-ink);
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  small {
-    display: block;
-    margin-top: 3px;
-    color: var(--nav-sub);
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  i {
-    color: var(--nav-blue);
-    font-size: 14px;
-    font-style: normal;
-  }
-}
-
-.product-option-icon {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--nav-hover);
-  color: var(--nav-blue);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.sidebar-footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 36px;
-  gap: 4px;
-  padding: 8px;
-  border-top: 1px solid var(--nav-line);
 
   .copilot-trigger {
-    grid-column: 1 / -1;
+    padding: 0 12px;
     color: var(--nav-blue);
+    background: var(--nav-selected);
     font-weight: 600;
-    &:hover { background: var(--nav-selected); }
+    white-space: nowrap;
+    &:hover, &[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--nav-blue); }
   }
-  .theme-control { grid-column: 2; grid-row: 2; padding: 0; justify-content: center; }
-  .collapse-control b { font-weight: 400; }
 }
-.nav-collapsed {
-  .sidebar-footer { grid-template-columns: 1fr; }
-  .theme-control { grid-column: 1; }
-  .sidebar-brand button, .sidebar-footer button { justify-content: center; padding: 0; }
-  .brand-copy, .product-caret, .copilot-trigger span, .collapse-control b { display: none; }
-  .collapse-control svg { transform: rotate(180deg); }
+
+@media (max-width: 560px) {
+  .cognitive-topbar { padding: 0 12px; gap: 6px; }
+  .brand { padding-right: 10px; }
+  .brand strong { display: none; }
+  .utilities { gap: 4px; }
+  .utilities .copilot-trigger { padding: 0 8px; }
+}
+@media (max-width: 359px) {
+  .copilot-trigger span { display: none; }
 }
 
 .cognitive-main {
   position: relative;
   z-index: 1;
   min-width: 0;
-  min-height: 100vh;
-  margin-left: var(--cognitive-sidebar-width);
-  background: transparent;
-  transition: margin-left 180ms ease;
+  min-height: var(--app-content-height);
+  &:focus { outline: none; }
+  :deep(:focus) { scroll-margin-top: calc(var(--app-header-height) + 8px); }
 }
 
-.cognitive-provider {
-  display: contents;
+.has-ontology { --ontology-width: 208px; }
+.compact-ontology { --ontology-width: 58px; }
+@media (min-width: 861px) {
+  .has-ontology .cognitive-main { margin-left: var(--ontology-width); }
+}
+.has-ontology .cognitive-main :deep(.business-map-page) { height: var(--app-content-height); }
+.has-ontology .cognitive-provider > :deep(:is(.functions-page, .value-types-page, .journey-catalog-page)) {
+  min-height: var(--app-content-height);
+  box-sizing: border-box;
 }
 
-.cognitive-main.copilot-docked {
-  margin-right: var(--copilot-width);
-  overflow-x: auto;
-}
+.cognitive-provider { display: contents; }
+.cognitive-main.copilot-docked { margin-right: var(--copilot-width); }
 
-.product-menu-enter-active,
-.product-menu-leave-active {
-  transition: opacity 150ms ease, transform 150ms ease;
+// Leave the window as the scroll container for catalog history restoration.
+.cognitive-provider > :deep(:is(.studio, .composite-review, .ox-page, .scenes, .resource-catalog-page, .orchestration-page, .settings-page, .definition-library-page)) {
+  min-height: var(--app-content-height);
+  box-sizing: border-box;
 }
-
-.product-menu-enter-from,
-.product-menu-leave-to {
-  opacity: 0;
-  transform: translateX(-6px) scale(0.985);
-}
+.cognitive-main :deep(.scenes .split) { min-height: calc(var(--app-content-height) - 72px); }
 
 // Keep page introductions useful without letting them push the working surface
 // below the fold. These are intentionally limited to the shared hero patterns;
@@ -561,16 +417,6 @@ function toggleNavigation(): void {
   border-bottom: 0 !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cognitive-sidebar,
-  .cognitive-main,
-  .product-menu,
-  .product-trigger,
-  .product-menu-enter-active,
-  .product-menu-leave-active {
-    transition: none;
-  }
-}
 </style>
 
 <!-- Dark theme overrides stay unscoped: html[data-theme] plus cross-component rules
@@ -602,7 +448,7 @@ html[data-theme='dark'] .cognitive-center-layout {
   background: var(--paper);
 }
 
-html[data-theme='dark'] .cognitive-sidebar {
+html[data-theme='dark'] .cognitive-topbar {
   --nav-paper: #171f2c;
   --nav-hover: #202d40;
   --nav-line: #303d50;

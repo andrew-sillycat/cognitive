@@ -21,6 +21,10 @@
         <button v-if="selectedTypeKey" class="ox-btn quiet" type="button" @click="selectedInstanceId ? backToType() : goHome()">
           ← {{ selectedInstanceId ? '返回实例列表' : '全部对象' }}
         </button>
+        <template v-else>
+          <router-link class="ox-btn" :to="{ name: 'CognitiveInstanceGraph', query: workspaceQuery(route.query) }">事实图谱</router-link>
+          <router-link class="ox-btn" :to="{ name: 'CognitiveLineage', query: workspaceQuery(route.query) }">语义溯源</router-link>
+        </template>
         <button class="ox-icon-btn" type="button" title="刷新" aria-label="刷新对象数据" @click="loadExplorer">↻</button>
       </div>
     </header>
@@ -194,6 +198,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { getBusinessMapEntities, getInstanceGraph, getInstanceTimeline } from '../api/businessMap.api'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import InstanceTable from '../components/ObjectExplorerInstanceTable.vue'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import { OBJECT_EXPLORER_FIXTURE_GRAPH, OBJECT_EXPLORER_FIXTURE_TYPES, objectExplorerFixtureTimeline } from '../mocks/objectExplorer.fixture'
 import { ServiceStateEnum } from '../types'
 import type { ServiceResult, BusinessMapEntityContract, BusinessMapEntityListContract, InstanceGraphContract, InstanceGraphNode, InstanceTimelineContract, InstanceTimelineEvent } from '../types'
@@ -359,7 +364,9 @@ onMounted(loadExplorer)
 
 <style lang="scss" scoped>
 .ox-page { min-height: 100vh; overflow: auto; background: #f4f6f7; color: #20292e; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; --ox-accent: #176a82; --ox-accent-soft: #eaf3f5; --ox-line: #dce2e5; --ox-muted: #68777f; }
-.ox-topbar { position: sticky; top: 0; z-index: 20; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 24px; border-bottom: 1px solid var(--ox-line); background: rgba(255, 255, 255, .98); box-shadow: 0 1px 0 rgba(31, 44, 50, .02); }
+.ox-topbar { position: sticky; top: 0; z-index: 20; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 0 24px; border-bottom: 1px solid var(--ox-line); background: rgba(255, 255, 255, .98); box-shadow: 0 1px 0 rgba(31, 44, 50, .02); }
+.ox-top-actions { flex-wrap: wrap; padding-block: 5px; }
+.ox-top-actions a { display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
 .ox-identity { min-width: 0; display: flex; align-items: center; gap: 12px; }
 .ox-mark { width: 34px; height: 34px; display: grid; grid-template-columns: repeat(2, 7px); grid-template-rows: repeat(2, 7px); place-content: center; gap: 3px; border: 1px solid #c7dce3; border-radius: 7px; background: var(--ox-accent-soft); }
 .ox-mark i { border-radius: 2px; background: var(--ox-accent); }.ox-mark i:nth-child(2) { background: #c26a3d; }.ox-mark i:nth-child(3) { background: #4c8066; }.ox-mark i:nth-child(4) { background: #695e8f; }

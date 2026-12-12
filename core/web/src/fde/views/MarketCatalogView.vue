@@ -5,7 +5,10 @@
         <h1>资产市场</h1>
         <span class="page-hint">外部提供商资产目录；导入前对企业一律未验证</span>
       </div>
-      <button class="ghost-button" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
+      <div class="head-actions">
+        <router-link class="ghost-button" :to="{ name: 'CognitiveModelPackLoading', query: workspaceQuery(route.query) }">模型包</router-link>
+        <button class="ghost-button" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
+      </div>
     </header>
 
     <p v-if="catalog?.provider" class="provider-line">目录源：{{ catalog.provider }}</p>
@@ -51,9 +54,12 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { listMarketPackages, type MarketCatalogResponse, type MarketPackage } from '../api/market.api'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import { ServiceStateEnum } from '../types'
 
+const route = useRoute()
 const loading = ref(false)
 const errorMessage = ref('')
 const catalog = ref<MarketCatalogResponse | null>(null)
@@ -93,7 +99,10 @@ onMounted(load)
 <style scoped>
 .market-page { min-height: 100vh; padding: 16px var(--content-x, 24px) 52px; color: var(--ink); }
 .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.page-head-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.page-head, .page-head-title { flex-wrap: wrap; }
+.page-head-title { display: flex; align-items: baseline; gap: 6px 12px; min-width: 0; }
+.head-actions { display: flex; gap: 8px; }
+.head-actions a { display: inline-flex; align-items: center; text-decoration: none; }
 .page-head-title h1 { margin: 0; font-size: var(--fs-page-title, 16px); font-weight: var(--fw-bold, 700); }
 .page-hint { color: var(--faint); font-size: var(--fs-meta, 11px); }
 .ghost-button { padding: 6px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); font-size: var(--fs-meta, 11px); font-weight: 650; cursor: pointer; }

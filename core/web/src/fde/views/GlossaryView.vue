@@ -3,7 +3,7 @@
     <!-- 页头 -->
     <div class="page-head">
       <div class="page-head-text">
-        <h1 class="page-title">Terminology</h1>
+        <h1 class="page-title">术语词典</h1>
         <p class="page-sub">{{ t('cognitive.glossary.subtitle') }}</p>
       </div>
     </div>
@@ -16,7 +16,7 @@
         :class="['tab', { active: activeTab === tab.key }]"
         type="button"
         @click="activeTab = tab.key">
-        {{ tab.key === GlossaryTabEnum.Category ? 'Groups' : t(tab.label) }}
+        {{ tab.key === GlossaryTabEnum.Category ? '分组' : t(tab.label) }}
       </button>
     </div>
 
@@ -355,7 +355,7 @@
       </section>
     </div>
 
-    <div v-show="activeTab === GlossaryTabEnum.Category" class="pane"><h2>Groups</h2><p>术语与 Value Types、Object Types 共用同一份分组。</p><router-link :to="{name:'CognitiveGroups',query:groupScope(route.query)}">前往管理与设置 → 分组管理</router-link></div>
+    <div v-show="activeTab === GlossaryTabEnum.Category" class="pane"><h2>分组</h2><p>术语、值类型和对象类型共用同一份分组。</p><router-link :to="{name:'CognitiveGroups',query:groupScope(route.query)}">管理分组</router-link></div>
 
     <!-- ── 新建领域弹窗 ── -->
     <n-modal v-model:show="domainModalVisible" preset="card" :title="t('cognitive.glossary.createDomain')" style="width: 420px">

@@ -1,0 +1,337 @@
+// Use a local Vite demo with the Organization and Money definitions. No business writes.
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const origin = 'http://127.0.0.1:' + (process.env.VITE_PORT || '5175')
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+try {
+  const desktop = { width: 1366, height: 820 }
+  const mobile = { width: 390, height: 844 }
+  const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light', locale: 'zh-CN', viewport: desktop })
+  page.setDefaultTimeout(8000)
+  const errors = []
+  let reads = 0
+  page.on('pageerror', e => errors.push(e.message))
+  await page.route(url => url.pathname.startsWith('/api/'), route => {
+    if (route.request().method() === 'GET') {
+      reads++
+      return route.continue()
+    }
+    errors.push('Unexpected mutation ' + route.request().url())
+    return route.abort()
+  })
+  const nav = page.locator('nav.cognitive-nav')
+  const button = name => page.getByRole('button', { name, exact: true })
+  const link = name => nav.getByRole('link', { name, exact: true })
+  const switcher = button('切换应用')
+  const features = page.getByRole('navigation', { name: '本体功能', exact: true })
+  const feature = name => features.getByRole('link', { name, exact: true })
+  const featureToggle = button('本体功能')
+  const expectFeature = async name => {
+    const selected = features.locator('a[aria-current="page"]')
+    await selected.and(feature(name)).waitFor()
+    assert.equal(await selected.count(), 1)
+  }
+  const copilot = page.locator('#global-copilot')
+  const context = 'scope=project&workspace_id=nav-check&group=example&ux_mode=change'
+  const apps = ['本体管理', '对象浏览', '场景视图', '术语词典', '资源目录', 'AI 编排', '系统设置']
+  const shot = async name => {
+    if (name.endsWith('-copilot')) await copilot.locator('.availability').waitFor()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow')
+    if (process.env.NAV_SCREENSHOTS) {
+      await page.screenshot({ path: join(process.env.NAV_SCREENSHOTS, name + '.png'), animations: 'disabled' })
+    }
+  }
+  const checkContext = href => {
+    const q = new URLSearchParams(href.split('?')[1])
+    for (const [key, value] of new URLSearchParams(context)) assert.equal(q.get(key), value, key + ' in ' + href)
+    for (const key of ['copilotEntity', 'copilotRelation', 'struct', 'add', 'edit', 'property', 'review']) {
+      assert.equal(q.has(key), false, key + ' leaked to ' + href)
+    }
+  }
+  const expectFocus = async locator => {
+    await locator.and(page.locator(':focus')).waitFor()
+  }
+  const openSwitcher = async name => {
+    await switcher.press('Enter')
+    await nav.waitFor()
+    assert.equal(await switcher.getAttribute('aria-expanded'), 'true')
+    assert.equal(await nav.locator('a[aria-current="page"]').count(), 1)
+    assert.equal(await link(name).getAttribute('aria-current'), 'page')
+    await expectFocus(link(name))
+  }
+  const cancelSwitcher = async () => {
+    await page.keyboard.press('Escape')
+    await nav.waitFor({ state: 'hidden' })
+    assert.equal(await switcher.getAttribute('aria-expanded'), 'false')
+    await expectFocus(switcher)
+  }
+  const switchApp = async (current, target, keyboard = false) => {
+    await openSwitcher(current)
+    const href = await link(target).getAttribute('href')
+    checkContext(href)
+    if (keyboard) {
+      await page.keyboard.press('ArrowDown')
+      await expectFocus(link(target))
+      await page.keyboard.press('Enter')
+    } else {
+      await link(target).click()
+    }
+    await nav.waitFor({ state: 'hidden' })
+    if (current !== target) {
+      await page.waitForURL(url => url.hash.split('?')[0] === new URL(href, origin).hash.split('?')[0])
+      await page.locator('main.cognitive-main:focus-within').waitFor()
+    }
+  }
+  await page.goto(origin + '/#/cognitive/ontology/design?' + context)
+  const search = page.getByRole('searchbox', { name: '搜索名称或标识' })
+  const selectCategory = async (name, category) => {
+    await feature(name).click()
+    await page.waitForURL(url => new URLSearchParams(url.hash.split('?')[1]).get('category') === category)
+    await search.waitFor()
+    checkContext(page.url())
+    if (page.viewportSize().width <= 860) await features.waitFor({ state: 'hidden' })
+    else await expectFeature(name)
+  }
+  await search.waitFor()
+  await expectFeature('对象类型')
+  for (const name of ['本体总览', '对象类型', '关系类型', '结构体', '值类型', '规则', '行动', '函数', '业务旅程']) {
+    await feature(name).waitFor()
+    checkContext(await feature(name).getAttribute('href'))
+  }
+  assert.equal(await page.locator('.studio .catalog .tabs').count(), 0)
+  await nav.waitFor({ state: 'hidden' })
+  await openSwitcher('本体管理')
+  assert.equal(await nav.getByRole('link').count(), apps.length)
+  assert.equal(await nav.locator('.nav-subnav,.nav-group-label,a[aria-expanded]').count(), 0)
+  await shot('flat-switcher')
+  for (const app of apps.slice(1)) {
+    await page.keyboard.press('ArrowDown')
+    await expectFocus(link(app))
+  }
+  await page.keyboard.press('ArrowDown')
+  await expectFocus(link(apps[0]))
+  await page.keyboard.press('ArrowUp')
+  await expectFocus(link(apps.at(-1)))
+  await cancelSwitcher()
+  await openSwitcher('本体管理')
+  await page.locator('.catalog-bar [role="status"]').click()
+  await nav.waitFor({ state: 'hidden' })
+  await shot('flat-catalog')
+  const company = page.locator('.catalog .item', { hasText: 'Organization' })
+  await search.fill('Organi')
+  await feature('值类型').click()
+  await expectFeature('值类型')
+  await search.waitFor({ state: 'hidden' })
+  await page.goBack()
+  await expectFeature('对象类型')
+  await search.waitFor()
+  assert.equal(await search.inputValue(), 'Organi')
+  assert.ok(!page.url().includes('Organi'), 'Search text must stay local to the ontology workspace')
+  await search.fill('Organization')
+  await company.press('Enter')
+  const details = page.locator('.details')
+  await details.waitFor()
+  await page.waitForURL(/copilotEntity=Organization/)
+  assert.equal(await page.locator('.studio .catalog').count(), 0)
+  await expectFeature('对象类型')
+  const expandedWidth = (await features.boundingBox()).width
+  await shot('flat-detail')
+  await button('全局助手').click()
+  await nav.waitFor({ state: 'hidden' })
+  await page.locator('#global-copilot .context', { hasText: 'Organization' }).waitFor()
+  await expectFeature('对象类型')
+  await feature('关系类型').click({ trial: true })
+  assert.ok((await features.boundingBox()).width < expandedWidth, 'Docking Copilot should compact the ontology navigation')
+  assert.ok(await details.evaluate(el => el.getBoundingClientRect().right <= document.querySelector('#global-copilot').getBoundingClientRect().left))
+  await shot('flat-copilot')
+  await button('收起全局助手').click()
+  await copilot.waitFor({ state: 'hidden' })
+  await expectFocus(button('全局助手'))
+  await page.goBack()
+  await search.waitFor()
+  assert.equal(await search.inputValue(), 'Organization')
+  await expectFocus(company)
+  await company.click()
+  await button('← 返回对象列表').click()
+  assert.equal(await search.inputValue(), 'Organization')
+  assert.equal(await page.locator('#global-copilot .context').count(), 0)
+  await selectCategory('关系类型', 'relation')
+  assert.equal(await search.inputValue(), '')
+  await page.goBack()
+  await expectFeature('对象类型')
+  assert.equal(await search.inputValue(), 'Organization')
+  await page.goForward()
+  await expectFeature('关系类型')
+  assert.equal(await search.inputValue(), '')
+  await page.reload()
+  await search.waitFor()
+  await expectFeature('关系类型')
+  checkContext(page.url())
+  await page.locator('.catalog .item').first().click()
+  await page.locator('.endpoints').waitFor()
+  await expectFeature('关系类型')
+  await button('← 返回关系列表').click()
+  await selectCategory('结构体', 'struct')
+  await page.locator('.catalog .item', { hasText: 'Money' }).first().click()
+  await details.getByText('内置结构体 · 只读').waitFor()
+  await expectFeature('结构体')
+  await openSwitcher('本体管理')
+  await cancelSwitcher()
+  await button('全局助手').click()
+  await copilot.waitFor()
+  await openSwitcher('本体管理')
+  await copilot.waitFor({ state: 'hidden' })
+  await cancelSwitcher()
+  await switchApp('本体管理', '本体管理')
+  await search.waitFor()
+  await search.clear()
+
+  for (const viewport of [desktop, mobile]) {
+    await page.setViewportSize(viewport)
+    const narrow = viewport === mobile
+    for (const theme of ['light', 'dark']) {
+      if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('.theme-control').click()
+      await page.locator('html[data-theme=' + theme + ']').waitFor()
+      const prefix = 'flat-' + viewport.width + '-' + theme
+      await shot(prefix + '-catalog')
+      if (narrow) {
+        await features.waitFor({ state: 'hidden' })
+        await featureToggle.click()
+        await expectFeature('对象类型')
+        await shot(prefix + '-ontology-nav')
+        await page.keyboard.press('Escape')
+        await features.waitFor({ state: 'hidden' })
+        await featureToggle.click()
+        await selectCategory('关系类型', 'relation')
+        await featureToggle.click()
+        await expectFeature('关系类型')
+        await selectCategory('对象类型', 'entity')
+      } else {
+        await expectFeature('对象类型')
+      }
+      await openSwitcher('本体管理')
+      await shot(prefix + '-switcher')
+      await cancelSwitcher()
+      await button('全局助手').click()
+      await copilot.waitFor()
+      assert.equal(await copilot.getAttribute('aria-modal'), narrow ? 'true' : null)
+      await nav.waitFor({ state: 'hidden' })
+      await shot(prefix + '-copilot')
+      if (narrow) {
+        await page.locator('#global-copilot:focus-within').waitFor()
+        await page.keyboard.press('Escape')
+      } else {
+        await button('收起全局助手').click()
+      }
+      await copilot.waitFor({ state: 'hidden' })
+      await expectFocus(button('全局助手'))
+    }
+  }
+  await page.setViewportSize(desktop)
+  await page.locator('.theme-control').click()
+  await page.locator('html[data-theme=light]').waitFor()
+
+  // Navigate directly from a definition. Old selection and action query
+  // parameters must be absent both in the URL and in the assistant.
+  await company.click()
+  await page.waitForURL(/copilotEntity=Organization/)
+  await switchApp('本体管理', '对象浏览', true)
+  await page.locator('.ox-page').waitFor()
+  await features.waitFor({ state: 'hidden' })
+  await featureToggle.waitFor({ state: 'hidden' })
+  checkContext(page.url())
+  await button('全局助手').click()
+  await copilot.waitFor()
+  assert.equal(await copilot.locator('.context').count(), 0)
+  await button('收起全局助手').click()
+  await page.reload()
+  await page.locator('.ox-page').waitFor()
+  checkContext(page.url())
+  await page.goBack()
+  await page.waitForURL(/copilotEntity=Organization/)
+  await details.waitFor()
+  await expectFeature('对象类型')
+  await button('全局助手').click()
+  await copilot.locator('.context', { hasText: 'Organization' }).waitFor()
+  await button('收起全局助手').click()
+  await button('← 返回对象列表').click()
+  await search.waitFor()
+
+  const checkTarget = async (name, pattern, scope = page) => {
+    const target = scope.getByRole('link', { name, exact: true })
+    await target.waitFor()
+    const href = await target.getAttribute('href')
+    assert.match(href, pattern)
+    checkContext(href)
+  }
+  await feature('本体总览').click()
+  await expectFeature('本体总览')
+  await checkTarget('值类型', /data-standards/, features)
+  await checkTarget('已发布对象', /page=entities/)
+  await checkTarget('已发布关系', /page=relations/)
+  await checkTarget('管理分组', /settings\/groups/)
+  await checkTarget('规则', /page=logic/, features)
+  await checkTarget('行动', /page=actions/, features)
+  await checkTarget('函数', /ontology\/functions/, features)
+  await checkTarget('业务旅程', /ontology\/journeys/, features)
+  await shot('ontology-overview')
+  await switchApp('本体管理', '对象浏览')
+  await checkTarget('事实图谱', /instance-graph/)
+  await checkTarget('语义溯源', /lineage/)
+  await switchApp('对象浏览', '场景视图')
+  await page.getByRole('heading', { name: '场景视图', exact: true }).waitFor()
+  await switchApp('场景视图', 'AI 编排')
+  await page.getByRole('heading', { name: 'AI 编排', exact: true }).waitFor()
+  await switchApp('AI 编排', '资源目录')
+  await checkTarget('数据接入', /data-source-workbench/)
+  await checkTarget('资产市场', /market/)
+  await page.getByRole('link', { name: '资产市场', exact: true }).click()
+  await checkTarget('模型包', /model-pack-loading/)
+  await switchApp('资源目录', '术语词典')
+  await page.getByRole('heading', { name: '术语词典', exact: true }).waitFor()
+  await switchApp('术语词典', '系统设置')
+  await page.getByRole('heading', { name: '模型与 AI 基础' }).waitFor()
+  await openSwitcher('系统设置')
+  await cancelSwitcher()
+  await openSwitcher('系统设置')
+  await page.goBack()
+  await page.getByRole('heading', { name: '术语词典', exact: true }).waitFor()
+  await nav.waitFor({ state: 'hidden' })
+  await expectFocus(switcher)
+  await openSwitcher('术语词典')
+  await page.goForward()
+  await page.getByRole('heading', { name: '模型与 AI 基础' }).waitFor()
+  await nav.waitFor({ state: 'hidden' })
+  await expectFocus(switcher)
+  await switchApp('系统设置', '本体管理')
+  await search.waitFor()
+  await search.fill('Organi')
+  for (const name of ['规则', '行动', '函数', '业务旅程', '对象类型']) {
+    await feature(name).click()
+    await expectFeature(name)
+    checkContext(page.url())
+  }
+  await search.waitFor()
+  assert.equal(await search.inputValue(), 'Organi')
+  await switchApp('本体管理', '对象浏览')
+  await page.locator('.ox-page').waitFor()
+  await switchApp('对象浏览', '本体管理')
+  await search.waitFor()
+  assert.equal(await search.inputValue(), '', 'Leaving ontology should discard local searches')
+  await switchApp('本体管理', '对象浏览')
+  await page.locator('.ox-page').waitFor()
+  await page.goto(page.url() + '&type=Organization&instance=missing&copilotEntity=Other&copilotRelation=OtherLink')
+  await page.waitForURL(/instance=missing/)
+  await button('全局助手').click()
+  await copilot.locator('.availability').waitFor()
+  assert.equal(await copilot.locator('.context').count(), 0, 'An object link cannot attach unrelated definition parameters')
+  assert.deepEqual(errors, [])
+  assert.ok(reads > 0, 'Expected the live sample to issue read requests')
+  console.log('Application switching, ontology navigation, keyboard focus, live catalog, browser history, Copilot, themes and workspace links passed.')
+  console.log('API requests observed:', reads, 'GET, 0 mutations.')
+} finally {
+  await browser.close()
+}

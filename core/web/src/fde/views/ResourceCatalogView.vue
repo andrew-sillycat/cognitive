@@ -7,6 +7,8 @@
         <p>从一个入口管理数据源、API、MCP、工具与 Skill；连接、同步和治理属于具体资源。</p>
       </div>
       <div class="header-actions">
+        <router-link :to="{ name: 'CognitiveDataSourceWorkbench', query: workspaceQuery(route.query) }">数据接入</router-link>
+        <router-link :to="{ name: 'CognitiveAssetMarket', query: workspaceQuery(route.query) }">资产市场</router-link>
         <n-button secondary :loading="catalogLoading" @click="loadCatalog">↻ 刷新</n-button>
         <n-dropdown trigger="click" :options="addResourceOptions" @select="handleAddResource">
           <n-button type="primary">＋ 添加资源</n-button>
@@ -211,6 +213,7 @@ import { getDatasourceDetail, getDatasourcePermissions, requestJson } from '../a
 import { getBusinessResources } from '../api/businessResource.api'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import ListPagination from '../components/ListPagination.vue'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   ServiceStateEnum,
   type ServiceResult,
@@ -340,7 +343,7 @@ watch(() => filteredItems.value.length, (total) => {
   if (pageOffset.value < total) return
   pageOffset.value = total ? Math.floor((total - 1) / pageSize.value) * pageSize.value : 0
 })
-// 目录分段与左侧导航深链同步:?type=data/service/capability
+// 目录分段与深链同步:?type=data/service/capability
 watch(() => route.query.type, (value) => {
   const key = Array.isArray(value) ? value[0] : value
   activeType.value = key === 'data' || key === 'service' || key === 'capability' ? key : 'all'
@@ -511,11 +514,13 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 
 <style lang="scss" scoped>
 .resource-catalog-page { min-height: 100vh; padding: 24px 32px 54px; color: var(--ink); }
-.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+.page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
 .page-kicker { color: var(--source); font-size: 9px; font-weight: 900; letter-spacing: 0; }
 .page-header h1 { margin: 4px 0 3px; color: #3f5c6b; font: 700 26px/1.15 system-ui, sans-serif; letter-spacing: 0; }
 .page-header p { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.header-actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; flex: 0 0 auto; max-width: 100%; gap: 8px; }
+.header-actions a { padding: 7px 6px; color: var(--source); font-size: 13px; text-decoration: none; white-space: nowrap; }
+.header-actions a:hover { text-decoration: underline; }
 
 .registry-strip { min-height: 48px; display: flex; align-items: center; gap: 16px; margin-bottom: 12px; padding: 8px 12px; border: 1px solid #dce3e6; border-radius: 7px; background: rgba(255, 255, 255, .72); }
 .registry-source { min-width: 0; display: flex; align-items: center; gap: 8px; }
@@ -617,8 +622,7 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 @media (max-width: 720px) {
   .resource-catalog-page { min-width: 0; padding: 16px 14px 36px; }
   .page-header { align-items: flex-start; flex-direction: column; }
-  .header-actions { width: 100%; }
-  .header-actions :deep(.n-button) { min-width: 0; flex: 1; }
+  .header-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
   .registry-strip { align-items: flex-start; flex-direction: column; }
   .registry-separator { width: 100%; height: 1px; }
   .type-control { width: 100%; align-items: flex-start; flex-direction: column; }

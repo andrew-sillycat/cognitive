@@ -2,9 +2,10 @@
   <section class="studio" aria-label="本体管理">
     <header class="bar">
       <div>
-        <div class="crumb">本体建模　/　{{ draft?.domain || '模型定义' }} <span v-if="draft">{{ draft.version }}</span></div>
+        <div class="crumb">{{ draft?.domain || '模型定义' }} <span v-if="draft">{{ draft.version }} · 生效模型 <code :title="draft.base">{{ draft.base.slice(0, 8) }}</code></span></div>
         <div class="title">
-          <h1>本体管理</h1>
+          <h1 v-if="!selected">{{ kind === 'struct' ? '结构体' : nouns[kind] + '类型' }}</h1>
+          <button v-else type="button" class="text back" @click="setSelection(kind)">← 返回{{ nouns[kind] }}列表</button>
           <span v-if="draft" class="badge" :class="{ changed: draft.dirty }">
             {{ draft.can_write ? (draft.dirty ? '未发布' : '与已发布版本一致') : '只读' }}
           </span>
@@ -13,9 +14,9 @@
       <div class="toolbar">
         <button :disabled="loading" @click="load()">刷新</button>
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
-          {{ downloading ? '导出中…' : '导出 YAML' }}
+          {{ downloading ? '导出中…' : '导出草稿 YAML' }}
         </button>
-        <button v-if="draft?.can_write" class="primary" :disabled="loading" @click="create(kind)">
+        <button v-if="!selected && draft?.can_write && (kind !== 'struct' || draft.structs.length)" class="primary" :disabled="loading" @click="create(kind)">
           ＋ 新建{{ nouns[kind] }}
         </button>
       </div>
@@ -24,43 +25,65 @@
     <div v-if="loading" class="notice" role="status">正在读取服务端草稿…</div>
     <template v-if="draft">
       <div class="status">
-        <span>草稿修订 <b>{{ draft.revision }}</b>　修改保存在当前租户的草稿中，已发布模型不受影响。</span>
+        <span>共享草稿 · 修订 <b>{{ draft.revision }}</b>　同一租户内共享，保存和导出不影响生效本体。</span>
         <button v-if="draft.dirty" class="text" @click="showChanges = !showChanges" :aria-expanded="showChanges">
           {{ showChanges ? '收起改动' : '查看改动' }} · {{ changes.length }}
         </button>
       </div>
       <div v-if="showChanges && draft.dirty" class="changes">
         <span v-for="c in changes" :key="c">{{ c }}</span>
-        <button v-if="draft.can_write" class="text red" @click="editor = { action: 'reset' }">放弃全部改动</button>
+        <button v-if="draft.can_write" class="text red" @click="editor = { action: 'reset' }">重置共享草稿</button>
       </div>
       <div class="workspace">
-        <aside class="catalog">
-          <div class="tabs" aria-label="定义类型">
-            <button :aria-pressed="kind === 'entity'" @click="switchKind('entity')">对象 <b>{{ draft.entities.length }}</b></button>
-            <button :aria-pressed="kind === 'relation'" @click="switchKind('relation')">关系 <b>{{ draft.relations.length }}</b></button>
-            <button :disabled="!draft.structs.length" :title="draft.structs.length ? undefined : '当前服务端尚未支持结构体管理'" :aria-pressed="kind === 'struct'" @click="switchKind('struct')">结构体 <b>{{ draft.structs.length }}</b></button>
+        <section v-if="!selected" class="catalog" aria-label="本体定义目录">
+          <div class="catalog-bar">
+            <label class="catalog-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input ref="searchBox" v-model="filters[kind]" type="search" placeholder="搜索名称或标识" aria-label="搜索名称或标识" />
+            </label>
+            <span class="muted" role="status">{{ filters[kind].trim() ? '匹配' : '共' }} {{ visible.length }} 项</span>
           </div>
-          <div class="search">
-            <input v-model="filter" type="search" placeholder="搜索名称或标识" aria-label="搜索名称或标识" />
-          </div>
-          <div class="items">
-            <button v-for="(item, i) in visible" :key="item.key + ':' + i" class="item" :aria-pressed="item === selected"
-              @click="select(kind, item.key, item)">
-              <span class="glyph" aria-hidden="true">{{ kind === 'entity' ? '◇' : kind === 'relation' ? '⇢' : '{}' }}</span>
-              <span class="name">{{ item.label }}<code>{{ item.key }}</code></span>
-              <small v-if="'builtin' in item && item.builtin">内置</small>
-              <i v-if="item.changed" title="已修改" aria-label="已修改"></i>
+          <p v-if="selectionNotice" class="notice" role="status">{{ selectionNotice }}</p>
+          <div v-if="visible.length" class="items">
+            <div class="columns" aria-hidden="true">
+              <span>{{ nouns[kind] }}名称</span>
+              <span>{{ kind === 'entity' ? '主键' : kind === 'relation' ? '起点 → 终点' : '来源' }}</span>
+              <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '基数' : '字段' }}</span>
+              <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '编辑权限' : '引用位置' }}</span>
+            </div>
+            <button v-for="(item, i) in visible" :key="item.key + ':' + i" type="button" class="item"
+              :data-index="i" @click="openFromList(item, i)">
+              <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
+              <template v-if="'properties' in item">
+                <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
+                <span>{{ item.properties.length }} 个属性</span>
+                <span>{{ relationCounts.get(item.key) || 0 }} 条关系</span>
+              </template>
+              <template v-else-if="'cardinality' in item">
+                <span>{{ resolve(item.source)?.label || item.source }} → {{ resolve(item.target)?.label || item.target }}</span>
+                <span>{{ item.cardinality || '未指定' }}</span>
+                <span>{{ item.readonly || !draft.can_write ? '只读' : '可编辑' }}</span>
+              </template>
+              <template v-else>
+                <span>{{ item.builtin ? '内置 · 只读' : '自定义' }}</span>
+                <span>{{ item.fields.length }} 个字段</span>
+                <span>{{ item.references.length }} 处引用</span>
+              </template>
+              <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
             </button>
-            <p v-if="!visible.length" class="empty">{{ filter ? '没有匹配的定义' : '当前没有定义' }}</p>
           </div>
-        </aside>
-
-        <article v-if="selected" class="details">
+          <div v-else class="empty" role="status">
+            <p v-if="filters[kind]">没有匹配的定义。</p>
+            <p v-else-if="kind === 'entity'">暂无对象类型。{{ draft.can_write ? '可从「新建对象」开始，先定义一条记录代表什么，再指定主键和属性。' : '' }}</p>
+            <p v-else>暂无{{ nouns[kind] }}。</p>
+          </div>
+        </section>
+        <article v-else class="details">
           <div class="summary">
             <div class="row">
               <div>
                 <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
-                <h2>{{ selected.label }}</h2>
+                <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
                 <code>{{ selected.key }}</code>
               </div>
               <div v-if="draft.can_write && !relation?.readonly && !struct?.builtin" class="toolbar">
@@ -92,7 +115,7 @@
                     </td>
                     <td v-if="entity.data_source"><code>{{ p.source_column || '未映射' }}</code></td>
                     <td>
-                      <button v-if="p.struct_ref" class="text" @click="select('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
+                      <button v-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
                       <code v-else>{{ p.type }}</code>
                     </td>
                     <td><span v-if="entity.primary_keys.includes(p.key)" class="badge">主键</span>
@@ -113,7 +136,7 @@
               <button v-if="draft.can_write" class="text" @click="create('relation')">＋ 新建关系</button>
             </div>
             <div class="linked">
-              <button v-for="(r, index) in connected" :key="r.key + index" @click="select('relation', r.key, r)">
+              <button v-for="(r, index) in connected" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
                 <strong>{{ r.label }}</strong><span>{{ r.source }} → {{ r.target }}　{{ r.cardinality }}</span>
               </button>
               <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
@@ -128,7 +151,7 @@
                   <tr v-for="f in struct.fields" :key="f.key">
                     <td><strong>{{ f.key }}</strong><p v-if="f.description">{{ f.description }}</p></td>
                     <td>
-                      <button v-if="f.struct_ref" class="text" @click="select('struct', f.struct_ref)">{{ f.struct_ref }}{{ f.type === 'struct[]' ? '[]' : '' }}</button>
+                      <button v-if="f.struct_ref" class="text" @click="openDefinition('struct', f.struct_ref)">{{ f.struct_ref }}{{ f.type === 'struct[]' ? '[]' : '' }}</button>
                       <code v-else>{{ f.type }}</code>
                     </td>
                     <td>{{ f.required ? '必填' : '可选' }}</td>
@@ -148,7 +171,7 @@
             <div class="endpoints">
               <template v-for="(key, n) in [relation.source, relation.target]" :key="n">
                 <div v-if="n" class="arrow"><b>{{ relation.cardinality || '未指定' }}</b><span>⟶</span></div>
-                <button :disabled="!resolve(key)" @click="select('entity', key)">
+                <button :disabled="!resolve(key)" @click="openDefinition('entity', key)">
                   <small>{{ n ? '终点' : '起点' }}</small>
                   <strong>{{ resolve(key)?.label || key }}</strong>
                   <code>{{ key }}</code>
@@ -158,9 +181,6 @@
             <p v-if="relation.readonly" class="notice">此关系包含联合端点、接口或重名定义。请在完整模型包中编辑。</p>
           </template>
         </article>
-        <div v-else class="empty placeholder">
-          {{ missing ? '所选定义已删除或无法唯一定位，请在目录中重新选择。' : '请选择一条定义查看详情。' }}
-        </div>
       </div>
       <ObjectTypeWizard v-if="draft.object_wizard && editor?.action === 'create' && editor.kind === 'entity'"
         :draft="draft" @close="editor = null" @saved="onSaved" @reload="load()" />
@@ -171,12 +191,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import OntologyDesignEditor from '../components/OntologyDesignEditor.vue'
 import ObjectTypeWizard from '../components/ObjectTypeWizard.vue'
-import { downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
+import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters } from '../composables/ontologyNavigation'
+import { draftSelectionKey } from '../composables/draftSelection'
+import { DesignError, downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
   type DesignProperty, type Kind, type OntologyDraft } from '../api/ontologyDesign.api'
 
 type CatalogKind = Exclude<Kind, 'property'>
@@ -185,20 +207,35 @@ const nouns = { entity: '对象', relation: '关系', struct: '结构体' }
 const route = useRoute()
 const router = useRouter()
 const message = useMessage()
+const draftSelection = inject(draftSelectionKey)
 const draft = shallowRef<OntologyDraft>()
+const counts = inject(definitionCountsKey)
+watch(draft, doc => {
+  if (counts) counts.value = doc
+    ? { entity: doc.entities.length, relation: doc.relations.length, struct: doc.structs.length }
+    : undefined
+})
 const selected = shallowRef<Entry>()
-const kind = ref<CatalogKind>('entity')
-const filter = ref('')
+const kind = ref<CatalogKind>(definitionCategory(route.query))
+const filters = inject(catalogFiltersKey, () => reactive(emptyCatalogFilters()), true)
+const searchBox = ref<HTMLInputElement>()
+const detailHeading = ref<HTMLElement>()
+let lastRow: { kind: CatalogKind; key: string; index: number; scroll: number } | undefined
 const loading = ref(false)
 const downloading = ref(false)
 const error = ref('')
 const editor = ref<Command | null>(null)
 const showChanges = ref(false)
-const missing = ref(false)
+const selectionNotice = ref('')
 let active = true
-onBeforeUnmount(() => { active = false })
+onBeforeUnmount(() => {
+  active = false
+  if (counts) counts.value = undefined
+  if (draftSelection) draftSelection.value = undefined
+})
 const entity = computed(() => selected.value && 'properties' in selected.value ? selected.value : undefined)
 const relation = computed(() => selected.value && 'cardinality' in selected.value ? selected.value : undefined)
+const ambiguousRelation = computed(() => !!relation.value && draft.value?.relations.filter(r => r.key === relation.value?.key).length !== 1)
 const struct = computed(() => selected.value && 'fields' in selected.value ? selected.value : undefined)
 const connected = computed(() => draft.value?.relations.filter(r =>
   [r.source, r.target].some(side => side.split(' / ').includes(entity.value?.key ?? ''))) ?? [])
@@ -216,33 +253,88 @@ const changes = computed(() => {
 })
 const list = (which: CatalogKind): Entry[] => (which === 'struct' ? draft.value?.structs : which === 'entity' ? draft.value?.entities : draft.value?.relations) ?? []
 const visible = computed(() => {
-  const term = filter.value.trim().toLowerCase()
+  const term = filters[kind.value].trim().toLowerCase()
   return list(kind.value).filter(item => (item.label + ' ' + item.key).toLowerCase().includes(term))
 })
 const resolve = (key: string) => draft.value?.entities.find(e => e.key === key)
 
-function select(which: CatalogKind, key?: string, exact?: Entry) {
-  if (which !== kind.value || !exact) filter.value = ''
+const relationCounts = computed(() => {
+  const counts = new Map<string, number>()
+  for (const r of draft.value?.relations ?? []) {
+    for (const key of new Set([...r.source.split(' / '), ...r.target.split(' / ')])) {
+      counts.set(key, (counts.get(key) ?? 0) + 1)
+    }
+  }
+  return counts
+})
+
+function openFromList(item: Entry, index: number) {
+  lastRow = { kind: kind.value, key: item.key, index, scroll: window.scrollY }
+  openDefinition(kind.value, item.key, item)
+}
+
+watch(selected, async (next, previous) => {
+  if (loading.value || !draft.value || editor.value) return
+  await nextTick()
+  if (next) {
+    if (previous && previous.key === next.key) return
+    detailHeading.value?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  } else if (previous) {
+    const row = lastRow?.kind === kind.value && visible.value[lastRow.index]?.key === lastRow.key ? lastRow : undefined
+    const target = row && searchBox.value?.closest('.catalog')?.querySelector<HTMLButtonElement>('[data-index="' + row.index + '"]')
+    window.scrollTo(0, row?.scroll ?? 0)
+    const focusTarget = target ?? searchBox.value
+    focusTarget?.focus({ preventScroll: true })
+    lastRow = undefined
+  }
+})
+
+function openDefinition(which: CatalogKind, key?: string, exact?: Entry) {
+  if (exact) setSelection(which, exact, '', 'push')
+  else select(which, key, 'push')
+}
+
+// Only deliberate navigation adds history. Refreshing, saving and normalising
+// legacy actions must not reopen an editor when the user presses Back.
+function select(which: CatalogKind, key?: string, history: 'push' | 'replace' = 'replace') {
+  const matches = key ? list(which).filter(e => e.key === key) : []
+  if (key && matches.length !== 1) {
+    setSelection(which, undefined, '所选定义已删除或无法唯一定位，请在目录中重新选择。')
+    return
+  }
+  setSelection(which, matches[0], '', history)
+}
+
+function setSelection(which: CatalogKind, entry?: Entry, notice = '', history: 'push' | 'replace' = 'replace') {
+  if (notice) {
+    filters[which] = ''
+    lastRow = undefined
+  }
   kind.value = which
-  const options = list(which)
-  const matches = key ? options.filter(e => e.key === key) : []
-  missing.value = !!key && !exact && matches.length !== 1
-  selected.value = exact ?? (key ? (matches.length === 1 ? matches[0] : undefined) : options[0])
-  const id = selected.value?.key
-  const ambiguous = which === 'relation' && options.filter(e => e.key === id).length > 1
+  selectionNotice.value = notice
+  selected.value = entry
+  const id = entry?.key
+  const ambiguous = ambiguousRelation.value
+  if (draftSelection) {
+    draftSelection.value = id && !ambiguous && which !== 'struct'
+      ? { kind: which === 'entity' ? 'draft_entity' : 'draft_relation', id }
+      : undefined
+  }
   if (route.name === 'CognitiveOntologyDesign') {
-    void router.replace({ name: route.name, query: {
+    const location = { name: route.name, query: {
       ...route.query, add: undefined, property: undefined, edit: undefined,
-      category: which, copilotEntity: which === 'entity' ? id : undefined,
+      category: which, modelBase: draft.value?.base, copilotEntity: which === 'entity' ? id : undefined,
       copilotRelation: which === 'relation' && !ambiguous ? id : undefined,
       struct: which === 'struct' ? id : undefined
-    } })
+    } }
+    void router[history](location)
   }
 }
 
 function routeSelection() {
-  const { category, copilotEntity, copilotRelation, struct } = route.query
-  const which: CatalogKind = category === 'struct' && draft.value?.structs.length ? 'struct' : category === 'relation' || copilotRelation ? 'relation' : 'entity'
+  const { copilotEntity, copilotRelation, struct } = route.query
+  const which = definitionCategory(route.query)
   return { which, id: which === 'struct' ? struct : which === 'entity' ? copilotEntity : copilotRelation }
 }
 
@@ -250,7 +342,8 @@ watch(() => route.query, query => {
   if (route.name !== 'CognitiveOntologyDesign' || !draft.value) return
   const { which, id } = routeSelection()
   const request = query.add || query.edit || query.property
-  if (!request && which === kind.value && ((!id && query.category) || id === selected.value?.key)) return
+  const currentId = ambiguousRelation.value ? undefined : selected.value?.key
+  if (!request && query.modelBase === draft.value.base && which === kind.value && id === currentId) return
   editor.value = null
   showRouteSelection(true)
 })
@@ -258,10 +351,18 @@ watch(() => route.query, query => {
 // A legacy deep link can resolve to this same mounted view. Consume the
 // requested action once and keep only the selected definition in the URL.
 function showRouteSelection(openRequested: boolean) {
-  const { add, edit, property } = route.query
+  const { add, edit, property, modelBase } = route.query
   const { which, id } = routeSelection()
+  if (modelBase && modelBase !== draft.value?.base) {
+    setSelection(which, undefined, '生效本体已切换，请在当前目录中重新选择定义。')
+    return
+  }
+  if (Array.isArray(id)) {
+    setSelection(which, undefined, selectionNotice.value || '请在当前目录中重新选择定义。')
+    return
+  }
   select(which, typeof id === 'string' ? id : undefined)
-  if (!openRequested || !draft.value?.can_write || missing.value) return
+  if (!openRequested || !draft.value?.can_write || selectionNotice.value) return
   if (add === 'entity' || add === 'relation' || (add === 'struct' && draft.value.structs.length)) create(add)
   if (add === 'property' && id && entity.value?.key === id) create('property')
   if (edit === 'entity' && id && entity.value?.key === id) editSelected()
@@ -270,10 +371,6 @@ function showRouteSelection(openRequested: boolean) {
     if (p) editProperty(p)
     else message.warning('草稿中未找到这条属性。')
   }
-}
-
-function switchKind(which: CatalogKind) {
-  if (which !== kind.value) select(which)
 }
 
 function create(which: Kind) {
@@ -324,24 +421,31 @@ function onSaved(next: OntologyDraft, change: Command) {
   const reset = change.action === 'reset'
   if (reset) select(kind.value, selected.value?.key)
   else if (change.kind === 'property') select('entity', change.owner)
-  else select(change.kind, change.action === 'delete' ? undefined : change.key)
-  message.success((reset ? '已恢复发布版本' : '草稿已保存') + ' · 修订 ' + next.revision)
+  else if (change.action === 'delete') setSelection(change.kind, undefined, '已从共享草稿删除该定义。请在目录中重新选择。')
+  else select(change.kind, change.key)
+  message.success((reset ? '共享草稿已重置' : '共享草稿已保存') + ' · 修订 ' + next.revision)
 }
 
 async function load(openRequested = false) {
   if (loading.value) return
   loading.value = true
   editor.value = null
+  showChanges.value = false
   error.value = ''
   draft.value = undefined
   selected.value = undefined
+  lastRow = undefined
+  if (draftSelection) draftSelection.value = undefined
   try {
     const doc = await getOntologyDraft()
     if (!active || route.name !== 'CognitiveOntologyDesign') return
+    if (filters.base !== doc.base) Object.assign(filters, emptyCatalogFilters(doc.base))
     draft.value = doc
     showRouteSelection(openRequested)
   } catch (reason) {
-    error.value = reason instanceof Error ? reason.message : '无法读取本体定义。'
+    error.value = reason instanceof DesignError && reason.status === 404
+      ? '未找到生效本体。请确认服务已加载本体，再刷新以创建或编辑共享草稿。'
+      : reason instanceof Error ? reason.message : '无法读取本体定义。'
   } finally {
     loading.value = false
   }
@@ -396,6 +500,7 @@ h3 span, .tabs b { margin-left: 5px; font-weight: 500; font-size: 12px; color: v
 .bar, .row, .toolbar, .title, .status, .section-head, .changes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bar, .status, .row, .section-head { justify-content: space-between; }
 .crumb, .status, .muted, .empty, small { font-size: 13px; color: var(--muted); }
+.crumb { overflow-wrap: anywhere; }
 .crumb span { margin-left: 5px; }
 .status { margin: 12px 0 18px; min-height: 28px; }
 .status b { color: var(--ink); }
@@ -415,22 +520,24 @@ button.primary:hover:not(:disabled) { background: #1a49a1; color: #fff; }
 .notice,.changes { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; font-size: 13px; }
 .warn { color: var(--danger); }
 .changes span { background: var(--paper-2); border-radius: 5px; padding: 4px 7px; overflow-wrap: anywhere; }
-.workspace { display: grid; grid-template-columns: clamp(208px, 24%, 305px) minmax(0, 1fr); align-items: start; gap: 16px; }
-.catalog,.details,.placeholder { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.catalog { position: sticky; top: 12px; display: flex; flex-direction: column; max-height: max(360px,calc(100dvh - 158px)); }
-.tabs { display: flex; border-bottom: 1px solid var(--line); }
-.tabs button { flex: 1; border: 0; padding: 14px 0; border-radius: 0; }
-.tabs button:last-child { flex: 1.25; }
-.item small { font-weight: 400; margin-left: auto; white-space: nowrap; font-size: 12px; }
-.tabs [aria-pressed="true"] { box-shadow: inset 0 -2px var(--blue); color: var(--blue); }
-.search { padding: 14px 12px 6px; }
-.search input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 13px; }
-.items { overflow-y: auto; padding: 4px 8px 10px; }
-.item { display: flex; gap: 8px; align-items: center; text-align: left; width: 100%; padding: 10px; border: 0; }
-.item[aria-pressed="true"] { background: var(--accent-soft); color: var(--blue); }
-.item i { flex: 0 0 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-left: auto; }
-.glyph { color: var(--muted); font-size: 17px; }
-.name { overflow-wrap: anywhere; }
+.overview { font-size: 13px; color: var(--blue); text-decoration: none; padding: 7px 4px; }
+.overview:hover { text-decoration: underline; }
+.back { font-size: 15px; padding-left: 0; }
+.catalog, .details { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.catalog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.catalog-search { position: relative; display: flex; align-items: center; width: min(320px, 72%); }
+.catalog-search svg { position: absolute; left: 10px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
+.catalog-search input { font-size: 13px; padding-left: 33px; width: 100%; min-width: 0; box-sizing: border-box; }
+.catalog .notice { margin: 12px 20px; }
+.item, .columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.45fr) minmax(80px, .8fr) minmax(80px, .8fr) 16px; gap: 16px; padding: 10px 22px; align-items: center; color: var(--muted); }
+.columns { background: var(--paper-2); font-size: 12px; }
+.item { text-align: left; width: 100%; min-height: 66px; font-weight: 400; border: 0; border-radius: 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+button.item:hover:not(:disabled) { background: var(--paper-2); color: var(--muted); border-color: var(--line); }
+.name strong { color: var(--ink); font-size: 14px; font-weight: 600; }
+.name .badge { padding: 1px 5px; margin-left: 8px; }
+.item:hover strong, .item:focus-visible strong { color: var(--blue); }
+.arrow-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.summary h2:focus { outline: 0; }
 .name code,td:first-child code { display: block; margin-top: 2px; }
 .summary { padding: 22px 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .description { white-space: pre-line; margin: 12px 0 0; color: var(--muted); }
@@ -455,10 +562,12 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .arrow span { font-size: 28px; line-height: 1; }
 .empty { text-align: center; padding: 30px 12px; }
 @container (max-width: 710px) {
-  .workspace { grid-template-columns: minmax(0, 1fr); }
-  .catalog { position: static; max-height: 275px; }
+  .catalog-bar { padding: 12px 14px; }
+  .columns { display: none; }
+  .item { display: flex; flex-wrap: wrap; padding: 14px 34px 14px 14px; position: relative; gap: 6px 14px; font-size: 12px; }
+  .name { width: 100%; }
+  .arrow-icon { position: absolute; right: 12px; }
   .summary { padding: 16px; }
-  .items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,148px),1fr)); }
   .section-head { padding: 12px 14px; }
   .endpoints { padding: 0 12px 16px; gap: 8px; }
   .endpoints button { padding: 10px; }

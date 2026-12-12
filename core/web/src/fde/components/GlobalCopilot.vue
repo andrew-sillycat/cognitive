@@ -91,7 +91,7 @@
         </label>
         <button type="button" :disabled="!canAsk" @click="ask('请解释' + describe(context), context)">查看定义</button>
       </div>
-      <p v-if="attached && context?.kind.startsWith('draft_')" class="scope-note">本轮只读取已保存的草稿，问题和草稿都不会发送给模型。</p>
+      <p v-if="attached && context?.kind.startsWith('draft_')" class="scope-note">助手读取服务端最新保存的共享草稿，可能比当前页面更新。问题和草稿都不会发送给模型。</p>
       <label v-if="scene && sceneModelAvailable" class="scope-note model-choice">
         <input v-model="useSceneModel" type="checkbox" :disabled="busy" />
         本轮将问题及当前已发布字段、证据和核对提示交给模型解读
@@ -101,7 +101,7 @@
           ref="composer"
           v-model="draft"
           aria-label="向全局助手提问"
-          :placeholder="scene ? '核对租赁、顺位、金额或证据…' : '输入问题…'"
+          :placeholder="scene ? '核对当前记录的字段和证据…' : '输入问题…'"
           maxlength="2000"
           rows="3"
           :readonly="busy"
@@ -116,9 +116,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { copilotApi, CopilotError, type CopilotContext, type CopilotConversation, type CopilotSummary } from '../api/copilot.api'
+import { draftSelectionKey } from '../composables/draftSelection'
 
 const props = defineProps<{ open: boolean; modal: boolean }>()
 const emit = defineEmits<{ close: []; open: [] }>()
@@ -145,12 +146,15 @@ const busy = computed(() => loading.value || !!pending.value)
 const canAsk = computed(() => ready.value && !busy.value)
 const attached = ref(false)
 const scene = ref<CopilotContext>()
+const draftSelection = inject(draftSelectionKey)
 const context = computed<CopilotContext | undefined>(() => {
+  // Explorer links identify records. Never attach a definition from a stale or mixed link.
+  if (route.name === 'CognitiveObjectExplorer') return
   if (scene.value) return scene.value
+  if (route.name === 'CognitiveOntologyDesign') return draftSelection?.value
   const { copilotEntity, copilotRelation } = route.query
-  const isDraft = route.name === 'CognitiveOntologyDesign'
-  if (typeof copilotEntity === 'string' && copilotEntity) return { kind: isDraft ? 'draft_entity' : 'entity', id: copilotEntity }
-  if (typeof copilotRelation === 'string' && copilotRelation) return { kind: isDraft ? 'draft_relation' : 'relation', id: copilotRelation }
+  if (typeof copilotEntity === 'string' && copilotEntity) return { kind: 'entity', id: copilotEntity }
+  if (typeof copilotRelation === 'string' && copilotRelation) return { kind: 'relation', id: copilotRelation }
 })
 
 function describe(item: CopilotContext) {
@@ -336,10 +340,10 @@ onBeforeUnmount(() => {
 
 .copilot {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: var(--app-header-height, 0px) 0 0 auto;
   z-index: calc(var(--z-sticky, 1000) + 2);
   width: min(var(--copilot-width), 100vw);
-  height: 100dvh;
+  height: var(--app-content-height, 100dvh);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -351,7 +355,11 @@ onBeforeUnmount(() => {
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  &[aria-modal='true'] { width: min(400px, 100vw); }
+  &[aria-modal='true'] {
+    top: 0;
+    width: min(400px, 100vw);
+    height: 100dvh;
+  }
 
   header, .sessions, .submit, .error, .context {
     display: flex;

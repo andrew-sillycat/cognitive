@@ -1,8 +1,8 @@
 <template>
-  <nav class="definition-path" aria-label="本体建模路径">
-    <router-link :to="{ name: 'CognitiveOntologyDefinitionLibrary', query: route.query }">
+  <nav class="definition-path" aria-label="本体管理路径">
+    <router-link :to="{ name: 'CognitiveOntologyDefinitionLibrary', query: workspaceQuery(route.query) }">
       <span aria-hidden="true">←</span>
-      本体建模
+      本体总览
     </router-link>
     <span aria-hidden="true">/</span>
     <strong>{{ current }}</strong>
@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
+import { workspaceQuery } from '../composables/workspaceQuery'
 const route = useRoute()
 defineProps<{
   current: string

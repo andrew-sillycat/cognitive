@@ -15,6 +15,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 import { getFactoryRepositoryStatus, type FactoryRepositoryStatus } from '../api/factoryWorkspace.api'
 import { ServiceStateEnum } from '../types'
+import { workspaceQuery } from '../composables/workspaceQuery'
 const router = useRouter()
 const route = useRoute()
 const repositoryStatus = ref<FactoryRepositoryStatus | null>(null)
@@ -22,7 +23,8 @@ const settings = computed<Array<{ key: string; icon: string; title: string; desc
   { key: 'groups', icon: '组', title: '分组管理', description: '统一组织 Terminology、Value Types、Object Types 等定义。', state: 'Groups', stateTone: 'good', route: { name: 'CognitiveGroups', query: route.query } },
   { key: 'permission', icon: '盾', title: '用户与权限', description: '角色、项目范围、资产编辑权限和高风险行动审批。', state: '正常', stateTone: 'good', route: { name: 'CognitivePermissionGovernance' } },
   { key: 'resource', icon: '链', title: '工具与数据连接', description: '管理 API、MCP、文件库和数据源的绑定与访问范围。', state: '18 个已登记', stateTone: 'good', route: { name: 'CognitiveResourceCatalog' } },
-  { key: 'model', icon: '模', title: '模型与运行包', description: '查看模型提供商、运行包版本和发布环境。', state: '已绑定', stateTone: 'good', route: { name: 'CognitiveModelPackLoading' } },
+  { key: 'ai', icon: '模', title: '模型与 AI 基础', description: '查看模型注册、能力绑定和推理调用。', state: '模型服务', stateTone: 'draft', route: { name: 'CognitiveAiFoundation', query: workspaceQuery(route.query) } },
+  { key: 'model', icon: '包', title: '模型包', description: '查看模型包版本和发布环境。', state: '已绑定', stateTone: 'good', route: { name: 'CognitiveModelPackLoading', query: workspaceQuery(route.query) } },
   { key: 'repository', icon: '仓', title: '代码仓库与发布', description: repositoryStatus.value?.configured ? `已绑定 ${repositoryStatus.value.owner}/${repositoryStatus.value.repository} · ${repositoryStatus.value.branch}` : '未配置 Gitea；发布仍保留本地不可变 manifest。', state: repositoryStatus.value?.configured ? '已连接' : '未配置', stateTone: repositoryStatus.value?.configured ? 'good' : 'waiting', route: { name: 'CognitiveEnterpriseOntologyLibrary' } },
   { key: 'governance', icon: '检', title: '质量与发布规则', description: '定义草稿、审核、验证、发布和回滚的门禁。', state: '维护中', stateTone: 'waiting', route: { name: 'CognitiveRuleCenter' } }
 ])
