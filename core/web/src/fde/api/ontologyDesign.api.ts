@@ -66,7 +66,15 @@ export interface RelationOptions {
 
 export interface DesignRelation extends Definition, RelationOptions {
   can_bind_source?: boolean
-  source_check?: { status: 'blocked' | 'empty' | 'checked'; detail: string }
+  evidence_policy?: {
+    authority_order?: string[]
+    resolution_strategy?: string
+    deviation_threshold?: string
+    require_five_anchors?: boolean
+    max_source_age_days?: number
+    adjudication_mode?: Adjudication
+  }
+  source_check?: { status: 'warning' | 'blocked' | 'empty' | 'checked'; detail: string }
   structure_lock?: string
   discovery?: string
   derivation?: string
@@ -82,6 +90,7 @@ export interface DesignRelation extends Definition, RelationOptions {
 }
 
 export interface OntologyDraft {
+  can_generate_join_table?: boolean
   relation_design?: boolean
   relation_contract?: boolean
   relation_axes?: boolean
@@ -158,6 +167,14 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
 
 export function getOntologyDraft() {
   return readDraft()
+}
+
+export async function generateJoinTable({ base, revision }: OntologyDraft, source: string, target: string): Promise<RelationMapping> {
+  const response = await request('/join-tables', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, revision, source, target })
+  })
+  return response.json()
 }
 
 export function bindRelationDataset({ base, revision }: OntologyDraft, key: string, mapping: RelationMapping) {

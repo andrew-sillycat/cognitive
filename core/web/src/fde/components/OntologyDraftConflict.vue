@@ -18,7 +18,7 @@
         <template v-else-if="'cardinality' in current">
           <p>{{ current.source }} {{ directionSymbol(current.direction) }} {{ current.target }} · {{ directionLabel(current.direction) }} · {{ cardinalityLabel(current.cardinality) }}</p>
           <p>双向名称　{{ current.forward_label }} {{ current.forward_api }} / {{ current.reverse_label }} {{ current.reverse_api }}</p>
-          <p>{{ models[relationModel(current)] }} · 数据来源　{{ sources[relationSource(current)] }} · 确认机制　{{ confirmations[confirmationMode(current)] }}</p>
+          <p>数据来源　{{ sources[relationSource(current)] }}</p>
           <p v-if="current.mapping && Object.keys(current.mapping).length > 1">映射　{{ Object.values(current.mapping).slice(1).join(' · ') }}</p>
           <p>身份属性　{{ current.identity_props?.join(' + ') || '无' }}</p>
           <p v-for="p in current.relation_properties" :key="p.name">{{ p.name }} · {{ p.struct_ref || p.type }} · {{ p.required ? '必填' : '可选' }} {{ p.description }}</p>
@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef } from 'vue'
-import { cardinalityLabel, directionLabel, directionSymbol, models, relationModel, sources, relationSource, confirmations, confirmationMode } from '../composables/relationDesign'
+import { cardinalityLabel, directionLabel, directionSymbol, sources, relationSource } from '../composables/relationDesign'
 import { getOntologyDraft, type Command, type OntologyDraft, type StructField } from '../api/ontologyDesign.api'
 
 const props = defineProps<{ draft: OntologyDraft; command: Command; message: string }>()

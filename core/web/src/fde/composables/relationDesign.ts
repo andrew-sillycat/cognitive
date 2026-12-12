@@ -43,10 +43,26 @@ export function directionSymbol(direction?: string) {
   return '·'
 }
 
-export const models = { ordinary: '普通关系', backing_object: '对象支撑关系' } as const
-export const modelHelp = {
-  ordinary: '每条记录关联两个对象，可在关系上记录属性。',
-  backing_object: '通过中间对象的两条 N:1 关系连接两端。中间对象有自己的标识。'
+// Keep names editable. Non-Latin display names fall back to the stable relation key.
+export function suggestLinkAPI(display: string, key: string, reverse: boolean) {
+  const label = display.normalize('NFKC').trim()
+  const useLabel = /^[A-Za-z][A-Za-z0-9_ -]*$/.test(label)
+  const words = (useLabel ? label : key).split(/[ _-]+/).filter(Boolean)
+  if (!words.length || !/^[A-Za-z]/.test(words[0]!)) return ''
+  const base = words.map((word, i) => (i ? word[0]!.toUpperCase() : word[0]!.toLowerCase()) + word.slice(1)).join('')
+  const suffix = !useLabel && reverse ? 'Reverse' : ''
+  return base.slice(0, 100 - suffix.length) + suffix
+}
+
+export const methods = { foreign_key: '对象外键', join_table: '关联表', backing_object: '中间对象' } as const
+export type LinkMethod = keyof typeof methods
+export function linkMethod(r: DesignRelation): LinkMethod | '' {
+  const mode = r.mapping?.mode
+  return mode && Object.hasOwn(methods, mode) ? mode as LinkMethod : ''
+}
+export function methodLabel(r: DesignRelation) {
+  const mode = linkMethod(r)
+  return mode ? methods[mode] : '—'
 }
 export const sources = {
   unconfigured: '待绑定来源', foreign_key: '外键映射', join_table: '关联数据集', manual: '人工录入',
@@ -70,9 +86,6 @@ export const confirmationHelp: Record<Adjudication, string> = {
   auto_if_anchored: '要求证据锚点齐全、原文回读一致且无冲突。',
   human_confirm: '允许系统提出候选关系，需由人工复核确认。',
   human_only: '必须由人作出认定，系统不能代替认定。'
-}
-export function relationModel(r: DesignRelation) {
-  return r.mapping?.mode === 'backing_object' ? 'backing_object' : 'ordinary'
 }
 // Discovery describes how an assertion is made. It does not identify an input channel.
 export function relationSource(r: DesignRelation): keyof typeof sources {
@@ -98,10 +111,7 @@ export function relationStatus(r: DesignRelation) {
       return keys.length > 0 && keys.every(key => key.trim()) && new Set(keys).size === keys.length
     })
   if (!complete) return '待补定义'
-  if (r.source_check?.status === 'blocked') return '阻止发布'
-  if (r.source_check?.status === 'empty') return '来源 0 行'
-  if (r.source_check?.status === 'checked') return '样本通过'
-  return '已定义'
+  return r.changed ? '草稿' : '生效版本'
 }
 export function endpointKeys(r: DesignRelation, side: 'source' | 'target') {
   const types = side === 'source' ? r.source_types : r.target_types

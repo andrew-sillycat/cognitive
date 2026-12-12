@@ -1,5 +1,11 @@
 <template>
   <section class="join" aria-label="关联表映射">
+    <div v-if="canGenerate" class="generate">
+      <button type="button" :disabled="generating || !!created" @click="generate">{{ generating ? '正在生成…' : created ? '空表已生成' : '生成空关联表' }}</button>
+      <p>按两端主键在数据目录建表。取消草稿仍会保留该表。</p>
+    </div>
+    <p v-else-if="draft?.can_generate_join_table && requiredColumns?.length">此关系还需要 {{ requiredColumns.join('、') }} 列，请选择包含这些列的数据集。</p>
+    <p v-if="failure" role="alert" class="issue">{{ failure }}</p>
     <div class="dataset">
       <label v-if="catalog.length && !manual">关联表数据集
         <select v-model="dataset" required>
@@ -16,7 +22,7 @@
     <p v-if="notice">{{ notice }}</p>
     <div class="endpoints">
       <label v-for="endpoint in endpoints" :key="endpoint.field">
-        {{ endpoint.name }} ID 列{{ endpoint.entity ? ' · ' + (endpoint.entity.label || endpoint.entity.key) : '' }}
+        {{ endpoint.name }}列{{ endpoint.entity ? ' · ' + (endpoint.entity.label || endpoint.entity.key) + ' (' + endpoint.entity.primary_keys.join(' + ') + ')' : '' }}
         <select v-if="fields.length" v-model="endpoint.column.value" required>
           <option value="" disabled>选择列</option>
           <option v-if="endpoint.column.value && !fields.includes(endpoint.column.value)" :value="endpoint.column.value">
@@ -29,7 +35,8 @@
       </label>
       <datalist :id="columnList"><option v-for="name in pasted.columns" :key="name" :value="name" /></datalist>
     </div>
-    <p>两列须提供规范实体 ID。业务编号需先解析为实体 ID。</p>
+    <p v-if="!source || !target">联合类型使用规范实体 ID。请先解析业务编号，再选择两端的 ID 列。</p>
+    <p v-else>每行关联一对主键。两列的类型需分别与起点和终点主键一致。</p>
     <p v-if="sourceField && targetField && validation" class="issue" role="alert">{{ validation }}</p>
     <div class="heading">
       <strong>{{ pasting ? '粘贴样本' : '数据集样本' }}</strong>
@@ -43,7 +50,7 @@
       <p v-if="pasted.error" class="issue" role="alert">{{ pasted.error }}</p>
     </template>
     <p v-else-if="reading" role="status">正在读取列名和样本…</p>
-    <p v-else-if="!rows.length">{{ detail?.row_count === 0 ? '来源 0 行。表头通过检查后可发布定义，不产生关系记录。' : detail ? '数据集没有返回样本行。' : '可粘贴样本检查，不会保存到目录。' }}</p>
+    <p v-else-if="!rows.length">{{ detail?.row_count === 0 ? '0 行。保存映射不会产生关系记录。' : detail ? '数据集没有返回样本行。' : '可粘贴样本检查，不会保存到目录。' }}</p>
     <p v-if="rows.length && !preview">{{ previewHint }}</p>
     <template v-if="preview">
       <div class="summary" role="status">
@@ -97,12 +104,39 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, useId, watch } from 'vue'
 import { getFactoryDataset, listFactoryDatasets, type FactoryDatasetCatalogItem, type FactoryDatasetDetail } from '../api/factoryWorkspace.api'
-import type { DesignEntity, RelationMapping } from '../api/ontologyDesign.api'
+import { generateJoinTable, type DesignEntity, type OntologyDraft, type RelationMapping } from '../api/ontologyDesign.api'
 import { useLocalList } from '../composables/useLocalList'
 import ListPagination from './ListPagination.vue'
 import { datasetID, inspectJoinRows, parseJoinSample, validateJoinMapping } from '../view-model/relationJoin'
 
-const props = defineProps<{ source?: DesignEntity; target?: DesignEntity; identityProps: string[] }>()
+const props = defineProps<{ source?: DesignEntity; target?: DesignEntity; identityProps: string[]
+  draft?: OntologyDraft; requiredColumns?: string[] }>()
+const emit = defineEmits<{ generating: [busy: boolean] }>()
+const generating = ref(false)
+const failure = ref('')
+const created = ref('')
+const canGenerate = computed(() => props.draft?.can_write && props.draft.can_generate_join_table &&
+  props.source?.primary_keys.length === 1 && props.target?.primary_keys.length === 1 && !props.requiredColumns?.length)
+async function generate() {
+  if (!canGenerate.value || generating.value || created.value || !props.draft || !props.source || !props.target) return
+  failure.value = ''
+  generating.value = true
+  emit('generating', true)
+  try {
+    const result = await generateJoinTable(props.draft, props.source.key, props.target.key)
+    if (result.mode !== 'join_table' || !result.dataset) throw new Error('未收到关联表映射，请检查数据目录。')
+    created.value = result.dataset
+    mapping.value = result
+    sample.value = ''
+    pasting.value = manual.value = false
+    await reloadCatalog()
+  } catch (e) {
+    failure.value = e instanceof Error ? e.message : '无法生成关联表。'
+  } finally {
+    generating.value = false
+    emit('generating', false)
+  }
+}
 const mapping = defineModel<RelationMapping>({ required: true })
 const catalog = ref<FactoryDatasetCatalogItem[]>([])
 const detail = ref<FactoryDatasetDetail>()
@@ -143,14 +177,18 @@ const endpoints = computed(() => [
   { name: '终点', field: 'target_field', entity: props.target, column: targetField, example: 'to_entity_id' }
 ])
 
-onMounted(async () => {
+let request = 0
+onMounted(reloadCatalog)
+async function reloadCatalog() {
+  const id = ++request
   const { data } = await listFactoryDatasets()
+  if (id !== request) return
   if (dataset.value && !data?.items?.some(item => item.id === dataset.value)) manual.value = true
   catalog.value = data?.items ?? []
   catalogNote.value = !data ? '目录不可用，可手动填写数据集 ID 和列名。'
-    : !catalog.value.length ? '目录没有已解析的数据集。可在关系详情上传 CSV，或填写已有数据集 ID。'
+    : !catalog.value.length ? '目录中暂无可选数据集。'
     : data.total > catalog.value.length ? '目录仅显示前 200 项，其余可手动填写 ID。' : ''
-})
+}
 
 // Only look up a selected catalog entry or a saved ID. Never request each
 // keystroke of a manually entered identifier, or reuse a late response.
@@ -158,7 +196,7 @@ watch(dataset, async (id, previous, onCleanup) => {
   detail.value = undefined
   detailNote.value = ''
   reading.value = false
-  if (!datasetID.test(id) || (previous !== undefined && !listed.value)) return
+  if (!datasetID.test(id) || (previous !== undefined && id !== created.value && !listed.value)) return
   let current = true
   onCleanup(() => { current = false })
   reading.value = true
@@ -170,7 +208,13 @@ watch(dataset, async (id, previous, onCleanup) => {
 }, { immediate: true })
 
 const fields = computed(() => detail.value?.schema?.fields?.map(field => field.name) ?? [])
-const validation = computed(() => validateJoinMapping(mapping.value, fields.value))
+const validation = computed(() => {
+  if (reading.value || generating.value) return '正在读取关联表…'
+  const invalid = validateJoinMapping(mapping.value, fields.value)
+  if (invalid || !fields.value.length) return invalid
+  const missing = props.requiredColumns?.filter(key => !fields.value.includes(key))
+  return missing?.length ? '数据集缺少必填列 ' + missing.join('、') : ''
+})
 defineExpose({ validate: () => validation.value })
 
 const pasted = computed(() => parseJoinSample(sample.value))
@@ -202,6 +246,8 @@ const neighborPage = useLocalList(() => {
 </script>
 
 <style scoped>
+.generate { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.generate button:disabled { color: var(--muted); cursor: default; }
 .join { display: grid; gap: 8px; font-size: 13px; line-height: 1.5; min-width: 0; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .dataset, .heading, .summary { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .dataset { align-items: end; }

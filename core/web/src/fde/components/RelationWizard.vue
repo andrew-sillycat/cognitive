@@ -1,27 +1,34 @@
 <template>
   <dialog ref="dialog" aria-labelledby="relation-title" @cancel.prevent="close">
-    <form :inert="busy" @submit.prevent="advance">
+    <form :inert="busy || generating" @submit.prevent="advance">
       <header>
-        <div><small>共享草稿　/　修订 {{ draft.revision }}</small><h2 id="relation-title">{{ existing ? '编辑关系' : '新建关系' }}</h2></div>
+        <div><h2 id="relation-title">{{ existing ? '编辑关系' : '新建关系' }}</h2></div>
         <button type="button" aria-label="关闭" @click="close">×</button>
       </header>
       <ol aria-label="关系设计步骤">
         <li v-for="(name,i) in steps" :key="name" :aria-current="i === step ? 'step' : undefined">
-          <button type="button" :disabled="i >= step" @click="go(i)">{{ i + 1 }} {{ name }}</button>
+          <button type="button" :disabled="i >= step || (i === 0 && !!locked)" @click="go(i)">
+            <span>{{ i < step ? '✓' : i + 1 }}</span>{{ name }}
+          </button>
         </li>
       </ol>
       <div class="body" ref="body">
-        <fieldset v-if="step === 0">
-          <legend>关系建模</legend>
-          <div class="pair choices">
-            <button v-for="(name, kind) in models" :key="kind" type="button" :aria-pressed="kind === model"
-              :disabled="!!locked" @click="chooseModel(kind)">
-              <strong>{{ name }}</strong><small>{{ modelHelp[kind] }}</small>
-            </button>
-          </div>
-          <p v-if="locked">{{ locked }}。可修改名称与说明，关系结构和 API 标识已锁定。</p>
-          <p v-if="!draft.relation_contract">当前服务仅支持保留原有方向。请升级本体服务后再修改方向。</p>
-          <p v-else>起点、终点、关系方向和数量关系都必须填写。</p>
+        <fieldset v-if="step === 0" class="choices">
+          <legend>如何关联两端的对象？</legend>
+          <button v-for="(name,kind) in methods" :key="kind" type="button" :aria-pressed="kind === mapping.mode"
+            @click="chooseMethod(kind)">
+            <span class="radio"></span>
+            <span><strong>{{ name }}</strong><code>{{ kind === 'foreign_key' ? '1:1 · 1:N · N:1' : 'M:N' }}</code>
+              <small>{{ methodHelp[kind] }}</small></span>
+            <RelationMethodDiagram :method="kind" />
+          </button>
+          <p v-if="existing">切换关联方式后，需要重新选择关联资源。</p>
+        </fieldset>
+        <fieldset v-if="step === 1 || (mapping.mode === 'join_table' && visitedMapping)"
+          v-show="step === 1" :disabled="step !== 1 || !!locked">
+          <legend>选择关联资源 · {{ methodName }}</legend>
+          <p v-if="locked">{{ locked }}。可在下一步修改名称与说明。</p>
+          <p v-else-if="!method">保留已有定义，或<button class="switch" type="button" @click="go(0)">选择关联方式</button>。</p>
           <div class="pair">
             <label>起点对象
               <select v-model="form.source" aria-label="起点对象" :disabled="!!locked" required>
@@ -46,149 +53,120 @@
               </select>
             </label>
             <label>数量关系
-              <select v-model="form.cardinality" aria-label="数量关系" :disabled="model === 'backing_object' || !!locked" required>
+              <select v-model="form.cardinality" aria-label="数量关系" :disabled="allowed.length === 1 || !!locked" required>
                 <option value="" disabled>选择数量关系</option>
                 <option v-for="code in allowed" :key="code" :value="code">{{ cardinalityLabel(code) }}</option>
               </select>
             </label>
           </div>
           <div v-if="source && target && form.cardinality" class="example">{{ explanation }}</div>
-        </fieldset>
-
-        <fieldset v-if="source && target && (step === 1 || (mapping.mode === 'join_table' && visitedMapping))"
-          v-show="step === 1" :disabled="step !== 1 || !!locked">
-          <legend>{{ source.label }} {{ directionSymbol(form.direction) }} {{ target.label }}　{{ cardinalityLabel(form.cardinality) }}</legend>
-          <div class="pair axes">
-            <label>数据来源
-              <select aria-label="数据来源" :value="sourceMode" :disabled="derived || model === 'backing_object'"
-                @change="changeSource(($event.target as HTMLSelectElement).value as RelationMapping['mode'])">
-                <option v-if="model === 'backing_object'" value="backing_object">{{ sources.backing_object }}</option>
-                <option v-else-if="derived" value="derived">{{ sources.derived }}</option>
-                <template v-else>
-                  <option value="unconfigured" :disabled="!!existing?.mapping && !draft.relation_axes">{{ sources.unconfigured }}</option>
-                  <option v-if="existing?.mapping?.mode === 'direct'" value="direct">{{ sources.direct }}</option>
-                  <option v-for="key in sourceChoices" :key="key" :value="key" :disabled="!supportsCardinality(key, form.cardinality)">
-                    {{ sources[key] }}{{ supportsCardinality(key, form.cardinality) ? '' : key === 'join_table' ? '（仅 M:N）' : '（不适用 M:N）' }}
-                  </option>
-                </template>
-              </select>
-              <small>{{ sourceHelp[sourceMode] }}</small>
-            </label>
-            <label>确认机制
-              <select v-model="confirmation" aria-label="确认机制" :disabled="!canSetPolicy">
-                <option v-for="(name, key) in confirmations" :key="key" :value="key">{{ name }}</option>
-              </select>
-              <small v-if="!draft.relation_axes">当前服务不支持编辑确认机制。</small>
-              <small v-else-if="!draft.relation_policy_enabled && !locked">请先在模型中设置治理风险等级。</small>
-              <small v-else>{{ confirmationHelp[confirmation] }}</small>
-            </label>
-          </div>
-          <p v-if="form.cardinality === 'M:N' && draft.relations.some(r => r.source_check)">
-            {{ mapping.mode === 'join_table' ? '草稿可先保存。发布前将校验目录、两端 ID 列和样本，只有表头也可提交。' : '此方式可以保存草稿。当前仅能核验关联数据集，来源未通过检查时不能切换模型包。' }}
-          </p>
-          <p v-if="!supportsCardinality(mapping.mode, form.cardinality)" role="alert" class="error">原数据来源不适用于当前数量关系，请重新选择来源或返回上一步修改。</p>
-          <RelationJoinMapping v-else-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
-            :source="source" :target="target" :identity-props="identityProps" />
-          <template v-else-if="mapping.mode === 'foreign_key'">
-            <p>选取类型一致的两列。单值的一端使用主键，一对一关系至少一端使用主键。</p>
-            <div class="pair">
-              <label v-for="(e,i) in [source, target]" :key="i">
-                {{ e.label }} · {{ i ? '终点字段' : '起点字段' }}
-                <select v-model="mapping[i ? 'target_field' : 'source_field']" :aria-label="i ? '终点字段' : '起点字段'" required>
-                  <option value="" disabled>选择属性</option>
-                  <option v-for="p in fkOptions(e,i)" :key="p.key" :value="p.key">{{ p.label }} · {{ p.key }} ({{ p.type }}){{ isKey(e,p.key) ? ' 主键' : '' }}</option>
-                </select>
-                <small v-if="!fkOptions(e,i).length">该端没有可用的单字段{{ requiresKey(i) ? '主键' : '属性' }}。</small>
-              </label>
-            </div>
-          </template>
-          <template v-else-if="mapping.mode === 'backing_object'">
-            <p>选用一个已有对象和两条从该对象出发、分别指向两端的多对一关系。</p>
-            <label>中间对象
-              <select v-model="mapping.bridge_entity" aria-label="中间对象" required @change="mapping.source_link = mapping.target_link = ''">
-                <option disabled value="">选择中间对象</option>
-                <option v-for="e in bridges" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
-              </select>
-            </label>
-            <p v-if="!bridges.length" class="error">没有满足条件的中间对象。请先创建两条不同的 N:1 关系，或返回选择其他方式。</p>
-            <div v-else class="pair">
-              <label v-for="(e,i) in [source,target]" :key="i">指向{{ e.label }}的关系
-                <select v-model="mapping[i ? 'target_link' : 'source_link']" :aria-label="i ? '终点关系' : '起点关系'" required>
-                  <option disabled value="">选择关系</option>
-                  <option v-for="r in legs(mapping.bridge_entity, e.key)" :key="r.key" :value="r.key">{{ r.label }} · {{ r.key }}</option>
+          <template v-if="source && target && form.cardinality">
+            <RelationJoinMapping v-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
+              :key="JSON.stringify([source.key,target.key])" :source="source" :target="target" :draft="draft"
+              :identity-props="identityProps" :required-columns="requiredColumns" @generating="generating = $event" />
+            <template v-else-if="mapping.mode === 'foreign_key'">
+              <p>选取类型一致的两列。单值的一端使用主键，一对一关系至少一端使用主键。</p>
+              <div class="pair">
+                <label v-for="(e,i) in [source, target]" :key="i">
+                  {{ e.label }} · {{ i ? '终点字段' : '起点字段' }}
+                  <select v-model="mapping[i ? 'target_field' : 'source_field']" :aria-label="i ? '终点字段' : '起点字段'" required>
+                    <option value="" disabled>选择属性</option>
+                    <option v-for="p in fkOptions(e,i)" :key="p.key" :value="p.key">{{ p.label }} · {{ p.key }} ({{ p.type }}){{ isKey(e,p.key) ? ' 主键' : '' }}</option>
+                  </select>
+                  <small v-if="!fkOptions(e,i).length">该端没有可用的单字段{{ requiresKey(i) ? '主键' : '属性' }}。</small>
+                </label>
+              </div>
+            </template>
+            <template v-else-if="mapping.mode === 'backing_object'">
+              <p>选用一个已有对象和两条从该对象出发、分别指向两端的多对一关系。</p>
+              <label>中间对象
+                <select v-model="mapping.bridge_entity" aria-label="中间对象" required @change="mapping.source_link = mapping.target_link = ''">
+                  <option disabled value="">选择中间对象</option>
+                  <option v-for="e in bridges" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
                 </select>
               </label>
-            </div>
-          </template>
-          <template v-else>
-            <p v-if="!derived && !locked">本页仅定义来源，不执行数据写入。规则推导需在完整模型包中配置。</p>
-            <div class="pair">
-              <div class="example" v-for="(e,i) in [source,target]" :key="i">{{ e.label }} · 主键 <code>{{ e.primary_keys.join(' + ') || '未指定' }}</code></div>
-            </div>
-            <p v-if="locked">{{ locked }}</p>
+              <p v-if="!bridges.length" class="error">没有满足条件的中间对象。请先创建两条不同的 N:1 关系，或返回选择其他方式。</p>
+              <div v-else class="pair">
+                <label v-for="(e,i) in [source,target]" :key="i">指向{{ e.label }}的关系
+                  <select v-model="mapping[i ? 'target_link' : 'source_link']" :aria-label="i ? '终点关系' : '起点关系'" required>
+                    <option disabled value="">选择关系</option>
+                    <option v-for="r in legs(mapping.bridge_entity, e.key)" :key="r.key" :value="r.key">{{ r.label }} · {{ r.key }}</option>
+                  </select>
+                </label>
+              </div>
+            </template>
           </template>
         </fieldset>
 
         <fieldset v-if="step === 2">
-          <legend>业务语义</legend>
-          <p>关系名称、唯一标识、正向名称和反向名称必填。API 标识可选。</p>
+          <legend>双向命名</legend>
+          <p>用一个标识保存关系，分别命名从两端看到的关联。API 名称可以修改或清空。</p>
           <div class="pair">
             <label>关系名称<input v-model.trim="form.label" aria-label="关系名称" required maxlength="256" placeholder="例如，任职" /></label>
             <label>唯一标识<input v-model.trim="form.key" aria-label="唯一标识" :disabled="!!existing" :pattern="pattern" required maxlength="128" placeholder="employment" /></label>
           </div>
-          <p>正向从{{ source?.label }}查{{ target?.label }}，反向从{{ target?.label }}查{{ source?.label }}。请分别填写从两端查看时的业务名称。</p>
+          <h3>{{ source?.label }}　→　{{ target?.label }}</h3>
           <div class="pair">
             <label>正向名称<input v-model.trim="form.forward_label" required maxlength="256" placeholder="任职企业" /></label>
-            <label>正向 API<input v-model.trim="form.forward_api" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employers" /></label>
+            <label>正向 API<input v-model.trim="form.forward_api" @input="apiEdited.forward = true" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employers" /></label>
+          </div>
+          <h3>{{ target?.label }}　→　{{ source?.label }}</h3>
+          <div class="pair">
             <label>反向名称<input v-model.trim="form.reverse_label" required maxlength="256" placeholder="任职人员" /></label>
-            <label>反向 API<input v-model.trim="form.reverse_api" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employees" /></label>
+            <label>反向 API<input v-model.trim="form.reverse_api" @input="apiEdited.reverse = true" :disabled="!!locked" :pattern="pattern" maxlength="128" placeholder="employees" /></label>
           </div>
           <label>业务说明（选填）<textarea v-model.trim="form.description" rows="2" maxlength="8192" /></label>
-          <div class="row">
-            <strong>关系属性 · {{ rows.length }}</strong>
-            <label class="check"><input type="checkbox" v-model="form.timeline" :disabled="!!locked" />记录时间线</label>
-            <button type="button" :disabled="!!locked" @click="add">＋ 添加属性</button>
-          </div>
-          <p>同一对对象可有多条记录。勾选必填属性作为身份，例如用任职日期区分两段任期。</p>
-          <div class="attribute" v-for="(p,i) in fields.items" :key="p.id">
+          <p v-if="mapping.mode === 'backing_object'">在中间对象 {{ mapping.bridge_entity }} 上维护业务属性。</p>
+          <details v-if="mapping.mode !== 'backing_object' || rows.length || form.timeline" ref="advanced">
+            <summary>关系属性与时间线（{{ rows.length }}）</summary>
             <div class="row">
-              <label class="grow">属性标识<input v-model.trim="p.name" :aria-label="'属性标识 ' + (fields.offset+i+1)" :pattern="pattern" :disabled="!!locked" maxlength="128" required /></label>
-              <label class="grow">类型
-                <select v-model="p.type" :aria-label="'属性类型 ' + (fields.offset+i+1)" :disabled="!!locked" @change="resetType(p)">
-                  <option v-for="type in types" :key="type">{{ type }}</option>
+              <strong>关系属性 · {{ rows.length }}</strong>
+              <label class="check"><input type="checkbox" v-model="form.timeline" :disabled="!!locked" />记录时间线</label>
+              <button type="button" :disabled="!!locked" @click="add">＋ 添加属性</button>
+            </div>
+            <p>同一对对象可有多条记录。勾选必填属性作为身份，例如用任职日期区分两段任期。</p>
+            <div class="attribute" v-for="(p,i) in fields.items" :key="p.id">
+              <div class="row">
+                <label class="grow">属性标识<input v-model.trim="p.name" :aria-label="'属性标识 ' + (fields.offset+i+1)" :pattern="pattern" :disabled="!!locked" maxlength="128" required /></label>
+                <label class="grow">类型
+                  <select v-model="p.type" :aria-label="'属性类型 ' + (fields.offset+i+1)" :disabled="!!locked" @change="resetType(p)">
+                    <option v-for="type in types" :key="type">{{ type }}</option>
+                  </select>
+                </label>
+                <label class="check"><input type="checkbox" :aria-label="'必填 ' + (fields.offset+i+1)" v-model="p.required" :disabled="!!locked || p.identity" />必填</label>
+                <label class="check"><input type="checkbox" :aria-label="'身份 ' + (fields.offset+i+1)" v-model="p.identity" :disabled="!!locked || !p.required || !scalar(p.type)" />身份</label>
+                <button type="button" :disabled="!!locked" @click="rows.splice(fields.offset+i,1)">移除</button>
+              </div>
+              <label v-if="p.type === 'enum'">枚举选项，每行一个
+                <textarea rows="2" v-model="p.choices" :disabled="!!locked" required />
+              </label>
+              <label v-if="p.type === 'struct' || p.type === 'struct[]'">引用结构体
+                <select v-model="p.struct_ref" required :disabled="!!locked">
+                  <option v-for="t in draft.structs" :key="t.key" :value="t.key">{{ t.label }} · {{ t.key }}</option>
                 </select>
               </label>
-              <label class="check"><input type="checkbox" :aria-label="'必填 ' + (fields.offset+i+1)" v-model="p.required" :disabled="!!locked || p.identity" />必填</label>
-              <label class="check"><input type="checkbox" :aria-label="'身份 ' + (fields.offset+i+1)" v-model="p.identity" :disabled="!!locked || !p.required || !scalar(p.type)" />身份</label>
-              <button type="button" :disabled="!!locked" @click="rows.splice(fields.offset+i,1)">移除</button>
+              <input v-model.trim="p.description" maxlength="8192" :aria-label="'属性说明 ' + (fields.offset+i+1)" placeholder="属性说明（选填）" />
             </div>
-            <label v-if="p.type === 'enum'">枚举选项，每行一个
-              <textarea rows="2" v-model="p.choices" :disabled="!!locked" required />
-            </label>
-            <label v-if="p.type === 'struct' || p.type === 'struct[]'">引用结构体
-              <select v-model="p.struct_ref" required :disabled="!!locked">
-                <option v-for="t in draft.structs" :key="t.key" :value="t.key">{{ t.label }} · {{ t.key }}</option>
-              </select>
-            </label>
-            <input v-model.trim="p.description" maxlength="8192" :aria-label="'属性说明 ' + (fields.offset+i+1)" placeholder="属性说明（选填）" />
-          </div>
-          <ListPagination v-bind="fields.controls" label="编辑关系属性分页"/>
+            <ListPagination v-bind="fields.controls" label="编辑关系属性分页"/>
+          </details>
         </fieldset>
 
         <fieldset v-if="step === 3">
-          <legend>{{ form.label }} · {{ form.key }}</legend>
+          <legend>保存位置</legend>
+          <div class="destination"><strong>{{ draft.domain }}</strong>　{{ draft.version }}
+            <p>当前租户 / 本体共享草稿 · 修订 {{ draft.revision }}</p>
+          </div>
+          <h3>{{ form.label }} · {{ form.key }}</h3>
           <div class="example">{{ source?.label }}　{{ directionSymbol(form.direction) }}　{{ target?.label }}　·　{{ directionLabel(form.direction) }}　·　{{ cardinalityLabel(form.cardinality) }}</div>
           <dl>
-            <dt>关系建模</dt><dd>{{ models[model] }}</dd>
-            <dt>数据来源</dt><dd>{{ sources[sourceMode] }}　{{ mappingText }}</dd>
-            <dt>确认机制</dt><dd>{{ confirmations[confirmation] }}</dd>
+            <dt>关联方式</dt><dd>{{ methodName }}　{{ mappingText }}</dd>
             <dt>正向访问</dt><dd>{{ form.forward_label }}　<code>{{ form.forward_api }}</code></dd>
             <dt>反向访问</dt><dd>{{ form.reverse_label }}　<code>{{ form.reverse_api }}</code></dd>
             <dt>关系属性</dt><dd>{{ rows.map(p => p.name).join('、') || '无' }}</dd>
             <dt>身份属性</dt><dd>{{ identityProps.join(' + ') || '未指定' }}</dd>
             <dt>时间线</dt><dd>{{ form.timeline ? '记录' : '不记录' }}</dd>
           </dl>
-          <p v-if="mapping.mode === 'join_table' && identityProps.length">身份属性已变更时，可返回「来源与确认」按同名列再次核对样本。</p>
+          <p v-if="mapping.mode === 'join_table' && identityProps.length">身份属性已变更时，可返回「关联资源」按同名列再次核对样本。</p>
           <p>只保存到共享草稿。此操作不会发布本体、创建业务关系或执行推理。</p>
         </fieldset>
         <OntologyDraftConflict v-if="stale" :draft="draft" :command="form" :message="error" @reviewed="reviewed" />
@@ -196,8 +174,8 @@
       <footer>
         <p v-if="error && !stale" role="alert" class="error">{{ error }}</p>
         <button type="button" @click="close">取消</button>
-        <button type="button" v-if="step" @click="go(step-1)">上一步</button>
-        <button v-if="!stale || step < 3" class="primary" :disabled="busy || (!locked && step === 1 && mapping.mode === 'join_table' && !!join?.validate())" type="submit">{{ busy ? '正在提交…' : step === 3 ? '保存草稿' : '下一步' }}</button>
+        <button type="button" v-if="step && !(step === 1 && locked)" @click="go(step-1)">上一步</button>
+        <button v-if="!stale || step < 3" class="primary" :disabled="busy || (step === 0 && !method) || (!locked && step === 1 && !!form.direction && mapping.mode === 'join_table' && !!join?.validate())" type="submit">{{ busy ? '正在提交…' : step === 3 ? '保存草稿' : '下一步' }}</button>
       </footer>
     </form>
   </dialog>
@@ -206,14 +184,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { DesignError, saveOntologyDraft, type Command, type DesignEntity, type DesignRelation, type Edit, type OntologyDraft,
-  type Adjudication, type RelationMapping, type RelationProperty } from '../api/ontologyDesign.api'
-import { cardinalities, cardinalityCode, cardinalityDescription, cardinalityLabel, directionLabel, directionSymbol, models, modelHelp, relationSource, sources, sourceHelp, confirmationMode, confirmations, confirmationHelp, supportsCardinality } from '../composables/relationDesign'
+  type RelationMapping, type RelationProperty } from '../api/ontologyDesign.api'
+import { cardinalities, cardinalityCode, cardinalityDescription, cardinalityLabel, directionLabel, directionSymbol, methods, suggestLinkAPI, type LinkMethod, relationSource, sources, supportsCardinality } from '../composables/relationDesign'
 import { useLocalList } from '../composables/useLocalList'
 import ListPagination from './ListPagination.vue'
+import RelationMethodDiagram from './RelationMethodDiagram.vue'
 import RelationJoinMapping from './RelationJoinMapping.vue'
 import OntologyDraftConflict from './OntologyDraftConflict.vue'
 
-const props = defineProps<{ draft: OntologyDraft; command: Edit }>()
+const props = defineProps<{ draft: OntologyDraft; command: Edit; chooseFirst?: boolean }>()
 const emit = defineEmits<{ close: []; saved: [draft: OntologyDraft, change: Command]; reviewed: [draft: OntologyDraft] }>()
 const existing = props.command.action === 'update' ? props.draft.relations.find(r => r.key === props.command.key) : undefined
 const form = ref({
@@ -221,31 +200,41 @@ const form = ref({
   forward_label: existing?.forward_label || '', reverse_label: existing?.reverse_label || '',
   forward_api: existing?.forward_api || '', reverse_api: existing?.reverse_api || '', timeline: !!existing?.timeline
 })
+const apiEdited = { forward: false, reverse: false }
+if (!existing) {
+  watch(() => [form.value.key, form.value.forward_label, form.value.reverse_label], () => {
+    const link = form.value
+    if (!apiEdited.forward) link.forward_api = suggestLinkAPI(link.forward_label, link.key, false)
+    if (!apiEdited.reverse) link.reverse_api = suggestLinkAPI(link.reverse_label, link.key, true)
+  })
+}
 const mapping = ref<RelationMapping>(existing?.mapping ? { ...existing.mapping } : { mode: 'unconfigured' })
 const derived = !!existing && relationSource(existing) === 'derived'
-const model = computed(() => mapping.value.mode === 'backing_object' ? 'backing_object' : 'ordinary')
-const sourceMode = computed(() => derived ? 'derived' : mapping.value.mode)
-const initialConfirmation = existing ? confirmationMode(existing) : 'unconfigured'
-const confirmation = ref<Adjudication>(initialConfirmation)
-const canSetPolicy = computed(() => props.draft.relation_axes && props.draft.relation_policy_enabled && !locked)
-const sourceChoices = computed<RelationMapping['mode'][]>(() => props.draft.relation_axes
-  ? ['foreign_key', 'join_table', 'manual', 'api'] : ['foreign_key', 'join_table'])
+const method = computed(() => Object.hasOwn(methods, mapping.value.mode) ? mapping.value.mode as LinkMethod : '')
+const methodName = computed(() => method.value ? methods[method.value] : sources[derived ? 'derived' : mapping.value.mode])
+const methodHelp = {
+  foreign_key: '用一端的属性匹配另一端的主键。例如，员工的部门编号对应部门主键。',
+  join_table: '每行保存一对对象主键。例如，学生与课程的选课表。可选择已有数据集或生成空表。',
+  backing_object: '通过已有对象的两条多对一关系连接两端。例如，通过任职记录关联员工与企业，并保留任职日期。'
+}
+const advanced = ref<HTMLDetailsElement>()
+const generating = ref(false)
 const locked = existing?.structure_lock || ((derived || existing?.discovery === 'explicit_human_only' || existing?.usages?.length)
   ? '此关系有规则或人工确认要求' : '')
-const steps = ['关系建模','来源与确认','关系语义','核对保存']
+const steps = ['关联方式','关联资源','双向命名','保存位置']
 const pattern = '[A-Za-z_][A-Za-z0-9_]{0,127}'
 const idPattern = new RegExp('^' + pattern + '$')
 const dialog = ref<HTMLDialogElement>()
 const body = ref<HTMLElement>()
 const join = ref<InstanceType<typeof RelationJoinMapping>>()
-const step = ref(0)
-const visitedMapping = ref(false)
+const step = ref(existing && (!props.chooseFirst || locked) ? 1 : 0)
+const visitedMapping = ref(step.value === 1)
 const busy = ref(false)
 const stale = ref(false)
 const error = ref('')
 const source = computed(() => props.draft.entities.find(e => e.key === form.value.source))
 const target = computed(() => props.draft.entities.find(e => e.key === form.value.target))
-const allowed = computed(() => model.value === 'backing_object' ? ['M:N'] : Object.keys(cardinalities))
+const allowed = computed(() => Object.keys(cardinalities).filter(code => supportsCardinality(mapping.value.mode, code)))
 const explanation = computed(() => cardinalityDescription(form.value.cardinality, source.value?.label || '起点对象', target.value?.label || '终点对象'))
 function endpointError() {
   if (!source.value || !target.value) return '请选择关系两端的对象。'
@@ -259,18 +248,13 @@ function endpointError() {
   }
   return ''
 }
-function chooseModel(kind: keyof typeof models) {
-  if (kind === model.value || locked) return
-  const backing = kind === 'backing_object'
-  mapping.value = { mode: backing ? 'backing_object' : 'unconfigured' }
-  if (backing) form.value.cardinality = 'M:N'
-  visitedMapping.value = false
-}
-function changeSource(mode: RelationMapping['mode']) {
-  if (locked || mode === mapping.value.mode) return
+function chooseMethod(mode: LinkMethod) {
+  if (locked || mapping.value.mode === mode) return
   mapping.value = { mode }
+  form.value.cardinality = mode !== 'foreign_key' ? 'M:N' :
+    supportsCardinality(mode, form.value.cardinality) ? form.value.cardinality : ''
+  visitedMapping.value = false
   error.value = ''
-  initializeMapping()
 }
 function initializeMapping() {
   const m = mapping.value
@@ -319,8 +303,9 @@ const mappingText = computed(() => {
   return ''
 })
 watch(() => [form.value.source, form.value.target, form.value.cardinality], () => {
+  if (locked) return
   mapping.value = { mode: mapping.value.mode }
-  visitedMapping.value = false
+  initializeMapping()
 })
 function mappingError() {
   const a = source.value, b = target.value, m = mapping.value
@@ -347,6 +332,7 @@ const rows = ref((existing?.relation_properties ?? []).map(newRow))
 const fields = useLocalList(() => rows.value, () => existing?.key)
 const types = Array.from(new Set(['string','text','int','int64','float','decimal','money_fen','rate_bps','boolean','date','datetime','enum',
   ...(props.draft.structs.length ? ['struct','struct[]'] : []), ...rows.value.map(p => p.type)]))
+const requiredColumns = computed(() => rows.value.filter(p => p.required || p.identity).map(p => p.name))
 const identityProps = computed(() => {
   const keys = rows.value.filter(p => p.identity).map(p => p.name)
   const prior = existing?.identity_props ?? []
@@ -379,6 +365,7 @@ function semanticError() {
   for (const [i, p] of properties().entries()) {
     if (!idPattern.test(p.name) || names.has(p.name) || (p.enum && (p.enum.includes('') || new Set(p.enum).size !== p.enum.length)) ||
       (['struct','struct[]'].includes(p.type) && !p.struct_ref)) {
+      if (advanced.value) advanced.value.open = true
       fields.reveal(i)
       return '请检查第 ' + (i + 1) + ' 个属性的标识、枚举选项或结构体引用。标识和选项不能重复。'
     }
@@ -386,7 +373,7 @@ function semanticError() {
   }
   return ''
 }
-function close() { if (!busy.value) emit('close') }
+function close() { if (!busy.value && !generating.value) emit('close') }
 function reviewed(doc: OntologyDraft) {
   emit('reviewed', doc)
   stale.value = false
@@ -403,11 +390,14 @@ function go(i: number) {
   if (body.value) body.value.scrollTop = 0
 }
 async function advance() {
-  if (busy.value || (stale.value && step.value === 3)) return
+  if (busy.value || generating.value || (step.value === 0 && !method.value) || (stale.value && step.value === 3)) return
   error.value = ''
-  if (step.value === 0 || step.value === 3) error.value = endpointError()
+  if (step.value === 1 || step.value === 3) error.value = endpointError()
   if (!error.value && !locked && (step.value === 1 || step.value === 3)) error.value = mappingError()
   if (!error.value && (step.value === 2 || step.value === 3)) error.value = semanticError()
+  if (!error.value && step.value === 2 && !locked && mapping.value.mode === 'join_table' && join.value?.validate()) {
+    error.value = join.value.validate() + '。请返回「关联资源」核对。'
+  }
   if (error.value) return
   if (step.value < 3) return go(step.value + 1)
   busy.value = true
@@ -415,7 +405,6 @@ async function advance() {
     const edit: Edit = {
       ...form.value,
       mapping: locked ? existing?.mapping : mapping.value.mode !== 'unconfigured' || existing?.mapping ? mapping.value : undefined,
-      adjudication_mode: canSetPolicy.value && confirmation.value !== initialConfirmation ? confirmation.value : undefined,
       relation_properties: properties(), identity_props: identityProps.value,
       cardinality: existing && cardinalityCode(existing.cardinality) === form.value.cardinality ? existing.cardinality : form.value.cardinality
     }
@@ -428,20 +417,31 @@ async function advance() {
     busy.value = false
   }
 }
-onMounted(() => dialog.value?.showModal())
+onMounted(() => { initializeMapping(); dialog.value?.showModal() })
 </script>
 
 <style scoped>
-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(718px,95vw); max-width: 95vw; max-height: 94dvh; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 90px #0003; }
+dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(874px,95vw); max-width: 95vw; max-height: 94dvh; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 90px #0003; }
 dialog::backdrop { background: #0f172a65; }
-form { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr) auto; max-height: 92dvh; font-size: 13px; }
+form { display: grid; grid-template-columns: 165px minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; height: min(640px,92dvh); max-height: 92dvh; font-size: 13px; }
 header, footer, .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-header { padding: 18px 24px 12px; }
+header, footer { grid-column: 1 / -1; }
+header { padding: 14px 24px; border-bottom: 1px solid var(--line); }
+header button { border: none; font-size: 20px; padding: 0 6px; }
+.destination { padding: 16px; background: var(--paper-2); border-radius: 6px; }
+.destination p { margin-top: 5px; }
+details[open] { display: grid; gap: 12px; }
+.switch { padding: 0 4px; border: 0; color: var(--blue); }
+summary { cursor: pointer; color: var(--blue); }
+h3 { font-size: 13px; margin: 3px 0 0; }
 h2, p, dl { margin: 0; }
 h2 { font-size: 20px; }
-ol { margin: 0; padding: 0 22px; list-style: none; display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+ol { list-style: none; margin: 0; padding: 16px 10px; background: var(--paper-2); border-right: 1px solid var(--line); }
 small, p, dt { color: var(--muted); font-size: 12px; font-weight: 400; }
-ol button { width: 100%; min-height: 42px; color: var(--muted); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 4px; }
+ol li button { display: flex; gap: 9px; align-items: center; width: 100%; background: transparent; color: var(--muted); border: none; padding: 11px; }
+ol span { border-radius: 50%; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--line); }
+[aria-current=step] button span { color: white; background: #205ccc; border-color: transparent; }
+[aria-current=step] button { background: var(--accent-soft); }
 [aria-current=step] button { color: var(--blue); border-color: currentColor; font-weight: 650; opacity: 1; }
 .body { overflow-y: auto; padding: 20px 24px; overflow-wrap: anywhere; }
 fieldset { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); padding: 0; border: none; margin: 0; gap: 14px; }
@@ -455,9 +455,14 @@ button:hover:not(:disabled), button[aria-pressed=true] { color: var(--blue); bor
 button[aria-pressed=true] { background: var(--accent-soft); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
 ol button:disabled { opacity: 1; }
-.axes { align-items: start; }
-.axes small { line-height: 1.55; }
-.choices button { display: grid; text-align: left; gap: 3px; padding: 12px; }
+.choices button { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 14px; padding: 17px; text-align: left; min-height: 102px; }
+.radio { border-radius: 50%; width: 15px; height: 15px; border: 1px solid var(--muted); }
+[aria-pressed=true] .radio { border: 4px solid var(--blue); }
+.choices code { font-size: 12px; color: var(--muted); margin-left: 10px; }
+.choices strong { font-size: 15px; }
+.choices small { display: block; line-height: 1.65; margin-top: 5px; }
+.choices svg { color: var(--muted); }
+.choices [aria-pressed=true] svg { color: var(--blue); }
 label { display: grid; gap: 5px; min-width: 0; }
 .example, .attribute { border-radius: 6px; background: var(--paper-2); padding: 12px; }
 .attribute { display: grid; gap: 10px; }
@@ -470,11 +475,17 @@ footer { padding: 14px 24px; justify-content: flex-end; border-top: 1px solid va
 footer .error { width: 100%; max-height: 10dvh; overflow: auto; overflow-wrap: anywhere; }
 .error { color: var(--danger); }
 button.primary, button.primary:hover:not(:disabled) { background: #205ccc; border-color: #205ccc; color: white; min-width: 86px; }
+@media(max-width: 760px) {
+  form { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr) auto; }
+  ol { display: grid; grid-template-columns: repeat(4,1fr); padding: 4px; border-right: 0; }
+  ol li button { justify-content: center; padding: 10px 0; }
+  ol span { display: none; }
+}
 @media(max-width: 560px) {
   header, footer, .body { padding: 12px 14px; }
   ol { padding: 0 8px; font-size: 12px; }
   .pair { grid-template-columns: minmax(0,1fr); gap: 8px; }
-  .choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .choices button { padding: 8px; }
+  .choices button { grid-template-columns: 15px 1fr; gap: 10px; padding: 12px; }
+  .choices svg { display: none; }
 }
 </style>

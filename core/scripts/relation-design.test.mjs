@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  cardinalityCode, cardinalityDescription, cardinalityFilterKey, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, relationModel, relationSource, confirmationMode, supportsCardinality, relationStatus
+  cardinalityCode, cardinalityDescription, cardinalityFilterKey, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, nextHops, linkMethod, suggestLinkAPI, relationSource, confirmationMode, supportsCardinality, relationStatus
 } from '../web/src/fde/composables/relationDesign.ts'
 
 const post = { key: 'post', label: '任职', source: 'Person', target: 'Company', cardinality: 'M:N',
@@ -10,11 +10,12 @@ const control = { key: 'control', label: '控制', source: 'Person / Company', t
   source_types: ['Person', 'Company'], discovery: 'explicit_human_only' }
 
 test('activation checks are separate from definition and record counts', () => {
-  for (const [status, label] of [['blocked','阻止发布'], ['empty','来源 0 行'], ['checked','样本通过']]) {
-    assert.equal(relationStatus({ ...post, source_check: { status } }), label)
+  for (const status of ['blocked','empty','checked','warning']) {
+    assert.equal(relationStatus({ ...post, source_check: { status } }), '生效版本')
+    assert.equal(relationStatus({ ...post, changed: true, source_check: { status } }), '草稿')
   }
   assert.equal(relationStatus({ ...post, direction: '', source_check: { status: 'checked' } }), '待补定义')
-  assert.equal(relationStatus(post), '已定义')
+  assert.equal(relationStatus(post), '生效版本')
 })
 
 test('recognizes aliases without guessing the cardinality of polymorphic links', () => {
@@ -57,12 +58,12 @@ test('distinguishes directed, undirected and legacy bidirectional without invent
 })
 
 test('models, sources and adjudication are independent even for human-only discovery', () => {
-  assert.equal(relationModel(control), 'ordinary')
+  assert.equal(linkMethod(control), '')
   assert.equal(relationSource(control), 'unconfigured')
   assert.equal(confirmationMode(control), 'human_only')
   assert.equal(relationSource(post), 'unconfigured')
   assert.equal(confirmationMode(post), 'unconfigured')
-  assert.equal(relationStatus(post), '已定义')
+  assert.equal(relationStatus(post), '生效版本')
   assert.equal(relationSource({ discovery: 'rule_based' }), 'derived')
   assert.equal(relationSource({ link_kind: 'derived_clue' }), 'derived')
   assert.equal(relationSource({ mapping: {mode: 'direct'} }), 'direct')
@@ -71,7 +72,7 @@ test('models, sources and adjudication are independent even for human-only disco
     const link = { ...post, mapping: { mode }, adjudication_mode: 'human_confirm' }
     assert.equal(relationSource(link), mode)
     assert.equal(confirmationMode(link), 'human_confirm')
-    assert.equal(relationModel(link), mode === 'backing_object' ? 'backing_object' : 'ordinary')
+    assert.equal(linkMethod(link), ['manual', 'api'].includes(mode) ? '' : mode)
   }
 })
 
@@ -85,7 +86,7 @@ test('cardinality restricts mappings without assuming an input channel', () => {
 })
 
 test('does not label incomplete legacy relations as defined or count unsupported codes as valid', () => {
-  assert.equal(relationStatus(post), '已定义')
+  assert.equal(relationStatus(post), '生效版本')
   for (const field of ['key', 'label', 'source', 'target', 'forward_label', 'reverse_label', 'direction']) {
     assert.equal(relationStatus({ ...post, [field]: '  ' }), '待补定义', field)
   }
@@ -109,4 +110,12 @@ test('traversal follows only matching types and distinguishes the two directions
   assert.deepEqual(nextHops(post, true, model), [
     { via: ['Person'], link: control, reverse: false, to: ['Company'] }
   ])
+})
+
+test('new API names follow the direction label, with a stable key fallback for Chinese', () => {
+  assert.equal(suggestLinkAPI('Assigned Aircraft','flight_plane',false),'assignedAircraft')
+  assert.equal(suggestLinkAPI('任职企业','employment_record',false),'employmentRecord')
+  assert.equal(suggestLinkAPI('任职人员','employment_record',true),'employmentRecordReverse')
+  assert.equal(suggestLinkAPI('任职人员','',true),'')
+  assert.equal(suggestLinkAPI('任职人员','a'.repeat(128),true).length,100)
 })

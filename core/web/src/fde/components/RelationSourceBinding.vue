@@ -1,8 +1,8 @@
 <template>
-  <div ref="panel" class="binding">
+  <div class="binding">
     <div class="check">
       <div>
-        <strong :class="{ issue: blocked }">{{ blocked ? '来源检查未通过，不能发布' : '来源检查通过' }}</strong>
+        <strong>{{ relation.source_check?.status === 'blocked' ? '关联资源待完善' : '资源检查' }}</strong>
         <span>{{ relation.source_check?.detail }}</span>
       </div>
       <button v-if="draft.can_write && relation.can_bind_source" type="button" :aria-expanded="open" :disabled="busy"
@@ -10,32 +10,34 @@
     </div>
     <form v-if="open" aria-label="配置多对多数据" @submit.prevent="save">
       <fieldset :disabled="busy">
-        <legend>1　准备关联明细</legend>
-        <p>每行记录一对对象。先用下列业务标识匹配已有对象，再填写两端的对象 ID。</p>
-        <div v-for="side in sides" :key="side" class="key">
-          <code>{{ side === 'source' ? 'from_entity_id' : 'to_entity_id' }}</code>
-          <span>{{ side === 'source' ? '起点' : '终点' }} · {{ identifiers(side) }}</span>
-        </div>
-        <p v-if="required.length">另需同名列　{{ required.join('、') }}</p>
-        <p v-if="optional.length">可选属性　{{ optional.join('、') }}</p>
-        <p v-if="confirmationMode(relation) === 'human_only'">此关系须逐条人工认定。上传记录不会代替人工确认。</p>
-        <div class="tools">
-          <button type="button" @click="download">下载 CSV 模板</button>
-          <button type="button" :aria-expanded="uploading" @click="uploading = !uploading; file = undefined">从 CSV 新建数据集</button>
-        </div>
-        <div v-if="uploading" class="upload">
-          <p>上传会在数据目录保存文件信息、列和样本。请仅使用获准共享的 CSV，最大 10 MB。取消草稿不会删除数据集。</p>
-          <div class="tools">
-            <input type="file" aria-label="选择关联表 CSV" accept=".csv,text/csv" @change="selectFile">
-            <button type="button" :disabled="!file" @click="upload">上传到目录</button>
-          </div>
-        </div>
-      </fieldset>
-      <fieldset :disabled="busy">
-        <legend>2　选择数据集并核对两端</legend>
+        <legend>关联表与主键映射</legend>
         <RelationJoinMapping :key="imported" v-model="mapping" ref="join" :identity-props="relation.identity_props || []"
-          :source="entity(relation.source)" :target="entity(relation.target)" />
+          :draft="draft" :required-columns="required" @generating="busy = $event"
+          :source="single('source')" :target="single('target')" />
       </fieldset>
+      <details>
+        <summary>使用 CSV 准备关联表</summary>
+        <fieldset :disabled="busy">
+          <p>每行填写一对对象标识。联合类型使用规范实体 ID。</p>
+          <div v-for="side in sides" :key="side" class="key">
+            <code>{{ side === 'source' ? 'from_entity_id' : 'to_entity_id' }}</code>
+            <span>{{ side === 'source' ? '起点' : '终点' }} · {{ identifiers(side) }}</span>
+          </div>
+          <p v-if="required.length">另需同名列　{{ required.join('、') }}</p>
+          <p v-if="optional.length">可选属性　{{ optional.join('、') }}</p>
+          <div class="tools">
+            <button type="button" @click="download">下载 CSV 模板</button>
+            <button type="button" :aria-expanded="uploading" @click="uploading = !uploading; file = undefined">从 CSV 新建数据集</button>
+          </div>
+          <div v-if="uploading" class="upload">
+            <p>上传会在数据目录保存文件信息、列和样本。请仅使用获准共享的 CSV，最大 10 MB。取消草稿不会删除数据集。</p>
+            <div class="tools">
+              <input type="file" aria-label="选择关联表 CSV" accept=".csv,text/csv" @change="selectFile">
+              <button type="button" :disabled="!file" @click="upload">上传到目录</button>
+            </div>
+          </div>
+        </fieldset>
+      </details>
       <p v-if="error" role="alert" class="issue">{{ error }}</p>
       <div class="tools">
         <button class="primary" :disabled="busy || conflict || !join || !!join.validate()">{{ busy ? '处理中…' : '校验并保存来源' }}</button>
@@ -46,30 +48,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { importFactoryDataset } from '../api/factoryWorkspace.api'
 import { bindRelationDataset, DesignError, type DesignRelation, type OntologyDraft, type RelationMapping } from '../api/ontologyDesign.api'
-import { confirmationMode, endpointKeys } from '../composables/relationDesign'
+import { endpointKeys } from '../composables/relationDesign'
 import RelationJoinMapping from './RelationJoinMapping.vue'
 
 const props = defineProps<{ relation: DesignRelation; draft: OntologyDraft }>()
 const emit = defineEmits<{ saved: [doc: OntologyDraft] }>()
 const sides = ['source', 'target'] as const
 const open = ref(false)
-const panel = ref<HTMLElement>()
-defineExpose({ async configure() {
-  if (!props.draft.can_write || !props.relation.can_bind_source) return
-  open.value = true
-  await nextTick()
-  panel.value?.scrollIntoView({ block: 'start' })
-} })
 const busy = ref(false)
 const conflict = ref(false)
 const file = ref<File>()
 const uploading = ref(false)
 const imported = ref('')
 const error = ref('')
-const blocked = computed(() => props.relation.source_check?.status === 'blocked')
 const join = ref<InstanceType<typeof RelationJoinMapping>>()
 const mapping = ref<RelationMapping>(props.relation.mapping?.mode === 'join_table'
   ? { ...props.relation.mapping } : { mode: 'join_table' })
@@ -77,6 +71,10 @@ const required = computed(() => [...new Set([...(props.relation.identity_props ?
   ...(props.relation.relation_properties ?? []).filter(p => p.required).map(p => p.name)])])
 const optional = computed(() => (props.relation.relation_properties ?? []).map(p => p.name).filter(name => !required.value.includes(name)))
 const entity = (key: string) => props.draft.entities.find(e => e.key === key)
+function single(side: typeof sides[number]) {
+  const types = endpointKeys(props.relation, side)
+  return types.length === 1 && types[0] ? entity(types[0]) : undefined
+}
 function identifiers(side: typeof sides[number]) {
   return endpointKeys(props.relation, side).map(key => {
     const item = entity(key)
@@ -145,6 +143,7 @@ async function save() {
 </script>
 
 <style scoped>
+summary { color: var(--blue); cursor: pointer; }
 .binding { scroll-margin-top: 76px; margin-top: 14px; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; }
 .check, .tools, .key { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .check { justify-content: space-between; background: var(--paper-2); padding: 12px 14px; border-radius: 7px; }

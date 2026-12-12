@@ -12,6 +12,8 @@
         </div>
       </div>
       <div class="toolbar">
+        <button v-if="kind === 'relation' && !selected && draft?.relations.some(r => r.source_check)"
+          :aria-expanded="showChecks" @click="showChecks = !showChecks">变更检查</button>
         <button :disabled="loading" @click="load()">刷新</button>
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
           {{ downloading ? '导出中…' : '导出草稿 YAML' }}
@@ -37,27 +39,30 @@
       <ListPagination v-if="showChanges && draft.dirty" v-bind="changePage.controls" label="草稿改动分页" />
       <div class="workspace">
         <section v-if="!selected" class="catalog" :class="{ relations: kind === 'relation' }" aria-label="本体定义目录">
+          <section v-if="kind === 'relation' && showChecks" class="review" aria-label="关系变更检查">
+            <header><strong>关联资源检查</strong><button class="text" @click="showChecks = false">收起</button></header>
+            <p>检查当前草稿中的所有关系。切换模型包时，系统将重新校验关联资源。有效的空表允许用于定义关系。</p>
+            <p v-if="!checkPage.items.length">当前检查没有返回待处理项。</p>
+            <button v-for="(r,i) in checkPage.items" :key="r.key+i" class="review-item" @click="openDefinition('relation', r.key, r)">
+              <span>{{ r.source_check?.status === 'blocked' ? '需修正' : '提示' }}</span>
+              <strong>{{ r.label }}</strong><span>{{ r.source_check?.detail }}</span>
+            </button>
+            <ListPagination v-bind="checkPage.controls" label="关系变更检查分页" />
+          </section>
           <div class="catalog-bar">
             <label class="catalog-search">
               <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
               <input ref="searchBox" v-model="filters[kind]" type="search" :placeholder="kind === 'relation' ? '搜索关系、两端对象或 API 名称' : '搜索名称或标识'" aria-label="搜索名称或标识" />
             </label>
             <template v-if="kind === 'relation'">
-              <select v-model="filters.links.model" aria-label="按关系建模筛选">
-                <option value="">全部建模方式</option>
-                <option v-for="(name, key) in models" :key="key" :value="key">{{ name }}</option>
-              </select>
-              <select v-model="filters.links.source" aria-label="按数据来源筛选">
-                <option value="">全部数据来源</option>
-                <option v-for="(name, key) in sources" :key="key" :value="key">{{ name }}</option>
-              </select>
-              <select v-model="filters.links.confirmation" aria-label="按确认机制筛选">
-                <option value="">全部确认机制</option>
-                <option v-for="(name, key) in confirmations" :key="key" :value="key">{{ name }}</option>
+              <select v-model="filters.links.method" aria-label="按关联方式筛选">
+                <option value="">全部关联方式</option>
+                <option v-for="(name,key) in methods" :key="key" :value="key">{{ name }}</option>
+                <option value="other">其他或未指定</option>
               </select>
               <select v-model="filters.links.status" aria-label="按关系状态筛选">
                 <option value="">全部状态</option>
-                <option v-for="state in ['阻止发布','来源 0 行','样本通过','已定义','待补定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
+                <option v-for="state in ['生效版本','草稿','待补定义','待补数量关系']" :key="state">{{ state }}</option>
               </select>
               <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
             </template>
@@ -69,40 +74,35 @@
               :aria-pressed="filters.links.cardinality === choice.value" @click="filters.links.cardinality = choice.value">
               {{ choice.label }} <small>{{ choice.count }}</small>
             </button>
-            <button v-if="blockedLinks" class="blocked-filter" type="button"
-              :aria-pressed="filters.links.status === '阻止发布'" @click="toggleBlocked">
-              来源检查未通过 {{ blockedLinks }} 项
-            </button>
           </div>
           <p v-if="kind === 'relation' && draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
           <p v-if="selectionNotice" class="notice" role="status">{{ selectionNotice }}</p>
           <div v-if="visible.length" class="items">
             <div class="columns" aria-hidden="true">
               <span>{{ nouns[kind] }}名称</span>
-              <span>{{ kind === 'entity' ? '主键' : kind === 'relation' ? '起点与终点' : '来源' }}</span>
-              <span>{{ kind === 'entity' ? '属性' : kind === 'relation' ? '数量关系' : '字段' }}</span>
               <template v-if="kind === 'relation'">
-                <span>关系建模</span><span>数据来源</span><span>确认机制</span>
+                <span>起点</span><span>数量关系</span><span>终点</span><span>关联方式</span><span>状态</span>
               </template>
-              <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '状态' : '引用位置' }}</span>
+              <template v-else>
+                <span>{{ kind === 'entity' ? '主键' : '来源' }}</span>
+                <span>{{ kind === 'entity' ? '属性' : '字段' }}</span>
+                <span>{{ kind === 'entity' ? '关联关系' : '引用位置' }}</span>
+              </template>
             </div>
             <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
-              :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i, $event)">
-              <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
+              :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i)">
+              <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed && kind !== 'relation'" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
               <template v-if="'properties' in item">
                 <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
                 <span>{{ item.properties.length }} 个属性</span>
                 <span>{{ relationCounts.get(item.key) || 0 }} 条关系</span>
               </template>
               <template v-else-if="'cardinality' in item">
-                <span class="ends">{{ endpoint(item, 'source') }} <span :aria-label="directionLabel(item.direction)">{{ directionSymbol(item.direction) }}</span> {{ endpoint(item, 'target') }}
-                  <small>{{ directionLabel(item.direction) }}</small></span>
-                <span :class="{ multiplicity: !!item.cardinality }">{{ cardinalityLabel(item.cardinality) }}</span>
-                <span class="model-kind">{{ models[relationModel(item)] }}</span>
-                <span class="source-kind" :class="{ bindable: item.can_bind_source && !item.mapping && draft.can_write }"
-                  :title="item.source_check?.detail || sourceHelp[relationSource(item)]">{{ item.can_bind_source && !item.mapping && draft.can_write ? '配置关联表' : sources[relationSource(item)] }}</span>
-                <span class="policy-kind" :title="confirmationHelp[confirmationMode(item)]">{{ confirmations[confirmationMode(item)] }}</span>
-                <span class="link-state" :title="item.source_check?.detail">{{ relationStatus(item) }}<small>{{ item.readonly && item.can_bind_source && draft.can_write ? '结构只读' : access(item) }}</small></span>
+                <span class="from">{{ endpoint(item, 'source') }}</span>
+                <span class="multiplicity" :title="directionLabel(item.direction)">{{ cardinalityLabel(item.cardinality) }}</span>
+                <span class="to">{{ endpoint(item, 'target') }}</span>
+                <span class="method" :title="item.mapping?.dataset || item.mapping?.bridge_entity || ''">{{ methodLabel(item) }}</span>
+                <span class="link-state" :class="{ edited: item.changed }">{{ relationStatus(item) }}</span>
               </template>
               <template v-else>
                 <span>{{ item.builtin ? '内置 · 只读' : '自定义' }}</span>
@@ -130,11 +130,11 @@
                 <code>{{ selected.key }}</code>
               </div>
               <div v-if="draft.can_write && !relation?.readonly && !struct?.builtin" class="toolbar">
-                <button @click="editSelected">编辑{{ nouns[kind] }}</button>
+                <button @click="editSelected()">编辑{{ nouns[kind] }}</button>
                 <button v-if="!struct?.references.length && !relation?.structure_lock" class="red" @click="remove(kind, selected)">删除</button>
               </div>
             </div>
-            <p class="description">{{ selected.description || '尚未填写业务说明' }}</p>
+            <p v-if="!relation" class="description">{{ selected.description || '尚未填写业务说明' }}</p>
             <div v-if="entity" class="identity">
               <span>主键　<code>{{ entity.primary_keys.join(' + ') || '未指定' }}</code></span>
               <span v-if="entity.primary_display">标题属性　<code>{{ entity.primary_display }}</code></span>
@@ -229,7 +229,7 @@
             </div>
             <ListPagination v-bind="detailRefs.controls" label="结构体引用分页" />
           </template>
-          <RelationDetails v-if="relation" ref="relationDetails" :relation="relation" :draft="draft"
+          <RelationDetails v-if="relation" :key="relation.key" :relation="relation" @choose-method="editSelected(true)" :draft="draft"
             @saved="onSaved($event, { kind: 'relation', action: 'update', key: relation.key })"
             @entity="openDefinition('entity', $event)" @relation="openDefinition('relation', $event.key, $event)" />
         </article>
@@ -237,7 +237,7 @@
       <ObjectTypeWizard v-if="draft.object_wizard && editor?.action === 'create' && editor.kind === 'entity'"
         :draft="draft" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <RelationWizard v-else-if="draft.relation_design && editor && editor.action !== 'reset' && editor.kind === 'relation' && editor.action !== 'delete'"
-        :draft="draft" :command="editor" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
+        :draft="draft" :command="editor" :choose-first="chooseFirst" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <OntologyDesignEditor v-else-if="editor" :draft="draft" :command="editor" @close="editor = null"
         @saved="onSaved" @reviewed="onReviewed" />
     </template>
@@ -247,7 +247,7 @@
 <script setup lang="ts">
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
-import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, models, relationModel, relationSource, relationStatus, sources, sourceHelp, confirmationMode, confirmations, confirmationHelp } from '../composables/relationDesign'
+import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methods, methodLabel, linkMethod, relationStatus } from '../composables/relationDesign'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
@@ -338,29 +338,23 @@ const list = (which: CatalogKind): Entry[] => (which === 'struct' ? draft.value?
 const entityLabels = computed(() => new Map(draft.value?.entities.map(e => [e.key, e.label])))
 const endpoint = (r: DesignRelation, side: 'source' | 'target') =>
   endpointKeys(r, side).map(k => entityLabels.value.get(k) ?? k).join(' / ')
-const access = (r: DesignRelation) => r.readonly || !draft.value?.can_write ? '只读' : r.structure_lock ? '结构锁定' : '可编辑'
 const hasFilters = computed(() => !!filters[kind.value].trim() || (kind.value === 'relation' && Object.values(filters.links).some(Boolean)))
 function clearLinkFilters() {
   filters.relation = ''
   filters.links = emptyCatalogFilters().links
 }
-const blockedLinks = computed(() => draft.value?.relations.filter(r => r.source_check?.status === 'blocked').length)
-function toggleBlocked() {
-  const on = filters.links.status === '阻止发布'
-  clearLinkFilters()
-  if (!on) filters.links.status = '阻止发布'
-}
+const showChecks = ref(false)
+const checkPage = useLocalList(() => (draft.value?.relations ?? []).filter(r =>
+  r.source_check?.status === 'warning' || r.source_check?.status === 'blocked'), () => draft.value?.revision)
 const matchingLinks = computed(() => {
   const term = filters.relation.trim().toLowerCase()
-  const { model, source, confirmation, status } = filters.links
+  const { method, status } = filters.links
   return (draft.value?.relations ?? []).filter(item => {
-    if (model && model !== relationModel(item)) return false
-    if (source && source !== relationSource(item)) return false
-    if (confirmation && confirmation !== confirmationMode(item)) return false
-    if (status && status !== relationStatus(item) && status !== access(item)) return false
+    if (method && method !== (linkMethod(item) || 'other')) return false
+    if (status && status !== relationStatus(item)) return false
     return !term || [item.label, item.key, item.source, item.target, endpoint(item, 'source'), endpoint(item, 'target'),
       item.forward_label, item.reverse_label, item.forward_api, item.reverse_api, cardinalityLabel(item.cardinality),
-      item.mapping?.dataset, models[relationModel(item)], sources[relationSource(item)], confirmations[confirmationMode(item)]].join(' ').toLowerCase().includes(term)
+      item.mapping?.dataset, item.mapping?.bridge_entity, methodLabel(item)].join(' ').toLowerCase().includes(term)
   })
 })
 const visible = computed<Entry[]>(() => {
@@ -399,15 +393,9 @@ const relationCounts = computed(() => {
   return counts
 })
 
-const relationDetails = ref<InstanceType<typeof RelationDetails>>()
-async function openFromList(item: Entry, index: number, event: MouseEvent) {
-  const configure = event.target instanceof Element && event.target.classList.contains('bindable')
+function openFromList(item: Entry, index: number) {
   lastRow = { kind: kind.value, key: item.key, index, scroll: window.scrollY }
   openDefinition(kind.value, item.key, item)
-  if (configure) {
-    await nextTick()
-    relationDetails.value?.configure()
-  }
 }
 
 watch(selected, async (next, previous) => {
@@ -514,6 +502,7 @@ function showRouteSelection(openRequested: boolean) {
 }
 
 function create(which: Kind) {
+  chooseFirst.value = false
   if (which === 'property' && !entity.value) return
   const fields = { action: 'create' as const, key: '', label: '', description: '' }
   if (which === 'entity') {
@@ -535,7 +524,9 @@ function create(which: Kind) {
   }
 }
 
-function editSelected() {
+const chooseFirst = ref(false)
+function editSelected(method = false) {
+  chooseFirst.value = method
   const current = selected.value
   if (!current) return
   const fields = { action: 'update' as const, key: current.key, label: current.label, description: current.description }
@@ -726,51 +717,42 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .relations .catalog-bar .muted { margin-left: auto; }
 .quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 20px; font-size: 13px; color: var(--muted); }
 .quantities span { margin-right: 6px; }
-.quantities .blocked-filter { margin-left: auto; color: var(--danger); }
-.relations .bindable { color: var(--blue); }
 .quantities button { padding: 5px 9px; }
 .quantities small { margin-left: 4px; font-size: 12px; }
 .quantities [aria-pressed=true] { background: var(--accent-soft); color: var(--blue); border-color: currentColor; }
 .quantities [aria-pressed=true] small { color: inherit; }
-.relations .ends span { color: var(--blue); }
-.relations .ends small { display: block; font-size: 11px; }
 button.primary:disabled, button.text:disabled { opacity: .6; }
 .relations .name code { font-size: 11.5px; }
 .multiplicity { font-weight: 550; color: var(--blue); font-variant-numeric: tabular-nums; }
-.link-state small { display: block; font-size: 11px; }
-@container (min-width: 930px) {
-  .relations .item, .relations .columns {
-    grid-template-columns: minmax(135px,1.4fr) minmax(160px,1.8fr) minmax(81px,.78fr) minmax(80px,.78fr) minmax(78px,.85fr) minmax(82px,.91fr) minmax(55px,.54fr) 12px;
-    gap: 12px; padding-inline: 18px;
-  }
+.review { border-bottom: 1px solid var(--line); padding: 16px 20px; max-height: 42dvh; overflow: auto; font-size: 13px; }
+.review header { display: flex; align-items: center; justify-content: space-between; }
+.review p { color: var(--muted); }
+.review-item { display: flex; flex-wrap: wrap; width: 100%; gap: 6px 14px; text-align: left; border: none; border-top: 1px solid var(--line); border-radius: 0; }
+.review-item > :first-child, .link-state.edited { color: var(--blue); }
+.relations .item, .relations .columns {
+  grid-template-columns: minmax(140px,1.34fr) minmax(125px,1.4fr) minmax(84px,.8fr) minmax(120px,1.3fr) minmax(76px,.76fr) minmax(64px,.6fr) 12px;
+  column-gap: 12px;
 }
-@container (max-width: 929px) {
+@container (max-width: 824px) {
   .relations .catalog-search { flex-basis: 100%; max-width: none; }
   .relations .columns { display: none; }
-  .relations .item { display: grid; grid-template-columns: minmax(120px,1.1fr) minmax(0,1.9fr) 96px 62px 12px; gap: 6px 12px; padding: 13px 16px; }
-  .relations .ends { grid-column: 2; grid-row: 1; }
-  .relations .name { grid-row: 1; }
-  .relations .multiplicity { grid-column: 3; grid-row: 1; }
-  .relations .link-state { grid-column: 4; grid-row: 1; }
-  .relations .arrow-icon { grid-column: 5; grid-row: 1; }
-  .relations .model-kind { grid-column: 1; }
-  .relations .source-kind { grid-column: 2; }
-  .relations .policy-kind { grid-column: 3 / 5; }
-  .relations .model-kind, .relations .source-kind, .relations .policy-kind { font-size: 12px; }
-  .relations .source-kind::before { content: "来源 · "; }
-  .relations .policy-kind::before { content: "确认 · "; }
+  .relations .item { grid-template-columns: 1fr 90px 1fr 12px; gap: 8px; padding: 12px 14px; }
+  .relations .name, .relations .method, .relations .link-state, .relations .arrow-icon { grid-row: 1; }
+  .relations .method { grid-column: 2; }
+  .relations .link-state { grid-column: 3; }
+  .relations .arrow-icon { grid-column: 4; }
+  .relations .from::before { content: "起点 · "; }
+  .relations .to::before { content: "终点 · "; }
 }
 @container (max-width: 539px) {
   .quantities { padding-inline: 14px; }
   .quantities span { width: 100%; }
   .quantities button { font-size: 12px; padding: 5px 7px; }
-  .relations .ends { width: 100%; }
-  .relations .ends small { display: inline; margin-left: 6px; }
-  .link-state small { display: inline; margin-left: 6px; }
   .relations select { flex: 1 0 45%; min-width: 0; max-width: calc(50% - 4px); font-size: 12px; padding-inline: 4px; }
   .relations .item { display: flex; padding: 14px 32px 14px 14px; }
-  .relations .item .ends { order: 0; }
-  .relations .link-state { width: 100%; }
+  .relations .from, .relations .to { width: 100%; }
+  .relations .multiplicity { order: 1; }
+  .relations .method, .relations .link-state { order: 2; }
 }
 @container (max-width: 710px) {
   .catalog-bar { padding: 12px 14px; }
