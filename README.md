@@ -13,7 +13,9 @@
 |命令|用途|
 |---|---|
 |`make build`、`make run`|在 core 构建和启动服务，产物位于 core/bin|
-|`make check`|产品布局、脚本测试、Go 静态检查、测试与构建|
+|`make check`|产品布局、脚本测试、Go 静态检查、平台测试与构建，独立于行业方案|
+|[分层测试](core/testing/README.md)|`make test-unit`、`make test-contract`、`make test-integration`、`make test-e2e`|
+|`make test-industry`、`make test-localpack`|单独验收行业方案和开发机安装的模型包|
 |`make web`、`make web-check`、`make web-build`|启动前端、检查 Web 类型、构建生产包|
 |`make solutions-check`|用 Ruby 和 Python 检查方案清单、工具和转换测试|
 |`make solutions-check-local`|额外核验本地受限样本、完整提取和分析库|

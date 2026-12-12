@@ -19,8 +19,9 @@ func testModel() *schema.OntologyModel {
 				Description:    "车型配置",
 				IdentityFields: []string{"brand", "model_series"},
 				Properties: map[string]schema.PropertyDef{
-					"brand":       {Type: "string", Required: true},
-					"guide_price": {Type: "float", Required: true},
+					"brand":        {Type: "string", Required: true},
+					"model_series": {Type: "string", Required: true},
+					"guide_price":  {Type: "float", Required: true},
 				},
 			},
 		},

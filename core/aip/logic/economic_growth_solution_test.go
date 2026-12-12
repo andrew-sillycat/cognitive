@@ -1,3 +1,5 @@
+//go:build industry
+
 package logic
 
 import (
