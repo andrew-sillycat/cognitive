@@ -40,8 +40,8 @@
               <input ref="search" v-model="term" type="search" placeholder="搜索名称或标识" aria-label="搜索记录">
             </label>
           </div>
-          <nav aria-label="选择记录">
-            <router-link v-for="r of filtered" :key="r.id" :to="locationFor(r.id)" custom v-slot="{ href, navigate }">
+          <nav ref="recordList" :key="recordOffset" class="records" aria-label="选择记录">
+            <router-link v-for="r of recordPage" :key="r.id" :to="locationFor(r.id)" custom v-slot="{ href, navigate }">
               <a :href="href" :aria-current="selected?.id === r.id ? 'page' : undefined" class="entry" @click="navigate">
                 <span>{{ r.label || r.id }}<code>{{ r.id }}</code></span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
@@ -49,6 +49,7 @@
             </router-link>
             <div v-if="!filtered.length" class="no-match">没有匹配的记录。<button @click="term = ''">清除搜索</button></div>
           </nav>
+          <ListPagination v-model:offset="recordOffset" v-model:limit="recordLimit" :total="filtered.length" label="记录分页" />
         </aside>
         <article ref="detail" tabindex="-1" aria-label="记录详情">
           <router-link v-if="recordId" :to="locationFor()" custom v-slot="{ href, navigate }">
@@ -65,8 +66,8 @@
             <table aria-label="已发布字段与证据">
               <thead><tr><th>字段</th><th>当前值</th><th>证据来源</th></tr></thead>
               <tbody>
-                <template v-for="(field, i) in snapshot.fields" :key="field.path">
-                  <tr v-if="field.parent !== snapshot.fields[i - 1]?.parent" class="group">
+                <template v-for="(field, i) in fieldPage" :key="field.path">
+                  <tr v-if="field.parent !== fieldPage[i - 1]?.parent" class="group">
                     <th colspan="3">{{ field.parent || '基础属性' }}<span v-if="field.group"> · {{ field.group }}</span></th>
                   </tr>
                   <tr class="field">
@@ -77,6 +78,7 @@
                 </template>
               </tbody>
             </table>
+            <ListPagination v-model:offset="fieldOffset" v-model:limit="fieldLimit" :total="snapshot.fields.length" label="已发布字段分页" />
           </template>
           <div v-else-if="recordId" class="notice" role="alert">
             <h2>这条记录不可用</h2>记录已移除或不在当前发布范围内。请返回列表重新选择。
@@ -98,6 +100,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import { useEventListener } from '@vueuse/core'
 import { sceneCatalog, sceneRecords, SceneError, type SceneField, type SceneRecord } from '../api/sceneViews.api'
+import ListPagination from '../components/ListPagination.vue'
+import { useScenePages } from '../composables/scenePages'
 import { publicationStamp, publishedSceneLink } from '../composables/publishedSceneLink'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
@@ -129,6 +133,11 @@ const filtered = computed(() => {
   const q = term.value.trim().toLowerCase()
   return snapshot.value?.records.filter(r => (r.label + ' ' + r.id).toLowerCase().includes(q)) || []
 })
+watch(recordId, () => {
+  if (selected.value && !filtered.value.includes(selected.value)) term.value = ''
+})
+const { page: recordPage, offset: recordOffset, limit: recordLimit, list: recordList } = useScenePages(filtered, selected)
+const { page: fieldPage, offset: fieldOffset, limit: fieldLimit } = useScenePages(computed(() => snapshot.value?.fields ?? []))
 const key = computed(() => JSON.stringify([
   viewId.value, route.query.base, route.query.revision, route.query.stamp, workspaceQuery(route.query),
   'record' in route.query && !recordId.value.trim()
@@ -259,6 +268,7 @@ watch(key, () => {
   void load()
 }, { immediate: true })
 watch(recordId, async id => {
+  fieldOffset.value = 0
   clearAssistant()
   await nextTick()
   if (id) {
@@ -313,7 +323,8 @@ aside { border-right:var(--border) }
 .list-title h2 { font-size:16px }
 label { border:var(--border); border-radius:6px; padding:7px 10px; gap:7px; margin-top:12px; color:var(--muted) }
 .list-top input[type="search"] { font:inherit; color:var(--ink); background:transparent !important; width:100%; border:0; padding:0; outline:0 }
-nav { display:grid; align-content:start; gap:3px; padding:0 9px 10px; max-height:calc(100dvh - 330px); min-height:180px; overflow:auto }
+aside .pager { margin:0 12px 12px }
+.records { display:grid; align-content:start; gap:3px; padding:0 9px 10px; max-height:calc(100dvh - 330px); min-height:180px; overflow:auto }
 a { color:inherit; text-decoration:none }
 .entry { padding:12px; border-radius:6px; font-weight:550; overflow-wrap:anywhere }
 .entry svg { width:15px; color:var(--muted) }
@@ -345,7 +356,7 @@ thead th:nth-child(2) { width:25% }
   .workspace:not(.has-selection) article, .has-selection aside { display:none }
   .back { display:inline-flex }
   aside { border:0 }
-  nav { max-height:none }
+  .records { max-height:none }
   article { padding:18px }
 }
 @container (max-width:590px) {

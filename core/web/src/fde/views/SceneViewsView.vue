@@ -13,8 +13,8 @@
     <div v-if="catalog" class="split">
       <aside aria-label="视图目录">
         <div class="row"><h3>视图目录</h3><small>{{ catalog.views.length }}</small></div>
-        <div class="entries">
-          <button v-for="view in catalog.views" :key="view.id" class="entry" :aria-pressed="current === view"
+        <div ref="directory" :key="viewOffset" class="entries">
+          <button v-for="view in viewPage" :key="view.id" class="entry" :aria-pressed="current === view"
             :disabled="busy" @click="selectView(view)">
             <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M8 8v9"/>
@@ -23,6 +23,7 @@
           </button>
           <p v-if="!catalog.views.length" class="muted">暂无视图</p>
         </div>
+        <ListPagination v-model:offset="viewOffset" v-model:limit="viewLimit" :total="catalog.views.length" label="视图目录分页" />
       </aside>
 
       <article v-if="draft">
@@ -139,8 +140,8 @@
               <tr><th>字段</th><th>{{ record ? '当前值' : '类型' }}</th><th v-if="record">证据来源</th></tr>
             </thead>
             <tbody>
-              <template v-for="(path, i) in shownFields" :key="path">
-                <tr v-if="groupName(path) !== groupName(shownFields[i - 1])" class="section-row">
+              <template v-for="(path, i) in fieldPage" :key="path">
+                <tr v-if="groupName(path) !== groupName(fieldPage[i - 1])" class="section-row">
                   <th class="divider" :colspan="record ? 3 : 2">
                     {{ groupName(path) }}
                     <router-link v-if="fieldMap.get(path)?.group" :to="{ name: 'CognitiveOntologyDesign', query: { category: 'struct', struct: fieldMap.get(path)?.group } }">查看结构体</router-link>
@@ -155,6 +156,7 @@
               </template>
             </tbody>
           </table>
+          <ListPagination v-model:offset="fieldOffset" v-model:limit="fieldLimit" :total="shownFields.length" label="视图字段分页" />
         </template>
       </article>
       <article v-else class="empty">
@@ -168,6 +170,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import ListPagination from '../components/ListPagination.vue'
+import { useScenePages } from '../composables/scenePages'
 import { publicationStamp, publishedSceneLink } from '../composables/publishedSceneLink'
 import { useMessage } from 'naive-ui'
 import {
@@ -179,6 +183,8 @@ const route = useRoute()
 const message = useMessage()
 const catalog = shallowRef<SceneCatalog>()
 const current = shallowRef<SceneView>()
+const { page: viewPage, offset: viewOffset, limit: viewLimit, list: directory } =
+  useScenePages(computed(() => catalog.value?.views ?? []), current)
 const stamp = ref('')
 const linkError = ref('')
 watch(current, async (view, _, cleanup) => {
@@ -209,6 +215,8 @@ let lastRecord: { base: string; entity: string; id: string } | undefined
 const modelName = computed(() => catalog.value?.domain === 'njcb_corporate_credit_dd' ? '对公授信尽调' : catalog.value?.domain)
 const canSave = computed(() => !busy.value && !!draft.value?.name.trim() && !!draft.value.fields.length)
 const shownFields = computed(() => current.value?.published_revision ? current.value.published_fields ?? [] : current.value?.fields ?? [])
+const { page: fieldPage, offset: fieldOffset, limit: fieldLimit } = useScenePages(shownFields)
+watch(recordId, () => { fieldOffset.value = 0 })
 const entity = (key?: string) => catalog.value?.entities.find(e => e.key === key)
 const entityName = (key: string) => entity(key)?.label || key
 const fieldMap = computed(() => new Map(entity(draft.value?.entity ?? current.value?.entity)?.fields.map(f => [f.path, f])))
@@ -405,7 +413,8 @@ button.danger { border-color:transparent; color:var(--sv-danger) }
 .split { display:grid; grid-template-columns:clamp(210px,24%,262px) minmax(0,1fr); min-height:calc(100vh - 72px) }
 aside { padding:22px 12px; border-right:1px solid var(--sv-line) }
 aside .row { margin:0 10px 16px }
-.entries { display:flex; flex-direction:column; gap:4px }
+.entries { display:flex; flex-direction:column; gap:4px; max-height:max(230px,calc(100dvh - 280px)); overflow:auto }
+.entries .entry { flex:none }
 .entry { border:0; width:100%; font-size:14px; gap:10px; padding:11px; text-align:left; justify-content:flex-start; align-items:flex-start; overflow-wrap:anywhere }
 .entry svg { flex:none; margin-top:3px }
 .entry small,td code,.choice code,.ordered code { display:block; margin-top:2px; font-weight:400 }
