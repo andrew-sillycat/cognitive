@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1120" viewBox="0 0 1680 1120" role="img" aria-label="全局架构  /  从合同原件到复核回执">
+<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#142f46}.node:hover rect,.node:focus rect{stroke:#087f79;stroke-width:3}.node:focus{outline:none}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486378"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fa"/><path d="M0 0H1680V8H0Z" fill="#107771"/>
+<text x="54" y="48" font-size="17" style="fill:#107771" text-anchor="start" font-weight="650">COGNITIVE    /    PALANTIR  研究     •     参考设计</text>
+<text x="1626" y="48" font-size="17" style="fill:#4c6477" text-anchor="end" font-weight="550">2026.12.12      /      01</text>
+<text x="54" y="105" font-size="42" style="fill:#142f46" text-anchor="start" font-weight="700">全局架构  /  从合同原件到复核回执</text>
+<text x="54" y="146" font-size="22" style="fill:#486378" text-anchor="start" font-weight="450">沿箭头阅读三条路径。数据进入本体，助手读取获准的事实，审核人确认后才发起业务变更。</text>
+<text x="62" y="195" font-size="22" style="fill:#126961" text-anchor="start" font-weight="650">01    数据接入与本体构建</text>
+<text x="1618" y="195" font-size="18" style="fill:#9b4237" text-anchor="end" font-weight="500">源行缺失或身份冲突  →  对应记录转人工核验</text>
+<g class="node" data-key="Source" tabindex="0" role="button" aria-label="数据源">
+<rect x="62" y="211" width="287" height="149" rx="12" fill="#fcece9" stroke="#bc695c" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="80" y="241" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">01   /   输入</text>
+<text x="80" y="278" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">来源系统</text>
+<text x="80" y="312" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">租赁台账 · 合同原件</text>
+<text x="80" y="342" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">M2 · 租约第 3 页</text>
+</g>
+<path d="M357 293h120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="417" y="279" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">原始材料</text>
+<g class="node" data-key="Batch" tabindex="0" role="button" aria-label="加工批次">
+<rect x="485" y="211" width="287" height="149" rx="12" fill="#ebf3fc" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="503" y="241" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">02   /   集成</text>
+<text x="503" y="278" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">接入与加工</text>
+<text x="503" y="312" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">连接器 · 质量检查 · 映射</text>
+<text x="503" y="342" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">记录来源批次 B18</text>
+</g>
+<path d="M780 293h120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="840" y="279" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">候选记录</text>
+<g class="node" data-key="Object" tabindex="0" role="button" aria-label="对象实例">
+<rect x="908" y="211" width="287" height="149" rx="12" fill="#ebf3fc" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="926" y="241" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">03   /   语义</text>
+<text x="926" y="278" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">本体与身份</text>
+<text x="926" y="312" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">类型 · 关系 · 断言 · 裁决</text>
+<text x="926" y="342" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">核对权证后关联 F7</text>
+</g>
+<path d="M1203 293h120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1263" y="279" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">确认事实</text>
+<g class="node" data-key="Fact" tabindex="0" role="button" aria-label="事实断言">
+<rect x="1331" y="211" width="287" height="149" rx="12" fill="#ebf3fc" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1349" y="241" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">04   /   数据</text>
+<text x="1349" y="278" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">事实与索引</text>
+<text x="1349" y="312" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">有效期 · 录入时间 · 血缘</text>
+<text x="1349" y="342" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">保留旧值与材料版本</text>
+</g>
+<text x="62" y="430" font-size="22" style="fill:#126961" text-anchor="start" font-weight="650">02    授权查询与决策辅助</text>
+<text x="1618" y="430" font-size="18" style="fill:#9b4237" text-anchor="end" font-weight="500">每次查询重新授权  /  材料不可用时不推断事实</text>
+<g class="node" data-key="Context" tabindex="0" role="button" aria-label="上下文快照">
+<rect x="1331" y="446" width="287" height="149" rx="12" fill="#e8f6f2" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1349" y="476" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">05   /   查询</text>
+<text x="1349" y="513" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">对象查询</text>
+<text x="1349" y="547" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">对象集 · 遍历 · 函数</text>
+<text x="1349" y="577" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">按时间和权限选取事实</text>
+</g>
+<path d="M1323 528h-120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1263" y="514" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">授权结果</text>
+<g class="node" data-key="Run" tabindex="0" role="button" aria-label="智能体运行">
+<rect x="908" y="446" width="287" height="149" rx="12" fill="#e8f6f2" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="926" y="476" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">06   /   推理</text>
+<text x="926" y="513" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">智能体运行环境</text>
+<text x="926" y="547" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">LLM · 工具 · 证据核对</text>
+<text x="926" y="577" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">无依据时说明无法确认</text>
+</g>
+<path d="M900 528h-120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="840" y="514" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">附据答复</text>
+<g class="node" data-key="Answer" tabindex="0" role="button" aria-label="回答">
+<rect x="485" y="446" width="287" height="149" rx="12" fill="#e8f6f2" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="503" y="476" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">07   /   应用</text>
+<text x="503" y="513" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">核验工作台</text>
+<text x="503" y="547" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">对象视图 · 报告 · 助手</text>
+<text x="503" y="577" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">展示结论、日期和引文</text>
+</g>
+<path d="M477 528h-120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="417" y="514" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">核验展示</text>
+<g class="node" data-key="Principal" tabindex="0" role="button" aria-label="访问主体">
+<rect x="62" y="446" width="287" height="149" rx="12" fill="#e8f6f2" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="80" y="476" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">08   /   用户</text>
+<text x="80" y="513" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">业务审核人</text>
+<text x="80" y="547" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">查看证据 · 判断是否复核</text>
+<text x="80" y="577" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">审核员 U7 确认目标</text>
+</g>
+<text x="62" y="665" font-size="22" style="fill:#126961" text-anchor="start" font-weight="650">03    业务变更与外部确认</text>
+<text x="1618" y="665" font-size="18" style="fill:#9b4237" text-anchor="end" font-weight="500">审批拒绝即停止  /  回执超时先按命令编号对账</text>
+<g class="node" data-key="ActionType" tabindex="0" role="button" aria-label="动作类型">
+<rect x="62" y="681" width="287" height="149" rx="12" fill="#fff4e5" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="80" y="711" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">09   /   动作</text>
+<text x="80" y="748" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">动作入口</text>
+<text x="80" y="782" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">参数 · 版本 · 前置条件</text>
+<text x="80" y="812" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">提交 F7 的复核申请</text>
+</g>
+<path d="M357 763h120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="417" y="749" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">校验请求</text>
+<g class="node" data-key="Decision" tabindex="0" role="button" aria-label="授权裁决">
+<rect x="485" y="681" width="287" height="149" rx="12" fill="#fff4e5" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="503" y="711" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">10   /   治理</text>
+<text x="503" y="748" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">授权与审批</text>
+<text x="503" y="782" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">主体 · 用途 · 对象范围</text>
+<text x="503" y="812" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">只放行已获准的操作</text>
+</g>
+<path d="M780 763h120" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="840" y="749" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">批准命令</text>
+<g class="node" data-key="Command" tabindex="0" role="button" aria-label="业务命令">
+<rect x="908" y="681" width="287" height="149" rx="12" fill="#fff4e5" stroke="#b6cbd4" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="926" y="711" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">11   /   执行</text>
+<text x="926" y="748" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">领域服务</text>
+<text x="926" y="782" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">命令去重 · 状态变更 · 事件</text>
+<text x="926" y="812" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">用 K17 关联每次尝试</text>
+</g>
+<path d="M1203 763h120" stroke="#486378" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)" fill="none"/>
+<text x="1263" y="749" font-size="17" style="fill:#3e596e" text-anchor="middle" font-weight="550">异步派单</text>
+<g class="node" data-key="Receipt" tabindex="0" role="button" aria-label="执行回执">
+<rect x="1331" y="681" width="287" height="149" rx="12" fill="#fcece9" stroke="#bc695c" stroke-width="1.6" stroke-dasharray="7 4"/>
+<text x="1349" y="711" font-size="16" style="fill:#526b7f" text-anchor="start" font-weight="600">12   /   外部</text>
+<text x="1349" y="748" font-size="26" style="fill:#142f46" text-anchor="start" font-weight="700">外部派单系统</text>
+<text x="1349" y="782" font-size="18" style="fill:#142f46" text-anchor="start" font-weight="450">接收申请 · 确认单号</text>
+<text x="1349" y="812" font-size="17" style="fill:#496475" text-anchor="start" font-weight="450">回传工单 W8 的回执</text>
+</g>
+<path d="M1619 290H1651V522H1622" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<path d="M61 525H29V759H58" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<path d="M1475 837V866H1053V840" stroke="#486378" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)" fill="none"/>
+<text x="1264" y="890" font-size="17" style="fill:#496475" text-anchor="middle" font-weight="550">回传业务回执</text>
+<rect x="62" y="906" width="1556" height="133" rx="12" fill="#142f46" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<g class="node" data-key="Release" tabindex="0" role="button" aria-label="模型版本">
+<text x="84" y="956" font-size="22" style="fill:#86dbcd" text-anchor="start" font-weight="650">版本与发布</text>
+<text x="84" y="998" font-size="18" style="fill:white" text-anchor="start" font-weight="450">模型、映射、工具目录一起校验</text>
+</g>
+<g class="node" data-key="Policy" tabindex="0" role="button" aria-label="策略版本">
+<text x="472" y="956" font-size="22" style="fill:#86dbcd" text-anchor="start" font-weight="650">授权与用途</text>
+<text x="472" y="998" font-size="18" style="fill:white" text-anchor="start" font-weight="450">读取、原件、写入分别判定</text>
+</g>
+<g class="node" data-key="Trace" tabindex="0" role="button" aria-label="审计轨迹">
+<text x="860" y="956" font-size="22" style="fill:#86dbcd" text-anchor="start" font-weight="650">审计与追溯</text>
+<text x="860" y="998" font-size="18" style="fill:white" text-anchor="start" font-weight="450">对象版本、引文和回执相互关联</text>
+</g>
+<g class="node" data-key="Evaluation" tabindex="0" role="button" aria-label="评测结果">
+<text x="1248" y="956" font-size="22" style="fill:#86dbcd" text-anchor="start" font-weight="650">评测与恢复</text>
+<text x="1248" y="998" font-size="18" style="fill:white" text-anchor="start" font-weight="450">重放旧请求，检查撤权与补证</text>
+</g>
+<text x="62" y="1072" font-size="17" style="fill:#486378" text-anchor="start" font-weight="450">实线为数据或操作方向，虚线为异步消息，红色框为外部系统。跨行转折分别表示读取与人工确认。接口协议待定。</text>
+<text x="54" y="1095" font-size="17" style="fill:#526b7f" text-anchor="start" font-weight="450">依据  /  二十轮研究、公开文献与 Cognitive 分段实测     ·     逻辑设计建议，未验证完整生产链路</text>
+</svg>

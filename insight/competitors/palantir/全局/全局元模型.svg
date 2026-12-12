@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1658" viewBox="0 0 1680 1658" role="img" aria-label="全局元模型  /  定义、事实与执行记录">
+<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#142f46}.node:hover rect,.node:focus rect{stroke:#087f79;stroke-width:3}.node:focus{outline:none}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#486378"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fa"/><path d="M0 0H1680V8H0Z" fill="#107771"/>
+<text x="54" y="48" font-size="17" style="fill:#107771" text-anchor="start" font-weight="650">COGNITIVE    /    PALANTIR  研究     •     参考设计</text>
+<text x="1626" y="48" font-size="17" style="fill:#4c6477" text-anchor="end" font-weight="550">2026.12.12      /      02</text>
+<text x="54" y="105" font-size="42" style="fill:#142f46" text-anchor="start" font-weight="700">全局元模型  /  定义、事实与执行记录</text>
+<text x="54" y="146" font-size="22" style="fill:#486378" text-anchor="start" font-weight="450">每行展示一条主要关系。箭头从左向右，两端标明数量。跨行关系在交互版中按节点展开。</text>
+<text x="49" y="227" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">01</text>
+<text x="49" y="260" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">类型定义</text>
+<g class="node" data-key="Release" tabindex="0" role="button" aria-label="模型版本">
+<rect x="160" y="185" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="214" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Release</text>
+<text x="175" y="248" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">模型版本</text>
+<text x="175" y="278" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">releaseId · digest</text>
+</g>
+<path d="M433 243h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="227" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">包含</text>
+<text x="435" y="269" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="269" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="ObjectType" tabindex="0" role="button" aria-label="对象类型">
+<rect x="561" y="185" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="214" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">ObjectType</text>
+<text x="576" y="248" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">对象类型</text>
+<text x="576" y="278" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">typeId · identityRule</text>
+</g>
+<path d="M834 243h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="227" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">声明</text>
+<text x="836" y="269" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="954" y="269" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Property" tabindex="0" role="button" aria-label="属性定义">
+<rect x="962" y="185" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="214" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Property</text>
+<text x="977" y="248" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">属性定义</text>
+<text x="977" y="278" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">propertyId · required</text>
+</g>
+<path d="M1235 243h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="227" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">采用</text>
+<text x="1237" y="269" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="269" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1</text>
+<g class="node" data-key="ValueType" tabindex="0" role="button" aria-label="值类型">
+<rect x="1363" y="185" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="214" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">ValueType</text>
+<text x="1378" y="248" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">值类型</text>
+<text x="1378" y="278" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">valueTypeId · unit</text>
+</g>
+<text x="49" y="361" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">02</text>
+<text x="49" y="394" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">数据接入</text>
+<g class="node" data-key="Source" tabindex="0" role="button" aria-label="数据源">
+<rect x="160" y="319" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="348" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Source</text>
+<text x="175" y="382" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">数据源</text>
+<text x="175" y="412" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">sourceId · owner</text>
+</g>
+<path d="M433 377h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="361" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">提供</text>
+<text x="435" y="403" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="403" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Dataset" tabindex="0" role="button" aria-label="数据集版本">
+<rect x="561" y="319" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="348" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Dataset</text>
+<text x="576" y="382" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">数据集版本</text>
+<text x="576" y="412" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">snapshotId · schemaHash</text>
+</g>
+<path d="M834 377h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="361" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">供映射</text>
+<text x="836" y="403" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="403" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Mapping" tabindex="0" role="button" aria-label="字段映射">
+<rect x="962" y="319" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="348" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Mapping</text>
+<text x="977" y="382" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">字段映射</text>
+<text x="977" y="412" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">mappingId · sourcePath</text>
+</g>
+<path d="M1235 377h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="361" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">用于</text>
+<text x="1237" y="403" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="403" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Batch" tabindex="0" role="button" aria-label="加工批次">
+<rect x="1363" y="319" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="348" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Batch</text>
+<text x="1378" y="382" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">加工批次</text>
+<text x="1378" y="412" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">batchId · inputDigest</text>
+</g>
+<text x="49" y="495" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">03</text>
+<text x="49" y="528" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">业务事实</text>
+<g class="node" data-key="Evidence" tabindex="0" role="button" aria-label="证据">
+<rect x="160" y="453" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="482" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Evidence</text>
+<text x="175" y="516" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">证据</text>
+<text x="175" y="546" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">evidenceId · locator</text>
+</g>
+<path d="M433 511h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="495" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">佐证</text>
+<text x="435" y="537" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="553" y="537" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Fact" tabindex="0" role="button" aria-label="事实断言">
+<rect x="561" y="453" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="482" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Fact</text>
+<text x="576" y="516" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">事实断言</text>
+<text x="576" y="546" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">factId · value</text>
+</g>
+<path d="M834 511h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="495" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">描述</text>
+<text x="836" y="537" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="537" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1</text>
+<g class="node" data-key="Object" tabindex="0" role="button" aria-label="对象实例">
+<rect x="962" y="453" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="482" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Object</text>
+<text x="977" y="516" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">对象实例</text>
+<text x="977" y="546" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">objectId · lifecycleId</text>
+</g>
+<path d="M1235 511h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="495" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">作为起点</text>
+<text x="1237" y="537" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="1355" y="537" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Link" tabindex="0" role="button" aria-label="关系实例">
+<rect x="1363" y="453" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="482" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Link</text>
+<text x="1378" y="516" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">关系实例</text>
+<text x="1378" y="546" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">linkId · fromId</text>
+</g>
+<text x="49" y="629" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">04</text>
+<text x="49" y="662" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">语义契约</text>
+<g class="node" data-key="LinkType" tabindex="0" role="button" aria-label="关系类型">
+<rect x="160" y="587" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="616" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">LinkType</text>
+<text x="175" y="650" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">关系类型</text>
+<text x="175" y="680" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">linkTypeId · direction</text>
+</g>
+<path d="M433 645h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="629" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">限定端点</text>
+<text x="435" y="671" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="553" y="671" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Interface" tabindex="0" role="button" aria-label="接口">
+<rect x="561" y="587" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="616" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Interface</text>
+<text x="576" y="650" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">接口</text>
+<text x="576" y="680" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">interfaceId · requiredProperties</text>
+</g>
+<path d="M834 645h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="629" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">作为入参</text>
+<text x="836" y="671" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="671" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Function" tabindex="0" role="button" aria-label="逻辑函数">
+<rect x="962" y="587" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="616" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Function</text>
+<text x="977" y="650" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">逻辑函数</text>
+<text x="977" y="680" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">functionId · version</text>
+</g>
+<path d="M1235 645h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="629" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">支持</text>
+<text x="1237" y="671" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="671" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="ActionType" tabindex="0" role="button" aria-label="动作类型">
+<rect x="1363" y="587" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="616" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">ActionType</text>
+<text x="1378" y="650" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">动作类型</text>
+<text x="1378" y="680" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">actionId · version</text>
+</g>
+<text x="49" y="763" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">05</text>
+<text x="49" y="796" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">智能体</text>
+<g class="node" data-key="Agent" tabindex="0" role="button" aria-label="智能体版本">
+<rect x="160" y="721" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="750" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Agent</text>
+<text x="175" y="784" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">智能体版本</text>
+<text x="175" y="814" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">agentId · version</text>
+</g>
+<path d="M433 779h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="763" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">启动</text>
+<text x="435" y="805" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="805" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Run" tabindex="0" role="button" aria-label="智能体运行">
+<rect x="561" y="721" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="750" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Run</text>
+<text x="576" y="784" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">智能体运行</text>
+<text x="576" y="814" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">runId · question</text>
+</g>
+<path d="M834 779h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="763" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">包含</text>
+<text x="836" y="805" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="954" y="805" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Call" tabindex="0" role="button" aria-label="工具调用">
+<rect x="962" y="721" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="750" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Call</text>
+<text x="977" y="784" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">工具调用</text>
+<text x="977" y="814" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">callId · inputHash</text>
+</g>
+<path d="M1235 779h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="763" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">调用</text>
+<text x="1237" y="805" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="805" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1</text>
+<g class="node" data-key="Tool" tabindex="0" role="button" aria-label="工具定义">
+<rect x="1363" y="721" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="750" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Tool</text>
+<text x="1378" y="784" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">工具定义</text>
+<text x="1378" y="814" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">toolId · version</text>
+</g>
+<text x="49" y="897" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">06</text>
+<text x="49" y="930" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">业务执行</text>
+<g class="node" data-key="Command" tabindex="0" role="button" aria-label="业务命令">
+<rect x="160" y="855" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="884" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Command</text>
+<text x="175" y="918" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">业务命令</text>
+<text x="175" y="948" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">commandId · expectedRevision</text>
+</g>
+<path d="M433 913h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="897" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">执行</text>
+<text x="435" y="939" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="939" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Attempt" tabindex="0" role="button" aria-label="执行尝试">
+<rect x="561" y="855" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="884" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Attempt</text>
+<text x="576" y="918" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">执行尝试</text>
+<text x="576" y="948" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">attemptId · ordinal</text>
+</g>
+<path d="M834 913h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="897" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">获得</text>
+<text x="836" y="939" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="954" y="939" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..1</text>
+<g class="node" data-key="Receipt" tabindex="0" role="button" aria-label="执行回执">
+<rect x="962" y="855" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="884" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Receipt</text>
+<text x="977" y="918" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">执行回执</text>
+<text x="977" y="948" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">receiptId · externalId</text>
+</g>
+<path d="M1235 913h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="897" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">确认</text>
+<text x="1237" y="939" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="939" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Event" tabindex="0" role="button" aria-label="领域事件">
+<rect x="1363" y="855" width="267" height="112" rx="12" fill="#fff3df" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="884" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Event</text>
+<text x="1378" y="918" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">领域事件</text>
+<text x="1378" y="948" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">eventId · aggregateId</text>
+</g>
+<text x="49" y="1031" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">07</text>
+<text x="49" y="1064" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">授权治理</text>
+<g class="node" data-key="Principal" tabindex="0" role="button" aria-label="访问主体">
+<rect x="160" y="989" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="1018" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Principal</text>
+<text x="175" y="1052" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">访问主体</text>
+<text x="175" y="1082" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">principalId · tenantId</text>
+</g>
+<path d="M433 1047h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="1031" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">发起</text>
+<text x="435" y="1073" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="1073" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Decision" tabindex="0" role="button" aria-label="授权裁决">
+<rect x="561" y="989" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="1018" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Decision</text>
+<text x="576" y="1052" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">授权裁决</text>
+<text x="576" y="1082" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">decisionId · purpose</text>
+</g>
+<path d="M834 1047h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="1031" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">依据</text>
+<text x="836" y="1073" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="1073" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1..n</text>
+<g class="node" data-key="Policy" tabindex="0" role="button" aria-label="策略版本">
+<rect x="962" y="989" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="1018" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Policy</text>
+<text x="977" y="1052" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">策略版本</text>
+<text x="977" y="1082" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">policyId · version</text>
+</g>
+<path d="M1235 1047h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="1031" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">约束</text>
+<text x="1237" y="1073" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="1073" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1..n</text>
+<g class="node" data-key="Scope" tabindex="0" role="button" aria-label="资源范围">
+<rect x="1363" y="989" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="1018" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Scope</text>
+<text x="1378" y="1052" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">资源范围</text>
+<text x="1378" y="1082" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">scopeId · resourceRef</text>
+</g>
+<text x="49" y="1165" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">08</text>
+<text x="49" y="1198" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">证据回放</text>
+<g class="node" data-key="Context" tabindex="0" role="button" aria-label="上下文快照">
+<rect x="160" y="1123" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="1152" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Context</text>
+<text x="175" y="1186" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">上下文快照</text>
+<text x="175" y="1216" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">contextId · asOf</text>
+</g>
+<path d="M433 1181h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="1165" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">支撑</text>
+<text x="435" y="1207" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="1207" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Answer" tabindex="0" role="button" aria-label="回答">
+<rect x="561" y="1123" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="1152" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Answer</text>
+<text x="576" y="1186" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">回答</text>
+<text x="576" y="1216" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">answerId · text</text>
+</g>
+<path d="M834 1181h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="1165" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">纳入</text>
+<text x="836" y="1207" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="1207" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1</text>
+<g class="node" data-key="Trace" tabindex="0" role="button" aria-label="审计轨迹">
+<rect x="962" y="1123" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="1152" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Trace</text>
+<text x="977" y="1186" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">审计轨迹</text>
+<text x="977" y="1216" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">traceId · correlationId</text>
+</g>
+<path d="M1235 1181h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="1165" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">接受</text>
+<text x="1237" y="1207" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="1355" y="1207" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Evaluation" tabindex="0" role="button" aria-label="评测结果">
+<rect x="1363" y="1123" width="267" height="112" rx="12" fill="#e7f6f1" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="1152" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Evaluation</text>
+<text x="1378" y="1186" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">评测结果</text>
+<text x="1378" y="1216" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">evalId · caseVersion</text>
+</g>
+<text x="49" y="1299" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">09</text>
+<text x="49" y="1332" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">应用分析</text>
+<g class="node" data-key="Application" tabindex="0" role="button" aria-label="应用版本">
+<rect x="160" y="1257" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="1286" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Application</text>
+<text x="175" y="1320" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">应用版本</text>
+<text x="175" y="1350" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">appId · version</text>
+</g>
+<path d="M433 1315h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="1299" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">提供</text>
+<text x="435" y="1341" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="553" y="1341" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1..n</text>
+<g class="node" data-key="View" tabindex="0" role="button" aria-label="业务视图">
+<rect x="561" y="1257" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="1286" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">View</text>
+<text x="576" y="1320" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">业务视图</text>
+<text x="576" y="1350" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">viewId · projection</text>
+</g>
+<path d="M834 1315h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="1299" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">展示</text>
+<text x="836" y="1341" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="954" y="1341" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="ObjectSet" tabindex="0" role="button" aria-label="对象集合">
+<rect x="962" y="1257" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="1286" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">ObjectSet</text>
+<text x="977" y="1320" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">对象集合</text>
+<text x="977" y="1350" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">setId · predicate</text>
+</g>
+<path d="M1235 1315h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="1299" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">求值</text>
+<text x="1237" y="1341" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="1355" y="1341" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Query" tabindex="0" role="button" aria-label="查询执行">
+<rect x="1363" y="1257" width="267" height="112" rx="12" fill="#eaf2fd" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="1286" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Query</text>
+<text x="1378" y="1320" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">查询执行</text>
+<text x="1378" y="1350" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">queryId · readVersion</text>
+</g>
+<text x="49" y="1433" font-size="17" style="fill:#107771" text-anchor="start" font-weight="700">10</text>
+<text x="49" y="1466" font-size="20" style="fill:#142f46" text-anchor="start" font-weight="650">方案交付</text>
+<g class="node" data-key="Workflow" tabindex="0" role="button" aria-label="工作流版本">
+<rect x="160" y="1391" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="175" y="1420" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Workflow</text>
+<text x="175" y="1454" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">工作流版本</text>
+<text x="175" y="1484" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">workflowId · version</text>
+</g>
+<path d="M433 1449h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="494" y="1433" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">纳入</text>
+<text x="435" y="1475" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="553" y="1475" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Package" tabindex="0" role="button" aria-label="发布包">
+<rect x="561" y="1391" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="576" y="1420" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Package</text>
+<text x="576" y="1454" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">发布包</text>
+<text x="576" y="1484" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">packageId · digest</text>
+</g>
+<path d="M834 1449h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="895" y="1433" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">部署</text>
+<text x="836" y="1475" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">1</text>
+<text x="954" y="1475" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">0..n</text>
+<g class="node" data-key="Deployment" tabindex="0" role="button" aria-label="部署记录">
+<rect x="962" y="1391" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="977" y="1420" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Deployment</text>
+<text x="977" y="1454" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">部署记录</text>
+<text x="977" y="1484" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">deployId · revision</text>
+</g>
+<path d="M1235 1449h121" stroke="#486378" stroke-width="2" stroke-dasharray="none" marker-end="url(#arrow)" fill="none"/>
+<text x="1296" y="1433" font-size="17" style="fill:#135e5a" text-anchor="middle" font-weight="600">指向</text>
+<text x="1237" y="1475" font-size="15" style="fill:#142f46" text-anchor="start" font-weight="450">0..n</text>
+<text x="1355" y="1475" font-size="15" style="fill:#142f46" text-anchor="end" font-weight="450">1</text>
+<g class="node" data-key="Environment" tabindex="0" role="button" aria-label="环境">
+<rect x="1363" y="1391" width="267" height="112" rx="12" fill="#edf2f6" stroke="#c4d4dd" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1378" y="1420" font-size="17" style="fill:#436578" text-anchor="start" font-weight="600">Environment</text>
+<text x="1378" y="1454" font-size="24" style="fill:#142f46" text-anchor="start" font-weight="700">环境</text>
+<text x="1378" y="1484" font-size="16" style="fill:#345367" text-anchor="start" font-weight="450">envId · region</text>
+</g>
+<text x="48" y="1545" font-size="18" style="fill:#426076" text-anchor="start" font-weight="450">1  恰好一个       0..1  可选       0..n  零到多个       1..n  至少一个       /       每端的数量以另一端的一个实例为基准。</text>
+<text x="48" y="1588" font-size="20" style="fill:#107771" text-anchor="start" font-weight="600">跨行示例    属性定义 → 事实断言    ·    工具定义 → 动作类型 → 业务命令    ·    上下文快照 → 事实断言 → 证据</text>
+<text x="54" y="1633" font-size="17" style="fill:#526b7f" text-anchor="start" font-weight="450">依据  /  二十轮研究、公开文献与 Cognitive 分段实测     ·     逻辑设计建议，未验证完整生产链路</text>
+</svg>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cognitive · 全局架构与元模型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4edf2;color:#16344a;font:16px/1.6 system-ui,sans-serif}nav{background:#122f43;color:white;padding:13px 2vw;display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav b{letter-spacing:2px;margin-right:12px}button,select,a{font:inherit;color:inherit;border:1px solid #9ababf;padding:6px 12px;border-radius:7px;text-decoration:none;background:none;cursor:pointer}nav button[aria-pressed=true],nav button:hover{background:#d6f5ee;color:#113c40}main{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:14px;padding:14px}section{overflow:auto;max-height:calc(100vh - 105px);border-radius:12px;background:#f5f8fa}svg{width:100%;height:auto;display:block}.node{cursor:pointer}.node.focus rect{stroke:#00867a;stroke-width:4}.node.focus text:first-child{font-weight:800}aside{background:white;padding:19px;border-radius:12px;max-height:calc(100vh - 105px);overflow:auto}h2{font-size:24px;margin:12px 0 4px}p{margin:7px 0 13px}select{width:100%}code{display:block;overflow-wrap:anywhere;color:#345a71}strong{color:#126b68}aside button{display:block;text-align:left;width:100%;margin-top:7px;font-size:14px}aside button:hover{background:#eaf6f5}small{color:#4a6375}nav a{font-size:14px}nav span{flex:1}#sample{background:#e8f5f1;border-left:3px solid #0b746b;padding:10px;margin:14px 0}details{margin:12px 0}summary{cursor:pointer}[hidden]{display:none!important}
+@media(max-width:900px){main{display:block}aside{margin-top:10px;max-height:none}section{max-height:62vh}nav b{width:100%}}
+@media print{@page{size:A3 landscape;margin:8mm}body,main,section{display:block!important;margin:0;padding:0;overflow:visible;max-height:none;background:white}nav,aside{display:none}section>div[hidden],section>div{display:flex!important;height:278mm;align-items:center;break-after:page}section>div:last-child{break-after:auto}svg{width:100%!important;max-height:276mm}.node.focus rect{stroke:#b6cbd4;stroke-width:1.6}}
+</style>
+<nav><b>COGNITIVE</b><button id="ar">全局架构</button><button id="mo">全局元模型</button><button id="minus" aria-label="缩小">−</button><button id="fit">适宽</button><button id="plus" aria-label="放大">＋</button><span></span><a href="全局视图.pdf">两页 PDF</a><a href="元模型.json">JSON</a><a href="../index.html">研究图册</a></nav>
+<main><section><div id="one">@@ARCH@@</div><div id="two" hidden>@@MODEL@@</div></section><aside><small>选取图中节点，或从列表定位概念</small><select id="pick" aria-label="选择元模型概念"></select><div id="info"></div></aside></main>
+<script>
+const {concepts:c,relations:r}=@@DATA@@, $=id=>document.getElementById(id)
+let mode=0,zoom=1
+$('pick').innerHTML=Object.entries(c).map(([k,d])=>'<option value="'+k+'">'+d.group+' · '+d.name+'</option>').join('')
+function size(z){zoom=Math.min(3,Math.max(1,z));document.querySelectorAll('svg').forEach(el=>el.style.width=zoom*100+'%');$('fit').textContent=zoom===1?'适宽':Math.round(100*zoom)+'%'}
+function show(m,k){
+ if(m!==mode)size(1);mode=m
+ $('one').hidden=!!m;$('two').hidden=!m;$('ar').setAttribute('aria-pressed',!m);$('mo').setAttribute('aria-pressed',!!m)
+ $('pick').value=k
+ const d=c[k],list=r.filter(x=>x.left===k||x.right===k)
+ $('info').innerHTML='<h2>'+d.name+'</h2><small>'+k+'　/　'+d.group+'</small><p>'+d.meaning+'</p><strong>候选字段</strong><code>'+d.fields.join(' · ')+'</code><div id="sample">'+d.example+'</div><strong>直接关系 · '+list.length+'</strong><br><small>点击关系定位另一端。数量标在对应概念旁。</small>'+list.map(x=>'<button data-go="'+(x.left===k?x.right:x.left)+'">'+c[x.left].name+' '+x.leftCount+' → '+x.verb+' → '+c[x.right].name+' '+x.rightCount+'</button>').join('')+'<details><summary>数量与范围</summary>1 为恰好一个，0..1 可选，0..n 任意多个，1..n 至少一个。数量以另一端的一个实例为基准。字段与约束为参考设计。</details>'
+ document.querySelectorAll('.node').forEach(el=>el.classList.toggle('focus',el.dataset.key===k))
+ const target=$(m?'two':'one').querySelector('[data-key="'+k+'"]')
+ if(target&&m)target.scrollIntoView({block:'nearest',inline:'nearest'})
+ document.querySelector('aside').scrollTop=0
+}
+document.querySelectorAll('.node').forEach(el=>{el.onclick=()=>show(mode,el.dataset.key);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}}})
+$('pick').onchange=e=>show(1,e.target.value);$('info').onclick=e=>{if(e.target.dataset.go)show(1,e.target.dataset.go)}
+$('ar').onclick=()=>show(0,'Object');$('mo').onclick=()=>show(1,$('pick').value);$('plus').onclick=()=>size(zoom+.25);$('minus').onclick=()=>size(zoom-.25);$('fit').onclick=()=>size(1)
+show(location.hash==='#model'?1:0,'Object')
+</script></html>

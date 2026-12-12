@@ -1,0 +1,45 @@
+flowchart TB
+ subgraph External["外部系统"]
+  S[["租赁台账与合同原件"]]
+  X[["派单系统"]]
+ end
+ subgraph Data["数据接入与本体"]
+  B["接入与加工"] -->|候选记录| O["本体与身份"]
+  O -->|确认事实| F[("事实与索引")]
+ end
+ subgraph Read["读取与决策辅助"]
+  Q["对象查询"] -->|授权结果| A["智能体运行环境"]
+  A -->|答复及引文| UI["核验工作台"]
+  UI -->|展示依据| U(["业务审核人"])
+ end
+ subgraph Write["业务变更"]
+  W{{动作入口}} -->|参数及对象版本| P["授权与审批"]
+  P -->|批准命令| D["领域服务"]
+ end
+ subgraph Shared["跨域能力"]
+  V["版本与发布"]
+  G["权限与用途"]
+  T["审计与追溯"]
+  E["评测与恢复"]
+ end
+ S -->|导入资料，协议待定| B
+ B -->|材料不全| H["暂停并转人工"]
+ O -->|身份冲突| H
+ F -->|读取对象与材料| Q
+ G -->|过滤可见范围| Q
+ G -->|提交权限| P
+ U -->|确认申请| W
+ D -.->|异步派单，协议待定| X
+ X -.->|回执| D
+ D -->|超时| R["按命令编号对账"]
+ P -->|拒绝| Z["停止并说明原因"]
+ V -->|固定类型版本| O
+ V -->|固定工具目录| A
+ A -->|保存引用| T
+ D -->|记录结果| T
+ T -->|回放| E
+ style External fill:#ffe6e6,stroke-dasharray:5 5
+ style Data fill:#f5f5f5
+ style Read fill:#e6f0ff
+ style Write fill:#fff5e6
+ style Shared fill:#f0ffe6

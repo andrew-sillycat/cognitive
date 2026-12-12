@@ -1,0 +1,143 @@
+flowchart LR
+  subgraph G0["类型定义"]
+    Release["模型版本 · Release"]
+    ObjectType["对象类型 · ObjectType"]
+    Property["属性定义 · Property"]
+    ValueType["值类型 · ValueType"]
+  end
+  subgraph G1["数据接入"]
+    Source["数据源 · Source"]
+    Dataset["数据集版本 · Dataset"]
+    Mapping["字段映射 · Mapping"]
+    Batch["加工批次 · Batch"]
+  end
+  subgraph G2["业务事实"]
+    Evidence["证据 · Evidence"]
+    Fact["事实断言 · Fact"]
+    Object["对象实例 · Object"]
+    Link["关系实例 · Link"]
+  end
+  subgraph G3["语义契约"]
+    LinkType["关系类型 · LinkType"]
+    Interface["接口 · Interface"]
+    Function["逻辑函数 · Function"]
+    ActionType["动作类型 · ActionType"]
+  end
+  subgraph G4["智能体"]
+    Agent["智能体版本 · Agent"]
+    Run["智能体运行 · Run"]
+    Call["工具调用 · Call"]
+    Tool["工具定义 · Tool"]
+  end
+  subgraph G5["业务执行"]
+    Command["业务命令 · Command"]
+    Attempt["执行尝试 · Attempt"]
+    Receipt["执行回执 · Receipt"]
+    Event["领域事件 · Event"]
+  end
+  subgraph G6["授权治理"]
+    Principal["访问主体 · Principal"]
+    Decision["授权裁决 · Decision"]
+    Policy["策略版本 · Policy"]
+    Scope["资源范围 · Scope"]
+  end
+  subgraph G7["证据回放"]
+    Context["上下文快照 · Context"]
+    Answer["回答 · Answer"]
+    Trace["审计轨迹 · Trace"]
+    Evaluation["评测结果 · Evaluation"]
+  end
+  subgraph G8["应用分析"]
+    Application["应用版本 · Application"]
+    View["业务视图 · View"]
+    ObjectSet["对象集合 · ObjectSet"]
+    Query["查询执行 · Query"]
+  end
+  subgraph G9["方案交付"]
+    Workflow["工作流版本 · Workflow"]
+    Package["发布包 · Package"]
+    Deployment["部署记录 · Deployment"]
+    Environment["环境 · Environment"]
+  end
+  Release -->|"1 包含 0..n"| ObjectType
+  ObjectType -->|"1 声明 0..n"| Property
+  Property -->|"0..n 采用 1"| ValueType
+  Source -->|"1 提供 0..n"| Dataset
+  Dataset -->|"0..n 供映射 0..n"| Mapping
+  Mapping -->|"0..n 用于 0..n"| Batch
+  Evidence -->|"0..n 佐证 0..n"| Fact
+  Fact -->|"0..n 描述 1"| Object
+  LinkType -->|"0..n 限定端点 0..n"| Interface
+  Interface -->|"0..n 作为入参 0..n"| Function
+  Function -->|"0..n 支持 0..n"| ActionType
+  Agent -->|"1 启动 0..n"| Run
+  Run -->|"1 包含 0..n"| Call
+  Call -->|"0..n 调用 1"| Tool
+  Command -->|"1 执行 0..n"| Attempt
+  Attempt -->|"1 获得 0..1"| Receipt
+  Receipt -->|"0..n 确认 0..n"| Event
+  Principal -->|"1 发起 0..n"| Decision
+  Decision -->|"0..n 依据 1..n"| Policy
+  Policy -->|"0..n 约束 1..n"| Scope
+  Context -->|"1 支撑 0..n"| Answer
+  Answer -->|"0..n 纳入 1"| Trace
+  Trace -->|"1 接受 0..n"| Evaluation
+  Release -->|"1 包含 0..n"| LinkType
+  Release -->|"1 包含 0..n"| Interface
+  Release -->|"1 包含 0..n"| Function
+  Release -->|"1 包含 0..n"| ActionType
+  ObjectType -->|"0..n 实现 0..n"| Interface
+  ObjectType -->|"1 分类 0..n"| Object
+  LinkType -->|"0..n 允许起点 1..n"| ObjectType
+  LinkType -->|"0..n 允许终点 1..n"| ObjectType
+  LinkType -->|"1 定义 0..n"| Link
+  Object -->|"1 作为起点 0..n"| Link
+  Object -->|"1 作为终点 0..n"| Link
+  Property -->|"1 限定 0..n"| Fact
+  Mapping -->|"0..n 写向 1"| Property
+  Batch -->|"0..n 读取 1..n"| Dataset
+  Batch -->|"1 提取 0..n"| Evidence
+  Batch -->|"0..1 生成 0..n"| Fact
+  Fact -->|"0..n 修正 0..n"| Fact
+  Agent -->|"0..n 开放 0..n"| Tool
+  Run -->|"0..n 固定 1"| Release
+  Run -->|"1 组装 0..n"| Context
+  Run -->|"0..n 留痕 1"| Trace
+  Context -->|"0..n 选取 0..n"| Fact
+  Context -->|"0..n 受控 1..n"| Decision
+  Answer -->|"0..n 引用 0..n"| Evidence
+  Tool -->|"0..n 绑定计算 0..1"| Function
+  Tool -->|"0..n 绑定变更 0..1"| ActionType
+  ActionType -->|"0..n 作用于 0..n"| ObjectType
+  ActionType -->|"1 约束 0..n"| Command
+  Call -->|"0..n 提交 0..1"| Command
+  Call -->|"0..1 检查 1..n"| Decision
+  Command -->|"0..n 针对 1..n"| Object
+  Command -->|"0..n 委托人 1"| Principal
+  Attempt -->|"0..1 复核 1..n"| Decision
+  Attempt -->|"0..n 留痕 1"| Trace
+  Event -->|"0..n 涉及 1..n"| Object
+  Decision -->|"0..n 留痕 1"| Trace
+  Scope -->|"0..n 允许字段 0..n"| Property
+  Principal -->|"1 请求 0..n"| Run
+  Application -->|"1 提供 1..n"| View
+  View -->|"0..n 展示 0..n"| ObjectSet
+  ObjectSet -->|"1 求值 0..n"| Query
+  Workflow -->|"0..n 纳入 0..n"| Package
+  Package -->|"1 部署 0..n"| Deployment
+  Deployment -->|"0..n 指向 1"| Environment
+  Application -->|"0..n 使用 0..n"| Agent
+  View -->|"0..n 提供 0..n"| ActionType
+  ObjectSet -->|"0..n 选择 1"| ObjectType
+  Query -->|"0..n 命中 0..n"| Object
+  Query -->|"0..1 校验 1..n"| Decision
+  Query -->|"0..n 供给 0..n"| Context
+  Call -->|"0..1 发起 0..n"| Query
+  Workflow -->|"0..n 编排 0..n"| ActionType
+  Workflow -->|"0..1 触发 0..n"| Command
+  Package -->|"0..n 包含 0..n"| Application
+  Package -->|"0..n 固定 1"| Release
+  Package -->|"0..n 固定 0..n"| Tool
+  Package -->|"0..n 固定 0..n"| Agent
+  Deployment -->|"0..n 记录 1"| Trace
+  Run -->|"0..n 运行于 1"| Deployment

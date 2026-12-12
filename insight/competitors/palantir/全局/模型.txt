@@ -1,0 +1,40 @@
+模型版本|Release|releaseId,digest,effectiveAt|本体定义的一次不可变发布|R18 固定本次核验所用定义
+对象类型|ObjectType|typeId,identityRule|规定一类对象的身份与可用属性|厂房按权证和生命周期识别
+属性定义|Property|propertyId,required,scope|描述一个业务字段的含义和必填规则|出租状态允许空置、出租、争议
+值类型|ValueType|valueTypeId,unit,allowedValues|限定值域、单位和验证规则|LeaseState 枚举，未知与空置分开
+数据源|Source|sourceId,owner,connectorRef|资料的来源系统或文档集合|租赁台账与合同原件
+数据集版本|Dataset|snapshotId,schemaHash,watermark|一次确定的数据快照|1 月 18 日台账快照 S18
+字段映射|Mapping|mappingId,sourcePath,parserVersion|源字段到本体属性的转换规则|把 lease_flag 转成出租状态
+加工批次|Batch|batchId,inputDigest,status|按固定映射处理一批来源记录|批次 B18 处理补录租约
+证据|Evidence|evidenceId,locator,contentHash|可回到原始材料的带版本引用|M2 租约第 3 页
+事实断言|Fact|factId,value,validFrom,validTo,recordedAt|关于某对象某属性在一段时间内的陈述|1 月 10 日起出租，18 日才录入
+对象实例|Object|objectId,lifecycleId,revision|具有稳定业务身份的个体|厂房 F7，生命周期 2
+关系实例|Link|linkId,fromId,toId,validFrom,validTo|连接两个有身份对象的具体业务关系|合同 L9 租用厂房 F7
+关系类型|LinkType|linkTypeId,direction,cardinality|规定关系两端的类型、方向和数量|合同指向厂房，允许多份历史合同
+接口|Interface|interfaceId,requiredProperties|可被多种对象类型实现的共同约定|可核验资产提供权证字段
+逻辑函数|Function|functionId,version,inputType,outputType|有明确输入输出的运算定义|计算租约剩余天数
+动作类型|ActionType|actionId,version,preconditions|允许提交的业务变更及前置条件|申请复核，要求有效资产和材料
+智能体版本|Agent|agentId,version,modelRef,instructions|固定模型、提示与工具范围的配置|租赁核验助手第 3 版
+智能体运行|Run|runId,question,startedAt,status|针对一次问题的执行过程|R42 询问 F7 是否出租
+工具调用|Call|callId,inputHash,resultRef,status|一次带参数与返回结果的尝试|C1 查对象，C2 提交复核
+工具定义|Tool|toolId,version,inputSchema,mode|智能体可用的受控操作入口|查租约只读，申请复核可写
+业务命令|Command|commandId,expectedRevision,payloadHash|一次明确且可去重的业务意图|K17 申请核实 F7 的租赁状态
+执行尝试|Attempt|attemptId,ordinal,startedAt|执行或重试同一个命令的记录|A1 回执丢失，A2 查回原单
+执行回执|Receipt|receiptId,externalId,outcome,at|由执行方确认的业务结果|派单系统确认工单 W8 已受理
+领域事件|Event|eventId,aggregateId,occurredAt|已发生且可供下游订阅的业务变化|复核单 W8 已创建
+访问主体|Principal|principalId,tenantId,roles|承担本次操作责任的人员或服务|审核员 U7
+授权裁决|Decision|decisionId,purpose,outcome,at|对特定请求的允许或拒绝记录|允许查看状态，拒绝打开原件
+策略版本|Policy|policyId,version,scope|约束访问或动作的版本化条件|P9 限制可读字段和用途
+资源范围|Scope|scopeId,resourceRef,fieldMask|权限生效的对象、字段或材料范围|F7 的出租状态与截止日
+上下文快照|Context|contextId,asOf,knownAt,readVersion|一次回答实际可用的事实和定义范围|仅使用 15 日系统已知的信息
+回答|Answer|answerId,text,generatedAt|一次可追溯的用户可见答复|按 15 日记录，F7 当时登记为空置
+审计轨迹|Trace|traceId,correlationId,recordedAt|连接读取、裁决和业务结果的记录|T42 串联 R42、K17 和 W8
+评测结果|Evaluation|evalId,caseVersion,verdict|按固定验收条件对运行作出的判断|检查 15 日回放没有引用 18 日的 M2
+应用版本|Application|appId,version,owner|供业务人员使用的页面与动作集合|尽调工作台第 5 版
+业务视图|View|viewId,projection,filters|规定页面展示的对象、字段和筛选条件|租赁核验页仅显示获准字段
+对象集合|ObjectSet|setId,predicate,order|按条件选取对象的逻辑定义|存在未结清贷款的厂房
+查询执行|Query|queryId,readVersion,asOf,resultRef|按确定权限、时间和版本求值一次|15 日口径检索 F7，保留结果引用
+工作流版本|Workflow|workflowId,version,trigger|规定规则、任务和处理顺序|租约异常复核流程第 2 版
+发布包|Package|packageId,digest,manifest|冻结本体、应用、工作流及工具版本的组合|核验方案包 P18
+部署记录|Deployment|deployId,revision,status|一次应用发布包或回退的记录|D7 将 P18 部署至验证环境
+环境|Environment|envId,region,purpose|隔离数据绑定、运行配置与访问范围的空间|仅含合成样例的验证环境

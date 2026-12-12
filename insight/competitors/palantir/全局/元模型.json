@@ -1,0 +1,1031 @@
+{
+  "concepts": {
+    "Release": {
+      "name": "模型版本",
+      "fields": [
+        "releaseId",
+        "digest",
+        "effectiveAt"
+      ],
+      "meaning": "本体定义的一次不可变发布",
+      "example": "R18 固定本次核验所用定义",
+      "group": "类型定义"
+    },
+    "ObjectType": {
+      "name": "对象类型",
+      "fields": [
+        "typeId",
+        "identityRule"
+      ],
+      "meaning": "规定一类对象的身份与可用属性",
+      "example": "厂房按权证和生命周期识别",
+      "group": "类型定义"
+    },
+    "Property": {
+      "name": "属性定义",
+      "fields": [
+        "propertyId",
+        "required",
+        "scope"
+      ],
+      "meaning": "描述一个业务字段的含义和必填规则",
+      "example": "出租状态允许空置、出租、争议",
+      "group": "类型定义"
+    },
+    "ValueType": {
+      "name": "值类型",
+      "fields": [
+        "valueTypeId",
+        "unit",
+        "allowedValues"
+      ],
+      "meaning": "限定值域、单位和验证规则",
+      "example": "LeaseState 枚举，未知与空置分开",
+      "group": "类型定义"
+    },
+    "Source": {
+      "name": "数据源",
+      "fields": [
+        "sourceId",
+        "owner",
+        "connectorRef"
+      ],
+      "meaning": "资料的来源系统或文档集合",
+      "example": "租赁台账与合同原件",
+      "group": "数据接入"
+    },
+    "Dataset": {
+      "name": "数据集版本",
+      "fields": [
+        "snapshotId",
+        "schemaHash",
+        "watermark"
+      ],
+      "meaning": "一次确定的数据快照",
+      "example": "1 月 18 日台账快照 S18",
+      "group": "数据接入"
+    },
+    "Mapping": {
+      "name": "字段映射",
+      "fields": [
+        "mappingId",
+        "sourcePath",
+        "parserVersion"
+      ],
+      "meaning": "源字段到本体属性的转换规则",
+      "example": "把 lease_flag 转成出租状态",
+      "group": "数据接入"
+    },
+    "Batch": {
+      "name": "加工批次",
+      "fields": [
+        "batchId",
+        "inputDigest",
+        "status"
+      ],
+      "meaning": "按固定映射处理一批来源记录",
+      "example": "批次 B18 处理补录租约",
+      "group": "数据接入"
+    },
+    "Evidence": {
+      "name": "证据",
+      "fields": [
+        "evidenceId",
+        "locator",
+        "contentHash"
+      ],
+      "meaning": "可回到原始材料的带版本引用",
+      "example": "M2 租约第 3 页",
+      "group": "业务事实"
+    },
+    "Fact": {
+      "name": "事实断言",
+      "fields": [
+        "factId",
+        "value",
+        "validFrom",
+        "validTo",
+        "recordedAt"
+      ],
+      "meaning": "关于某对象某属性在一段时间内的陈述",
+      "example": "1 月 10 日起出租，18 日才录入",
+      "group": "业务事实"
+    },
+    "Object": {
+      "name": "对象实例",
+      "fields": [
+        "objectId",
+        "lifecycleId",
+        "revision"
+      ],
+      "meaning": "具有稳定业务身份的个体",
+      "example": "厂房 F7，生命周期 2",
+      "group": "业务事实"
+    },
+    "Link": {
+      "name": "关系实例",
+      "fields": [
+        "linkId",
+        "fromId",
+        "toId",
+        "validFrom",
+        "validTo"
+      ],
+      "meaning": "连接两个有身份对象的具体业务关系",
+      "example": "合同 L9 租用厂房 F7",
+      "group": "业务事实"
+    },
+    "LinkType": {
+      "name": "关系类型",
+      "fields": [
+        "linkTypeId",
+        "direction",
+        "cardinality"
+      ],
+      "meaning": "规定关系两端的类型、方向和数量",
+      "example": "合同指向厂房，允许多份历史合同",
+      "group": "语义契约"
+    },
+    "Interface": {
+      "name": "接口",
+      "fields": [
+        "interfaceId",
+        "requiredProperties"
+      ],
+      "meaning": "可被多种对象类型实现的共同约定",
+      "example": "可核验资产提供权证字段",
+      "group": "语义契约"
+    },
+    "Function": {
+      "name": "逻辑函数",
+      "fields": [
+        "functionId",
+        "version",
+        "inputType",
+        "outputType"
+      ],
+      "meaning": "有明确输入输出的运算定义",
+      "example": "计算租约剩余天数",
+      "group": "语义契约"
+    },
+    "ActionType": {
+      "name": "动作类型",
+      "fields": [
+        "actionId",
+        "version",
+        "preconditions"
+      ],
+      "meaning": "允许提交的业务变更及前置条件",
+      "example": "申请复核，要求有效资产和材料",
+      "group": "语义契约"
+    },
+    "Agent": {
+      "name": "智能体版本",
+      "fields": [
+        "agentId",
+        "version",
+        "modelRef",
+        "instructions"
+      ],
+      "meaning": "固定模型、提示与工具范围的配置",
+      "example": "租赁核验助手第 3 版",
+      "group": "智能体"
+    },
+    "Run": {
+      "name": "智能体运行",
+      "fields": [
+        "runId",
+        "question",
+        "startedAt",
+        "status"
+      ],
+      "meaning": "针对一次问题的执行过程",
+      "example": "R42 询问 F7 是否出租",
+      "group": "智能体"
+    },
+    "Call": {
+      "name": "工具调用",
+      "fields": [
+        "callId",
+        "inputHash",
+        "resultRef",
+        "status"
+      ],
+      "meaning": "一次带参数与返回结果的尝试",
+      "example": "C1 查对象，C2 提交复核",
+      "group": "智能体"
+    },
+    "Tool": {
+      "name": "工具定义",
+      "fields": [
+        "toolId",
+        "version",
+        "inputSchema",
+        "mode"
+      ],
+      "meaning": "智能体可用的受控操作入口",
+      "example": "查租约只读，申请复核可写",
+      "group": "智能体"
+    },
+    "Command": {
+      "name": "业务命令",
+      "fields": [
+        "commandId",
+        "expectedRevision",
+        "payloadHash"
+      ],
+      "meaning": "一次明确且可去重的业务意图",
+      "example": "K17 申请核实 F7 的租赁状态",
+      "group": "业务执行"
+    },
+    "Attempt": {
+      "name": "执行尝试",
+      "fields": [
+        "attemptId",
+        "ordinal",
+        "startedAt"
+      ],
+      "meaning": "执行或重试同一个命令的记录",
+      "example": "A1 回执丢失，A2 查回原单",
+      "group": "业务执行"
+    },
+    "Receipt": {
+      "name": "执行回执",
+      "fields": [
+        "receiptId",
+        "externalId",
+        "outcome",
+        "at"
+      ],
+      "meaning": "由执行方确认的业务结果",
+      "example": "派单系统确认工单 W8 已受理",
+      "group": "业务执行"
+    },
+    "Event": {
+      "name": "领域事件",
+      "fields": [
+        "eventId",
+        "aggregateId",
+        "occurredAt"
+      ],
+      "meaning": "已发生且可供下游订阅的业务变化",
+      "example": "复核单 W8 已创建",
+      "group": "业务执行"
+    },
+    "Principal": {
+      "name": "访问主体",
+      "fields": [
+        "principalId",
+        "tenantId",
+        "roles"
+      ],
+      "meaning": "承担本次操作责任的人员或服务",
+      "example": "审核员 U7",
+      "group": "授权治理"
+    },
+    "Decision": {
+      "name": "授权裁决",
+      "fields": [
+        "decisionId",
+        "purpose",
+        "outcome",
+        "at"
+      ],
+      "meaning": "对特定请求的允许或拒绝记录",
+      "example": "允许查看状态，拒绝打开原件",
+      "group": "授权治理"
+    },
+    "Policy": {
+      "name": "策略版本",
+      "fields": [
+        "policyId",
+        "version",
+        "scope"
+      ],
+      "meaning": "约束访问或动作的版本化条件",
+      "example": "P9 限制可读字段和用途",
+      "group": "授权治理"
+    },
+    "Scope": {
+      "name": "资源范围",
+      "fields": [
+        "scopeId",
+        "resourceRef",
+        "fieldMask"
+      ],
+      "meaning": "权限生效的对象、字段或材料范围",
+      "example": "F7 的出租状态与截止日",
+      "group": "授权治理"
+    },
+    "Context": {
+      "name": "上下文快照",
+      "fields": [
+        "contextId",
+        "asOf",
+        "knownAt",
+        "readVersion"
+      ],
+      "meaning": "一次回答实际可用的事实和定义范围",
+      "example": "仅使用 15 日系统已知的信息",
+      "group": "证据回放"
+    },
+    "Answer": {
+      "name": "回答",
+      "fields": [
+        "answerId",
+        "text",
+        "generatedAt"
+      ],
+      "meaning": "一次可追溯的用户可见答复",
+      "example": "按 15 日记录，F7 当时登记为空置",
+      "group": "证据回放"
+    },
+    "Trace": {
+      "name": "审计轨迹",
+      "fields": [
+        "traceId",
+        "correlationId",
+        "recordedAt"
+      ],
+      "meaning": "连接读取、裁决和业务结果的记录",
+      "example": "T42 串联 R42、K17 和 W8",
+      "group": "证据回放"
+    },
+    "Evaluation": {
+      "name": "评测结果",
+      "fields": [
+        "evalId",
+        "caseVersion",
+        "verdict"
+      ],
+      "meaning": "按固定验收条件对运行作出的判断",
+      "example": "检查 15 日回放没有引用 18 日的 M2",
+      "group": "证据回放"
+    },
+    "Application": {
+      "name": "应用版本",
+      "fields": [
+        "appId",
+        "version",
+        "owner"
+      ],
+      "meaning": "供业务人员使用的页面与动作集合",
+      "example": "尽调工作台第 5 版",
+      "group": "应用分析"
+    },
+    "View": {
+      "name": "业务视图",
+      "fields": [
+        "viewId",
+        "projection",
+        "filters"
+      ],
+      "meaning": "规定页面展示的对象、字段和筛选条件",
+      "example": "租赁核验页仅显示获准字段",
+      "group": "应用分析"
+    },
+    "ObjectSet": {
+      "name": "对象集合",
+      "fields": [
+        "setId",
+        "predicate",
+        "order"
+      ],
+      "meaning": "按条件选取对象的逻辑定义",
+      "example": "存在未结清贷款的厂房",
+      "group": "应用分析"
+    },
+    "Query": {
+      "name": "查询执行",
+      "fields": [
+        "queryId",
+        "readVersion",
+        "asOf",
+        "resultRef"
+      ],
+      "meaning": "按确定权限、时间和版本求值一次",
+      "example": "15 日口径检索 F7，保留结果引用",
+      "group": "应用分析"
+    },
+    "Workflow": {
+      "name": "工作流版本",
+      "fields": [
+        "workflowId",
+        "version",
+        "trigger"
+      ],
+      "meaning": "规定规则、任务和处理顺序",
+      "example": "租约异常复核流程第 2 版",
+      "group": "方案交付"
+    },
+    "Package": {
+      "name": "发布包",
+      "fields": [
+        "packageId",
+        "digest",
+        "manifest"
+      ],
+      "meaning": "冻结本体、应用、工作流及工具版本的组合",
+      "example": "核验方案包 P18",
+      "group": "方案交付"
+    },
+    "Deployment": {
+      "name": "部署记录",
+      "fields": [
+        "deployId",
+        "revision",
+        "status"
+      ],
+      "meaning": "一次应用发布包或回退的记录",
+      "example": "D7 将 P18 部署至验证环境",
+      "group": "方案交付"
+    },
+    "Environment": {
+      "name": "环境",
+      "fields": [
+        "envId",
+        "region",
+        "purpose"
+      ],
+      "meaning": "隔离数据绑定、运行配置与访问范围的空间",
+      "example": "仅含合成样例的验证环境",
+      "group": "方案交付"
+    }
+  },
+  "relations": [
+    {
+      "left": "Release",
+      "right": "ObjectType",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ObjectType",
+      "right": "Property",
+      "verb": "声明",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Property",
+      "right": "ValueType",
+      "verb": "采用",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Source",
+      "right": "Dataset",
+      "verb": "提供",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Dataset",
+      "right": "Mapping",
+      "verb": "供映射",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Mapping",
+      "right": "Batch",
+      "verb": "用于",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Evidence",
+      "right": "Fact",
+      "verb": "佐证",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Fact",
+      "right": "Object",
+      "verb": "描述",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "LinkType",
+      "right": "Interface",
+      "verb": "限定端点",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Interface",
+      "right": "Function",
+      "verb": "作为入参",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Function",
+      "right": "ActionType",
+      "verb": "支持",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Agent",
+      "right": "Run",
+      "verb": "启动",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Run",
+      "right": "Call",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Call",
+      "right": "Tool",
+      "verb": "调用",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Command",
+      "right": "Attempt",
+      "verb": "执行",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Attempt",
+      "right": "Receipt",
+      "verb": "获得",
+      "leftCount": "1",
+      "rightCount": "0..1"
+    },
+    {
+      "left": "Receipt",
+      "right": "Event",
+      "verb": "确认",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Principal",
+      "right": "Decision",
+      "verb": "发起",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Decision",
+      "right": "Policy",
+      "verb": "依据",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Policy",
+      "right": "Scope",
+      "verb": "约束",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Context",
+      "right": "Answer",
+      "verb": "支撑",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Answer",
+      "right": "Trace",
+      "verb": "纳入",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Trace",
+      "right": "Evaluation",
+      "verb": "接受",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Release",
+      "right": "LinkType",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Release",
+      "right": "Interface",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Release",
+      "right": "Function",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Release",
+      "right": "ActionType",
+      "verb": "包含",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ObjectType",
+      "right": "Interface",
+      "verb": "实现",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ObjectType",
+      "right": "Object",
+      "verb": "分类",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "LinkType",
+      "right": "ObjectType",
+      "verb": "允许起点",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "LinkType",
+      "right": "ObjectType",
+      "verb": "允许终点",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "LinkType",
+      "right": "Link",
+      "verb": "定义",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Object",
+      "right": "Link",
+      "verb": "作为起点",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Object",
+      "right": "Link",
+      "verb": "作为终点",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Property",
+      "right": "Fact",
+      "verb": "限定",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Mapping",
+      "right": "Property",
+      "verb": "写向",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Batch",
+      "right": "Dataset",
+      "verb": "读取",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Batch",
+      "right": "Evidence",
+      "verb": "提取",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Batch",
+      "right": "Fact",
+      "verb": "生成",
+      "leftCount": "0..1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Fact",
+      "right": "Fact",
+      "verb": "修正",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Agent",
+      "right": "Tool",
+      "verb": "开放",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Run",
+      "right": "Release",
+      "verb": "固定",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Run",
+      "right": "Context",
+      "verb": "组装",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Run",
+      "right": "Trace",
+      "verb": "留痕",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Context",
+      "right": "Fact",
+      "verb": "选取",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Context",
+      "right": "Decision",
+      "verb": "受控",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Answer",
+      "right": "Evidence",
+      "verb": "引用",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Tool",
+      "right": "Function",
+      "verb": "绑定计算",
+      "leftCount": "0..n",
+      "rightCount": "0..1"
+    },
+    {
+      "left": "Tool",
+      "right": "ActionType",
+      "verb": "绑定变更",
+      "leftCount": "0..n",
+      "rightCount": "0..1"
+    },
+    {
+      "left": "ActionType",
+      "right": "ObjectType",
+      "verb": "作用于",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ActionType",
+      "right": "Command",
+      "verb": "约束",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Call",
+      "right": "Command",
+      "verb": "提交",
+      "leftCount": "0..n",
+      "rightCount": "0..1"
+    },
+    {
+      "left": "Call",
+      "right": "Decision",
+      "verb": "检查",
+      "leftCount": "0..1",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Command",
+      "right": "Object",
+      "verb": "针对",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Command",
+      "right": "Principal",
+      "verb": "委托人",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Attempt",
+      "right": "Decision",
+      "verb": "复核",
+      "leftCount": "0..1",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Attempt",
+      "right": "Trace",
+      "verb": "留痕",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Event",
+      "right": "Object",
+      "verb": "涉及",
+      "leftCount": "0..n",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Decision",
+      "right": "Trace",
+      "verb": "留痕",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Scope",
+      "right": "Property",
+      "verb": "允许字段",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Principal",
+      "right": "Run",
+      "verb": "请求",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Application",
+      "right": "View",
+      "verb": "提供",
+      "leftCount": "1",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "View",
+      "right": "ObjectSet",
+      "verb": "展示",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ObjectSet",
+      "right": "Query",
+      "verb": "求值",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Workflow",
+      "right": "Package",
+      "verb": "纳入",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Package",
+      "right": "Deployment",
+      "verb": "部署",
+      "leftCount": "1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Deployment",
+      "right": "Environment",
+      "verb": "指向",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Application",
+      "right": "Agent",
+      "verb": "使用",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "View",
+      "right": "ActionType",
+      "verb": "提供",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "ObjectSet",
+      "right": "ObjectType",
+      "verb": "选择",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Query",
+      "right": "Object",
+      "verb": "命中",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Query",
+      "right": "Decision",
+      "verb": "校验",
+      "leftCount": "0..1",
+      "rightCount": "1..n"
+    },
+    {
+      "left": "Query",
+      "right": "Context",
+      "verb": "供给",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Call",
+      "right": "Query",
+      "verb": "发起",
+      "leftCount": "0..1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Workflow",
+      "right": "ActionType",
+      "verb": "编排",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Workflow",
+      "right": "Command",
+      "verb": "触发",
+      "leftCount": "0..1",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Package",
+      "right": "Application",
+      "verb": "包含",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Package",
+      "right": "Release",
+      "verb": "固定",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Package",
+      "right": "Tool",
+      "verb": "固定",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Package",
+      "right": "Agent",
+      "verb": "固定",
+      "leftCount": "0..n",
+      "rightCount": "0..n"
+    },
+    {
+      "left": "Deployment",
+      "right": "Trace",
+      "verb": "记录",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    },
+    {
+      "left": "Run",
+      "right": "Deployment",
+      "verb": "运行于",
+      "leftCount": "0..n",
+      "rightCount": "1"
+    }
+  ]
+}
