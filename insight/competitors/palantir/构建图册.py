@@ -7,6 +7,11 @@ def rows(f):
     with open(f,encoding='utf-8-sig',newline='') as fh:
         return list(csv.reader(fh))[1:]
 matrix=rows('研究矩阵.csv')
+views=rows('六视角.csv')
+assert len(matrix)==len(views)==150
+for r,v in zip(matrix,views):
+    assert v[:3]==[r[0],r[3],r[2]] and all(v[3:9])
+    assert v[3:5]+v[7:]==[r[20],r[21],r[22],r[23],r[4],r[18]]
 pics=rows(base/'截图索引.csv')
 assert len(matrix)==150 and len(pics)==366
 records=[]
@@ -18,8 +23,8 @@ for r in matrix:
         assert hashlib.sha256(path.read_bytes()).hexdigest()==x[9]
         images.append([quote(str(path)),x[4] or x[3],x[7],x[6],x[8]])
     assert len(images)==int(r[4])
-    records.append([*r,images])
-assert sum(len(r[-1]) for r in records)==len(pics)
+    records.append([*r,images,*views[len(records)][5:7]])
+assert sum(len(r[25]) for r in records)==len(pics)
 files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行','工具边界','语义上下文','属性血缘','时间语义','技术洞察','专利地图']]+sorted(Path('专题').glob('*.md'))
 rounds=sorted(Path('研读').glob('*.md'))
 files+=rounds
