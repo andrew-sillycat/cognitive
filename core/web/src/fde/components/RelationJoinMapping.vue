@@ -43,7 +43,7 @@
       <p v-if="pasted.error" class="issue" role="alert">{{ pasted.error }}</p>
     </template>
     <p v-else-if="reading" role="status">正在读取列名和样本…</p>
-    <p v-else-if="!rows.length">{{ detail ? '数据集没有返回样本行。' : '尚未读取样本，可粘贴数据检查。' }}</p>
+    <p v-else-if="!rows.length">{{ detail?.row_count === 0 ? '来源 0 行。表头通过检查后可发布定义，不产生关系记录。' : detail ? '数据集没有返回样本行。' : '可粘贴样本检查，不会保存到目录。' }}</p>
     <p v-if="rows.length && !preview">{{ previewHint }}</p>
     <template v-if="preview">
       <div class="summary" role="status">
@@ -139,8 +139,8 @@ function column(key: 'source_field' | 'target_field') {
 const sourceField = column('source_field')
 const targetField = column('target_field')
 const endpoints = computed(() => [
-  { name: '起点', field: 'source_field', entity: props.source, column: sourceField, example: 'from_id' },
-  { name: '终点', field: 'target_field', entity: props.target, column: targetField, example: 'to_id' }
+  { name: '起点', field: 'source_field', entity: props.source, column: sourceField, example: 'from_entity_id' },
+  { name: '终点', field: 'target_field', entity: props.target, column: targetField, example: 'to_entity_id' }
 ])
 
 onMounted(async () => {
@@ -148,7 +148,7 @@ onMounted(async () => {
   if (dataset.value && !data?.items?.some(item => item.id === dataset.value)) manual.value = true
   catalog.value = data?.items ?? []
   catalogNote.value = !data ? '目录不可用，可手动填写数据集 ID 和列名。'
-    : !catalog.value.length ? '目录没有已解析的数据集，可手动填写。'
+    : !catalog.value.length ? '目录没有已解析的数据集。可在关系详情上传 CSV，或填写已有数据集 ID。'
     : data.total > catalog.value.length ? '目录仅显示前 200 项，其余可手动填写 ID。' : ''
 })
 

@@ -83,6 +83,9 @@
               <small v-else>{{ confirmationHelp[confirmation] }}</small>
             </label>
           </div>
+          <p v-if="form.cardinality === 'M:N' && draft.relations.some(r => r.source_check)">
+            {{ mapping.mode === 'join_table' ? '草稿可先保存。发布前将校验目录、两端 ID 列和样本，只有表头也可提交。' : '此方式可以保存草稿。当前仅能核验关联数据集，来源未通过检查时不能切换模型包。' }}
+          </p>
           <p v-if="!supportsCardinality(mapping.mode, form.cardinality)" role="alert" class="error">原数据来源不适用于当前数量关系，请重新选择来源或返回上一步修改。</p>
           <RelationJoinMapping v-else-if="mapping.mode === 'join_table'" ref="join" v-model="mapping"
             :source="source" :target="target" :identity-props="identityProps" />

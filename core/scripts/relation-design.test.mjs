@@ -9,6 +9,14 @@ const post = { key: 'post', label: '任职', source: 'Person', target: 'Company'
 const control = { key: 'control', label: '控制', source: 'Person / Company', target: 'Company', cardinality: '',
   source_types: ['Person', 'Company'], discovery: 'explicit_human_only' }
 
+test('activation checks are separate from definition and record counts', () => {
+  for (const [status, label] of [['blocked','阻止发布'], ['empty','来源 0 行'], ['checked','样本通过']]) {
+    assert.equal(relationStatus({ ...post, source_check: { status } }), label)
+  }
+  assert.equal(relationStatus({ ...post, direction: '', source_check: { status: 'checked' } }), '待补定义')
+  assert.equal(relationStatus(post), '已定义')
+})
+
 test('recognizes aliases without guessing the cardinality of polymorphic links', () => {
   for (const code of ['M:N', 'N:M', 'many_to_many']) {
     assert.equal(cardinalityCode(code), 'M:N')

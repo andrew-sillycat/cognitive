@@ -49,11 +49,11 @@ export const modelHelp = {
   backing_object: '通过中间对象的两条 N:1 关系连接两端。中间对象有自己的标识。'
 }
 export const sources = {
-  unconfigured: '尚未配置', foreign_key: '外键映射', join_table: '关联数据集', manual: '人工录入',
+  unconfigured: '待绑定来源', foreign_key: '外键映射', join_table: '关联数据集', manual: '人工录入',
   api: 'API 写入', derived: '规则推导', backing_object: '通过中间对象', direct: '旧版记录（来源未细分）'
 }
 export const sourceHelp: Record<keyof typeof sources, string> = {
-  unconfigured: '可先定义关系，稍后再指定记录来自哪里。',
+  unconfigured: '需要指定关联记录的来源。仅有确认机制无法产生记录。',
   manual: '由录入人逐条指定起点和终点，并填写关系属性。',
   api: '由业务系统提交两端对象的标识和关系属性。',
   foreign_key: '一端提供主键，另一端提供与其匹配的单值字段。',
@@ -98,6 +98,9 @@ export function relationStatus(r: DesignRelation) {
       return keys.length > 0 && keys.every(key => key.trim()) && new Set(keys).size === keys.length
     })
   if (!complete) return '待补定义'
+  if (r.source_check?.status === 'blocked') return '阻止发布'
+  if (r.source_check?.status === 'empty') return '来源 0 行'
+  if (r.source_check?.status === 'checked') return '样本通过'
   return '已定义'
 }
 export function endpointKeys(r: DesignRelation, side: 'source' | 'target') {

@@ -7,7 +7,7 @@
           <h1 v-if="!selected">{{ kind === 'struct' ? '结构体' : nouns[kind] + '类型' }}</h1>
           <button v-else type="button" class="text back" @click="setSelection(kind)">← 返回{{ nouns[kind] }}列表</button>
           <span v-if="draft" class="badge" :class="{ changed: draft.dirty }">
-            {{ draft.can_write ? (draft.dirty ? '未发布' : '与已发布版本一致') : '只读' }}
+            {{ draft.can_write ? (draft.dirty ? '未发布' : '与生效模型一致') : '只读' }}
           </span>
         </div>
       </div>
@@ -57,7 +57,7 @@
               </select>
               <select v-model="filters.links.status" aria-label="按关系状态筛选">
                 <option value="">全部状态</option>
-                <option v-for="state in ['已定义','待补定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
+                <option v-for="state in ['阻止发布','来源 0 行','样本通过','已定义','待补定义','可编辑','结构锁定','只读']" :key="state">{{ state }}</option>
               </select>
               <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
             </template>
@@ -68,6 +68,10 @@
             <button v-for="choice in quantityFilters" :key="choice.value" type="button"
               :aria-pressed="filters.links.cardinality === choice.value" @click="filters.links.cardinality = choice.value">
               {{ choice.label }} <small>{{ choice.count }}</small>
+            </button>
+            <button v-if="blockedLinks" class="blocked-filter" type="button"
+              :aria-pressed="filters.links.status === '阻止发布'" @click="toggleBlocked">
+              来源检查未通过 {{ blockedLinks }} 项
             </button>
           </div>
           <p v-if="kind === 'relation' && draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
@@ -83,7 +87,7 @@
               <span>{{ kind === 'entity' ? '关联关系' : kind === 'relation' ? '状态' : '引用位置' }}</span>
             </div>
             <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
-              :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i)">
+              :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i, $event)">
               <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
               <template v-if="'properties' in item">
                 <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
@@ -95,9 +99,10 @@
                   <small>{{ directionLabel(item.direction) }}</small></span>
                 <span :class="{ multiplicity: !!item.cardinality }">{{ cardinalityLabel(item.cardinality) }}</span>
                 <span class="model-kind">{{ models[relationModel(item)] }}</span>
-                <span class="source-kind" :title="sourceHelp[relationSource(item)]">{{ sources[relationSource(item)] }}</span>
+                <span class="source-kind" :class="{ bindable: item.can_bind_source && !item.mapping && draft.can_write }"
+                  :title="item.source_check?.detail || sourceHelp[relationSource(item)]">{{ item.can_bind_source && !item.mapping && draft.can_write ? '配置关联表' : sources[relationSource(item)] }}</span>
                 <span class="policy-kind" :title="confirmationHelp[confirmationMode(item)]">{{ confirmations[confirmationMode(item)] }}</span>
-                <span class="link-state">{{ relationStatus(item) }}<small>{{ access(item) }}</small></span>
+                <span class="link-state" :title="item.source_check?.detail">{{ relationStatus(item) }}<small>{{ item.readonly && item.can_bind_source && draft.can_write ? '结构只读' : access(item) }}</small></span>
               </template>
               <template v-else>
                 <span>{{ item.builtin ? '内置 · 只读' : '自定义' }}</span>
@@ -224,7 +229,8 @@
             </div>
             <ListPagination v-bind="detailRefs.controls" label="结构体引用分页" />
           </template>
-          <RelationDetails v-if="relation" :relation="relation" :draft="draft"
+          <RelationDetails v-if="relation" ref="relationDetails" :relation="relation" :draft="draft"
+            @saved="onSaved($event, { kind: 'relation', action: 'update', key: relation.key })"
             @entity="openDefinition('entity', $event)" @relation="openDefinition('relation', $event.key, $event)" />
         </article>
       </div>
@@ -338,6 +344,12 @@ function clearLinkFilters() {
   filters.relation = ''
   filters.links = emptyCatalogFilters().links
 }
+const blockedLinks = computed(() => draft.value?.relations.filter(r => r.source_check?.status === 'blocked').length)
+function toggleBlocked() {
+  const on = filters.links.status === '阻止发布'
+  clearLinkFilters()
+  if (!on) filters.links.status = '阻止发布'
+}
 const matchingLinks = computed(() => {
   const term = filters.relation.trim().toLowerCase()
   const { model, source, confirmation, status } = filters.links
@@ -387,9 +399,15 @@ const relationCounts = computed(() => {
   return counts
 })
 
-function openFromList(item: Entry, index: number) {
+const relationDetails = ref<InstanceType<typeof RelationDetails>>()
+async function openFromList(item: Entry, index: number, event: MouseEvent) {
+  const configure = event.target instanceof Element && event.target.classList.contains('bindable')
   lastRow = { kind: kind.value, key: item.key, index, scroll: window.scrollY }
   openDefinition(kind.value, item.key, item)
+  if (configure) {
+    await nextTick()
+    relationDetails.value?.configure()
+  }
 }
 
 watch(selected, async (next, previous) => {
@@ -708,6 +726,8 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .relations .catalog-bar .muted { margin-left: auto; }
 .quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 20px; font-size: 13px; color: var(--muted); }
 .quantities span { margin-right: 6px; }
+.quantities .blocked-filter { margin-left: auto; color: var(--danger); }
+.relations .bindable { color: var(--blue); }
 .quantities button { padding: 5px 9px; }
 .quantities small { margin-left: 4px; font-size: 12px; }
 .quantities [aria-pressed=true] { background: var(--accent-soft); color: var(--blue); border-color: currentColor; }

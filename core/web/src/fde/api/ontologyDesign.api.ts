@@ -65,6 +65,8 @@ export interface RelationOptions {
 }
 
 export interface DesignRelation extends Definition, RelationOptions {
+  can_bind_source?: boolean
+  source_check?: { status: 'blocked' | 'empty' | 'checked'; detail: string }
   structure_lock?: string
   discovery?: string
   derivation?: string
@@ -156,6 +158,13 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
 
 export function getOntologyDraft() {
   return readDraft()
+}
+
+export function bindRelationDataset({ base, revision }: OntologyDraft, key: string, mapping: RelationMapping) {
+  return readDraft('/relations/' + encodeURIComponent(key) + '/source', {
+    method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, revision, mapping })
+  })
 }
 
 export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {

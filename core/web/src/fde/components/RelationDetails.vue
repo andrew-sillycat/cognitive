@@ -26,11 +26,13 @@
       </div>
       <p v-if="explanation">{{ explanation }}</p>
       <p v-else-if="!relation.cardinality">模型未填写两端可关联的对象数量，无法仅凭对象类型推断。</p>
-      <p v-if="relation.readonly">{{ readOnlyReason }}，请在完整模型包中编辑。</p>
+      <p v-if="relation.readonly">{{ readOnlyReason }}，结构须在完整模型包中编辑。</p>
       <p v-else-if="relation.structure_lock">{{ relation.structure_lock }}。结构已锁定，不能删除此关系。</p>
     </section>
     <section v-if="draft.relation_design">
       <header><h3>关系建模与来源</h3></header>
+      <RelationSourceBinding v-if="relation.source_check" ref="binding" :key="relation.key + ':' + draft.revision" :draft="draft"
+        :relation="relation" @saved="emit('saved', $event)" />
       <dl class="axes">
         <div><dt>关系建模</dt><dd>{{ models[model] }}</dd><dd class="help">{{ modelHelp[model] }}</dd></div>
         <div><dt>数据来源</dt><dd>{{ sources[source] }}</dd><dd class="help">{{ sourceHelp[source] }}</dd></div>
@@ -94,9 +96,12 @@ import { cardinalityDescription, cardinalityLabel, directedName, directionLabel,
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from './ListPagination.vue'
+import RelationSourceBinding from './RelationSourceBinding.vue'
 
 const props = defineProps<{ draft: OntologyDraft; relation: DesignRelation }>()
-const emit = defineEmits<{entity: [key: string]; relation: [r: DesignRelation]}>()
+const emit = defineEmits<{entity: [key: string]; relation: [r: DesignRelation]; saved: [doc: OntologyDraft]}>()
+const binding = ref<InstanceType<typeof RelationSourceBinding>>()
+defineExpose({ configure: () => binding.value?.configure() })
 const route = useRoute()
 const entities = computed(() => new Map(props.draft.entities.map(e => [e.key, e.label])))
 const label = (k: string) => entities.value.get(k) ?? k
