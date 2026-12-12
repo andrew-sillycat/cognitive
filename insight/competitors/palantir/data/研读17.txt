@@ -1,0 +1,6 @@
+foundry/snapshot
+--- PASS: TestCompat_NativeCompatible
+--- PASS: TestCompat_UnloadableBadEngineVersion
+--- PASS: TestCompat_ConvertedEpochMismatch
+--- PASS: TestT025_ModelPackFlow
+--- PASS: TestT025_SwitchRejectsUnloadable
