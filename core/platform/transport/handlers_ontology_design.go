@@ -38,6 +38,15 @@ type designResponse struct {
 	CanWrite bool `json:"can_write"`
 }
 
+// A nil *string alone cannot distinguish an omitted PATCH field from JSON
+// null. Pass an explicit null through as empty so the service rejects it.
+type relationText struct{ value *string }
+
+func (field *relationText) UnmarshalJSON(data []byte) error {
+	field.value = new(string)
+	return json.Unmarshal(data, field.value)
+}
+
 func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "private, no-store")
@@ -93,7 +102,10 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			}
 			var body struct {
 				ontologydesign.Change
-				Revision *int `json:"revision"`
+				Revision     *int         `json:"revision"`
+				Direction    relationText `json:"direction"`
+				ForwardLabel relationText `json:"forward_label"`
+				ReverseLabel relationText `json:"reverse_label"`
 			}
 			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
 			decoder.DisallowUnknownFields()
@@ -103,6 +115,9 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			}
 			change := body.Change
 			change.Revision = *body.Revision
+			change.Direction = body.Direction.value
+			change.ForwardLabel = body.ForwardLabel.value
+			change.ReverseLabel = body.ReverseLabel.value
 			key, owner := r.PathValue("key"), r.PathValue("owner")
 			if (change.Kind != "" && change.Kind != kind) || (change.Action != "" && change.Action != action) ||
 				(change.Owner != "" && change.Owner != owner) || (key != "" && change.Key != "" && key != change.Key) {

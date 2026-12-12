@@ -48,11 +48,13 @@ func apply(m *schema.OntologyModel, c Change) error {
 	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
 		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
 	}
-	if c.Kind != "relation" && (c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
-		c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil) {
-		return invalid("仅关系允许指定关系配置")
+	if c.Kind != "relation" {
+		if c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
+			c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil {
+			return invalid("仅关系允许指定关系配置")
+		}
+		c.Label = nonempty(c.Label, c.Key)
 	}
-	c.Label = nonempty(c.Label, c.Key)
 	// Some imported packs have pre-existing findings. Do not allow an edit to
 	// introduce a new broken reference, or force unrelated repairs in this form.
 	old := map[modelcheck.Issue]int{}
@@ -239,9 +241,6 @@ func changeRelation(m *schema.OntologyModel, c Change) error {
 		if _, ok := m.EntityTypes[k]; !ok {
 			return invalid("关系端点对象 %q 不存在", k)
 		}
-	}
-	if cardinality(c.Cardinality) == "" && (index < 0 || c.Cardinality != prev.Cardinality) {
-		return invalid("关系基数无效")
 	}
 	r := prev
 	r.Alias = c.Label

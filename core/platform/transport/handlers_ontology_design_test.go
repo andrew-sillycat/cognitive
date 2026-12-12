@@ -59,7 +59,7 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	call(authn.Principal{}, "GET", "", "", 401)
 	call(authn.Principal{Subject: "no-rights", TenantID: "A"}, "GET", "", "", 403)
 	first := read(author)
-	if !first.CanWrite || first.Revision != 0 || len(first.Entities) != 1 {
+	if !first.CanWrite || !first.RelationContract || first.Revision != 0 || len(first.Entities) != 1 {
 		t.Fatal("wrong initial version or permissions")
 	}
 	body := func(fields map[string]any) string {
@@ -89,7 +89,29 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	call(author, "PATCH", "/entities/Order/properties/cost", body(map[string]any{
 		"label": "订单金额", "revision": 2, "type": "money_fen", "required": true,
 	}), 200)
-	call(author, "POST", "/relations", body(map[string]any{"key": "belongs_to", "label": "所属企业", "revision": 3, "source": "Order", "target": "Company", "cardinality": "N:1"}), 201)
+	relation := map[string]any{"key": "belongs_to", "label": "所属企业", "revision": 3, "source": "Order", "target": "Company", "cardinality": "N:1"}
+	call(author, "POST", "/relations", body(relation), 422)
+	relation["direction"], relation["forward_label"], relation["reverse_label"] = "directed", "属于", "拥有订单"
+	for _, field := range []string{"direction", "forward_label", "reverse_label"} {
+		value := relation[field]
+		delete(relation, field)
+		call(author, "POST", "/relations", body(relation), 422)
+		relation[field] = value
+	}
+	call(author, "POST", "/relations", body(relation), 201)
+	relation["revision"] = 4
+	for _, field := range []string{"direction", "forward_label", "reverse_label"} {
+		value := relation[field]
+		for _, empty := range []any{nil, "  "} {
+			relation[field] = empty
+			call(author, "PATCH", "/relations/belongs_to", body(relation), 422)
+		}
+		relation[field] = value
+	}
+	if d := read(reader); d.Revision != 4 || len(d.Relations) != 1 || d.Relations[0].Direction != "directed" ||
+		d.Relations[0].ForwardLabel != "属于" || d.Relations[0].ReverseLabel != "拥有订单" {
+		t.Fatal("missing relation contract or failed PATCH changed the draft")
+	}
 	call(author, "DELETE", "/entities/Order", body(map[string]any{"revision": 4}), 422)
 	call(author, "DELETE", "/relations/belongs_to", body(map[string]any{"revision": 4, "key": "wrong_target"}), 400)
 	call(author, "POST", "/reset", body(map[string]any{}), 400)
@@ -134,6 +156,15 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	if d := read(reader); !d.ObjectWizard || d.Revision != 14 || len(d.Entities) != 2 || d.Entities[1].PrimaryDisplay != "title" ||
 		d.Entities[1].DataSource != "lease_register" || len(d.Entities[1].Properties) != 2 || d.Entities[1].Properties[1].SourceColumn != "租约名称" {
 		t.Fatal("object identity, title or mappings missing from the saved revision")
+	}
+	relation["source"], relation["reverse_label"], relation["revision"] = "Lease", "拥有租约", 14
+	call(author, "POST", "/relations", body(relation), 201)
+	call(author, "PATCH", "/relations/belongs_to", body(map[string]any{
+		"label": "归属企业", "revision": 15, "source": "Lease", "target": "Company", "cardinality": "N:1",
+	}), 200)
+	if d := read(reader); d.Revision != 16 || len(d.Relations) != 1 || d.Relations[0].Label != "归属企业" ||
+		d.Relations[0].Direction != "directed" || d.Relations[0].ForwardLabel != "属于" || d.Relations[0].ReverseLabel != "拥有租约" {
+		t.Fatal("legacy PATCH lost direction or labels")
 	}
 	var tenant, changedBy string
 	if err := db.QueryRow("SELECT tenant_id, changed_by FROM ontology_design_draft").Scan(&tenant, &changedBy); err != nil || tenant != "A" || changedBy != "alice" {

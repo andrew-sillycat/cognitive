@@ -9,29 +9,12 @@ import (
 
 var datasetID = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$`)
 
-// Alias normalization is only for validation. Never rewrite an imported
-// cardinality when the author edits unrelated fields.
-func cardinality(value string) string {
-	switch value {
-	case "1:1", "one_to_one":
-		return "1:1"
-	case "1:N", "one_to_many":
-		return "1:N"
-	case "N:1", "many_to_one":
-		return "N:1"
-	case "M:N", "N:M", "many_to_many":
-		return "M:N"
-	default:
-		return ""
-	}
-}
-
 func validateMapping(m *schema.OntologyModel, r schema.RelationDef) error {
 	b := r.Mapping
 	if b == nil {
 		return nil
 	}
-	card := cardinality(r.Cardinality)
+	card := schema.RelationCardinalityCode(r.Cardinality)
 	bridge := b.BridgeEntity != "" || b.SourceLink != "" || b.TargetLink != ""
 	fields := b.SourceField != "" || b.TargetField != ""
 	switch b.Mode {
@@ -76,7 +59,7 @@ func validateMapping(m *schema.OntologyModel, r schema.RelationDef) error {
 			}
 			leg := m.Relations[i]
 			return !readonly(m, leg, count) && leg.SourceEntity == b.BridgeEntity &&
-				leg.TargetEntity == endpoint && cardinality(leg.Cardinality) == "N:1"
+				leg.TargetEntity == endpoint && schema.RelationCardinalityCode(leg.Cardinality) == "N:1"
 		}
 		if !check(b.SourceLink, r.SourceEntity) || !check(b.TargetLink, r.TargetEntity) {
 			return invalid("两条关系须分别从同一桥接对象以多对一指向起点和终点")

@@ -49,6 +49,7 @@ type Change struct {
 	Cardinality    string        `json:"cardinality,omitempty"`
 	// Older editors omit the extended relation fields. Distinguish omissions
 	// from explicit false, empty names and empty property/identity lists.
+	Direction          *string                    `json:"direction,omitempty"`
 	ForwardLabel       *string                    `json:"forward_label,omitempty"`
 	ReverseLabel       *string                    `json:"reverse_label,omitempty"`
 	ForwardAPI         *string                    `json:"forward_api,omitempty"`
@@ -62,6 +63,7 @@ type Change struct {
 type Document struct {
 	ObjectWizard     bool       `json:"object_wizard"`
 	RelationDesign   bool       `json:"relation_design"`
+	RelationContract bool       `json:"relation_contract"`
 	SampleModel      bool       `json:"sample_model,omitempty"`
 	Domain           string     `json:"domain"`
 	Version          string     `json:"version"`
@@ -292,7 +294,8 @@ func sameDefinition(a, b any) bool {
 
 func (d *draft) document() *Document {
 	m, b := d.model, d.published
-	doc := &Document{ObjectWizard: true, RelationDesign: true, Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
+	doc := &Document{ObjectWizard: true, RelationDesign: true, RelationContract: true,
+		Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
 		Entities: []Entity{}, Relations: []Relation{}, RemovedEntities: []string{}, RemovedRelations: []string{}}
 	doc.SampleModel = m.Source != nil && m.Source.Kind == "sample"
 	for key, e := range m.EntityTypes {
@@ -330,7 +333,7 @@ func (d *draft) document() *Document {
 	}
 	for _, r := range m.Relations {
 		orig, exists := original[r.Type]
-		item := Relation{Key: r.Type, Label: nonempty(r.Alias, r.Type), Description: r.Description, Cardinality: r.Cardinality,
+		item := Relation{Key: r.Type, Label: r.Alias, Description: r.Description, Cardinality: r.Cardinality,
 			Source: nonempty(r.SourceEntity, strings.Join(r.SourceTypes, " / ")), Target: nonempty(r.TargetEntity, strings.Join(r.TargetTypes, " / ")),
 			Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
 			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,

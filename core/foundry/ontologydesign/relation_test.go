@@ -2,6 +2,7 @@ package ontologydesign
 
 import (
 	"encoding/json"
+	"errors"
 	"reflect"
 	"slices"
 	"strings"
@@ -12,21 +13,24 @@ import (
 	"dintal.io/ontology/schema"
 )
 
+func relationText(value string) *string { return &value }
+
 func membership() Change {
-	return Change{Action: "create", Kind: "relation", Key: "membership", Label: "任职", Source: "User", Target: "Company", Cardinality: "M:N"}
+	return Change{Action: "create", Kind: "relation", Key: "membership", Label: "任职", Source: "User", Target: "Company", Cardinality: "M:N",
+		Direction: relationText("directed"), ForwardLabel: relationText("任职于"), ReverseLabel: relationText("聘任")}
 }
 
 func TestRelationDesignRoundTrip(t *testing.T) {
 	m := exampleModel()
 	s := openStore(t, ":memory:", snapshot.NewLive(m))
 	base := read(t, s, "a")
-	if !base.RelationDesign {
-		t.Fatal("missing relation_design capability")
+	if !base.RelationDesign || !base.RelationContract {
+		t.Fatal("missing relation design or contract capability")
 	}
 	var create Change
 	decoder := json.NewDecoder(strings.NewReader(`{
 		"kind":"relation", "action":"create", "key":"membership", "label":"任职",
-		"source":"User", "target":"Company", "cardinality":"M:N",
+		"source":"User", "target":"Company", "cardinality":"M:N", "direction":"directed",
 		"forward_label":"任职于", "reverse_label":"聘任", "forward_api":"employers", "reverse_api":"employees",
 		"mapping":{"mode":"join_table","dataset":"8d5-3e6.assignments","source_field":"人员 ID","target_field":"企业代码"},
 		"timeline":true, "identity_props":["role","start"],
@@ -46,13 +50,14 @@ func TestRelationDesignRoundTrip(t *testing.T) {
 		t.Fatal("relation escaped the tenant draft")
 	}
 	r := d.Relations[0]
-	if !r.Changed || r.ReadOnly || !r.Timeline || r.ForwardLabel != "任职于" || r.ReverseLabel != "聘任" ||
+	if !r.Changed || r.ReadOnly || !r.Timeline || r.Direction != "directed" || r.ForwardLabel != "任职于" || r.ReverseLabel != "聘任" ||
 		r.ForwardAPI != "employers" || r.ReverseAPI != "employees" || !reflect.DeepEqual(create.Mapping, r.Mapping) ||
 		!reflect.DeepEqual(create.RelationProperties, r.RelationProperties) || !slices.Equal(create.IdentityProps, r.IdentityProps) {
 		t.Fatalf("unfaithful projection: %+v", r)
 	}
 	oldEditor := membership()
 	oldEditor.Action, oldEditor.Label = "update", "高管任职"
+	oldEditor.Direction, oldEditor.ForwardLabel, oldEditor.ReverseLabel = nil, nil, nil
 	d = change(t, s, d, oldEditor)
 	r.Label = oldEditor.Label
 	if !reflect.DeepEqual(d.Relations[0], r) {
@@ -67,7 +72,7 @@ func TestRelationDesignRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := exported.Relations[0]
-	if got.ForwardLabel != r.ForwardLabel || got.ReverseLabel != r.ReverseLabel ||
+	if got.Direction != r.Direction || got.ForwardLabel != r.ForwardLabel || got.ReverseLabel != r.ReverseLabel ||
 		got.ForwardAPI != r.ForwardAPI || got.ReverseAPI != r.ReverseAPI ||
 		!reflect.DeepEqual(got.Mapping, create.Mapping) || !got.Timeline || !slices.Equal(got.IdentityProps, r.IdentityProps) ||
 		len(got.Properties) != 3 || !reflect.DeepEqual(got.Properties[0], schema.RelationPropDef(r.RelationProperties[0])) ||
@@ -89,6 +94,65 @@ func TestRelationDesignRoundTrip(t *testing.T) {
 	}
 	if reset := change(t, s, d, Change{Action: "reset"}); reset.Dirty || len(reset.Relations) != 0 {
 		t.Fatal(reset)
+	}
+}
+
+func TestRequiredRelationDefinition(t *testing.T) {
+	s := openStore(t, ":memory:", snapshot.NewLive(exampleModel()))
+	d := read(t, s, "a")
+	for _, action := range []string{"create", "update"} {
+		for _, invalidate := range []func(*Change){
+			func(c *Change) { c.Key = "" },
+			func(c *Change) { c.Label = " " },
+			func(c *Change) { c.Source = "" },
+			func(c *Change) { c.Target = "" },
+			func(c *Change) { c.Cardinality = "" },
+			func(c *Change) { c.Cardinality = "unknown" },
+			func(c *Change) { c.Direction = relationText(" ") },
+			func(c *Change) { c.Direction = relationText("unknown") },
+			func(c *Change) { c.ForwardLabel = relationText(" ") },
+			func(c *Change) { c.ReverseLabel = relationText("") },
+		} {
+			c := membership()
+			c.Action = action
+			invalidate(&c)
+			reject(t, s, d, c, ErrInvalid)
+		}
+		c := membership()
+		c.Action = action
+		if action == "update" {
+			c.Direction = relationText("undirected")
+		}
+		d = change(t, s, d, c)
+		if d.Relations[0].Direction != *c.Direction {
+			t.Fatal("saved direction missing")
+		}
+	}
+	reject(t, s, d, Change{Kind: "entity", Action: "update", Key: "Company", Direction: relationText("directed")}, ErrInvalid)
+}
+
+func TestIncompleteLegacyRelationRequiresRepair(t *testing.T) {
+	m := exampleModel()
+	m.Relations = []schema.RelationDef{{Type: "membership", SourceEntity: "User", TargetEntity: "Company", Cardinality: "unknown"}}
+	s := openStore(t, ":memory:", snapshot.NewLive(m))
+	d := read(t, s, "a")
+	if r := d.Relations[0]; r.Label != "" || r.Direction != "" || r.ForwardLabel != "" || r.ReverseLabel != "" {
+		t.Fatalf("invented a missing definition: %+v", r)
+	}
+	if raw, err := s.Export(t.Context(), "a", d.Base, d.Revision); !errors.Is(err, ErrInvalid) || len(raw) != 0 {
+		t.Fatalf("incomplete relation exported: %s %v", raw, err)
+	}
+	c := membership()
+	c.Action = "update"
+	stale := c
+	stale.Direction, stale.ForwardLabel, stale.ReverseLabel = nil, nil, nil
+	reject(t, s, d, stale, ErrInvalid)
+	stale = c
+	stale.Cardinality = d.Relations[0].Cardinality
+	reject(t, s, d, stale, ErrInvalid)
+	d = change(t, s, d, c)
+	if _, err := s.Export(t.Context(), "a", d.Base, d.Revision); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -160,6 +224,7 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 	s := openStore(t, ":memory:", snapshot.NewLive(m))
 	d := read(t, s, "a")
 	employee := Change{Kind: "relation", Action: "create", Key: "holder", Label: "任职人", Source: "Assignment", Target: "User", Cardinality: "many_to_one",
+		Direction: relationText("directed"), ForwardLabel: relationText("由其担任"), ReverseLabel: relationText("担任"),
 		Mapping: &schema.RelationMappingDef{Mode: "foreign_key", SourceField: "employee", TargetField: "id"}}
 	for _, bad := range []schema.RelationMappingDef{
 		{Mode: "foreign_key", SourceField: "id", TargetField: "id"},
@@ -175,6 +240,7 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 	reject(t, s, d, wrongSide, ErrInvalid)
 	d = change(t, s, d, employee)
 	company := Change{Kind: "relation", Action: "create", Key: "employer", Label: "任职单位", Source: "Assignment", Target: "Company", Cardinality: "N:1",
+		Direction: relationText("directed"), ForwardLabel: relationText("隶属"), ReverseLabel: relationText("设有岗位"),
 		Mapping: &schema.RelationMappingDef{Mode: "foreign_key", SourceField: "company", TargetField: "code"}}
 	d = change(t, s, d, company)
 	via := membership()
@@ -202,7 +268,7 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 		{Kind: "property", Action: "update", Owner: "Assignment", Key: "company", Type: "int"},
 		{Kind: "entity", Action: "delete", Key: "Assignment"},
 		{Kind: "relation", Action: "delete", Key: "holder"},
-		{Kind: "relation", Action: "update", Key: "employer", Source: "Assignment", Target: "Company", Cardinality: "1:1"},
+		{Kind: "relation", Action: "update", Key: "employer", Label: "任职单位", Source: "Assignment", Target: "Company", Cardinality: "1:1"},
 	} {
 		reject(t, s, d, c, ErrInvalid)
 	}
@@ -215,6 +281,7 @@ func TestRelationForeignKeyAndBackingObject(t *testing.T) {
 	d = change(t, s, d, Change{Kind: "relation", Action: "delete", Key: "holder"})
 	d = change(t, s, d, Change{Kind: "property", Action: "delete", Owner: "Assignment", Key: "employee"})
 	inverse := Change{Kind: "relation", Action: "create", Key: "assignments", Label: "岗位", Source: "Company", Target: "Assignment", Cardinality: "one_to_many",
+		Direction: relationText("directed"), ForwardLabel: relationText("设有岗位"), ReverseLabel: relationText("隶属"),
 		Mapping: &schema.RelationMappingDef{Mode: "foreign_key", SourceField: "code", TargetField: "company"}}
 	d = change(t, s, d, inverse)
 	inverse.Action, inverse.Cardinality = "update", "one_to_one"
@@ -239,7 +306,7 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 	s := openStore(t, ":memory:", snapshot.NewLive(m))
 	base := read(t, s, "a")
 	// Legacy draft shape includes uppercase relation property keys and lacks
-	// the newly optional mapping, labels, API names and struct definitions.
+	// mapping, required labels, API names and struct definitions.
 	raw, err := json.Marshal(map[string]any{"Entities": m.EntityTypes, "Relations": m.Relations})
 	if err != nil {
 		t.Fatal(err)
@@ -254,7 +321,7 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 		!poly.ReadOnly || len(poly.SourceTypes) != 2 || len(poly.TargetTypes) != 2 {
 		t.Fatalf("legacy projection: %+v", d)
 	}
-	for _, field := range []string{"direction", "discovery", "derivation", "link_kind", "source_types", "target_types", "usages", "structure_lock"} {
+	for _, field := range []string{"discovery", "derivation", "link_kind", "source_types", "target_types", "usages", "structure_lock"} {
 		var c Change
 		dec := json.NewDecoder(strings.NewReader(`{"` + field + `":null}`))
 		dec.DisallowUnknownFields()
@@ -269,6 +336,9 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 	c.RelationProperties[0].Enum = nil // older editor omitted choices on type=string
 	c.IdentityProps = r.IdentityProps
 	c.Mapping = &schema.RelationMappingDef{Mode: "direct"}
+	c.Direction = relationText("undirected")
+	reject(t, s, d, c, ErrInvalid)
+	c.Direction = nil
 	d = change(t, s, d, c)
 	stored, err := s.load(t.Context(), "a")
 	if err != nil {
@@ -276,6 +346,7 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 	}
 	expected := m.Relations[0]
 	expected.Alias, expected.Cardinality = c.Label, c.Cardinality
+	expected.ForwardLabel, expected.ReverseLabel = *c.ForwardLabel, *c.ReverseLabel
 	if !reflect.DeepEqual(stored.model.Relations[0], expected) {
 		t.Fatalf("lost advanced definition: %+v", stored.model.Relations[0])
 	}

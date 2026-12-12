@@ -16,8 +16,12 @@ func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r 
 			*dst = strings.TrimSpace(*value)
 		}
 	}
+	assign(&r.Direction, c.Direction)
 	assign(&r.ForwardLabel, c.ForwardLabel)
 	assign(&r.ReverseLabel, c.ReverseLabel)
+	if err := schema.ValidateRelationDefinition(*r); err != nil {
+		return invalid("%v", err)
+	}
 	assign(&r.ForwardAPI, c.ForwardAPI)
 	assign(&r.ReverseAPI, c.ReverseAPI)
 	if !validText(r.ForwardLabel, "") || !validText(r.ReverseLabel, "") {
@@ -75,7 +79,7 @@ func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r 
 	}
 
 	topologyChanged := r.SourceEntity != prev.SourceEntity || r.TargetEntity != prev.TargetEntity ||
-		cardinality(r.Cardinality) != cardinality(prev.Cardinality)
+		r.Direction != prev.Direction || schema.RelationCardinalityCode(r.Cardinality) != schema.RelationCardinalityCode(prev.Cardinality)
 	mappingChanged := !sameDefinition(prev.Mapping, r.Mapping)
 	if topologyChanged || mappingChanged {
 		if err := validateMapping(m, *r); err != nil {

@@ -91,7 +91,8 @@ func TestDraftLifecycleAndRoundTrip(t *testing.T) {
 	d = change(t, s, d, Change{Kind: "property", Action: "create", Owner: "Order", Key: "total", Label: "总价", Type: "float"})
 	d = change(t, s, d, Change{Kind: "property", Action: "update", Owner: "Order", Key: "total", Label: "订单金额", Type: "money_fen", Required: true})
 	d = change(t, s, d, Change{Kind: "property", Action: "update", Owner: "Company", Key: "contact", Label: "主要联系人", Type: "string", Required: true})
-	d = change(t, s, d, Change{Kind: "relation", Action: "create", Key: "buyer", Label: "买方", Source: "Order", Target: "Company", Cardinality: "N:1"})
+	d = change(t, s, d, Change{Kind: "relation", Action: "create", Key: "buyer", Label: "买方", Source: "Order", Target: "Company", Cardinality: "N:1",
+		Direction: relationText("directed"), ForwardLabel: relationText("买方为"), ReverseLabel: relationText("下单")})
 	d = change(t, s, d, Change{Kind: "relation", Action: "update", Key: "buyer", Label: "购买人", Source: "Order", Target: "User", Cardinality: "1:1"})
 	if !d.Dirty || !d.Relations[0].Changed || d.Relations[0].Target != "User" || d.Entities[1].Label != "业务订单" || d.Entities[1].Properties[1].Type != "money_fen" {
 		t.Fatalf("wrong draft %+v", d)
@@ -99,7 +100,7 @@ func TestDraftLifecycleAndRoundTrip(t *testing.T) {
 	reject(t, s, d, Change{Kind: "entity", Action: "delete", Key: "Order"}, ErrInvalid)
 	reject(t, s, d, Change{Kind: "property", Action: "delete", Owner: "Order", Key: "id"}, ErrInvalid)
 	reject(t, s, d, Change{Kind: "property", Action: "update", Owner: "Order", Key: "id", Type: "string", Required: true}, ErrInvalid)
-	reject(t, s, d, Change{Kind: "relation", Action: "update", Key: "buyer", Source: "User", Target: "Ghost", Cardinality: "N:1"}, ErrInvalid)
+	reject(t, s, d, Change{Kind: "relation", Action: "update", Key: "buyer", Label: "购买人", Source: "User", Target: "Ghost", Cardinality: "N:1"}, ErrInvalid)
 	if !reflect.DeepEqual(read(t, s, "b"), start) {
 		t.Fatal("another tenant inherited edits")
 	}
