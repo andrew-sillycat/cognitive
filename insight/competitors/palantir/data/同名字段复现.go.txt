@@ -1,0 +1,24 @@
+package main
+
+import (
+	"context"
+	"dintal.io/harvest/aip/logic"
+	"dintal.io/ontology/schema"
+	"fmt"
+)
+
+func main() {
+	m := &schema.OntologyModel{Logic: []schema.LogicDef{{ID: "check", Intent: "id", LogicType: schema.LogicTypeConstraint, Resolution: schema.ResolutionDef{Kind: schema.ResolutionDeterministic}, Condition: &schema.LogicConditionDef{All: []schema.LogicPredicateDef{{Fact: "id", Operator: "contains", Value: []string{"BK17"}}}}}}}
+	a := logic.NewLogicEvaluatorAdapter(logic.NewLogicDryRunService(logic.StaticSnapshot{Model: m}, nil))
+	for _, in := range []map[string]any{{"booking": map[string]any{"id": "BK17"}}, {"booking": map[string]any{"id": "BK17"}, "flight": map[string]any{"id": "F12"}}} {
+		c := map[any]int{}
+		for i := 0; i < 200; i++ {
+			o, e := a.Eval(context.Background(), "check", in)
+			if e != nil {
+				panic(e)
+			}
+			c[o["_matched"]]++
+		}
+		fmt.Println(c)
+	}
+}

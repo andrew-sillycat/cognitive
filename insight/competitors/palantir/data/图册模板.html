@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Palantir 研究图册 · Cognitive</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f6;color:#19303a;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}a{color:#006b62;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;border:1px solid #ccd6d8;border-radius:5px;background:white;padding:7px 10px;cursor:pointer}button:hover,a:hover{color:#008578}header{padding:17px 4vw;display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#102834;color:#fff}header a{color:#d6eee9;text-decoration:none;font-size:14px}header a:first-child{font-size:19px;font-weight:bold;margin-right:auto;color:white}main{max-width:1450px;margin:0 auto;padding:32px 4vw 90px}h1,h2,h3{line-height:1.4;letter-spacing:-.02em}h1{font-size:clamp(24px,3vw,38px);margin:12px 0}h2{font-size:23px;margin:32px 0 12px}p{margin:10px 0 16px}.muted,small{color:#546c77;font-size:13px}.eyebrow{color:#007067;font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1.2px}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}.bar>*{max-width:100%}input{flex:1;min-width:190px;cursor:text}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:17px}.card{display:block;background:white;border:1px solid #dce3e3;border-radius:8px;overflow:hidden;text-decoration:none;color:inherit}.card:hover{border-color:#2b9186}.card img,.blank{width:100%;height:168px;object-fit:contain;padding:8px;background:#e9eeef;display:block}.blank{display:grid;place-content:center;color:#526774}.info{padding:14px 17px}.info strong{display:block;font-size:19px;margin:5px 0}.info p{margin:3px 0;font-size:14px}.chapters{display:flex;gap:8px;flex-wrap:wrap}.chapters a,.pill{border:1px solid #c8dcda;background:#eef6f4;text-decoration:none;font-size:13px;border-radius:4px;padding:5px 9px}.detail{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:28px;margin-top:22px}.panel{border:1px solid #dbe2e3;border-radius:8px;background:white;padding:18px;min-width:0}.large{display:block;width:100%;max-height:61vh;object-fit:contain;cursor:zoom-in}.thumbs{display:flex;gap:9px;overflow:auto;margin:15px 0}.thumbs img{width:96px;height:59px;object-fit:contain;border:1px solid #cad7dc;border-radius:4px;cursor:pointer;background:#eff2f4}.thumbs [aria-current=true] img{border:2px solid #008273}dt{font-size:13px;color:#007067;font-weight:600}dd{margin:5px 0 15px}article{max-width:930px;margin:auto;overflow-wrap:anywhere}article img{display:block;max-width:100%;max-height:620px;margin:24px auto}table{display:block;overflow:auto;border-collapse:collapse;margin:22px 0}td,th{padding:10px;border:1px solid #d5dedd;text-align:left;min-width:94px}th{background:#e1edec}pre{overflow:auto;background:#e7edef;padding:16px;font-size:13px}details{margin:14px 0}summary{cursor:pointer;color:#006b62}.flow{padding:15px;background:#e3efed;color:#175753;border-radius:5px}.back{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 20px}.back a:first-child{margin-right:auto}#status{margin-bottom:14px}a:focus-visible,button:focus-visible{outline:3px solid #da9213}
+@media(max-width:810px){.detail{display:block}.panel{margin-bottom:15px}header{gap:10px 16px}header a:first-child{width:100%}main{padding-top:20px}.bar>*{flex:1 1 150px}h2{font-size:20px}}
+</style>
+<header><a href="#home">Palantir　/　功能与架构</a><a href="#d/六模块">六个核心模块</a><a href="#d/跨域架构与案例">架构与案例</a><a href="#d/Cognitive对照">代码与测试</a><a href="#d/GLOSSARY">术语表</a><a href="研究矩阵.csv" download>下载矩阵 ↓</a></header>
+<main></main><script>
+const rows=@@DATA@@,docs=@@DOCS@@,main=document.querySelector('main'),topics=Object.keys(docs).slice(4),domains=[...new Set(rows.map(r=>r[1]))].sort(),pins=[59,27,54,86,12,1]
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),link=(url,t)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(t)+' ↗</a>',doc=k=>'<a href="#d/'+k+'">'+k+'</a>'
+let state=['','','',''],offset=0,shown=[]
+function home(){
+main.innerHTML='<div class="eyebrow">COGNITIVE　 /　 2026.12.12</div><h1>从操作界面追到业务结果</h1><p>150 个研究条目　·　366 份界面图　·　9 个专题　·　3 个业务案例</p><div class="chapters">'+topics.map(doc).join('')+'</div><div class="bar"><input aria-label="搜索" placeholder="搜索功能、任务、模型或验收条件">'+[domains,topics,['有图','缺图','核心六项']].map((a,i)=>'<select aria-label="'+['功能域','专题','材料'][i]+'"><option value="">全部'+['功能域','专题','材料'][i]+'</option>'+a.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>').join('')+'<button>重置</button></div><div id="status" class="muted"></div><div class="grid"></div>'
+const controls=[...main.querySelectorAll('input,select')]
+function draw(){
+state=controls.map(n=>n.value)
+const [q,d,t,p]=state
+shown=rows.filter(r=>(!d||r[1]===d)&&(!t||r[5]===t)&&(!p||(p==='有图'?r[25].length:p==='缺图'?!r[25].length:pins.includes(+r[0])))&&q.toLowerCase().trim().split(/\s+/).every(w=>r.slice(0,25).join(' ').toLowerCase().includes(w)))
+shown.sort((a,b)=>(pins.indexOf(+a[0])+7)%7-(pins.indexOf(+b[0])+7)%7)
+main.querySelector('#status').textContent=shown.length+' 项 · '+shown.reduce((n,r)=>n+r[25].length,0)+' 份图像　｜　六个核心模块优先展示。22 个缺图条目保留文档依据。'
+main.querySelector('.grid').innerHTML=shown.map(r=>'<a class="card" href="#m/'+r[0]+'/1">'+(r[25].length?'<img loading="lazy" src="'+r[25][0][0]+'" alt="'+esc(r[2])+'">':'<div class="blank">文档分析 · 未收录截图</div>')+'<div class="info"><small>'+r[0].padStart(3,'0')+'　'+r[5]+'　/　'+r[4]+' 图</small><strong>'+esc(r[2])+'</strong><div class="eyebrow">'+esc(r[3])+'</div><p>'+esc(r[19])+'</p></div></a>').join('')||'<p>无匹配项，请调整筛选条件。</p>'
+}
+controls.forEach((n,i)=>{n.value=state[i];n.oninput=()=>{offset=0;draw()}})
+main.querySelector('button').onclick=()=>{controls.forEach(n=>n.value='');draw()};draw()
+}
+const back='<div class="back"><a href="#home">← 返回筛选结果</a>'
+function detail(r,j){
+let a=r[25],x=a[j],i=shown.indexOf(r),adj=i<0?rows:shown;i=adj.indexOf(r)
+main.innerHTML=back+[-1,1].map(n=>adj[i+n]?'<a href="#m/'+adj[i+n][0]+'/1">'+(n<0?'上一项':'下一项')+'</a>':'').join('')+'</div><div class="eyebrow">'+r[1]+'　/　'+esc(r[3])+'</div><h1>'+esc(r[2])+'</h1><p>'+esc(r[19])+'</p><div class="chapters">'+[r[5],...r[6].split('、')].filter(k=>topics.includes(k)).map(doc).join('')+(pins.includes(+r[0])?doc('六模块'):'')+doc('Cognitive对照')+'</div><div class="detail"><div class="panel">'+(x?'<a target="_blank" href="'+x[0]+'"><img class="large" src="'+x[0]+'" alt="'+esc(x[1])+'"></a><div class="thumbs">'+a.map((y,k)=>'<a aria-current="'+(j===k)+'" href="#m/'+r[0]+'/'+(k+1)+'"><img alt="第 '+(k+1)+' 张" src="'+y[0]+'"></a>').join('')+'</div><small>C　图 '+(j+1)+' / '+a.length+'　'+x[3]+'</small><p>'+esc(x[1])+'</p>'+link(x[2],'操作出处')+'　'+link(x[4],'原始来源'):'<div class="blank">此条目仅有公开文档，未收录截图</div>')+'<p>B　'+link(r[18],r[24])+'</p></div><div class="panel"><div class="eyebrow">研究推断与验证建议</div><dl>'+['D　领域边界与候选元模型','D　数据与本体','E　大模型与执行环境','E　运行与治理验收'].map((t,k)=>'<dt>'+t+'</dt><dd>'+esc(r[20+k])+'</dd>').join('')+'</dl><small>箭头表示建议追踪的关系。D、E 不能证明产品内部实现。验收条件为待测目标。专题正文提供代码对照。</small></div></div>'
+const active=main.querySelector('[aria-current=true]');if(active)active.parentNode.scrollLeft=active.offsetLeft-active.parentNode.offsetLeft-40
+}
+function route(){
+let [,kind,k,j]=decodeURIComponent(location.hash).split(/[#\/]/)
+if(kind==='m'&&rows[k-1])detail(rows[k-1],Math.max(0,Math.min((+j||1)-1,rows[k-1][25].length-1)))
+else if(kind==='d'&&Object.hasOwn(docs,k)){
+main.innerHTML='<article>'+back+'<a href="#d/跨域架构与案例">跨域架构</a></div>'+docs[k]+'<div class="chapters">'+topics.map(doc).join('')+'</div></article>'
+main.querySelectorAll('pre:has(.language-mermaid)').forEach(pre=>{
+let code=pre.textContent,t=code.includes('classDiagram')?'资源 → 修订 → 依赖清单 → 固定运行版本':code.includes('stateDiagram')?'草稿 → 检查 → 发布 → 弃用 → 退役':code.includes('sequenceDiagram')?'页面或智能体 → 动作服务 → 授权与规则 → 外部执行 → 回执核对':'源数据 → 管道 → 业务对象 → 页面或智能体 → 动作裁决 → 业务回执'
+let wrap=document.createElement('div');wrap.innerHTML='<div class="flow">'+t+'</div><details><summary>查看 Mermaid 图定义</summary></details>';pre.replaceWith(wrap);wrap.lastChild.append(pre)})
+main.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_blank')
+}else{home();window.scrollTo(0,offset);return}
+window.scrollTo(0,0)
+}
+main.addEventListener('click',e=>{if(main.querySelector('.grid')&&e.target.closest('a'))offset=scrollY})
+window.onhashchange=route;route()
+</script></html>

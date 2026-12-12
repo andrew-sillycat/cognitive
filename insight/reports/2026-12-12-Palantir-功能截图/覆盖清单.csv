@@ -1,0 +1,151 @@
+﻿功能域,功能,模块,收录数,参考页
+01 AIP 智能体与助手,智能体构建,agent-builder,7,https://www.palantir.com/docs/foundry/agent-builder/getting-started
+01 AIP 智能体与助手,智能体管理,agent-manager,3,https://www.palantir.com/docs/foundry/agent-manager/overview
+01 AIP 智能体与助手,智能体开发,agent-sdk,3,https://www.palantir.com/docs/foundry/agent-sdk/getting-started
+01 AIP 智能体与助手,研发助手,ai-fde,2,https://www.palantir.com/docs/foundry/ai-fde/navigation
+01 AIP 智能体与助手,智能体优化,aip-evolve,3,https://www.palantir.com/docs/foundry/aip-evolve/overview
+01 AIP 智能体与助手,智能分析,aip-analyst,3,https://www.palantir.com/docs/foundry/aip-analyst/using-aip-analyst
+01 AIP 智能体与助手,决策协作,boardroom,2,https://www.palantir.com/docs/foundry/boardroom/create-a-boardroom
+01 AIP 智能体与助手,平台助手,assist,3,https://www.palantir.com/docs/foundry/assist/overview
+01 AIP 智能体与助手,聊天机器人,chatbot-studio,3,https://www.palantir.com/docs/foundry/chatbot-studio/getting-started
+01 AIP 智能体与助手,文档智能,document-intelligence,3,https://www.palantir.com/docs/foundry/document-intelligence/overview
+02 AI 模型与评测,AI评测,aip-evals,3,https://www.palantir.com/docs/foundry/aip-evals/getting-started
+01 AIP 智能体与助手,逻辑编排,logic,8,https://www.palantir.com/docs/foundry/logic/getting-started
+02 AI 模型与评测,模型目录,model-catalog,8,https://www.palantir.com/docs/foundry/model-catalog/overview
+01 AIP 智能体与助手,实时语音,realtime-audio,0,https://www.palantir.com/docs/foundry/realtime-audio/overview
+01 AIP 智能体与助手,对话协作,threads,3,https://www.palantir.com/docs/foundry/threads/getting-started
+10 监控与质量,AI可观测性,aip-observability,2,https://www.palantir.com/docs/foundry/aip-observability/overview
+03 数据接入与交换,数据连接,data-connection,2,https://www.palantir.com/docs/foundry/data-connection/source-exploration
+03 数据接入与交换,自动集成,hyperauto,3,https://www.palantir.com/docs/foundry/hyperauto/getting-started
+03 数据接入与交换,私有连接,private-link,1,https://www.palantir.com/docs/foundry/private-link/overview
+03 数据接入与交换,连接器,available-connectors,0,https://www.palantir.com/docs/foundry/available-connectors/act-on
+03 数据接入与交换,SAP集成,sap,0,https://www.palantir.com/docs/foundry/sap/create-sap-rfc-connection
+04 数据工程与管道,管道构建,building-pipelines,3,https://www.palantir.com/docs/foundry/building-pipelines/create-batch-pipeline-pb
+04 数据工程与管道,管道优化,optimizing-pipelines,2,https://www.palantir.com/docs/foundry/optimizing-pipelines/overview
+04 数据工程与管道,管道维护,maintaining-pipelines,2,https://www.palantir.com/docs/foundry/maintaining-pipelines/overview
+03 数据接入与交换,开放表格式,iceberg,2,https://www.palantir.com/docs/foundry/iceberg/overview
+04 数据工程与管道,SQL数仓,sql-warehousing,2,https://www.palantir.com/docs/foundry/sql-warehousing/overview
+04 数据工程与管道,可视化管道,pipeline-builder,8,https://www.palantir.com/docs/foundry/pipeline-builder/navigation
+08 开发工具与集成,代码仓库,code-repositories,3,https://www.palantir.com/docs/foundry/code-repositories/navigation
+04 数据工程与管道,数据血缘,data-lineage,3,https://www.palantir.com/docs/foundry/data-lineage/navigation
+04 数据工程与管道,数据集预览,dataset-preview,3,https://www.palantir.com/docs/foundry/dataset-preview/overview
+10 监控与质量,质量检查,linter,1,https://www.palantir.com/docs/foundry/linter/overview
+03 数据接入与交换,跨平台数据交换,peer-manager,3,https://www.palantir.com/docs/foundry/peer-manager/create-a-peer-connection
+04 数据工程与管道,数据准备,preparation,2,https://www.palantir.com/docs/foundry/preparation/getting-started
+04 数据工程与管道,处理配方,recipes,3,https://www.palantir.com/docs/foundry/recipes/create-a-recipe
+04 数据工程与管道,Python转换,transforms-python,0,https://www.palantir.com/docs/foundry/transforms-python/getting-started
+04 数据工程与管道,Spark转换,transforms-python-spark,0,https://www.palantir.com/docs/foundry/transforms-python-spark/overview
+04 数据工程与管道,Java转换,transforms-java,0,https://www.palantir.com/docs/foundry/transforms-java/getting-started
+04 数据工程与管道,SQL转换,transforms-sql,0,https://www.palantir.com/docs/foundry/transforms-sql/overview
+04 数据工程与管道,R转换,transforms-r,0,https://www.palantir.com/docs/foundry/transforms-r/getting-started
+04 数据工程与管道,容器转换,transforms-container,1,https://www.palantir.com/docs/foundry/transforms-container/container-overview
+04 数据工程与管道,通用转换,transforms-common,2,https://www.palantir.com/docs/foundry/transforms-common/local-preview
+07 分析与协作,时间序列,time-series,2,https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot
+07 分析与协作,地理空间,geospatial,0,https://www.palantir.com/docs/foundry/geospatial/overview
+03 数据接入与交换,媒体集,media-sets-advanced-formats,3,https://www.palantir.com/docs/foundry/media-sets-advanced-formats/media-overview
+03 数据接入与交换,Excel集成,microsoft-excel,3,https://www.palantir.com/docs/foundry/microsoft-excel/transforms-excel-parser
+02 AI 模型与评测,模型集成,integrate-models,2,https://www.palantir.com/docs/foundry/integrate-models/integrate-overview
+02 AI 模型与评测,模型开发,model-studio,3,https://www.palantir.com/docs/foundry/model-studio/navigation
+02 AI 模型与评测,模型迁移,migrate-models,3,https://www.palantir.com/docs/foundry/migrate-models/overview
+02 AI 模型与评测,模型管理,manage-models,3,https://www.palantir.com/docs/foundry/manage-models/create-a-modeling-objective
+02 AI 模型与评测,模型评估,evaluate-models,3,https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic
+08 开发工具与集成,函数开发,functions,3,https://www.palantir.com/docs/foundry/functions/getting-started
+05 本体建模与动作,本体管理,ontologies,3,https://www.palantir.com/docs/foundry/ontologies/ontologies-overview
+05 本体建模与动作,对象与关系类型,object-link-types,2,https://www.palantir.com/docs/foundry/object-link-types/create-object-type
+05 本体建模与动作,动作类型,action-types,7,https://www.palantir.com/docs/foundry/action-types/getting-started
+05 本体建模与动作,接口定义,interfaces,3,https://www.palantir.com/docs/foundry/interfaces/interface-overview
+06 对象探索与业务应用,对象探索,object-explorer,9,https://www.palantir.com/docs/foundry/object-explorer/getting-started
+10 监控与质量,对象监控,object-monitors,1,https://www.palantir.com/docs/foundry/object-monitors/overview
+06 对象探索与业务应用,对象视图,object-views,2,https://www.palantir.com/docs/foundry/object-views/overview
+05 本体建模与动作,本体编辑器,ontology-manager,8,https://www.palantir.com/docs/foundry/ontology-manager/navigation
+06 对象探索与业务应用,关系图分析,vertex,3,https://www.palantir.com/docs/foundry/vertex/graphs-explore
+06 对象探索与业务应用,流程图分析,machinery,1,https://www.palantir.com/docs/foundry/machinery/overview
+06 对象探索与业务应用,业务规则,foundry-rules,2,https://www.palantir.com/docs/foundry/foundry-rules/overview
+06 对象探索与业务应用,地图分析,map,3,https://www.palantir.com/docs/foundry/map/getting-started
+06 对象探索与业务应用,Vulcan,vulcan,3,https://www.palantir.com/docs/foundry/vulcan/overview
+06 对象探索与业务应用,动态调度,dynamic-scheduling,0,https://www.palantir.com/docs/foundry/dynamic-scheduling/scheduling-getting-started
+05 本体建模与动作,对象后端,object-backend,0,https://www.palantir.com/docs/foundry/object-backend/overview
+12 安全与权限,对象权限,object-permissioning,1,https://www.palantir.com/docs/foundry/object-permissioning/overview
+05 本体建模与动作,对象索引,object-indexing,3,https://www.palantir.com/docs/foundry/object-indexing/overview
+05 本体建模与动作,对象编辑,object-edits,3,https://www.palantir.com/docs/foundry/object-edits/overview
+05 本体建模与动作,对象数据库,object-databases,3,https://www.palantir.com/docs/foundry/object-databases/object-storage-v1
+08 开发工具与集成,本体开发包,ontology-sdk,2,https://www.palantir.com/docs/foundry/ontology-sdk/overview
+08 开发工具与集成,本体MCP,ontology-mcp,2,https://www.palantir.com/docs/foundry/ontology-mcp/getting-started
+08 开发工具与集成,平台MCP,palantir-mcp,3,https://www.palantir.com/docs/foundry/palantir-mcp/getting-started
+08 开发工具与集成,时序开发,foundryts,0,https://www.palantir.com/docs/foundry/foundryts/overview
+08 开发工具与集成,统一仓库,superrepo,0,https://www.palantir.com/docs/foundry/superrepo/create-a-superrepo
+08 开发工具与集成,开发者控制台,developer-console,3,https://www.palantir.com/docs/foundry/developer-console/create-application
+08 开发工具与集成,智能体开发配置,agents,2,https://www.palantir.com/docs/foundry/agents/create-agent
+08 开发工具与集成,计算模块,compute-modules,3,https://www.palantir.com/docs/foundry/compute-modules/overview
+08 开发工具与集成,自定义端点,custom-endpoints,3,https://www.palantir.com/docs/foundry/custom-endpoints/create-endpoint-set
+08 开发工具与集成,代码工作区,code-workspaces,3,https://www.palantir.com/docs/foundry/code-workspaces/getting-started
+08 开发工具与集成,VSCode开发,vs-code,3,https://www.palantir.com/docs/foundry/vs-code/overview
+08 开发工具与集成,编辑器扩展,palantir-extension-for-visual-studio-code,3,https://www.palantir.com/docs/foundry/palantir-extension-for-visual-studio-code/overview
+08 开发工具与集成,全局分支,global-branching,3,https://www.palantir.com/docs/foundry/global-branching/overview
+09 应用构建与自动化,应用互通,cross-app-interactivity,2,https://www.palantir.com/docs/foundry/cross-app-interactivity/overview
+08 开发工具与集成,React应用,ontology-sdk-react-applications,0,https://www.palantir.com/docs/foundry/ontology-sdk-react-applications/overview
+09 应用构建与自动化,应用搭建,workshop,8,https://www.palantir.com/docs/foundry/workshop/getting-started
+09 应用构建与自动化,应用组件,workshop-widgets,2,https://www.palantir.com/docs/foundry/workshop-widgets/exploration-filter-pills
+09 应用构建与自动化,自定义应用,slate,3,https://www.palantir.com/docs/foundry/slate/navigation
+09 应用构建与自动化,自定义组件,custom-widgets,1,https://www.palantir.com/docs/foundry/custom-widgets/overview
+09 应用构建与自动化,Pilot,pilot,2,https://www.palantir.com/docs/foundry/pilot/getting-started
+09 应用构建与自动化,自动化,automate,3,https://www.palantir.com/docs/foundry/automate/getting-started
+09 应用构建与自动化,Autopilot,autopilot,3,https://www.palantir.com/docs/foundry/autopilot/getting-started
+09 应用构建与自动化,门户配置,carbon,3,https://www.palantir.com/docs/foundry/carbon/getting-started
+09 应用构建与自动化,方案设计,solution-designer,3,https://www.palantir.com/docs/foundry/solution-designer/navigation
+09 应用构建与自动化,工作流编排,workflow-builder,3,https://www.palantir.com/docs/foundry/workflow-builder/overview
+10 监控与质量,工作流血缘,workflow-lineage,3,https://www.palantir.com/docs/foundry/workflow-lineage/getting-started
+13 平台管理与导航,平台导航,platform-overview,0,https://www.palantir.com/docs/foundry/platform-overview/overview
+10 监控与质量,监控视图,monitoring-views,3,https://www.palantir.com/docs/foundry/monitoring-views/overview
+10 监控与质量,健康检查,health-checks,2,https://www.palantir.com/docs/foundry/health-checks/overview
+07 分析与协作,数据探索,contour,3,https://www.palantir.com/docs/foundry/contour/getting-started
+07 分析与协作,仪表板,insight,2,https://www.palantir.com/docs/foundry/insight/getting-started
+07 分析与协作,交互分析,quiver,8,https://www.palantir.com/docs/foundry/quiver/getting-started
+07 分析与协作,代码分析,code-workbook,3,https://www.palantir.com/docs/foundry/code-workbook/getting-started
+07 分析与协作,协作文档,notepad,3,https://www.palantir.com/docs/foundry/notepad/getting-started
+07 分析与协作,报告,reports,3,https://www.palantir.com/docs/foundry/reports/overview
+07 分析与协作,电子表格,fusion,3,https://www.palantir.com/docs/foundry/fusion/create-use-table-regions
+07 分析与协作,表单,forms,3,https://www.palantir.com/docs/foundry/forms/create-a-form
+07 分析与协作,分析工具连接,analytics-connectivity,3,https://www.palantir.com/docs/foundry/analytics-connectivity/power-bi-getting-started
+11 应用交付与版本,应用市场,marketplace,3,https://www.palantir.com/docs/foundry/marketplace/getting-started
+11 应用交付与版本,交付管理,foundry-devops,3,https://www.palantir.com/docs/foundry/foundry-devops/create-products
+11 应用交付与版本,版本发布,devops-release-management,3,https://www.palantir.com/docs/foundry/devops-release-management/overview
+12 安全与权限,安全管理,platform-security-management,3,https://www.palantir.com/docs/foundry/platform-security-management/manage-orgs-and-spaces
+12 安全与权限,第三方安全,platform-security-third-party,3,https://www.palantir.com/docs/foundry/platform-security-third-party/third-party-apps-overview
+12 安全与权限,隐私治理,privacy-civil-liberties,0,https://www.palantir.com/docs/foundry/privacy-civil-liberties/overview
+12 安全与权限,审批,approvals,3,https://www.palantir.com/docs/foundry/approvals/overview
+12 安全与权限,检查点,checkpoints,2,https://www.palantir.com/docs/foundry/checkpoints/overview
+12 安全与权限,加密,cipher,3,https://www.palantir.com/docs/foundry/cipher/getting-started
+13 平台管理与导航,文件管理,compass,3,https://www.palantir.com/docs/foundry/compass/create-a-project
+12 安全与权限,敏感数据扫描,sensitive-data-scanner,3,https://www.palantir.com/docs/foundry/sensitive-data-scanner/create-a-sensitive-data-scan
+12 安全与权限,数据生命周期,data-lifetime,0,https://www.palantir.com/docs/foundry/data-lifetime/getting-started
+12 安全与权限,身份认证,authentication,1,https://www.palantir.com/docs/foundry/authentication/saml-getting-started
+12 安全与权限,数据保留,retention,3,https://www.palantir.com/docs/foundry/retention/navigation
+13 平台管理与导航,邮件,email,1,https://www.palantir.com/docs/foundry/email/overview
+13 平台管理与导航,平台公告,platform-announcements,3,https://www.palantir.com/docs/foundry/platform-announcements/overview
+13 平台管理与导航,资源管理,resource-management,1,https://www.palantir.com/docs/foundry/resource-management/overview
+13 平台管理与导航,升级助手,upgrade-assistant,1,https://www.palantir.com/docs/foundry/upgrade-assistant/overview
+13 平台管理与导航,消费者模式,consumer-mode,3,https://www.palantir.com/docs/foundry/consumer-mode/overview
+13 平台管理与导航,自定义文档,custom-docs,1,https://www.palantir.com/docs/foundry/custom-docs/create-custom-docs-repository
+13 平台管理与导航,平台使用分析,foundry-adoption,0,https://www.palantir.com/docs/foundry/foundry-adoption/program-overview
+13 平台管理与导航,用例生命周期,use-case-life-cycle,0,https://www.palantir.com/docs/foundry/use-case-life-cycle/overview
+13 平台管理与导航,用例模式,use-case-patterns,0,https://www.palantir.com/docs/foundry/use-case-patterns/alerting-workflow
+13 平台管理与导航,用例示例,use-case-examples,0,https://www.palantir.com/docs/foundry/use-case-examples/driving-revenue-through-integrated-pricing
+13 平台管理与导航,操作录制,flow-capture,1,https://www.palantir.com/docs/foundry/flow-capture/overview
+13 平台管理与导航,操作引导,walkthroughs,3,https://www.palantir.com/docs/foundry/walkthroughs/create-a-walkthrough
+13 平台管理与导航,获取帮助,getting-help,1,https://www.palantir.com/docs/foundry/getting-help/overview
+13 平台管理与导航,工作流指南,guides-and-workflows,0,https://www.palantir.com/docs/foundry/guides-and-workflows/overview
+10 监控与质量,日志与指标,observability,3,https://www.palantir.com/docs/foundry/observability/overview
+11 应用交付与版本,应用商店,devops,1,https://www.palantir.com/docs/foundry/devops/overview
+14 Apollo 部署运维,部署控制台,core,16,https://www.palantir.com/docs/apollo/core/whats-new
+15 Gotham 检索、分析与协作,对象与文档检索,Browser,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=6
+15 Gotham 检索、分析与协作,自定义对象视图,Custom-Object-Views,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=6
+15 Gotham 检索、分析与协作,对象探索,Object-Explorer,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=7
+15 Gotham 检索、分析与协作,团队聊天,Chat,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=8
+15 Gotham 检索、分析与协作,订阅与通知,Inbox,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=9
+15 Gotham 检索、分析与协作,协作演示,Slides,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=10
+15 Gotham 检索、分析与协作,文档与对象引用,Dossier,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=11
+15 Gotham 检索、分析与协作,关系分析,Graph,2,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=12
+15 Gotham 检索、分析与协作,时间线,Timeline,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=13
+15 Gotham 检索、分析与协作,地图,Gaia,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=14
+15 Gotham 检索、分析与协作,视频标注,Video,1,https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-14/documents/92736/801146272055049-service-definition-document-2024-05-02-1537.pdf#page=15
