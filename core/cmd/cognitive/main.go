@@ -26,6 +26,7 @@ import (
 
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
+	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/graph"
 	"dintal.io/harvest/aip/intent"
 	"dintal.io/harvest/aip/km"
@@ -60,7 +61,9 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
 	foundryoag "dintal.io/harvest/foundry/oag"
+	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/pipeline"
+	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/internal/demo/provider"
@@ -682,6 +685,14 @@ func main() {
 
 	// 业务版图服务单独命名，供 Deps 与 CardService 复用同一实例。
 	businessMap := businessmap.NewBusinessMapService(snap, oagClient, bindingStore)
+	ontologyDesign, err := ontologydesign.New(ctx, db, storage.kind(), snap)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize ontology design: %v", err)
+	}
+	sceneViews, err := sceneview.New(ctx, db, storage.kind(), snap)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize scene views: %v", err)
+	}
 	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 
@@ -718,6 +729,22 @@ func main() {
 	factoryBuilderService := factory.NewFactorySemanticBuilderService(workspaceService, snap, chatClient).
 		WithDatasetRepo(datasetRepo)
 	factoryCopilotService := factory.NewFactoryCopilotService(workspaceService, snap, chatClient)
+	localBrowserDemo := allowLocalBrowserDemo(*addr, os.Getenv(envAuthMode))
+	var copilotModel, sceneModel copilot.Model
+	if chat, ok := chatClient.(*reasoning.OpenAIChatClient); ok && strings.TrimSpace(chat.Model) != "" && !authDisabled(os.Getenv(envAuthMode)) {
+		client := *chat
+		client.SystemPrompt = copilot.SystemPrompt
+		copilotModel = &client
+		sceneClient := *chat
+		sceneClient.SystemPrompt = copilot.SceneSystemPrompt
+		sceneModel = &sceneClient
+	}
+	globalCopilot, err := copilot.New(ctx, db, snap, copilotModel)
+	if err != nil {
+		log.Printf("warning: global Copilot unavailable: %v", err)
+	} else {
+		globalCopilot = globalCopilot.WithSceneModel(sceneModel)
+	}
 	factoryPackImportService := factory.NewFactoryPackImportService(workspaceService, resolveRuntimeDir(*industryPackRoot))
 	var factoryRepository factory.FactoryRepositoryDescriptor
 	if strings.TrimSpace(*giteaURL) != "" {
@@ -747,6 +774,8 @@ func main() {
 		SourceSupply:       foundrydatasupply.NewSourceSupplyService(snap, bindingStore),
 		MetaModel:          metamodel.NewService(snap),
 		BusinessMap:        businessMap,
+		OntologyDesign:     ontologyDesign,
+		SceneViews:         sceneViews,
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
 		Ingest:             ingestService,
@@ -762,6 +791,8 @@ func main() {
 		FactoryEvidence:    factorySourceEvidenceService,
 		FactoryBuilder:     factoryBuilderService,
 		FactoryCopilot:     factoryCopilotService,
+		Copilot:            globalCopilot,
+		LocalBrowserDemo:   localBrowserDemo,
 		FactoryPackImport:  factoryPackImportService,
 		MarketCatalog:      catalog.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "../solutions")),
 		FactoryRepository:  factoryRepository,

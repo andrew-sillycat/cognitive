@@ -1,0 +1,580 @@
+# Generated from njcb-credit-dd/ontology/runtime_pack.json 2.1.0
+# SHA-256 9840e5439853952dedfbc0b1dc2725b33ab2d9b07f61437688f236b36b617f60
+description: 对公授信尽调业务对象建模样例，仅包含领域定义。
+domain: njcb_corporate_credit_dd
+entity_types:
+  BusinessContract:
+    alias: 业务合同
+    conflict_strategy: human_review
+    description: 记录合同性质、金额、结算方式和履约情况。
+    identity_fields:
+      - contract_no
+    object_kind: entity
+    properties:
+      amount_fen:
+        semantic:
+          alias: 合同总金额(分)
+          description: 来源材料 M27、M28、M66
+        type: money_fen
+      contract_kind:
+        required: true
+        semantic:
+          alias: 合同性质
+        type: enum
+        validation:
+          enum:
+            - sales
+            - procurement
+            - epc_construction
+            - supplement
+      contract_no:
+        required: true
+        semantic:
+          alias: 合同编号
+          description: 来源材料 M27、M28、M29、M66
+        type: string
+      fulfillment_info:
+        semantic:
+          alias: 合同履约情况
+          description: 来源材料 M31、M35、M36、M37
+        struct_ref: ContractFulfillmentInfo
+        type: struct
+      settlement_mode:
+        semantic:
+          alias: 结算方式
+          description: 来源材料 M27、M28
+        type: text
+  CollateralAsset:
+    alias: 抵质押物
+    conflict_strategy: human_review
+    description: 记录抵质押物的权属编号、评估净值、抵押顺位和租赁情况。
+    identity_fields:
+      - asset_cert_no
+    object_kind: entity
+    properties:
+      appraised_value_fen:
+        required: true
+        semantic:
+          alias: 评估净值(分)
+          description: 来源材料 M56
+        type: money_fen
+      asset_cert_no:
+        required: true
+        semantic:
+          alias: 权属证书/中登编号
+          description: 来源材料 M51、M52、M54、M55、M57、M58、M62
+        type: string
+      book_value_fen:
+        semantic:
+          alias: 账面净值(分)
+          description: 来源材料 M09、M18
+        type: money_fen
+      collateral_kind:
+        semantic:
+          alias: 押品类别
+        type: enum
+        validation:
+          enum:
+            - industrial_plant
+            - commercial_realty
+            - residential
+            - land_use_right
+            - deposit_receipt
+            - receivable_pledge
+            - equipment
+      discount_cap_bps:
+        required: true
+        semantic:
+          alias: 最高抵质押率(bps)
+        type: rate_bps
+      lease_info:
+        semantic:
+          alias: 押品租赁与破租承诺
+          description: 来源材料 M77、M78
+        struct_ref: CollateralLeaseInfo
+        type: struct
+      lien_rank:
+        required: true
+        semantic:
+          alias: 抵押顺位
+          description: 来源材料 M57、M58
+        type: int
+      prior_lien_fen:
+        semantic:
+          alias: 已为其他债权设定担保额(分)
+          description: 来源材料 M57、M58
+        type: money_fen
+  CreditFacility:
+    alias: 融资与债务项
+    conflict_strategy: human_review
+    description: 区分本次申请、存量授信及其他债务，记录融资额度、敞口和期限。
+    identity_fields:
+      - facility_id
+    object_kind: entity
+    properties:
+      exposure_amount_fen:
+        required: true
+        semantic:
+          alias: 风险敞口/存续余额(分)
+        type: money_fen
+      facility_id:
+        required: true
+        semantic:
+          alias: 融资契约唯一标识
+        type: string
+      margin_ratio_bps:
+        semantic:
+          alias: 保证金比例(bps)
+        type: rate_bps
+      maturity_date:
+        semantic:
+          alias: 到期日期
+        type: date
+      nominal_amount_fen:
+        required: true
+        semantic:
+          alias: 名义额度/发行额(分)
+        type: money_fen
+      scope:
+        required: true
+        semantic:
+          alias: 债务范围分类
+          description: 来源材料 M38、M40、M41、M42、M44、M74
+        type: enum
+        validation:
+          enum:
+            - apply_this_case
+            - our_bank_existing
+            - other_bank_existing
+            - direct_debt_lease
+      start_date:
+        semantic:
+          alias: 起息/起始日期
+        type: date
+      variety_code:
+        required: true
+        semantic:
+          alias: 授信品种编码
+        type: string
+  NaturalPerson:
+    alias: 自然人
+    conflict_strategy: human_review
+    description: 以证件脱敏摘要识别自然人，记录核实后的家庭净资产和征信信息。
+    identity_fields:
+      - id_hash
+    object_kind: entity
+    properties:
+      credit_overdue_cnt:
+        semantic:
+          alias: 近24个月征信逾期次数
+          description: 来源材料 M39
+        type: int
+      id_hash:
+        required: true
+        semantic:
+          alias: 证件脱敏摘要
+          description: 来源材料 M06
+        type: string
+      masked_name:
+        required: true
+        semantic:
+          alias: 姓名
+          description: 来源材料 M06
+        type: text
+      net_worth_fen:
+        semantic:
+          alias: 核实家庭净资产(分)
+          description: 来源材料 M39
+        type: money_fen
+  Organization:
+    alias: 企业/机构主体
+    conflict_strategy: human_review
+    description: 登记企业主体的工商信息、所有制性质与经营情况。
+    identity_fields:
+      - credit_code
+    object_kind: entity
+    properties:
+      actual_main_business:
+        semantic:
+          alias: 实际主营业务构成
+          description: 来源材料 M09、M24、M27、M31
+        type: text
+      credit_code:
+        required: true
+        semantic:
+          alias: 统一社会信用代码
+          aliases:
+            - 统一社会信用代码
+          description: 来源材料 M01
+        type: string
+      is_lgfv:
+        semantic:
+          alias: 是否政信园区平台
+        type: bool
+      legal_name:
+        required: true
+        semantic:
+          alias: 企业工商登记全称
+          aliases:
+            - 企业名称
+            - 名称
+          description: 来源材料 M01
+        type: text
+      legal_rep_name:
+        semantic:
+          alias: 法定代表人登记姓名
+          aliases:
+            - 法定代表人
+          description: 来源材料 M01
+        type: text
+      net_assets_fen:
+        semantic:
+          alias: 最近一期净资产(分)
+          description: 来源材料 M09、M11
+        type: money_fen
+      ownership_nature:
+        semantic:
+          alias: 所有制性质(国有/民营/外资)
+          description: 来源材料 M03、M04、M08
+        type: enum
+        validation:
+          enum:
+            - state_owned
+            - private
+            - foreign
+            - other
+      reg_address:
+        semantic:
+          alias: 工商登记住所
+          aliases:
+            - 住所
+            - 注册地址
+          description: 来源材料 M01
+        type: text
+      reg_business_scope:
+        semantic:
+          alias: 工商登记经营范围
+          aliases:
+            - 经营范围
+          description: 来源材料 M01
+        type: text
+      reg_capital_fen:
+        semantic:
+          alias: 核准注册资本(分)
+          description: 来源材料 M01
+        type: money_fen
+      reg_capital_wan:
+        semantic:
+          alias: 注册资本证面原文
+          aliases:
+            - 注册资本
+          description: 来源材料 M01
+        type: text
+      registry_org_type:
+        semantic:
+          alias: 登记主体类型
+          aliases:
+            - 市场主体类型
+            - 主体类型
+            - 类型
+          description: 来源材料 M01
+        type: text
+      start_date:
+        semantic:
+          alias: 成立日期
+          aliases:
+            - 成立日期
+          description: 来源材料 M01
+        type: date
+      track:
+        semantic:
+          alias: 本行授信行业赛道
+        type: enum
+        validation:
+          enum:
+            - manufacturing
+            - sci_tech
+            - trading
+            - project_loan
+            - gov_platform
+governance:
+  risk_tier: L3_HIGH_RISK_DECISION
+interfaces:
+  - alias: 授信关联主体
+    implementations:
+      - entity_type: Organization
+      - entity_type: NaturalPerson
+    name: CreditSubject
+  - alias: 担保提供方
+    implementations:
+      - entity_type: Organization
+      - entity_type: NaturalPerson
+      - entity_type: CollateralAsset
+    name: GuaranteeProvider
+relations:
+  - alias: 股权出资
+    description: 核对章程、股东名册及出资凭证，区分出资比例和实缴金额。申报书要求重点说明出资比例 20%（含）以上的股东背景及历次股权变更。持股比例不能单独证明实际控制权。 参考材料 M03、M04、M05。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: share_bps
+        type: rate_bps
+      - name: paid_in_fen
+        type: money_fen
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: Organization
+    type: equity_ownership
+  - alias: 治理任职
+    description: 对照工商登记、章程及任职资料，核实职务和任期。法定代表人、实际控制人及受益所有人应分别核实。 参考材料 M01、M03、M06、M07。 旧标识 governance_rep。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: role_title
+        type: string
+      - name: valid_from
+        type: date
+      - name: valid_to
+        type: date
+    source_entity: NaturalPerson
+    target_entity: Organization
+    type: governance_role
+  - alias: 亲属配偶
+    description: 核对关系双方身份。身份证件或个人征信中的姓名线索不得单独作为亲属关系证明。 参考材料 M06、M39。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: kinship_kind
+        type: string
+    source_entity: NaturalPerson
+    target_entity: NaturalPerson
+    type: kinship
+  - alias: 实际控制
+    description: 认定实控人时，沿集团股权架构逐层核对章程与股东名册，记录控制方式和认定依据。共同控制须逐人核实。持股比例、法定代表人或受益所有人身份均不能单独证明实际控制权。 参考材料 M03、M04、M08。
+    direction: directed
+    discovery:
+      mode: explicit_human_only
+    properties:
+      - name: control_kind
+        type: string
+      - name: control_basis
+        type: string
+      - name: beneficial_bps
+        type: rate_bps
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: Organization
+    truth_policy:
+      adjudication_mode: human_only
+    type: actual_control
+  - alias: 合并报表并表
+    description: 对照审计附注核查合并范围变动，区分合并与母公司本部口径。并表范围与持股关系应分别核实。 参考材料 M09、M10。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: revenue_share_bps
+        type: rate_bps
+      - name: debt_share_bps
+        type: rate_bps
+      - name: change_kind
+        type: string
+    source_entity: Organization
+    target_entity: Organization
+    type: consolidation
+  - alias: 融资债权债务
+    description: 逐笔区分申请人、存续债务人和债权机构，按融资品种核对余额、期限及敞口。 参考材料 M38、M39、M40、M41、M42、M43、M44、M74、M75。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: party_role
+        type: string
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: CreditFacility
+    type: credit_obligation
+  - alias: 融资增信担保
+    description: 按融资分项核查增信方式、金额及授权。公司章程用于查决策权限，须另核决议及担保文件。本笔增信不计入借款人对外担保。 参考材料 M03、M47、M48、M49、M50、M57、M58、M76。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: nature
+        type: string
+      - name: amount_fen
+        type: money_fen
+      - name: resolution_verified
+        type: bool
+    source_types:
+      - Organization
+      - NaturalPerson
+      - CollateralAsset
+    target_entity: CreditFacility
+    type: facility_mitigation
+  - alias: 对外担保
+    description: 从担保方追至被担保企业，核对担保金额、性质与互保路径。净对外担保敞口应剔除反担保。 参考材料 M09、M38、M39、M45、M46。 旧标识 guarantee。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: nature
+        type: string
+      - name: amount_fen
+        type: money_fen
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: Organization
+    type: external_guarantee
+  - alias: 押品物权归属
+    description: 按押品类别核实权利人和共有份额，另行核查抵质押登记、顺位及在先担保。 参考材料 M51、M52、M53、M54、M55、M62。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: ownership_share_bps
+        type: rate_bps
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: CollateralAsset
+    type: asset_ownership
+  - alias: 押品租赁占用
+    description: 核实押品占用人、租期、租金及破租承诺。现场照片只能辅助核实占用情况，须另查租约与承诺原文。 参考材料 M77、M78。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: lease_end_date
+        type: date
+      - name: annual_rent_fen
+        type: money_fen
+      - name: has_waiver_letter
+        type: bool
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: CollateralAsset
+    type: asset_lease
+  - alias: 上下游购销
+    description: 分别核查供应商和客户，结合购销台账、发票和流水比对交易方向、金额与集中度。 参考材料 M27、M28、M30、M31、M32、M33、M37。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: direction
+        type: string
+      - name: annual_trade_fen
+        type: money_fen
+      - name: share_bps
+        type: rate_bps
+    source_entity: Organization
+    target_entity: Organization
+    type: supply_trade
+  - alias: 合同签约方
+    description: 核对签约主体、合同角色及补充协议，结合签收、验收和收付款记录核实履约情况。 参考材料 M27、M28、M29、M66。
+    direction: directed
+    discovery:
+      mode: explicit
+    properties:
+      - name: contract_role
+        type: string
+    source_types:
+      - Organization
+      - NaturalPerson
+    target_entity: BusinessContract
+    type: contract_party
+source:
+  content_hash: 9840e5439853952dedfbc0b1dc2725b33ab2d9b07f61437688f236b36b617f60
+  kind: sample
+  solution_id: njcb-credit-dd-sample
+  solution_version: 2.1.0
+struct_types:
+  CollateralLeaseInfo:
+    alias: 押品租赁与破租承诺核查结构体
+    fields:
+      annual_rent_fen:
+        type: money_fen
+      has_waiver_letter:
+        required: true
+        type: bool
+      is_leased:
+        required: true
+        type: bool
+      lease_end_date:
+        type: date
+      lease_start_date:
+        type: date
+      lessee_name:
+        type: text
+      lessee_org_id:
+        type: string
+      source_anchor:
+        struct_ref: NjcbSourceAnchor
+        type: struct
+  ContractFulfillmentInfo:
+    alias: 合同票货款履约统计结构体
+    fields:
+      delivered_fen:
+        type: money_fen
+      invoiced_fen:
+        type: money_fen
+      settled_fen:
+        type: money_fen
+  NjcbSourceAnchor:
+    alias: 原件定位与证照元数据结构体
+    fields:
+      bbox:
+        description: 原始格式为四个整数组成的坐标框
+        required: true
+        type: int64[]
+      copy_version:
+        type: text
+      document_id:
+        required: true
+        type: string
+      file_hash:
+        required: true
+        type: string
+      file_name:
+        required: true
+        type: text
+      issue_date:
+        type: date
+      issuing_authority:
+        type: text
+      material_code:
+        required: true
+        type: string
+      page:
+        required: true
+        type: int
+      raw_text:
+        required: true
+        type: text
+      readback_matched:
+        required: true
+        type: bool
+  PropertyProvenance:
+    alias: 属性与关系血缘元数据结构体
+    fields:
+      source_anchor:
+        required: true
+        struct_ref: NjcbSourceAnchor
+        type: struct
+      verified_at:
+        type: date
+      verified_by:
+        type: string
+      verify_state:
+        description: 原始类型为枚举，源包未提供枚举选项
+        required: true
+        type: string
+version: 2.1.0

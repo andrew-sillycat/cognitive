@@ -1,0 +1,305 @@
+// Package ontologydesign edits a tenant's draft of the active ontology. Publishing
+// and replacing the runtime snapshot remain separate authorisation boundaries.
+package ontologydesign
+
+import (
+	"context"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"reflect"
+	"slices"
+	"sort"
+	"strings"
+
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/schema"
+	"dintal.io/ontology/store/sqlutil"
+	"gopkg.in/yaml.v3"
+)
+
+var (
+	ErrNotFound = errors.New("未找到定义")
+	ErrConflict = errors.New("模型基线或草稿版本已变化，请刷新后重试")
+	ErrInvalid  = errors.New("本体设计校验失败")
+)
+
+type Change struct {
+	Base           string        `json:"base"`
+	Revision       int           `json:"revision"`
+	Action         string        `json:"action"`
+	Kind           string        `json:"kind"`
+	Owner          string        `json:"owner,omitempty"`
+	Key            string        `json:"key"`
+	Label          string        `json:"label,omitempty"`
+	Description    string        `json:"description,omitempty"`
+	PrimaryKey     string        `json:"primary_key,omitempty"`
+	PrimaryType    string        `json:"primary_type,omitempty"`
+	PrimaryDisplay string        `json:"primary_display,omitempty"`
+	DataSource     string        `json:"data_source,omitempty"`
+	Properties     []Property    `json:"properties,omitempty"`
+	Type           string        `json:"type,omitempty"`
+	StructRef      string        `json:"struct_ref,omitempty"`
+	Fields         []StructField `json:"fields,omitempty"`
+	Required       bool          `json:"required,omitempty"`
+	Source         string        `json:"source,omitempty"`
+	Target         string        `json:"target,omitempty"`
+	Cardinality    string        `json:"cardinality,omitempty"`
+}
+
+type Document struct {
+	ObjectWizard     bool       `json:"object_wizard"`
+	SampleModel      bool       `json:"sample_model,omitempty"`
+	Domain           string     `json:"domain"`
+	Version          string     `json:"version"`
+	Base             string     `json:"base"`
+	Revision         int        `json:"revision"`
+	Entities         []Entity   `json:"entities"`
+	Relations        []Relation `json:"relations"`
+	Structs          []Struct   `json:"structs"`
+	RemovedStructs   []string   `json:"removed_structs"`
+	RemovedEntities  []string   `json:"removed_entities"`
+	RemovedRelations []string   `json:"removed_relations"`
+	Dirty            bool       `json:"dirty"`
+}
+
+type Entity struct {
+	Key            string     `json:"key"`
+	Label          string     `json:"label"`
+	Description    string     `json:"description"`
+	PrimaryKeys    []string   `json:"primary_keys"`
+	PrimaryDisplay string     `json:"primary_display,omitempty"`
+	DataSource     string     `json:"data_source,omitempty"`
+	Properties     []Property `json:"properties"`
+	Changed        bool       `json:"changed"`
+}
+
+type Property struct {
+	Key          string `json:"key"`
+	Label        string `json:"label"`
+	Type         string `json:"type"`
+	StructRef    string `json:"struct_ref,omitempty"`
+	Description  string `json:"description"`
+	Required     bool   `json:"required"`
+	SourceColumn string `json:"source_column,omitempty"`
+}
+
+type Relation struct {
+	Key         string `json:"key"`
+	Label       string `json:"label"`
+	Source      string `json:"source"`
+	Target      string `json:"target"`
+	Cardinality string `json:"cardinality"`
+	Description string `json:"description"`
+	Changed     bool   `json:"changed"`
+	ReadOnly    bool   `json:"readonly"`
+}
+
+type Service struct {
+	db   *sqlutil.DB
+	snap snapshot.Provider
+}
+
+func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider) (*Service, error) {
+	if db == nil || snap == nil || (dialect != "sqlite" && dialect != "postgres") {
+		return nil, errors.New("ontology design requires a snapshot and sqlite/postgres store")
+	}
+	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_design_draft (
+		tenant_id TEXT NOT NULL, base_digest TEXT NOT NULL, revision BIGINT NOT NULL,
+		definitions TEXT NOT NULL, changed_by TEXT NOT NULL,
+		updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		PRIMARY KEY (tenant_id, base_digest)
+	)`)
+	if err != nil {
+		return nil, fmt.Errorf("create ontology draft store: %w", err)
+	}
+	return &Service{db: sqlutil.WrapWithDialect(db, dialect), snap: snap}, nil
+}
+
+// Only the editable sections are stored. Other declarations (including
+// legacy policies omitted by JSON) are always taken from the same pinned base.
+type definitions struct {
+	Entities  map[string]schema.EntityTypeDef
+	Relations []schema.RelationDef
+	Structs   map[string]schema.StructTypeDef
+}
+
+type draft struct {
+	published *schema.OntologyModel
+	model     *schema.OntologyModel
+	base      string
+	revision  int
+}
+
+func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
+	if strings.TrimSpace(tenant) == "" {
+		return nil, fmt.Errorf("%w: 缺少租户", ErrInvalid)
+	}
+	m := s.snap.CurrentModel()
+	if m == nil {
+		return nil, fmt.Errorf("%w: 暂无生效模型", ErrNotFound)
+	}
+	// Include domain, version and all declarations, even when the same package
+	// version is reloaded from changed source files.
+	raw, err := yaml.Marshal(m)
+	if err != nil {
+		return nil, fmt.Errorf("encode ontology base: %w", err)
+	}
+	d := &draft{published: m, model: schema.CloneOntologyModel(m), base: fmt.Sprintf("%x", sha256.Sum256(raw))}
+	var data string
+	err = s.db.QueryRowContext(ctx, `SELECT revision, definitions FROM ontology_design_draft WHERE tenant_id = ? AND base_digest = ?`, tenant, d.base).Scan(&d.revision, &data)
+	if errors.Is(err, sql.ErrNoRows) {
+		return d, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("read ontology draft: %w", err)
+	}
+	var defs definitions
+	if err = json.Unmarshal([]byte(data), &defs); err != nil {
+		return nil, fmt.Errorf("decode ontology draft: %w", err)
+	}
+	d.model.EntityTypes = defs.Entities
+	d.model.Relations = defs.Relations
+	// Existing drafts predate struct editing; preserve the pinned model's
+	// definitions unless the draft explicitly saved a (possibly empty) map.
+	if defs.Structs != nil {
+		d.model.StructTypes = defs.Structs
+	}
+	return d, nil
+}
+
+func (s *Service) Read(ctx context.Context, tenant string) (*Document, error) {
+	d, err := s.load(ctx, tenant)
+	if err != nil {
+		return nil, err
+	}
+	return d.document(), nil
+}
+
+func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*Document, error) {
+	if strings.TrimSpace(user) == "" {
+		return nil, fmt.Errorf("%w: 缺少编辑人", ErrInvalid)
+	}
+	d, err := s.load(ctx, tenant)
+	if err != nil {
+		return nil, err
+	}
+	if c.Base != d.base || c.Revision != d.revision {
+		return nil, ErrConflict
+	}
+	if c.Action == "reset" {
+		d.model = schema.CloneOntologyModel(d.published)
+	} else if err := apply(d.model, c); err != nil {
+		return nil, err
+	}
+	raw, err := json.Marshal(definitions{Entities: d.model.EntityTypes, Relations: d.model.Relations, Structs: d.model.StructTypes})
+	if err != nil {
+		return nil, fmt.Errorf("encode ontology draft: %w", err)
+	}
+	if s.snap.CurrentModel() != d.published {
+		return nil, ErrConflict
+	}
+	var result sql.Result
+	if d.revision == 0 {
+		result, err = s.db.ExecContext(ctx, `INSERT INTO ontology_design_draft (tenant_id,base_digest,revision,definitions,changed_by)
+			VALUES(?,?,1,?,?) ON CONFLICT(tenant_id,base_digest) DO NOTHING`, tenant, d.base, string(raw), user)
+	} else {
+		result, err = s.db.ExecContext(ctx, `UPDATE ontology_design_draft SET definitions=?, revision=revision+1,
+			changed_by=?, updated_at=CURRENT_TIMESTAMP WHERE tenant_id=? AND base_digest=? AND revision=?`, string(raw), user, tenant, d.base, d.revision)
+	}
+	if err != nil {
+		return nil, fmt.Errorf("save ontology draft: %w", err)
+	}
+	n, err := result.RowsAffected()
+	if err != nil {
+		return nil, err
+	}
+	if n != 1 {
+		return nil, ErrConflict
+	}
+	d.revision++
+	return d.document(), nil
+}
+
+func nonempty(label, fallback string) string {
+	if strings.TrimSpace(label) == "" {
+		return fallback
+	}
+	return label
+}
+
+func readonly(m *schema.OntologyModel, r schema.RelationDef, count int) bool {
+	_, source := m.EntityTypes[r.SourceEntity]
+	_, target := m.EntityTypes[r.TargetEntity]
+	return count != 1 || !source || !target || len(r.SourceTypes) > 0 || len(r.TargetTypes) > 0
+}
+
+// A JSON round trip elides empty optional maps/slices. A reset or an edit to
+// a different object must not mark these untouched definitions as changed.
+func sameDefinition(a, b any) bool {
+	if reflect.DeepEqual(a, b) {
+		return true
+	}
+	left, lerr := json.Marshal(a)
+	right, rerr := json.Marshal(b)
+	return lerr == nil && rerr == nil && slices.Equal(left, right)
+}
+
+func (d *draft) document() *Document {
+	m, b := d.model, d.published
+	doc := &Document{ObjectWizard: true, Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
+		Entities: []Entity{}, Relations: []Relation{}, RemovedEntities: []string{}, RemovedRelations: []string{}}
+	doc.SampleModel = m.Source != nil && m.Source.Kind == "sample"
+	for key, e := range m.EntityTypes {
+		orig, exists := b.EntityTypes[key]
+		source, columns := entitySource(e)
+		item := Entity{Key: key, Label: nonempty(e.Alias, key), Description: e.Description, PrimaryDisplay: e.PrimaryDisplay, DataSource: source,
+			PrimaryKeys: append([]string{}, e.IdentityFields...), Properties: []Property{}, Changed: !exists || !sameDefinition(orig, e)}
+		doc.Dirty = doc.Dirty || item.Changed
+		for name, p := range e.Properties {
+			label, desc := p.DisplayLabel, p.Description
+			if p.Semantic != nil {
+				label = nonempty(p.Semantic.Alias, label)
+				desc = nonempty(p.Semantic.Description, desc)
+			}
+			item.Properties = append(item.Properties, Property{Key: name, Label: nonempty(label, name), Type: p.Type, StructRef: p.StructRef, Description: desc, Required: p.Required, SourceColumn: columns[name]})
+		}
+		sort.Slice(item.Properties, func(i, j int) bool { return item.Properties[i].Key < item.Properties[j].Key })
+		doc.Entities = append(doc.Entities, item)
+	}
+	sort.Slice(doc.Entities, func(i, j int) bool { return doc.Entities[i].Key < doc.Entities[j].Key })
+	for key := range b.EntityTypes {
+		if _, exists := m.EntityTypes[key]; !exists {
+			doc.RemovedEntities = append(doc.RemovedEntities, key)
+		}
+	}
+	slices.Sort(doc.RemovedEntities)
+	original := map[string]schema.RelationDef{}
+	counts := map[string]int{}
+	for _, r := range b.Relations {
+		original[r.Type] = r
+	}
+	for _, r := range m.Relations {
+		counts[r.Type]++
+	}
+	for _, r := range m.Relations {
+		orig, exists := original[r.Type]
+		item := Relation{Key: r.Type, Label: nonempty(r.Alias, r.Type), Description: r.Description, Cardinality: r.Cardinality,
+			Source: nonempty(r.SourceEntity, strings.Join(r.SourceTypes, " / ")), Target: nonempty(r.TargetEntity, strings.Join(r.TargetTypes, " / ")),
+			Changed: counts[r.Type] == 1 && (!exists || !sameDefinition(orig, r)), ReadOnly: readonly(m, r, counts[r.Type])}
+		doc.Dirty = doc.Dirty || item.Changed
+		doc.Relations = append(doc.Relations, item)
+	}
+	sort.SliceStable(doc.Relations, func(i, j int) bool { return doc.Relations[i].Key < doc.Relations[j].Key })
+	for key := range original {
+		if counts[key] == 0 {
+			doc.RemovedRelations = append(doc.RemovedRelations, key)
+		}
+	}
+	slices.Sort(doc.RemovedRelations)
+	d.describeStructs(doc)
+	doc.Dirty = doc.Dirty || len(doc.RemovedEntities) > 0 || len(doc.RemovedRelations) > 0
+	return doc
+}

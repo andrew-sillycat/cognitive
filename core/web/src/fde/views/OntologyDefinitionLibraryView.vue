@@ -1,6 +1,12 @@
 <template>
   <section class="definition-library-page">
-    <header class="overview-head"><div><small>ONTOLOGY / MODELING</small><h1>建模总览</h1></div><router-link :to="{name:'CognitiveGroups',query:groupScope(route.query)}">管理分组 ↗</router-link></header>
+    <header class="overview-head">
+      <div><small>ONTOLOGY / MODELING</small><h1>建模总览</h1></div>
+      <div>
+        <router-link :to="{name:'CognitiveOntologyDesign'}">本体管理 ↗</router-link>
+        <router-link :to="{name:'CognitiveGroups',query:groupScope(route.query)}">管理分组 ↗</router-link>
+      </div>
+    </header>
     <SchemaGraphPanel />
     <details class="tools"><summary>按类型浏览建模工具</summary><div class="tool-links"><router-link v-for="item in definitionTypes" :key="item.key" :to="scoped(item.to)">{{ item.technicalName }}</router-link></div></details>
   </section>
@@ -21,7 +27,7 @@ interface DefinitionTypeItem {
   technicalName: string
   description: string
   openLabel: string
-  tone: 'term' | 'standard' | 'object' | 'relation' | 'logic' | 'action' | 'journey' | 'metric' | 'analysis'
+  tone: 'term' | 'standard' | 'object' | 'relation' | 'logic' | 'action' | 'journey'
   to: RouteLocationRaw
   countKeys: string[]
 }
@@ -103,28 +109,6 @@ const definitionTypes: DefinitionTypeItem[] = [
     countKeys: ['journey','场景'],
     tone: 'journey',
     to: { name: 'CognitiveJourneyDefinitions' }
-  },
-  {
-    key: 'metric',
-    mark: 'M',
-    label: '指标定义',
-    technicalName: 'Metric',
-    description: '组合属性、Function、口径和证据，形成可复用的业务指标；指标属于方案资产，不扩展底层原语。',
-    openLabel: '进入项目构建',
-    countKeys: ['metric', '指标'],
-    tone: 'metric',
-    to: { name: 'CognitiveFactoryWorkbench', query: { focus: 'metric' } }
-  },
-  {
-    key: 'analysis',
-    mark: 'Σ',
-    label: '分析方案',
-    technicalName: 'AnalysisSpec',
-    description: '组合指标、分析方法、Logic、Evidence 和报告输出，指导 AI 生成可追溯的分析产物。',
-    openLabel: '进入项目构建',
-    countKeys: ['analysis_spec', 'analysisspec', '分析方案'],
-    tone: 'analysis',
-    to: { name: 'CognitiveFactoryWorkbench', query: { focus: 'analysis' } }
   }
 ]
 </script>

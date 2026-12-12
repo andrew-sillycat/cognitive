@@ -1,5 +1,7 @@
 # Cognitive 文档
 
+**当前工程计划**　[本体管理、全局助手与模型能力治理](engineering/2026-12-12-llm-capability-and-kernel-plan.md) · [Copilot 服务接口](../aip/copilot/README.md) · [Palantir AIP 接入与评测调研](../../insight/reports/2026-12-12-Palantir-LLM接入与能力治理.md)
+
 文章、研究、工程设计与历史记录统一在本目录；运行资源位于仓库根目录 `model_packs/`。
 
 | 分类 | 内容与入口 |

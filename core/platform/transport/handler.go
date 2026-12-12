@@ -14,6 +14,7 @@ import (
 
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
+	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/aip/logicruntime"
@@ -36,6 +37,8 @@ import (
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
+	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/modelcatalog"
@@ -54,10 +57,14 @@ type Deps struct {
 	Twin               *businessmap.TwinService
 	Analysis           businessmap.AnalysisEngine
 	Ask                *aipask.AskService
+	Copilot            *copilot.Service
+	LocalBrowserDemo   bool // Only for explicitly unauthenticated, loopback-only demos.
 	Mapping            *foundrydatasupply.MappingService
 	SourceSupply       *foundrydatasupply.SourceSupplyService
 	MetaModel          *metamodel.Service
 	BusinessMap        *businessmap.BusinessMapService
+	OntologyDesign     *ontologydesign.Service
+	SceneViews         *sceneview.Service
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
 	DataSource         *foundrydatasupply.DataSourceService
 	InstanceGraph      *instances.InstanceGraphService
@@ -185,6 +192,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/ai-foundation/", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
+	s.registerOntologyDesign(mux)
+	s.registerSceneViews(mux)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
 	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
 	mux.HandleFunc("/api/cognitive/projections/metadata-governance", s.handleProjectionMetadataGovernance)
@@ -232,6 +241,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/knowledge-evolution/into-graph/", s.handleKnowledgeEvolution)
 	mux.HandleFunc("/api/ontology/model-pack/active/", s.handleOntologyModelPackActive)
 	mux.HandleFunc("/api/ask", s.handleAsk)
+	mux.HandleFunc("/api/copilot/conversations", s.handleCopilot)
+	mux.HandleFunc("/api/copilot/conversations/{id}", s.handleCopilot)
 	mux.HandleFunc("/api/cognitive/evidence/nodes", s.handleEvidenceNodes)
 	mux.HandleFunc("/api/cognitive/evidence/link", s.handleEvidenceLink)
 	mux.HandleFunc("/api/cognitive/evidence/", s.handleEvidenceQuery)

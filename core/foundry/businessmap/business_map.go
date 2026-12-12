@@ -96,6 +96,7 @@ type BusinessMapEntityList struct {
 }
 
 type BusinessMapRelation struct {
+	Key                string `json:"key"`
 	Name               string `json:"name"`
 	Source             string `json:"source"`
 	Target             string `json:"target"`
@@ -390,6 +391,7 @@ func (s *BusinessMapService) ListRelations(ctx context.Context, params ListRelat
 		}
 
 		items = append(items, BusinessMapRelation{
+			Key:                r.Type,
 			Name:               firstNonEmpty(r.Alias, r.Type),
 			Source:             entityAliasOf(model, r.SourceEntity),
 			Target:             entityAliasOf(model, r.TargetEntity),

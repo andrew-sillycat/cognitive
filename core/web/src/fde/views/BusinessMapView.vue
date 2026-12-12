@@ -19,8 +19,8 @@
           <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'actions' } }">Action Types</router-link>
           <router-link class="definition-toolbar-journey" :to="{ name: 'CognitiveJourneyDefinitions' }">Journey 定义</router-link>
           <span class="definition-toolbar-spacer" aria-hidden="true"></span>
-          <router-link class="definition-toolbar-secondary" :to="{ name: 'CognitiveCreateRelation', query: route.query }">新建 Link Type</router-link>
-          <router-link class="definition-toolbar-primary" :to="{ name: 'CognitiveCreateEntity' }">＋ 新建 Object Type</router-link>
+          <router-link class="definition-toolbar-secondary" :to="{ name: 'CognitiveOntologyDesign', query: { category: 'relation', add: 'relation' } }">新建关系</router-link>
+          <router-link class="definition-toolbar-primary" :to="{ name: 'CognitiveOntologyDesign', query: { add: 'entity' } }">＋ 新建对象</router-link>
         </nav>
 
         <div v-if="overviewSub === 'biz'" class="fg-graph-sec">
@@ -64,7 +64,6 @@
             </div>
             <div class="semantic-entry-strip" aria-label="认知语义入口">
               <span class="semantic-entry-label">地图还连接</span>
-              <router-link :to="{ name: 'CognitiveProjects' }"><i class="semantic-dot journey" />Journey · 项目推进</router-link>
               <router-link :to="{ name: 'CognitiveJourneyDefinitions' }"><i class="semantic-dot journey" />Journey · 定义目录</router-link>
               <router-link :to="{ name: 'CognitiveBusinessMap', query: { page: 'logic' } }"><i class="semantic-dot rule" />规则 · Logic / Policy</router-link>
               <router-link :to="{ name: 'CognitiveLineage' }"><i class="semantic-dot evidence" />证据 · 来源与溯源</router-link>
@@ -275,11 +274,12 @@
                   </span>
                 </span>
               </h1>
-              <p class="page-subtitle">对象定义业务世界的本源。这里管理 EntityType 级成熟度；实例业务阶段由 business_state 表达。</p>
+              <p class="page-subtitle">这里展示已发布对象与实例入口。对象、属性和关系的改动统一保存在本体草稿中。</p>
             </div>
             <div class="page-actions">
               <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览</n-button>
-              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">＋ 新建 Object Type</n-button>
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign' })">管理草稿</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { add: 'entity' } })">＋ 新建对象</n-button>
             </div>
           </div>
           <div class="filter-row">
@@ -318,7 +318,8 @@
                 <td class="object-actions" @click.stop>
                   <AssetGroups :asset="{kind:'object_type',id:entity.name}" @changed="loadEntities" />
                   <button type="button" class="object-action primary" @click="openEntity(entity.name)">浏览实例</button>
-                  <button type="button" class="object-action" @click="editEntity(entity.name)">编辑定义</button>
+                  <button type="button" class="object-action" @click="editEntity(entity.name)">定义详情</button>
+                  <button type="button" class="object-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: { copilotEntity: entity.name } })">编辑定义</button>
                 </td>
               </tr>
             </tbody>
@@ -337,9 +338,12 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">Link Types <span class="title-count">{{ relationCount }}</span></h1>
-              <p class="page-subtitle">关系直接创建完整连接定义：基础信息、左右对象、FK 或 M:N 结构来源一次完成。</p>
+              <p class="page-subtitle">这里展示已发布关系。请在本体管理中编辑草稿。</p>
             </div>
-            <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateRelation', query: route.query })">＋ 新建 Link Type</n-button>
+            <div class="page-actions">
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: { category: 'relation' } })">管理草稿</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { category: 'relation', add: 'relation' } })">＋ 新建关系</n-button>
+            </div>
           </div>
           <div class="filter-row">
             <n-input v-model:value="relationKeyword" class="filter-search" clearable placeholder="搜索关系..." />
@@ -388,6 +392,7 @@
             :show-mask="false" :mask-closable="false" :trap-focus="false" :block-scroll="false" placement="right">
             <n-drawer-content :title="selectedRelation?.name || '关系详情'" closable>
               <section v-if="selectedRelation" class="rel-detail">
+                <n-button v-if="selectedRelation.key" @click="router.push({ name: 'CognitiveOntologyDesign', query: { copilotRelation: selectedRelation.key } })">在草稿中编辑关系</n-button>
                 <div class="detail-kicker">LINK TYPE · 模式定义</div>
                 <div class="rel-graph">
                   <div class="rel-node"><i></i><span>{{ selectedRelation.source }}</span></div>

@@ -2,6 +2,7 @@ package logic
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 
@@ -11,9 +12,11 @@ import (
 type mockChat struct {
 	response string
 	query    string
+	calls    int
 }
 
 func (m *mockChat) Chat(ctx context.Context, query string) (string, error) {
+	m.calls++
 	m.query = query
 	return m.response, nil
 }
@@ -117,6 +120,40 @@ func TestDryRunDeterministicNotMatched(t *testing.T) {
 	}
 	if resp.Matched {
 		t.Errorf("expected not matched, got matched. Explanation: %s", resp.Explanation)
+	}
+}
+
+func TestDryRunModelNeverFallsBackToDefaultChat(t *testing.T) {
+	for _, tc := range []struct {
+		ref, flag string
+	}{
+		{"never-registered", "model_ref_not_found"},
+		{"  ", "model_ref_missing"},
+		{"model-v1", "model_executor_unavailable"},
+	} {
+		t.Run(tc.flag, func(t *testing.T) {
+			model := &schema.OntologyModel{
+				ModelVersions: []schema.ModelVersionDef{{ID: "model-v1"}},
+				Logic: []schema.LogicDef{{
+					ID: "extract", Intent: "从报告中提取营业收入",
+					Resolution: schema.ResolutionDef{Kind: schema.ResolutionModel},
+					ModelRef:   tc.ref,
+				}},
+			}
+			chat := &mockChat{response: "命中。"}
+			svc := NewLogicDryRunService(&mockLogicSnapshot{model: model}, chat)
+			resp, err := svc.Run(context.Background(), DryRunRequest{LogicID: "extract", Input: "合成报告"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if chat.calls != 0 {
+				t.Errorf("default Chat called %d times, want zero", chat.calls)
+			}
+			if resp.Resolution != schema.ResolutionModel || resp.Status != DryRunStatusReview || resp.Matched ||
+				resp.ReviewReason == "" || !slices.Contains(resp.ReviewFlags, tc.flag) {
+				t.Fatalf("want model review with flag %q, got %+v", tc.flag, resp)
+			}
+		})
 	}
 }
 

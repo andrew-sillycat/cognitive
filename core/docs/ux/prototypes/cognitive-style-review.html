@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive · 全站视觉提案</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#172235;--body:#344156;--sub:#5B687B;--canvas:#F5F7FA;--paper:#FFFFFF;
+  --line:#DFE4EB;--faint:#EBEEF3;--control:#BBC5D2;--hover:#EDF1F6;
+  --accent:#2156C2;--selected:#E6EEFF;--on:#FFFFFF;
+  --ok:#147154;--warning:#945406;--danger:#B52E37;
+  --nav:208px;--side:clamp(320px,23.3vw,380px);--pad:clamp(20px,2vw,32px);
+  --sans:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+:root.dark {
+  color-scheme:dark;
+  --ink:#F0F4FA;--body:#D4DDE9;--sub:#A4B2C7;--canvas:#101722;--paper:#171F2C;
+  --line:#303D50;--faint:#273447;--control:#52657E;--hover:#222D40;
+  --accent:#92B7FF;--selected:#213758;--on:#102342;
+  --ok:#70DAB2;--warning:#FFC77D;--danger:#FF9D9F;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p{margin:0}
+body{font:14px/1.55 var(--sans);color:var(--body);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,b,strong{font-weight:600;color:var(--ink)}
+h1{font-size:22px;line-height:30px;letter-spacing:-.4px;white-space:nowrap}
+h2{font-size:20px;line-height:28px}
+h3{font-size:16px;line-height:24px}
+p{line-height:1.75}
+small,.meta{font-size:12px;color:var(--sub)}
+code{font:12px/18px "SFMono-Regular",Menlo,Consolas,monospace;color:var(--sub);overflow-wrap:anywhere}
+input,textarea,select,button{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;background:transparent;border:0;padding:0 9px;min-height:34px;font-weight:500;font-size:13px;border-radius:6px;transition:background .12s,color .12s}
+button:hover{background:var(--hover);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{border:1px solid var(--control);background:var(--paper);border-radius:6px;min-height:34px;padding:6px 10px;font-size:13px;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--sub)}
+svg{flex:none;display:block}
+.ico{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;gap:10px}
+.spread{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.icon{width:34px;flex:none;padding:0;color:var(--sub)}
+.btn{border:1px solid var(--control);background:var(--paper);padding:0 12px}
+.primary,.primary:hover{color:var(--on);background:var(--accent);padding:0 14px;border:1px solid transparent}
+.primary:hover{filter:brightness(.92)}
+.link{color:var(--accent)}
+.subtle{color:var(--sub)}
+.number{font-size:12px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+#app{display:flex;isolation:isolate;height:100dvh;overflow:hidden}
+nav{background:var(--canvas);flex:0 0 var(--nav);display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;height:72px;flex:none;padding:0 18px;color:var(--ink);font-size:20px;font-weight:650;letter-spacing:-.8px}
+.logo svg{color:var(--accent);width:29px;height:32px}
+.navbody{overflow:auto;padding:0 12px 12px;flex:1}
+nav h4{font-size:12px;color:var(--sub);margin:24px 11px 8px;font-weight:500}
+nav h4:first-child{margin-top:10px}
+nav button{display:flex;width:100%;justify-content:start;gap:11px;font-size:14px;min-height:36px;text-align:left;padding:0 11px;margin-bottom:2px}
+nav button .ico:last-child:not(:first-child){margin-left:auto;width:14px}
+nav button.active{color:var(--accent);font-weight:600;background:var(--selected)}
+.children{margin:3px 0 7px 19px;padding-left:10px;border-left:1px solid var(--line)}
+.children button{font-size:13px;min-height:33px;margin:1px 0}
+.children button:not(.active){color:var(--body);font-weight:400}
+.foot{border-top:1px solid var(--line);padding:12px}
+.foot small{display:block;padding:9px 12px 2px}
+#page{display:flex;flex-direction:column;min-width:0;flex:1;container-type:inline-size}
+header{flex:none;height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 var(--pad)}
+.model{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:9px;white-space:nowrap;border-left:1px solid var(--line);padding-left:16px}
+.actions{gap:8px;flex:none}
+.nav-toggle{display:none}
+#view{flex:1;overflow:auto;min-height:0}
+.split{display:grid;grid-template-columns:clamp(208px,24%,254px) minmax(0,1fr);min-height:100%}
+.catalog{border-right:1px solid var(--line);padding:0 14px 16px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);align-items:center}
+.tabs button{position:relative;gap:7px;border-radius:0;height:52px;padding:0 3px;color:var(--sub);font-size:14px}
+.tabs button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--accent)}
+.catalog .tabs{justify-content:space-around;gap:6px;margin:0 5px}
+.search{position:relative;display:flex;align-items:center}
+.search .ico{position:absolute;left:10px;width:16px;color:var(--sub)}
+.search input{padding-left:32px;width:100%;background:var(--paper)}
+.catalog .search{margin:16px 2px}
+.entry{width:100%;padding:10px;gap:10px;justify-content:start;text-align:left;margin:1px 0;min-height:54px;white-space:normal}
+.entry span{display:block;overflow-wrap:anywhere;font-size:14px;min-width:0;color:var(--body)}
+.entry code{display:block;margin-top:1px}
+.entry>.ico{color:var(--sub);align-self:flex-start;margin-top:2px}
+.entry[aria-pressed=true]{background:var(--selected)}
+.entry[aria-pressed=true] span,.entry[aria-pressed=true]>.ico{color:var(--accent);font-weight:600}
+.entry[aria-pressed=true] code{color:var(--accent)}
+.detail{padding:24px var(--pad) 36px;min-width:0}
+.context{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:22px}
+.context .ico{width:15px}
+.ident{display:flex;align-items:center;gap:12px}
+.kind{display:grid;place-items:center;width:46px;height:46px;background:var(--selected);color:var(--accent);border-radius:9px}
+.kind .ico{width:26px;height:26px;stroke-width:1.55}
+.detail>p{margin-top:14px;color:var(--body);font-size:14px}
+.section{display:flex;align-items:center;gap:9px;margin:30px 0 10px;min-height:34px}
+.section button{margin-left:auto;margin-right:-6px}
+.sheet{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+td,th{padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--canvas);height:36px;color:var(--sub);font-weight:500;font-size:12px}
+td{height:48px}
+td b{font-weight:500;font-size:14px}
+.fields td{height:56px}
+.fields td:first-child{white-space:normal;min-width:136px;width:48%}
+td code{display:block}
+.end{text-align:right;padding-right:5px}
+tbody tr:hover{background:var(--canvas)}
+.key{display:inline-flex;gap:5px;align-items:center;color:var(--body);font-size:13px}
+.key .ico{width:14px}
+.connection{border:1px solid var(--line);border-radius:8px;padding:18px 14px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.connection b{font-size:13px;font-weight:500}
+.connection small{display:block;margin-top:3px}
+.route{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--sub);min-width:104px;flex:1;justify-content:center;white-space:nowrap}
+.route i{height:1px;background:var(--control);flex:1;position:relative;min-width:9px}
+.route i:last-child::after{content:"";position:absolute;right:1px;top:-3px;width:6px;height:6px;border-top:1px solid var(--sub);border-right:1px solid var(--sub);transform:rotate(45deg)}
+#assistant{display:none;flex:0 0 var(--side);background:var(--canvas);border-left:1px solid var(--line);min-width:0;flex-direction:column}
+#app.with-assistant #assistant{display:flex}
+.assistant-title{height:72px;flex:none;padding:0 16px 0 20px;border-bottom:1px solid var(--line);gap:4px}
+.assistant-title strong{margin-left:6px;font-size:16px;letter-spacing:-.25px}
+.spark{color:var(--accent)}
+.spark .ico{width:20px;height:20px}
+#dialogue{padding:22px 20px;overflow:auto;flex:1}
+.question{overflow-wrap:anywhere;padding:11px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px 12px 3px 12px;max-width:93%;width:fit-content;margin-left:auto;color:var(--ink)}
+.answer{margin:22px 0 0;line-height:1.8}
+.answer .row{gap:7px;color:var(--sub);margin-bottom:11px;font-size:13px}
+.answer p{margin-bottom:12px}
+.answer code{background:var(--hover);color:var(--body);padding:2px 4px;border-radius:4px}
+.source{margin-top:4px;border:1px solid var(--line);background:var(--paper);font-size:12px}
+.next{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}
+.next button{font-weight:400;justify-content:space-between;gap:5px;font-size:13px;padding:0;width:100%;text-align:left;white-space:normal}
+.next button:hover{color:var(--accent);background:none}
+.next button svg{width:15px;color:var(--sub)}
+.message{margin:16px;padding:12px;background:var(--paper);border:1px solid var(--control);border-radius:10px;box-shadow:0 2px 5px #07122906}
+.message:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.message .cite{display:inline-flex;align-items:center;gap:6px;padding:3px 7px;font-size:12px;color:var(--body);background:var(--canvas);border-radius:4px}
+.message .cite .ico{width:15px}
+textarea{display:block;width:100%;padding:7px 1px;resize:none;border:none;font-size:14px}
+.message textarea:focus-visible{outline:none}
+.send{background:var(--ink);color:var(--paper);border-radius:7px;width:31px;min-height:31px}
+.empty{padding:24px 12px;font-size:13px;color:var(--sub)}
+.pad{padding:0 var(--pad) 32px}
+.filters{padding:20px 0;gap:12px;flex-wrap:wrap}
+.filters .search{width:280px;max-width:100%}
+.state{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.state:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok)}.warning{color:var(--warning)}.danger{color:var(--danger)}
+dialog{width:min(440px,92vw);background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 70px #12234120;border-radius:12px;color:var(--body);padding:22px}
+dialog::backdrop,.shade{background:#11223C42}
+dialog section{margin:18px 0 24px}
+dialog label{display:grid;gap:6px;margin:14px 0}
+dialog p{margin:8px 0}
+.shade{display:none}
+@container (max-width:880px){header{gap:10px}.model code,.action-text{display:none}.model{padding-left:10px}.split{grid-template-columns:205px minmax(0,1fr)}.detail{padding-left:20px;padding-right:20px}.connection{gap:7px}td,th{padding-left:8px;padding-right:8px}}
+@container (max-width:750px){.model{display:none}.split{display:block}.catalog{border:none;border-bottom:1px solid var(--line);padding-bottom:10px}.catalog .tabs{justify-content:start;gap:28px}.catalog .search{margin:10px 0}.entries{display:flex;gap:4px;overflow:auto}.entry{width:auto;white-space:nowrap;min-height:38px;padding:7px 10px}.entry code{display:none}.detail{padding:18px 16px}.filters{padding:12px 0}}
+@container (max-width:510px){h1{font-size:20px}header{padding:0 10px;height:62px;gap:6px}.actions{gap:3px}.primary{padding:0 9px}.extra{display:none}.detail h2{font-size:18px}.kind{display:none}.detail .ident{gap:5px}.context{margin-bottom:16px}.fields td:first-child{min-width:118px}.connection{display:grid;grid-template-columns:1fr auto}.route{justify-content:start;grid-column:1/-1}.route i{flex:0 0 14px}.connection button{grid-column:2;grid-row:1}.pad{padding:0 14px 20px}.filters .search{width:100%}.section{margin-top:20px}.tabs{gap:16px}.btn{padding:0 9px}}
+nav .minor{font-size:12px;color:var(--sub);margin:13px 0 5px 11px;display:flex;gap:9px;align-items:center}
+nav .minor:after{content:"";width:46px;background:var(--line);height:1px}
+.filter-group{position:relative}
+.filter-group summary{cursor:pointer;padding:6px 12px;min-height:34px;font-size:13px;border:1px solid var(--control);border-radius:6px}
+.filter-group>div{position:absolute;top:39px;left:0;background:var(--paper);min-width:165px;box-shadow:0 8px 25px #11223c18;padding:8px;border:1px solid var(--line);border-radius:8px;z-index:2}
+.filter-group label{display:flex;align-items:center;gap:10px;padding:0 8px;font-size:13px}
+.filter-group input{accent-color:var(--accent);width:16px}
+@container(max-width:590px){
+  .detail .fields,.detail .fields tbody{display:block}
+  .detail .fields thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .detail .fields tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;border-top:1px solid var(--line);align-items:center;gap:4px 10px;padding:10px 0}
+  .detail .fields tbody td{height:auto;border:0;padding:0}
+  .detail .fields tbody td:first-child{grid-column:1/3;width:100%}
+  .detail .fields tbody td:nth-child(2){grid-row:2;white-space:normal}
+  .detail .fields tbody td:nth-child(3){grid-row:2;font-size:12px}
+  .detail .fields tbody td.end{grid-column:3;grid-row:1/3}
+}
+@media(max-width:1279px){#app.with-assistant #assistant{position:fixed;inset:0 0 0 auto;z-index:4;width:min(100vw,380px)}#app.with-assistant .shade{display:block;position:fixed;inset:0;z-index:3}}
+@media(max-width:999px){nav{display:none}.nav-toggle{display:inline-flex}#app.menu nav{display:flex;position:fixed;inset:0 auto 0 0;width:234px;z-index:4}#app.menu .shade{display:block;position:fixed;inset:0;z-index:3}}
+@media(pointer:coarse){button,input,select,nav button,.children button{min-height:44px}.icon{width:40px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<script src="../ontology-schema-graph.js"></script>
+</head>
+<body>
+<div id="app">
+<nav aria-label="样稿导航"></nav>
+<main id="page"><header></header><div id="view"></div></main>
+<div class="shade" data-act="dismiss"></div>
+<aside id="assistant" aria-label="全局助手"></aside>
+</div>
+<dialog id="demo"></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const icons={
+ cube:"M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22 M7.5 4.5 16.5 9.5",
+ model:"M9 3H15V8H9Z M12 8V12 M5 16V12H19V16 M2 16H8V21H2Z M16 16H22V21H16Z",
+ graph:"M8 6H15V13 M8 18H15 M5 9V15 M2 3H8V9H2Z M15 14H21V20H15Z M2 15H8V21H2Z",
+ layers:"M12 3 22 8 12 13 2 8Z M2 12 12 17 22 12 M2 16 12 21 22 16",
+ db:"M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0M3 6V18a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0",
+ settings:"M3 7h6m4 0h8M3 17h10m4 0h4M9 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+ grid:"M3 3h7v7H3Z M14 3h7v7H14Z M3 14h7v7H3Z M14 14h7v7H14Z",
+ moon:"M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z",
+ sun:"M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1",
+ arrow:"M4 12H20 M14 6 20 12 14 18",up:"M12 20V4M5 11 12 4 19 11",
+ right:"m9 6 6 6-6 6",down:"m6 9 6 6 6-6",chev:"m6 15 6-6 6 6",
+ plus:"M12 5v14 M5 12h14",close:"M6 6 18 18M6 18 18 6",
+ search:"M3 10.5a7.5 7.5 0 1 1 15 0 7.5 7.5 0 1 1-15 0 M16 16 21 21",
+ key:"M12 12a5 5 0 1 0-1.5-2L3 17v4h4v-3h3v-3Z",
+ edit:"M3 21l5-1L21 7l-4-4L4 16Z M14 6l4 4",
+ more:"M5 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2 M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2 M19 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2",
+ export:"M12 3v12 M7 10l5 5 5-5 M3 15v5h18v-5",
+ ai:"M10 3C11 10 12 11 19 12 12 13 11 14 10 21 9 14 8 13 1 12 8 11 9 10 10 3Z M19 2v6 M16 5h6",
+ time:"M3 10a9 9 0 1 1 1 7M3 4v6h6 M12 7v5l4 2",
+ style:"M3 4h18v16H3Z M3 10h18 M10 10v10",menu:"M3 5H21 M3 12H21 M3 19H21",
+ doc:"M5 3h10l4 4v14H5Z M14 3v5h5 M9 12h6 M9 16h6",
+ link:"M9 15 15 9 M14 15l-4 4a4.25 4.25 0 0 1-6-6l4-4 M10 9l4-4a4.25 4.25 0 0 1 6 6l-4 4",
+ check:"M4 12l5 5L20 6", refresh:"M20 9a8.5 8.5 0 1 0 0 6 M20 3v6h-6",
+};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+const act=(k,i,t,c='')=>'<button data-act="'+k+'" class="'+c+'">'+(i?icon(i):'')+t+'</button>'
+const ib=(k,i,t)=>'<button class="icon" data-act="'+k+'" title="'+t+'" aria-label="'+t+'">'+icon(i)+'</button>'
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+// Structural sample only. njcb-credit-dd/ontology/runtime_pack.json v2.1.0.
+// Business labels and identifiers come from the pack. Descriptions and groupings are illustrative.
+const objects=[
+ ["企业/机构主体","Organization","登记主体基本情况、行业赛道及财务概况。",[["统一社会信用代码","credit_code","code",true,["M01"]],["企业工商登记全称","legal_name","text",true,["M01"]],["登记主体类型","registry_org_type","text",false,["M01"]],["法定代表人登记姓名","legal_rep_name","text",false,["M01"]],["注册资本证面原文","reg_capital_wan","text",false,["M01"]],["核准注册资本(分)","reg_capital_fen","money_fen",false,["M01"]],["成立日期","start_date","date",false,["M01"]],["工商登记住所","reg_address","text",false,["M01"]],["工商登记经营范围","reg_business_scope","text",false,["M01"]],["所有制性质(国有/民营/外资)","ownership_nature","enum",false,["M03","M04","M08"]],["实际主营业务构成","actual_main_business","text",false,["M09","M24","M27","M31"]],["本行授信行业赛道","track","enum",false,[]],["是否政信园区平台","is_lgfv","bool",false,[]],["最近一期净资产(分)","net_assets_fen","money_fen",false,["M09","M11"]]],["CreditSubject","GuaranteeProvider"]],
+ ["自然人","NaturalPerson","通过脱敏身份标识关联个人信息与信用记录。",[["证件脱敏摘要","id_hash","code",true,["M06"]],["姓名","masked_name","text",true,["M06"]],["核实家庭净资产(分)","net_worth_fen","money_fen",false,["M39"]],["近24个月征信逾期次数","credit_overdue_cnt","int",false,["M39"]]],["CreditSubject","GuaranteeProvider"]],
+ ["融资与债务项","CreditFacility","按融资契约区分本次申报、存量债务、名义额度与风险敞口。",[["融资契约唯一标识","facility_id","code",true,[]],["债务范围分类","scope","enum",true,["M38","M40","M41","M42","M44","M74"]],["授信品种编码","variety_code","code",true,[]],["名义额度/发行额(分)","nominal_amount_fen","money_fen",true,[]],["风险敞口/存续余额(分)","exposure_amount_fen","money_fen",true,[]],["保证金比例(bps)","margin_ratio_bps","rate_bps",false,[]],["起息/起始日期","start_date","date",false,[]],["到期日期","maturity_date","date",false,[]]],[]],
+ ["抵质押物","CollateralAsset","记录权属、估值、抵押顺位和租赁情况，可作为融资增信的担保来源。",[["权属证书/中登编号","asset_cert_no","code",true,["M51","M52","M54","M55","M57","M58","M62"]],["押品类别","collateral_kind","enum",false,[]],["账面净值(分)","book_value_fen","money_fen",false,["M09","M18"]],["评估净值(分)","appraised_value_fen","money_fen",true,["M56"]],["最高抵质押率(bps)","discount_cap_bps","rate_bps",true,[]],["抵押顺位","lien_rank","int",true,["M57","M58"]],["已为其他债权设定担保额(分)","prior_lien_fen","money_fen",false,["M57","M58"]],["押品租赁与破租承诺","lease_info","struct:CollateralLeaseInfo",false,["M77","M78"]]],["GuaranteeProvider"]],
+ ["业务合同","BusinessContract","记录合同性质、金额、结算方式与履约情况。",[["合同编号","contract_no","code",true,["M27","M28","M29","M66"]],["合同性质","contract_kind","enum",true,[]],["合同总金额(分)","amount_fen","money_fen",false,["M27","M28","M66"]],["结算方式","settlement_mode","text",false,["M27","M28"]],["合同履约情况","fulfillment_info","struct:ContractFulfillmentInfo",false,["M31","M35","M36","M37"]]],[]]
+]
+const relations=[
+ ["股权出资","equity_ownership","企业/机构主体 / 自然人","企业/机构主体","explicit",[0,1],["share_bps","paid_in_fen"],["M03","M04","M05"]],
+ ["治理任职","governance_role","自然人","企业/机构主体","explicit",[1,0],["role_title","valid_from","valid_to"],["M01","M03","M06","M07"]],
+ ["亲属配偶","kinship","自然人","自然人","explicit",[1],["kinship_kind"],["M06","M39"]],
+ ["实际控制","actual_control","企业/机构主体 / 自然人","企业/机构主体","explicit_human_only",[0,1],["control_kind","control_basis","beneficial_bps"],["M03","M04","M08"]],
+ ["合并报表并表","consolidation","企业/机构主体","企业/机构主体","explicit",[0],["revenue_share_bps","debt_share_bps","change_kind"],["M09","M10"]],
+ ["融资债权债务","credit_obligation","企业/机构主体 / 自然人","融资与债务项","explicit",[0,1,2],["party_role"],["M38","M39","M40","M41","M42","M43","M44","M74","M75"]],
+ ["融资增信担保","facility_mitigation","企业/机构主体 / 自然人 / 抵质押物","融资与债务项","explicit",[0,1,3,2],["nature","amount_fen","resolution_verified"],["M03","M47","M48","M49","M50","M57","M58","M76"]],
+ ["对外担保","external_guarantee","企业/机构主体 / 自然人","企业/机构主体","explicit",[0,1],["nature","amount_fen"],["M09","M38","M39","M45","M46"]],
+ ["押品物权归属","asset_ownership","企业/机构主体 / 自然人","抵质押物","explicit",[0,1,3],["ownership_share_bps"],["M51","M52","M53","M54","M55","M62"]],
+ ["押品租赁占用","asset_lease","企业/机构主体 / 自然人","抵质押物","explicit",[0,1,3],["lease_end_date","annual_rent_fen","has_waiver_letter"],["M77","M78"]],
+ ["上下游购销","supply_trade","企业/机构主体","企业/机构主体","explicit",[0],["direction","annual_trade_fen","share_bps"],["M27","M28","M30","M31","M32","M33","M37"]],
+ ["合同签约方","contract_party","企业/机构主体 / 自然人","业务合同","explicit",[0,1,4],["contract_role"],["M27","M28","M29","M66"]]
+]
+const structs={"NjcbSourceAnchor":["document_id","material_code","file_name","file_hash","issue_date","issuing_authority","copy_version","page","bbox","raw_text","readback_matched"],"PropertyProvenance":["verify_state","verified_by","verified_at","source_anchor"],"CollateralLeaseInfo":["is_leased","lessee_org_id","lessee_name","lease_start_date","lease_end_date","annual_rent_fen","has_waiver_letter","source_anchor"],"ContractFulfillmentInfo":["invoiced_fen","delivered_fen","settled_fen"]}
+const resources=[
+ ['企业登记档案','数据','PostgreSQL','只读','可用'],['授信合同台账','数据','MySQL','只读','可用'],['押品估值查询','服务','REST API','受控调用','未连接'],['财务报表库','数据','S3','只读','可用'],['统一社会信用代码校验','能力','Function','内部','可用'],['文档解析','能力','Operator','受控调用','待配置'],['企业关联查询','服务','REST API','只读','可用'],['发票字段提取','能力','Operator','内部','可用']]
+const screens=['本体管理','建模总览','资源目录','对象类型']
+let screenId=0, selected=3, rel=false, helper=matchMedia('(min-width:1280px)').matches, filter=0,navExpanded=true
+let question='', blank=false
+const item=()=> (rel?relations:objects)[selected]
+const isNarrow=()=>matchMedia('(max-width:1279px)').matches
+function nav(){
+ $('nav').innerHTML='<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0 30 8 24 11.5 16 7 8 11.5V21L16 25.5 24 21 30 24 16 32 2 24V8Z"/><path fill="currentColor" d="M16 10 21.5 13V19L16 22 10.5 19V13Z"/></svg>Cognitive</div>'+
+ '<div class="navbody"><h4>构建资产</h4>'+act('toggle','model','本体建模'+icon(navExpanded?'chev':'down'))+
+ (navExpanded?'<div class="children">'+act('page0','','本体管理',screenId===0?'active':'')+act('page1','','建模总览',screenId===1?'active':'')+
+ '<div class="minor">结构与语义</div>'+act('position','','术语')+act('position','','值类型')+act('page3','','对象类型',screenId===3?'active':'')+act('relations','','关系类型')+
+ '<div class="minor">规则与行为</div>'+act('position','','逻辑')+act('position','','行动类型')+'</div>':'')+
+ act('scenes','style','场景视图')+act('position','graph','AI 编排')+'<h4>企业资产</h4>'+act('position','layers','资产浏览与来源')+act('page2','db','资源网关',screenId===2?'active':'')+
+ '<h4>外部资产</h4>'+act('position','grid','资产市场')+'</div><div class="foot">'+act('position','settings','系统设置')+act('style','style','设计规范')+act('theme',document.documentElement.classList.contains('dark')?'sun':'moon',document.documentElement.classList.contains('dark')?'浅色模式':'深色模式')+'<small>评审样稿 · 示例数据</small></div>'
+}
+function frame(){
+ nav()
+ $('#app').classList.toggle('with-assistant',helper)
+ $('header').innerHTML=ib('menu','menu','打开导航').replace('class="icon"','class="icon nav-toggle"')+'<h1>'+screens[screenId]+'</h1>'+
+ '<span class="model">'+(screenId===2?'企业资产':'对公授信尽调 <code>v2.1.0</code>')+'</span><div class="grow"></div><div class="actions row">'+
+ (screenId===0?act('export','export','<span class="action-text">导出 YAML</span>','btn').replace('<button','<button aria-label="导出 YAML"')+act('create','plus',rel?'新建关系':'新建对象','primary'):screenId===2?act('addResource','plus','添加资源','primary'):screenId===3?act('createObject','plus','新建对象','primary'):act('page0','edit','本体管理','btn'))+
+ (!helper?act('helper','ai','<span class="action-text">全局助手</span>','link').replace('<button','<button aria-label="全局助手"'):'')+'</div>'
+ if(screenId===0)design()
+ if(screenId===1)overview()
+ if(screenId===2)directory()
+ if(screenId===3)objectTypes()
+ assistant()
+}
+const tab=(key,label,n,on)=>'<button data-act="'+key+'" aria-pressed="'+on+'">'+label+'<span class="number">'+n+'</span></button>'
+const search=(id,t)=>'<label class="search">'+icon('search')+'<input type="search" id="'+id+'" placeholder="'+t+'" aria-label="'+t+'"></label>'
+function design(){
+ $('#view').innerHTML='<div class="split"><section class="catalog"><div class="tabs">'+tab('objects','对象',objects.length,!rel)+tab('relations','关系',relations.length,rel)+'</div>'+search('find','搜索名称或标识')+'<div class="entries"></div></section><article class="detail"></article></div>'
+ $('#find').oninput=list
+ list();detail()
+}
+function list(){
+ const val=$('#find').value.toLowerCase().trim()
+ $('.entries').innerHTML=(rel?relations:objects).map(([n,k],i)=>(n+k).toLowerCase().includes(val)?'<button class="entry" aria-pressed="'+(i===selected)+'" data-act="pick'+i+'">'+icon(rel?'link':'cube')+'<span>'+n+'<code>'+k+'</code></span></button>':'').join('')||'<div class="empty">未找到定义</div>'
+}
+const connection=(r,index)=>'<div class="connection"><div><b>'+(rel?r[2]:item()[0]===r[3]?r[2]:item()[0])+'</b></div><div class="route"><i></i>'+r[0]+'<i></i></div><b>'+r[3]+'</b>'+(rel?'':ib('edge'+index,'right','查看'+r[0]))+'</div>'
+function detail(){
+ const x=item(), edges=relations.filter(r=>r[5].includes(selected))
+ $('.detail').innerHTML='<div class="context">'+icon('layers')+'授信尽调样例 <span>·</span> 草稿修订 0<div class="grow"></div>'+ib('refresh','refresh','重新读取示例')+'</div>'+
+ '<div class="ident"><span class="kind">'+icon(rel?'link':'cube')+'</span><div class="grow"><h2>'+x[0]+'</h2><code>'+x[1]+'</code></div>'+
+ (rel&&x[2].includes(" / ")?'<span class="meta">多态关系 · 只读</span>':act('edit','edit','编辑','btn')+ib('more','more','更多操作'))+'</div>'+
+ (rel?'<div class="section"><h3>关系端点</h3></div>'+connection(x,selected)+'<p>认定方式　'+(x[4]==='explicit_human_only'?'仅限人工认定':'显式声明')+'</p><p>证据材料　<code>'+x[7].join(' · ')+'</code></p><div class="section"><h3>关系属性</h3><span class="number">'+x[6].length+'</span></div>'+x[6].map(k=>'<p><code>'+k+'</code></p>').join(''):
+ '<p>'+x[2]+'</p><div class="section"><h3>属性</h3><span class="number">'+x[3].length+'</span>'+act('add','plus','新增属性','link')+'</div>'+
+ '<div class="sheet"><table class="fields"><thead><tr><th>名称与标识</th><th>类型</th><th>约束</th><th class="end">操作</th></tr></thead><tbody>'+
+ x[3].map(([n,k,t,req],i)=>'<tr><td><b>'+n+'</b><code>'+k+'</code></td><td><code>'+t.replace('struct:','')+'</code></td><td>'+(i===0?'<span class="key">'+icon('key')+'主键</span>':(req?'必填':'<span class="subtle">可选</span>'))+'</td><td class="end">'+ib('field'+i,'more',n+'的操作')+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<div class="section"><h3>关联关系</h3><span class="number">'+edges.length+'</span>'+act('link','plus','新建关系','link')+'</div><div style="display:grid;gap:8px">'+edges.map(r=>connection(r,relations.indexOf(r))).join('')+'</div>')
+}
+function directory(){
+ const types=['全部','数据','服务','能力']
+ $('#view').innerHTML='<div class="pad"><div class="tabs">'+types.map((t,i)=>tab('type'+i,t,resources.filter(r=>!i||r[1]===t).length,filter===i)).join('')+'</div>'+
+ '<div class="filters row">'+search('find','搜索名称或技术类型')+'<select id="status" aria-label="资源状态"><option>全部状态</option><option>可用</option><option>待配置</option><option>未连接</option></select><div class="grow"></div>'+ib('refresh','refresh','重置筛选')+'</div><div class="sheet"><table><thead><tr><th>资源名称</th><th>类型</th><th>技术实现</th><th>权限</th><th>连接状态</th><th></th></tr></thead><tbody></tbody></table></div><div class="meta" style="margin-top:15px" id="total"></div></div>'
+ function rows(){
+  const found=resources.filter(r=>(!filter||r[1]===types[filter])&&(!$('#status').selectedIndex||r[4]===$('#status').value)&&r.join(' ').toLowerCase().includes($('#find').value.toLowerCase()))
+  $('tbody').innerHTML=found.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td><code>'+r[2]+'</code></td><td>'+r[3]+'</td><td><span class="state '+({'可用':'ok','待配置':'warning','未连接':'danger'})[r[4]]+'">'+r[4]+'</span></td><td class="end">'+ib('resource'+resources.indexOf(r),'right','查看'+r[0])+'</td></tr>').join('')||'<tr><td colspan="6">没有匹配项</td></tr>'
+  $('#total').textContent='共 '+found.length+' 项资源'
+ }
+ $('#find').oninput=rows;$('#status').onchange=rows;rows()
+}
+const groups=[{id:'asset',name:'融资担保'},{id:'entity',name:'主体治理'},{id:'trade',name:'业务往来'}]
+const memberships=[['entity','trade'],['entity'],['asset'],['asset'],['trade']]
+function objectTypes(){
+ $('#view').innerHTML='<div class="pad"><div class="filters row">'+search('find','搜索对象名称或标识')+
+ '<details class="filter-group"><summary>分组 · 全部</summary><div>'+groups.map(g=>'<label><input type="checkbox" value="'+g.id+'">'+g.name+'</label>').join('')+'</div></details>'+
+ '<div class="grow"></div>'+act('page1','model','建模总览','btn')+'</div>'+
+ '<div class="sheet"><table class="fields"><thead><tr><th>对象类型</th><th>分组</th><th>属性</th><th>主键</th><th>操作</th></tr></thead><tbody></tbody></table></div><div class="meta" id="count" style="margin-top:15px"></div></div>'
+ const render=()=>{
+   const chosen=Array.from(document.querySelectorAll('.filter-group input:checked'),e=>e.value)
+   $('.filter-group summary').textContent='分组 · '+(chosen.length||'全部')
+   const found=objects.filter(([name,key],i)=>(name+key).toLowerCase().includes($('#find').value.toLowerCase().trim())&&(!chosen.length||memberships[i].some(id=>chosen.includes(id))))
+   $('tbody').innerHTML=found.map(obj=>{
+    const i=objects.indexOf(obj)
+    return '<tr><td><b>'+obj[0]+'</b><code>'+obj[1]+'</code></td><td>'+memberships[i].map(k=>groups.find(g=>g.id===k).name).join(' · ')+'</td><td>'+obj[3].length+'</td><td><code>'+obj[3][0][1]+'</code></td><td>'+act('node'+i,'','查看定义','link')+'</td></tr>'
+   }).join('')||'<tr><td colspan="5">没有匹配项</td></tr>'
+   $('#count').textContent='共 '+found.length+' 个对象类型'
+ }
+ $('#find').oninput=render;$('.filter-group').onchange=render;render()
+}
+function overview(){
+ $('#view').innerHTML='<div class="pad" style="padding-top:20px"></div>'
+ const graph=document.createElement('ontology-schema-graph')
+ // The example contains one allowed endpoint combination per selected relation.
+ // The full set of polymorphic endpoints is available under 关系.
+ const paths=[[1,1,0],[5,0,2],[6,3,2],[8,0,3],[11,0,4]]
+ graph.data={context_key:'style-review-njcb-v2.1.0',version:'授信尽调 · 节选 5 条关系路径',groups,unresolved_links:0,
+  nodes:objects.map(([label,id,description,props],i)=>({id,label,description,property_count:props.length,group_ids:memberships[i],property_types:[...new Set(props.map(p=>p[2]))],edit_url:'#node'+i})),
+  edges:paths.map(([i,from,to])=>({id:relations[i][1],label:relations[i][0],source:objects[from][1],target:objects[to][1],edit_url:'#edge'+i}))}
+ $('#view .pad').append(graph)
+ const root=graph.shadowRoot,theme=document.createElement('style')
+ const positions=[[475,280],[200,120],[810,400],[440,515],[774,112]]
+ objects.forEach((o,i)=>{const [x,y]=positions[i];graph.positions.set(o[1],{x,y,id:o[1]})})
+ graph.geometry()
+ theme.textContent=`
+  :host{--muted:var(--sub);color:var(--body);font:13px/1.55 var(--sans);container-type:inline-size}
+  .shell{height:calc(100dvh - 116px);min-height:580px;background:var(--paper);border-color:var(--line);grid-template-columns:minmax(0,1fr) 240px}
+  .left,.close,.switch{background:var(--canvas)}
+  .toolbar,.controls,.search,.toolbar select,.right,.status,.switch button.on{background:var(--paper);color:var(--body);border-color:var(--line)}
+  .search,.toolbar select{border-color:var(--control);height:34px}.search::placeholder{color:var(--sub)}
+  .title,.right h3{font-size:15px;color:var(--ink)}
+  .right h2{color:var(--ink)}
+  .title small,.legend,.hint,.status,.subtitle,.desc,.facts span,.label-title,.chip,.empty,.note,.activity a,.blank,.status b{font-size:12px;color:var(--sub)}
+  .switch button,.controls button,.close{color:var(--sub)}.switch button.on,.activity a,.star,.facts b,.star.on{color:var(--accent)}
+  .chip{background:var(--selected);color:var(--accent)}
+  .eyebrow{display:none}
+  .open{background:var(--accent);color:var(--on);font-size:13px}.facts{border-color:var(--line)}
+  .canvas{background-image:radial-gradient(var(--line) .8px,transparent .8px)}
+  .edge path:not(.hit),.edge.active path:not(.hit){stroke:var(--sub);stroke-width:2}
+  .edge text{opacity:1;fill:var(--sub);stroke:var(--canvas);font-size:17px}
+  .node circle:not(.core):not(.halo){fill:var(--selected);stroke:var(--accent);stroke-width:1.7}
+  .node .core,.node.selected .core{fill:var(--accent)}
+  .node .id{font-size:16px;fill:var(--body)}
+  .node .label{font-size:16px;fill:var(--sub)}
+  .node.selected .halo{stroke:var(--accent)}
+  .node.dim,.edge.dim{opacity:.4}
+  .status{gap:10px}
+  @container(max-width:940px){.shell{grid-template-columns:minmax(0,1fr)}.right{display:none}.shell:has([data-close]) .right{display:block;position:absolute;width:250px;inset:0 0 0 auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #18213419}.shell{position:relative}}
+  @container(max-width:620px){.shell{height:auto;min-height:0}.left{height:650px}.node .id{display:none}.node .label{font-size:28px}.edge text{opacity:0}.edge.active text{opacity:1;font-size:25px}.title{width:100%}.toolbar{gap:8px}.search{max-width:none}}
+ `
+ root.append(theme)
+ root.querySelector('.toolbar select option').textContent='全部分组'
+ root.querySelector('.legend').textContent='○ 对象类型　→ 关系类型'
+ root.querySelector('button[aria-label="模式图帮助"]').onclick=e=>dialog('建模总览','<p>'+esc(e.currentTarget.title)+'</p><p>本图节选 5 条可用路径，每条只展示一组允许的端点。全部 12 类关系和完整端点请查看关系目录。</p>')
+ root.addEventListener('click',e=>{
+  const a=e.target.closest('a')
+  if(!a)return
+  e.preventDefault()
+  const match=/^#(node|edge)(\d+)$/.exec(a.getAttribute('href'))
+  if(match){screenId=0;rel=match[1]==='edge';selected=Number(match[2]);question='';blank=false;frame()}
+ })
+}
+function assistant(){
+ const x=item(), q=question||(screenId===3?'如何按业务分组查找对象？':screenId===2?'哪些资源还不能使用？':screenId===1?'抵质押物关联了哪些对象？':rel?'这条关系连接了哪些对象？':x[0]+'用哪个字段作主键？')
+ let reply=screenId===3?'<p>在列表上方打开「分组」，选择一个或多个分组。列表会合并匹配项，同一对象只显示一次。</p>':screenId===2?'<p>两项资源需要处理。</p><p>押品估值查询尚未连接，文档解析需要先完成配置。</p>':screenId===1?'<p>押品物权归属与押品租赁占用都可关联企业或自然人。通过「融资增信担保」，还可关联融资与债务项。</p>':rel?'<p>'+x[2]+' 通过「'+x[0]+'」连接 '+x[3]+'。</p><p>'+(x[4]==='explicit_human_only'?'这条关系只允许人工认定。':'可参照材料 '+x[7].join('、')+'。')+'</p>':'<p>用<b>'+x[3][0][0]+'</b>（<code>'+x[3][0][1]+'</code>）作为主键。它是必填字段，用于唯一识别'+x[0]+'。</p><p>'+(selected===3?'评估净值、最高抵质押率和抵押顺位也必须填写。它们用于描述押品，不参与身份识别。':'该对象共定义了 '+x[3].length+' 个属性。')+'</p>'
+ if(question)reply='<p>这是离线设计样稿，以下为当前页面的示例说明。</p>'+reply
+ const src=screenId===0?x[0]+' · 修订 0':screens[screenId]
+ $('#assistant').innerHTML='<div class="assistant-title row"><span class="spark">'+icon('ai')+'</span><strong class="grow">Cognitive Copilot</strong>'+ib('history','time','示例会话')+ib('new','plus','新对话')+ib('hide','close','关闭助手')+'</div>'+
+ '<div id="dialogue">'+(blank?'<h3>全局助手</h3><p style="margin-top:8px">已选择 '+src+'。可以查看当前定义的示例解读。</p>'+act('history','doc','查看示例','link'):
+ '<div class="question">'+esc(q)+'</div><div class="answer"><div class="row"><span class="spark">'+icon('ai')+'</span>基于当前'+(screenId===2?'目录':'定义')+'</div>'+reply+act('source','doc',src+icon('right'),'source')+'</div>'+
+ '<div class="next"><small>继续查看</small>'+act(screenId===0?'page1':'objects','',screenId===0?'在建模总览中查看关联':'查看对象定义').replace('</button>',icon('arrow')+'</button>')+act(screenId===2?'type2':'edge6','',screenId===2?'筛选服务资源':'查看「融资增信担保」的定义').replace('</button>',icon('arrow')+'</button>')+'</div>')+'</div>'+
+ '<div class="message"><span class="cite">'+icon('link')+(screenId===0?x[0]:screens[screenId])+'</span><textarea id="query" rows="2" placeholder="基于当前内容提问…" aria-label="演示问题"></textarea><div class="row spread"><small>只读 · 示例回答</small>'+ib('send','up','预览示例回复').replace('class="icon"','class="icon send"')+'</div></div>'
+ $('#query').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}}
+ sync()
+}
+function send(){if(!$('#query').value.trim())return;question=$('#query').value.trim();blank=false;assistant()}
+function sync(){
+ const mob=helper&&isNarrow(),menu=$('#app').classList.contains('menu')
+ $('#page').inert=mob||menu
+ $('nav').inert=mob
+ $('#assistant').inert=!helper||menu
+ if(mob&&!$('#assistant').contains(document.activeElement))$('#assistant [data-act=hide]')?.focus()
+}
+function dialog(title,content){
+ $('#demo').innerHTML='<div class="row spread"><h3>'+esc(title)+'</h3>'+ib('cancel','close','关闭')+'</div><section>'+content+'</section><div class="row spread"><small>示例数据，不会写入服务端</small>'+act('cancel','','关闭','btn')+'</div>'
+ $('#demo').showModal()
+}
+document.addEventListener('click',e=>{
+ if($('.filter-group')&&!e.target.closest('details'))$('.filter-group').open=false
+ const b=e.target.closest('[data-act]');if(!b)return
+ const k=b.dataset.act,n=Number(k.match(/\d+$/)?.[0]||0)
+ if(k==='cancel')return $('#demo').close()
+ if(k==='menu'){$('#app').classList.add('menu');sync();$('nav button').focus();return}
+ if(k==='toggle'){navExpanded=!navExpanded;nav();return}
+ if(k==='theme'){document.documentElement.classList.toggle('dark');nav();return}
+ if(k==='style')return dialog('全站设计规范','<p><b>四个样板</b></p><p>「本体管理」查看主从编辑，「对象类型」筛选目录，「建模总览」查看关系图，「资源网关」筛选数据。可在左下角切换主题。</p><p><b>排版与颜色</b></p><p>页面标题 22，详情标题 20，区块 16，正文 14，表格 13，辅助信息 12。蓝色代表主操作或选中，状态配合文字。</p><p><b>全局助手</b></p><p>宽屏并排，窄屏覆盖。按 Esc 可关闭。示例数据与回答均保留在页面内。</p>')
+ if(k==='scenes')return dialog('场景视图','<p>同一笔押品支持租赁核查和估值复核。选择字段、预览布局、保存草稿和发布均可在本地应用中操作。</p><p><a href="http://127.0.0.1:5199/#/cognitive/scene-views" target="_blank" rel="noopener">打开 Cognitive 本地预览</a></p>')
+ if(k==='position')return dialog(b.textContent,'<p>此处仅标出导航位置。可切换本体管理、建模总览、资源网关查看三类页面。</p>')
+ if(k==='dismiss'&&$('#app').classList.contains('menu')){$('#app').classList.remove('menu');sync();$('.nav-toggle').focus();return}
+ if(['helper','hide','dismiss'].includes(k)){
+  helper=k==='helper';$('#app').classList.toggle('with-assistant',helper)
+  const button=$('header [data-act=helper]')
+  if(helper){button?.remove();sync();$('#assistant [data-act=hide]').focus()}
+  else{if(!button)$('.actions').insertAdjacentHTML('beforeend',act('helper','ai','<span class="action-text">全局助手</span>','link').replace('<button','<button aria-label="全局助手"'));sync();$('header [data-act=helper]').focus()}
+  return
+ }
+ if(k==='new'||k==='history'){blank=k==='new';question='';assistant();return}
+ if(k==='send')return send()
+ if(k==='source')return dialog('引用来源','<p>'+screens[screenId]+'</p><p>'+(screenId===0?(esc(item()[0])+' · <code>'+item()[1]+'</code> · 草稿修订 0'):'评审样例，仅用于展示信息层次。')+'</p>')
+ if(/^resource/.test(k))return dialog(resources[n][0],'<p>'+resources[n].slice(1).join('　')+'</p>')
+ if(/^field/.test(k)){
+  const [name,key,type,req,sources]=item()[3][n]
+  const fields=structs[type.replace('struct:','')]
+  return dialog(name,'<code>'+key+'</code><p>'+type+' · '+(req?'必填':'可选')+'</p>'+(sources.length?'<p>直接材料　'+sources.join('、')+'</p>':'')+(fields?'<p>结构字段</p><code>'+fields.join(' · ')+'</code>':'')+'<p>编辑属性</p>'+(n?'<p class="danger">删除属性…</p>':'<p>主键受保护，不能删除。</p>'))
+ }
+ if(k==='more')return dialog('更多操作','<p class="danger">删除'+esc(item()[0])+'…</p><p>正式操作需检查引用并再次确认。</p>')
+ if(k==='export')return dialog('导出 YAML','<p>对公授信尽调 · 修订 0</p><p>实际导出前核对当前草稿修订号，样稿不生成文件。</p>')
+ if(['edit','create','createObject','link','add','addResource'].includes(k))return dialog(b.textContent+' · 表单样式','<label>名称<input value="'+(k==='edit'?item()[0]:'')+'" placeholder="填写业务名称"></label><label>标识<input value="'+(k==='edit'?item()[1]:'')+'" placeholder="英文、数字或下划线" '+(k==='edit'?'readonly':'')+'></label><small>此处仅预览字段样式。</small>')
+ $('#app').classList.remove('menu')
+ question='';blank=false
+ if(k.startsWith('page')){screenId=n;if(n===1||n===3)helper=false}
+ if(k.startsWith('type'))filter=n
+ if(k.startsWith('node')||k.startsWith('edge')||k==='objects'||k==='relations'){
+   selected=k==='objects'?3:n;rel=k.startsWith('edge')||k==='relations';screenId=0;navExpanded=true
+ }
+ if(k.startsWith('pick')){selected=n;list();detail();assistant();$('.entry[aria-pressed=true]')?.focus({preventScroll:true});return}
+ if(isNarrow())helper=false
+ frame();$('#view').scrollTop=0
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#demo').open){
+  if($('#app').classList.contains('menu'))$('.shade').click()
+  else if(helper)$('#assistant [data-act=hide]').click()
+ }
+})
+window.addEventListener('resize',()=>{if(innerWidth>=1000)$('#app').classList.remove('menu');sync()})
+frame()
+</script>
+</body>
+</html>

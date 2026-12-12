@@ -3,6 +3,7 @@ package logic
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -43,7 +44,7 @@ type DryRunResponse struct {
 	Matched        bool              `json:"matched"`
 	Status         string            `json:"status"`                  // matched/unmatched/review — 三态，review 表示不可自动裁定
 	ReviewReason   string            `json:"review_reason,omitempty"` // status=review 时的具体原因
-	Resolution     string            `json:"resolution"`              // 实际走的裁决路径：deterministic/reasoning/hybrid
+	Resolution     string            `json:"resolution"`              // 裁决路径：deterministic/reasoning/hybrid/model
 	Result         map[string]string `json:"result"`                  // writes 对应的输出值
 	EvidenceRefs   []string          `json:"evidence_refs"`           // 命中的证据片段
 	ReviewFlags    []string          `json:"review_flags"`            // 复核标记
@@ -144,6 +145,20 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 	}
 
 	switch logic.Resolution.Kind {
+	case schema.ResolutionModel:
+		// Chat 不能指定或核对模型版本。即使版本已登记，也不能用默认客户端代调。
+		resp.Resolution = schema.ResolutionModel
+		ref := strings.TrimSpace(logic.ModelRef)
+		switch {
+		case ref == "":
+			resp.markReview("model_ref_missing", "规则缺少 model_ref，请补充模型版本引用。")
+		case !slices.ContainsFunc(model.ModelVersions, func(v schema.ModelVersionDef) bool { return v.ID == ref }):
+			resp.markReview("model_ref_not_found", fmt.Sprintf("当前快照未登记模型版本 %q，请核对引用。", ref))
+		default:
+			resp.markReview("model_executor_unavailable", fmt.Sprintf("当前试跑无法调用指定模型版本 %q，请转人工复核。", ref))
+		}
+		resp.Explanation = resp.ReviewReason
+		resp.Trace = append(resp.Trace, DryRunStep{Stage: "llm", Status: "unavailable", Detail: resp.ReviewReason})
 	case schema.ResolutionDeterministic:
 		resp.Resolution = "deterministic"
 		s.evalDeterministic(logic, req, resp)
@@ -156,7 +171,7 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 			s.evalReasoning(ctx, logic, req, resp)
 		}
 	default:
-		// reasoning / model / orchestrated → 走 LLM
+		// reasoning / orchestrated → 走 LLM
 		resp.Resolution = "reasoning"
 		if s.chat == nil {
 			resp.Explanation = "当前未配置 LLM，无法执行 reasoning 类规则的模拟。"

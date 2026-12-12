@@ -2,6 +2,10 @@
 
 以下命令和路径以 `core/` 为工作目录。参见[仓库入口](../README.md)、[方案目录](../solutions/)和[研究目录](../insight/)。
 
+[场景视图](foundry/sceneview/README.md)（`#/cognitive/scene-views`）已接入[授信尽调小本体](ontology/testdata/model_packs/njcb_credit_dd_sample/README.md)。可用同一笔合成押品体验租赁核查、估值复核、结构体字段选择及全局助手核对。[全站视觉方案](docs/ux/spec/2026-12-12-cognitive-visual-system.md)附交互样稿。
+
+[本体管理](web/src/fde/views/OntologyDesignView.vue)（`#/cognitive/ontology/design`）支持人工维护实体、属性和关系草稿。[全局助手](aip/copilot/README.md)由 Cognitive 服务端提供，只读查询无需模型，配置 OpenAI 兼容模型后可对话。两者均可独立于 DeepSeek Harness 运行。参见[工程计划](docs/engineering/2026-12-12-llm-capability-and-kernel-plan.md)和[可选 Agent 扩展验证](tools/deepseek-harness/README.md)。
+
 代码仓目标结构与迁移边界见
 [`Cognitive 代码仓重构设计`](docs/engineering/2026-09-29-cognitive-repository-redesign.md)。
 

@@ -1,0 +1,254 @@
+package ontologydesign
+
+import (
+	"fmt"
+	"regexp"
+	"slices"
+	"strings"
+	"unicode/utf8"
+
+	"dintal.io/ontology/modelcheck"
+	"dintal.io/ontology/schema"
+)
+
+var identifier = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]{0,127}$`)
+
+func invalid(msg string, args ...any) error {
+	return fmt.Errorf("%w: %s", ErrInvalid, fmt.Sprintf(msg, args...))
+}
+
+func validText(label, description string) bool {
+	return !strings.ContainsRune(label+description, 0) && utf8.RuneCountInString(label) <= 256 && utf8.RuneCountInString(description) <= 8192
+}
+
+func checkPropertyType(m *schema.OntologyModel, typ, ref string) error {
+	if !schema.ValidPropertyType(typ) || typ == "asset_set" {
+		return invalid("不支持此属性类型 %q 或需补充专用结构定义", typ)
+	}
+	return checkStructRef(m, typ, ref)
+}
+
+func apply(m *schema.OntologyModel, c Change) error {
+	if c.Action != "create" && c.Action != "update" && c.Action != "delete" {
+		return invalid("不支持的操作 %q", c.Action)
+	}
+	c.Key = strings.TrimSpace(c.Key)
+	c.Owner = strings.TrimSpace(c.Owner)
+	c.Label = strings.TrimSpace(c.Label)
+	c.Description = strings.TrimSpace(c.Description)
+	if c.Key == "" || c.Action == "create" && !identifier.MatchString(c.Key) {
+		return invalid("标识须由字母、数字或下划线组成，不能以数字开头，最多 128 个字符")
+	}
+	if !validText(c.Label, c.Description) {
+		return invalid("名称或说明过长，或包含非法字符")
+	}
+	if c.Action == "create" && c.Label == "" {
+		return invalid("名称不能为空")
+	}
+	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
+		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
+	}
+	c.Label = nonempty(c.Label, c.Key)
+	// Some imported packs have pre-existing findings. Do not allow an edit to
+	// introduce a new broken reference, or force unrelated repairs in this form.
+	old := map[modelcheck.Issue]int{}
+	for _, issue := range modelcheck.ValidateModel(m).Issues {
+		old[issue]++
+	}
+	var err error
+	switch c.Kind {
+	case "entity":
+		err = changeEntity(m, c)
+	case "property":
+		err = changeProperty(m, c)
+	case "relation":
+		err = changeRelation(m, c)
+	case "struct":
+		err = changeStruct(m, c)
+	default:
+		return invalid("不支持的定义种类 %q", c.Kind)
+	}
+	if err != nil {
+		return err
+	}
+	for _, issue := range modelcheck.ValidateModel(m).Issues {
+		if issue.Severity == modelcheck.SeverityError && old[issue] == 0 {
+			return invalid("%s · %s", issue.Location, issue.Message)
+		}
+		old[issue]--
+	}
+	return nil
+}
+
+func checkExistence(c Change, exists bool) error {
+	if c.Action == "create" && exists {
+		return invalid("标识 %q 已存在", c.Key)
+	}
+	if c.Action != "create" && !exists {
+		return fmt.Errorf("%w: %s", ErrNotFound, c.Key)
+	}
+	return nil
+}
+
+func changeEntity(m *schema.OntologyModel, c Change) error {
+	e, exists := m.EntityTypes[c.Key]
+	if err := checkExistence(c, exists); err != nil {
+		return err
+	}
+	switch c.Action {
+	case "delete":
+		if dep := dependency(m, c); dep != "" {
+			return invalid("对象 %s 仍被 %s 引用", c.Key, dep)
+		}
+		delete(m.EntityTypes, c.Key)
+		return nil
+	case "create":
+		if _, found := m.InterfaceByName(c.Key); found {
+			return invalid("标识与接口 %s 重名", c.Key)
+		}
+		if !identifier.MatchString(c.PrimaryKey) {
+			return invalid("请填写有效的主键字段标识")
+		}
+		e = schema.EntityTypeDef{IdentityFields: []string{c.PrimaryKey}, LifecycleState: schema.EntityLifecycleExperimental}
+		if err := initializeProperties(m, &e, c); err != nil {
+			return err
+		}
+		if m.Governance != nil && m.Governance.RiskTier == schema.RiskTierHighRiskDecision {
+			e.ConflictStrategy = schema.ConflictStrategyHumanReview
+		}
+		if m.EntityTypes == nil {
+			m.EntityTypes = make(map[string]schema.EntityTypeDef)
+		}
+	default:
+		if c.PrimaryKey != "" && (len(e.IdentityFields) != 1 || c.PrimaryKey != e.IdentityFields[0]) {
+			return invalid("不能通过对象编辑变更主键")
+		}
+		if c.PrimaryType != "" && (len(e.IdentityFields) != 1 || e.Properties[e.IdentityFields[0]].Type != c.PrimaryType) {
+			return invalid("不能通过对象编辑变更主键类型")
+		}
+	}
+	e.Alias = c.Label
+	e.Description = c.Description
+	m.EntityTypes[c.Key] = e
+	return nil
+}
+
+func changeProperty(m *schema.OntologyModel, c Change) error {
+	e, exists := m.EntityTypes[c.Owner]
+	if !exists {
+		return fmt.Errorf("%w: 对象 %s", ErrNotFound, c.Owner)
+	}
+	p, exists := e.Properties[c.Key]
+	if err := checkExistence(c, exists); err != nil {
+		return err
+	}
+	if c.Type == p.Type && c.StructRef == "" && schema.IsStructTypeRef(c.Type) {
+		c.StructRef = p.StructRef
+	}
+	typeChanged := p.Type != c.Type || p.StructRef != c.StructRef
+	if slices.Contains(e.IdentityFields, c.Key) && (c.Action == "delete" || typeChanged || p.Required != c.Required) {
+		return invalid("不能删除主键、修改主键类型或必填设置")
+	}
+	if c.Action == "delete" || exists && typeChanged {
+		if dep := dependency(m, c); dep != "" {
+			return invalid("属性 %s.%s 仍被 %s 引用", c.Owner, c.Key, dep)
+		}
+	}
+	if c.Action == "delete" {
+		delete(e.Properties, c.Key)
+		return nil
+	}
+	if !exists || typeChanged {
+		if err := checkPropertyType(m, c.Type, c.StructRef); err != nil {
+			return err
+		}
+		if p.StructRef != "" || p.AssetMeta != nil || p.Validation != nil || p.TruthPolicy != nil || p.BindingRef != "" {
+			return invalid("此属性包含结构、校验或绑定约束，不能直接修改类型")
+		}
+	}
+	p.Type = c.Type
+	p.StructRef = c.StructRef
+	if p.Required != c.Required && p.Cardinality != schema.CardinalityMany {
+		p.Cardinality = schema.CardinalityOptional
+		if c.Required {
+			p.Cardinality = schema.CardinalityOne
+		}
+	}
+	p.Required = c.Required
+	if p.Semantic == nil {
+		p.Semantic = &schema.SemanticDef{}
+	}
+	if p.Semantic.Alias != c.Label || p.Semantic.Description != c.Description {
+		p.Semantic.EmbeddingCached = false
+	}
+	p.Semantic.Alias = c.Label
+	p.Semantic.Description = c.Description
+	// Keep previously populated compatibility fields in sync.
+	if p.DisplayLabel != "" {
+		p.DisplayLabel = c.Label
+	}
+	if p.Description != "" {
+		p.Description = c.Description
+	}
+	if e.Properties == nil {
+		e.Properties = make(map[string]schema.PropertyDef)
+	}
+	e.Properties[c.Key] = p
+	m.EntityTypes[c.Owner] = e
+	return nil
+}
+
+func changeRelation(m *schema.OntologyModel, c Change) error {
+	index, count := -1, 0
+	for i, rel := range m.Relations {
+		if rel.Type == c.Key {
+			index = i
+			count++
+		}
+	}
+	if err := checkExistence(c, count > 0); err != nil {
+		return err
+	}
+	r := schema.RelationDef{Type: c.Key}
+	if index >= 0 {
+		r = m.Relations[index]
+		if readonly(m, r, count) {
+			return invalid("多态或重名关系请在完整模型包中编辑")
+		}
+		if c.Action == "delete" || c.Source != r.SourceEntity || c.Target != r.TargetEntity || c.Cardinality != r.Cardinality {
+			if dep := dependency(m, c); dep != "" {
+				return invalid("关系 %s 仍被 %s 引用", c.Key, dep)
+			}
+			if c.Action == "delete" {
+				m.Relations = slices.Delete(m.Relations, index, index+1)
+				return nil
+			}
+			if r.Derivation.Mode != "" || r.Discovery.Rule != "" || r.TruthPolicy != nil {
+				return invalid("关系包含派生或核验规则，不能直接更换端点或基数")
+			}
+		}
+	}
+	for _, k := range []string{c.Source, c.Target} {
+		if _, ok := m.EntityTypes[k]; !ok {
+			return invalid("关系端点对象 %q 不存在", k)
+		}
+	}
+	switch c.Cardinality {
+	case "1:1", "1:N", "N:1", "N:M", "M:N", "one_to_one", "one_to_many", "many_to_one", "many_to_many":
+	default:
+		if index < 0 || c.Cardinality != r.Cardinality {
+			return invalid("关系基数无效")
+		}
+	}
+	r.Alias = c.Label
+	r.Description = c.Description
+	r.SourceEntity = c.Source
+	r.TargetEntity = c.Target
+	r.Cardinality = c.Cardinality
+	if index < 0 {
+		m.Relations = append(m.Relations, r)
+	} else {
+		m.Relations[index] = r
+	}
+	return nil
+}

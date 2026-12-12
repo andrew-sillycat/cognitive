@@ -14,6 +14,14 @@ import (
 // tests; it has no verified Principal and therefore cannot accidentally claim
 // to have Keycloak permissions.
 func factoryPermissionOK(w http.ResponseWriter, r *http.Request, permission string) bool {
+	if hasFactoryPermission(r, permission) {
+		return true
+	}
+	http.Error(w, "factory permission required: "+permission, http.StatusForbidden)
+	return false
+}
+
+func hasFactoryPermission(r *http.Request, permission string) bool {
 	principal, verified := authn.PrincipalFromContext(r.Context())
 	if !verified {
 		return true
@@ -35,7 +43,6 @@ func factoryPermissionOK(w http.ResponseWriter, r *http.Request, permission stri
 			return true
 		}
 	}
-	http.Error(w, "factory permission required: "+permission, http.StatusForbidden)
 	return false
 }
 

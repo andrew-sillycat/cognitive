@@ -429,6 +429,7 @@ export interface ObjectDetailContract {
 }
 
 export interface BusinessMapRelationContract {
+  key?: string
   name: string
   source: string
   target: string
@@ -1763,6 +1764,7 @@ export interface DatasourceDraftTable {
 
 /** E-13: POST /api/cognitive/datasources/analyze-file response */
 export interface DatasourceAnalyzeResponse {
+  rows?: Record<string, string>[]
   file_name: string
   suggested_name: string
   suggested_category: string

@@ -42,7 +42,7 @@
         </div>
         <footer class="card-foot">
           <small>{{ pkg.id }}</small>
-          <button type="button" class="import-button" disabled title="导入流水线未接入:导入需要先过验证推演,再 fork 成企业分支">导入（未接入）</button>
+          <button type="button" class="import-button" disabled title="导入流水线尚未接入">导入（未接入）</button>
         </footer>
       </article>
     </section>

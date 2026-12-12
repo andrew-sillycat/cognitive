@@ -3,7 +3,7 @@ title: 架构目录与治理规则
 status: Active
 version: v1.1
 designed_at: 2026-07-17
-last_updated: 2026-08-14
+last_updated: 2026-12-12
 ---
 
 # 架构目录
@@ -95,21 +95,21 @@ last_updated: 2026-08-14
 
 ## Cognitive 的产品核心：生产推理机
 
-Cognitive 不以“管理本体文件”为最终产品，而是把本体、知识、Source 证据和 Python/声明式 Logic 编译成可装载的生产推理包。推理包可以由 DeepSeek Harness 运行，也可以由满足同一工具和回传契约的其他 Claw 运行。
+Cognitive 把本体、知识、Source 证据和 Python/声明式 Logic 编译成可装载的生产推理包。**本体管理与只读全局助手由 Cognitive 独立提供。** 自主 Agent 任务可按需委派给 DeepSeek Harness（DSH）。DinTal 源码仅供借鉴，不参与构建、运行或验收。
 
 ```text
 本体 TBox + 知识 ABox + Source 证据 + Python/Logic
                          ↓ 编译、校验、发布
                  Reasoning Package
                          ↓ 装载
-        DeepSeek Harness / 其他兼容 Claw
+            Cognitive 服务端 / 可选 DSH
                          ↓
        结果 + Proof + Trace + Action Proposal
 ```
 
 确定性边界是：相同的 TBox revision、知识 release、ABox snapshot、Logic revision、权限上下文和输入，必须得到可重放的确定性查询、规则结果和证明链。模型可以参与事实抽取、意图理解和候选生成，但不能绕过本体约束、证据门禁和 Action 权限。
 
-`deepseek-harness` 的职责是推理包的 Agent 执行底座：会话事件、目标续跑、Agent Loop、工具流水线、审批、暂停恢复和回放均由 Harness 提供；企业对象、业务事实、Logic 和证明仍由 Cognitive 推理包负责。具体接入边界见 [DeepSeek Harness 集成与生产推理机](09-方案运行时/07-DeepSeek-Harness集成-生产推理机.md)。
+Cognitive 服务端维护个人会话、本体、业务事实、Logic 和审批。启用 DSH 后，可将长任务的目标续跑、工具调度和执行回放委派给它。接入边界见[DeepSeek Harness 集成与生产推理机](09-方案运行时/07-DeepSeek-Harness集成-生产推理机.md)。
 
 ## 章节设计规则
 
@@ -134,13 +134,15 @@ Cognitive 不以“管理本体文件”为最终产品，而是把本体、知�
 | 06 | [业务逻辑模块](06-业务逻辑/README.md) | 待重构 | Function、Logic、Action、Skill 的契约边界 |
 | 07 | `07-数据服务/` | 待重构 | OAG、View、投影、权限和统一访问 |
 | 08 | `08-推理治理/` | 待重构 | 结构化、生成式、预测性、假设性推理的治理 |
-| 09 | `09-方案运行时/` | 待重构 | 可移植方案包、Claw 装载与运行回传 |
+| 09 | `09-方案运行时/` | 待重构 | 推理包、DSH 装载与运行回传 |
 
 ## 当前交付主线
 
 基于 2026-08-03 AIP 战略解码的可交付架构，统一收敛在 [平台/交付/](平台/交付/README.md)：
 
-**Cognitive 控制面 → Logic Skill → 可插拔 Claw → Trace/评测回流**
+**本体管理 → 服务端全局助手 → 受控模型调用与评测 → 可选 Agent 委派**
+
+2026-12-12 的[工程计划](../engineering/2026-12-12-llm-capability-and-kernel-plan.md)取代旧的多宿主交付安排。首阶段验证无模型的本体增删改查与[全局助手](../../aip/copilot/README.md)的只读查询、身份隔离及草稿保护。DSH 扩展独立验收。
 
 这组文档优先回答“能否写代码、如何验证、何时允许发布”。领域模块文档是机制的详细事实源；新实现必须先在交付文档中找到对象、状态和门禁，再链接到对应模块与 30-interface 契约。
 

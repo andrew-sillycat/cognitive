@@ -1,5 +1,11 @@
 # UX 规范与交互参考目录
 
+2026-12-12 · **推荐从这里开始**　[产品设计定稿建议](spec/2026-12-12-cognitive-workspace.md) · [新版尽调工作区](prototypes/cognitive-workspace.html) · [16 张 Palantir 原图与取舍](spec/cognitive-palantir-atlas.html) · [复合值核验推演](prototypes/cognitive-workspace.html#model/lab)。新版区分对象浏览、视图设计、本体管理和数据与知识，沿用一个全局助手。下方骨架保留为第一版对照。
+
+2026-12-12 · [页面骨架与首批交付顺序](spec/2026-12-12-cognitive-shell.md) · [从抵质押物进入两个尽调场景](prototypes/cognitive-shell.html)。这份离线样稿用于评审页面层级和跳转，正式产品导航保持原状。
+
+2026-12-12 · [全站视觉整改与场景视图](spec/2026-12-12-cognitive-visual-system.md) · [四页交互样稿](prototypes/cognitive-style-review.html) · [尽调场景试用](../../foundry/sceneview/README.md)。当前产品已移除「工作」分组。下方旧工作台与岗位流程作为设计参考保留。
+
 > 2026-10-17 整理及角色收敛。当前方向：**四种角色、两个工作台、管理放设置；结构化编辑 + 对话构建共用 ChangeSet**。本目录记录目标设计与参考原型，不等于对应产品能力已实现。
 
 ## 当前 HTML 工程入口

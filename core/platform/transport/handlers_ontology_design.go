@@ -1,0 +1,135 @@
+package transport
+
+import (
+	"encoding/json"
+	"errors"
+	"io"
+	"mime"
+	"net/http"
+	"strconv"
+	"strings"
+
+	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/platform/authn"
+)
+
+const designRoot = "/api/cognitive/ontology-design"
+
+func (s *server) registerOntologyDesign(mux *http.ServeMux) {
+	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
+	mux.HandleFunc("GET "+designRoot+"/export", s.ontologyDesignHandler("", "export"))
+	mux.HandleFunc("POST "+designRoot+"/reset", s.ontologyDesignHandler("", "reset"))
+	for path, kind := range map[string]string{
+		"/entities":                    "entity",
+		"/entities/{owner}/properties": "property",
+		"/relations":                   "relation",
+		"/structs":                     "struct",
+	} {
+		mux.HandleFunc("POST "+designRoot+path, s.ontologyDesignHandler(kind, "create"))
+		mux.HandleFunc("PATCH "+designRoot+path+"/{key}", s.ontologyDesignHandler(kind, "update"))
+		mux.HandleFunc("DELETE "+designRoot+path+"/{key}", s.ontologyDesignHandler(kind, "delete"))
+	}
+}
+
+// The response is the authoritative revision, including cascading projections
+// (e.g. the entity and both relation endpoints). No second, racing list call.
+type designResponse struct {
+	*ontologydesign.Document
+	CanWrite bool `json:"can_write"`
+}
+
+func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "private, no-store")
+		fail := func(code int, msg string) {
+			writeJSONStatus(w, code, map[string]string{"message": msg})
+		}
+		ctx := r.Context()
+		tenant, actor := strings.TrimSpace(TenantID(ctx)), strings.TrimSpace(UserID(ctx))
+		if _, verified := authn.PrincipalFromContext(ctx); !verified && tenant == "" && actor == "" && OrgID(ctx) == "" {
+			if id, ok := s.localDemoID(w, r); ok {
+				tenant, actor = "local-demo:"+id, "demo:"+id
+			}
+		}
+		if tenant == "" || actor == "" {
+			fail(http.StatusUnauthorized, "请登录后操作本体设计。")
+			return
+		}
+		canWrite := hasFactoryPermission(r, "factory:write")
+		if !hasFactoryPermission(r, "factory:read") || (action != "read" && !canWrite) {
+			fail(http.StatusForbidden, "当前账号无权执行该本体操作。")
+			return
+		}
+		service := s.deps.OntologyDesign
+		if service == nil {
+			fail(http.StatusServiceUnavailable, "本体设计服务未启用。")
+			return
+		}
+
+		var doc *ontologydesign.Document
+		var err error
+		switch action {
+		case "export":
+			base := r.URL.Query().Get("base")
+			revision, parseErr := strconv.Atoi(r.URL.Query().Get("revision"))
+			if base == "" || parseErr != nil || revision < 0 {
+				fail(http.StatusBadRequest, "导出前请确认草稿基线和修订号。")
+				return
+			}
+			var data []byte
+			data, err = service.Export(ctx, tenant, base, revision)
+			if err == nil {
+				w.Header().Set("Content-Type", "application/yaml; charset=utf-8")
+				w.Header().Set("Content-Disposition", `attachment; filename="ontology.yaml"`)
+				_, _ = w.Write(data)
+				return
+			}
+		case "read":
+			doc, err = service.Read(ctx, tenant)
+		default:
+			if mediaType, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); mediaType != "application/json" {
+				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交本体定义。")
+				return
+			}
+			var body struct {
+				ontologydesign.Change
+				Revision *int `json:"revision"`
+			}
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&body) != nil || decoder.Decode(new(any)) != io.EOF || body.Base == "" || body.Revision == nil || *body.Revision < 0 {
+				fail(http.StatusBadRequest, "请提供有效的草稿基线和变更内容。")
+				return
+			}
+			change := body.Change
+			change.Revision = *body.Revision
+			key, owner := r.PathValue("key"), r.PathValue("owner")
+			if (change.Kind != "" && change.Kind != kind) || (change.Action != "" && change.Action != action) ||
+				(change.Owner != "" && change.Owner != owner) || (key != "" && change.Key != "" && key != change.Key) {
+				fail(http.StatusBadRequest, "请求的对象与编辑目标不符。")
+				return
+			}
+			change.Kind, change.Action, change.Owner = kind, action, owner
+			if key != "" {
+				change.Key = key
+			}
+			doc, err = service.Change(ctx, tenant, actor, change)
+		}
+		switch {
+		case err == nil:
+			code := http.StatusOK
+			if action == "create" {
+				code = http.StatusCreated
+			}
+			writeJSONStatus(w, code, designResponse{doc, canWrite})
+		case errors.Is(err, ontologydesign.ErrConflict):
+			fail(http.StatusConflict, "其他人已保存修改或切换了本体版本。请刷新并核对后重试。")
+		case errors.Is(err, ontologydesign.ErrInvalid):
+			fail(http.StatusUnprocessableEntity, err.Error())
+		case errors.Is(err, ontologydesign.ErrNotFound):
+			fail(http.StatusNotFound, "该定义已不存在，请刷新本体。")
+		default:
+			fail(http.StatusInternalServerError, "本体操作失败，请刷新后确认服务器上的最新版本。")
+		}
+	}
+}

@@ -19,6 +19,44 @@ entity_types:
         required: true
 `
 
+func TestParseRequiresDeclaredModelVersion(t *testing.T) {
+	const declaration = `
+model_versions:
+  - id: approved-v1
+    alias: current
+    provider: example
+    model_type: llm
+`
+	const rule = `
+logic:
+  - id: classify
+    applies_to: Brand
+    logic_type: inference
+    intent: Classify this brand
+    resolution: {kind: model}
+    model_ref: `
+	for _, tc := range []struct{ ref, extra, code string }{
+		{"approved-v1", "", ""},
+		{"'  '", "", "logic.model_ref_missing"},
+		{"never-registered", "", "logic.model_ref_not_found"},
+		{"current", "", "logic.model_ref_not_found"},
+		{"approved-v1", "  - id: approved-v1\n", "model_version.id_duplicate"},
+	} {
+		t.Run(tc.ref+tc.code, func(t *testing.T) {
+			_, err := Parse([]byte(baseOntology + declaration + tc.extra + rule + tc.ref))
+			if tc.code == "" {
+				if err != nil {
+					t.Fatal(err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), "["+tc.code+"]") {
+				t.Fatalf("want %s, got %v", tc.code, err)
+			}
+		})
+	}
+}
+
 func TestParseAcceptsValidCognitiveDomain(t *testing.T) {
 	cases := []string{
 		"management_architecture",

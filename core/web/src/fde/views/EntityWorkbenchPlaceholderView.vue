@@ -5,7 +5,7 @@
       <div class="topline">
         <a class="back-link" href="#" @click.prevent="router.push({ name: 'CognitiveBusinessMap', query: { page: 'entities' } })">← 返回 Object Types</a>
         <div class="top-actions">
-          <button class="plain-button" type="button" @click="saveDraft">保存草稿</button>
+          <button class="plain-button" type="button" @click="openDesign()">管理草稿</button>
           <button class="plain-button" type="button" @click="router.push({ name: 'CognitiveObjectExplorer', query: { type: entityType } })">浏览对象实例 ↗</button>
           <button class="plain-button primary" type="button" @click="setSection('release')">发布检查</button>
         </div>
@@ -60,8 +60,12 @@
           <header class="stage-head">
             <div><div class="stage-kicker">{{ activeStage.index }} · {{ activeStage.english }}</div><h2>{{ activeStage.label }}</h2><p>{{ activeStage.description }}</p></div>
             <div class="stage-actions">
-              <button v-if="activeSection === 'boundary'" class="plain-button" type="button" @click="saveDraft">保存边界</button>
-              <button v-if="activeSection === 'features'" class="plain-button primary" type="button" @click="featureModalVisible = true">＋ 新增属性</button>
+              <button v-if="activeSection === 'boundary'" class="plain-button" type="button" @click="openDesign('edit')">在草稿中编辑</button>
+              <template v-if="activeSection === 'features'">
+                <button class="plain-button" type="button" @click="featureModalVisible = true">高级属性预览</button>
+                <button class="plain-button primary" type="button" @click="openDesign('property')">＋ 新增属性</button>
+              </template>
+              <button v-if="activeSection === 'relations'" class="plain-button primary" type="button" @click="openDesign('relation')">＋ 新建关系</button>
               <button v-if="activeSection === 'bindings' || activeSection === 'views'" class="plain-button" type="button" @click="message.info('已创建本地草稿，正式保存需要对应 Repository 接口')">＋ 新增{{ activeSection === 'bindings' ? '绑定' : '视图' }}</button>
               <button v-if="activeSection === 'release'" class="plain-button" type="button" @click="runChecks">重新检查</button>
               <button v-if="nextSection" class="plain-button primary" type="button" @click="setSection(nextSection)">下一步</button>
@@ -73,10 +77,10 @@
             <div class="section-block">
               <div class="section-title"><div><h3>业务定义</h3><p>稳定说明对象代表什么、由谁治理，以及何时开始和结束。</p></div><span class="status-tag good">EntityTypeDef</span></div>
               <div class="field-grid">
-                <label class="field full"><span>业务边界</span><textarea v-model="boundary.description" rows="3" /></label>
-                <label class="field"><span>语义 Owner</span><input v-model="boundary.owner"></label>
-                <label class="field"><span>生命周期</span><select v-model="boundary.lifecycle"><option>Experimental</option><option>Active</option><option>Deprecated</option></select></label>
-                <label class="field full"><span>公开契约</span><input v-model="boundary.publicContract"><small>跨领域消费者只依赖公开契约，不复制整个对象定义。</small></label>
+                <label class="field full"><span>业务边界</span><textarea :value="boundary.description" rows="3" readonly /></label>
+                <label class="field"><span>语义 Owner</span><input :value="boundary.owner" readonly></label>
+                <label class="field"><span>生命周期</span><input :value="boundary.lifecycle" readonly></label>
+                <label class="field full"><span>公开契约</span><input :value="boundary.publicContract" readonly><small>跨领域消费者只依赖公开契约，不复制整个对象定义。</small></label>
               </div>
             </div>
             <div class="section-block">
@@ -134,7 +138,7 @@
       </div>
     </main>
 
-    <n-modal v-model:show="featureModalVisible" preset="card" title="新增属性 · FeatureDef" style="width: 680px">
+    <n-modal v-model:show="featureModalVisible" preset="card" title="高级属性预览 · 仅当前页面有效" style="width: 680px">
       <div class="modal-grid">
         <label><span>属性名称 *</span><n-input v-model:value="newFeature.label" placeholder="如 风险等级" /></label>
         <label><span>属性 key *</span><n-input v-model:value="newFeature.key" placeholder="risk_level" /></label>
@@ -148,7 +152,7 @@
         <label v-if="newFeature.carrier !== 'inline'" class="full"><span>Binding Ref *</span><n-select v-model:value="newFeature.bindingRef" :options="bindingOptions" placeholder="选择逻辑绑定" /></label>
         <div class="full projection-checks"><span>消费用途</span><label v-for="target in projectionTargets" :key="target"><input v-model="newFeature.projections" type="checkbox" :value="target">{{ target }}</label></div>
       </div>
-      <template #footer><div class="modal-actions"><n-button @click="featureModalVisible = false">取消</n-button><n-button type="primary" @click="saveNewFeature">保存属性草稿</n-button></div></template>
+      <template #footer><div class="modal-actions"><n-button @click="featureModalVisible = false">取消</n-button><n-button type="primary" @click="saveNewFeature">在本页预览</n-button></div></template>
     </n-modal>
   </section>
 </template>
@@ -280,7 +284,12 @@ const supplyOptions = FeatureSupplyKindEnum.map(value => ({ label: SUPPLY_LABELS
 const bindingOptions = computed(() => declaredStorageBindings.value.map(binding => ({ label: `${binding.ref} · ${binding.feature}`, value: binding.ref })))
 
 function setSection(section: SectionKey) { capabilityTab.value='schema'; capabilityView?.setTab('schema',false); activeSection.value = sections.some(item => item.key === section) ? section : 'boundary'; void router.replace({ query: { ...route.query, tab:'schema', section: activeSection.value } }) }
-function saveDraft() { message.success(`对象定义草稿已保存：${entityType.value}`) }
+function openDesign(action?: 'edit' | 'property' | 'relation') {
+  void router.push({ name: 'CognitiveOntologyDesign', query: {
+    ...groupScope(route.query), copilotEntity: entityType.value,
+    edit: action === 'edit' ? 'entity' : undefined, add: action === 'edit' ? undefined : action
+  } })
+}
 function runChecks() { message.success(`发布检查完成：${releaseChecks.value.filter(check => !check.warn).length} 项通过，${releaseChecks.value.filter(check => check.warn).length} 项待处理`) }
 function submitRelease() { message.warning('证据审阅视图仍缺少属性级授权，暂不能提交审核') }
 function startSynonyms() { synonymSnapshot.value = [...entitySynonyms.value]; editingSynonyms.value = true }
@@ -296,7 +305,7 @@ function saveNewFeature() {
   if (newFeature.carrier !== 'inline' && !newFeature.bindingRef) { message.warning('外部属性必须选择 Binding Ref'); return }
   const draftProjections = newFeature.projections.map(target => ({ target: projectionTargetKeys[target] || target, mode: target === '图谱' ? 'summary' : target === '时序' ? 'full_fact' : 'summary' }))
   featureRows.value.push({ key, label: newFeature.label.trim(), type: newFeature.type, modality: modalityLabel(newFeature.modality), cardinality: cardinalityLabel(newFeature.cardinality), temporality: temporalityLabel(newFeature.temporality), carrier: newFeature.carrier as FeatureRow['carrier'], carrierLabel: carrierLabel(newFeature.carrier), bindingRef: newFeature.bindingRef || '', usage: newFeature.projections.join(' · ') || '未声明', supply: newFeature.supply, description: newFeature.description.trim(), source: '本地草稿', identity: false, projections: draftProjections })
-  featureModalVisible.value = false; resetNewFeature(); message.success(`属性 ${key} 已加入本地草稿 Proposal（pending_approval）；经知识工程重装 YAML + SwitchActive 后才写入已发布 Schema`)
+  featureModalVisible.value = false; resetNewFeature(); message.info(`属性 ${key} 仅在当前页面预览，尚未保存到本体草稿。`)
 }
 function modalityLabel(value?: string) { return modalityOptions.find(option => option.value === value)?.label || value || '未声明' }
 function cardinalityLabel(value?: string) { return cardinalityOptions.find(option => option.value === value)?.label || value || '未声明' }

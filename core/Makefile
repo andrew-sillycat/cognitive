@@ -1,6 +1,8 @@
 GO ?= go
 IMAGE ?= cognitive:local
 ARGS ?=
+DSH_ROOT ?= ../../harness/deepseek-harness
+DSH_NODE ?= node
 
 .PHONY: build test vet layout layout-test archive-test check run image
 build:
@@ -23,6 +25,10 @@ archive-test:
 	python3 scripts/test_archive_helper.py
 
 check: layout layout-test archive-test vet test build
+
+.PHONY: test-dsh
+test-dsh:
+	cd "$(DSH_ROOT)" && "$(DSH_NODE)" --import tsx/esm --test "$(CURDIR)/tools/deepseek-harness/reasoning.test.mts"
 
 run: build
 	./bin/cognitive-server $(ARGS)

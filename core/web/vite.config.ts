@@ -28,6 +28,7 @@ export default defineConfig(({ command, mode }) => {
       proxy: {
         ...baseConfig.server?.proxy,
         '/api/cognitive': localServiceProxy,
+        '/api/copilot': localServiceProxy,
         '/api/workspace': localServiceProxy,
         '/api/ai-workbench': localServiceProxy,
         '/api/knowledge-evolution': localServiceProxy,
@@ -55,6 +56,7 @@ export default defineConfig(({ command, mode }) => {
     ...mergedConfig.server,
     proxy: {
       '/api/cognitive': localServiceProxy,
+      '/api/copilot': localServiceProxy,
       '/api/workspace': localServiceProxy,
       '/api/source': localServiceProxy,
       '/api/harvest': localServiceProxy,

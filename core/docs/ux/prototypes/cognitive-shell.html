@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive · 授信尽调页面骨架</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#172235;--body:#344156;--sub:#5b687b;--canvas:#f5f7fa;--paper:#fff;
+  --line:#dfe4eb;--edge:#bbc5d2;--accent:#2156c2;--active:#e6eeff;--on:#fff;
+  --ok:#147154;--warn:#945406;--gap:clamp(20px,3vw,44px)
+}
+:root.dark {
+  color-scheme:dark;
+  --ink:#f0f4fa;--body:#d4dde9;--sub:#a4b2c7;--canvas:#101722;--paper:#171f2c;
+  --line:#303d50;--edge:#52657e;--accent:#92b7ff;--active:#213758;--on:#102342;
+  --ok:#70dab2;--warn:#ffc77d
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--paper);font:14px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--body);font-variant-numeric:tabular-nums}
+b,h1,h2,strong{font-weight:600;color:var(--ink)}
+h1{font-size:22px;line-height:30px}
+h2{font-size:16px;line-height:24px}
+a{color:var(--accent);text-decoration:none}
+code,small{font-size:12px;color:var(--sub);font-weight:400}
+code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;overflow-wrap:anywhere;line-height:1.45}
+button,input,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--edge);border-radius:6px;min-height:34px;padding:4px 11px}
+button,select{cursor:pointer}
+button,.primary,.row,nav a,header a,.entry,.node,.glyph{display:flex;align-items:center;gap:9px}
+button,.primary{font-size:13px;font-weight:500;justify-content:center;white-space:nowrap}
+button:hover,.entry:hover,nav a:hover,summary:hover{background:var(--canvas);color:var(--accent)}
+.primary,button.primary{background:var(--accent);color:var(--on);border:0;border-radius:6px;padding:7px 14px;min-height:34px}
+.primary:hover{filter:brightness(.93)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.7}
+.spread{justify-content:space-between}
+.grow{flex:1;min-width:0}
+#shell{display:flex;min-height:100dvh}
+nav{background:var(--canvas);width:196px;flex:none;padding:0 12px 16px;position:sticky;top:0;height:100dvh;overflow:auto;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{padding:0 10px;min-height:64px;font:650 20px/1.2 "Helvetica Neue",sans-serif;color:var(--ink);letter-spacing:-.6px}
+.brand svg{width:28px;height:28px;color:var(--accent)}
+nav small{display:block;margin:26px 11px 7px}
+nav a,nav button{color:var(--body);font-size:14px;min-height:38px;gap:12px;padding:7px 12px;border-radius:6px;margin:1px 0}
+nav a:hover,nav a[aria-current]{color:var(--accent);background:var(--active)}
+nav a[aria-current]{font-weight:600}
+nav button{justify-content:flex-start;background:none;border:none}
+nav .foot{margin-top:auto;padding:22px 0 0}
+.foot small{border-top:1px solid var(--line);margin:12px 0 0;padding:15px 10px 0}
+main{flex:1;min-width:0;container-type:inline-size}
+header{height:64px;border-bottom:1px solid var(--line);padding:0 var(--gap);font-size:13px;gap:12px}
+header a,header span{color:var(--sub)}
+header a:hover,.text{color:var(--accent)}
+header .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button svg{color:var(--accent)}
+#content{max-width:1280px;margin:auto;padding:30px var(--gap) 48px}
+.hero{margin:0 0 20px;gap:14px;flex-wrap:wrap}
+.glyph{justify-content:center;color:var(--accent);width:42px;height:42px;background:var(--active);border-radius:9px;flex:none}
+.glyph svg{width:25px;height:25px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:6px 0 24px}
+.tabs a{display:flex;align-items:center;gap:6px;padding:11px 1px;color:var(--sub);margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--accent)}
+.tabs [aria-current]{border-color:var(--accent);color:var(--ink);font-weight:600}
+.tabs small{font-size:12px}
+.cap{margin:25px 0 12px;flex-wrap:wrap}
+.cap a,.cap small{font-size:13px}
+.kicker{display:flex;gap:12px 30px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.kicker small{margin-right:8px}
+.graph{background-color:var(--canvas);background-image:radial-gradient(var(--line) .8px,transparent .9px);background-size:15px 15px;display:grid;grid-template-columns:1.1fr 1fr 1.1fr 1fr 1.1fr;align-items:center;min-height:208px;padding:24px 4%;border:1px solid var(--line);border-radius:8px}
+.peers{display:grid;gap:22px;padding-right:16px;position:relative}
+.peers:after{content:"";position:absolute;right:0;top:calc(25% - 5.5px);bottom:calc(25% - 5.5px);width:15px;border:1px solid var(--sub);border-left:none;border-radius:0 5px 5px 0}
+.node{background:var(--paper);color:var(--ink);border:1px solid var(--edge);padding:13px 10px;justify-content:center;border-radius:7px;text-align:center;font-weight:500;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.node svg{color:var(--sub)}
+.node:hover,.node.current{border-color:var(--accent);color:var(--accent)}
+.node.current{background:var(--active);font-weight:600;padding:18px 6px}
+.node.current code{width:100%;color:var(--accent)}
+.node.current svg{color:inherit}
+.edge{color:var(--sub);text-align:center;position:relative;display:grid;align-items:center;min-height:48px;font-size:12px}
+.edge::before{content:'';position:absolute;left:0;right:1px;border-top:1px solid var(--sub);top:50%}
+.edge::after{content:'';position:absolute;right:1px;top:calc(50% - 3.5px);width:6px;height:6px;border-top:1px solid var(--sub);border-right:1px solid var(--sub);transform:rotate(45deg)}
+.edge span{position:absolute;background:var(--canvas);bottom:54%;width:100%}
+.edge span+span{top:57%;bottom:auto}
+.entry{color:var(--body);min-height:62px;padding:11px 10px;gap:18px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+.entry b,.entry code,.entry small{display:block}
+.entry b{font-size:14px}
+.entry svg{color:var(--sub)}
+.entry .mark{color:var(--accent)}
+.entry .status{min-width:68px}
+.status{font-size:12px;color:var(--ok);display:inline-flex;align-items:center;gap:6px}
+.status:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.group{border-top:1px solid var(--line)}
+.panel{background:var(--canvas);border:1px solid var(--line);padding:16px;border-radius:7px}
+.panel p{font-size:13px;margin-top:8px}
+.entry .desc{width:36%}
+details{border-bottom:1px solid var(--line)}
+summary{padding:14px 8px;cursor:pointer}
+details p{margin:0 8px 16px;overflow-wrap:anywhere}
+input[type=search]{min-width:0;width:min(100%,300px)}
+#helper{width:330px;border-left:1px solid var(--line);position:sticky;top:0;height:100dvh;background:var(--paper);overflow:auto;flex:none}
+#helper header{padding:0 18px;font-size:15px}
+#helper header svg{color:var(--accent)}
+#helper section{padding:20px}
+#helper p{line-height:1.8;margin:14px 0}
+#helper h2{margin:20px 0 10px}
+#helper button{width:100%;margin:10px 0;white-space:normal;text-align:left;justify-content:start}
+#helper header button,#menu{border:0;width:auto;padding:6px}
+#helper .scope{border-left:2px solid var(--accent);padding:3px 0 3px 12px;overflow-wrap:anywhere}
+#helper .scope code{display:block;margin-top:4px}
+#helper .source{font-size:13px;background:var(--canvas);padding:12px;border-radius:5px;margin-top:10px;justify-content:space-between}
+#helper .source:hover{border-color:var(--accent)}
+#menu,#shade,[hidden]{display:none!important}
+.flash{background:var(--active);outline:1px solid var(--accent)}
+@media(max-width:1199px){
+  #helper{position:fixed;inset:0 0 0 auto;z-index:3;width:min(370px,94vw)}
+  #shade:not([hidden]){display:block!important;position:fixed;inset:0;background:#0e1b3244;z-index:2}
+}
+@media(max-width:880px){
+  nav{position:fixed;inset:0 auto 0 0;z-index:3;display:none;width:236px}
+  nav.open{display:flex}
+  #menu{display:flex!important}
+  button,nav a,.tabs a,select{min-height:44px}
+}
+@container(max-width:780px){
+  .graph{padding:18px 10px}
+  .node{font-size:13px;padding:10px 4px}
+  .node svg,.node.current code,.wide{display:none}
+  .entry{gap:10px;padding:12px 4px}
+  .tabs{gap:18px}
+}
+@container(max-width:600px){
+  header{padding:0 12px}
+  header .wide,header .trail,header button span,.entry .desc{display:none}
+  #content{padding-top:20px}
+  .graph{display:flex;flex-direction:column;padding:16px;min-height:0}
+  .peers{display:flex;gap:8px;padding-right:0}
+  .peers:after{display:none}
+  .node,.node.current{padding:9px 12px}
+  .edge{min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .edge span,.edge span+span{position:static}
+  .edge::after{display:none}
+  .edge:before{content:"↓";display:block;position:static;border:0;font-size:16px}
+  .entry{flex-wrap:wrap;gap:8px}
+  .entry .desc.evidence{display:block;width:100%;font-size:12px;color:var(--sub)}
+  .hero{gap:10px}
+  .hero .grow{flex-basis:calc(100% - 60px)}
+  .hero .primary{width:100%}
+  .tabs{gap:16px}
+  .tabs a{font-size:13px;gap:4px}
+  .entry .status{min-width:auto}
+  .entry .grow{min-width:36%}
+  .kicker{gap:6px 12px}
+}
+</style>
+</head>
+<body>
+<div id="shell">
+  <nav aria-label="工作区"></nav>
+  <main>
+    <header class="row">
+      <button id="menu" aria-label="打开导航"></button>
+      <div id="crumbs" class="row grow"></div>
+      <button id="copilot" aria-label="全局助手" aria-controls="helper"></button>
+    </header>
+    <div id="content"></div>
+  </main>
+  <div id="shade" hidden></div>
+  <aside id="helper" aria-label="全局助手" hidden></aside>
+</div>
+<script>
+const $ = selector => document.querySelector(selector)
+const paths = {
+  cube:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22 M7.5 4.5 16.5 9.5',
+  link:'M9 15 15 9 M14 15l-4 4a4.25 4.25 0 0 1-6-6l4-4 M10 9l4-4a4.25 4.25 0 0 1 6 6l-4 4',
+  layers:'M12 3 22 8 12 13 2 8Z M2 12 12 17 22 12 M2 16 12 21 22 16',
+  scene:'M3 3h18v18H3Z M3 9h18 M10 9v12',
+  key:'M12 12a5 5 0 1 0-1.5-2L3 17v4h4v-3h3v-3Z',
+  ai:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3Z M19 2v6 M16 5h6',
+  menu:'M3 5H21 M3 12H21 M3 19H21', close:'M5 5L19 19M5 19L19 5',
+  right:'M9 6l6 6-6 6', moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',
+  sun:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1',
+  person:'M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M4 21v-2a8 6 0 0 1 16 0v2Z',
+  org:'M3 21h18 M5 21V4h10v17 M15 11h4v10 M9 8h2 M9 12h2 M9 16h2',
+  value:'M8 5H4v14h4 M16 5h4v14h-4 M8 12h8',
+  list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5'
+}
+const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+// Local snapshot from njcb_credit_dd_sample/ontology.yaml v2.1.0. No remote requests.
+
+const objects = {"Organization": {"name": "企业/机构主体", "pk": "credit_code", "description": "登记企业主体的工商信息、所有制性质与经营情况。", "fields": {"actual_main_business": ["实际主营业务构成", "text", false], "credit_code": ["统一社会信用代码", "string", true], "is_lgfv": ["是否政信园区平台", "bool", false], "legal_name": ["企业工商登记全称", "text", true], "legal_rep_name": ["法定代表人登记姓名", "text", false], "net_assets_fen": ["最近一期净资产(分)", "money_fen", false], "ownership_nature": ["所有制性质(国有/民营/外资)", "enum", false], "reg_address": ["工商登记住所", "text", false], "reg_business_scope": ["工商登记经营范围", "text", false], "reg_capital_fen": ["核准注册资本(分)", "money_fen", false], "reg_capital_wan": ["注册资本证面原文", "text", false], "registry_org_type": ["登记主体类型", "text", false], "start_date": ["成立日期", "date", false], "track": ["本行授信行业赛道", "enum", false]}},
+  "NaturalPerson": {"name": "自然人", "pk": "id_hash", "description": "以证件脱敏摘要识别自然人，记录核实后的家庭净资产和征信信息。", "fields": {"credit_overdue_cnt": ["近24个月征信逾期次数", "int", false], "id_hash": ["证件脱敏摘要", "string", true], "masked_name": ["姓名", "text", true], "net_worth_fen": ["核实家庭净资产(分)", "money_fen", false]}},
+  "CreditFacility": {"name": "融资与债务项", "pk": "facility_id", "description": "区分本次申请、存量授信及其他债务，记录融资额度、敞口和期限。", "fields": {"exposure_amount_fen": ["风险敞口/存续余额(分)", "money_fen", true], "facility_id": ["融资契约唯一标识", "string", true], "margin_ratio_bps": ["保证金比例(bps)", "rate_bps", false], "maturity_date": ["到期日期", "date", false], "nominal_amount_fen": ["名义额度/发行额(分)", "money_fen", true], "scope": ["债务范围分类", "enum", true], "start_date": ["起息/起始日期", "date", false], "variety_code": ["授信品种编码", "string", true]}},
+  "CollateralAsset": {"name": "抵质押物", "pk": "asset_cert_no", "description": "记录抵质押物的权属编号、评估净值、抵押顺位和租赁情况。", "fields": {"appraised_value_fen": ["评估净值(分)", "money_fen", true], "asset_cert_no": ["权属证书/中登编号", "string", true], "book_value_fen": ["账面净值(分)", "money_fen", false], "collateral_kind": ["押品类别", "enum", false], "discount_cap_bps": ["最高抵质押率(bps)", "rate_bps", true], "lease_info": ["押品租赁与破租承诺", "CollateralLeaseInfo", false], "lien_rank": ["抵押顺位", "int", true], "prior_lien_fen": ["已为其他债权设定担保额(分)", "money_fen", false]}},
+  "BusinessContract": {"name": "业务合同", "pk": "contract_no", "description": "记录合同性质、金额、结算方式和履约情况。", "fields": {"amount_fen": ["合同总金额(分)", "money_fen", false], "contract_kind": ["合同性质", "enum", true], "contract_no": ["合同编号", "string", true], "fulfillment_info": ["合同履约情况", "ContractFulfillmentInfo", false], "settlement_mode": ["结算方式", "text", false]}}}
+const relations = [["股权出资", ["Organization", "NaturalPerson"], "Organization", "equity_ownership" ],
+  ["治理任职", ["NaturalPerson"], "Organization", "governance_role" ],
+  ["亲属配偶", ["NaturalPerson"], "NaturalPerson", "kinship" ],
+  ["实际控制", ["Organization", "NaturalPerson"], "Organization", "actual_control" ],
+  ["合并报表并表", ["Organization"], "Organization", "consolidation" ],
+  ["融资债权债务", ["Organization", "NaturalPerson"], "CreditFacility", "credit_obligation" ],
+  ["融资增信担保", ["Organization", "NaturalPerson", "CollateralAsset"], "CreditFacility", "facility_mitigation" ],
+  ["对外担保", ["Organization", "NaturalPerson"], "Organization", "external_guarantee" ],
+  ["押品物权归属", ["Organization", "NaturalPerson"], "CollateralAsset", "asset_ownership" ],
+  ["押品租赁占用", ["Organization", "NaturalPerson"], "CollateralAsset", "asset_lease" ],
+  ["上下游购销", ["Organization"], "Organization", "supply_trade" ],
+  ["合同签约方", ["Organization", "NaturalPerson"], "BusinessContract", "contract_party"]]
+const structs = {"CollateralLeaseInfo": {"name": "押品租赁与破租承诺核查结构体", "fields": {"annual_rent_fen": ["money_fen", false], "has_waiver_letter": ["bool", true], "is_leased": ["bool", true], "lease_end_date": ["date", false], "lease_start_date": ["date", false], "lessee_name": ["text", false], "lessee_org_id": ["string", false], "source_anchor": ["NjcbSourceAnchor", false]}},
+  "ContractFulfillmentInfo": {"name": "合同票货款履约统计结构体", "fields": {"delivered_fen": ["money_fen", false], "invoiced_fen": ["money_fen", false], "settled_fen": ["money_fen", false]}},
+  "NjcbSourceAnchor": {"name": "原件定位与证照元数据结构体", "fields": {"bbox": ["int64[]", true], "copy_version": ["text", false], "document_id": ["string", true], "file_hash": ["string", true], "file_name": ["text", true], "issue_date": ["date", false], "issuing_authority": ["text", false], "material_code": ["string", true], "page": ["int", true], "raw_text": ["text", true], "readback_matched": ["bool", true]}},
+  "PropertyProvenance": {"name": "属性与关系血缘元数据结构体", "fields": {"source_anchor": ["NjcbSourceAnchor", true], "verified_at": ["date", false], "verified_by": ["string", false], "verify_state": ["string", true]}}}
+// Field order and two synthetic rows from foundry/sceneview/{projection,sample}.go.
+const scenes = {
+  'collateral-lease': {name:'押品租赁核查', description:'核对出租状态、承租人和破租承诺', fields:[
+    'asset_cert_no','appraised_value_fen','lien_rank','lease_info.is_leased','lease_info.lessee_name','lease_info.lease_end_date','lease_info.has_waiver_letter']},
+  'collateral-value': {name:'押品估值复核', description:'对照账面与评估净值，查看在先担保', fields:[
+    'asset_cert_no','book_value_fen','appraised_value_fen','discount_cap_bps','prior_lien_fen']}
+}
+const records = {'DD-001':'示例厂房 A', 'DD-002':'示例商铺 B'}
+const sample = {
+  'asset_cert_no':['权属证书 / 中登编号',['DEMO-001','M51 · 示例权证 1 页'],['DEMO-002','M51 · 示例权证 1 页']],
+  'book_value_fen':['账面净值',[520,'M09 · 示例附注 6 页'],[230,'M09 · 示例附注 3 页']],
+  'appraised_value_fen':['评估净值',[480,'M56 · 示例评估表 3 页'],[250,'M56 · 示例评估表 1 页']],
+  'discount_cap_bps':['最高抵质押率',['60%','暂无证据'],['55%','暂无证据']],
+  'prior_lien_fen':['在先担保金额',[80,'M57 · 示例登记 2 页'],[0,'M57 · 示例登记 1 页']],
+  'lien_rank':['抵押顺位',['第二顺位','M57 · 示例登记 2 页'],['第一顺位','M57 · 示例登记 1 页']],
+  'lease_info.is_leased':['是否出租',['是','M77 · 示例租约 1 页'],['是','M77 · 示例租约 1 页']],
+  'lease_info.lessee_name':['承租人',['示例承租方甲','M77 · 示例租约 1 页'],['示例承租方乙','M77 · 示例租约 1 页']],
+  'lease_info.lease_end_date':['租赁到期日',['2028-12-31','M77 · 示例租约 2 页'],['2029-05-31','M77 · 示例租约 3 页']],
+  'lease_info.has_waiver_letter':['是否有破租承诺',['否','M78 · 示例材料未收齐'],['是','M78 · 示例承诺书 1 页']]
+}
+const names = {objects:'对象类型',relations:'关系类型',structs:'结构体',values:'业务值类型',scenes:'场景视图'}
+const asset = 'CollateralAsset'
+const entries = Object.entries
+const count = obj => Object.keys(obj).length
+const title = (id, label, note, action='') => `<div class="hero row"><div class="glyph">${icon(id)}</div>
+  <div class="grow"><h1 tabindex="-1">${label}</h1><code>${note}</code></div>${action}</div>`
+const cap = (t,link='') => `<div class="cap row spread"><h2>${t}</h2>${link}</div>`
+const tab = (url,t,on,n='') => `<a href="#${url}" ${on?'aria-current="page"':''}>${t}<small>${n}</small></a>`
+const objLink = k => `<a href="#objects/${k}">${objects[k].name}</a>`
+const related = k => relations.filter(([,src,dest])=>src.includes(k)||dest===k)
+const status = '<span class="status">已发布</span>'
+let route, key, part, record='DD-001', context, query='', helperOpen=false, answered=false
+function navigation(){
+  const night = document.documentElement.classList.contains('dark')
+  const link = (r,i) => `<a href="#${r}" ${r===route?'aria-current="page"':''}>${icon(i)}${names[r]}</a>`
+  $('nav').innerHTML = `<div class="brand row"><svg viewBox="0 0 32 32" aria-hidden="true" style="fill:var(--accent);stroke:none"><path d="M16 0 30 8 24 11.5 16 7 8 11.5V21L16 25.5 24 21 30 24 16 32 2 24V8Z M16 10 21.5 13V19L16 22 10.5 19V13Z"/></svg>Cognitive</div>
+    <small>本体管理</small>${link('objects','cube')}${link('relations','link')}
+    <small>共享定义</small>${link('structs','layers')}${link('values','value')}
+    <small>场景应用</small>${link('scenes','scene')}
+    <div class="foot"><button id="theme">${icon(night?'sun':'moon')}${night?'浅色模式':'深色模式'}</button>
+    <small>交互样稿 · 示例数据<br>对公授信尽调　v2.1.0</small></div>`
+  $('#theme').onclick = ()=>{document.documentElement.classList.toggle('dark');navigation();$('#theme').focus()}
+}
+function listObjects(){
+  return title('cube','对象类型','对公授信尽调 · 5 个对象类型')+
+    `<div class="row cap spread"><input id="filter" type="search" placeholder="搜索名称或标识" aria-label="搜索对象类型"><small id="total"></small></div>
+    <div class="group">${entries(objects).map(([k,o])=>`<a class="entry" data-search="${o.name} ${k}" href="#objects/${k}">
+      ${icon('cube')}<div class="grow"><b>${o.name}</b><code>${k}</code></div>
+      <div class="desc"><small>主键</small>${o.fields[o.pk][0]}</div>
+      <span>${count(o.fields)} 个属性</span><span class="wide">${related(k).length} 类关系</span>${icon('right')}</a>`).join('')}</div>
+    <p id="empty" class="cap" hidden>没有匹配的对象类型。请修改搜索内容。</p>`
+}
+function filterObjects(){
+  query=$('#filter').value
+  let total=0
+  document.querySelectorAll('[data-search]').forEach(el=>{
+    el.hidden=!el.dataset.search.toLowerCase().includes(query.trim().toLowerCase())
+    if(!el.hidden)total++
+  })
+  $('#empty').hidden=total>0
+  $('#total').textContent='共 '+total+' 项'
+}
+const relationList = rows => '<div class="group">'+rows.map(([label,from,to,id])=>
+  `<div class="entry">${icon('link')}<div class="grow"><b>${label}</b><code>${id}</code></div>
+   <div style="flex:2;min-width:45%">${from.map(objLink).join(' / ')}　→　${objLink(to)}</div></div>`).join('')+'</div>'
+const sceneList = () => '<div class="group">'+ entries(scenes).map(([id,v])=>
+  `<a class="entry" href="#scenes/${id}/${record}">${icon('scene')}<div class="grow"><b>${v.name}</b><code>${id}</code></div>
+  <div class="desc">${v.description}</div><span class="wide">${v.fields.length} 个字段</span>${status}${icon('right')}</a>`).join('')+'</div>'
+function graph(){
+  const node = (k,i)=>`<a href="#objects/${k}" class="node">${icon(i)}${objects[k].name}</a>`
+  return `<div class="graph" role="group" aria-label="抵质押物的入向与出向关系">
+    <div class="peers">${node('Organization','org')}${node('NaturalPerson','person')}</div>
+    <div class="edge"><span>押品物权归属</span><span>押品租赁占用</span></div>
+    <div class="node current">${icon('cube')}抵质押物<code>CollateralAsset</code></div>
+    <div class="edge"><span>融资增信担保</span></div>${node('CreditFacility','layers')}</div>`
+}
+const fieldType = t => Object.hasOwn(structs,t) ? `<a href="#structs/${t}">结构体 · ${t} ↗</a>` : `<code>${t}</code>`
+function objectPage(){
+  const o=objects[key], links=related(key), url='objects/'+key+'/', isAsset=key===asset
+  const views = isAsset ? sceneList() : '<p class="panel">当前样例没有为此对象发布场景视图。</p>'
+  const go = isAsset ? `<a class="primary" href="#scenes/collateral-lease/${record}">打开租赁核查 ${icon('right')}</a>` : ''
+  const head=title('cube',o.name,key,go)+`<div class="tabs">
+    ${tab(url+'overview','概览',part==='overview')}${tab(url+'fields','属性',part==='fields',count(o.fields))}
+    ${tab(url+'links','关系',part==='links',links.length)}${tab(url+'views','场景视图',part==='views',isAsset?2:0)}</div>`
+  if(part==='links')return head+relationList(links)
+  if(part==='views')return head+views
+  if(part==='fields')return head+'<div class="group">'+entries(o.fields).map(([id,[label,t,req]])=>
+    `<div class="entry"><div class="grow"><b>${label}</b><code>${id}</code></div>
+     ${id===o.pk?'<span class="text">主键</span>':''}<div class="desc evidence">${fieldType(t)}</div>${req?'必填':'选填'}</div>`).join('')+'</div>'
+  return head+`<p>${o.description}</p><div class="kicker"><span><small>主键</small>${o.fields[o.pk][0]}　<code>${o.pk}</code></span>
+    <span><small>定义来源</small>授信尽调样例包 v2.1.0</span></div>`+
+    cap('对象关系',`<a href="#${url}links">查看全部 ${links.length} 类关系 →</a>`)+
+    (isAsset?graph():relationList(links.slice(0,3)))+cap('场景视图')+views
+}
+function shared(){
+  if(route==='values')return title('value','业务值类型','Value Types')+
+    '<p>给可重复使用的值定义业务含义和校验规则。建对象时，可以在属性上按需选用。</p>'+
+    cap('示例 · 持股比例','<small>设计示意，未绑定对象属性</small>')+
+    '<div class="panel"><b>持股比例（基点）</b><p>用整数表示，示例范围为 0 到 10,000 基点。100 基点等于 1%。</p><p>在「股权出资」关系中，<code>share_bps</code> 的基础类型为 <code>rate_bps</code>。</p></div>'
+  if(!key)return title('layers','结构体','对公授信尽调 · 4 个结构体')+'<div class="group">'+entries(structs).map(([id,s])=>
+    `<a href="#structs/${id}" class="entry">${icon('layers')}<div class="grow"><b>${s.name}</b><code>${id}</code></div>${count(s.fields)} 个字段 ${icon('right')}</a>`).join('')+'</div>'
+  const refs=entries(objects).filter(([,o])=>Object.values(o.fields).some(([,t])=>t===key)).map(([k])=>objLink(k))
+  const nested=entries(structs).filter(([,s])=>Object.values(s.fields).some(([t])=>t===key)).map(([k])=>`<a href="#structs/${k}">${k}</a>`)
+  return title('layers',structs[key].name,key)+cap('引用位置')+
+    ([...refs,...nested].join('、')||'样例中暂无引用')+cap('结构字段')+'<div class="group">'+entries(structs[key].fields).map(([k,[t,req]])=>
+      `<div class="entry"><div class="grow"><code>${k}</code></div><div class="desc evidence">${fieldType(t)}</div>${req?'必填':'选填'}</div>`).join('')+'</div>'
+}
+
+function scenePage(){
+  if(!key)return title('scene','场景视图','对公授信尽调 · 已发布的视图')+cap('抵质押物',objLink(asset))+sceneList()
+  if(part&&!Object.hasOwn(records,part))return title('scene',scenes[key].name,'记录不可用')+
+    '<p class="panel">示例中没有这笔押品。<a href="#scenes">返回场景视图</a></p>'
+  const index = record==='DD-001'?1:2
+  context=Object.fromEntries(scenes[key].fields.map(path=>{
+    const [value,evidence]=sample[path][index]
+    return [path,{label:sample[path][0],value,display:value+(path.endsWith('_fen')?' 万元':''),evidence}]
+  }))
+  const tabs=entries(scenes).map(([k,s])=>tab('scenes/'+k+'/'+record,s.name,key===k)).join('')
+  const options=entries(records).map(([k,n])=>`<option ${k===record?'selected':''} value="${k}">${n} · ${k}</option>`).join('')
+  return title('scene',scenes[key].name,'已发布 · 修订 1',`<button class="primary" id="ask">${icon('ai')}请 AIP 核对</button>`)+
+   `<div class="tabs">${tabs}</div><div class="row cap spread"><select id="record" aria-label="选择押品">${options}</select>
+   <a href="#objects/CollateralAsset/views">查看对象定义 →</a></div>
+   <div class="group">${entries(context).map(([path,r],i)=>`<div class="entry" tabindex="-1" id="row-${i}">
+   <div class="grow"><b>${r.label}</b><code>${path}</code></div><strong style="min-width:20%">${r.display}</strong>
+   <div class="desc evidence">${r.evidence}</div></div>`).join('')}</div><p class="cap"><small>合成记录及材料位置仅供演示。金额由分换算为万元。</small></p>`
+}
+function answer(){
+  const v=context
+  let note,refs
+  if(v.book_value_fen){
+    const diff=v.appraised_value_fen.value-v.book_value_fen.value
+    note=`评估净值为 ${v.appraised_value_fen.display}，比账面净值${diff<0?'低':'高'} ${Math.abs(diff)} 万元。`
+    refs=['book_value_fen','appraised_value_fen']
+  }else{
+    note='该押品已出租，抵押顺位为'+v.lien_rank.display+'。'+
+      (v['lease_info.has_waiver_letter'].value==='否'?'破租承诺材料未收齐，请补充核实。':'示例承诺书已列明，请核对原件。')
+    refs=['lease_info.is_leased','lease_info.has_waiver_letter','lien_rank']
+  }
+  return `<h2>核对结果</h2><p>${note}</p><b>核对依据</b>`+refs.map(path=>{
+    const r=v[path],i=Object.keys(v).indexOf(path)
+    return `<button class="source" data-row="${i}"><span>${r.label} · ${r.display}<br><small>${r.evidence}</small></span>${icon('right')}</button>`
+  }).join('')
+}
+function drawHelper(){
+  $('#copilot').setAttribute('aria-expanded',String(helperOpen))
+  $('#helper').hidden=!helperOpen
+  if(!helperOpen){$('#helper').innerHTML='';return}
+  const label=context?scenes[key].name+' · '+records[record]:$('h1').textContent
+  const info=context?record+' · 修订 1 · '+count(context)+' 个字段':'授信尽调样例包 · v2.1.0'
+  const summary=context?(answered?answer():'<p>仅核对当前视图已发布的字段和材料提示。</p><button id="run">查看核对示例 →</button>'):
+    route==='objects'&&key?`<p>${objects[key].name}用「${objects[key].fields[objects[key].pk][0]}」区分每条记录。</p>
+    <a href="#objects/${key}/fields">查看对象属性 →</a>`:'<p>当前浏览的是定义或目录。打开已发布的场景，选择一笔押品后即可体验核对。</p><a href="#scenes">查看场景视图 →</a>'
+  $('#helper').innerHTML=`<header class="row">${icon('ai')}<b class="grow">Cognitive Copilot</b><button id="close" aria-label="关闭助手">${icon('close')}</button></header>
+    <section><div class="scope"><b>${label}</b><code>${info}</code></div>${summary}<p><small>离线演示 · 不调用模型或写入数据</small></p></section>`
+}
+function sync(){
+  const menu=$('nav').classList.contains('open'), modal=helperOpen&&innerWidth<1200
+  $('#shade').hidden=!(menu||modal)
+  $('main').inert=menu||modal
+  $('nav').inert=modal
+  $('#helper').inert=menu
+}
+function closePanels(){
+  const menu=$('nav').classList.contains('open')
+  $('nav').classList.remove('open')
+  helperOpen=false
+  drawHelper();sync()
+  $(menu?'#menu':'#copilot').focus({preventScroll:true})
+}
+function showHelper(run){
+  helperOpen=true
+  if(run)answered=true
+  drawHelper();sync()
+  $('#close').focus({preventScroll:true})
+}
+function render(){
+  const previousFocus=document.activeElement.id
+  ;[route,key,part]=(location.hash.slice(1)||'objects/CollateralAsset').split('/')
+  if(!Object.hasOwn(names,route))route='objects'
+  const items={objects,scenes,structs}[route]
+  if(!items||!Object.hasOwn(items,key))key=''
+  if(route==='objects'&&!['overview','fields','links','views'].includes(part))part='overview'
+  if(route==='scenes'&&Object.hasOwn(records,part))record=part
+  context=null
+  answered=false
+  if(innerWidth<1200)helperOpen=false
+  $('nav').classList.remove('open')
+  navigation()
+  const crumb=key?`<a href="#${route}">${names[route]}</a>${icon('right')}<b class="grow">${items[key].name}</b>`:`<b>${names[route]}</b>`
+  $('#crumbs').innerHTML=`<span class="trail">对公授信尽调</span><span class="trail">/</span>${crumb}`
+  $('#content').innerHTML=route==='scenes'?scenePage():route==='objects'?(key?objectPage():listObjects()):
+    route==='relations'?title('link','关系类型','对公授信尽调 · 12 类关系')+relationList(relations):shared()
+  if($('#filter')){$('#filter').value=query;$('#filter').oninput=filterObjects;filterObjects()}
+  if($('#record'))$('#record').onchange=event=>{location.hash='scenes/'+key+'/'+event.target.value}
+  drawHelper();sync()
+  window.scrollTo(0,0)
+  if($('#record')&&previousFocus==='record')$('#record').focus({preventScroll:true})
+  document.title=$('h1').textContent+' · Cognitive 交互样稿'
+}
+$('#menu').innerHTML=icon('menu')
+$('#copilot').innerHTML=icon('ai')+'<span>全局助手</span>'
+document.addEventListener('click',event=>{
+  const el=event.target.closest('a,button,#shade')
+  if(!el)return
+  if(el.id==='menu'){$('nav').classList.add('open');sync();$('nav a').focus()}
+  if(el.id==='shade'||el.id==='close'||(el.id==='copilot'&&helperOpen))return closePanels()
+  if(['ask','run','copilot'].includes(el.id))return showHelper(el.id!=='copilot')
+  if(el.hasAttribute('data-row')){
+    if(innerWidth<1200)closePanels()
+    document.querySelectorAll('.flash').forEach(node=>node.classList.remove('flash'))
+    const target=$('#row-'+el.dataset.row)
+    target.classList.add('flash');target.focus({preventScroll:true});target.scrollIntoView({block:'center'})
+  }
+  if(el.tagName==='A'&&el.hash===location.hash && (el.closest('nav.open')||el.closest('#helper')))closePanels()
+})
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&(helperOpen||$('nav').classList.contains('open')))closePanels()
+})
+window.addEventListener('resize',()=>{if(innerWidth>880)$('nav').classList.remove('open');sync()})
+window.addEventListener('hashchange',render)
+render()
+</script>
+</body>
+</html>

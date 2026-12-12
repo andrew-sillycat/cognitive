@@ -1,0 +1,142 @@
+package transport
+
+import (
+	"database/sql"
+	"encoding/json"
+	"net/http/httptest"
+	"strings"
+	"testing"
+
+	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/platform/authn"
+	"dintal.io/ontology/schema"
+	_ "modernc.org/sqlite"
+)
+
+func TestOntologyDesignHTTP(t *testing.T) {
+	db, err := sql.Open("sqlite", ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	base := snapshot.NewLive(&schema.OntologyModel{Domain: "sales", Version: "1", EntityTypes: map[string]schema.EntityTypeDef{
+		"Company": {Alias: "企业", IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string", Required: true}}},
+	}})
+	design, err := ontologydesign.New(t.Context(), db, "sqlite", base)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := NewHandler(Deps{OntologyDesign: design})
+	author := authn.Principal{TenantID: "A", Subject: "alice", Permissions: []string{"ontology:read", "ontology:write"}}
+	reader := authn.Principal{TenantID: "A", Subject: "bob", Permissions: []string{"factory:read"}}
+	other := authn.Principal{TenantID: "B", Subject: "alice", Permissions: []string{"factory:*"}}
+	call := func(p authn.Principal, method, path, body string, status int) string {
+		t.Helper()
+		r := httptest.NewRequest(method, designRoot+path, strings.NewReader(body))
+		r.Header.Set("Content-Type", "application/json")
+		if p.Subject != "" {
+			r = r.WithContext(authn.WithPrincipal(r.Context(), p))
+			r.Header.Set(headerUserID, "not-the-editor")
+			r.Header.Set(headerOrgID, "spoofed")
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != status {
+			t.Fatalf("%s %s got %d want %d: %s", method, path, w.Code, status, w.Body)
+		}
+		return w.Body.String()
+	}
+	read := func(p authn.Principal) designResponse {
+		t.Helper()
+		var result designResponse
+		if err := json.Unmarshal([]byte(call(p, "GET", "", "", 200)), &result); err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	call(authn.Principal{}, "GET", "", "", 401)
+	call(authn.Principal{Subject: "no-rights", TenantID: "A"}, "GET", "", "", 403)
+	first := read(author)
+	if !first.CanWrite || first.Revision != 0 || len(first.Entities) != 1 {
+		t.Fatal("wrong initial version or permissions")
+	}
+	body := func(fields map[string]any) string {
+		t.Helper()
+		fields["base"] = first.Base
+		b, err := json.Marshal(fields)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
+	}
+	newEntity := body(map[string]any{"key": "Order", "label": "订单", "revision": 0, "primary_key": "id", "primary_type": "string"})
+	call(reader, "POST", "/entities", newEntity, 403)
+	call(author, "POST", "/entities", newEntity, 201)
+	call(author, "POST", "/entities", newEntity, 409)
+	call(reader, "GET", "/export", "", 403)
+	if d := read(reader); d.CanWrite || d.Revision != 1 || !d.Dirty || len(d.Entities) != 2 {
+		t.Fatalf("read after save: %+v", d)
+	}
+	if d := read(other); d.Revision != 0 || len(d.Entities) != 1 {
+		t.Fatal("cross-tenant draft")
+	}
+	call(author, "POST", "/entities/Order/properties", body(map[string]any{
+		"key": "cost", "label": "金额", "revision": 1, "type": "int", "owner": "Company",
+	}), 400)
+	call(author, "POST", "/entities/Order/properties", body(map[string]any{"key": "cost", "label": "金额", "revision": 1, "type": "int"}), 201)
+	call(author, "PATCH", "/entities/Order/properties/cost", body(map[string]any{
+		"label": "订单金额", "revision": 2, "type": "money_fen", "required": true,
+	}), 200)
+	call(author, "POST", "/relations", body(map[string]any{"key": "belongs_to", "label": "所属企业", "revision": 3, "source": "Order", "target": "Company", "cardinality": "N:1"}), 201)
+	call(author, "DELETE", "/entities/Order", body(map[string]any{"revision": 4}), 422)
+	call(author, "DELETE", "/relations/belongs_to", body(map[string]any{"revision": 4, "key": "wrong_target"}), 400)
+	call(author, "POST", "/reset", body(map[string]any{}), 400)
+	call(author, "POST", "/reset", body(map[string]any{"revision": 4, "tenant_id": "B"}), 400)
+	call(author, "POST", "/reset", body(map[string]any{"revision": 4})+"{}", 400)
+	call(author, "PUT", "/entities/Order", "{}", 405)
+	export := "/export?base=" + first.Base + "&revision="
+	call(author, "GET", "/export", "", 400)
+	call(author, "GET", export+"3", "", 409)
+	if yaml := call(author, "GET", export+"4", "", 200); !strings.Contains(yaml, "belongs_to") || !strings.Contains(yaml, "订单金额") {
+		t.Fatal("draft missing from yaml")
+	}
+	call(author, "DELETE", "/relations/belongs_to", body(map[string]any{"revision": 4}), 200)
+	call(author, "DELETE", "/entities/Order/properties/cost", body(map[string]any{"revision": 5}), 200)
+	call(author, "DELETE", "/entities/Order", body(map[string]any{"revision": 6}), 200)
+	call(author, "POST", "/reset", body(map[string]any{"revision": 7}), 200)
+	if restored := read(author); restored.Revision != 8 || restored.Dirty || !restored.CanWrite || len(base.CurrentModel().EntityTypes) != 1 {
+		t.Fatal("wrong reset or mutation of the active snapshot")
+	}
+	lease := body(map[string]any{"revision": 8, "key": "LeaseInfo", "label": "租约", "fields": []map[string]any{{"key": "annual_rent", "type": "money_fen"}}})
+	call(reader, "POST", "/structs", lease, 403)
+	call(author, "POST", "/structs", lease, 201)
+	call(author, "PATCH", "/structs/LeaseInfo", body(map[string]any{"revision": 9, "label": "租约信息", "fields": []map[string]any{{"key": "annual_rent", "type": "money_fen", "required": true}}}), 200)
+	call(author, "POST", "/entities/Company/properties", body(map[string]any{"revision": 10, "key": "lease", "label": "租约", "type": "struct", "struct_ref": "LeaseInfo"}), 201)
+	call(author, "DELETE", "/structs/LeaseInfo", body(map[string]any{"revision": 11}), 422)
+	if d := read(reader); d.Structs[0].Label != "租约信息" || len(d.Structs[0].References) != 1 || !d.Structs[0].Fields[0].Required {
+		t.Fatal("struct definition not available")
+	}
+	call(author, "DELETE", "/entities/Company/properties/lease", body(map[string]any{"revision": 11}), 200)
+	call(author, "DELETE", "/structs/LeaseInfo", body(map[string]any{"revision": 12}), 200)
+	wizard := body(map[string]any{
+		"revision": 13, "key": "Lease", "label": "租约", "primary_key": "id", "primary_display": "title",
+		"data_source": "lease_register", "properties": []map[string]any{
+			{"key": "id", "type": "int", "label": "编号", "required": true, "source_column": "租约编号"},
+			{"key": "title", "type": "text", "label": "名称", "source_column": "租约名称"},
+		},
+	})
+	call(reader, "POST", "/entities", wizard, 403)
+	call(author, "POST", "/entities", strings.Replace(wizard, "租约名称", "租约编号", 1), 422)
+	call(author, "POST", "/entities", wizard, 201)
+	call(author, "POST", "/entities", wizard, 409)
+	if d := read(reader); !d.ObjectWizard || d.Revision != 14 || len(d.Entities) != 2 || d.Entities[1].PrimaryDisplay != "title" ||
+		d.Entities[1].DataSource != "lease_register" || len(d.Entities[1].Properties) != 2 || d.Entities[1].Properties[1].SourceColumn != "租约名称" {
+		t.Fatal("object identity, title or mappings missing from the saved revision")
+	}
+	var tenant, changedBy string
+	if err := db.QueryRow("SELECT tenant_id, changed_by FROM ontology_design_draft").Scan(&tenant, &changedBy); err != nil || tenant != "A" || changedBy != "alice" {
+		t.Fatalf("wrong editor: %v %q %q", err, tenant, changedBy)
+	}
+}

@@ -19,10 +19,15 @@ function mergeWorkbenchQuery(to: { query: LocationQuery }, seg: 'connect' | 'sch
   return query
 }
 
+// Retired work pages can remain bookmarked. Do not pass old action or case
+// parameters into the ontology editor (which supports its own deep links).
+const ontologyHome = { name: 'CognitiveOntologyDesign', query: {}, hash: '' }
+const retiredWorkPaths = ['home', 'projects', 'research', 'factory', 'validation', 'verification-desk', 'delivery']
+
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/cognitive/home'
+    redirect: ontologyHome
   },
   {
     path: '/cognitive',
@@ -30,22 +35,13 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: '',
-        redirect: 'home'
+        redirect: ontologyHome
       },
+      ...retiredWorkPaths.map(path => ({ path, redirect: ontologyHome })),
       {
-        path: 'home',
-        name: 'CognitiveHome',
-        component: () => import('@/fde/views/CognitiveHomeView.vue')
-      },
-      {
-        path: 'projects',
-        name: 'CognitiveProjects',
-        component: () => import('@/fde/views/FactoryProjectsView.vue')
-      },
-      {
-        path: 'research',
-        name: 'CognitiveResearch',
-        component: () => import('@/fde/views/ResearchManagementView.vue')
+        path: 'scene-views',
+        name: 'CognitiveSceneViews',
+        component: () => import('@/fde/views/SceneViewsView.vue')
       },
       { path: 'ai-orchestration', name: 'CognitiveAiOrchestration', component: () => import('@/fde/views/AiOrchestrationView.vue') },
       { path: 'ontology/functions', name: 'CognitiveFunctions', component: () => import('@/fde/views/FunctionsView.vue') },
@@ -54,16 +50,6 @@ const routes: RouteRecordRaw[] = [
         path: 'settings',
         name: 'CognitiveFactorySettings',
         component: () => import('@/fde/views/FactorySettingsView.vue')
-      },
-      {
-        path: 'validation',
-        name: 'CognitiveValidationCenter',
-        component: () => import('@/fde/views/ValidationCenterView.vue')
-      },
-      {
-        path: 'verification-desk',
-        name: 'CognitiveVerificationDesk',
-        component: () => import('@/fde/views/OperationalVerificationView.vue')
       },
       {
         path: 'enterprise-library',
@@ -79,6 +65,11 @@ const routes: RouteRecordRaw[] = [
         path: 'glossary',
         name: 'CognitiveGlossary',
         component: () => import('@/fde/views/GlossaryView.vue')
+      },
+      {
+        path: 'ontology/design',
+        name: 'CognitiveOntologyDesign',
+        component: () => import('@/fde/views/OntologyDesignView.vue')
       },
       {
         path: 'ontology/ai-design',
@@ -175,16 +166,6 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/AiWorkbenchView.vue')
       },
       {
-        path: 'factory',
-        name: 'CognitiveFactoryWorkbench',
-        component: () => import('@/fde/views/FactoryWorkbenchView.vue')
-      },
-      {
-        path: 'delivery',
-        name: 'CognitiveDeliveryManagement',
-        component: () => import('@/fde/views/FactoryWorkbenchView.vue')
-      },
-      {
         path: 'knowledge-into-graph',
         name: 'CognitiveKnowledgeIntoGraph',
         component: () => import('@/fde/views/KnowledgeIntoGraphView.vue')
@@ -232,12 +213,20 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'map/create-relation',
         name: 'CognitiveCreateRelation',
-        component: () => import('@/fde/views/CreateRelationView.vue')
+        redirect: to => ({
+          name: 'CognitiveOntologyDesign',
+          query: to.query.sourceEntity
+            ? { add: 'relation', copilotEntity: to.query.sourceEntity }
+            : { add: 'relation', category: 'relation' }
+        })
       },
       {
         path: 'map/entity/:entityType/property/:propertyKey',
         name: 'CognitivePropertyDetail',
-        component: () => import('@/fde/views/PropertyDetailPlaceholderView.vue')
+        redirect: to => ({
+          name: 'CognitiveOntologyDesign',
+          query: { copilotEntity: String(to.params.entityType), property: String(to.params.propertyKey) }
+        })
       },
       {
         path: 'map/entity/:entityType/sources/file/:assetId',
@@ -253,7 +242,7 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/workspace/:pathMatch(.*)*',
-    redirect: '/cognitive/home'
+    redirect: ontologyHome
   },
   {
     path: '/explore/ai-workbench',

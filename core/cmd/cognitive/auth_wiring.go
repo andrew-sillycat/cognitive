@@ -4,12 +4,25 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"strings"
 
 	"dintal.io/harvest/platform/authn"
 )
+
+func authDisabled(mode string) bool {
+	mode = strings.ToLower(strings.TrimSpace(mode))
+	return mode == "disabled" || mode == "off"
+}
+
+// Local cookie identities are confined to an explicitly unauthenticated
+// loopback listener. A bridge missing its trusted headers never opts in.
+func allowLocalBrowserDemo(addr, mode string) bool {
+	host, _, err := net.SplitHostPort(addr)
+	return err == nil && authDisabled(mode) && (host == "localhost" || net.ParseIP(host).IsLoopback())
+}
 
 const (
 	envAuthMode       = "COGNITIVE_AUTH_MODE"

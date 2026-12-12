@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对公授信尽调 · Cognitive</title>
+<style>
+:root {
+ color-scheme:light;--ink:#172235;--body:#344156;--sub:#5b687b;--canvas:#f5f7fa;--paper:#fff;
+ --line:#dfe4eb;--edge:#bbc5d2;--accent:#2156c2;--active:#e6eeff;--on:#fff;--ok:#147154;
+ --warn:#945406;--bad:#b52e37;--bar:#8299b9;--rail:218px;--pad:clamp(20px,2.2vw,38px)
+}
+:root.dark {
+ color-scheme:dark;--ink:#f0f4fa;--body:#d4dde9;--sub:#a4b2c7;--canvas:#101722;--paper:#171f2c;
+ --line:#303d50;--edge:#52657e;--accent:#92b7ff;--active:#213758;--on:#102342;--ok:#70dab2;
+ --warn:#ffc77d;--bad:#ff9d9f;--bar:#6885a9
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{font:14px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--paper);color:var(--body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong{font-weight:600;color:var(--ink)}
+h1{font-size:22px;line-height:30px;letter-spacing:-.3px}
+h2{font-size:16px;line-height:24px}
+h3{font-size:14px}
+p{line-height:1.8;overflow-wrap:anywhere}
+small,.minor,code{color:var(--sub);font-size:12px}
+code,kbd{font:12px/1.5 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--edge);border-radius:6px;min-height:34px;padding:5px 10px;min-width:0;max-width:100%}
+input[type=checkbox],input[type=radio]{min-height:auto;accent-color:var(--accent);margin:0;width:16px;height:16px;flex:none}
+button,select,summary{cursor:pointer}
+button,.btn,.row,.icon,.navlink,.item,.tab,.primary{display:flex;align-items:center;gap:8px}
+button,.btn,.primary{justify-content:center;font-size:13px;font-weight:500;white-space:nowrap}
+.btn{border:1px solid var(--edge);color:var(--body);background:var(--paper);padding:5px 11px;border-radius:6px;min-height:34px}
+button:hover:not(:disabled),.btn:hover,.item[href]:hover{background:var(--canvas);color:var(--accent)}
+button.primary,.primary{background:var(--accent);border:1px solid transparent;color:var(--on);min-height:34px;padding:5px 13px;border-radius:6px}
+button.primary:hover:not(:disabled),.primary:hover{background:var(--accent);color:var(--on);filter:brightness(.94)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.bare,.text{background:none;border:0;min-height:32px;padding:3px 6px}
+.text{color:var(--accent);display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.text:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.grow{flex:1;min-width:0}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.stack{display:grid;gap:12px}
+.muted{color:var(--sub)}
+.warn{color:var(--warn)}
+.good{color:var(--ok)}
+.accent{color:var(--accent)}
+.large{font-size:18px}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.dot:before{content:"";background:currentColor;width:6px;height:6px;border-radius:50%}
+#top{height:58px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--paper);gap:10px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font:650 20px/1 "Helvetica Neue",sans-serif;letter-spacing:-.8px;min-width:calc(var(--rail) - 29px)}
+.brand svg{width:28px;height:28px;color:var(--accent);fill:currentColor;stroke:none}
+#spaces{display:flex;gap:24px;height:100%;align-items:stretch}
+#spaces a,.tab{color:var(--sub);font-weight:500;display:flex;align-items:center;gap:7px;white-space:nowrap;border-bottom:2px solid transparent;padding:2px 1px 0}
+#spaces a[aria-current],.tab[aria-current]{border-color:var(--accent);color:var(--accent);font-weight:600}
+#spaces a:hover,.tab:hover{color:var(--accent)}
+#find{background:var(--canvas);color:var(--sub);border:1px solid var(--line);min-width:178px;justify-content:start}
+kbd{margin-left:auto;padding:0 4px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
+#copilot{color:var(--accent)}
+#copilot[aria-expanded=true]{background:var(--active);border-color:transparent}
+#body{display:flex;height:calc(100dvh - 58px)}
+#rail,#ai,main{overflow:auto;overscroll-behavior:contain}
+#rail{width:var(--rail);background:var(--canvas);border-right:1px solid var(--line);display:flex;flex-direction:column;flex:none;padding:0 12px}
+.railTitle{padding:21px 9px 16px;border-bottom:1px solid var(--line);margin-bottom:13px}
+.railTitle b{display:block;font-size:15px}
+.railTitle small{display:block;margin-top:3px}
+#rail .label{font-size:12px;color:var(--sub);margin:20px 9px 7px}
+#rail .label:first-child{margin-top:6px}
+#rail input[type=search],#rail select{width:100%;font-size:13px}
+#rail select{margin-bottom:9px}
+.navlink{font-size:14px;gap:10px;padding:9px 10px;line-height:1.45;border-radius:6px;color:var(--body);margin:2px 0;overflow-wrap:anywhere}
+.navlink svg{color:var(--sub)}
+.navlink small{margin-left:auto}
+.navlink:hover{background:var(--paper)}
+.navlink[aria-current]{background:var(--active);color:var(--accent);font-weight:600}
+.navlink[aria-current] svg,.navlink[aria-current] small{color:var(--accent)}
+.navlink code{display:block;font-weight:400;letter-spacing:.2px;margin-top:2px}
+.navlink[aria-current] code{color:var(--accent)}
+#rail footer{margin-top:auto;padding:24px 0 15px}
+#rail footer small{display:block;border-top:1px solid var(--line);padding:14px 9px 0}
+main{flex:1;min-width:0;container-type:inline-size}
+#screen{max-width:1330px;padding:22px var(--pad) 48px;margin:auto}
+.trail{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-bottom:21px;flex-wrap:wrap}
+.trail a{color:var(--sub)}
+.trail a:hover{color:var(--accent)}
+.trail svg{width:14px}
+.icon{background:var(--active);color:var(--accent);width:44px;height:44px;border-radius:9px;justify-content:center;flex:none}
+.icon svg{width:25px;height:25px}
+.hero{gap:14px;margin:0 0 19px;flex-wrap:wrap}
+.hero .minor{margin-top:3px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px;align-items:center;flex-wrap:wrap}
+.tab{padding:10px 1px 11px;margin-bottom:-1px}
+.tab[aria-current]{color:var(--ink)}
+.section{margin:24px 0 11px;flex-wrap:wrap}
+.item{border-bottom:1px solid var(--line);padding:12px 10px;min-height:57px;color:var(--body);gap:14px;overflow-wrap:anywhere;font-size:13px}
+.item code,.item small{display:block}
+.item b{font-size:14px}
+.group{border-top:1px solid var(--line)}
+.cell{width:28%}
+.tablehead{min-height:34px;font-size:12px;background:var(--canvas);padding:7px 10px;color:var(--sub)}
+.item .value{width:24%;color:var(--ink);font-weight:600;font-size:14px}
+.source{width:32%;text-align:left;font-size:13px;display:flex;gap:6px;align-items:center;color:var(--accent);line-height:1.5;white-space:normal;padding:0;justify-content:flex-start;background:none;border:0}
+.source svg{width:15px}
+.source:hover{text-decoration:underline}
+span.source{color:var(--sub);text-decoration:none}
+.item.flash{background:var(--active);box-shadow:inset 3px 0 var(--accent)}
+.summary{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:28px;padding:22px 24px;background:var(--canvas);border-radius:8px;border:1px solid var(--line);margin:14px 0 22px}
+.compare{display:grid;gap:17px;font-size:13px}
+.compare>div{display:grid;align-items:center;grid-template-columns:4em 1fr 6em;gap:12px}
+.compare b{text-align:right;font-size:13px}
+.track{height:13px;background:var(--line);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--bar);border-radius:2px}
+.compare>div+div .track i{background:var(--accent)}
+.delta{padding-left:26px;border-left:1px solid var(--line)}
+.delta b{font-size:26px;letter-spacing:-.6px;display:block;line-height:1.4}
+.delta b span{font-size:14px;letter-spacing:0}
+.note{border-left:3px solid var(--accent);background:var(--canvas);padding:12px 16px;margin:15px 0;font-size:13px}
+.note.warn{border-color:var(--warn)}
+#ai{width:clamp(319px,24vw,380px);border-left:1px solid var(--line);flex:none;display:flex;flex-direction:column;background:var(--paper)}
+#ai header,dialog header{padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+#panel{padding:20px;display:flex;flex-direction:column;flex:1;gap:18px;font-size:14px}
+#panel p{margin:6px 0}
+#panel .scope{padding:12px;background:var(--canvas);border-radius:6px;font-size:13px}
+.scope small,.scope b{display:block}
+#panel .ref{border:1px solid var(--line);width:100%;justify-content:flex-start;text-align:left;padding:10px 11px;white-space:normal;margin-top:9px;gap:10px}
+.ref b,.ref small{display:block}
+.ref b{font-size:13px}
+#panel .ref:hover{border-color:var(--edge)}
+#panel footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+#panel footer button{width:100%;margin-bottom:10px}
+#panel .question{padding:11px 14px;background:var(--active);color:var(--ink);border-radius:8px 8px 0 8px;align-self:flex-end;max-width:95%}
+.dialogbody{padding:20px;max-height:65dvh;overflow:auto}
+dialog{padding:0;color:var(--body);border:1px solid var(--edge);background:var(--paper);border-radius:10px;width:min(580px,94vw);box-shadow:0 20px 60px #101d3b30}
+dialog::backdrop{background:#14223852}
+dialog footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+dialog input,dialog textarea{width:100%}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 18px;background:var(--ink);color:var(--paper);border-radius:6px;font-size:13px;z-index:8}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.editor label{display:flex;align-items:center;gap:9px;padding:9px 6px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--line)}
+.editor label:hover{background:var(--canvas)}
+.editor b{font-weight:500}
+.editor code{display:block;font-size:11px}
+.editor .item{padding:8px 4px;min-height:48px;gap:6px}
+.order .bare{padding:3px}
+.diagram{display:flex;align-items:center;gap:12px;padding:26px 18px;background-color:var(--canvas);background-image:radial-gradient(var(--line) .8px,transparent .9px);background-size:16px 16px;border:1px solid var(--line);border-radius:8px}
+.diagram a,.diagram b{flex:1;display:block;border:1px solid var(--edge);padding:14px 10px;border-radius:5px;text-align:center;background:var(--paper);font-weight:500}
+.diagram b{background:var(--active);border-color:var(--accent);color:var(--accent)}
+.diagram a:hover{border-color:var(--accent)}
+.diagram span{font-size:12px;color:var(--sub);text-align:center}
+.diagram .stack{flex:1}
+.diagram code{display:block}
+#menu,#mobile,#veil{display:none}
+@media(max-width:1239px){
+ #ai{position:fixed;inset:0 0 0 auto;width:min(94vw,370px);height:100dvh;z-index:5}
+ #veil:not([hidden]){display:block;background:#0f203745;position:fixed;inset:0;z-index:4}
+ #find{min-width:0;padding:6px 9px}
+ #find span,#find kbd{display:none}
+}
+@media(max-width:1000px){
+ #menu,#mobile{display:flex}
+ #mobile{flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+ #spaces,#rail,.brand span+span{display:none}
+ #rail.open{position:fixed;inset:0 auto 0 0;display:flex;width:252px;z-index:5}
+ .brand{min-width:0}
+ #top{padding:0 12px;gap:6px}
+ .railTitle{display:flex;align-items:center;justify-content:space-between}
+ .railTitle small{display:none}
+ button,select,.primary,.navlink{min-height:42px}
+}
+@media(max-width:500px){#copilot span{display:none}.brand{font-size:18px}.brand svg{width:23px}}
+@container(max-width:800px){
+ .summary{padding:17px;gap:16px}
+ .delta{padding-left:16px}
+ .compare>div{gap:8px}
+ .hero{gap:10px}
+ .diagram{gap:7px;font-size:13px;padding:22px 10px}
+ .diagram code{display:none}
+ .hideMid{display:none}
+}
+@container(max-width:640px){
+ #screen{padding:15px 16px 32px}
+ .hero .grow{flex-basis:calc(100% - 60px)}
+ .hero .actions{width:100%;flex-wrap:wrap}
+ .hero .actions>*{flex:auto}
+ .summary,.editor{grid-template-columns:1fr;gap:14px}
+ .delta{padding:12px 0 0;border:none;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+ .delta b{font-size:21px}
+ .tabs{gap:0 16px;font-size:13px}
+ .item{gap:5px 12px;flex-wrap:wrap;padding:11px 4px}
+ .item .grow{min-width:38%}
+ .item .value{width:auto}
+ .item .source,.item .cell{width:100%;font-size:12px}
+ .diagram{flex-direction:column}
+ .diagram svg{transform:rotate(90deg)}
+ .diagram a,.diagram b,.diagram .stack{width:100%}
+ .tablehead,.wide{display:none}
+ .trail{margin-bottom:14px}
+ .source{min-height:30px}
+}
+</style>
+<style>
+.wiz{color:var(--body);font-size:14px;line-height:1.55;min-width:0;container-type:inline-size}
+.wiz *{box-sizing:border-box}
+.wiz h1,.wiz h2,.wiz p,.wiz ol,.wiz dl,.wiz dd{margin:0}
+.wiz h1,.wiz h2,.wiz b{color:var(--ink)}
+.wiz small,.wiz code,.wiz dt{font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+.wiz code{font-family:Menlo,Consolas,monospace}
+.wiz .wtop,.wiz .wfoot,.wiz .wbar{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.wiz .wtop{padding-bottom:18px}
+.wiz .wtop p,.wiz .wbody>p{color:var(--sub);font-size:13px;margin:5px 0 16px}
+.wiz .wtop p{margin:3px 0 0}
+.wiz .wgrid{display:grid;grid-template-columns:172px minmax(0,1fr);border-top:1px solid var(--line)}
+.wiz ol{list-style:none;padding:20px 12px 20px 0;border-right:1px solid var(--line)}
+.wiz li{color:var(--sub);padding:11px 10px;display:flex;align-items:center;gap:9px;border-radius:6px;margin-bottom:6px;font-size:13px}
+.wiz li span{display:grid;place-items:center;width:23px;height:23px;flex:none;border:1px solid var(--edge);border-radius:50%;font-size:12px}
+.wiz li[aria-current]{color:var(--accent);background:var(--active);font-weight:600}
+.wiz li[aria-current] span{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.wiz li.wdone span{color:var(--ok);border-color:var(--ok)}
+.wiz .wbody{padding:24px 0 22px 24px;min-width:0}
+.wiz .wbar{margin:16px 0 10px;gap:6px}
+.wiz .wpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:14px 0}
+.wiz .wpair label{display:grid;gap:5px;font-size:13px;min-width:0}
+.wiz input,.wiz select{max-width:100%;min-width:0;font:inherit;color:var(--ink)}
+.wiz input[readonly]{background:var(--canvas)}
+.wiz input[type=checkbox]{width:16px;height:16px;margin:0;vertical-align:middle;accent-color:var(--accent)}
+.wiz select{cursor:pointer;min-height:34px}
+.wiz .wfoot{border-top:1px solid var(--line);padding:16px 0;justify-content:flex-end;gap:8px}
+.wiz .wfoot small{flex:1;min-width:160px}
+.wiz button:disabled{opacity:.5;cursor:not-allowed}
+.wiz .wscroll{max-width:100%;overflow:auto}
+.wiz table{font-size:13px;width:100%;border-collapse:collapse;line-height:1.55;text-align:left;white-space:nowrap}
+.wiz th,.wiz td{border:0;border-bottom:1px solid var(--line);padding:9px 10px;font-size:13px;text-align:left;color:var(--body)}
+.wiz th{background:var(--canvas);color:var(--sub);font-weight:500}
+.wiz td select{padding:3px 6px;min-height:30px;font-size:12px}
+.wiz .wmark{color:var(--accent);font-weight:600;background:var(--active)}
+.wiz .wnote{padding:10px 12px;font-size:13px;border-left:3px solid var(--accent);background:var(--canvas);margin-top:14px;overflow-wrap:anywhere}
+.wiz .wnote.werr{color:var(--bad);border-color:var(--bad)}
+.wiz .wnote.wpass{color:var(--ok);border-color:var(--ok)}
+.wiz dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:16px;border:1px solid var(--line);border-radius:6px}
+.wiz dd{overflow-wrap:anywhere}
+.wiz :is(button,input,select,[tabindex="0"]):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.wiz h2:focus{outline:none}
+@container(max-width:860px){
+ .wiz .wgrid{display:block}
+ .wiz ol{display:flex;gap:4px;padding:12px 0;border:none}
+ .wiz li{flex:1;gap:6px;padding:8px 4px;justify-content:center;margin:0}
+ .wiz .wbody{padding:8px 0 16px}
+}
+@container(max-width:610px){
+ .wiz .wpair{grid-template-columns:1fr}
+ .wiz li{flex-direction:column;font-size:12px;text-align:center;gap:4px}
+ .wiz dl{padding:10px;grid-template-columns:72px minmax(0,1fr);font-size:13px}
+ .wiz .wfoot small{flex-basis:100%}
+ .wiz button,.wiz select{min-height:42px}
+ .wiz .wmap thead{display:none}
+ .wiz .wmap,.wiz .wmap tbody{display:block}
+ .wiz .wmap tr{display:grid;grid-template-columns:32px 1fr 1fr;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ .wiz .wmap td{padding:2px 4px;border:none;font-size:12px;white-space:normal;min-width:0;overflow-wrap:anywhere}
+ .wiz .wmap td:nth-child(4){grid-column:2}
+ .wiz .wmap td select{max-width:100%;min-height:36px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+ <button id="menu" class="bare" aria-label="打开导航" data-act="menu"></button>
+ <a class="brand" href="#browse"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 30 8 24 11.5 16 7 8 11.5V21L16 25.5 24 21 30 24 16 32 2 24V8Z M16 10 21.5 13V19L16 22 10.5 19V13Z"/></svg><span>Cognitive</span></a>
+ <nav id="spaces" aria-label="功能区"></nav>
+ <div class="grow"></div>
+ <button id="find" data-act="search" aria-label="全局搜索"></button>
+ <button id="theme" data-act="theme" class="bare"></button>
+ <button id="copilot" data-act="ai" aria-controls="ai" aria-label="全局助手"></button>
+</header>
+<div id="body">
+ <aside id="rail" aria-label="当前功能区导航"></aside>
+ <main><div id="screen"></div></main>
+ <div id="veil" hidden data-act="close"></div>
+ <aside id="ai" aria-label="全局助手" hidden><header class="row" id="aiTitle"></header><div id="panel"></div></aside>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+
+const $ = selector => document.querySelector(selector)
+const paths = {
+  cube:'M12 2 21 7V17L12 22 3 17V7Z M3 7 12 12 21 7 M12 12V22 M7.5 4.5 16.5 9.5',
+  link:'M9 15 15 9 M14 15l-4 4a4.25 4.25 0 0 1-6-6l4-4 M10 9l4-4a4.25 4.25 0 0 1 6 6l-4 4',
+  layers:'M12 3 22 8 12 13 2 8Z M2 12 12 17 22 12 M2 16 12 21 22 16',
+  scene:'M3 3h18v18H3Z M3 9h18 M10 9v12',
+  key:'M12 12a5 5 0 1 0-1.5-2L3 17v4h4v-3h3v-3Z',
+  ai:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3Z M19 2v6 M16 5h6',
+  menu:'M3 5H21 M3 12H21 M3 19H21', close:'M5 5L19 19M5 19L19 5',
+  right:'M9 6l6 6-6 6', moon:'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z',
+  sun:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1',
+  person:'M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M4 21v-2a8 6 0 0 1 16 0v2Z',
+  org:'M3 21h18 M5 21V4h10v17 M15 11h4v10 M9 8h2 M9 12h2 M9 16h2',
+  value:'M8 5H4v14h4 M16 5h4v14h-4 M8 12h8',
+  list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5'
+}
+const icon = k => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+// Local snapshot from njcb_credit_dd_sample/ontology.yaml v2.1.0. No remote requests.
+
+const objects = {"Organization": {"name": "企业/机构主体", "pk": "credit_code", "description": "登记企业主体的工商信息、所有制性质与经营情况。", "fields": {"actual_main_business": ["实际主营业务构成", "text", false], "credit_code": ["统一社会信用代码", "string", true], "is_lgfv": ["是否政信园区平台", "bool", false], "legal_name": ["企业工商登记全称", "text", true], "legal_rep_name": ["法定代表人登记姓名", "text", false], "net_assets_fen": ["最近一期净资产(分)", "money_fen", false], "ownership_nature": ["所有制性质(国有/民营/外资)", "enum", false], "reg_address": ["工商登记住所", "text", false], "reg_business_scope": ["工商登记经营范围", "text", false], "reg_capital_fen": ["核准注册资本(分)", "money_fen", false], "reg_capital_wan": ["注册资本证面原文", "text", false], "registry_org_type": ["登记主体类型", "text", false], "start_date": ["成立日期", "date", false], "track": ["本行授信行业赛道", "enum", false]}},
+  "NaturalPerson": {"name": "自然人", "pk": "id_hash", "description": "以证件脱敏摘要识别自然人，记录核实后的家庭净资产和征信信息。", "fields": {"credit_overdue_cnt": ["近24个月征信逾期次数", "int", false], "id_hash": ["证件脱敏摘要", "string", true], "masked_name": ["姓名", "text", true], "net_worth_fen": ["核实家庭净资产(分)", "money_fen", false]}},
+  "CreditFacility": {"name": "融资与债务项", "pk": "facility_id", "description": "区分本次申请、存量授信及其他债务，记录融资额度、敞口和期限。", "fields": {"exposure_amount_fen": ["风险敞口/存续余额(分)", "money_fen", true], "facility_id": ["融资契约唯一标识", "string", true], "margin_ratio_bps": ["保证金比例(bps)", "rate_bps", false], "maturity_date": ["到期日期", "date", false], "nominal_amount_fen": ["名义额度/发行额(分)", "money_fen", true], "scope": ["债务范围分类", "enum", true], "start_date": ["起息/起始日期", "date", false], "variety_code": ["授信品种编码", "string", true]}},
+  "CollateralAsset": {"name": "抵质押物", "pk": "asset_cert_no", "description": "记录抵质押物的权属编号、评估净值、抵押顺位和租赁情况。", "fields": {"appraised_value_fen": ["评估净值(分)", "money_fen", true], "asset_cert_no": ["权属证书/中登编号", "string", true], "book_value_fen": ["账面净值(分)", "money_fen", false], "collateral_kind": ["押品类别", "enum", false], "discount_cap_bps": ["最高抵质押率(bps)", "rate_bps", true], "lease_info": ["押品租赁与破租承诺", "CollateralLeaseInfo", false], "lien_rank": ["抵押顺位", "int", true], "prior_lien_fen": ["已为其他债权设定担保额(分)", "money_fen", false]}},
+  "BusinessContract": {"name": "业务合同", "pk": "contract_no", "description": "记录合同性质、金额、结算方式和履约情况。", "fields": {"amount_fen": ["合同总金额(分)", "money_fen", false], "contract_kind": ["合同性质", "enum", true], "contract_no": ["合同编号", "string", true], "fulfillment_info": ["合同履约情况", "ContractFulfillmentInfo", false], "settlement_mode": ["结算方式", "text", false]}}}
+const relations = [["股权出资", ["Organization", "NaturalPerson"], "Organization", "equity_ownership" ],
+  ["治理任职", ["NaturalPerson"], "Organization", "governance_role" ],
+  ["亲属配偶", ["NaturalPerson"], "NaturalPerson", "kinship" ],
+  ["实际控制", ["Organization", "NaturalPerson"], "Organization", "actual_control" ],
+  ["合并报表并表", ["Organization"], "Organization", "consolidation" ],
+  ["融资债权债务", ["Organization", "NaturalPerson"], "CreditFacility", "credit_obligation" ],
+  ["融资增信担保", ["Organization", "NaturalPerson", "CollateralAsset"], "CreditFacility", "facility_mitigation" ],
+  ["对外担保", ["Organization", "NaturalPerson"], "Organization", "external_guarantee" ],
+  ["押品物权归属", ["Organization", "NaturalPerson"], "CollateralAsset", "asset_ownership" ],
+  ["押品租赁占用", ["Organization", "NaturalPerson"], "CollateralAsset", "asset_lease" ],
+  ["上下游购销", ["Organization"], "Organization", "supply_trade" ],
+  ["合同签约方", ["Organization", "NaturalPerson"], "BusinessContract", "contract_party"]]
+const structs = {"CollateralLeaseInfo": {"name": "押品租赁与破租承诺核查结构体", "fields": {"annual_rent_fen": ["money_fen", false], "has_waiver_letter": ["bool", true], "is_leased": ["bool", true], "lease_end_date": ["date", false], "lease_start_date": ["date", false], "lessee_name": ["text", false], "lessee_org_id": ["string", false], "source_anchor": ["NjcbSourceAnchor", false]}},
+  "ContractFulfillmentInfo": {"name": "合同票货款履约统计结构体", "fields": {"delivered_fen": ["money_fen", false], "invoiced_fen": ["money_fen", false], "settled_fen": ["money_fen", false]}},
+  "NjcbSourceAnchor": {"name": "原件定位与证照元数据结构体", "fields": {"bbox": ["int64[]", true], "copy_version": ["text", false], "document_id": ["string", true], "file_hash": ["string", true], "file_name": ["text", true], "issue_date": ["date", false], "issuing_authority": ["text", false], "material_code": ["string", true], "page": ["int", true], "raw_text": ["text", true], "readback_matched": ["bool", true]}},
+  "PropertyProvenance": {"name": "属性与关系血缘元数据结构体", "fields": {"source_anchor": ["NjcbSourceAnchor", true], "verified_at": ["date", false], "verified_by": ["string", false], "verify_state": ["string", true]}}}
+// Field order and two synthetic rows from foundry/sceneview/{projection,sample}.go.
+const scenes = {
+  'collateral-lease': {name:'押品租赁核查', description:'核对出租状态、承租人和破租承诺', fields:[
+    'asset_cert_no','appraised_value_fen','lien_rank','lease_info.is_leased','lease_info.lessee_name','lease_info.lease_end_date','lease_info.has_waiver_letter']},
+  'collateral-value': {name:'押品估值复核', description:'对照账面与评估净值，查看在先担保', fields:[
+    'asset_cert_no','book_value_fen','appraised_value_fen','discount_cap_bps','prior_lien_fen']}
+}
+const records = {'DD-001':'示例厂房 A', 'DD-002':'示例商铺 B'}
+const sample = {
+  'asset_cert_no':['权属证书 / 中登编号',['DEMO-001','M51 · 示例权证 1 页'],['DEMO-002','M51 · 示例权证 1 页']],
+  'book_value_fen':['账面净值',[520,'M09 · 示例附注 6 页'],[230,'M09 · 示例附注 3 页']],
+  'appraised_value_fen':['评估净值',[480,'M56 · 示例评估表 3 页'],[250,'M56 · 示例评估表 1 页']],
+  'discount_cap_bps':['最高抵质押率',['60%'],['55%']],
+  'prior_lien_fen':['在先担保金额',[80,'M57 · 示例登记 2 页'],[0,'M57 · 示例登记 1 页']],
+  'lien_rank':['抵押顺位',['第二顺位','M57 · 示例登记 2 页'],['第一顺位','M57 · 示例登记 1 页']],
+  'lease_info.is_leased':['是否出租',['是','M77 · 示例租约 1 页'],['是','M77 · 示例租约 1 页']],
+  'lease_info.lessee_name':['承租人',['示例承租方甲','M77 · 示例租约 1 页'],['示例承租方乙','M77 · 示例租约 1 页']],
+  'lease_info.lease_end_date':['租赁到期日',['2028-12-31','M77 · 示例租约 2 页'],['2029-05-31','M77 · 示例租约 3 页']],
+  'lease_info.has_waiver_letter':['是否有破租承诺',['否','M78 · 示例材料未收齐'],['是','M78 · 示例承诺书 1 页']]
+}
+Object.assign(paths,{
+  search:'M3 10a7 7 0 1 0 14 0 7 7 0 0 0-14 0 M15 15l6 6',
+  file:'M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4', arrow:'M3 12h17m-6-6 6 6-6 6',
+  factory:'M3 21V10l7-4v5l6-3 1-5h3l1 18H3z M7 16h1m3 0h1m3 0h1',
+  building:'M3 21h18M4 21V6h16v15M9 21v-7h6v7M3 6l3-3h12l3 3M3 10h18',
+  house:'M2 12 12 3l10 9M5 10v11h14V10M10 21v-7h4v7',
+  up:'m6 15 6-6 6 6',down:'m6 9 6 6 6-6',plus:'M12 4v16M4 12h16',
+  edit:'m5 15 11-11 4 4-11 11-6 2zM14 6l4 4',
+  check:'m4 12 5 5 11-11',warn:'M12 3 2 20h20L12 3zM12 9v4m0 3v.1',
+  graph:'M3 3h7v6H3zM14 15h7v6h-7zM6 9v9h8m4-3V6h-8',
+  back:'M20 12H4m6-6-6 6 6 6',copy:'M9 9h11v12H9zM5 15H3V3h11v2',
+  db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0M3 6v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0'
+})
+const asset='CollateralAsset', contract='BusinessContract', val='collateral-value', lease='collateral-lease', fulfil='contract-fulfilment'
+const book='book_value_fen', price='appraised_value_fen', waiver='lease_info.has_waiver_letter'
+const ship='fulfillment_info.delivered_fen', invoice='fulfillment_info.invoiced_fen', settled='fulfillment_info.settled_fen'
+const $all=q=>[...document.querySelectorAll(q)]
+const entries=Object.entries, keys=Object.keys, has=(o,k)=>Object.hasOwn(o,k)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(act,title,i='',cls='btn')=>`<button type="button" data-act="${act}" class="${cls}">${i?icon(i):''}${title}</button>`
+const ib=(a,i,t,disabled=false)=>`<button type="button" class="bare" data-act="${a}" aria-label="${t}" title="${t}" ${disabled?'disabled':''}>${icon(i)}</button>`
+const link=(url,label,i='',cls='text')=>`<a class="${cls}" href="#${url}">${i?icon(i):''}${label}</a>`
+const section=(t,action='')=>`<div class="row section between"><h2>${t}</h2>${action}</div>`
+const tab=(u,t,on)=>`<a href="#${u}" class="tab" ${on?'aria-current="page"':''}>${t}</a>`
+const msg=(s,w=false)=>`<div class="note ${w?'warn':''}">${s}</div>`
+const nav=(url,label,i,on,count='')=>`<a href="#${url}" class="navlink" ${on?'aria-current="page"':''}>${icon(i)}<span>${label}</span>${count!==''?'<small>'+count+'</small>':''}</a>`
+const group=t=>'<div class="label">'+t+'</div>'
+const hero=(i,title,note,actions='')=>`<div class="hero row"><div class="icon">${icon(i)}</div><div class="grow"><h1>${title}</h1><div class="minor">${note}</div></div>${actions?'<div class="row actions">'+actions+'</div>':''}</div>`
+const trail=(...a)=>'<div class="trail">'+a.join(icon('right'))+'</div>'
+const tag=(label,cls='good')=>'<span class="dot '+cls+'">'+label+'</span>'
+const code=t=>'<code>'+t+'</code>'
+const plain=t=>'<span class="minor">'+t+'</span>'
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+let space, key, detail, view=val, record='DD-001', entity=asset, lens={}, dataField=price, toastTimer
+let helper=innerWidth>=1280, reply='', lastModel=asset, recordFilter='', objectFilter='', prevScope=''
+let changes={}, drafts={}, memo={}, lastScene=val
+const info={
+ 'DD-001':[asset,1,'factory'],'DD-002':[asset,2,'building'],'DD-003':[asset,3,'house'],
+ 'CON-001':[contract,1,'file'],'ORG-001':['Organization',1,'org'],'P-001':['NaturalPerson',1,'person'],'FAC-001':['CreditFacility',1,'layers']
+}
+Object.assign(records,{'DD-003':'示例住宅 C','CON-001':'示例采购合同','ORG-001':'示例企业甲','P-001':'示例自然人','FAC-001':'示例流动资金融资'})
+Object.assign(sample,{
+ collateral_kind:['押品类别',['工业厂房'],['商业房产'],['住宅']],
+ 'lease_info.lease_start_date':['租赁起始日',['2026-01-01','M77 · 示例租约 2 页'],['2026-06-01','M77 · 示例租约 3 页']],
+ 'lease_info.annual_rent_fen':['年租金',[16,'M77 · 示例租约 3 页']]
+})
+const third={asset_cert_no:['DEMO-003','M51 · 示例权证 1 页'],book_value_fen:[135],appraised_value_fen:[150,'M56 · 示例评估表 1 页'],discount_cap_bps:['70%'],lien_rank:['第一顺位','M57 · 示例登记 1 页'],prior_lien_fen:[0],'lease_info.is_leased':['否','M77 · 示例无租赁声明'],[waiver]:['否']}
+entries(third).forEach(([k,v])=>sample[k][3]=v)
+const datasets={
+ [asset]:sample,
+ [contract]:{contract_no:['合同编号',['DEMO-CT-001','M27 · 示例合同 1 页']],contract_kind:['合同性质',['采购']],amount_fen:['合同总额',[130,'M27 · 示例合同 2 页']],settlement_mode:['结算方式',['按进度结算']],
+ [ship]:['已交付金额',[85,'M31 · 示例交付记录']],[invoice]:['已开票金额',[80,'M35 · 示例发票']],[settled]:['已结算金额',[64,'M37 · 示例结算记录']]},
+ Organization:{credit_code:['统一社会信用代码',['DEMO-ORG-001','M01 · 示例执照']],legal_name:['登记全称',['示例企业甲','M01 · 示例执照']],reg_capital_fen:['注册资本',[500,'M01 · 示例执照']],is_lgfv:['是否为融资平台',['否']],track:['行业',['制造业']]},
+ NaturalPerson:{id_hash:['证件脱敏摘要',['DEMO-P-001']],masked_name:['姓名',['示例人甲']],credit_overdue_cnt:['近 24 个月逾期次数',[0]]},
+ CreditFacility:{facility_id:['融资契约标识',['DEMO-FAC-001']],scope:['债务范围',['本次申请','M40 · 示例融资资料']],nominal_amount_fen:['名义额度',[280]],exposure_amount_fen:['风险敞口',[250]],margin_ratio_bps:['保证金比例',['10%']]}
+}
+for(const scene of Object.values(scenes))Object.assign(scene,{entity:asset,rev:1})
+scenes[fulfil]={name:'合同履约核对',entity:contract,rev:0,fields:[],description:'第二个对象的视图模板'}
+drafts[fulfil]=['contract_no',ship,invoice,settled]
+const rels=k=>relations.filter(([,src,dest])=>src.includes(k)||dest===k)
+const forType=t=>keys(info).filter(k=>info[k][0]===t)
+const viewsOf=t=>keys(scenes).filter(k=>scenes[k].entity===t)
+const visibleViews=t=>viewsOf(t).filter(k=>scenes[k].rev)
+const urlFor=(t,r=forType(t)[0])=>'browse/'+(visibleViews(t)[0]||'standard')+'/'+r
+const browse=()=>'browse/'+view+'/'+record
+const fieldType=(type,path)=>{
+ const [k,sub]=path.split('.'), t=objects[type].fields[k]?.[1]
+ return (sub?structs[t]?.fields[sub]?.[0]:t)||'—'
+}
+function selectFields(id,scene){
+ const [type,n]=info[id],data=datasets[type]
+ const fields=scene==='standard'?keys(data):scenes[scene].fields
+ return Object.fromEntries(fields.map(path=>{
+   const [value,src]=data[path][n]||[]
+   return [path,{label:data[path][0],value,src,display:value==null?'未提供':String(value)+(path.endsWith('_fen')?' 万元':'')}]
+ }))
+}
+const viewName=v=>v==='standard'?'基本信息':scenes[v].name.replace(/^押品/,'')
+function toast(t){
+ $('#toast').textContent=t;$('#toast').hidden=false
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,2700)
+}
+function modal(title,body,footer=''){
+ $('#modal').innerHTML=`<header class="row between"><h2 id="modalTitle">${title}</h2>${ib('cancel','close','关闭')}</header>
+ <div class="dialogbody">${body}</div>${footer?'<footer>'+footer+'</footer>':''}`
+ $('#modal').showModal()
+}
+function shellRail(content){
+ const active=space==='create'?'model':space
+ const top=[[browse(),'对象浏览','list','browse'],['design/'+lastScene,'视图设计','scene','design'],['model','本体管理','cube','model'],['data','数据与知识','db','data']]
+ $('#spaces').innerHTML=top.map(([u,t,i,s])=>tab(u,t,active===s)).join('')
+ $('#rail').innerHTML=`<div class="railTitle"><b>对公授信尽调</b><small>项目空间　·　模型 2.1.0</small></div>
+  <div id="mobile">${top.map(([u,t,i,s])=>nav(u,t,i,active===s)).join('')}</div><div>${content}</div>
+  <footer><a class="navlink" href="../spec/cognitive-palantir-atlas.html" target="_blank" rel="noopener">${icon('graph')}对标图册 ↗</a>
+  <small>交互样稿 · 合成数据<br>刷新后恢复初始状态</small></footer>`
+}
+function recordRail(){
+ const opts=keys(datasets).map(t=>`<option value="${t}" ${entity===t?'selected':''}>${objects[t].name}（${forType(t).length}）</option>`).join('')
+ shellRail(`<select id="chooseType" aria-label="对象类型">${opts}</select>
+ <input id="recordSearch" type="search" placeholder="查名称或编号" aria-label="查名称或编号" value="${esc(recordFilter)}">${group('对象记录')}
+ <div id="results"></div>${group('相关定义')}${nav('model/'+entity,objects[entity].name,'cube',false)}`)
+ $('#chooseType').onchange=e=>{recordFilter='';location.hash=urlFor(e.target.value)}
+ function filter(){
+  recordFilter=$('#recordSearch').value
+  $('#results').innerHTML=forType(entity).filter(r=>(records[r]+r).toLowerCase().includes(recordFilter.trim().toLowerCase()))
+    .map(r=>nav('browse/'+view+'/'+r,records[r]+code(r),info[r][2],record===r)).join('')||'<small>没有匹配记录，请更换关键词。</small>'
+ }
+ $('#recordSearch').oninput=filter
+ filter()
+}
+const fmtDiff=n=>n===0?'相同':(n>0?'高 ':'低 ')+Math.abs(n)+' 万元'
+function compare(){
+ if(!lens[book]||!lens[price])return ''
+ const b=lens[book].value,a=lens[price].value,max=Math.max(a,b,1)
+ const bars=[book,price].map(k=>`<div><span>${lens[k].label}</span><div class="track"><i style="width:${100*lens[k].value/max}%"></i></div><b>${lens[k].display}</b></div>`).join('')
+ return `<div class="summary"><div class="compare">${bars}</div><div class="delta"><small>评估净值比账面净值</small>
+  <b>${fmtDiff(a-b).replace(' 万元',' <span>万元</span>')}</b></div></div>`
+}
+function recordPage(){
+ if(!has(info,detail)||!(key==='standard'||(has(scenes,key)&&scenes[key].rev&&scenes[key].entity===info[detail][0]))){
+  shellRail(nav(browse(),'返回对象浏览','back',false))
+  return hero('warn','这条记录无法打开','记录不存在、视图尚未发布或对象类型不匹配。')+link(browse(),'返回对象浏览','back')
+ }
+ if(entity!==info[detail][0])recordFilter=''
+ entity=info[detail][0];record=detail;view=key
+ if(view!=='standard')lastScene=view
+ recordRail()
+ lens=selectFields(record,view)
+ const standard=view==='standard',v=scenes[view]
+ const head=hero(info[record][2],records[record],objects[entity].name+'　/　'+code(record),
+   standard?link('model/'+entity,'查看定义','cube','btn'):btn('ask','核对当前视图','ai','primary'))
+ const mode=['standard',...visibleViews(entity)].map(k=>tab('browse/'+k+'/'+record,viewName(k),view===k)).join('')
+ const edit=standard?'':link('design/'+view,'配置视图','edit')
+ const state=standard?'基础资料 · 可见示例字段':tag('已发布 · 修订 '+v.rev)+'　'+plain(keys(lens).length+' 个字段')
+ const rows=entries(lens).map(([path,f],i)=>`<div class="item" id="fact-${i}" tabindex="-1"><div class="grow">${f.label}</div>
+ <div class="value">${f.display}</div>${f.src?btn('source:'+i,f.src,f.src.includes('未收齐')?'warn':'file','source'):'<span class="source muted">'+(f.value===undefined?'—':'暂无证据')+'</span>'}</div>`).join('')
+ const gap=lens[waiver]?.src?.includes('未收齐')
+ return trail('对象浏览',objects[entity].name,records[record])+head+
+  `<div class="tabs">${mode}</div><div class="row between wrap"><div class="minor">${state}</div>${edit}</div>`+
+  (standard?msg('此页汇总该记录可见的样例字段。样例未提供实例之间的关联。'):
+   compare()+(gap?`<div class="note warn row between wrap">${icon('warn')}<span class="grow">M78 破租承诺材料未收齐</span>${btn('letter','起草补件说明','edit')}</div>`:''))+
+  section('记录明细',plain('金额单位为万元'))+
+  `<div class="group"><div class="item tablehead"><span class="grow">字段</span><span style="width:24%">当前值</span><span style="width:32%">材料位置</span></div>${rows}</div>`+
+  (entity===contract&&!visibleViews(contract).length?msg('合同还没有发布的视图。'+link('design/'+fulfil,'配置合同履约核对 →')):'')
+}
+
+function draftFields(k){return changes[k]??drafts[k]??scenes[k].fields}
+function sceneStatus(k){
+ const s=scenes[k]
+ if(!same(draftFields(k),drafts[k]??s.fields))return tag('未保存','warn')
+ if(!s.rev)return tag('待首次发布','warn')
+ if(drafts[k])return tag('有草稿 · 已发布 r'+s.rev,'warn')
+ return tag('已发布 · 修订 '+s.rev)
+}
+function designPage(){
+ if(!has(scenes,key))key=lastScene
+ lastScene=key
+ const v=scenes[key], t=v.entity,fields=draftFields(key), data=datasets[t]
+ const pending=!same(fields,drafts[key]??v.fields),changed=!same(fields,v.fields)
+ const sidebar=k=>nav('design/'+k,scenes[k].name+code(sceneStatus(k)),'scene',key===k)
+ shellRail(group('抵质押物')+sidebar(val)+sidebar(lease)+group('业务合同')+sidebar(fulfil)+group('使用的定义')+nav('model/'+t,objects[t].name,'cube',false))
+ const back=v.rev?link('browse/'+key+'/'+(entity===t?record:forType(t)[0]),'查看已发布版','','btn'):''
+ const head=hero('scene',v.name,sceneStatus(key),back+
+  `<button data-act="save" ${!fields.length||!pending?'disabled':''}>保存草稿</button>
+  <button class="primary" data-act="review" ${!changed||!fields.length?'disabled':''}>检查并发布</button>`)
+ const choices=[...new Set(keys(data).map(path=>path.includes('.')?path.split('.')[0]:''))].map(parent=>{
+  const label=parent?objects[t].fields[parent][0]:'基本属性'
+  const children=keys(data).filter(p=>parent?p.startsWith(parent+'.'):!p.includes('.'))
+  return '<div class="item tablehead">'+label+'</div>'+children.map(p=>`<label><input type="checkbox" data-field="${p}" ${fields.includes(p)?'checked':''}>
+   <span class="grow">${data[p][0]}${code(p)}</span></label>`).join('')
+ }).join('')
+ const lines=fields.map((p,i)=>`<div class="item order"><small>${i+1}</small><span class="grow">${data[p][0]}${code(fieldType(t,p))}</span>
+  ${ib('up:'+i,'up','上移'+data[p][0],i===0)}${ib('down:'+i,'down','下移'+data[p][0],i===fields.length-1)}${ib('remove:'+i,'close','移除'+data[p][0])}</div>`).join('')
+ return trail('视图设计',objects[t].name,v.name)+head+msg('左侧勾选字段，右侧调整顺序。草稿仅预览布局。发布后，业务页面与助手同时使用新字段。')+
+  `<div class="editor"><section>${section('可选字段',link('model/'+t+'/fields','查看定义 →'))}<div class="group">${choices}</div></section>
+  <section>${section('布局预览 · '+fields.length+' 项',v.rev&&(changed||drafts[key])?btn('restore','恢复已发布版','','text'):'')}
+  <div class="group">${lines||msg('请选择至少一个字段。',true)}</div>${impact(key,fields)}</section></div>`
+}
+function impact(k,fields){
+ const v=scenes[k],d=datasets[v.entity],added=fields.filter(p=>!v.fields.includes(p)),removed=v.fields.filter(p=>!fields.includes(p))
+ const labels=a=>a.map(p=>d[p][0]).join('、')
+ const missing=v.fields.includes(book)&&v.fields.includes(price)&&(!fields.includes(book)||!fields.includes(price))
+ const notes=[added.length?'新增字段　'+labels(added):'',removed.length?'移除字段　'+labels(removed):'',
+ !added.length&&!removed.length&&!same(fields,v.fields)?'仅调整显示顺序':'',
+ missing?'发布后，估值对比图与助手的差额说明将同时消失。':'',
+ removed.includes(waiver)?'发布后，此视图不再提供破租承诺核对和补件草稿。':''].filter(Boolean)
+ return notes.length?msg(notes.join('<br>'),removed.length>0):''
+}
+function review(){
+ const v=scenes[key],f=draftFields(key)
+ if(!f.length||same(v.fields,f))return
+ modal('发布「'+v.name+'」',`<p>${objects[v.entity].name}　·　修订 ${v.rev} → ${v.rev+1}</p>${impact(key,f)}
+ <p>变更仅在本页生效，影响本视图的 ${forType(v.entity).length} 条合成记录。其他视图、本体和原始记录保持不变。</p>`,
+ btn('cancel','返回修改')+btn('publish','确认发布','check','primary'))
+}
+function modelRail(){
+ const menu=group('模型定义')+nav('model','对象类型','cube',!key&&space!=='create',keys(objects).length)+
+  nav('model/links','关系类型','link',key==='links',relations.length)+nav('model/interfaces','接口','layers',key==='interfaces',2)+
+  group('共享定义')+nav('model/structs','结构体','list',key==='structs',keys(structs).length)+nav('model/values','业务值类型','value',key==='values')+nav('model/lab','复合值核验','check',key==='lab')+
+  group('快速打开')+nav('model/'+lastModel,objects[lastModel].name,'cube',key===lastModel)+
+  (objects.Lease&&lastModel!=='Lease'?nav('model/Lease','租约 · 草稿','file',key==='Lease'):'')
+ shellRail(menu)
+}
+const objLink=k=>link('model/'+k,objects[k].name)
+const structLink=k=>link('model/structs/'+k,k+' ↗')
+const relationships=rows=>'<div class="group">'+rows.map(([name,from,to,id])=>`<div class="item">${icon('link')}<div class="grow"><b>${name}</b>${code(id)}</div>
+ <div class="grow">${from.map(objLink).join(' / ')} → ${objLink(to)}</div></div>`).join('')+'</div>'
+function graph(){
+ return `<div class="diagram"><div class="stack">${objLink('Organization')}${objLink('NaturalPerson')}</div>
+ <span>物权归属<br>租赁占用</span>${icon('arrow')}<b>抵质押物${code(asset)}</b><span>融资增信担保</span>${icon('arrow')}${objLink('CreditFacility')}</div>`
+}
+function modelPage(){
+ if(has(objects,key))lastModel=key
+ modelRail()
+ const base=link('model','本体管理')
+ if(key==='links')return hero('link','关系类型','12 类有向关系 · 点击端点查看对象定义')+relationships(relations)
+ if(key==='interfaces')return hero('layers','接口','按角色复用多种对象类型')+
+   [['授信关联主体','CreditSubject',['Organization','NaturalPerson']],['担保提供方','GuaranteeProvider',['Organization','NaturalPerson',asset]]].map(([n,k,impl])=>section(n,code(k))+msg('实现类型　'+impl.map(objLink).join(' / '))).join('')
+ if(key==='structs'){
+  if(!has(structs,detail))return hero('list','结构体','样例包中的复合值')+entries(structs).map(([k,s])=>`<a href="#model/structs/${k}" class="item">${icon('list')}<div class="grow"><b>${s.name}</b>${code(k)}</div>${keys(s.fields).length} 个字段 ${icon('right')}</a>`).join('')
+  const s=structs[detail],refs=keys(objects).filter(o=>Object.values(objects[o].fields).some(([,t])=>t===detail)).map(k=>link('model/'+k+'/fields',objects[k].name))
+  refs.push(...keys(structs).filter(o=>Object.values(structs[o].fields).some(([t])=>t===detail)).map(structLink))
+  return trail(base,link('model/structs','结构体'),detail)+hero('list',s.name,detail)+msg('引用位置　'+(refs.join('、')||'暂无引用'))+
+    entries(s.fields).map(([p,[t,req]])=>`<div class="item"><span class="grow">${code(p)}</span><span class="cell">${has(structs,t)?structLink(t):code(t)}</span>${req?'必填':'选填'}</div>`).join('')
+ }
+ if(key==='values')return hero('value','业务值类型','可复用的业务含义和取值约束 · 设计示例',link('create','在向导中试用','plus','primary'))+
+  section('租约编号',code('LeaseNumber · v1'))+msg('基础类型 string　·　示例规则为 L- 加三位数字。格式正确并不能保证编号唯一。')+
+  '<label for="example">试填租约编号</label><div class="row wrap" style="margin-top:8px"><input id="example" value="L-002"><span id="valid" role="status"></span></div>'+
+  section('使用位置')+ (objects.Lease?.valueType?objLink('Lease')+' · 租约编号':'可在创建租约时按需选择。此处的绑定只在样稿中演示。')
+ if(!key){
+  const rows=entries(objects).map(([k,o])=>`<a class="item" data-object="${k} ${o.name}" href="#model/${k}">${icon('cube')}
+   <div class="grow"><b>${o.name}</b>${code(k)}</div><div class="cell">${o.fields[o.pk][0]}</div><span class="wide">${keys(o.fields).length} 个属性</span>
+   <span class="wide">${rels(k).length} 类关系</span>${k==='Lease'?tag('草稿','warn'):tag('生效')}${icon('right')}</a>`).join('')
+  return trail('本体管理','对象类型')+hero('cube','对象类型','对公授信尽调 · 模型 2.1.0',objects.Lease?link('model/Lease','查看租约草稿','file','btn'):link('create','新建对象','plus','primary'))+
+    section('定义目录','<input type="search" id="objectSearch" aria-label="筛选对象类型" placeholder="筛选名称或标识" value="'+esc(objectFilter)+'">')+'<div class="group">'+rows+'</div><p id="nothing" hidden>没有匹配的类型。</p>'+
+    section('抵质押物的关联类型',link('model/links','全部关系 →'))+graph()
+ }
+ if(!has(objects,key))return msg('未找到定义。'+link('model','返回目录'))
+ const o=objects[key], related=rels(key), vs=viewsOf(key)
+ const page=['fields','links','views'].includes(detail)?detail:'overview'
+ const head=trail(base,link('model','对象类型'),o.name)+hero('cube',o.name,code(key)+'　'+(key==='Lease'?tag('模型草稿','warn'):tag('生效 · 2.1.0')),
+   key==='Lease'?'':link(entity===key?browse():urlFor(key),'浏览记录','list','primary'))+
+  '<div class="tabs">'+[['overview','概览'],['fields','属性 '+keys(o.fields).length],['links','关系 '+related.length],['views','视图 '+vs.length]].map(([u,t])=>tab('model/'+key+'/'+u,t,page===u)).join('')+'</div>'
+ const views=vs.map(v=>`<a class="item" href="#design/${v}">${icon('scene')}<div class="grow"><b>${scenes[v].name}</b><small>${scenes[v].description}</small></div>${sceneStatus(v)}${icon('right')}</a>`).join('')||msg(key==='Lease'?'尚未生效。此草稿未导入租约实例，不能对外发布场景。':'当前样例尚未为此类型配置场景，可先浏览基本信息。')
+ if(page==='fields')return head+entries(o.fields).map(([id,[label,t,req]])=>`<div class="item"><div class="grow"><b>${label}</b>${code(id)}</div>
+ ${id===o.pk?tag('主键','accent'):''}${id===o.display?tag('标题','accent'):''}<span class="cell">${has(structs,t)?structLink(t):code(t)}${o.valueType&&id==='lease_id'?link('model/values','租约编号 v1'):''}</span>${req?'必填':'选填'}</div>`).join('')
+ if(page==='links')return head+(related.length?relationships(related):msg('没有关联类型。'))
+ if(page==='views')return head+views
+ return head+'<p>'+o.description+'</p>'+
+  msg('主键　'+o.fields[o.pk][0]+' '+code(o.pk)+'　　显示标题　'+(o.display?o.fields[o.display][0]:'样例模型未指定')+
+   '<br>来源　'+(key==='Lease'?'租约台账 · 仅映射定义，未导入业务记录':'授信尽调模型包 2.1.0　'+link('data/'+(key===entity?record:forType(key)[0]),'查看样例来源 →')))+
+  (related.length?section('关系定义',link('model/'+key+'/links','查看全部 '+related.length+' 类关系 →'))+(key===asset?graph():relationships(related.slice(0,3))):'')+
+  section('关联视图')+views
+}
+
+// Design exercise only. No request reaches the ontology store.
+function structLab(){
+ const list=link('model/structs','结构体')
+ const pick=['完整候选','缺少币种','币种冲突','同币有偏差','过期版本']
+ return trail(link('model','本体管理'),list,'复合值核验')+
+  hero('layers','复合值核验','设计推演 · 与生效模型和业务记录隔离')+
+  msg('视图可以单独显示金额。提交变更时，金额和币种作为一个值一起核验。以下用假设的企业注册资本演示，当前尽调包仍使用标量字段。')+
+  section('金额 · Money','<select id="case" aria-label="选择核验情形">'+pick.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select>')+
+  '<div id="simulation" aria-live="polite"></div>'+
+  section('一组租约 · Struct[]',link('create','用租约编号新建对象 →'))+
+  '<div class="group"><div class="item"><b class="grow">第一份租约</b>承租人甲　·　2025 年到期</div>'+
+  '<div class="item"><b class="grow">第二份租约</b>承租人乙　·　2028 年到期</div></div>'+
+  '<div class="row between wrap section"><h3>有承租人甲且在 2028 年到期的同一份租约吗？</h3>'+
+  '<select id="quantifier" aria-label="数组判断方式"><option value="same">同一项满足全部条件</option><option value="split">各字段分别匹配</option></select></div><div id="match"></div>'+
+  '<p class="minor">两条记录均为合成反例。下标只用于本次展示。若要单独指向一份租约、派单或审批，请给租约独立编号。</p>'
+}
+function runLab(){
+ const i=Number($('#case').value), money=i===3?5400000000n:5000000000n, cur=i===1?'':i===2?'USD':'CNY'
+ const base=5000000000n, within=(money-base)*100n<=money*10n
+ const verdict=i===1?'拒绝候选。缺少 currency，不能沿用旧值的币种。':
+ i===2?'转人工核对。币种不同，不计算金额偏差，也不自动换汇。':
+ i===4?'拒绝覆盖。提案依据版本 17，当前已到 18，需重新核对。':
+ i===3&&within?'相差 400 万元，按示例阈值 10% 核对通过。两个金额仍不相等，不能自动替换。':
+ '币种和金额一致。两种原文写法不影响判等。采信新候选仍要保留本次引用与审核记录。'
+ $('#simulation').innerHTML=`<div class="group"><div class="item"><div class="grow"><b>基准 · M01</b><small>第 1 页　人民币伍仟万元整</small></div>${code('CNY · 5000000000 分')}</div>
+ <div class="item"><div class="grow"><b>候选 · 合成报告</b><small>第 3 页　${cur?'单位 '+cur:'未提供单位'}　/　第 5 页　${Number(money/100n).toLocaleString('en-US')}.00</small></div>${code((cur||'缺少币种')+' · '+money+' 分')}</div></div>
+ ${msg(verdict,i!==0)}<p class="minor">两处材料位置都归到同一个注册资本候选。这里只模拟判断，没有提交或修改企业记录。</p>`
+ const sameItem=$('#quantifier').value==='same'
+ $('#match').innerHTML=msg(sameItem?'没有。甲对应的租约在 2025 年到期。':'会误报命中。第一份匹配甲，第二份匹配 2028 年，条件落在两份租约上。',!sameItem)
+}
+function dataPage(){
+ if(has(info,key)&&record!==key){
+  record=key;entity=info[key][0];view=visibleViews(entity)[0]||'standard';recordFilter=''
+  if(view!=='standard')lastScene=view
+ }
+ const paths=keys(datasets[entity])
+ if(!paths.includes(dataField))dataField=paths[0]
+ const active=paths.indexOf(dataField),f=selectFields(record,'standard')[dataField]
+ const affected=visibleViews(entity).filter(k=>scenes[k].fields.includes(dataField))
+ shellRail(group('当前示例记录')+nav(browse(),records[record]+code(record),info[record][2],true)+group('来源与定义')+
+   nav('model/'+entity+'/fields',objects[entity].name,'cube',false)+nav('model/structs','结构体','layers',false)+nav('model/lab','复合值核验','check',false))
+ return trail('数据与知识','字段来源')+hero('db','字段来源',records[record]+'　·　'+record,link(browse(),'返回记录','back','btn'))+
+  '<div class="row wrap"><label for="fieldPicker">选择字段</label><select id="fieldPicker">'+paths.map((p,i)=>'<option value="'+i+'" '+(i===active?'selected':'')+'>'+datasets[entity][p][0]+'</option>').join('')+'</select></div>'+
+  section('材料与取值')+
+  `<div class="diagram"><b>${f.src||'暂无证据'}</b>${icon('arrow')}<a href="#model/${entity}/fields">${f.label}${code(dataField)}</a>${icon('arrow')}<b>${f.display}</b></div>`+
+  msg('当前材料编码与页码来自合成记录，没有接入原件。字段来源与业务记录使用同一套样例。')+
+  section('哪些已发布视图会使用这个值')+
+  (affected.map(k=>`<a class="item" href="#browse/${k}/${record}">${icon('scene')}<b class="grow">${scenes[k].name}</b>${tag('已发布 · 修订 '+scenes[k].rev)}${icon('right')}</a>`).join('')||'当前没有视图引用该字段。')+
+  section('数据边界')+'<p>本页按基本信息的示例范围展示来源。助手不自动读取材料内容。正式接入时，原件访问需单独核验权限。</p>'
+}
+function showSearch(){
+ const results=[
+  ...keys(info).map(k=>[records[k],k+' '+objects[info[k][0]].name,'记录',info[k][0]===entity?'browse/'+view+'/'+k:urlFor(info[k][0],k)]),
+  ...keys(scenes).map(k=>[scenes[k].name,k+' '+objects[scenes[k].entity].name,'视图',scenes[k].rev?'browse/'+k+'/'+(entity===scenes[k].entity?record:forType(scenes[k].entity)[0]):'design/'+k]),
+  ...keys(objects).map(k=>[objects[k].name,k,'类型','model/'+k]),
+  ...keys(structs).map(k=>[structs[k].name,k,'结构体','model/structs/'+k]),
+  ['业务值类型','租约编号 LeaseNumber','共享定义','model/values'],['复合值核验','Money Struct[]','推演','model/lab'],
+  ...entries(objects).flatMap(([k,o])=>entries(o.fields).map(([p,[n]])=>[n,k+'.'+p,'属性','model/'+k+'/fields']))
+ ]
+ modal('搜索对公授信尽调','<input id="search" autofocus type="search" placeholder="搜索厂房、租约、字段或场景" aria-label="搜索资源"><div id="hits"></div>')
+ function filter(){
+  const term=$('#search').value.toLowerCase().trim()
+  const hits=results.filter(a=>a.join(' ').toLowerCase().includes(term))
+  $('#hits').innerHTML=hits.map(([label,k,kind,u])=>`<a class="item" href="#${u}"><div class="grow"><b>${label}</b>${code(k)}</div>${kind}${icon('right')}</a>`).join('')||msg('没有找到匹配项。')
+ }
+ $('#search').oninput=filter
+ $('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('#hits a')?.click()}
+ filter()
+}
+function source(i){
+ const p=keys(lens)[i],f=lens[p]
+ if(!f)return
+ dataField=p
+ modal('核对依据 · '+f.label,`<p>${records[record]}　·　${record}</p><div class="item"><b class="grow">${f.display}</b>${code(p)}</div>
+ <p>${f.src||'暂无证据'}</p>${msg(f.src?.includes('未收齐')?'这条提示记录的是材料缺口，无法据此证明承诺不存在。':'这里仅有示例定位信息，没有可打开的原件。')}`,
+ btn('cancel','关闭')+link('data','查看字段来源','db','btn'))
+}
+function letter(){
+ if(!lens[waiver]?.src?.includes('未收齐'))return
+ const id=record+'-'+view+'-'+scenes[view].rev
+ modal('起草补件说明',`<p>${records[record]}　·　${record}　·　M78</p><textarea rows="5" id="letter" aria-label="补件说明">${esc(memo[id]??('请补充'+records[record]+'的破租承诺材料，或说明暂时无法提供的原因，以便核对租赁情况。'))}</textarea>
+ <small>仅保留在本次演示中，不会发送或修改业务记录。</small>`,btn('cancel','取消')+btn('retain','保留草稿','check','primary'))
+}
+
+function findings(){
+ let text='',refs=[],heading='核对提示'
+ if(lens[book]&&lens[price]){
+  heading='估值对比'
+  text='评估净值为 '+lens[price].display+'，与账面净值相比'+fmtDiff(lens[price].value-lens[book].value)+'。请核对评估基准日和账面数据所属期间。'
+  refs=[price,book]
+ }else if(lens[ship]&&lens[invoice]){
+  heading='交付与开票'
+  text='交付金额比开票金额高 '+(lens[ship].value-lens[invoice].value)+' 万元。请核对交付批次与发票。'
+  refs=[ship,invoice]
+ }else if(lens[waiver]?.src?.includes('未收齐')){
+  heading='需要补充材料'
+  text='M78 破租承诺材料未收齐。请补充材料后再判断，当前记录不足以证明承诺不存在。'
+  refs=[waiver]
+ }else if(lens[waiver]?.src){
+  text='示例记录已列明破租承诺材料，请复核原件。'
+  refs=[waiver]
+ }else if(lens['lease_info.is_leased']?.value==='否'){
+  text='示例记录显示未出租，需结合原始声明核实。'
+  refs=['lease_info.is_leased']
+ }else text='当前可见字段没有组成可用的核对项。可逐行查看取值和材料位置。'
+ if(lens.lien_rank?.value==='第二顺位'){text+=' 抵押顺位为第二顺位，请核对在先登记。';refs.push('lien_rank')}
+ const cite=refs.map(p=>{
+  const f=lens[p]
+  return btn('locate:'+keys(lens).indexOf(p),`<span class="grow"><b>${f.label}　${f.display}</b><small>${f.src||'暂无证据'}</small></span>${icon('right')}`,'file','ref')
+ }).join('')
+ return '<div class="question">请核对当前视图，列出依据。</div><div><h3>'+heading+'</h3><p>'+text+'</p></div>'+
+  (refs.length?'<div><small>核对依据 · 点击定位字段</small>'+cite+'</div>':'')+
+  (lens[waiver]?.src?.includes('未收齐')?btn('letter','起草补件说明','edit'):'')
+}
+function assistant(){
+ $('#copilot').setAttribute('aria-expanded',String(helper))
+ $('#ai').hidden=!helper
+ const panel=$('#panel')
+ panel.innerHTML=''
+ if(!helper)return
+ const typed=space==='model'&&has(objects,key), active=space==='browse'&&view!=='standard'&&keys(lens).length
+ let title='操作帮助', sub='未引用业务数据', content='从对象浏览中选一条记录，打开已发布视图后可执行规则核对。'
+ if(active){
+  title=records[record]+' · '+viewName(view)
+  sub=record+'　/　修订 '+scenes[view].rev+'　/　'+keys(lens).length+' 个字段'
+  const gaps=entries(lens).filter(([,f])=>!f.src||f.src.includes('未收齐'))
+  const gapInfo=gaps.map(([p,f])=>btn('locate:'+keys(lens).indexOf(p),f.label+' · '+(f.src|| (f.value==null?'未提供':'暂无证据')),'file','ref')).join('')
+  content=reply==='run'?findings():reply==='gaps'?'<div class="question">哪些字段需要补充依据？</div><div>'+(gapInfo||'当前字段均有材料提示，仍需核对原件。')+'</div>':
+    '<p>仅使用当前视图的已发布字段和材料提示。更换记录或视图后需要重新核对。</p>'+
+    '<div class="stack"><small>可直接提问</small>'+btn('ask','列出核对结果和依据','list')+btn('gaps','哪些字段需要补充依据？','file')+'</div>'
+ }else if(typed){
+  title=objects[key].name
+  sub=key==='Lease'?'模型草稿 · 定义摘要':'生效定义 · 2.1.0'
+  content='<p>每条记录用「'+objects[key].fields[objects[key].pk][0]+'」识别。'+(key===asset?'当前租赁情况随押品保存。若每份租约要独立续签或审批，可以用租约编号建独立对象。':'')+'</p>'+link('model/'+key+'/fields','查看属性 →')
+ }else if(space==='design')content='布局预览只显示字段和类型。检查发布差异后，再到已发布记录上运行核对。'
+ else if(space==='create')content='相同权证可以对应多份租约。选择租约编号作为主键，使用租约名称作为显示标题。未保存的输入不会发给模型。'
+ else if(space==='model')content='对象类型定义身份与关系。结构体随宿主属性保存，业务值类型约束取值。'+link('model/lab','试一试复合值核验 →')
+ else if(space==='data')content='材料提示来自合成数据。助手未读取凭证原件。'
+ panel.innerHTML=`<div class="scope"><b>${title}</b><small>${sub}</small></div><div class="minor row">${icon('ai')}${active?'本地规则核对':'页面说明'}</div>${content}
+  <footer>${active?(reply?btn('clearReply','返回问题列表','back','text'):'')+btn('scope','查看引用范围','list'):''}<small>离线演示 · 未调用模型<br>助手不能提交业务变更。</small></footer>`
+ $('#ai').scrollTop=0
+}
+function sync(){
+ const menu=$('#rail').classList.contains('open'),modal=helper&&innerWidth<1240
+ $('#veil').hidden=!(menu||modal)
+ $('#top').inert=$('main').inert=menu||modal
+ $('#rail').inert=modal
+ $('#ai').inert=menu
+}
+function toggleHelper(open){
+ helper=open
+ assistant();sync()
+ $(open?'#aiTitle button':'#copilot').focus({preventScroll:true})
+}
+function clearPanel(){
+ if($('#rail').classList.contains('open')){
+  $('#rail').classList.remove('open');sync();$('#menu').focus()
+ }else if(helper)toggleHelper(false)
+}
+function filterModels(){
+ objectFilter=$('#objectSearch').value
+ const rows=$all('[data-object]')
+ rows.forEach(r=>r.hidden=!r.dataset.object.toLowerCase().includes(objectFilter.toLowerCase().trim()))
+ $('#nothing').hidden=!rows.every(r=>r.hidden)
+}
+function draw(){
+ if($('#modal').open)$('#modal').close()
+ $('#rail').classList.remove('open')
+ const route=(location.hash.slice(1)||'browse/collateral-value/DD-001').split('/')
+ ;[space,key,detail]=route
+ if(space==='browse'&&!key){key=view;detail=record}
+ const scope=route.join('/')
+ if(prevScope!==scope){
+  if(prevScope)reply=''
+  if(innerWidth<1240||['design','create','data'].includes(space))helper=false
+  prevScope=scope
+ }
+ lens={}
+ const screen=$('#screen')
+ if(space==='create'){
+  modelRail()
+  if(objects.Lease)screen.innerHTML=msg('租约草稿已创建。'+link('model/Lease','查看草稿 →'))
+  else showWizard(screen,o=>{objects.Lease=o;location.hash='model/Lease';toast('租约已保存为演示草稿')},()=>location.hash='model')
+ }else if(space==='model'&&key==='lab'){
+  modelRail();screen.innerHTML=structLab()
+  $('#case').onchange=$('#quantifier').onchange=runLab;runLab()
+ }else{
+  screen.innerHTML=space==='browse'?recordPage():space==='model'?modelPage():space==='design'?designPage():space==='data'?dataPage():link(browse(),'返回对象浏览')
+ }
+ if($('#fieldPicker'))$('#fieldPicker').onchange=e=>{dataField=keys(datasets[entity])[e.target.value];draw()}
+ if($('#example')){
+  $('#example').oninput=()=>$('#valid').textContent=/^L-[0-9]{3}$/.test($('#example').value)?'格式符合示例规则':'请输入 L- 加三位数字'
+  $('#example').oninput()
+ }
+ if($('#objectSearch')){$('#objectSearch').oninput=filterModels;filterModels()}
+ assistant();sync()
+ document.title=($('h1')?.textContent||'授信尽调')+' · Cognitive 样稿'
+}
+function redrawEditor(action){
+ const y=$('main').scrollTop
+ draw();$('main').scrollTop=y
+ if(action)$('main [data-act="'+action+'"]:not(:disabled)')?.focus({preventScroll:true})
+}
+document.addEventListener('change',event=>{
+ const path=event.target.dataset.field
+ if(space!=='design'||!path)return
+ const fields=draftFields(key)
+ changes[key]=event.target.checked?[...fields,path]:fields.filter(p=>p!==path)
+ redrawEditor()
+ $('[data-field="'+path+'"]').focus({preventScroll:true})
+})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(a){
+  if(a.closest('#modal'))$('#modal').close()
+  if(a.hash===location.hash&&$('#rail').classList.contains('open'))clearPanel()
+  return
+ }
+ const target=e.target.closest('[data-act]')
+ if(!target)return
+ const [action,arg]=target.dataset.act.split(':'),i=Number(arg)
+ switch(action){
+ case 'theme':
+  document.documentElement.classList.toggle('dark')
+  themeButton()
+  break
+ case 'search':showSearch();break
+ case 'menu':$('#rail').classList.add('open');sync();$('#mobile a').focus();break
+ case 'close':clearPanel();break
+ case 'cancel':$('#modal').close();break
+ case 'ai':toggleHelper(!helper);break
+ case 'ask':reply='run';toggleHelper(true);break
+ case 'gaps':reply='gaps';toggleHelper(true);break
+ case 'clearReply':reply='';toggleHelper(true);break
+ case 'scope':
+  modal('当前引用范围','<p>'+records[record]+'　·　'+scenes[view].name+'　·　修订 '+scenes[view].rev+'</p>'+
+  entries(lens).map(([k,f])=>'<div class="item"><div class="grow">'+f.label+code(k)+'</div>'+f.display+'</div>').join('')+msg('这里只显示本轮规则使用的字段。未向外部模型发送数据。'))
+  break
+ case 'source':source(i);break
+ case 'locate':{
+  if(innerWidth<1240)toggleHelper(false)
+  const row=$('#fact-'+i)
+  $all('.flash').forEach(r=>r.classList.remove('flash'))
+  row.classList.add('flash');row.scrollIntoView({block:'center'});row.focus({preventScroll:true});break
+ }
+ case 'letter':letter();break
+ case 'retain':
+  memo[record+'-'+view+'-'+scenes[view].rev]=$('#letter').value
+  $('#modal').close();toast('草稿已保留在本页，未发送');break
+ case 'up':case 'down':case 'remove':{
+  const f=[...draftFields(key)],n=i+(action==='up'?-1:1)
+  if(action==='remove')f.splice(i,1)
+  else [f[i],f[n]]=[f[n],f[i]]
+  changes[key]=f;redrawEditor(action+':'+n);break
+ }
+ case 'save':{
+  const f=draftFields(key)
+  if(same(f,scenes[key].fields))delete drafts[key]
+  else drafts[key]=[...f]
+  delete changes[key];redrawEditor();toast('草稿已保留在本页，已发布内容未变');break
+ }
+ case 'restore':
+  modal('恢复已发布布局','将丢弃此视图的演示草稿与未保存改动。',btn('cancel','取消')+btn('reset','确认恢复','','primary'));break
+ case 'reset':
+  delete changes[key];delete drafts[key];draw();break
+ case 'review':review();break
+ case 'publish':{
+  const v=scenes[key],fields=draftFields(key)
+  if(!fields.length||same(fields,v.fields))return
+  v.fields=[...fields];v.rev++;delete changes[key];delete drafts[key]
+  $('#modal').close()
+  location.hash='browse/'+key+'/'+(v.entity===entity?record:forType(v.entity)[0])
+  toast('演示视图已发布 · 修订 '+v.rev);break
+ }
+ }
+})
+function themeButton(){
+ const night=document.documentElement.classList.contains('dark')
+ $('#theme').innerHTML=icon(night?'sun':'moon')
+ $('#theme').setAttribute('aria-label',night?'浅色模式':'深色模式')
+}
+document.addEventListener('keydown',e=>{
+ if($('#modal').open)return
+ if(e.key==='Escape')clearPanel()
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();showSearch()}
+})
+window.addEventListener('resize',()=>{if(innerWidth>1000)$('#rail').classList.remove('open');sync()})
+window.addEventListener('hashchange',()=>{draw();$('main').scrollTop=0})
+$('#menu').innerHTML=icon('menu')
+$('#find').innerHTML=icon('search')+'<span>搜索对象或视图</span><kbd>⌘ K</kbd>'
+$('#copilot').innerHTML=icon('ai')+'<span>全局助手</span>'
+$('#aiTitle').innerHTML='<span class="accent">'+icon('ai')+'</span><b class="grow">Cognitive Copilot</b>'+ib('close','close','关闭助手')
+themeButton()
+</script>
+
+<script>
+function showWizard(host, done, exit) {
+  const steps = ['数据来源', '业务定义', '身份与映射', '核对与保存']
+  const rows = [
+    ['L-001','厂房 A · 首期租约','DEMO-001','示例承租方甲','2025-12-31'],
+    ['L-002','厂房 A · 续租协议','DEMO-001','示例承租方甲','2028-12-31'],
+    ['L-003','商铺 B · 门店租约','DEMO-002','示例承租方乙','2030-05-31']
+  ]
+  const cols = [
+    ['合同编号','lease_id','租约编号','string'],
+    ['合同名称','title','租约名称','text'],
+    ['权证编号','asset_no','押品权证号','string'],
+    ['承租方','lessee','承租人','string'],
+    ['租赁截止日','expires_on','到期日','date']
+  ]
+  const descriptions = [
+    '一份独立签署的押品租约。按租约编号跟踪承租人和到期日，同一押品可以先后签订多份租约。',
+    '每份首期租约与续租协议各占一条记录，保留历史协议，供租赁复核时逐份查阅。'
+  ]
+  let step=0, pk=0, display=1, description=0, preview=1, valueType='', finished=false
+  const included=[true,true,true,true,true]
+  const form=document.createElement('form')
+  form.className='wiz'
+  form.setAttribute('aria-label','新建租约对象类型')
+  host.replaceChildren(form)
+  const find=sel=>form.querySelector(sel)
+  const options=(choices,index)=>choices.map(i=>'<option value="'+i+'"'+(index===i?' selected':'')+'>'+cols[i][2]+' · '+cols[i][1]+'</option>').join('')
+  const pair=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>'
+  const duplicate=()=>rows.findIndex((r,i)=>rows.slice(0,i).some(other=>other[pk]===r[pk]))
+  function source(){
+    return '<h2 tabindex="-1">从押品租约台账开始</h2><p>当前使用尽调合成样本，可以先核对每行数据对应的业务记录。</p>'+
+      '<div class="wbar"><b>押品租约台账</b><small>3 条样本 · 5 列</small></div>'+
+      '<div class="wscroll" tabindex="0" role="region" aria-label="来源样本，可横向滚动"><table aria-label="来源样本"><thead><tr>'+
+      cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+
+      rows.map((r,i)=>'<tr>'+r.map((v,j)=>'<td'+(j===2&&i<2?' class="wmark"':'')+'>'+v+'</td>').join('')+'</tr>').join('')+
+      '</tbody></table></div><div class="wnote">同一张权证 DEMO-001 对应两份租约。厂房 A 的首期租约和续租协议应能分别查询。</div>'+
+      '<div class="wbar"><small>逻辑来源</small><code>due_diligence_lease_register</code></div>'
+  }
+  function definition(){
+    return '<h2 tabindex="-1">一条记录代表一份租约</h2><p>这份样例的对象名称和标识已固定。请选择业务说明，明确后续如何使用这些记录。</p>'+
+      '<div class="wpair"><label>对象名称<input value="租约" readonly></label><label>类型标识<input value="Lease" readonly></label></div>'+
+      '<div class="wpair"><label>业务用途<select name="purpose"><option value="0"'+(description===0?' selected':'')+'>跟踪承租人和到期日</option><option value="1"'+(description===1?' selected':'')+'>复核历史协议</option></select></label></div>'+
+      '<dl>'+pair('业务说明','<span data-description aria-live="polite">'+descriptions[description]+'</span>')+
+      pair('示例记录','L-001　厂房 A · 首期租约<br>L-002　厂房 A · 续租协议')+'</dl>'+
+      '<div class="wnote">只想了解厂房当前是否出租，可以看抵质押物的租赁结构体。要区分首期与续租两份协议，需要让租约有自己的编号。</div>'
+  }
+  function mapping(){
+    return '<h2 tabindex="-1">区分租约，确定显示名称</h2><p>主键必须唯一。试选「押品权证号」查看重复提示，标题属性决定列表里显示的名称。</p>'+
+      '<div class="wpair"><label>主键<select name="pk" aria-describedby="wiz-key-check">'+options([0,2].filter(i=>included[i]),pk)+'</select></label>'+
+      '<label>标题属性<select name="display">'+options([1,0],display)+'</select></label></div>'+
+      '<div id="wiz-key-check" class="wnote" role="status"></div>'+
+      '<div class="wbar"><b>来源列与对象属性</b><small>主键和名称保留，其余列可选</small></div>'+
+      '<table class="wmap" aria-label="属性映射"><thead><tr><th>选用</th><th>来源列</th><th>对象属性</th><th>基础类型</th><th>业务值类型</th></tr></thead><tbody>'+
+      cols.map(([src,k,name,t],i)=>'<tr><td><input type="checkbox" data-col="'+i+'" aria-label="选用'+name+'"'+(included[i]?' checked':'')+(i<2||pk===i?' disabled':'')+'></td>'+
+        '<td>'+src+'</td><td>'+name+'<br><code>'+k+'</code></td><td><code>'+t+'</code></td><td>'+
+        (i===0?'<select name="type" aria-label="租约编号业务值类型"><option value="">不指定</option><option'+(valueType?' selected':'')+'>租约编号</option></select>':'—')+'</td></tr>').join('')+
+      '</tbody></table><small data-rule aria-live="polite"></small>'
+  }
+  function review(){
+    const r=rows[preview]
+    return '<h2 tabindex="-1">核对租约样本</h2><p>本次保存到当前演示草稿。示例记录仅供对照。</p>'+
+      '<dl>'+pair('对象类型','租约　<code>Lease</code>')+pair('业务说明',descriptions[description])+
+      pair('主键 / 标题',cols[pk][2]+' / '+cols[display][2])+pair('业务值类型',valueType?valueType+'（示例约束）':'未指定')+'</dl>'+
+      '<div class="wbar"><b>对象预览</b><select name="preview" aria-label="预览记录">'+rows.map((row,i)=>'<option value="'+i+'"'+(preview===i?' selected':'')+'>'+row[display]+'</option>').join('')+'</select></div>'+
+      '<div class="wscroll" tabindex="0" role="region" aria-label="来源与样本对照"><table><thead><tr><th>来源列</th><th>对象属性</th><th>样本值</th></tr></thead><tbody>'+
+      cols.map(([src,k,name],i)=>included[i]?'<tr><td>'+src+'</td><td>'+name+(pk===i?' · 主键':'')+(display===i?' · 标题':'')+'</td><td>'+r[i]+'</td></tr>':'').join('')+
+      '</tbody></table></div>'
+  }
+  function check(){
+    const dup=duplicate(), message=find('#wiz-key-check')
+    message.className='wnote '+(dup>=0?'werr':'wpass')
+    message.textContent=dup>=0?'主键重复。第 1、2 行的权证编号都是 '+rows[dup][pk]+'，无法区分两份租约。请改选「租约编号」。':'3 条样本的主键均非空且无重复。接入数据后仍需检查全量记录。'
+    find('[name=pk]').setAttribute('aria-invalid',String(dup>=0))
+    find('[data-col="2"]').disabled=pk===2
+    find('[type=submit]').disabled=dup>=0
+    find('[data-rule]').textContent=valueType?'示例规则为 L- 加三位数字，'+rows.filter(r=>/^L-[0-9]{3}$/.test(r[0])).length+' / 3 条符合格式。唯一性另行检查。':'租约编号可以复用业务值类型，按统一格式校验。'
+  }
+  function render(focus='h2'){
+    form.innerHTML='<div class="wtop"><div><h1>新建对象类型</h1><p>对公授信尽调　/　租约</p></div><small>步骤 '+(step+1)+' / 4　·　离线演示</small></div>'+
+      '<div class="wgrid"><ol aria-label="建模步骤">'+steps.map((s,i)=>'<li'+(step===i?' aria-current="step"':step>i?' class="wdone"':'')+'><span>'+(step>i?'✓':i+1)+'</span>'+s+'</li>').join('')+
+      '</ol><div class="wbody">'+[source,definition,mapping,review][step]()+'</div></div>'+
+      '<div class="wfoot"><small>仅保存演示草稿，不导入记录、不发布模型。</small><button type="button" data-cancel>取消</button>'+
+      (step?'<button type="button" data-back>上一步</button>':'')+'<button type="submit" class="primary">'+(step===3?'保存到草稿':'下一步')+'</button></div>'
+    if(step===2)check()
+    find(focus).focus({preventScroll:true})
+  }
+  form.onchange=e=>{
+    const el=e.target
+    if(el.name==='purpose'){description=Number(el.value);find('[data-description]').textContent=descriptions[description]}
+    if(el.name==='pk')pk=Number(el.value)
+    if(el.name==='display')display=Number(el.value)
+    if(el.name==='type')valueType=el.value
+    if(el.hasAttribute('data-col')){
+      included[Number(el.dataset.col)]=el.checked
+      find('[name=pk]').innerHTML=options([0,2].filter(i=>included[i]),pk)
+    }
+    if(step===2)check()
+    if(el.name==='preview'){preview=Number(el.value);render('[name=preview]')}
+  }
+  form.onclick=e=>{
+    if(finished)return
+    if(e.target.closest('[data-cancel]')){finished=true;exit()}
+    if(e.target.closest('[data-back]')&&step>0){step--;render()}
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    if(finished || (step>=2&&duplicate()>=0))return
+    if(step<3){step++;render();return}
+    const fields={}
+    cols.forEach(([,k,name,t],i)=>{if(included[i])fields[k]=[name,t,i===pk]})
+    finished=true
+    done({name:'租约',pk:cols[pk][1],description:descriptions[description],display:cols[display][1],fields,valueType})
+  }
+  render()
+}
+</script>
+
+<script>draw()</script>
+</body>
+</html>

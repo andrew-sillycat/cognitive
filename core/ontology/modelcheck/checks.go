@@ -21,6 +21,11 @@ func checkModelHeader(m *schema.OntologyModel, r *ModelValidationReport) {
 
 // checkLogic 校验事理本身，返回 logic id 集合供属性 derived 闭合检查复用。
 func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]struct{} {
+	// 规则只能指向快照中唯一的模型版本 ID，供应商别名不参与解析。
+	versions := make(map[string]struct{}, len(m.ModelVersions))
+	for i, version := range m.ModelVersions {
+		registerSolutionID(versions, version.ID, fmt.Sprintf("model_versions[%d]", i), "model_version", r)
+	}
 	ids := make(map[string]struct{}, len(m.Logic))
 	for i, l := range m.Logic {
 		loc := fmt.Sprintf("logic[%d]", i)
@@ -55,8 +60,12 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 		if (l.Resolution.Kind == schema.ResolutionDeterministic || l.Resolution.Kind == schema.ResolutionHybrid) && l.Expression == "" {
 			r.add(SeverityWarning, "logic.expression_missing", loc, "resolution.kind=%s but expression is empty", l.Resolution.Kind)
 		}
-		if l.Resolution.Kind == schema.ResolutionModel && l.ModelRef == "" {
-			r.add(SeverityWarning, "logic.model_ref_missing", loc, "resolution.kind=model but model_ref is empty")
+		if l.Resolution.Kind == schema.ResolutionModel {
+			if strings.TrimSpace(l.ModelRef) == "" {
+				r.add(SeverityError, "logic.model_ref_missing", loc, "resolution.kind=model requires model_ref")
+			} else if _, ok := versions[l.ModelRef]; !ok {
+				r.add(SeverityError, "logic.model_ref_not_found", loc, "model_ref %q must reference a declared model version id", l.ModelRef)
+			}
 		}
 		// reasoning 缺负向下界 = 空壳智能裁决，对位 expression_missing。
 		// 正向约束(strength/on_conflict)管"多硬、冲突怎么办"，管不住推理路径本身。

@@ -1,10 +1,10 @@
-# dintal-harvest 架构原则
+# Cognitive 架构原则
 
-> 本文档定义 dintal-harvest 的核心架构约束，所有设计和编码决策必须遵循。
+> 2026-12-12 · [模型能力治理与实施计划](../engineering/2026-12-12-llm-capability-and-kernel-plan.md)以本体管理和服务端全局助手为首版目标，DeepSeek Harness（DSH）用于可选的自主任务。DinTal 代码只供借鉴，构建、运行与验收均不依赖其仓库、服务、账号或网关。原 DinTalClaw 集成方案保留在 Git 历史中。
 
 ## 定位
 
-dintal-harvest 是 DinTalClaw 平台的**意图编排与采集推理引擎**。它依赖 DinTalClaw 运行时，并依赖 dintal-ontology 作为知识访问层。
+Cognitive 负责企业语义、事实、规则、证据和业务准入。Harvest 负责采集与推理编排，Ontology 提供知识访问。Cognitive 服务端维护个人会话并接入模型。DSH 可按授权执行 Agent 任务。`dintal.io/harvest` 与 `dintal.io/ontology` 是现有 Go 模块名。
 
 ## 核心约束总纲
 
@@ -21,32 +21,13 @@ dintal-harvest 是 DinTalClaw 平台的**意图编排与采集推理引擎**。�
 
 ## 系统分层
 
-```
-                    ┌─────────────────────┐
-                    │     DinTalClaw      │  Layer 2: 运行时
-                    │  (LLM/Tool/Skill/UI)│
-                    └──────────┬──────────┘
-                               │ imports
-              ┌────────────────┼────────────────┐
-              │                │                │
-    ┌─────────▼──────┐  ┌─────▼──────┐  ┌──────▼───────┐
-    │ dintal-harvest  │  │ RnDMaster  │  │ 未来 Master   │  Layer 1: 应用
-    │ (采集编排/推理) │  │ (研发管理) │  │              │
-    └────────┬────────┘  └─────┬──────┘  └──────┬───────┘
-             │                 │                 │
-             └─────────────────┼─────────────────┘
-                               │ imports
-                    ┌──────────▼──────────┐
-                    │   dintal-ontology   │  Layer 0: 知识平台
-                    │  (本体/实体/溯源)   │
-                    └─────────────────────┘
-```
+| 层 | 模块 | 职责 |
+|---|---|---|
+| Layer 0 | Ontology | 本体定义、类型化知识访问、溯源与数据治理 |
+| Layer 1 | Harvest | 本体管理、全局助手、模型接入、采集、推理、证据核验和业务准入 |
+| 可选扩展 | DeepSeek Harness | 长期目标、自主任务、受限工具调用和运行记录 |
 
-| 层 | 模块 | 类比 Palantir | 职责 |
-|---|---|---|---|
-| Layer 0 | dintal-ontology | OSDK | 本体定义、类型化知识访问、数据治理 |
-| Layer 1 | dintal-harvest | AIP | 意图编排、推理、采集行动 |
-| Layer 2 | DinTalClaw | Foundry Runtime | LLM、工具调度、UI、消息通道 |
+DSH 通过获准的 HTTP/MCP 接口消费 Cognitive 能力。工作台通过具名用户的 HTTP 接口办理人工操作，停用 AI 后仍能查阅原件和重算确定性规则。
 
 ## 模块拆分：dintal-ontology vs dintal-harvest
 
@@ -66,7 +47,7 @@ dintal-harvest 是 DinTalClaw 平台的**意图编排与采集推理引擎**。�
 - 查询原语（按 identity/props 过滤）
 
 ```
-github.com/dintal/ontology
+dintal.io/ontology
 ├── model.go          # OntologyModel, EntityTypeDef, PropertyDef
 ├── entity.go         # Entity, Query, QualityState
 ├── provenance.go     # Provenance, ProvenanceMutation
@@ -79,20 +60,20 @@ github.com/dintal/ontology
 
 ### dintal-harvest（编排引擎，对标 Palantir AIP）
 
-**独立 Go module，依赖 ontology + DinTalClaw interfaces。**
+**独立 Go module，单向依赖 ontology，通过接口注入外部能力。**
 
 职责：
 - Crawler 实现（rod、HTTP 采集）
 - Scheduler（基于 ontology freshness 声明调度）
-- Extraction 编排（调 DinTalClaw LLM tool 做结构化提取）
+- Extraction 编排（由抽取算子生成候选，Cognitive 核验结构与出处）
 - Gap detection（知识缺口识别与建议）
-- Tool 注册（接入 DinTalClaw tool registry）
+- 通过 MCP 注册受限工具
 - Soul / Skill 定义（声明层）
 - UI bundle
 
 ```
-dintal-harvest/                      # github.com/dintal/harvest
-├── go.mod                           # require ontology + dintalclaw interfaces
+dintal-harvest/                      # 历史目录示意，当前模块名为 dintal.io/harvest
+├── go.mod                           # require dintal.io/ontology
 ├── engine.go                        # Engine interface + impl
 ├── crawler/                         # rod + HTTP 采集器
 │   ├── crawler.go                   # Crawler interface
@@ -103,7 +84,7 @@ dintal-harvest/                      # github.com/dintal/harvest
 │   └── pool.go                      # goroutine pool
 ├── gap/                             # Gap detection
 │   └── gap.go
-├── tools/                           # DinTalClaw tool 包装器
+├── tools/                           # 工具包装器
 │   └── tools.go                     # 将 Engine 方法包装为 tools.Tool
 ├── master/                          # Master 包声明层
 │   ├── master.json
@@ -126,41 +107,37 @@ dintal-harvest → dintal-ontology → 标准库 + DB driver
                                     (零框架依赖)
 ```
 
-- ontology **不 import** DinTalClaw 任何包
+- ontology **不 import** Agent 宿主的任何包
 - ontology **不 import** harvest 任何包
 - harvest import ontology（单向）
-- harvest import DinTalClaw interfaces（单向）
+- harvest 定义业务所需的接口，宿主适配器在边界上实现协议转换。内核不导入宿主 SDK
 
 ### P2: ontology 是纯库
 
 **dintal-ontology 不知道谁在调用它。**
 
-- 不知道 DinTalClaw 的存在
+- 不感知 Agent 宿主
 - 不知道 LLM 的存在
 - 不知道采集/调度的存在
 - 它只管：模型定义 → 数据存取 → 校验 → 溯源
 
 ### P3: 语言选择
 
-**Go，与 DinTalClaw 同语言同工程体系。**
-
-- 纯 Go，无 CGo 依赖（符合 DinTalClaw 跨平台约束）
-- ontology: 独立 Go module (`github.com/dintal/ontology`)
-- harvest: 独立 Go module (`github.com/dintal/harvest`)，import ontology + DinTalClaw interfaces
-- DinTalClaw 通过 `require github.com/dintal/harvest` 引入，bootstrap 中注册 tools
-- 共享 CI、lint（gofmt + go vet）、测试体系
+- Ontology 与 Harvest 使用 Go，独立编译和测试，保留纯 Go、无 CGo 约束。
+- DSH 扩展与 Go 内核分开构建。用协议和样例验证双方一致性，Go 侧继续使用 gofmt、go vet 和单元测试。
 
 ### P4: LLM 归属
 
-**所有 LLM 调用由 DinTalClaw 框架完成，harvest 和 ontology 均不持有 LLM provider。**
+**Cognitive 服务端独立提供全局助手与模型调用。** [Copilot](../../aip/copilot/README.md) 复用 OpenAI 兼容客户端，供应商凭据留在服务端。用户无需安装本地 Agent 或创建工作区。
 
-- Soul 对话：DinTalClaw dispatcher 驱动
-- LLM 提取：注册为 DinTalClaw tool，框架调 LLM 后结果传给 harvest → ontology 入库
-- 意图路由：由 DinTalClaw 的 skill 触发机制替代
+- 首版助手只读。未配置模型时提供本体摘要和操作帮助。所选设计草稿由服务端直接说明，草稿问答不进入模型历史。DSH 可另行承接受限的自主任务。
+- Cognitive 核验返回结构、版本和原件。模型仅产生候选。采信、豁免、发布、封签由具名人员通过业务门禁办理。
+- 停用 AI、未授权、引用无法解析时不得发起模型请求。需要智能判断的任务交人工，确定性计算独立运行。
+- **规划中**　通用 Chat、意图识别、向量编码及目录探测仍有各自的 HTTP 调用。统一模型网关、限流和计量尚待实施，范围见[工程计划](../engineering/2026-12-12-llm-capability-and-kernel-plan.md)。
 
 ### P5: 接口契约
 
-**harvest 通过 ontology 接口访问数据，通过 DinTalClaw 接口注册能力。**
+**Harvest 通过 Ontology 接口访问数据。DSH 通过受限协议调用业务能力。** 工具是否可见、是否有权执行以及业务操作是否获批分别校验。
 
 ontology 暴露：
 ```go
@@ -188,7 +165,7 @@ type ModelLoader interface {
 }
 ```
 
-harvest 向 DinTalClaw 暴露：
+以下是 Harvest 内部引擎接口示例。对外只暴露获准的能力，人工审定方法不得注册成 Agent 工具。
 ```go
 package harvest
 
@@ -220,7 +197,7 @@ type Engine interface {
 - MySQL 连接、表结构、migration 都在 ontology
 - harvest 不持有 DB 连接
 - 未来加 ClickHouse / FalkorDB，在 ontology 层加 adapter，harvest 零改动
-- DinTalClaw 的 statsdb 不存 ontology/harvest 数据
+- 宿主会话存储不承担 ontology/harvest 的权威业务存储职责
 
 ### P8: 调度内化
 
@@ -236,64 +213,22 @@ type Engine interface {
 **用 rod（Chrome DevTools Protocol）替代 Playwright。**
 
 - rod 是纯 Go，无 CGo
-- 可复用 DinTalClaw 的 CDP relay（`gateway.CDPRelay`）
+- 浏览器连接按授权配置，不依赖外部桌面客户端中继。
 
 ### P10: 代码位置
 
-**三个独立仓库，通过 Go module 依赖连接。**
+Cognitive 的 Go 服务与 `ontology/` 在本仓库独立开发、测试和发布。DSH 适配层隔离宿主协议，内核、数据库和领域包只保存通用业务引用。
 
-```
-dintal-ontology/                     # github.com/dintal/ontology
-└── 独立 Go module，零框架依赖
+### P11: 交付包边界
 
-dintal-harvest/                      # github.com/dintal/harvest
-├── go.mod                           # require ontology + dintalclaw interfaces
-├── engine + crawler + scheduler + tools + master 包
-└── 独立开发、独立测试、独立版本
-
-dintalclaw-masters/                  # github.com/dintalclaw/dintalclaw
-├── go.mod                           # require github.com/dintal/harvest
-└── bootstrap 中注册 harvest tools（几行代码）
-```
-
-**dintal-harvest 不放进 dintalclaw-masters。** 原因：
-- 独立开发生命周期，不受 DinTalClaw 发版节奏约束
-- `go test ./...` 只跑自己的测试，不触发全量 DinTalClaw 门禁
-- 干净的 git 历史，不与 RnDMaster 代码混杂
-- 其他 DinTalClaw fork 可独立引入
-
-DinTalClaw 侧集成只需：
-```go
-import "github.com/dintal/harvest"
-
-harvestEngine := harvest.NewEngine(ontologyStore, cfg)
-harvest.RegisterTools(toolRegistry, harvestEngine)
-```
-
-### P11: Master 包随引擎仓库
-
-**`dintal-harvest/master/` 放声明文件，不放引擎逻辑。**
-
-```
-dintal-harvest/master/
-├── master.json              # 清单
-├── roles/                   # Soul 定义
-├── common-skills/           # Skill 声明
-├── model_packs/             # 本体 YAML
-└── ui/                      # 前端 bundle
-```
-
-DinTalClaw 安装时从 dintal-harvest/master/ 复制到 `~/.dintalclaw/masters/HarvestMaster/`。
-引擎逻辑在 `dintal-harvest/*.go`，本体逻辑在 `dintal-ontology/`。
+推理包随领域资产维护，包含发布清单、角色与技能声明、模型包引用、输入输出契约和验证样例。引擎逻辑留在代码中，宿主连接、账号和私有配置不进入推理包。
 
 ### P12: 渐进式构建
 
-优先级：
-1. dintal-ontology — 本体加载 + Registry + Validator + Provenance
-2. dintal-harvest — Engine 接口 + Crawler + Scheduler
-3. dintal-harvest/tools — 接入 DinTalClaw tool registry
-4. dintal-harvest/master — souls/skills/UI
-5. dintalclaw-masters 集成 — bootstrap 注册
+1. 先验证无模型的实体、属性及关系草稿增删改查，再验证服务端只读助手与会话隔离。
+2. 验证规则、证据门禁及授权模型的调用和回放。
+3. 验证候选提取、人工复核和受控写入。
+4. 比较模型版本，检验停用 AI 和回退。可选的 DSH 扩展单独验收。
 
 ### P13: 知识运行学习飞轮
 
@@ -345,11 +280,11 @@ DinTalClaw 安装时从 dintal-harvest/master/ 复制到 `~/.dintalclaw/masters/
 
 | 测试场景 | 预期结果 |
 |----------|---------|
-| 只 import ontology，不 import harvest/DinTalClaw | 能独立编译、运行单测 |
-| ontology 的 go.mod 不出现 dintalclaw | ✅ 零框架依赖 |
-| 写一个 CLI 工具直接用 ontology 做 CRUD | 能跑，不需要 DinTalClaw |
+| 只 import ontology，不 import harvest 或宿主实现 | 能独立编译、运行单测 |
+| ontology 的 go.mod 不出现宿主 SDK | 零框架依赖 |
+| 写一个 CLI 工具直接用 ontology 做 CRUD | 无需启动 Agent 宿主 |
 | harvest 换一个本体模型包 | 零代码修改，只换 YAML |
-| 新 master 想读 Entity Registry | 直接 import ontology，不经过 harvest |
+| DSH 工具申请读取业务对象 | 只通过已授权的业务接口读，不能直连 Registry |
 
 ---
 
@@ -357,15 +292,15 @@ DinTalClaw 安装时从 dintal-harvest/master/ 复制到 `~/.dintalclaw/masters/
 
 | 禁止 | 原因 |
 |------|------|
-| harvest 或 ontology 自己调 LLM | LLM 归框架管 |
-| ontology import DinTalClaw | 知识平台必须框架无关 |
-| harvest 直接操作数据库 | 必须通过 ontology Registry 接口 |
-| 启动独立 HTTP 服务 | 函数调用，不走网络 |
-| 引入 CGo 依赖 | DinTalClaw 跨平台约束 |
-| 引擎代码放 master 包里 | 声明与实现分离 |
+| 浏览器或 Ontology 内核直接请求供应商 | 供应商认证与访问控制由服务端负责 |
+| ontology import 宿主 SDK | 知识平台必须框架无关 |
+| 服务绕过 Registry 修改正式业务事实 | 个人会话、设计草稿与正式事实分别存储，事实写入需经业务接口 |
+| 绕开业务授权暴露 HTTP 或 MCP 能力 | 接口必须执行同一套权限与证据校验 |
+| 引入 CGo 依赖 | Go 内核跨平台约束 |
+| 引擎代码放声明包里 | 声明与实现分离 |
 | 行业逻辑硬编码 | 必须走本体模型包 |
 | Redis/Celery 做调度 | goroutine + cron 内化 |
-| harvest 读写 DinTalClaw statsdb | 存储边界隔离 |
+| harvest 直接写入宿主内部数据库 | 存储边界隔离 |
 | ontology 反向依赖 harvest | 依赖方向必须单向 |
 | 新增一次性功能孤岛 | 必须进入知识运行学习飞轮，产生或消费可复用信号 |
 | 大而空元模型 | 元模型必须可采集、可执行、可验证 |

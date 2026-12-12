@@ -1,7 +1,7 @@
 # Run product tasks from core so config, model packs and runtime paths stay local.
 .DEFAULT_GOAL := build
 CORE_TARGETS := build test vet layout layout-test archive-test check run image \
-                onto-model-setup onto-model onto-model-test
+                test-dsh onto-model-setup onto-model onto-model-test
 
 .PHONY: $(CORE_TARGETS) web web-check web-build solutions-check solutions-check-local insight-check
 $(CORE_TARGETS):

@@ -1,10 +1,11 @@
 <template>
-  <main :class="['cognitive-center-layout', { 'nav-collapsed': navCollapsed, 'ontology-modeling': isModeling }]">
-    <aside ref="sidebarRef" class="cognitive-sidebar" :aria-label="t('cognitive.nav.sidebarLabel')">
+  <main :class="['cognitive-center-layout', { 'nav-collapsed': compactNav }]">
+    <aside ref="sidebarRef" class="cognitive-sidebar" :inert="copilotModal" :aria-label="t('cognitive.nav.sidebarLabel')">
       <div class="sidebar-brand">
         <button
           class="product-trigger"
           type="button"
+          :aria-label="t('cognitive.nav.brandName')"
           aria-controls="cognitive-product-menu"
           :aria-expanded="productMenuOpen"
           @click="productMenuOpen = !productMenuOpen">
@@ -13,16 +14,7 @@
             <strong>{{ t('cognitive.nav.brandName') }}</strong>
             <small>{{ t('cognitive.nav.brandTagline') }}</small>
           </span>
-          <span class="product-caret" aria-hidden="true">⌃</span>
-        </button>
-
-        <button
-          class="sidebar-collapse"
-          type="button"
-          :title="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
-          :aria-label="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
-          @click="toggleNavigation">
-          <span aria-hidden="true">‹</span>
+          <svg class="product-caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
         </button>
 
         <Transition name="product-menu">
@@ -40,11 +32,11 @@
               </span>
               <i aria-hidden="true">›</i>
             </router-link>
-            <router-link class="product-option" :to="{ name: 'CognitiveHome' }" @click="closeProductMenu">
-              <span class="product-option-icon" aria-hidden="true">总</span>
+            <router-link class="product-option" :to="{ name: 'CognitiveOntologyDesign' }" @click="closeProductMenu">
+              <span class="product-option-icon" aria-hidden="true">本</span>
               <span>
-                <strong>{{ t('cognitive.nav.shell.platformOverview') }}</strong>
-                <small>{{ t('cognitive.nav.shell.platformOverviewDesc') }}</small>
+                <strong>{{ t('cognitive.nav.shell.ontologyDesign') }}</strong>
+                <small>{{ t('cognitive.nav.shell.ontologyDesignDesc') }}</small>
               </span>
               <i aria-hidden="true">›</i>
             </router-link>
@@ -52,43 +44,72 @@
         </Transition>
       </div>
 
-      <CognitiveNav :collapsed="navCollapsed" />
+      <CognitiveNav :collapsed="compactNav" />
 
       <footer class="sidebar-footer">
+        <button
+          ref="copilotTrigger"
+          class="copilot-trigger"
+          type="button"
+          title="全局助手"
+          aria-label="全局助手"
+          aria-controls="global-copilot"
+          :aria-expanded="copilotOpen"
+          @click="copilotOpen = !copilotOpen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4Z" />
+            <path d="M18 2Q18 6 14 6Q18 6 18 10Q18 6 22 6Q18 6 18 2Z" />
+          </svg>
+          <span>全局助手</span>
+        </button>
         <button class="utility-icon theme-control" type="button" :title="isDark ? '切换到日间模式' : '切换到夜间模式'" :aria-label="isDark ? '切换到日间模式' : '切换到夜间模式'" @click="toggleDark()">
-          <span aria-hidden="true">{{ isDark ? '☀' : '☾' }}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path v-if="isDark" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M7.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z" />
+            <path v-else d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z" />
+          </svg>
         </button>
         <button
+          v-if="!mobile"
           class="collapse-control"
+          :aria-label="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
           type="button"
           :title="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
           @click="toggleNavigation">
-          <span aria-hidden="true">‹</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16m7-11-3 3 3 3" /></svg>
           <b>{{ navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav') }}</b>
         </button>
       </footer>
     </aside>
 
-    <section class="cognitive-main">
+    <section class="cognitive-main" :class="{ 'copilot-docked': copilotOpen && !copilotModal, 'ontology-modeling': isModeling }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
-        <router-view />
+        <router-view :key="route.name === 'CognitiveOntologyDesign' || route.name === 'CognitiveSceneViews' ? identityKey : undefined" />
       </n-config-provider>
     </section>
+    <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="copilotOpen = true" @close="closeCopilot" />
   </main>
 </template>
 
 <script setup lang="ts">
+import { parseJWT, useAuthStore } from '@dintal/auth'
 import { t } from '@dintal/i18n'
 import { useTheme } from '@dintal/design-system'
-import { onClickOutside, onKeyStroke } from '@vueuse/core'
+import { onClickOutside, onKeyStroke, useMediaQuery } from '@vueuse/core'
 import { NConfigProvider } from 'naive-ui'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
+import GlobalCopilot from '../components/GlobalCopilot.vue'
 
 const NAV_COLLAPSE_STORAGE_KEY = 'dintal-global-nav-collapsed'
 
 const route = useRoute()
+// Only invalidate the local view. Identity and permissions are checked by the server.
+const auth = useAuthStore()
+const identityKey = computed(() => {
+  const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
+  return JSON.stringify([claims?.iss, claims?.sub, claims?.tenant_id, claims?.org_id, claims?.permissions, auth.user?.roles])
+})
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {
   if (document.querySelector('link[data-modeling-styles]')) return
@@ -102,6 +123,17 @@ const { isDark, toggleDark } = useTheme()
 const sidebarRef = ref<HTMLElement | null>(null)
 const productMenuOpen = ref(false)
 const navCollapsed = ref(readCollapsedState())
+const mobile = useMediaQuery('(max-width: 760px)')
+const compactNav = computed(() => navCollapsed.value || mobile.value)
+const copilotTrigger = ref<HTMLButtonElement>()
+const copilotOpen = ref(false)
+const narrowViewport = useMediaQuery('(max-width: 1199px)')
+const copilotModal = computed(() => copilotOpen.value && narrowViewport.value)
+
+function closeCopilot(): void {
+  copilotOpen.value = false
+  nextTick(() => copilotTrigger.value?.focus())
+}
 
 onClickOutside(sidebarRef, closeProductMenu)
 onKeyStroke('Escape', closeProductMenu)
@@ -141,10 +173,10 @@ function toggleNavigation(): void {
 .cognitive-center-layout {
   position: relative;
   min-height: 100vh;
-  --cognitive-nav-expanded: 176px;
+  --cognitive-nav-expanded: 196px;
   --cognitive-nav-collapsed: 58px;
   --cognitive-sidebar-width: var(--cognitive-nav-expanded);
-  --sidebar-label-opacity: 1;
+  --copilot-width: clamp(340px, 26vw, 420px);
   --ink: #111827;
   --muted: #6b7280;
   --faint: #9ca3af;
@@ -187,147 +219,98 @@ function toggleNavigation(): void {
 
 .cognitive-center-layout.nav-collapsed {
   --cognitive-sidebar-width: var(--cognitive-nav-collapsed);
-  --sidebar-label-opacity: 0;
 }
 
 .cognitive-sidebar {
+  --nav-paper: #fff;
+  --nav-hover: #f5f7fa;
+  --nav-line: #dfe4eb;
+  --nav-ink: #172235;
+  --nav-body: #344156;
+  --nav-sub: #5b687b;
+  --nav-blue: #2156c2;
+  --nav-selected: #e6eeff;
   position: fixed;
   inset: 0 auto 0 0;
   z-index: var(--z-sticky, 1000);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: var(--cognitive-sidebar-width);
-  overflow: visible;
-  border-right: 1px solid var(--line);
-  background: var(--panel);
-  box-shadow: 7px 0 25px rgba(55, 42, 31, 0.035);
-  backdrop-filter: blur(18px);
+  border-right: 1px solid var(--nav-line);
+  background: var(--nav-paper);
+  color: var(--nav-body);
+  font: 400 14px/1.45 system-ui, sans-serif;
   transition: width 180ms ease;
-}
 
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    &:hover { background: var(--nav-hover); }
+    &[aria-expanded='true'] { background: var(--nav-selected); color: var(--nav-blue); }
+  }
+  :is(button, a):focus-visible { outline: 2px solid var(--nav-blue); outline-offset: -2px; }
+}
 .sidebar-brand {
-  position: relative;
-  height: 58px;
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  border-bottom: 1px solid var(--nav-line);
 }
-
-.sidebar-collapse {
-  position: absolute;
-  top: 20px;
-  right: 7px;
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--faint);
-  font-size: 15px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.sidebar-collapse:hover,
-.sidebar-collapse:focus-visible {
-  outline: 0;
-  background: var(--paper-2);
-  color: var(--graph);
-}
-
-.product-trigger {
-  width: 100%;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 5px 6px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 150ms ease, background 150ms ease;
-
-  &:hover,
-  &[aria-expanded='true'] {
-    border-color: var(--line);
-    background: #fff;
-  }
-
-  &:focus-visible {
-    outline: 2px solid rgba(37, 99, 235, 0.35);
-    outline-offset: 1px;
-  }
-}
-
+.product-trigger { width: 100%; height: 46px; text-align: left; }
 .brand-mark {
-  width: 30px;
-  height: 30px;
   display: grid;
   place-items: center;
   flex: 0 0 30px;
-  border-radius: 8px;
-  background: var(--graph);
+  height: 30px;
+  border-radius: 7px;
+  background: #2156c2;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
-  font-family: system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
 }
-
 .brand-copy {
   min-width: 0;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  line-height: 1.05;
-  opacity: var(--sidebar-label-opacity);
-  transition: opacity 140ms ease;
-
-  strong {
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 850;
-    white-space: nowrap;
-  }
-
+  display: grid;
+  strong { color: var(--nav-ink); font-size: 15px; }
   small {
-    margin-top: 4px;
-    color: var(--faint);
-    font-size: 7px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--nav-sub);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 }
-
-.product-caret {
-  margin-left: auto;
-  color: var(--faint);
-  font-size: 10px;
-  transition: transform 150ms ease, opacity 140ms ease;
-}
-
-.product-trigger[aria-expanded='true'] .product-caret {
-  transform: rotate(180deg);
-}
+.product-caret { margin-left: auto; color: var(--nav-sub); }
+.product-trigger[aria-expanded='true'] .product-caret { transform: rotate(180deg); }
 
 .product-menu {
   position: fixed;
   top: 9px;
   left: calc(var(--cognitive-sidebar-width) + 8px);
   z-index: 1200;
-  width: 318px;
+  width: min(318px, calc(100vw - 74px));
   padding: 9px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--panel);
+  border: 1px solid var(--nav-line);
+  border-radius: 8px;
+  background: var(--nav-paper);
   box-shadow: 0 14px 55px rgba(17, 24, 39, 0.14);
   transition: left 180ms ease;
 }
@@ -335,9 +318,9 @@ function toggleNavigation(): void {
 .product-menu-title {
   display: block;
   padding: 5px 7px 8px;
-  color: var(--faint);
-  font-size: 9px;
-  font-weight: 900;
+  color: var(--nav-sub);
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -349,36 +332,36 @@ function toggleNavigation(): void {
   align-items: center;
   padding: 9px;
   border: 1px solid transparent;
-  border-radius: 11px;
-  color: var(--muted);
+  border-radius: 6px;
+  color: var(--nav-body);
   text-decoration: none;
   transition: border-color 140ms ease, background 140ms ease;
 
   &:hover,
   &:focus-visible {
-    border-color: var(--line);
+    border-color: var(--nav-line);
     outline: none;
-    background: var(--paper-2);
+    background: var(--nav-hover);
   }
 
   strong {
     display: block;
-    color: var(--ink);
-    font-size: 11px;
-    font-weight: 850;
+    color: var(--nav-ink);
+    font-size: 14px;
+    font-weight: 600;
   }
 
   small {
     display: block;
     margin-top: 3px;
-    color: var(--faint);
-    font-size: 8px;
+    color: var(--nav-sub);
+    font-size: 12px;
     line-height: 1.35;
   }
 
   i {
-    color: var(--graph);
-    font-size: 11px;
+    color: var(--nav-blue);
+    font-size: 14px;
     font-style: normal;
   }
 }
@@ -389,139 +372,34 @@ function toggleNavigation(): void {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: var(--paper-2);
-  color: var(--graph);
+  background: var(--nav-hover);
+  color: var(--nav-blue);
   font-size: 12px;
-  font-weight: 850;
+  font-weight: 600;
 }
 
 .sidebar-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-  padding: 6px 7px;
-  border-top: 1px solid var(--line);
-}
-
-.theme-control {
-  width: 100%;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 850;
-  text-align: left;
-  cursor: pointer;
-}
-
-.theme-control:hover,
-.theme-control:focus-visible {
-  outline: 0;
-  background: var(--paper-2);
-  color: var(--graph);
-}
-
-.theme-control span {
-  width: 15px;
-  text-align: center;
-  font-size: 13px;
-}
-
-.utility-icon {
-  width: 28px;
-  height: 28px;
   display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--faint);
-  font-size: 14px;
-  cursor: pointer;
-}
+  grid-template-columns: minmax(0, 1fr) 36px;
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--nav-line);
 
-.utility-icon:hover,
-.utility-icon:focus-visible {
-  outline: 0;
-  background: var(--paper-2);
-  color: var(--graph);
-}
-
-.collapse-control {
-  width: 100%;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #6B7280;
-  font-size: 9px;
-  font-weight: 900;
-  cursor: pointer;
-
-  &:hover,
-  &:focus-visible {
-    outline: none;
-    background: var(--paper-2);
-    color: var(--graph);
+  .copilot-trigger {
+    grid-column: 1 / -1;
+    color: var(--nav-blue);
+    font-weight: 600;
+    &:hover { background: var(--nav-selected); }
   }
-
-  span {
-    font-size: 15px;
-  }
+  .theme-control { grid-column: 2; grid-row: 2; padding: 0; justify-content: center; }
+  .collapse-control b { font-weight: 400; }
 }
-
 .nav-collapsed {
-  .sidebar-brand {
-    padding: 7px;
-  }
-
-  .product-trigger {
-    justify-content: center;
-    padding: 4px;
-  }
-
-  .brand-copy,
-  .product-caret,
-  .sidebar-collapse,
-  .theme-control b,
-  .collapse-control b {
-    display: none;
-  }
-
-  .sidebar-footer {
-    padding: 6px;
-  }
-
-  .collapse-control {
-    justify-content: center;
-    padding: 0;
-
-    span {
-      transform: rotate(180deg);
-    }
-  }
-
-  .theme-control {
-    justify-content: center;
-    padding: 0;
-  }
-
-  .theme-control span {
-    font-size: 14px;
-  }
-
+  .sidebar-footer { grid-template-columns: 1fr; }
+  .theme-control { grid-column: 1; }
+  .sidebar-brand button, .sidebar-footer button { justify-content: center; padding: 0; }
+  .brand-copy, .product-caret, .copilot-trigger span, .collapse-control b { display: none; }
+  .collapse-control svg { transform: rotate(180deg); }
 }
 
 .cognitive-main {
@@ -536,6 +414,11 @@ function toggleNavigation(): void {
 
 .cognitive-provider {
   display: contents;
+}
+
+.cognitive-main.copilot-docked {
+  margin-right: var(--copilot-width);
+  overflow-x: auto;
 }
 
 .product-menu-enter-active,
@@ -678,43 +561,6 @@ function toggleNavigation(): void {
   border-bottom: 0 !important;
 }
 
-@media (max-width: 760px) {
-  .cognitive-center-layout {
-    --cognitive-sidebar-width: var(--cognitive-nav-collapsed);
-    --sidebar-label-opacity: 0;
-  }
-
-  .sidebar-brand {
-    padding: 7px;
-  }
-
-  .product-trigger {
-    justify-content: center;
-    padding: 4px;
-  }
-
-  .brand-copy,
-  .product-caret,
-  .theme-control b,
-  .collapse-control b {
-    display: none;
-  }
-
-  .product-menu {
-    left: 66px;
-    width: min(318px, calc(100vw - 74px));
-  }
-
-  .sidebar-footer {
-    padding: 5px;
-  }
-
-  .collapse-control {
-    justify-content: center;
-    padding: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .cognitive-sidebar,
   .cognitive-main,
@@ -757,48 +603,18 @@ html[data-theme='dark'] .cognitive-center-layout {
 }
 
 html[data-theme='dark'] .cognitive-sidebar {
-  border-color: #374151;
-  background: #1f2937;
-  box-shadow: 7px 0 25px rgba(0, 0, 0, 0.16);
+  --nav-paper: #171f2c;
+  --nav-hover: #202d40;
+  --nav-line: #303d50;
+  --nav-ink: #f0f4fa;
+  --nav-body: #d4dde9;
+  --nav-sub: #a4b2c7;
+  --nav-blue: #92b7ff;
+  --nav-selected: #213758;
 }
 
-html[data-theme='dark'] .cognitive-sidebar,
 html[data-theme='dark'] .cognitive-main {
   color: #f9fafb;
-}
-
-html[data-theme='dark'] .brand-copy strong,
-html[data-theme='dark'] .nav-domain-link,
-html[data-theme='dark'] .nav-project-link,
-html[data-theme='dark'] .theme-control,
-html[data-theme='dark'] .collapse-control {
-  color: #9ca3af;
-}
-
-html[data-theme='dark'] .nav-domain-link.active,
-html[data-theme='dark'] .nav-project-link.active {
-  background: #273244;
-  color: #3b82f6;
-}
-
-html[data-theme='dark'] .nav-domain-link:hover,
-html[data-theme='dark'] .nav-project-link:hover,
-html[data-theme='dark'] .theme-control:hover,
-html[data-theme='dark'] .collapse-control:hover {
-  background: #273244;
-  color: #3b82f6;
-}
-
-html[data-theme='dark'] .product-menu,
-html[data-theme='dark'] .product-option,
-html[data-theme='dark'] .product-option strong {
-  background: #1f2937;
-  color: #f9fafb;
-}
-
-html[data-theme='dark'] .sidebar-brand,
-html[data-theme='dark'] .sidebar-footer {
-  border-color: #374151;
 }
 
 html[data-theme='dark'] .cognitive-main .projects-page,

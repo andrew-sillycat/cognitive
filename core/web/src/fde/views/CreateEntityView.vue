@@ -238,6 +238,11 @@ async function handleCreate() {
     return
   }
 
+  if (result.data.status === 'pending_approval') {
+    message.success('已提交对象提案，等待审批。提案编号 ' + (result.data.approval_id || body.key))
+    goBackToEntities()
+    return
+  }
   const entityType = result.data.key || result.data.entity_type || result.data.id || body.key
   message.success('对象已创建，进入详情补充')
   router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } })

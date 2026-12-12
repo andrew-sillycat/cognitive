@@ -16,14 +16,15 @@ type ChatClient interface {
 
 // OpenAIChatClient 调用 OpenAI 兼容 /v1/chat/completions
 type OpenAIChatClient struct {
-	BaseURL   string
-	APIKey    string
-	Model     string
-	MaxTokens int
-	Client    *http.Client
+	BaseURL      string
+	APIKey       string
+	Model        string
+	MaxTokens    int
+	SystemPrompt string
+	Client       *http.Client
 }
 
-const chatSystemPrompt = `你是 DinTal 认知中心的智能助手。你的职责：
+const chatSystemPrompt = `你是 Cognitive 的智能助手。你的职责：
 1. 友好地回答用户的问候和闲聊
 2. 介绍认知中心的核心能力：业务版图（实体/关系/规则的图谱化管理）、数据供给、孪生推演、智能问答
 3. 引导用户提出具体的业务问题（如查询实体属性、关系、对比分析等）
@@ -32,16 +33,21 @@ const chatSystemPrompt = `你是 DinTal 认知中心的智能助手。你的职�
 保持简洁友好，用中文回复。`
 
 func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, error) {
-	if c.Client == nil {
-		c.Client = &http.Client{Timeout: 30 * time.Second}
+	client := c.Client
+	if client == nil {
+		client = &http.Client{Timeout: 30 * time.Second}
 	}
 	maxTokens := c.MaxTokens
 	if maxTokens == 0 {
 		maxTokens = 512
 	}
 
+	system := c.SystemPrompt
+	if system == "" {
+		system = chatSystemPrompt
+	}
 	messages := []map[string]string{
-		{"role": "system", "content": chatSystemPrompt},
+		{"role": "system", "content": system},
 		{"role": "user", "content": query},
 	}
 	body, _ := json.Marshal(map[string]any{
@@ -57,7 +63,7 @@ func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, erro
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+c.APIKey)
 
-	resp, err := c.Client.Do(req)
+	resp, err := client.Do(req)
 	if err != nil {
 		return "", fmt.Errorf("chat: request: %w", err)
 	}
@@ -70,8 +76,7 @@ func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, erro
 	var result struct {
 		Choices []struct {
 			Message struct {
-				Content          string `json:"content"`
-				ReasoningContent string `json:"reasoning_content"`
+				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
 	}
@@ -83,7 +88,7 @@ func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, erro
 	}
 	content := result.Choices[0].Message.Content
 	if content == "" {
-		content = result.Choices[0].Message.ReasoningContent
+		return "", fmt.Errorf("chat: empty answer")
 	}
 	return content, nil
 }

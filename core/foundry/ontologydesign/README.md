@@ -1,0 +1,56 @@
+# 本体管理
+
+从「构建资产 → 本体建模 → 本体管理」进入 `#/cognitive/ontology/design`。同一租户的建模人员共享当前生效模型的一份草稿。服务按租户与模型内容摘要在 `ontology_design_draft` 中保存最新状态。切换模型基线会切换对应草稿。修订号用来检测并发冲突，不提供历史版本恢复。
+
+## 操作边界
+
+- 可新增、查看、修改和删除对象类型、属性及普通关系。标识创建后固定，主键禁止删除或更改类型和必填设置。多态或重名关系需在完整模型包中编辑。
+- 「结构体」展示自定义和平台内置的复合类型。自定义类型至少声明一个字段，可通过 `struct` 或 `struct[]` 和 `struct_ref` 在属性或其他结构体中复用。内置类型只读。被引用的自定义类型保留已有字段及约束，只允许新增可选字段、修改名称和说明。服务拒绝循环引用。场景视图读取生效模型，草稿修改不会直接更新视图。
+- 保存前检查引用和模型错误。删除被引用的对象前需先处理依赖。保存、重置和导出都不会发布模型或更改业务实例。重置会丢弃当前租户在该基线上的全部草稿修改。
+- [全局助手](../../aip/copilot/README.md) 可以通过 `draft_entity` 或 `draft_relation` 在服务端读取已保存的定义。未保存的表单内容不会传给助手。会话归个人所有。
+
+## 服务端接口
+
+根路径为 `/api/cognitive/ontology-design`。身份来自服务端认证上下文。OIDC 读取需要 `factory:read`，写入、重置和导出还需要 `factory:write`，兼容 `ontology:read` 和 `ontology:write`。受信任请求头模式由上游负责鉴权和身份头清理。
+
+| 方法与相对路径 | 用途 |
+| --- | --- |
+| `GET` 根路径 | 获取草稿、变更标记、`can_write`、`base` 和 `revision` |
+| `POST /entities`、`/entities/{owner}/properties`、`/relations`、`/structs` | 新增定义。结构体用 `fields` 传完整字段数组，每项包含 `key`、`type` 及可选的 `struct_ref`、`required`、`description` |
+| `PATCH` 或 `DELETE` 上述路径追加 `/{key}` | 修改或删除对应定义 |
+| `POST /reset` | 整份草稿恢复到当前生效模型，递增修订号 |
+| `GET /export?base=…&revision=…` | 下载当前修订对应的完整 `ontology.yaml` |
+
+写请求用 JSON，含最近一次响应的 `base` 和整数 `revision`，删除和重置也需要这两个字段。编辑时提交完整的可编辑字段，见 [客户端契约](../../web/src/fde/api/ontologyDesign.api.ts)。写入成功后用服务端返回的完整草稿更新页面。遇到 `409` 应重新读取并核对修改，避免自动覆盖他人工作。`422` 会说明违反了哪项约束。
+
+### 对象类型创建向导
+
+在「本体管理 → 新建对象」中，依次选择数据来源、定义一条记录代表的业务对象、映射属性并指定主键和标题，最后逐条预览。页内入口为 `#/cognitive/ontology/design?add=entity`。对象与结构体的区别在于是否需要独立标识和引用。厂房的当前出租状态可以做成结构体。要逐份跟踪租约时，应使用租约编号区分同一厂房的首期租约和续租协议。
+
+- 载入[尽调示例模型](../../ontology/testdata/model_packs/njcb_credit_dd_sample/README.md)后，可选「尽调样例」。尝试选择「押品权证号」作为主键，会因两份租约共用一张权证被拦截。改用「租约编号」并将「租约名称」作为标题即可分别查看两份租约。
+- CSV 和 JSON 文件通过现有 `/api/cognitive/datasources/analyze-file` 接口送至当前服务器解析。界面最多检查前 100 行的主键空值和重复情况。保存仅提交定义和映射。全量唯一性需要在接入环节检查。
+- 暂不绑定来源时，可手工添加属性、引用结构体。草稿保存不导入记录、不自动生成动作、不变更访问策略。当前场景视图仍读取生效模型。
+
+流程参考 [Palantir 创建对象类型](https://www.palantir.com/docs/foundry/object-link-types/create-object-type) 中的数据来源、属性映射、主键与标题设置。Cognitive 使用独立的租户草稿保存机制。
+
+草稿返回 `object_wizard: true` 时，可向 `POST /entities` 一次提交对象、属性、主键、展示标题及可选的来源映射。任一属性校验失败时，整个草稿修订保持不变。旧版只提交主键的请求仍可使用。
+
+```json
+{
+  "base": "<当前模型摘要>",
+  "revision": 0,
+  "key": "Lease",
+  "label": "租约",
+  "data_source": "due_diligence_lease_register",
+  "primary_key": "lease_id",
+  "primary_display": "title",
+  "properties": [
+    { "key": "lease_id", "label": "租约编号", "type": "string", "required": true, "source_column": "合同编号" },
+    { "key": "title", "label": "租约名称", "type": "text", "source_column": "合同名称" }
+  ]
+}
+```
+
+主键必须指向必填的 `string` 或 `int` 属性。展示标题用于识别一条记录，可选择 `string`、`text` 或 `int`，允许与主键一致。标题和来源映射引用的属性受删除与类型变更保护。结构体仅作为属性类型引用。
+
+`data_source` 是逻辑名称。提供时主键必须映射源列，其余属性可手工补充。源列不可重复。省略数据集和所有 `source_column` 即可只建对象定义。服务保存 `bound_mappings`、`field_map` 与 `identity_map`，不连接数据集、不导入记录，也不校验源数据的主键唯一性。草稿仅回显单一来源的明确映射，绑定描述中的连接配置不回显。
