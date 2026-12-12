@@ -1,0 +1,7 @@
+﻿旧标题,操作,生效必填,网关错误,版本增量,写后有标题
+missing,replay,true,gateway: IncomingDocument.title is required,0,false
+missing,sender,true,gateway: IncomingDocument.title is required,0,false
+missing,complete,true,<nil>,1,true
+valid,replay,true,<nil>,0,true
+valid,sender,true,gateway: IncomingDocument.title is required,0,true
+valid,complete,true,<nil>,1,true

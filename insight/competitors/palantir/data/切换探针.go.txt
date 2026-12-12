@@ -1,0 +1,89 @@
+package gateway
+
+import (
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/loader"
+	sqlitestore "dintal.io/ontology/store/sqlite"
+	"maps"
+	"path/filepath"
+	"testing"
+)
+
+func TestResearchSwitch(t *testing.T) {
+	ctx := t.Context()
+	dir, err := filepath.Abs("../../model_packs/futian-oa-drafting-v0.2")
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := sqlitestore.Open(ctx, "file:research_switch?mode=memory&cache=shared")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := sqlitestore.Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	old, err := loader.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const typ = "IncomingDocument"
+	props := old.Model.EntityTypes[typ].Properties
+	title := props["title"]
+	title.Required = false
+	props["title"] = title
+	live := snapshot.NewLive(old.Model)
+	svc := snapshot.NewModelPackService(db, live, filepath.Dir(dir))
+	store := newInMemoryGatewayStore()
+	gw := NewObjectGateway(live, store)
+	requests := map[string]ObjectWriteRequest{}
+	for _, state := range []string{"missing", "valid"} {
+		for _, op := range []string{"replay", "sender", "complete"} {
+			key := state + "-" + op
+			data := map[string]any{"document_id": key, "sender": "甲"}
+			if state == "valid" {
+				data["title"] = "通知"
+			}
+			req := ObjectWriteRequest{EntityType: typ, TenantID: "research", IdentityFields: map[string]any{"document_id": key}, Props: data}
+			resp, err := gw.CreateObject(ctx, req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.ID = resp.ID
+			requests[key] = req
+		}
+	}
+	imp, err := svc.Import(ctx, &snapshot.ImportRequest{Path: dir}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sw, err := svc.SwitchActive(ctx, &snapshot.SwitchRequest{PackID: imp.PackID})
+	if err != nil || !sw.Success {
+		t.Fatal(sw, err)
+	}
+	required := live.CurrentModel().EntityTypes[typ].Properties["title"].Required
+	for _, state := range []string{"missing", "valid"} {
+		for _, op := range []string{"replay", "sender", "complete"} {
+			req := requests[state+"-"+op]
+			before, err := store.GetEntity(ctx, req.ID)
+			if err != nil || !maps.Equal(before.Props, req.Props) {
+				t.Fatal("unexpected migration", err)
+			}
+			req.Props = maps.Clone(req.Props)
+			if op != "replay" {
+				req.Props["sender"] = "乙"
+				delete(req.Props, "title")
+			}
+			if op == "complete" {
+				req.Props["title"] = "通知"
+			}
+			_, err = gw.UpdateObject(ctx, req)
+			after, e := store.GetEntity(ctx, req.ID)
+			if e != nil {
+				t.Fatal(e)
+			}
+			_, present := after.Props["title"]
+			t.Logf("SWITCH|%s|%s|%t|%v|%d|%t", state, op, required, err, after.Seq-before.Seq, present)
+		}
+	}
+}
