@@ -1,0 +1,11 @@
+﻿场景,次数,沿用首次运行ID,运行状态,规则数,本次运行累计日志,日志状态,响应日志数
+normal,1,true,completed,2,1,intent_recorded,1
+normal,2,false,completed,2,1,intent_recorded,1
+blocked,1,true,completed,2,1,gated,1
+blocked,2,false,completed,2,1,gated,1
+before,1,true,failed,2,0,none,0
+before,2,false,completed,2,1,intent_recorded,1
+after,1,true,failed,2,1,intent_recorded,0
+after,2,false,completed,2,1,intent_recorded,1
+direct,1,true,active,0,1,intent_recorded,1
+direct,2,true,active,0,2,intent_recorded,1

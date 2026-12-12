@@ -1,0 +1,74 @@
+package capability
+
+import (
+	"context"
+	"dintal.io/ontology/schema"
+	"errors"
+	"testing"
+)
+
+type researchFault struct {
+	ActionLogStore
+	after bool
+}
+
+func (f researchFault) Append(c context.Context, l []ActionLog) error {
+	if f.after {
+		if err := f.ActionLogStore.Append(c, l); err != nil {
+			return err
+		}
+	}
+	return errors.New("simulated failure")
+}
+func TestResearchAction(t *testing.T) {
+	ctx := t.Context()
+	for _, mode := range []string{"normal", "blocked", "before", "after"} {
+		m := runtimeModel()
+		if mode == "blocked" {
+			m.LegacyScenarioPolicies[0].Actions[0].Verdict = schema.VerdictHardBlock
+		}
+		rt, _, logs, _ := newRuntime(m)
+		msg := "大力发展电子信息产业，推动全区工业投资。"
+		req := CapabilityExecuteRequest{Event: runtimeEvent(), Input: msg, Facts: map[string]string{"Task.content": msg}}
+		first := ""
+		for i := 1; i <= 2; i++ {
+			rt.executor.logs = logs
+			fault := i == 1 && (mode == "before" || mode == "after")
+			if fault {
+				rt.executor.logs = researchFault{logs, mode == "after"}
+			}
+			x, err := rt.Execute(ctx, req)
+			if (err != nil) != fault || x == nil {
+				t.Fatal(mode, err)
+			}
+			if i == 1 {
+				first = x.RunID
+			}
+			r, e := rt.Trace(ctx, x.RunID)
+			if e != nil {
+				t.Fatal(e)
+			}
+			status := "none"
+			if len(r.ActionLogs) > 0 {
+				status = string(r.ActionLogs[0].Status)
+			}
+			t.Logf("ACT|%s|%d|%t|%v|%d|%d|%s|%d", mode, i, x.RunID == first, r.Status, len(r.RuleTraces), len(r.ActionLogs), status, len(x.ActionLogs))
+		}
+	}
+	rt, _, logs, runs := newRuntime(runtimeModel())
+	run := activeRun()
+	if err := runs.Create(ctx, run); err != nil {
+		t.Fatal(err)
+	}
+	for i := 1; i <= 2; i++ {
+		x, err := rt.executor.Execute(ctx, run, ActionExecuteInput{ActionRefs: []string{"action_plan_route"}})
+		if err != nil || x.IntentRecorded != 1 {
+			t.Fatal(x, err)
+		}
+		l, e := logs.ListByRun(ctx, run.ID)
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Logf("ACT|direct|%d|true|%v|0|%d|%s|%d", i, run.Status, len(l), x.Logs[0].Status, len(x.Logs))
+	}
+}
