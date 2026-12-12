@@ -347,4 +347,15 @@ operational:
 	if loadedOp.Model.Operational == nil || !loadedOp.Model.RequiresProposalWriteGate() || !loadedOp.Model.IsHumanOnlyProperty("Org", "id") {
 		t.Fatalf("operational_file not merged properly: %+v", loadedOp.Model.Operational)
 	}
+
+	// Reference L3 corporate credit due-diligence pack loads with zero modelcheck errors
+	refPath := filepath.Join("..", "testdata", "model_packs", "corporate_credit_dd", "ontology.yaml")
+	refModel, err := LoadYAML(refPath)
+	if err != nil {
+		t.Fatalf("LoadYAML corporate-credit-dd-v0.1 failed: %v", err)
+	}
+	if !refModel.RequiresProposalWriteGate() || !refModel.IsHumanOnlyRelation("actual_control") || len(refModel.EntityTypes) != 5 {
+		t.Fatalf("unexpected corporate-credit-dd-v0.1 contract: entities=%d writeGate=%v",
+			len(refModel.EntityTypes), refModel.RequiresProposalWriteGate())
+	}
 }

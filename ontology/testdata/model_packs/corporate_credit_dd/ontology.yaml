@@ -1,0 +1,388 @@
+version: "0.1.0"
+domain: corporate_credit_dd
+description: 银行对公授信尽职调查严肃核验标杆模型包（5大克制主实体 + 多态担保接口 + 强类型结构体 + 真值裁决与唯一提案写门禁）
+
+governance:
+  risk_tier: L3_HIGH_RISK_DECISION
+  domain_entities:
+    recommended_min: 5
+    recommended_max: 8
+    max_entities: 12
+  business_state:
+    max_values: 6
+    recommended_min: 3
+    recommended_max: 5
+  relation_properties:
+    max_properties: 8
+    recommended_max: 5
+
+operational:
+  case_policy:
+    isolation_scope: branch_org
+    require_sod_reviewer: true
+  artifact_policy:
+    enforce_material_catalog: true
+    allow_cross_case_reuse_auth: true
+  issue_policy:
+    require_three_layer_mitigation_on_high_risk: true
+    waiver_approver_roles:
+      - chief_risk_officer
+      - ROLE_CRO
+    high_waiver_rate_threshold: "0.20"
+  proposal_policy:
+    enforce_proposal_write_gate: true
+    human_only_relations:
+      - actual_control
+    human_only_properties:
+      - Organization.ubo_verified
+
+cognitive_domains:
+  - key: subject_governance
+    label: 授信主体与股权穿透
+  - key: credit_collateral
+    label: 授信敞口与押品担保
+  - key: financial_truth
+    label: 财报交叉印证
+
+struct_types:
+  LeaseEncumbrance:
+    alias: 押品租赁与权利负担
+    description: 内嵌于押品实体的租赁占用与查封顺位复合值结构，零图顶点膨胀
+    fields:
+      is_leased:
+        type: boolean
+        required: true
+      lessee_name:
+        type: string
+      lease_period:
+        type: struct
+        struct_ref: DateRange
+      prior_mortgage_amount:
+        type: struct
+        struct_ref: Money
+
+material_catalog:
+  - code: M01
+    name: 营业执照正副本
+    category: 主体证照
+    max_age_days: 365
+    authority_level: statutory
+  - code: M04
+    name: 公司章程与股权穿透核实书
+    category: 治理结构
+    max_age_days: 180
+    authority_level: statutory
+  - code: M09
+    name: 年度审计报告
+    category: 财务凭证
+    max_age_days: 365
+    authority_level: audited
+  - code: M20
+    name: 增值税纳税申报表
+    category: 税务核验
+    max_age_days: 90
+    authority_level: tax_filing
+  - code: M38
+    name: 人行企业征信报告
+    category: 征信敞口
+    max_age_days: 30
+    authority_level: credit_registry
+  - code: M52
+    name: 不动产权证与他项权登记证明
+    category: 抵质押物
+    max_age_days: 180
+    authority_level: property_registry
+
+interfaces:
+  - name: GuaranteeProvider
+    alias: 担保提供方多态契约
+    description: 统一抽象法人保证、自然人连带担保与抵质押物担保，避免拆分冗余角色实体
+    shared_properties:
+      - name: provider_label
+        type: string
+        required: true
+    implementations:
+      - entity_type: Organization
+        property_bindings:
+          provider_label: legal_name
+      - entity_type: NaturalPerson
+        property_bindings:
+          provider_label: full_name
+      - entity_type: CollateralAsset
+        property_bindings:
+          provider_label: asset_title
+
+entity_types:
+  Organization:
+    object_kind: entity
+    alias: 企业机构
+    natural_language_definition: 借款申请人、关联集团成员、法人股东、法人担保方及上下游交易对手统一主实体
+    cognitive_domain: subject_governance
+    conflict_strategy: conflict_gap
+    identity_fields:
+      - credit_code
+    properties:
+      credit_code:
+        type: string
+        required: true
+        description: 统一社会信用代码
+      legal_name:
+        type: string
+        required: false
+        description: 核准登记企业全称
+      registered_capital:
+        type: struct
+        struct_ref: Money
+        description: 认缴注册资本
+        truth_policy:
+          authority_order: [M01, M04]
+          resolution_strategy: exact_consensus
+          require_five_anchors: true
+          adjudication_mode: auto_if_anchored
+      is_lgfv:
+        type: boolean
+        description: 是否属于地方政府融资平台关联主体
+      fiscal_subsidy_ratio:
+        type: float
+        description: 财政补贴占营收比重（仅政信属性组激活时必填）
+      ubo_verified:
+        type: boolean
+        description: 受益所有人与实际控制人穿透核实完毕标记
+        truth_policy:
+          authority_order: [M04]
+          resolution_strategy: exact_consensus
+          require_five_anchors: true
+          adjudication_mode: human_only
+    property_groups:
+      - key: lgfv_profile
+        alias: 政信类主体专项核查扩展组
+        activate_when: "self.is_lgfv == true"
+        properties: [fiscal_subsidy_ratio]
+        required_on_active: [fiscal_subsidy_ratio]
+        slot_profile_refs: [SLOT_LGFV_EXT]
+    bound_mappings:
+      - key: map_m01_business_license
+        binds_entity: Organization
+        descriptor:
+          source_type: document
+          material_code: M01
+        identity_map:
+          unified_social_credit_code: credit_code
+        field_map:
+          unified_social_credit_code: credit_code
+          enterprise_name: legal_name
+        field_proofs:
+          unified_social_credit_code:
+            target_field: credit_code
+            proof_level: direct_proof
+            material_code: M01
+          enterprise_name:
+            target_field: legal_name
+            proof_level: direct_proof
+            material_code: M01
+          registration_authority_seal:
+            target_field: license_seal_meta
+            proof_level: artifact_metadata
+            material_code: M01
+
+  NaturalPerson:
+    object_kind: entity
+    alias: 自然人
+    natural_language_definition: 法定代表人、实际控制人（UBO）、自然人股东及连带责任保证人
+    cognitive_domain: subject_governance
+    conflict_strategy: conflict_gap
+    identity_fields:
+      - id_number_hash
+    properties:
+      id_number_hash:
+        type: string
+        required: true
+        description: 身份证件号脱敏哈希主键
+      full_name:
+        type: string
+        description: 自然人姓名
+
+  CreditFacility:
+    object_kind: entity
+    alias: 授信与债务契约
+    natural_language_definition: 本笔申报授信额度、存量银行贷款、对外或有负债及债券融资契约
+    cognitive_domain: credit_collateral
+    conflict_strategy: truth_policy
+    identity_fields:
+      - facility_code
+    properties:
+      facility_code:
+        type: string
+        required: true
+        description: 授信申报或存量合同唯一编号
+      exposure_amount:
+        type: struct
+        struct_ref: Money
+        description: 授信敞口或担保余额（跨源执行审慎孰高原则）
+        truth_policy:
+          authority_order: [M38, M09]
+          resolution_strategy: conservative_max
+          deviation_threshold: "0.05"
+          require_five_anchors: true
+          max_source_age_days: 30
+          adjudication_mode: human_confirm
+
+  CollateralAsset:
+    object_kind: entity
+    alias: 抵质押资产
+    natural_language_definition: 工业厂房、土地使用权、应收账款质押及股权质押标的物
+    cognitive_domain: credit_collateral
+    conflict_strategy: conflict_gap
+    identity_fields:
+      - cert_no
+    properties:
+      cert_no:
+        type: string
+        required: true
+        description: 权属证书编号
+      asset_title:
+        type: string
+        description: 押品坐落或标的名称
+      appraised_value:
+        type: struct
+        struct_ref: Money
+        description: 审定评估价值
+      lease_encumbrance:
+        type: struct
+        struct_ref: LeaseEncumbrance
+        description: 租赁占用与顺位权利负担
+
+  FinancialSnapshot:
+    object_kind: entity
+    alias: 财务期次快照
+    natural_language_definition: 主体特定会计期次（年报/一期报）经审计与税务交叉印证的财务截面
+    cognitive_domain: financial_truth
+    conflict_strategy: truth_policy
+    identity_fields:
+      - snapshot_key
+    properties:
+      snapshot_key:
+        type: string
+        required: true
+        description: 主体信用代码与会计期次复合键
+      operating_revenue:
+        type: struct
+        struct_ref: Money
+        description: 营业收入（审计报告与增值税申报偏差超10%自动挂起 ConflictGap）
+        truth_policy:
+          authority_order: [M09, M20]
+          resolution_strategy: priority_with_check
+          deviation_threshold: "0.10"
+          require_five_anchors: true
+          adjudication_mode: human_confirm
+      audited_revenue_cny:
+        type: float
+        description: 审计报告确认营业收入（元）
+      vat_taxable_sales_cny:
+        type: float
+        description: 增值税申报表全年应税销售额合计（元）
+
+relations:
+  - type: equity_holding
+    alias: 股权持有
+    link_kind: domain_fact
+    source_types: [Organization, NaturalPerson]
+    target_entity: Organization
+    cardinality: N:M
+    identity_props: [as_of_period]
+    properties:
+      - name: as_of_period
+        type: string
+        required: true
+        description: 股权登记截面期次
+      - name: holding_ratio
+        type: float
+        required: true
+        description: 持股比例
+
+  - type: actual_control
+    alias: 实际控制认定
+    link_kind: domain_fact
+    source_types: [Organization, NaturalPerson]
+    target_entity: Organization
+    cardinality: N:M
+    truth_policy:
+      authority_order: [M04]
+      resolution_strategy: exact_consensus
+      require_five_anchors: true
+      adjudication_mode: human_only
+    properties:
+      - name: control_path_note
+        type: string
+        description: 控制权认定路径说明
+
+  - type: provides_guarantee
+    alias: 提供担保
+    link_kind: domain_fact
+    source_entity: GuaranteeProvider
+    target_entity: CreditFacility
+    cardinality: N:M
+    identity_props: [guarantee_mode]
+    properties:
+      - name: guarantee_mode
+        type: string
+        required: true
+        description: 担保方式（连带保证/抵押/质押）
+
+  - type: has_financial_snapshot
+    alias: 拥有财务截面
+    link_kind: domain_fact
+    source_entity: Organization
+    target_entity: FinancialSnapshot
+    cardinality: "1:N"
+
+  - type: implicit_affiliation
+    alias: 隐性关联风险线索
+    link_kind: derived_clue
+    source_entity: Organization
+    target_entity: Organization
+    cardinality: N:M
+    discovery:
+      mode: rule_based
+      rule: shared_contact_or_exec_overlap
+
+slot_profiles:
+  - id: SLOT_BORROWER_BASE
+    name: 授信主体基础必收核查槽
+    target_kind: entity
+    target_ref: Organization
+    required_materials: [M01, M04, M09, M20, M38]
+    logic_refs: [L_REVENUE_TAX_CROSSCHECK]
+  - id: SLOT_GUARANTEE_PROVIDER
+    name: 多态担保提供方通用核查槽
+    target_kind: interface
+    target_ref: GuaranteeProvider
+    optional_materials: [M52, M38]
+  - id: SLOT_LGFV_EXT
+    name: 政信类主体附加收件槽
+    target_kind: property_group
+    target_ref: Organization.lgfv_profile
+    required_materials: [M09]
+
+logic:
+  - id: L_REVENUE_TAX_CROSSCHECK
+    name: 财报营收与增值税申报交叉印证规则
+    intent: 审计报告营业收入与增值税纳税申报表应税销售额的年度口径偏差不得超过10%
+    logic_type: validation
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
+    applies_to: FinancialSnapshot
+    trigger_on: on_write
+    expression: "audited_revenue_cny > 0 && ABS(audited_revenue_cny - vat_taxable_sales_cny) <= audited_revenue_cny * 0.10"
+    on_conflict: require_human_review
+
+actions:
+  - id: act_adjudicate_ubo
+    name: 签批实际控制人穿透认定
+    target_entity: Organization
+    governance:
+      requires_approval: true
+      audit_level: full
+      allowed_actor_kinds: [human]

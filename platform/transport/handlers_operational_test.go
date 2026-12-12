@@ -232,4 +232,83 @@ func TestOperationalHTTPTransport_EnforcesBranchIsolationSoDAndDefaultBlockingPr
 	if sealRec.Code != http.StatusOK || !strings.Contains(sealRec.Body.String(), "sha256:") {
 		t.Fatalf("seal case status=%d body=%s", sealRec.Code, sealRec.Body.String())
 	}
+
+	// 5. Verify management UI aggregation endpoints: overview full structure, branch/tenant isolation, 404 & 405 (M6)
+	overviewRec := doOIDC(http.MethodGet, "/api/operational/overview", rmBranch1, nil)
+	if overviewRec.Code != http.StatusOK {
+		t.Fatalf("overview status=%d body=%s", overviewRec.Code, overviewRec.Body.String())
+	}
+	var overviewPayload struct {
+		Domain                    string   `json:"domain"`
+		Version                   string   `json:"version"`
+		RiskTier                  string   `json:"risk_tier"`
+		RequiresProposalWriteGate bool     `json:"requires_proposal_write_gate"`
+		OperationalSpecActive     bool     `json:"operational_spec_active"`
+		OIDCVerified              bool     `json:"oidc_verified"`
+		CallerUserID              string   `json:"caller_user_id"`
+		CallerTenantID            string   `json:"caller_tenant_id"`
+		CallerBranchOrgID         string   `json:"caller_branch_org_id"`
+		ReservedOperationalTypes  []string `json:"reserved_operational_types"`
+		StructTypes               []struct {
+			Name    string `json:"name"`
+			Builtin bool   `json:"builtin"`
+		} `json:"struct_types"`
+		MaterialCatalog []struct {
+			Code string `json:"code"`
+		} `json:"material_catalog"`
+		EntityTypes []struct {
+			Name string `json:"name"`
+		} `json:"entity_types"`
+	}
+	if err := json.Unmarshal(overviewRec.Body.Bytes(), &overviewPayload); err != nil {
+		t.Fatalf("unmarshal overview: %v", err)
+	}
+	if overviewPayload.Domain != "credit_dd" || !overviewPayload.RequiresProposalWriteGate ||
+		!overviewPayload.OIDCVerified || overviewPayload.CallerUserID != "rm-alice" ||
+		overviewPayload.CallerTenantID != "bank-t1" || overviewPayload.CallerBranchOrgID != "branch-01" ||
+		len(overviewPayload.ReservedOperationalTypes) != 4 || len(overviewPayload.StructTypes) < 5 ||
+		len(overviewPayload.MaterialCatalog) != 1 || len(overviewPayload.EntityTypes) != 1 {
+		t.Fatalf("unexpected overview payload: %+v", overviewPayload)
+	}
+
+	// Non-GET method and unknown subpaths on overview/dossier return 405 / 404
+	if rec := doOIDC(http.MethodPost, "/api/operational/overview", rmBranch1, nil); rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("expected 405 on POST /overview, got %d", rec.Code)
+	}
+	if rec := doOIDC(http.MethodGet, "/api/operational/overview/extra", rmBranch1, nil); rec.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 on /overview/extra, got %d", rec.Code)
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/dossier", rmBranch1, nil); rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("expected 405 on POST /dossier, got %d", rec.Code)
+	}
+	if rec := doOIDC(http.MethodGet, "/api/operational/cases/non-existent-case/dossier", rmBranch1, nil); rec.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 on missing case dossier, got %d", rec.Code)
+	}
+
+	listBranch1 := doOIDC(http.MethodGet, "/api/operational/cases", rmBranch1, nil)
+	if listBranch1.Code != http.StatusOK || !strings.Contains(listBranch1.Body.String(), "case-br-1") {
+		t.Fatalf("list branch-01 cases status=%d body=%s", listBranch1.Code, listBranch1.Body.String())
+	}
+	listBranch2 := doOIDC(http.MethodGet, "/api/operational/cases", attackerBranch2, nil)
+	if listBranch2.Code != http.StatusOK || strings.Contains(listBranch2.Body.String(), "case-br-1") {
+		t.Fatalf("branch-02 list leaked branch-01 case! status=%d body=%s", listBranch2.Code, listBranch2.Body.String())
+	}
+
+	// Cross-tenant isolation (even with same branch_org_id "branch-01", another tenant bank-t2 sees empty list and 404 dossier!)
+	otherTenantSameBranch := authn.Principal{Subject: "rm-t2", TenantID: "bank-t2", OrgID: "branch-01"}
+	listOtherTenant := doOIDC(http.MethodGet, "/api/operational/cases", otherTenantSameBranch, nil)
+	if listOtherTenant.Code != http.StatusOK || strings.Contains(listOtherTenant.Body.String(), "case-br-1") {
+		t.Fatalf("cross-tenant list leaked bank-t1 case! status=%d body=%s", listOtherTenant.Code, listOtherTenant.Body.String())
+	}
+	if crossTenantDossier := doOIDC(http.MethodGet, "/api/operational/cases/case-br-1/dossier", otherTenantSameBranch, nil); crossTenantDossier.Code != http.StatusNotFound {
+		t.Fatalf("expected 404 on cross-tenant dossier read, got %d", crossTenantDossier.Code)
+	}
+
+	dossierRec := doOIDC(http.MethodGet, "/api/operational/cases/case-br-1/dossier", rmBranch1, nil)
+	if dossierRec.Code != http.StatusOK || !strings.Contains(dossierRec.Body.String(), "seal_readiness") {
+		t.Fatalf("dossier status=%d body=%s", dossierRec.Code, dossierRec.Body.String())
+	}
+	if crossDossier := doOIDC(http.MethodGet, "/api/operational/cases/case-br-1/dossier", attackerBranch2, nil); crossDossier.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 on cross-branch dossier read, got %d", crossDossier.Code)
+	}
 }

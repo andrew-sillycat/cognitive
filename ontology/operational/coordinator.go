@@ -118,6 +118,10 @@ func (c *Coordinator) GetCaseForBranch(ctx context.Context, tenantID, callerBran
 	if err != nil {
 		return nil, err
 	}
+	return c.getCaseWithSpec(ctx, spec, tenantID, callerBranchOrgID, caseID)
+}
+
+func (c *Coordinator) getCaseWithSpec(ctx context.Context, spec schema.OperationalSpecDef, tenantID, callerBranchOrgID, caseID string) (*DDCase, error) {
 	ddCase, err := c.store.GetCase(ctx, tenantID, caseID)
 	if err != nil {
 		return nil, err
@@ -170,17 +174,97 @@ func (c *Coordinator) AssignReviewer(ctx context.Context, tenantID, caseID, assi
 	return c.store.GetCase(ctx, tenantID, caseID)
 }
 
-// ListCasesForBranch 按租户与支行机构隔离策略列出案卷；在 branch_org 隔离下支行为空直接拒绝（MI-2 & MI-4）。
+// GetCaseDossier 按租户与支行机构隔离策略读取完整尽调卷宗（案卷 + 收件原件 + 问题单 + 变更提案 + 封签就绪度诊断）。
+func (c *Coordinator) GetCaseDossier(ctx context.Context, tenantID, callerBranchOrgID, caseID string) (*CaseDossier, error) {
+	_, spec, err := c.activeSpec()
+	if err != nil {
+		return nil, err
+	}
+	ddCase, err := c.getCaseWithSpec(ctx, spec, tenantID, callerBranchOrgID, caseID)
+	if err != nil {
+		return nil, err
+	}
+	artifacts, err := c.store.ListCaseArtifacts(ctx, tenantID, caseID)
+	if err != nil {
+		return nil, err
+	}
+	if artifacts == nil {
+		artifacts = []*DocumentArtifact{}
+	}
+	issues, err := c.store.ListCaseIssues(ctx, tenantID, caseID)
+	if err != nil {
+		return nil, err
+	}
+	if issues == nil {
+		issues = []*IssueAlert{}
+	}
+	proposals, err := c.store.ListCaseProposals(ctx, tenantID, caseID)
+	if err != nil {
+		return nil, err
+	}
+	if proposals == nil {
+		proposals = []*ChangeProposal{}
+	}
+
+	readiness := SealReadiness{
+		HasIndependentReviewer: !spec.CasePolicy.RequireSoDReviewer ||
+			(strings.TrimSpace(ddCase.ReviewerActorID) != "" && ddCase.ReviewerActorID != ddCase.OwnerActorID),
+		ValidStatusForSeal: ddCase.Status == schema.CaseStatusInReview ||
+			ddCase.Status == schema.CaseStatusMitigating ||
+			ddCase.Status == schema.CaseStatusReadyToSeal,
+		Blockers: []string{},
+	}
+	if ddCase.Status == schema.CaseStatusSealed {
+		readiness.Blockers = append(readiness.Blockers, "案卷已完成封签锁定")
+	} else {
+		if !readiness.ValidStatusForSeal {
+			readiness.Blockers = append(readiness.Blockers, fmt.Sprintf("当前状态为 %s，需推进至 InReview / Mitigating / ReadyToSeal", ddCase.Status))
+		}
+		if !readiness.HasIndependentReviewer {
+			readiness.Blockers = append(readiness.Blockers, "尚未由主管指派异人独立复核人（SoD）")
+		}
+	}
+	for _, iss := range issues {
+		if iss.IsUnresolvedBlocking() {
+			readiness.UnresolvedBlockingIssues++
+			readiness.Blockers = append(readiness.Blockers, fmt.Sprintf("阻断级问题单 %s (%s) 尚未核销或豁免", iss.ID, iss.GapKind))
+		}
+	}
+	for _, p := range proposals {
+		if p.Status == schema.ProposalStatusPending || p.Status == schema.ProposalStatusApplying {
+			readiness.InflightProposals++
+			readiness.Blockers = append(readiness.Blockers, fmt.Sprintf("变更提案单 %s 处于 %s 未决状态", p.ID, p.Status))
+		}
+	}
+	readiness.Ready = ddCase.Status != schema.CaseStatusSealed &&
+		readiness.ValidStatusForSeal &&
+		readiness.HasIndependentReviewer &&
+		readiness.UnresolvedBlockingIssues == 0 &&
+		readiness.InflightProposals == 0
+
+	return &CaseDossier{
+		Case:          ddCase,
+		Artifacts:     artifacts,
+		Issues:        issues,
+		Proposals:     proposals,
+		SealReadiness: readiness,
+	}, nil
+}
+
+// ListCasesForBranch 按租户与生效隔离策略列出案卷：branch_org 隔离下强制按非空调用方支行过滤；tenant 隔离下返回全租户可见案卷（Minor 4）。
 func (c *Coordinator) ListCasesForBranch(ctx context.Context, tenantID, callerBranchOrgID string) ([]*DDCase, error) {
 	_, spec, err := c.activeSpec()
 	if err != nil {
 		return nil, err
 	}
+	if spec.CasePolicy.IsolationScope != schema.CaseIsolationBranchOrg {
+		return c.store.ListCases(ctx, tenantID, "")
+	}
 	callerBranch := strings.TrimSpace(callerBranchOrgID)
 	if ctxBranch, hasCtx := CallerBranchFromContext(ctx); hasCtx {
 		callerBranch = ctxBranch
 	}
-	if spec.CasePolicy.IsolationScope == schema.CaseIsolationBranchOrg && callerBranch == "" {
+	if callerBranch == "" {
 		return nil, ErrCrossBranchAccessDenied
 	}
 	return c.store.ListCases(ctx, tenantID, callerBranch)

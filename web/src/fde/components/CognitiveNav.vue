@@ -130,6 +130,12 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         routeNames: ['CognitiveValidationCenter']
       },
       {
+        key: 'verification-desk', icon: '§', label: '核验作业台',
+        description: '尽调案卷、收件原件、风险缺口单、五锚点提案写门禁与封签工作台。',
+        to: { name: 'CognitiveVerificationDesk' },
+        routeNames: ['CognitiveVerificationDesk']
+      },
+      {
         key: 'delivery', icon: '↗', label: '交付管理',
         description: '选择 Release 与目标 Harness,生成交付包。',
         to: { name: 'CognitiveDeliveryManagement' },

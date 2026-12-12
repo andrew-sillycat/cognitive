@@ -30,7 +30,10 @@ export default defineConfig(({ command, mode }) => {
         '/api/cognitive': localServiceProxy,
         '/api/workspace': localServiceProxy,
         '/api/ai-workbench': localServiceProxy,
-        '/api/knowledge-evolution': localServiceProxy
+        '/api/knowledge-evolution': localServiceProxy,
+        '/api/operational': localServiceProxy,
+        '/api/objects': localServiceProxy,
+        '/api/relations': localServiceProxy
       }
     },
 
@@ -60,6 +63,9 @@ export default defineConfig(({ command, mode }) => {
       '/api/ask': localServiceProxy,
       '/api/ingest': localServiceProxy,
       '/api/ontology': localServiceProxy,
+      '/api/operational': localServiceProxy,
+      '/api/objects': localServiceProxy,
+      '/api/relations': localServiceProxy,
       ...baseConfig.server?.proxy
     }
   }

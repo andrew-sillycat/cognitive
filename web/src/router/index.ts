@@ -61,6 +61,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/ValidationCenterView.vue')
       },
       {
+        path: 'verification-desk',
+        name: 'CognitiveVerificationDesk',
+        component: () => import('@/fde/views/OperationalVerificationView.vue')
+      },
+      {
         path: 'enterprise-library',
         name: 'CognitiveEnterpriseOntologyLibrary',
         component: () => import('@/fde/views/EnterpriseOntologyLibraryView.vue')

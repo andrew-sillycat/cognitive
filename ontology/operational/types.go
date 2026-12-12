@@ -230,6 +230,25 @@ type ChangeProposal struct {
 	AdjudicatedAt     *time.Time        `json:"adjudicated_at,omitempty"`
 }
 
+// SealReadiness 实时诊断案卷距离允许执行 SealCase 封签的红线满足度。
+type SealReadiness struct {
+	Ready                    bool     `json:"ready"`
+	HasIndependentReviewer   bool     `json:"has_independent_reviewer"`
+	ValidStatusForSeal       bool     `json:"valid_status_for_seal"`
+	UnresolvedBlockingIssues int      `json:"unresolved_blocking_issues"`
+	InflightProposals        int      `json:"inflight_proposals"`
+	Blockers                 []string `json:"blockers"`
+}
+
+// CaseDossier 聚合单个尽调案卷及其名下全部收件原件、问题预警单、变更提案单与封签门禁就绪度。
+type CaseDossier struct {
+	Case          *DDCase             `json:"case"`
+	Artifacts     []*DocumentArtifact `json:"artifacts"`
+	Issues        []*IssueAlert       `json:"issues"`
+	Proposals     []*ChangeProposal   `json:"proposals"`
+	SealReadiness SealReadiness       `json:"seal_readiness"`
+}
+
 // RuleWaiverTelemetry 规则特批豁免率遥测结果（当豁免率超过 HighWaiverRateThreshold 时触发制度复核预警）。
 type RuleWaiverTelemetry struct {
 	TenantID             string  `json:"tenant_id"`

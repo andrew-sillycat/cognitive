@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"sort"
 	"strings"
 
 	"dintal.io/harvest/platform/authn"
@@ -18,10 +19,6 @@ import (
 const headerBranchOrgID = "X-Branch-Org-Id"
 
 func (s *server) handleOperational(w http.ResponseWriter, r *http.Request) {
-	if s.deps.Operational == nil {
-		writeJSONStatus(w, http.StatusServiceUnavailable, map[string]string{"error": "operational coordinator not configured"})
-		return
-	}
 	// B1: 统一将已认证的支行机构 ID 绑定进 Context，覆盖全部读写改子路由，绝不信任 URL query 参数。
 	r = r.WithContext(operational.WithCallerBranch(r.Context(), resolveAuthenticatedBranchOrg(r)))
 
@@ -29,6 +26,24 @@ func (s *server) handleOperational(w http.ResponseWriter, r *http.Request) {
 	parts := strings.Split(sub, "/")
 	if len(parts) == 0 || parts[0] == "" {
 		writeJSONStatus(w, http.StatusNotFound, map[string]string{"error": "unknown operational endpoint"})
+		return
+	}
+
+	if parts[0] == "overview" {
+		if len(parts) != 1 {
+			writeJSONStatus(w, http.StatusNotFound, map[string]string{"error": "unknown operational endpoint"})
+			return
+		}
+		if r.Method != http.MethodGet {
+			writeJSONStatus(w, http.StatusMethodNotAllowed, map[string]string{"error": "method not allowed"})
+			return
+		}
+		s.handleOperationalOverview(w, r)
+		return
+	}
+
+	if s.deps.Operational == nil {
+		writeJSONStatus(w, http.StatusServiceUnavailable, map[string]string{"error": "operational coordinator not configured"})
 		return
 	}
 
@@ -54,6 +69,20 @@ func (s *server) handleOperational(w http.ResponseWriter, r *http.Request) {
 
 func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, tail []string) {
 	if len(tail) == 0 {
+		if r.Method == http.MethodGet {
+			tenantID := resolveAuthenticatedTenant(r, r.URL.Query().Get("tenant_id"))
+			branchID := resolveAuthenticatedBranchOrg(r)
+			cases, err := s.deps.Operational.ListCasesForBranch(r.Context(), tenantID, branchID)
+			if err != nil {
+				writeOperationalError(w, err)
+				return
+			}
+			if cases == nil {
+				cases = []*operational.DDCase{}
+			}
+			writeJSONStatus(w, http.StatusOK, map[string]any{"cases": cases, "total": len(cases)})
+			return
+		}
 		if r.Method != http.MethodPost {
 			writeJSONStatus(w, http.StatusMethodNotAllowed, map[string]string{"error": "method not allowed"})
 			return
@@ -92,6 +121,22 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 			return
 		}
 		writeJSONStatus(w, http.StatusOK, res)
+		return
+	}
+
+	if len(tail) == 2 && tail[1] == "dossier" {
+		if r.Method != http.MethodGet {
+			writeJSONStatus(w, http.StatusMethodNotAllowed, map[string]string{"error": "method not allowed"})
+			return
+		}
+		tenantID := resolveAuthenticatedTenant(r, r.URL.Query().Get("tenant_id"))
+		branchID := resolveAuthenticatedBranchOrg(r)
+		dossier, err := s.deps.Operational.GetCaseDossier(r.Context(), tenantID, branchID, caseID)
+		if err != nil {
+			writeOperationalError(w, err)
+			return
+		}
+		writeJSONStatus(w, http.StatusOK, dossier)
 		return
 	}
 
@@ -285,6 +330,173 @@ func (s *server) handleOperationalWaiverTelemetry(w http.ResponseWriter, r *http
 		return
 	}
 	writeJSONStatus(w, http.StatusOK, res)
+}
+
+func (s *server) handleOperationalOverview(w http.ResponseWriter, r *http.Request) {
+	var model *schema.OntologyModel
+	if s.deps.Snapshot != nil {
+		model = s.deps.Snapshot.CurrentModel()
+	}
+	if model == nil {
+		writeJSONStatus(w, http.StatusServiceUnavailable, map[string]string{"error": "ontology model snapshot unavailable"})
+		return
+	}
+	opSpec, opActive := model.EffectiveOperationalSpec()
+	riskTier := ""
+	if model.Governance != nil {
+		riskTier = model.Governance.RiskTier
+	}
+
+	type entitySummary struct {
+		Name             string   `json:"name"`
+		Alias            string   `json:"alias"`
+		ObjectKind       string   `json:"object_kind"`
+		IdentityFields   []string `json:"identity_fields"`
+		ConflictStrategy string   `json:"conflict_strategy"`
+		PropertyNames    []string `json:"property_names"`
+		HumanOnlyProps   []string `json:"human_only_props"`
+	}
+	entityNames := make([]string, 0, len(model.EntityTypes))
+	for name := range model.EntityTypes {
+		entityNames = append(entityNames, name)
+	}
+	sort.Strings(entityNames)
+	entities := make([]entitySummary, 0, len(entityNames))
+	for _, name := range entityNames {
+		et := model.EntityTypes[name]
+		pnames := make([]string, 0, len(et.Properties))
+		humanOnly := make([]string, 0)
+		for pk := range et.Properties {
+			pnames = append(pnames, pk)
+			if model.IsHumanOnlyProperty(name, pk) {
+				humanOnly = append(humanOnly, pk)
+			}
+		}
+		sort.Strings(pnames)
+		sort.Strings(humanOnly)
+		entities = append(entities, entitySummary{
+			Name:             name,
+			Alias:            firstNonEmptyOp(et.Alias, name),
+			ObjectKind:       firstNonEmptyOp(et.ObjectKind, schema.ObjectKindEntity),
+			IdentityFields:   et.IdentityFields,
+			ConflictStrategy: et.ConflictStrategy,
+			PropertyNames:    pnames,
+			HumanOnlyProps:   humanOnly,
+		})
+	}
+
+	type relationSummary struct {
+		Type          string   `json:"type"`
+		Alias         string   `json:"alias"`
+		LinkKind      string   `json:"link_kind"`
+		SourceEntity  string   `json:"source_entity,omitempty"`
+		SourceTypes   []string `json:"source_types,omitempty"`
+		TargetEntity  string   `json:"target_entity,omitempty"`
+		TargetTypes   []string `json:"target_types,omitempty"`
+		IdentityProps []string `json:"identity_props,omitempty"`
+		HumanOnly     bool     `json:"human_only"`
+	}
+	relations := make([]relationSummary, 0, len(model.Relations))
+	for _, rel := range model.Relations {
+		relations = append(relations, relationSummary{
+			Type:          rel.Type,
+			Alias:         firstNonEmptyOp(rel.Alias, rel.Type),
+			LinkKind:      firstNonEmptyOp(rel.LinkKind, schema.LinkKindDomainFact),
+			SourceEntity:  rel.SourceEntity,
+			SourceTypes:   rel.SourceTypes,
+			TargetEntity:  rel.TargetEntity,
+			TargetTypes:   rel.TargetTypes,
+			IdentityProps: rel.IdentityProps,
+			HumanOnly:     model.IsHumanOnlyRelation(rel.Type),
+		})
+	}
+
+	type structSummary struct {
+		Name       string   `json:"name"`
+		Alias      string   `json:"alias"`
+		Builtin    bool     `json:"builtin"`
+		FieldNames []string `json:"field_names"`
+	}
+	structSummaries := make([]structSummary, 0)
+	builtins := schema.BuiltinStructTypes()
+	builtinNames := make([]string, 0, len(builtins))
+	for name := range builtins {
+		builtinNames = append(builtinNames, name)
+	}
+	sort.Strings(builtinNames)
+	for _, name := range builtinNames {
+		st := builtins[name]
+		fnames := make([]string, 0, len(st.Fields))
+		for fk := range st.Fields {
+			fnames = append(fnames, fk)
+		}
+		sort.Strings(fnames)
+		structSummaries = append(structSummaries, structSummary{Name: name, Alias: st.Alias, Builtin: true, FieldNames: fnames})
+	}
+	customStructNames := make([]string, 0, len(model.StructTypes))
+	for name := range model.StructTypes {
+		customStructNames = append(customStructNames, name)
+	}
+	sort.Strings(customStructNames)
+	for _, name := range customStructNames {
+		st := model.StructTypes[name]
+		fnames := make([]string, 0, len(st.Fields))
+		for fk := range st.Fields {
+			fnames = append(fnames, fk)
+		}
+		sort.Strings(fnames)
+		structSummaries = append(structSummaries, structSummary{Name: name, Alias: st.Alias, Builtin: false, FieldNames: fnames})
+	}
+
+	type interfaceSummary struct {
+		Name             string   `json:"name"`
+		Alias            string   `json:"alias"`
+		SharedProperties []string `json:"shared_properties"`
+		Implementations  []string `json:"implementations"`
+	}
+	ifaceSummaries := make([]interfaceSummary, 0, len(model.Interfaces))
+	for _, iface := range model.Interfaces {
+		spNames := make([]string, 0, len(iface.SharedProperties))
+		for _, sp := range iface.SharedProperties {
+			spNames = append(spNames, sp.Name)
+		}
+		implNames := make([]string, 0, len(iface.Implementations))
+		for _, impl := range iface.Implementations {
+			implNames = append(implNames, impl.EntityType)
+		}
+		ifaceSummaries = append(ifaceSummaries, interfaceSummary{
+			Name:             iface.Name,
+			Alias:            firstNonEmptyOp(iface.Alias, iface.Name),
+			SharedProperties: spNames,
+			Implementations:  implNames,
+		})
+	}
+
+	_, authVerified := authn.PrincipalFromContext(r.Context())
+	writeJSONStatus(w, http.StatusOK, map[string]any{
+		"domain":                       model.Domain,
+		"version":                      model.Version,
+		"risk_tier":                    riskTier,
+		"requires_proposal_write_gate": model.RequiresProposalWriteGate(),
+		"operational_spec_active":      opActive,
+		"operational_spec":             opSpec,
+		"oidc_verified":                authVerified,
+		"caller_user_id":               resolveAuthenticatedActorID(r, ""),
+		"caller_tenant_id":             resolveAuthenticatedTenant(r, ""),
+		"caller_branch_org_id":         resolveAuthenticatedBranchOrg(r),
+		"reserved_operational_types": []string{
+			schema.OperationalTypeDDCase,
+			schema.OperationalTypeDocumentArtifact,
+			schema.OperationalTypeIssueAlert,
+			schema.OperationalTypeChangeProposal,
+		},
+		"struct_types":     structSummaries,
+		"interfaces":       ifaceSummaries,
+		"material_catalog": model.MaterialCatalog,
+		"slot_profiles":    model.SlotProfiles,
+		"entity_types":     entities,
+		"relations":        relations,
+	})
 }
 
 func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Request, tail []string) {
