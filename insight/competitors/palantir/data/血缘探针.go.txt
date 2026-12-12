@@ -1,0 +1,82 @@
+package gateway
+
+import (
+	"context"
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/provenance"
+	"dintal.io/ontology/schema"
+	sqlstore "dintal.io/ontology/store/sqlite"
+	"errors"
+	"testing"
+)
+
+type researchUnavailable struct{}
+
+var researchErr = errors.New("simulated evidence failure")
+
+func (researchUnavailable) Record(context.Context, *provenance.Provenance) error { return researchErr }
+func TestResearchLineage(t *testing.T) {
+	ctx := t.Context()
+	db, err := sqlstore.Open(ctx, "file:lineage_research?mode=memory&cache=shared")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if err := sqlstore.Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	adapter := NewRegistryGatewayAdapter(sqlstore.NewRegistryStore(db))
+	ps := sqlstore.NewProvenanceStore(db)
+	model := &schema.OntologyModel{Version: "1", Domain: "demo", EntityTypes: map[string]schema.EntityTypeDef{"Lease": {IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"code": {Type: "string", Required: true}, "state": {Type: "string"}}}}}
+	gw := NewObjectGateway(snapshot.NewLive(model), adapter)
+	for _, mode := range []string{"change", "same", "failure"} {
+		req := ObjectWriteRequest{ID: mode, EntityType: "Lease", TenantID: "demo", IdentityFields: map[string]any{"code": mode}}
+		for i := 0; i < 3; i++ {
+			gw.SetProvenanceRecorder(ps)
+			if mode == "failure" && i == 1 {
+				gw.SetProvenanceRecorder(researchUnavailable{})
+			}
+			value, src := "vacant", "M1"
+			if i > 0 {
+				src = "M2"
+				if mode != "same" {
+					value = "leased"
+				}
+			}
+			req.Props = map[string]any{"code": mode, "state": value}
+			req.Provenance = &provenance.Provenance{PropertyName: "state", Origin: provenance.Origin{SourceID: "demo", RawItemID: src, EvidenceLocator: src}}
+			if i == 0 {
+				_, err = gw.CreateObject(ctx, req)
+			} else {
+				_, err = gw.UpdateObject(ctx, req)
+			}
+			if err != nil && !errors.Is(err, researchErr) {
+				t.Fatal(mode, i, err)
+			}
+			failed := err != nil
+			if failed != (mode == "failure" && i == 1) {
+				t.Fatal("failure mismatch")
+			}
+			obj, e := adapter.GetEntity(ctx, mode)
+			if e != nil || obj == nil {
+				t.Fatal(e)
+			}
+			all, e := ps.GetByEntity(ctx, mode)
+			if e != nil {
+				t.Fatal(e)
+			}
+			hasM2 := false
+			for _, item := range all {
+				if item.Origin.RawItemID == "M2" {
+					hasM2 = true
+				}
+			}
+			one, e := ps.GetByProperty(ctx, mode, "state")
+			if e != nil || one == nil {
+				t.Fatal(e)
+			}
+			t.Logf("LIN|%s|%d|%s|%t|%v|%d|%d|%t|%s", mode, i, src, failed, obj.Props["state"], obj.Seq, len(all), hasM2, one.Origin.RawItemID)
+		}
+	}
+}

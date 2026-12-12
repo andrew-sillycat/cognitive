@@ -1,0 +1,10 @@
+﻿场景,步骤,输入材料,报错,回读状态,版本,证据数,含M2,属性查询材料
+change,0,M1,false,vacant,1,1,false,M1
+change,1,M2,false,leased,2,2,true,M1
+change,2,M2,false,leased,2,2,true,M1
+same,0,M1,false,vacant,1,1,false,M1
+same,1,M2,false,vacant,1,1,false,M1
+same,2,M2,false,vacant,1,1,false,M1
+failure,0,M1,false,vacant,1,1,false,M1
+failure,1,M2,true,leased,2,1,false,M1
+failure,2,M2,false,leased,2,1,false,M1
