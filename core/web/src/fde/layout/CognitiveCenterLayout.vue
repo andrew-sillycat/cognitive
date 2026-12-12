@@ -1,5 +1,9 @@
 <template>
-  <div class="cognitive-center-layout" :class="{ 'has-ontology': inOntology, 'compact-ontology': compactOntology }">
+  <div class="cognitive-center-layout" :class="{
+    'has-ontology': inOntology,
+    'with-ontology-rail': inOntology && !mobileOntology,
+    'compact-ontology': compactOntology
+  }">
     <header class="cognitive-topbar" :inert="copilotModal">
       <div v-if="!inOntology || !mobileOntology" class="brand" :title="t('cognitive.nav.brandName')">
         <svg aria-hidden="true" viewBox="0 0 28 28" width="26" height="26">
@@ -102,7 +106,7 @@ const copilotModal = computed(() => copilotOpen.value && narrowViewport.value)
 const copilotDocked = computed(() => copilotOpen.value && !narrowViewport.value)
 
 const collapseOntology = ref(false)
-const mobileOntology = useMediaQuery('(max-width: 860px)')
+const mobileOntology = useMediaQuery('(max-width: 599px)')
 const compactOntology = computed(() => !mobileOntology.value && (collapseOntology.value || copilotDocked.value))
 
 function enterApp() {
@@ -267,11 +271,9 @@ function syncThemeAttribute(dark: boolean): void {
   :deep(:focus) { scroll-margin-top: calc(var(--app-header-height) + 8px); }
 }
 
-.has-ontology { --ontology-width: 208px; }
+.with-ontology-rail { --ontology-width: clamp(152px, 20vw, 208px); }
 .compact-ontology { --ontology-width: 58px; }
-@media (min-width: 861px) {
-  .has-ontology .cognitive-main { margin-left: var(--ontology-width); }
-}
+.with-ontology-rail .cognitive-main { margin-left: var(--ontology-width); }
 .has-ontology .cognitive-main :deep(.business-map-page) { height: var(--app-content-height); }
 .has-ontology .cognitive-provider > :deep(:is(.functions-page, .value-types-page, .journey-catalog-page)) {
   min-height: var(--app-content-height);

@@ -8,6 +8,7 @@ const origin = 'http://127.0.0.1:' + (process.env.VITE_PORT || '5175')
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
 try {
   const desktop = { width: 1366, height: 820 }
+  const tablet = { width: 800, height: 1204 }
   const mobile = { width: 390, height: 844 }
   const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light', locale: 'zh-CN', viewport: desktop })
   page.setDefaultTimeout(8000)
@@ -29,6 +30,23 @@ try {
   const features = page.getByRole('navigation', { name: '本体功能', exact: true })
   const feature = name => features.getByRole('link', { name, exact: true })
   const featureToggle = button('本体功能')
+  const featureNames = ['本体总览', '对象类型', '关系类型', '结构体', '值类型', '规则', '行动', '函数', '业务旅程']
+  const rail = page.locator('aside#ontology-features')
+  const expectExpandedRail = async name => {
+    await expectFeature(name)
+    await featureToggle.waitFor({ state: 'hidden' })
+    await button('收起本体功能栏').waitFor()
+    assert.equal(await features.getByRole('link').count(), featureNames.length)
+    for (const label of featureNames) {
+      const text = feature(label).getByText(label, { exact: true })
+      await text.waitFor()
+      assert.ok(await text.evaluate(el => el.scrollWidth <= el.clientWidth), label + ' is clipped')
+    }
+    const box = await rail.boundingBox()
+    const main = await page.locator('main.cognitive-main').boundingBox()
+    assert.ok(box.x >= 0 && box.x + box.width <= main.x, 'The ontology rail must sit to the left of the main content')
+    return box.width
+  }
   const expectFeature = async name => {
     const selected = features.locator('a[aria-current="page"]')
     await selected.and(feature(name)).waitFor()
@@ -92,12 +110,12 @@ try {
     await page.waitForURL(url => new URLSearchParams(url.hash.split('?')[1]).get('category') === category)
     await search.waitFor()
     checkContext(page.url())
-    if (page.viewportSize().width <= 860) await features.waitFor({ state: 'hidden' })
+    if (await featureToggle.isVisible()) await features.waitFor({ state: 'hidden' })
     else await expectFeature(name)
   }
   await search.waitFor()
   await expectFeature('对象类型')
-  for (const name of ['本体总览', '对象类型', '关系类型', '结构体', '值类型', '规则', '行动', '函数', '业务旅程']) {
+  for (const name of featureNames) {
     await feature(name).waitFor()
     checkContext(await feature(name).getAttribute('href'))
   }
@@ -189,16 +207,22 @@ try {
   await search.waitFor()
   await search.clear()
 
-  for (const viewport of [desktop, mobile]) {
+  for (const viewport of [desktop, tablet, mobile]) {
     await page.setViewportSize(viewport)
-    const narrow = viewport === mobile
+    const drawer = viewport === mobile
+    const modalCopilot = viewport !== desktop
     for (const theme of ['light', 'dark']) {
       if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('.theme-control').click()
       await page.locator('html[data-theme=' + theme + ']').waitFor()
       const prefix = 'flat-' + viewport.width + '-' + theme
-      await shot(prefix + '-catalog')
-      if (narrow) {
+      if (drawer) {
+        await featureToggle.waitFor()
         await features.waitFor({ state: 'hidden' })
+      } else {
+        await expectExpandedRail('对象类型')
+      }
+      await shot(prefix + '-catalog')
+      if (drawer) {
         await featureToggle.click()
         await expectFeature('对象类型')
         await shot(prefix + '-ontology-nav')
@@ -209,18 +233,25 @@ try {
         await featureToggle.click()
         await expectFeature('关系类型')
         await selectCategory('对象类型', 'entity')
-      } else {
-        await expectFeature('对象类型')
+      } else if (viewport === tablet) {
+        await selectCategory('关系类型', 'relation')
+        const width = await expectExpandedRail('关系类型')
+        await button('收起本体功能栏').click()
+        await button('展开本体功能栏').waitFor()
+        assert.ok((await rail.boundingBox()).width < width, 'Collapsing the rail should make room for the catalog')
+        await selectCategory('对象类型', 'entity')
+        await button('展开本体功能栏').click()
+        assert.equal(await expectExpandedRail('对象类型'), width)
       }
       await openSwitcher('本体管理')
       await shot(prefix + '-switcher')
       await cancelSwitcher()
       await button('全局助手').click()
       await copilot.waitFor()
-      assert.equal(await copilot.getAttribute('aria-modal'), narrow ? 'true' : null)
+      assert.equal(await copilot.getAttribute('aria-modal'), modalCopilot ? 'true' : null)
       await nav.waitFor({ state: 'hidden' })
       await shot(prefix + '-copilot')
-      if (narrow) {
+      if (modalCopilot) {
         await page.locator('#global-copilot:focus-within').waitFor()
         await page.keyboard.press('Escape')
       } else {
@@ -228,6 +259,15 @@ try {
       }
       await copilot.waitFor({ state: 'hidden' })
       await expectFocus(button('全局助手'))
+      if (viewport === tablet) {
+        await expectExpandedRail('对象类型')
+        await company.click()
+        await page.waitForURL(/copilotEntity=Organization/)
+        await details.waitFor()
+        await expectExpandedRail('对象类型')
+        await button('← 返回对象列表').click()
+        await search.waitFor()
+      }
     }
   }
   await page.setViewportSize(desktop)

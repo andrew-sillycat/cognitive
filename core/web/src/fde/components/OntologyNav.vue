@@ -158,6 +158,10 @@ small { margin-left: auto; color: var(--nav-sub); font-size: 12px; font-variant-
 a[aria-current="page"] small { color: inherit; }
 :is(button, a):focus-visible { outline: 2px solid var(--nav-blue); outline-offset: -2px; }
 .compress { color: var(--nav-sub); font-size: 13px; margin-top: 8px; }
+@media (max-width: 960px) {
+  aside .rail-content { padding-inline: 8px; }
+  aside:not(.compact) :is(a, button) { gap: 8px; padding-inline: 8px; }
+}
 .compact .rail-content { padding-inline: 8px; }
 .compact :is(a, button), .open-drawer, .drawer-head button { padding: 0; justify-content: center; }
 .open-drawer { width: 36px; order: -1; flex: none; }

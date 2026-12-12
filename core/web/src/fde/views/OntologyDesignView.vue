@@ -563,14 +563,23 @@ th:last-child,td:last-child { text-align: right; padding-right: 19px; }
 .empty { text-align: center; padding: 30px 12px; }
 @container (max-width: 710px) {
   .catalog-bar { padding: 12px 14px; }
-  .columns { display: none; }
-  .item { display: flex; flex-wrap: wrap; padding: 14px 34px 14px 14px; position: relative; gap: 6px 14px; font-size: 12px; }
-  .name { width: 100%; }
-  .arrow-icon { position: absolute; right: 12px; }
+  .bar .toolbar { gap: 6px; }
+  .bar .toolbar button { padding-inline: 9px; }
+  .item, .columns {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 66px 70px 16px;
+    gap: 10px;
+    padding-inline: 14px;
+  }
   .summary { padding: 16px; }
   .section-head { padding: 12px 14px; }
   .endpoints { padding: 0 12px 16px; gap: 8px; }
   .endpoints button { padding: 10px; }
+}
+@container (max-width: 539px) {
+  .columns { display: none; }
+  .item { display: flex; flex-wrap: wrap; padding: 14px 34px 14px 14px; position: relative; gap: 6px 14px; font-size: 12px; }
+  .name { width: 100%; }
+  .arrow-icon { position: absolute; right: 12px; }
 }
 @container (max-width: 440px) {
   thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
