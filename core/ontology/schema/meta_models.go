@@ -12,6 +12,11 @@ type RelationDef struct {
 	TargetTypes   []string              `yaml:"target_types,omitempty" json:"target_types,omitempty"` // 受控联合终点类型（与 TargetEntity 二选一）
 	Cardinality   string                `yaml:"cardinality"`
 	Direction     string                `yaml:"direction,omitempty"`
+	ForwardLabel  string                `yaml:"forward_label,omitempty" json:"forward_label,omitempty"`
+	ReverseLabel  string                `yaml:"reverse_label,omitempty" json:"reverse_label,omitempty"`
+	ForwardAPI    string                `yaml:"forward_api,omitempty" json:"forward_api,omitempty"`
+	ReverseAPI    string                `yaml:"reverse_api,omitempty" json:"reverse_api,omitempty"`
+	Mapping       *RelationMappingDef   `yaml:"mapping,omitempty" json:"mapping,omitempty"`
 	Timeline      bool                  `yaml:"timeline,omitempty"`
 	IdentityProps []string              `yaml:"identity_props,omitempty" json:"identity_props,omitempty"` // 同对主体间区分多条同类型边的业务属性（如 period / role / contract_no）
 	TruthPolicy   *TruthPolicyDef       `yaml:"truth_policy,omitempty" json:"truth_policy,omitempty"`
@@ -20,6 +25,18 @@ type RelationDef struct {
 	Properties    []RelationPropDef     `yaml:"properties,omitempty"`
 	AnswerView    *RelationAnswerView   `yaml:"answer_view,omitempty"`
 	Projections   []ProjectionDef       `yaml:"projections,omitempty"`
+}
+
+// RelationMappingDef describes how to identify the two ends of a relation.
+// It carries logical identifiers only. Saving a definition never ingests edges.
+type RelationMappingDef struct {
+	Mode         string `yaml:"mode" json:"mode"` // direct | join_table | foreign_key | backing_object
+	Dataset      string `yaml:"dataset,omitempty" json:"dataset,omitempty"`
+	SourceField  string `yaml:"source_field,omitempty" json:"source_field,omitempty"`
+	TargetField  string `yaml:"target_field,omitempty" json:"target_field,omitempty"`
+	BridgeEntity string `yaml:"bridge_entity,omitempty" json:"bridge_entity,omitempty"`
+	SourceLink   string `yaml:"source_link,omitempty" json:"source_link,omitempty"`
+	TargetLink   string `yaml:"target_link,omitempty" json:"target_link,omitempty"`
 }
 
 // RelationAnswerView 关系的答案输出契约

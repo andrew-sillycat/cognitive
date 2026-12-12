@@ -48,6 +48,10 @@ func apply(m *schema.OntologyModel, c Change) error {
 	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
 		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
 	}
+	if c.Kind != "relation" && (c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
+		c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil) {
+		return invalid("仅关系允许指定关系配置")
+	}
 	c.Label = nonempty(c.Label, c.Key)
 	// Some imported packs have pre-existing findings. Do not allow an edit to
 	// introduce a new broken reference, or force unrelated repairs in this form.
@@ -142,6 +146,9 @@ func changeProperty(m *schema.OntologyModel, c Change) error {
 	if err := checkExistence(c, exists); err != nil {
 		return err
 	}
+	if !exists && relationAPIInUse(m, c.Owner, c.Key, "") {
+		return invalid("属性 %s.%s 与关系 API 重名", c.Owner, c.Key)
+	}
 	if c.Type == p.Type && c.StructRef == "" && schema.IsStructTypeRef(c.Type) {
 		c.StructRef = p.StructRef
 	}
@@ -198,34 +205,34 @@ func changeProperty(m *schema.OntologyModel, c Change) error {
 	return nil
 }
 
-func changeRelation(m *schema.OntologyModel, c Change) error {
+func findRelation(m *schema.OntologyModel, key string) (int, int) {
 	index, count := -1, 0
 	for i, rel := range m.Relations {
-		if rel.Type == c.Key {
+		if rel.Type == key {
 			index = i
 			count++
 		}
 	}
+	return index, count
+}
+
+func changeRelation(m *schema.OntologyModel, c Change) error {
+	index, count := findRelation(m, c.Key)
 	if err := checkExistence(c, count > 0); err != nil {
 		return err
 	}
-	r := schema.RelationDef{Type: c.Key}
+	prev := schema.RelationDef{Type: c.Key}
 	if index >= 0 {
-		r = m.Relations[index]
-		if readonly(m, r, count) {
+		prev = m.Relations[index]
+		if readonly(m, prev, count) {
 			return invalid("多态或重名关系请在完整模型包中编辑")
 		}
-		if c.Action == "delete" || c.Source != r.SourceEntity || c.Target != r.TargetEntity || c.Cardinality != r.Cardinality {
+		if c.Action == "delete" {
 			if dep := dependency(m, c); dep != "" {
 				return invalid("关系 %s 仍被 %s 引用", c.Key, dep)
 			}
-			if c.Action == "delete" {
-				m.Relations = slices.Delete(m.Relations, index, index+1)
-				return nil
-			}
-			if r.Derivation.Mode != "" || r.Discovery.Rule != "" || r.TruthPolicy != nil {
-				return invalid("关系包含派生或核验规则，不能直接更换端点或基数")
-			}
+			m.Relations = slices.Delete(m.Relations, index, index+1)
+			return nil
 		}
 	}
 	for _, k := range []string{c.Source, c.Target} {
@@ -233,18 +240,18 @@ func changeRelation(m *schema.OntologyModel, c Change) error {
 			return invalid("关系端点对象 %q 不存在", k)
 		}
 	}
-	switch c.Cardinality {
-	case "1:1", "1:N", "N:1", "N:M", "M:N", "one_to_one", "one_to_many", "many_to_one", "many_to_many":
-	default:
-		if index < 0 || c.Cardinality != r.Cardinality {
-			return invalid("关系基数无效")
-		}
+	if cardinality(c.Cardinality) == "" && (index < 0 || c.Cardinality != prev.Cardinality) {
+		return invalid("关系基数无效")
 	}
+	r := prev
 	r.Alias = c.Label
 	r.Description = c.Description
 	r.SourceEntity = c.Source
 	r.TargetEntity = c.Target
 	r.Cardinality = c.Cardinality
+	if err := editRelation(m, c, prev, &r); err != nil {
+		return err
+	}
 	if index < 0 {
 		m.Relations = append(m.Relations, r)
 	} else {

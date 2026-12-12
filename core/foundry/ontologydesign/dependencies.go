@@ -108,11 +108,29 @@ func dependency(m *schema.OntologyModel, c Change) string {
 		}
 	}
 	for _, r := range m.Relations {
+		if b := r.Mapping; b != nil {
+			if b.Mode == "backing_object" && (c.Kind == "relation" && (key == b.SourceLink || key == b.TargetLink) ||
+				c.Kind == "entity" && key == b.BridgeEntity) ||
+				b.Mode == "foreign_key" && c.Kind == "property" && (key == r.SourceEntity+"."+b.SourceField || key == r.TargetEntity+"."+b.TargetField) {
+				return "关系映射 " + r.Type
+			}
+		}
+		if c.Kind == "relation" && r.Type != key && (mentions(r.Derivation.Rule) || mentions(r.Discovery.Rule)) {
+			return "关系规则 " + r.Type
+		}
 		if c.Kind == "property" {
 			src := r.SourceEntity == c.Owner || slices.Contains(r.SourceTypes, c.Owner)
 			dst := r.TargetEntity == c.Owner || slices.Contains(r.TargetTypes, c.Owner)
-			if src && r.Derivation.SourceProperty == c.Key || dst && r.Derivation.TargetProperty == c.Key || ref(r.Derivation.SourceProperty) || ref(r.Derivation.TargetProperty) {
+			if src && r.Derivation.SourceProperty == c.Key || dst && r.Derivation.TargetProperty == c.Key || ref(r.Derivation.SourceProperty) || ref(r.Derivation.TargetProperty) ||
+				mentions(r.Derivation.Rule) || mentions(r.Discovery.Rule) || (src || dst) && (local(r.Derivation.Rule) || local(r.Discovery.Rule)) {
 				return "派生关系 " + r.Type
+			}
+		}
+	}
+	if c.Kind == "relation" {
+		if i, _ := findRelation(m, key); i >= 0 {
+			if usages := relationUsages(m, m.Relations[i]); len(usages) > 0 {
+				return "逻辑 " + usages[0].Key
 			}
 		}
 	}

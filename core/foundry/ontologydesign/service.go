@@ -47,10 +47,21 @@ type Change struct {
 	Source         string        `json:"source,omitempty"`
 	Target         string        `json:"target,omitempty"`
 	Cardinality    string        `json:"cardinality,omitempty"`
+	// Older editors omit the extended relation fields. Distinguish omissions
+	// from explicit false, empty names and empty property/identity lists.
+	ForwardLabel       *string                    `json:"forward_label,omitempty"`
+	ReverseLabel       *string                    `json:"reverse_label,omitempty"`
+	ForwardAPI         *string                    `json:"forward_api,omitempty"`
+	ReverseAPI         *string                    `json:"reverse_api,omitempty"`
+	Mapping            *schema.RelationMappingDef `json:"mapping,omitempty"`
+	RelationProperties []RelationProperty         `json:"relation_properties,omitempty"`
+	IdentityProps      []string                   `json:"identity_props,omitempty"`
+	Timeline           *bool                      `json:"timeline,omitempty"`
 }
 
 type Document struct {
 	ObjectWizard     bool       `json:"object_wizard"`
+	RelationDesign   bool       `json:"relation_design"`
 	SampleModel      bool       `json:"sample_model,omitempty"`
 	Domain           string     `json:"domain"`
 	Version          string     `json:"version"`
@@ -87,14 +98,45 @@ type Property struct {
 }
 
 type Relation struct {
-	Key         string `json:"key"`
-	Label       string `json:"label"`
-	Source      string `json:"source"`
-	Target      string `json:"target"`
-	Cardinality string `json:"cardinality"`
-	Description string `json:"description"`
-	Changed     bool   `json:"changed"`
-	ReadOnly    bool   `json:"readonly"`
+	Key                string                     `json:"key"`
+	Label              string                     `json:"label"`
+	Source             string                     `json:"source"`
+	Target             string                     `json:"target"`
+	Cardinality        string                     `json:"cardinality"`
+	Description        string                     `json:"description"`
+	Changed            bool                       `json:"changed"`
+	ReadOnly           bool                       `json:"readonly"`
+	Direction          string                     `json:"direction"`
+	Discovery          string                     `json:"discovery"`
+	Derivation         string                     `json:"derivation"`
+	LinkKind           string                     `json:"link_kind"`
+	SourceTypes        []string                   `json:"source_types,omitempty"`
+	TargetTypes        []string                   `json:"target_types,omitempty"`
+	ForwardLabel       string                     `json:"forward_label"`
+	ReverseLabel       string                     `json:"reverse_label"`
+	ForwardAPI         string                     `json:"forward_api"`
+	ReverseAPI         string                     `json:"reverse_api"`
+	Mapping            *schema.RelationMappingDef `json:"mapping,omitempty"`
+	RelationProperties []RelationProperty         `json:"relation_properties,omitempty"`
+	IdentityProps      []string                   `json:"identity_props,omitempty"`
+	Timeline           bool                       `json:"timeline"`
+	Usages             []RelationUsage            `json:"usages,omitempty"`
+}
+
+// Keep the design API independent of the legacy uppercase JSON keys in drafts.
+type RelationProperty struct {
+	Name        string   `json:"name"`
+	Type        string   `json:"type"`
+	StructRef   string   `json:"struct_ref,omitempty"`
+	Description string   `json:"description,omitempty"`
+	Required    bool     `json:"required,omitempty"`
+	Enum        []string `json:"enum,omitempty"`
+}
+
+type RelationUsage struct {
+	Key   string `json:"key"`
+	Label string `json:"label"`
+	Role  string `json:"role"`
 }
 
 type Service struct {
@@ -249,7 +291,7 @@ func sameDefinition(a, b any) bool {
 
 func (d *draft) document() *Document {
 	m, b := d.model, d.published
-	doc := &Document{ObjectWizard: true, Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
+	doc := &Document{ObjectWizard: true, RelationDesign: true, Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
 		Entities: []Entity{}, Relations: []Relation{}, RemovedEntities: []string{}, RemovedRelations: []string{}}
 	doc.SampleModel = m.Source != nil && m.Source.Kind == "sample"
 	for key, e := range m.EntityTypes {
@@ -288,7 +330,14 @@ func (d *draft) document() *Document {
 		orig, exists := original[r.Type]
 		item := Relation{Key: r.Type, Label: nonempty(r.Alias, r.Type), Description: r.Description, Cardinality: r.Cardinality,
 			Source: nonempty(r.SourceEntity, strings.Join(r.SourceTypes, " / ")), Target: nonempty(r.TargetEntity, strings.Join(r.TargetTypes, " / ")),
+			Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
+			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,
+			ForwardLabel: r.ForwardLabel, ReverseLabel: r.ReverseLabel, ForwardAPI: r.ForwardAPI, ReverseAPI: r.ReverseAPI,
+			Mapping: r.Mapping, Usages: relationUsages(m, r),
 			Changed: counts[r.Type] == 1 && (!exists || !sameDefinition(orig, r)), ReadOnly: readonly(m, r, counts[r.Type])}
+		for _, prop := range r.Properties {
+			item.RelationProperties = append(item.RelationProperties, RelationProperty(prop))
+		}
 		doc.Dirty = doc.Dirty || item.Changed
 		doc.Relations = append(doc.Relations, item)
 	}
