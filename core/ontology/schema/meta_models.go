@@ -30,7 +30,7 @@ type RelationDef struct {
 // RelationMappingDef describes how to identify the two ends of a relation.
 // It carries logical identifiers only. Saving a definition never ingests edges.
 type RelationMappingDef struct {
-	Mode         string `yaml:"mode" json:"mode"` // direct | join_table | foreign_key | backing_object
+	Mode         string `yaml:"mode" json:"mode"` // manual | api | join_table | foreign_key | backing_object | direct (legacy)
 	Dataset      string `yaml:"dataset,omitempty" json:"dataset,omitempty"`
 	SourceField  string `yaml:"source_field,omitempty" json:"source_field,omitempty"`
 	TargetField  string `yaml:"target_field,omitempty" json:"target_field,omitempty"`

@@ -102,10 +102,11 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			}
 			var body struct {
 				ontologydesign.Change
-				Revision     *int         `json:"revision"`
-				Direction    relationText `json:"direction"`
-				ForwardLabel relationText `json:"forward_label"`
-				ReverseLabel relationText `json:"reverse_label"`
+				Revision         *int         `json:"revision"`
+				AdjudicationMode relationText `json:"adjudication_mode"`
+				Direction        relationText `json:"direction"`
+				ForwardLabel     relationText `json:"forward_label"`
+				ReverseLabel     relationText `json:"reverse_label"`
 			}
 			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
 			decoder.DisallowUnknownFields()
@@ -115,6 +116,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			}
 			change := body.Change
 			change.Revision = *body.Revision
+			change.AdjudicationMode = body.AdjudicationMode.value
 			change.Direction = body.Direction.value
 			change.ForwardLabel = body.ForwardLabel.value
 			change.ReverseLabel = body.ReverseLabel.value

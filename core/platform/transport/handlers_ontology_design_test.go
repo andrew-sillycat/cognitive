@@ -21,7 +21,7 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	base := snapshot.NewLive(&schema.OntologyModel{Domain: "sales", Version: "1", EntityTypes: map[string]schema.EntityTypeDef{
+	base := snapshot.NewLive(&schema.OntologyModel{Domain: "sales", Version: "1", Governance: &schema.GovernanceDef{RiskTier: schema.RiskTierOperational}, EntityTypes: map[string]schema.EntityTypeDef{
 		"Company": {Alias: "企业", IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string", Required: true}}},
 	}})
 	design, err := ontologydesign.New(t.Context(), db, "sqlite", base)
@@ -158,11 +158,17 @@ func TestOntologyDesignHTTP(t *testing.T) {
 		t.Fatal("object identity, title or mappings missing from the saved revision")
 	}
 	relation["source"], relation["reverse_label"], relation["revision"] = "Lease", "拥有租约", 14
+	relation["mapping"] = map[string]string{"mode": "api"}
+	for _, invalidMode := range []any{nil, "", "auto"} {
+		relation["adjudication_mode"] = invalidMode
+		call(author, "POST", "/relations", body(relation), 422)
+	}
+	relation["adjudication_mode"] = "human_confirm"
 	call(author, "POST", "/relations", body(relation), 201)
 	call(author, "PATCH", "/relations/belongs_to", body(map[string]any{
 		"label": "归属企业", "revision": 15, "source": "Lease", "target": "Company", "cardinality": "N:1",
 	}), 200)
-	if d := read(reader); d.Revision != 16 || len(d.Relations) != 1 || d.Relations[0].Label != "归属企业" ||
+	if d := read(reader); d.Revision != 16 || len(d.Relations) != 1 || !d.RelationAxes || d.Relations[0].AdjudicationMode != "human_confirm" || d.Relations[0].Mapping == nil || d.Relations[0].Mapping.Mode != "api" || d.Relations[0].Label != "归属企业" ||
 		d.Relations[0].Direction != "directed" || d.Relations[0].ForwardLabel != "属于" || d.Relations[0].ReverseLabel != "拥有租约" {
 		t.Fatal("legacy PATCH lost direction or labels")
 	}

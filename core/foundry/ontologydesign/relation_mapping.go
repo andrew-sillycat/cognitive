@@ -18,9 +18,9 @@ func validateMapping(m *schema.OntologyModel, r schema.RelationDef) error {
 	bridge := b.BridgeEntity != "" || b.SourceLink != "" || b.TargetLink != ""
 	fields := b.SourceField != "" || b.TargetField != ""
 	switch b.Mode {
-	case "direct":
+	case "direct", "manual", "api":
 		if bridge || fields || b.Dataset != "" {
-			return invalid("直接定义关系不能携带来源或桥接参数")
+			return invalid("此数据来源不能携带字段、数据集或中间对象参数")
 		}
 	case "join_table":
 		if card != "M:N" || bridge || !datasetID.MatchString(b.Dataset) {

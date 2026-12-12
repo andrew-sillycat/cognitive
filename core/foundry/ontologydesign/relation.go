@@ -10,7 +10,8 @@ import (
 // Apply the extended relation fields as a patch over the original definition.
 // In particular, the client cannot supply discovery rules, truth policy or
 // projections, and old clients cannot accidentally erase these contracts.
-func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r *schema.RelationDef) error {
+func (d *draft) editRelation(c Change, prev schema.RelationDef, r *schema.RelationDef) error {
+	m := d.model
 	assign := func(dst *string, value *string) {
 		if value != nil {
 			*dst = strings.TrimSpace(*value)
@@ -52,6 +53,33 @@ func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r 
 		if prev.Mapping == nil && (prev.Discovery.Mode != "" || prev.Discovery.Rule != "" || prev.Derivation.Mode != "") &&
 			*c.Mapping == (schema.RelationMappingDef{Mode: "direct"}) {
 			r.Mapping = nil
+		}
+	}
+	if c.Mapping != nil && c.Mapping.Mode == "unconfigured" {
+		if c.Action != "update" || *c.Mapping != (schema.RelationMappingDef{Mode: "unconfigured"}) {
+			return invalid("仅编辑已有关系时可清除数据来源，清除时不能携带映射参数")
+		}
+		r.Mapping = nil
+	}
+	if c.AdjudicationMode != nil {
+		mode := *c.AdjudicationMode
+		if mode != "unconfigured" && (m.Governance == nil || strings.TrimSpace(m.Governance.RiskTier) == "") {
+			return invalid("请先在本体模型中配置治理风险等级，再指定确认机制")
+		}
+		switch mode {
+		case "unconfigured":
+			if c.Action != "update" {
+				return invalid("新建关系时未指定确认机制请省略此项")
+			}
+			r.TruthPolicy = nil
+		case schema.AdjudicationAutoIfAnchored, schema.AdjudicationHumanConfirm, schema.AdjudicationHumanOnly:
+			// Only the selected mode is editable. Omitted fields preserve all
+			// evidence requirements and the old policy, even for legacy clients.
+			if prev.TruthPolicy == nil || prev.TruthPolicy.AdjudicationMode != mode {
+				r.TruthPolicy = &schema.TruthPolicyDef{AdjudicationMode: mode}
+			}
+		default:
+			return invalid("确认机制无效")
 		}
 	}
 	if c.RelationProperties != nil {
@@ -98,8 +126,12 @@ func editRelation(m *schema.OntologyModel, c Change, prev schema.RelationDef, r 
 		}
 	}
 	apiChanged := prev.ForwardAPI != r.ForwardAPI || prev.ReverseAPI != r.ReverseAPI
-	if c.Action == "update" && (topologyChanged || mappingChanged || propertiesChanged || apiChanged || prev.Timeline != r.Timeline) {
-		return checkRelationStructure(m, c)
+	policyChanged := !sameDefinition(prev.TruthPolicy, r.TruthPolicy)
+	if c.Action == "create" && c.AdjudicationMode != nil && m.IsHumanOnlyRelation(c.Key) && *c.AdjudicationMode != schema.AdjudicationHumanOnly {
+		return invalid("该关系仅可由人工认定")
+	}
+	if c.Action == "update" && (policyChanged || topologyChanged || mappingChanged || propertiesChanged || apiChanged || prev.Timeline != r.Timeline) {
+		return d.checkRelationStructure(c)
 	}
 	return nil
 }

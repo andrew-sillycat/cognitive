@@ -49,6 +49,7 @@ type Change struct {
 	Cardinality    string        `json:"cardinality,omitempty"`
 	// Older editors omit the extended relation fields. Distinguish omissions
 	// from explicit false, empty names and empty property/identity lists.
+	AdjudicationMode   *string                    `json:"adjudication_mode,omitempty"`
 	Direction          *string                    `json:"direction,omitempty"`
 	ForwardLabel       *string                    `json:"forward_label,omitempty"`
 	ReverseLabel       *string                    `json:"reverse_label,omitempty"`
@@ -61,21 +62,23 @@ type Change struct {
 }
 
 type Document struct {
-	ObjectWizard     bool       `json:"object_wizard"`
-	RelationDesign   bool       `json:"relation_design"`
-	RelationContract bool       `json:"relation_contract"`
-	SampleModel      bool       `json:"sample_model,omitempty"`
-	Domain           string     `json:"domain"`
-	Version          string     `json:"version"`
-	Base             string     `json:"base"`
-	Revision         int        `json:"revision"`
-	Entities         []Entity   `json:"entities"`
-	Relations        []Relation `json:"relations"`
-	Structs          []Struct   `json:"structs"`
-	RemovedStructs   []string   `json:"removed_structs"`
-	RemovedEntities  []string   `json:"removed_entities"`
-	RemovedRelations []string   `json:"removed_relations"`
-	Dirty            bool       `json:"dirty"`
+	RelationPolicyEnabled bool       `json:"relation_policy_enabled"`
+	ObjectWizard          bool       `json:"object_wizard"`
+	RelationDesign        bool       `json:"relation_design"`
+	RelationAxes          bool       `json:"relation_axes"`
+	RelationContract      bool       `json:"relation_contract"`
+	SampleModel           bool       `json:"sample_model,omitempty"`
+	Domain                string     `json:"domain"`
+	Version               string     `json:"version"`
+	Base                  string     `json:"base"`
+	Revision              int        `json:"revision"`
+	Entities              []Entity   `json:"entities"`
+	Relations             []Relation `json:"relations"`
+	Structs               []Struct   `json:"structs"`
+	RemovedStructs        []string   `json:"removed_structs"`
+	RemovedEntities       []string   `json:"removed_entities"`
+	RemovedRelations      []string   `json:"removed_relations"`
+	Dirty                 bool       `json:"dirty"`
 }
 
 type Entity struct {
@@ -109,6 +112,7 @@ type Relation struct {
 	Changed            bool                       `json:"changed"`
 	ReadOnly           bool                       `json:"readonly"`
 	Direction          string                     `json:"direction"`
+	AdjudicationMode   string                     `json:"adjudication_mode"`
 	Discovery          string                     `json:"discovery"`
 	Derivation         string                     `json:"derivation"`
 	LinkKind           string                     `json:"link_kind"`
@@ -236,7 +240,7 @@ func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*D
 	}
 	if c.Action == "reset" {
 		d.model = schema.CloneOntologyModel(d.published)
-	} else if err := apply(d.model, c); err != nil {
+	} else if err := apply(d, c); err != nil {
 		return nil, err
 	}
 	raw, err := json.Marshal(definitions{Entities: d.model.EntityTypes, Relations: d.model.Relations, Structs: d.model.StructTypes})
@@ -294,9 +298,10 @@ func sameDefinition(a, b any) bool {
 
 func (d *draft) document() *Document {
 	m, b := d.model, d.published
-	doc := &Document{ObjectWizard: true, RelationDesign: true, RelationContract: true,
+	doc := &Document{ObjectWizard: true, RelationDesign: true, RelationContract: true, RelationAxes: true,
 		Domain: m.Domain, Version: m.Version, Base: d.base, Revision: d.revision,
 		Entities: []Entity{}, Relations: []Relation{}, RemovedEntities: []string{}, RemovedRelations: []string{}}
+	doc.RelationPolicyEnabled = m.Governance != nil && strings.TrimSpace(m.Governance.RiskTier) != ""
 	doc.SampleModel = m.Source != nil && m.Source.Kind == "sample"
 	for key, e := range m.EntityTypes {
 		orig, exists := b.EntityTypes[key]
@@ -323,7 +328,7 @@ func (d *draft) document() *Document {
 	}
 	slices.Sort(doc.RemovedEntities)
 	original := map[string]schema.RelationDef{}
-	refs := indexRelations(m)
+	refs := d.indexRelations()
 	counts := map[string]int{}
 	for _, r := range b.Relations {
 		original[r.Type] = r
@@ -335,7 +340,7 @@ func (d *draft) document() *Document {
 		orig, exists := original[r.Type]
 		item := Relation{Key: r.Type, Label: r.Alias, Description: r.Description, Cardinality: r.Cardinality,
 			Source: nonempty(r.SourceEntity, strings.Join(r.SourceTypes, " / ")), Target: nonempty(r.TargetEntity, strings.Join(r.TargetTypes, " / ")),
-			Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
+			AdjudicationMode: refs.adjudication[r.Type], Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
 			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,
 			ForwardLabel: r.ForwardLabel, ReverseLabel: r.ReverseLabel, ForwardAPI: r.ForwardAPI, ReverseAPI: r.ReverseAPI,
 			Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],

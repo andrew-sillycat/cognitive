@@ -10,18 +10,21 @@ import (
 // Build one reverse index per draft. Reading a list must not run the full
 // dependency scan (including expression matching) for every relation.
 type relationIndex struct {
-	locks  map[string]string
-	usages map[string][]RelationUsage
+	adjudication map[string]string
+	locks        map[string]string
+	usages       map[string][]RelationUsage
 }
 
-func intrinsicLock(r schema.RelationDef) string {
+func intrinsicLock(r schema.RelationDef, publishedPolicy bool) string {
 	switch {
 	case r.Discovery.Mode == "explicit_human_only":
 		return "该关系要求人工确认"
 	case r.Derivation != (schema.RelationDerivationDef{}) || r.Discovery.Rule != "" ||
 		r.Discovery.Mode != "" && r.Discovery.Mode != "explicit" || r.LinkKind == schema.LinkKindDerivedClue:
 		return "该关系包含发现或推理规则"
-	case r.TruthPolicy != nil:
+	// A policy set in this unpublished draft may be revised. Never unlock
+	// an imported policy, a complex policy, or a lock imposed by another asset.
+	case publishedPolicy || r.TruthPolicy != nil && !simpleAdjudication(r.TruthPolicy):
 		return "该关系包含核验规则"
 	case r.AnswerView != nil || len(r.Projections) > 0:
 		return "该关系包含问答视图或投影定义"
@@ -31,11 +34,31 @@ func intrinsicLock(r schema.RelationDef) string {
 
 var expressionName = regexp.MustCompile(`[A-Za-z_][A-Za-z0-9_-]*`)
 
-func indexRelations(m *schema.OntologyModel) relationIndex {
-	idx := relationIndex{locks: make(map[string]string, len(m.Relations)), usages: map[string][]RelationUsage{}}
+func simpleAdjudication(t *schema.TruthPolicyDef) bool {
+	if t.AdjudicationMode == "" {
+		return false
+	}
+	return sameDefinition(t, &schema.TruthPolicyDef{AdjudicationMode: t.AdjudicationMode})
+}
+
+func (d *draft) indexRelations() relationIndex {
+	m := d.model
+	idx := relationIndex{locks: make(map[string]string, len(m.Relations)), usages: map[string][]RelationUsage{}, adjudication: map[string]string{}}
 	rules := map[string][]string{}
+	protected := map[string]bool{}
+	for _, rel := range d.published.Relations {
+		if rel.TruthPolicy != nil {
+			protected[rel.Type] = true
+		}
+	}
 	for _, r := range m.Relations {
-		idx.locks[r.Type] = intrinsicLock(r)
+		idx.locks[r.Type] = intrinsicLock(r, protected[r.Type])
+		if r.TruthPolicy != nil {
+			idx.adjudication[r.Type] = r.TruthPolicy.AdjudicationMode
+		}
+		if r.Discovery.Mode == "explicit_human_only" {
+			idx.adjudication[r.Type] = schema.AdjudicationHumanOnly
+		}
 	}
 	// Resolve typed references by key, not substring. Keep one stable lock
 	// reason even if several contracts refer to the same definition.
@@ -56,7 +79,10 @@ func indexRelations(m *schema.OntologyModel) relationIndex {
 	}
 	if m.Operational != nil {
 		for _, key := range m.Operational.ProposalPolicy.HumanOnlyRelations {
-			lock(strings.TrimSpace(key), "该关系要求人工确认")
+			id := lock(strings.TrimSpace(key), "该关系要求人工确认")
+			if id != "" {
+				idx.adjudication[id] = schema.AdjudicationHumanOnly
+			}
 		}
 	}
 	if m.Source != nil {
@@ -133,11 +159,11 @@ func indexRelations(m *schema.OntologyModel) relationIndex {
 
 // A single affected relation still needs the full check for other references
 // (actions, functions, metrics and legacy qualified expressions).
-func checkRelationStructure(m *schema.OntologyModel, c Change) error {
-	if reason := indexRelations(m).locks[c.Key]; reason != "" {
+func (d *draft) checkRelationStructure(c Change) error {
+	if reason := d.indexRelations().locks[c.Key]; reason != "" {
 		return invalid("%s，不能删除或修改结构", reason)
 	}
-	if dep := dependency(m, c); dep != "" {
+	if dep := dependency(d.model, c); dep != "" {
 		return invalid("关系 %s 仍被 %s 引用，不能删除或修改结构", c.Key, dep)
 	}
 	return nil

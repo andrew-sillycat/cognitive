@@ -28,7 +28,8 @@ func checkPropertyType(m *schema.OntologyModel, typ, ref string) error {
 	return checkStructRef(m, typ, ref)
 }
 
-func apply(m *schema.OntologyModel, c Change) error {
+func apply(d *draft, c Change) error {
+	m := d.model
 	if c.Action != "create" && c.Action != "update" && c.Action != "delete" {
 		return invalid("不支持的操作 %q", c.Action)
 	}
@@ -49,7 +50,7 @@ func apply(m *schema.OntologyModel, c Change) error {
 		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
 	}
 	if c.Kind != "relation" {
-		if c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
+		if c.AdjudicationMode != nil || c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
 			c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil {
 			return invalid("仅关系允许指定关系配置")
 		}
@@ -68,7 +69,7 @@ func apply(m *schema.OntologyModel, c Change) error {
 	case "property":
 		err = changeProperty(m, c)
 	case "relation":
-		err = changeRelation(m, c)
+		err = d.changeRelation(c)
 	case "struct":
 		err = changeStruct(m, c)
 	default:
@@ -218,7 +219,8 @@ func findRelation(m *schema.OntologyModel, key string) (int, int) {
 	return index, count
 }
 
-func changeRelation(m *schema.OntologyModel, c Change) error {
+func (d *draft) changeRelation(c Change) error {
+	m := d.model
 	index, count := findRelation(m, c.Key)
 	if err := checkExistence(c, count > 0); err != nil {
 		return err
@@ -230,7 +232,7 @@ func changeRelation(m *schema.OntologyModel, c Change) error {
 			return invalid("多态或重名关系请在完整模型包中编辑")
 		}
 		if c.Action == "delete" {
-			if err := checkRelationStructure(m, c); err != nil {
+			if err := d.checkRelationStructure(c); err != nil {
 				return err
 			}
 			m.Relations = slices.Delete(m.Relations, index, index+1)
@@ -248,7 +250,7 @@ func changeRelation(m *schema.OntologyModel, c Change) error {
 	r.SourceEntity = c.Source
 	r.TargetEntity = c.Target
 	r.Cardinality = c.Cardinality
-	if err := editRelation(m, c, prev, &r); err != nil {
+	if err := d.editRelation(c, prev, &r); err != nil {
 		return err
 	}
 	if index < 0 {
