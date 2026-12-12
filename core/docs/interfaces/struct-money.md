@@ -57,7 +57,30 @@
 
 ## 保存映射和回显
 
-来源绑定的 field_map 按源列指定目标路径，例如 `{"ccy":"registered_capital.currency","amt":"registered_capital.amount_fen"}`。本体设计服务在单来源草稿中按属性返回相反方向的 source_fields，例如 `{"currency":"ccy","amount_fen":"amt"}`。保存时需要覆盖必填字段，不能同时映射整值和子路径，也不能将两列写入同一目标。试跑和生产实体映射算子按各自配置的 field_map 从同一行组装。租约列表只接受整列，例如 `{"lease_json":"leases"}`，可传数组或序列化的 JSON 数组。
+来源绑定的 field_map 按源列指定目标路径，例如 `{"ccy":"registered_capital.currency","amt":"registered_capital.amount_fen"}`。本体设计服务在单来源草稿中按属性返回相反方向的 source_fields，例如 `{"currency":"ccy","amount_fen":"amt"}`。保存时需要覆盖必填字段，不能同时映射整值和子路径，也不能将两列写入同一目标。试跑和生产实体映射算子按各自配置的 field_map 从同一行组装。默认按整列映射租约列表，例如 `{"lease_json":"leases"}`，可传数组或序列化的 JSON 数组。
+
+## 多行聚合为 Struct[]
+
+一行代表一份租约时，按资产的完整身份字段分组。来源绑定示例：
+
+```yaml
+key: rentals
+binds_entity: Asset
+descriptor:
+  array_property: leases
+  array_order_by: lease_id
+identity_map:
+  asset: asset_id
+field_map:
+  name: leases.lessee
+  start: leases.term.valid_from
+  ccy: leases.rent.currency
+  amount: leases.rent.amount_fen
+```
+
+在映射服务中用 AssembleGroups 读取已保存的配置。管线的 knowledge.entity-map@1 节点单独设置 array_property 和 array_order_by，field_map 中还要写入 asset -> asset_id。试跑只展示样本范围内的租约。生产导入需要上游提供同一来源的完整快照，不能用分页、增量或过滤后的部分租约替换全量。系统无法检测上游漏发的行。
+
+每个绑定聚合一个数组，按组内唯一的非空文本列升序排列。数字序号请补齐位数，例如 01、02、10。候选的 _source_row 按元素顺序保留原始行号。输入行缺少身份、排序键重复、父属性不一致或元素校验失败时，整批不产生可写候选。空批次不清空已有数组，清空请显式提交空数组。
 
 ## 实体提案与版本
 

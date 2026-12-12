@@ -157,6 +157,8 @@ func BuiltinOperatorRegistry() *StaticOperatorRegistry {
 		{Ref: "knowledge.entity-map@1", Name: "对象映射", Kind: "mapping", Category: "知识原生", Description: "把行字段映射为当前 KOS 中声明的对象属性候选。", Implementation: "runtime://pipeline/entity-map@1", SchemaRef: "schema://pipeline/entity-map@1", Inputs: recordsIn, Outputs: []PortDef{{Name: "candidates", Type: "fact_candidate", Required: true}}, ConfigFields: []ConfigFieldDef{
 			{Key: "target_schema_ref", Label: "目标 Schema", Type: "resource", Placeholder: "entity://...；多目标管线必填"},
 			{Key: "field_map", Label: "字段映射", Type: "textarea", Required: true, Placeholder: "source_field -> property"},
+			{Key: "array_property", Label: "按实体聚合的数组属性", Type: "text", Placeholder: "leases"},
+			{Key: "array_order_by", Label: "组内唯一排序列（文本升序）", Type: "text", Placeholder: "lease_id"},
 		}},
 		{Ref: "knowledge.relation-map@1", Name: "关系映射", Kind: "mapping", Category: "知识原生", Description: "把行字段映射为当前 KOS 中声明的关系候选。", Implementation: "runtime://pipeline/relation-map@1", SchemaRef: "schema://pipeline/relation-map@1", Inputs: recordsIn, Outputs: []PortDef{{Name: "candidates", Type: "fact_candidate", Required: true}}, ConfigFields: []ConfigFieldDef{
 			{Key: "target_schema_ref", Label: "目标 Schema", Type: "resource", Placeholder: "relation://...；多目标管线必填"},

@@ -149,10 +149,10 @@ func checkBoundMappings(m *schema.OntologyModel, ename string, et *schema.Entity
 			r.add(SeverityError, "mapping.cross_entity", loc+".binds_entity", "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
 		}
 		// field_map 目标必须是属主实体的属性。location 定位到出错的源字段行。
-		if err := m.CheckMappingPaths(*et, bs.FieldMap); err != nil {
+		if err := m.CheckSourceMapping(*et, bs); err != nil {
 			found := false
 			for src, dst := range bs.FieldMap {
-				if _, _, e := m.MappingPath(*et, dst); e != nil {
+				if _, _, e := m.MappingPath(*et, dst); !bs.GroupsRows() && e != nil {
 					r.add(SeverityError, "mapping.field_map_dangling", loc+".field_map."+src, "%v", e)
 					found = true
 				}

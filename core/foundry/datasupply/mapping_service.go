@@ -107,13 +107,29 @@ func defaultActor(actor string) string {
 // AssembleMapping applies a saved binding to exactly one supplied source row.
 // Saved overrides take precedence over a same-key binding in the active model.
 func (s *MappingService) AssembleMapping(ctx context.Context, entity, key string, row map[string]any) (map[string]any, error) {
-	et, m, err := s.lookupEntity(entity)
+	m, b, err := s.loadBinding(ctx, entity, key)
 	if err != nil {
 		return nil, err
 	}
-	b, err := s.store.GetMapping(ctx, entity, key)
+	return m.AssembleSourceRow(entity, *b, row)
+}
+
+func (s *MappingService) AssembleGroups(ctx context.Context, entity, key string, rows []map[string]any) ([]schema.SourceGroup, error) {
+	m, b, err := s.loadBinding(ctx, entity, key)
 	if err != nil {
 		return nil, err
+	}
+	return m.AssembleSourceGroups(entity, *b, rows)
+}
+
+func (s *MappingService) loadBinding(ctx context.Context, entity, key string) (*schema.OntologyModel, *schema.SourceMappingDef, error) {
+	et, m, err := s.lookupEntity(entity)
+	if err != nil {
+		return nil, nil, err
+	}
+	b, err := s.store.GetMapping(ctx, entity, key)
+	if err != nil {
+		return nil, nil, err
 	}
 	if b == nil {
 		for i := range et.BoundMappings {
@@ -124,7 +140,7 @@ func (s *MappingService) AssembleMapping(ctx context.Context, entity, key string
 		}
 	}
 	if b == nil {
-		return nil, fmt.Errorf("mapping %q not found", key)
+		return nil, nil, fmt.Errorf("mapping %q not found", key)
 	}
-	return m.AssembleSourceRow(entity, *b, row)
+	return m, b, nil
 }

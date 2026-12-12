@@ -292,7 +292,7 @@ func ExecuteBuiltinRowsWithModel(node DefinitionNode, target OntologyTarget, inp
 	case "knowledge.identity@1":
 		return map[string][]Row{"records": cloneRows(flattenSampleInputs(inputs["records"]))}, true, nil
 	case "knowledge.entity-map@1":
-		return map[string][]Row{"candidates": mapEntityCandidates(flattenSampleInputs(inputs["records"]), target, configString(node.Config, "field_map"), model)}, true, nil
+		return map[string][]Row{"candidates": mapEntityCandidates(flattenSampleInputs(inputs["records"]), target, node.Config, model)}, true, nil
 	case "knowledge.relation-map@1":
 		return map[string][]Row{"candidates": mapRelationCandidates(flattenSampleInputs(inputs["records"]), target, configString(node.Config, "source_identity"), configString(node.Config, "target_identity"))}, true, nil
 	default:
@@ -620,10 +620,50 @@ func dedupSampleRows(rows []Row, keySpec, keep string) ([]Row, error) {
 	return out, nil
 }
 
-func mapEntityCandidates(rows []Row, target OntologyTarget, spec string, model *schema.OntologyModel) []Row {
+func mapEntityCandidates(rows []Row, target OntologyTarget, config map[string]any, model *schema.OntologyModel) []Row {
+	spec := configString(config, "field_map")
 	mappings, err := parseArrowMappings(spec)
 	if err != nil {
 		return []Row{{"_sample_issue": err.Error()}}
+	}
+	binding := schema.SourceMappingDef{FieldMap: mappings, Descriptor: map[string]string{}}
+	for _, k := range []string{"array_property", "array_order_by"} {
+		if config[k] != nil {
+			binding.Descriptor[k] = configString(config, k)
+		}
+	}
+	if binding.GroupsRows() {
+		batch := make([]map[string]any, len(rows))
+		for i, r := range rows {
+			if r["_sample_issue"] != nil || r["_chunk_id"] != nil || fmt.Sprint(r["_source_path"]) != fmt.Sprint(rows[0]["_source_path"]) {
+				return []Row{{"_sample_issue": "array grouping requires valid rows from one structured source"}}
+			}
+			batch[i] = r
+		}
+		groups, e := model.AssembleSourceGroups(strings.TrimPrefix(target.Ref, "entity://"), binding, batch)
+		if e != nil {
+			return []Row{{"_sample_issue": e.Error()}}
+		}
+		out := make([]Row, 0, len(groups))
+		for _, g := range groups {
+			candidate := copySampleMetadata(rows[g.Rows[0]])
+			lines := make([]string, len(g.Rows))
+			for j, index := range g.Rows {
+				line := rows[index]["_source_row"]
+				if line == nil && candidate["_source_path"] != nil {
+					return []Row{{"_sample_issue": "missing source row for array element"}}
+				}
+				lines[j] = fmt.Sprint(line)
+			}
+			if candidate["_source_path"] != nil {
+				candidate["_source_row"] = strings.Join(lines, ",")
+			}
+			candidate["_candidate_kind"] = "entity"
+			candidate["_target_ref"] = target.Ref
+			maps.Copy(candidate, g.Props)
+			out = append(out, candidate)
+		}
+		return out
 	}
 	out := make([]Row, 0, len(rows))
 	for _, row := range rows {

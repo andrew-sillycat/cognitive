@@ -181,3 +181,62 @@ func TestCompositePipelineRows(t *testing.T) {
 		t.Fatal(rows)
 	}
 }
+
+func TestLeaseGrouping(t *testing.T) {
+	ctx := t.Context()
+	m, err := loader.LoadYAML("../reference-ontology/ontology.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := sqlite.Open(ctx, filepath.Join(t.TempDir(), "leases.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := sqlite.Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	bindings := datasupply.NewMappingService(snapshot.NewLive(m), sqlite.NewMappingStore(db), m.Version)
+	b := schema.SourceMappingDef{Key: "rentals", BindsEntity: "Asset", Descriptor: map[string]string{"array_property": "leases", "array_order_by": "lease_id"}, IdentityMap: map[string]string{"asset": "asset_id"}, FieldMap: map[string]string{"name": "leases.lessee", "start": "leases.term.valid_from", "ccy": "leases.rent.currency", "amount": "leases.rent.amount_fen"}}
+	saved, err := bindings.UpsertMapping(ctx, "Asset", "designer", &b)
+	if err != nil || !saved.Applied {
+		t.Fatal(saved, err)
+	}
+	listed, err := bindings.ListMappings(ctx, "Asset")
+	if err != nil || len(listed) != 1 || !maps.Equal(listed[0].Descriptor, b.Descriptor) || !maps.Equal(listed[0].FieldMap, b.FieldMap) {
+		t.Fatal(listed, err)
+	}
+	row := func(asset, id, name string, line int) map[string]any {
+		return map[string]any{"asset": asset, "lease_id": id, "name": name, "start": "2026-01-01", "ccy": "CNY", "amount": "9007199254740993", "_source_row": line, "_source_path": "leases.csv"}
+	}
+	rows := []map[string]any{row("A", "02", "乙", 2), row("B", "01", "丙", 3), row("A", "01", "甲", 4)}
+	groups, err := bindings.AssembleGroups(ctx, "Asset", "rentals", rows)
+	if err != nil || len(groups) != 2 {
+		t.Fatal(groups, err)
+	}
+	leases := groups[0].Props["leases"].([]any)
+	if len(leases) != 2 || leases[0].(map[string]any)["lessee"] != "甲" || leases[1].(map[string]any)["lessee"] != "乙" || len(groups[1].Props["leases"].([]any)) != 1 {
+		t.Fatal(groups)
+	}
+	if _, err := bindings.AssembleMapping(ctx, "Asset", "rentals", rows[0]); err == nil {
+		t.Fatal("single row accepted")
+	}
+	for key, value := range map[string]string{"lease_id": "02", "asset": " ", "start": "2026-02-30", "amount": "1.5"} {
+		bad := maps.Clone(rows[2])
+		bad[key] = value
+		if got, err := bindings.AssembleGroups(ctx, "Asset", "rentals", []map[string]any{rows[0], rows[1], bad}); err == nil || len(got) > 0 {
+			t.Fatal(key, got, err)
+		}
+	}
+	node := pipeline.DefinitionNode{OperatorRef: "knowledge.entity-map@1", Config: map[string]any{"array_property": "leases", "array_order_by": "lease_id", "field_map": "asset -> asset_id;name -> leases.lessee;start -> leases.term.valid_from;ccy -> leases.rent.currency;amount -> leases.rent.amount_fen"}}
+	inputs := map[string][][]pipeline.Row{"records": {{rows[0], rows[1], rows[2]}}}
+	out, handled, err := pipeline.ExecuteBuiltinRowsWithModel(node, pipeline.OntologyTarget{Kind: "entity", Ref: "entity://Asset"}, inputs, m)
+	candidates := out["candidates"]
+	if err != nil || !handled || len(candidates) != 2 || candidates[0]["_source_row"] != "4,2" {
+		t.Fatal(out, err)
+	}
+	first := candidates[0]["leases"].([]any)[0].(map[string]any)
+	if first["rent"].(map[string]any)["amount_fen"] != json.Number("9007199254740993") {
+		t.Fatal(first)
+	}
+}

@@ -77,6 +77,9 @@ func (m *OntologyModel) CheckMappingPaths(et EntityTypeDef, fields map[string]st
 
 // AssembleSourceRow does not receive any previous value or other source row.
 func (m *OntologyModel) AssembleSourceRow(entity string, b SourceMappingDef, row map[string]any) (map[string]any, error) {
+	if b.GroupsRows() {
+		return nil, fmt.Errorf("grouped binding requires a complete source batch")
+	}
 	et, ok := m.EntityTypes[entity]
 	if !ok || b.BindsEntity != "" && b.BindsEntity != entity {
 		return nil, fmt.Errorf("invalid mapping owner %q", entity)
