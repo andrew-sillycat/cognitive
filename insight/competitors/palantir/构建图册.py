@@ -20,12 +20,14 @@ for r in matrix:
     assert len(images)==int(r[4])
     records.append([*r,images])
 assert sum(len(r[-1]) for r in records)==len(pics)
-files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行','工具边界','语义上下文','属性血缘','时间语义','技术洞察']]+sorted(Path('专题').glob('*.md'))
+files=[Path(s+'.md') for s in ['六模块','跨域架构与案例','Cognitive对照','GLOSSARY','属性变更','模型切换','动作执行','工具边界','语义上下文','属性血缘','时间语义','技术洞察','专利地图']]+sorted(Path('专题').glob('*.md'))
 texts=[]
 for f in files:
     s=f.read_text()
     if f.parent.name=='专题':
         s=s.replace('](../','](')
+    if f.stem=='技术洞察':
+        s=s.replace('](专利地图.md)','](#d/专利地图)')
     texts.append(s)
 node="""import {marked} from 'marked';import fs from 'node:fs';
 console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).map(s=>marked(s))))"""
