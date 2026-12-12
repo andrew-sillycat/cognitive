@@ -1,5 +1,7 @@
 # UX 规范与交互参考目录
 
+2026-12-13 · [首批八个模块如何借鉴 Palantir](spec/2026-12-13-palantir-module-review.md) · [本体管理功能栏](../../web/src/fde/components/OntologyNav.vue)。每张新工单先列对应截图、当前入口、保留和暂缓的能力，再写一条失败路径。
+
 2026-12-12 · **推荐从这里开始**　[产品设计定稿建议](spec/2026-12-12-cognitive-workspace.md) · [新版尽调工作区](prototypes/cognitive-workspace.html) · [16 张 Palantir 原图与取舍](spec/cognitive-palantir-atlas.html) · [复合值核验推演](prototypes/cognitive-workspace.html#model/lab)。新版区分对象浏览、视图设计、本体管理和数据与知识，沿用一个全局助手。下方骨架保留为第一版对照。
 
 2026-12-12 · [页面骨架与首批交付顺序](spec/2026-12-12-cognitive-shell.md) · [从抵质押物进入两个尽调场景](prototypes/cognitive-shell.html)。这份离线样稿用于评审页面层级和跳转，正式产品导航保持原状。
