@@ -1,0 +1,4 @@
+foundry/ontologydesign
+--- PASS: TestDraftRejectsBadChangesAndDependencies
+--- PASS: TestStructDraftLifecycle
+--- PASS: TestNestedStructReferencesAndCycles
