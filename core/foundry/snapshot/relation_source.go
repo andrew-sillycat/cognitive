@@ -17,7 +17,7 @@ type RelationCatalog interface {
 }
 
 type RelationSourceCheck struct {
-	Status string `json:"status"` // blocked | empty | checked
+	Status string `json:"status"` // blocked | empty | checked | warning
 	Detail string `json:"detail"`
 }
 
@@ -40,14 +40,18 @@ func CheckRelationSources(ctx context.Context, m *schema.OntologyModel, catalog 
 		switch {
 		case counts[r.Type] != 1:
 			results[r.Type] = blocked("关系标识重复，请在模型包中区分后再绑定。")
-		case r.LinkKind == schema.LinkKindDerivedClue || r.Derivation != (schema.RelationDerivationDef{}) || r.Discovery.Rule != "" || (r.Discovery.Mode != "" && r.Discovery.Mode != "explicit" && r.Discovery.Mode != "explicit_human_only"):
-			results[r.Type] = blocked("需验证推导规则与输入来源，当前无法自动核验。")
+		case b != nil && b.Mode == "backing_object":
+			if err := ValidateBackingObject(m, r); err != nil {
+				results[r.Type] = blocked(err.Error())
+			} else {
+				results[r.Type] = RelationSourceCheck{"checked", "中间对象和两条 N:1 关系有效，无需额外关联表。"}
+			}
+		case (b == nil || b.Mode == "direct") && (r.LinkKind == schema.LinkKindDerivedClue || r.Derivation != (schema.RelationDerivationDef{}) || r.Discovery.Rule != "" || (r.Discovery.Mode != "" && r.Discovery.Mode != "explicit" && r.Discovery.Mode != "explicit_human_only")):
+			results[r.Type] = RelationSourceCheck{"warning", "沿用已有推导定义，需另行核对规则输入。"}
 		case b == nil || b.Mode == "direct" || b.Mode == "unconfigured" || b.Mode == "":
-			results[r.Type] = blocked("请绑定关联数据集，指定起点和终点的对象 ID 列。")
-		case b.Mode == "backing_object":
-			results[r.Type] = blocked("需验证中间对象和两条 N:1 关系的供数，目前仅有结构定义。")
+			results[r.Type] = blocked("请选择或生成关联表，或指定中间对象及两条关联关系。")
 		case b.Mode == "api" || b.Mode == "manual":
-			results[r.Type] = blocked("仅声明写入方式，尚无可验证的供数配置。可改用关联数据集。")
+			results[r.Type] = RelationSourceCheck{"warning", "沿用已有写入渠道，尚未验证实际供数。"}
 		case b.Mode != "join_table":
 			results[r.Type] = blocked("多对多关系不能使用单列外键，请选择关联数据集。")
 		default:
@@ -59,10 +63,86 @@ func CheckRelationSources(ctx context.Context, m *schema.OntologyModel, catalog 
 					profiles[b.Dataset] = nil
 				}
 			}
-			results[r.Type] = checkJoinProfile(r, profiles[b.Dataset])
+			check := checkJoinProfile(r, profiles[b.Dataset])
+			if check.Status != "blocked" {
+				if message := checkKeyTypes(m, r, profiles[b.Dataset]); message != "" {
+					check = blocked(message)
+				}
+			}
+			results[r.Type] = check
 		}
 	}
 	return results
+}
+
+// ValidateBackingObject uses the same two legs in the editor and the pack
+// check. An object-backed link does not require an additional join dataset.
+func ValidateBackingObject(m *schema.OntologyModel, r schema.RelationDef) error {
+	b := r.Mapping
+	if b == nil || b.Mode != "backing_object" || schema.RelationCardinalityCode(r.Cardinality) != "M:N" || b.Dataset != "" || b.SourceField != "" || b.TargetField != "" {
+		return fmt.Errorf("中间对象只适用于多对多关系，请移除数据集和列参数")
+	}
+	if _, ok := m.EntityTypes[b.BridgeEntity]; !ok || b.SourceLink == b.TargetLink || b.SourceLink == "" || b.TargetLink == "" {
+		return fmt.Errorf("请选择已声明的中间对象和两条不同的关系")
+	}
+	for _, end := range []struct{ key, entity string }{{b.SourceLink, r.SourceEntity}, {b.TargetLink, r.TargetEntity}} {
+		count := 0
+		_, ok := m.EntityTypes[end.entity]
+		for _, leg := range m.Relations {
+			if leg.Type != end.key {
+				continue
+			}
+			count++
+			if !ok || leg.SourceEntity != b.BridgeEntity || leg.TargetEntity != end.entity || len(leg.SourceTypes)+len(leg.TargetTypes) != 0 || schema.RelationCardinalityCode(leg.Cardinality) != "N:1" {
+				return fmt.Errorf("两条关系须分别从同一中间对象以多对一指向起点和终点")
+			}
+		}
+		if count != 1 {
+			return fmt.Errorf("中间对象引用的关系 %s 缺失或重名", end.key)
+		}
+	}
+	return nil
+}
+
+func keyType(typ string) string {
+	switch typ {
+	case "int", "int64", "long", "integer":
+		return "integer"
+	case "string", "text":
+		return "string"
+	case "boolean", "bool":
+		return "boolean"
+	}
+	return typ
+}
+
+func checkKeyTypes(m *schema.OntologyModel, r schema.RelationDef, d *domain.Dataset) string {
+	if d == nil {
+		return ""
+	}
+	for _, end := range []struct{ entity, column string }{{r.SourceEntity, r.Mapping.SourceField}, {r.TargetEntity, r.Mapping.TargetField}} {
+		e, ok := m.EntityTypes[end.entity]
+		if !ok {
+			continue
+		} // Imported polymorphic links use canonical entity IDs.
+		if len(e.IdentityFields) != 1 {
+			return "两列关联表要求两端各有一个单字段主键。"
+		}
+		pk := e.IdentityFields[0]
+		expected := e.Properties[pk].Type
+		for _, f := range d.Schema.Fields {
+			if f.Name != end.column {
+				continue
+			}
+			if expected == "" || f.Type == "" || keyType(f.Type) != keyType(expected) {
+				return fmt.Sprintf("列 %s 的类型与 %s.%s 的主键类型 %s 不符。", f.Name, end.entity, pk, expected)
+			}
+			if d.DataSourceID == "ds_ontology_joins" && f.MappedTo != end.entity+"."+pk {
+				return fmt.Sprintf("列 %s 为其他对象生成，请重新选择。", f.Name)
+			}
+		}
+	}
+	return ""
 }
 
 func checkJoinProfile(r schema.RelationDef, d *domain.Dataset) RelationSourceCheck {
@@ -97,7 +177,7 @@ func checkJoinProfile(r schema.RelationDef, d *domain.Dataset) RelationSourceChe
 		}
 	}
 	if d.RowCount == 0 {
-		return RelationSourceCheck{"empty", "列映射有效，来源为 0 行。允许切换模型，当前没有来源记录。"}
+		return RelationSourceCheck{"empty", "列映射有效，来源为 0 行。当前没有来源记录。"}
 	}
 	if len(d.Rows) == 0 {
 		return blocked("来源包含记录但没有可核验的样本，请重新解析数据集。")

@@ -16,6 +16,7 @@ import (
 const designRoot = "/api/cognitive/ontology-design"
 
 func (s *server) registerOntologyDesign(mux *http.ServeMux) {
+	mux.HandleFunc("POST "+designRoot+"/join-tables", s.ontologyDesignHandler("", "generate-join"))
 	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
 	mux.HandleFunc("GET "+designRoot+"/export", s.ontologyDesignHandler("", "export"))
 	mux.HandleFunc("POST "+designRoot+"/reset", s.ontologyDesignHandler("", "reset"))
@@ -79,6 +80,24 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 		var doc *ontologydesign.Document
 		var err error
 		switch action {
+		case "generate-join":
+			if t, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); t != "application/json" {
+				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交关联表定义。")
+				return
+			}
+			var req ontologydesign.JoinTableRequest
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&req) != nil || decoder.Decode(new(any)) != io.EOF || req.Base == "" || req.Revision == nil || *req.Revision < 0 {
+				fail(http.StatusBadRequest, "请提供有效的模型基线、修订号及两端对象。")
+				return
+			}
+			mapping, createErr := service.GenerateJoinTable(ctx, tenant, req)
+			if createErr == nil {
+				writeJSONStatus(w, http.StatusCreated, mapping)
+				return
+			}
+			err = createErr
 		case "export":
 			base := r.URL.Query().Get("base")
 			revision, parseErr := strconv.Atoi(r.URL.Query().Get("revision"))

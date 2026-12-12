@@ -715,8 +715,12 @@ func (s *ModelPackService) verifyModel(ctx context.Context, m *schema.OntologyMo
 	checks := CheckRelationSources(ctx, m, s.catalog)
 	for _, r := range m.Relations {
 		if check, ok := checks[r.Type]; ok {
+			status := verifyStatus(check.Status != "blocked", true)
+			if check.Status == "warning" {
+				status = "wait"
+			}
 			items = append(items, VerifyItem{
-				Item: "多对多来源 · " + r.Type, Status: verifyStatus(check.Status != "blocked", true), Detail: check.Detail,
+				Item: "多对多来源 · " + r.Type, Status: status, Detail: check.Detail,
 			})
 			delete(checks, r.Type)
 		}

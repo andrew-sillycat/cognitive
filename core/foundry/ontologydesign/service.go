@@ -62,6 +62,7 @@ type Change struct {
 }
 
 type Document struct {
+	CanGenerateJoinTable  bool       `json:"can_generate_join_table,omitempty"`
 	RelationPolicyEnabled bool       `json:"relation_policy_enabled"`
 	ObjectWizard          bool       `json:"object_wizard"`
 	RelationDesign        bool       `json:"relation_design"`
@@ -103,6 +104,7 @@ type Property struct {
 }
 
 type Relation struct {
+	EvidencePolicy     *schema.TruthPolicyDef        `json:"evidence_policy,omitempty"`
 	SourceCheck        *snapshot.RelationSourceCheck `json:"source_check,omitempty"`
 	CanBindSource      bool                          `json:"can_bind_source,omitempty"`
 	Key                string                        `json:"key"`
@@ -356,7 +358,7 @@ func (d *draft) document() *Document {
 			AdjudicationMode: refs.adjudication[r.Type], Direction: r.Direction, Discovery: r.Discovery.Mode, Derivation: r.Derivation.Mode, LinkKind: r.LinkKind,
 			SourceTypes: r.SourceTypes, TargetTypes: r.TargetTypes, Timeline: r.Timeline, IdentityProps: r.IdentityProps,
 			ForwardLabel: r.ForwardLabel, ReverseLabel: r.ReverseLabel, ForwardAPI: r.ForwardAPI, ReverseAPI: r.ReverseAPI,
-			CanBindSource: canBindSource(r, orig, counts[r.Type]), Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],
+			EvidencePolicy: r.TruthPolicy, CanBindSource: canBindSource(r, orig, counts[r.Type]), Mapping: r.Mapping, Usages: refs.usages[r.Type], StructureLock: refs.locks[r.Type],
 			Changed: counts[r.Type] == 1 && (!exists || !sameDefinition(orig, r)), ReadOnly: readonly(m, r, counts[r.Type])}
 		for _, prop := range r.Properties {
 			item.RelationProperties = append(item.RelationProperties, RelationProperty(prop))

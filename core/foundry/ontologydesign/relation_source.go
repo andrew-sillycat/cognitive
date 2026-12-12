@@ -10,6 +10,7 @@ import (
 
 func (s *Service) designDocument(ctx context.Context, d *draft) *Document {
 	doc := d.document()
+	_, doc.CanGenerateJoinTable = s.catalog.(datasetWriter)
 	checks := snapshot.CheckRelationSources(ctx, d.model, s.catalog)
 	for i, r := range doc.Relations {
 		if check, ok := checks[r.Key]; ok {

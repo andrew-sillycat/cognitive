@@ -24,7 +24,7 @@ func (c *testCatalog) Get(_ context.Context, id string) (*domain.Dataset, error)
 	return nil, os.ErrNotExist
 }
 func joinProfile() *domain.Dataset {
-	return &domain.Dataset{ID: "links", DataSourceID: "source", Status: domain.StatusParsed, Schema: domain.Schema{Fields: []domain.DatasetField{{Name: "left_id"}, {Name: "right_id"}}}}
+	return &domain.Dataset{ID: "links", DataSourceID: "source", Status: domain.StatusParsed, Schema: domain.Schema{Fields: []domain.DatasetField{{Name: "left_id", Type: "string"}, {Name: "right_id", Type: "string"}}}}
 }
 
 func TestRelationSourceSwitch(t *testing.T) {
@@ -82,7 +82,7 @@ func TestRelationSourceSwitch(t *testing.T) {
 				t.Fatalf("no check matching %q in %+v", detail, res.Verify)
 			}
 			if mode == "missing" {
-				switchPack(false, "绑定关联数据集")
+				switchPack(false, "生成关联表")
 				return
 			}
 			switchPack(false, "无法验证")
@@ -137,8 +137,39 @@ func TestRelationSourceProfile(t *testing.T) {
 	r.Cardinality = "1:N"
 	check("", "")
 	r.Cardinality = "many_to_many"
-	for _, mode := range []string{"manual", "api", "foreign_key", "direct", "backing_object", "unconfigured"} {
+	for _, mode := range []string{"manual", "api"} {
+		r.Mapping = &schema.RelationMappingDef{Mode: mode}
+		check("warning", "")
+	}
+	for _, mode := range []string{"foreign_key", "direct", "backing_object", "unconfigured"} {
 		r.Mapping = &schema.RelationMappingDef{Mode: mode}
 		check("blocked", "")
 	}
+}
+func TestRelationBackingObjectActivation(t *testing.T) {
+	b := &schema.RelationMappingDef{Mode: "backing_object", BridgeEntity: "Membership", SourceLink: "person", TargetLink: "team"}
+	m := &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Membership": {}, "Person": {}, "Team": {}}, Relations: []schema.RelationDef{
+		{Type: "members", SourceEntity: "Person", TargetEntity: "Team", Cardinality: "M:N", Mapping: b},
+		{Type: "person", SourceEntity: "Membership", TargetEntity: "Person", Cardinality: "many_to_one"},
+		{Type: "team", SourceEntity: "Membership", TargetEntity: "Team", Cardinality: "N:1"},
+	}}
+	svc := &ModelPackService{}
+	verify := func(want string) {
+		t.Helper()
+		items := svc.verifyModel(t.Context(), m)
+		if items[len(items)-1].Status != want {
+			t.Fatalf("want %s: %+v", want, items)
+		}
+	}
+	verify("pass")
+	b.TargetLink = "person"
+	verify("fail")
+	b.TargetLink = "team"
+	m.Relations[2].TargetEntity = "Person"
+	verify("fail")
+	m.Relations = m.Relations[:2]
+	verify("fail")
+	m.Relations[0].Mapping = nil
+	m.Relations[0].Derivation.Mode = "rule"
+	verify("wait")
 }

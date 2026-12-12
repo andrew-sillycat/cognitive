@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strings"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -46,23 +47,8 @@ func validateMapping(m *schema.OntologyModel, r schema.RelationDef) error {
 			return invalid("外键映射中一方须使用单字段主键，一对一时至少一端须使用主键")
 		}
 	case "backing_object":
-		if card != "M:N" || b.Dataset != "" || fields {
-			return invalid("桥接对象只适用于多对多关系，请移除数据集和列参数")
-		}
-		if _, ok := m.EntityTypes[b.BridgeEntity]; !ok || b.SourceLink == b.TargetLink {
-			return invalid("请选择已声明的桥接对象和两条不同的关系")
-		}
-		check := func(link, endpoint string) bool {
-			i, count := findRelation(m, link)
-			if link == "" || link == r.Type || count != 1 {
-				return false
-			}
-			leg := m.Relations[i]
-			return !readonly(m, leg, count) && leg.SourceEntity == b.BridgeEntity &&
-				leg.TargetEntity == endpoint && schema.RelationCardinalityCode(leg.Cardinality) == "N:1"
-		}
-		if !check(b.SourceLink, r.SourceEntity) || !check(b.TargetLink, r.TargetEntity) {
-			return invalid("两条关系须分别从同一桥接对象以多对一指向起点和终点")
+		if err := snapshot.ValidateBackingObject(m, r); err != nil {
+			return invalid("%s", err)
 		}
 	default:
 		return invalid("不支持此关系映射方式")
