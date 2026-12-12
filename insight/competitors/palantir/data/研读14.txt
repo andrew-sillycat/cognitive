@@ -1,0 +1,5 @@
+aip/capability
+--- PASS: TestRuntimeActionGating
+--- PASS: TestUndeclaredAction_ObserveMode
+--- PASS: TestUndeclaredAction_EnforceMode
+--- PASS: TestDeclaredAction_UnaffectedByEnforceMode
