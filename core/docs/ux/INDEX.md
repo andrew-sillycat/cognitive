@@ -2,13 +2,21 @@
 
 2026-12-13 · [首批八个模块如何借鉴 Palantir](spec/2026-12-13-palantir-module-review.md) · [本体管理功能栏](../../web/src/fde/components/OntologyNav.vue)。每张新工单先列对应截图、当前入口、保留和暂缓的能力，再写一条失败路径。
 
-2026-12-12 · **推荐从这里开始**　[产品设计定稿建议](spec/2026-12-12-cognitive-workspace.md) · [新版尽调工作区](prototypes/cognitive-workspace.html) · [16 张 Palantir 原图与取舍](spec/cognitive-palantir-atlas.html) · [复合值核验推演](prototypes/cognitive-workspace.html#model/lab)。新版区分对象浏览、视图设计、本体管理和数据与知识，沿用一个全局助手。下方骨架保留为第一版对照。
+2026-12-13 · [复合值第二轮交互评审与截图](spec/2026-12-13-struct-review.md) · [打开本机 Vue 评审页](http://127.0.0.1:5317/#/cognitive/ontology/design?review=money)。来源映射使用隔离样例服务，整列解析、租约分组、多源判断和实体版本冲突可在浏览器中演示。
+
+2026-12-12 · **平台设计从这里开始**　[本体稳定性与页面边界](spec/2026-12-12-ontology-stability.md) · [全站视觉规范](spec/2026-12-12-cognitive-visual-system.md) · [Palantir 界面与设计取舍](spec/cognitive-palantir-atlas.html)。先按通用模型检查对象与关系、复合属性、视图发布和全局助手。页面入口与交互应独立于行业包。
+
+### 行业样例与历史原型
+
+2026-12-12 · [尽调场景设计说明](spec/2026-12-12-cognitive-workspace.md) · [尽调工作区](prototypes/cognitive-workspace.html) · [复合值核验推演](prototypes/cognitive-workspace.html#model/lab)。样例用于验证同一对象能否支持多个场景，业务角色、材料编号和规则仅在样例内适用。
 
 2026-12-12 · [页面骨架与首批交付顺序](spec/2026-12-12-cognitive-shell.md) · [从抵质押物进入两个尽调场景](prototypes/cognitive-shell.html)。这份离线样稿用于评审页面层级和跳转，正式产品导航保持原状。
 
 2026-12-12 · [全站视觉整改与场景视图](spec/2026-12-12-cognitive-visual-system.md) · [四页交互样稿](prototypes/cognitive-style-review.html) · [尽调场景试用](../../foundry/sceneview/README.md)。当前产品已移除「工作」分组。下方旧工作台与岗位流程作为设计参考保留。
 
-> 2026-10-17 整理及角色收敛。当前方向：**四种角色、两个工作台、管理放设置；结构化编辑 + 对话构建共用 ChangeSet**。本目录记录目标设计与参考原型，不等于对应产品能力已实现。
+早期探索稿包括[本体交互](prototypes/本体UX趋势体验.html)、[知识治理协作首页](prototypes/知识治理协作首页.html)、[销售上下文](prototypes/ai-native-sales-context-engine.html)和[销售对象关联](prototypes/ai-native-sales-people-events-objects.html)。
+
+> 下方是 2026-10-17 整理的历史设计和参考原型。旧文中的工作台、角色与菜单沿用当时的提案。当前本体交互以本页开头的规范和产品实现为准。
 
 ## 当前 HTML 工程入口
 
