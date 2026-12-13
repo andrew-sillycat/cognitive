@@ -143,11 +143,13 @@
           <div class="summary">
             <div class="row">
               <div class="detail-identity">
-                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="40" />
+                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="44" />
                 <div>
                   <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
-                  <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
-                  <code class="type-tag" :style="{ '--hue': objectTone(selected.key, kind === 'entity' ? 'object' : kind) }">{{ selected.key }}</code>
+                  <div class="detail-title-row">
+                    <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
+                    <code class="type-tag" :style="{ '--hue': objectTone(selected.key, kind === 'entity' ? 'object' : kind) }">{{ selected.key }}</code>
+                  </div>
                 </div>
               </div>
               <div class="toolbar">
@@ -865,15 +867,18 @@ button.item:focus-visible { box-shadow: inset 3px 0 var(--blue); }
 .summary h2:focus { outline: 0; }
 .name-text code, td:first-child code { display: block; margin-top: 1px; }
 .summary { padding: 18px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.detail-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.detail-identity { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.detail-identity :deep(.onto-ico) { border-radius: 10px; }
+.detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
 .type-tag {
   display: inline-block;
-  margin-top: 2px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--hue, var(--blue)) 12%, var(--panel));
-  color: var(--ink);
-  font-weight: 550;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--hue, var(--blue)) 20%, var(--line));
+  background: color-mix(in srgb, var(--hue, var(--blue)) 8%, var(--panel));
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 560;
 }
 .description { white-space: pre-line; margin: 11px 0 0; color: var(--muted); font-size: 13px; }
 .identity { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; margin-top: 12px; }
