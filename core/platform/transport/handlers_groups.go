@@ -20,6 +20,15 @@ import (
 // Namespace uses verified identity, never a tenant/organization supplied in JSON
 // or URL. Scope is an organization-local partition, not an authorization grant.
 func groupNamespace(w http.ResponseWriter, r *http.Request) (string, bool) {
+	ns, problem, status := resolveGroupNamespace(r)
+	if problem != "" {
+		http.Error(w, problem, status)
+		return "", false
+	}
+	return ns, true
+}
+
+func resolveGroupNamespace(r *http.Request) (string, string, int) {
 	scope := r.URL.Query().Get("scope")
 	if scope == "" {
 		scope = "enterprise"
@@ -28,25 +37,21 @@ func groupNamespace(w http.ResponseWriter, r *http.Request) (string, bool) {
 	switch scope {
 	case "enterprise":
 		if ref != "" {
-			http.Error(w, "enterprise scope cannot use workspace_id", 400)
-			return "", false
+			return "", "enterprise scope cannot use workspace_id", 400
 		}
 	case "project", "domain":
 		if strings.TrimSpace(ref) == "" || len(ref) > 192 {
-			http.Error(w, "workspace_id required for project/domain scope", 400)
-			return "", false
+			return "", "workspace_id required for project/domain scope", 400
 		}
 	default:
-		http.Error(w, "invalid scope", 400)
-		return "", false
+		return "", "invalid scope", 400
 	}
 	if _, verified := authn.PrincipalFromContext(r.Context()); verified && (TenantID(r.Context()) == "" || OrgID(r.Context()) == "") {
-		http.Error(w, "verified organization required", 403)
-		return "", false
+		return "", "verified organization required", 403
 	}
 	value, _ := json.Marshal([]string{TenantID(r.Context()), OrgID(r.Context()), scope, ref})
 	sum := sha256.Sum256(value)
-	return hex.EncodeToString(sum[:]), true
+	return hex.EncodeToString(sum[:]), "", 200
 }
 func groupActor(r *http.Request) groups.Actor {
 	id := UserID(r.Context())

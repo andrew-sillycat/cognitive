@@ -12,6 +12,7 @@ import (
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/loader"
@@ -454,7 +455,7 @@ func seedActionContracts(ctx context.Context, design *ontologydesign.Service, te
 				{Name: "waiver_archive_no", Type: "string", Required: true},
 			},
 			Preconditions: []string{
-				"RULE_LEASE_WAIVER_TRIGGER == true",
+				"discount_cap_bps >= 6500",
 				"collateral_kind == 'industrial_plant'",
 			},
 			Effects: []ontologydesign.ActionEffect{
@@ -796,6 +797,11 @@ func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
 	check(err)
+	for index, relation := range m.Relations {
+		if relation.Type == "external_guarantee" {
+			m.Relations[index].ForwardAPI = "guarantee"
+		}
+	}
 	dir, err := os.MkdirTemp("", "credit-demo-")
 	check(err)
 	db, err := sqlite.Open(ctx, dir+"/demo.sqlite")
@@ -874,5 +880,23 @@ func main() {
 		check(store.PutRelation(ctx, &registry.RelationInstance{ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive}))
 	}
 	seedRuleLogicAssets(ctx, logicStore)
+	model, err := loader.Parse(raw)
+	check(err)
+	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore, vtSvc)
+	check(err)
+	_, err = apps.UpsertSeededApp(ctx, enterpriseNamespace(), osdk.Application{
+		ID: "APP_CREDIT_DD_OSDK", Name: "对公授信尽调套件", Package: "@cognitive/credit-dd-osdk", Domain: "njcb_corporate_credit_dd",
+		Objects:    []string{"Organization", "NaturalPerson", "CreditFacility", "CollateralAsset"},
+		Links:      []string{"actual_control", "credit_obligation", "facility_mitigation", "guarantee"},
+		Interfaces: []string{"CreditSubject", "GuaranteeProvider"},
+		Actions:    []string{"confirm_collateral_ltv_margin", "freeze_lgfv_redline_facility", "request_lease_waiver_supplement"},
+		Functions:  []osdk.Ref{{ID: "calc_collateral_ltv_bps", Version: "1.0.0"}, {ID: "calc_effective_collateral_limit", Version: "1.0.0"}},
+		Rules:      []osdk.Ref{{ID: "RULE_FACILITY_COLLATERAL_LTV", Version: "1.0.0"}, {ID: "RULE_CORP_LGFV_REDLINE", Version: "1.0.0"}},
+		MCP:        true, Policy: osdk.Policy{Allow: true, Actions: []string{"confirm_collateral_ltv_margin", "request_lease_waiver_supplement"}},
+	})
+	if problem, ok := err.(*osdk.Error); ok {
+		log.Fatalf("%s: %v", problem, problem.Missing)
+	}
+	check(err)
 	fmt.Println(dir)
 }

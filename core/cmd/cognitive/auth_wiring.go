@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"path"
 	"strings"
 
 	"dintal.io/harvest/platform/authn"
@@ -15,6 +16,21 @@ import (
 func authDisabled(mode string) bool {
 	mode = strings.ToLower(strings.TrimSpace(mode))
 	return mode == "disabled" || mode == "off"
+}
+
+func splitOSDK(internal, data http.Handler) http.Handler {
+	return http.HandlerFunc(func(writer http.ResponseWriter, req *http.Request) {
+		clean := path.Clean(req.URL.Path)
+		if clean == "/api/osdk/v2" || strings.HasPrefix(clean, "/api/osdk/v2/") {
+			if clean != req.URL.Path {
+				req = req.Clone(req.Context())
+				req.URL.Path, req.URL.RawPath = clean, ""
+			}
+			data.ServeHTTP(writer, req)
+			return
+		}
+		internal.ServeHTTP(writer, req)
+	})
 }
 
 // Local cookie identities are confined to an explicitly unauthenticated

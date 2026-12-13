@@ -34,6 +34,7 @@ import (
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/aip/mcp"
 	"dintal.io/harvest/aip/observability/agentops"
+	aiposdk "dintal.io/harvest/aip/osdk"
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/aip/recommend"
 	"dintal.io/harvest/aip/skill"
@@ -62,6 +63,7 @@ import (
 	"dintal.io/harvest/foundry/metamodel"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
@@ -119,6 +121,7 @@ const (
 func main() {
 	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "PostgreSQL DSN, env "+envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
+	demoTenant := flag.String("osdk-demo-tenant", "", "OSDK local demo instance tenant (loopback with disabled auth only)")
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack)
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
@@ -142,6 +145,9 @@ func main() {
 	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
 	agentopsSecKey := flag.String("agentops-secret-key", envOr(envAgentopsSecKey, ""), "agentops secret key, env "+envAgentopsSecKey)
 	flag.Parse()
+	if *demoTenant != "" && (!allowLocalBrowserDemo(*addr, os.Getenv(envAuthMode)) || strings.TrimSpace(*demoTenant) == "") {
+		log.Fatal("-osdk-demo-tenant requires a non-empty tenant, loopback listener and disabled authentication")
+	}
 
 	ctx := context.Background()
 
@@ -768,7 +774,14 @@ func main() {
 		log.Printf("cognitive-server: Factory releases commit to Gitea %s/%s", *giteaOwner, *giteaRepo)
 	}
 
+	osdkStore, err := osdk.NewStore(ctx, db, snap, functionService, logicAssetStore, valueTypeService)
+	if err != nil {
+		log.Fatalf("OSDK repository: %v", err)
+	}
+	osdkRuntime := aiposdk.New(osdkStore, instances.NewScopedReader(db), logicRuntime, operationalCoordinator)
 	cognitiveHandler := transport.NewHandler(transport.Deps{
+		OSDK:               osdkRuntime,
+		OSDKDemoTenant:     *demoTenant,
 		Skeleton:           businessmap.NewSkeletonService(snap, oagClient),
 		Instance:           instances.NewInstanceService(snap, oagClient),
 		Twin:               twinService,
@@ -982,7 +995,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("cognitive-server: configure API authentication: %v", err)
 	}
-	httpSrv := &http.Server{Addr: *addr, Handler: serverHandler}
+	httpSrv := &http.Server{Addr: *addr, Handler: splitOSDK(serverHandler, transport.NewOSDKHandler(osdkRuntime))}
 	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, store=%s, dsn=%s, auth=%s)", displayAddr(*addr), model.Domain, model.Version, storage.kind(), redactDSN(*dsn), authMode)
 	if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("cognitive-server: %v", err)
