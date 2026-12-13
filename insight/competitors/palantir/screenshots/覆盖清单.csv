@@ -10,7 +10,7 @@
 01 AIP 智能体与助手,聊天机器人,chatbot-studio,3,https://www.palantir.com/docs/foundry/chatbot-studio/getting-started
 01 AIP 智能体与助手,文档智能,document-intelligence,3,https://www.palantir.com/docs/foundry/document-intelligence/overview
 02 AI 模型与评测,AI评测,aip-evals,3,https://www.palantir.com/docs/foundry/aip-evals/getting-started
-01 AIP 智能体与助手,逻辑编排,logic,8,https://www.palantir.com/docs/foundry/logic/getting-started
+01 AIP 智能体与助手,逻辑编排,logic,15,https://www.palantir.com/docs/foundry/logic/getting-started
 02 AI 模型与评测,模型目录,model-catalog,8,https://www.palantir.com/docs/foundry/model-catalog/overview
 01 AIP 智能体与助手,实时语音,realtime-audio,0,https://www.palantir.com/docs/foundry/realtime-audio/overview
 01 AIP 智能体与助手,对话协作,threads,3,https://www.palantir.com/docs/foundry/threads/getting-started

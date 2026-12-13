@@ -2,7 +2,7 @@ from pathlib import Path
 from urllib.parse import quote
 import csv,hashlib,json,subprocess,re,os
 os.chdir(Path(__file__).parent)
-base=Path('../../reports/2026-12-12-Palantir-功能截图')
+base=Path('screenshots')
 def rows(f):
     with open(f,encoding='utf-8-sig',newline='') as fh:
         return list(csv.reader(fh))[1:]
@@ -13,7 +13,7 @@ for r,v in zip(matrix,views):
     assert v[:3]==[r[0],r[3],r[2]] and all(v[3:9])
     assert v[3:5]+v[7:]==[r[20],r[21],r[22],r[23],r[4],r[18]]
 pics=rows(base/'截图索引.csv')
-assert len(matrix)==150 and len(pics)==366
+assert len(matrix)==150 and len(pics)==sum(int(r[4]) for r in matrix)
 records=[]
 for r in matrix:
     images=[]

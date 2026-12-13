@@ -10,7 +10,7 @@
 9,chatbot-studio,聊天机器人,机器人配置→对话→消息,知识来源与对话历史分别授权,答案关联知识片段,发布前核实知识适用范围,限制检索范围，无法回答时返回缺口,撤销资料权限后新会话不复述资料,3,https://www.palantir.com/docs/foundry/chatbot-studio/getting-started
 10,document-intelligence,文档智能,文档版本→页区→字段候选,保留页码与原始片段再映射到对象属性,提取值指向原页和位置,原件冲突时转人工核实,低置信度识别进入人工复核,两页金额矛盾时保留两个候选,3,https://www.palantir.com/docs/foundry/document-intelligence/overview
 11,aip-evals,AI评测,套件→用例→评分,样本、期望和评判器分别标识版本,评测样例绑定函数版本,基线变更须单独审查,比较同一批输入下的错误分布,换模型时能重算同一基线,3,https://www.palantir.com/docs/foundry/aip-evals/getting-started
-12,logic,逻辑编排,函数定义→块→执行结果,对象集合转成有类型的输入,推理块输入输出有明确类型,失败分支不得提交正常结果,模型只输出候选，规则校验后交给动作,输出集合外标识时拒绝提交,8,https://www.palantir.com/docs/foundry/logic/getting-started
+12,logic,逻辑编排,函数定义→块→执行结果,对象集合转成有类型的输入,推理块输入输出有明确类型,失败分支不得提交正常结果,模型只输出候选，规则校验后交给动作,输出集合外标识时拒绝提交,15,https://www.palantir.com/docs/foundry/logic/getting-started
 13,model-catalog,模型目录,模型条目→可用版本→调用绑定,模型元数据与业务数据分别授权,模型版本声明可用能力,切换依赖前重跑关键任务,选择时校验输入模态和可用范围,模型下线时列出受影响的调用方,8,https://www.palantir.com/docs/foundry/model-catalog/overview
 14,realtime-audio,实时语音,音频流→话轮→已确认意图,将转录时间段绑定到会话和对象,语音片段与已确认意图分离,转写修订不能重复提交,区分临时转录与最终确认,用户打断并更正数量后只处理最终值,0,https://www.palantir.com/docs/foundry/realtime-audio/overview
 15,threads,对话协作,会话线程→消息→引用,引用保留文档版本和定位信息,答复引用可见证据,引用撤权后重新检查展示,摘要继承资料访问限制,旧引用失效时显示不可核对,3,https://www.palantir.com/docs/foundry/threads/getting-started
