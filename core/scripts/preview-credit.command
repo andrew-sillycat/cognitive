@@ -19,7 +19,7 @@ trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
 CGO_ENABLED=0 go build -trimpath -o "$work/server" ./cmd/cognitive
 d=$(TMPDIR="$work" go run ./scripts/testdata/credit)
-COGNITIVE_AUTH_MODE=disabled "$work/server" -addr=127.0.0.1:5493 -store=sqlite -sqlite-dsn="$d/demo.sqlite" \
+COGNITIVE_AUTH_MODE=disabled "$work/server" -addr=127.0.0.1:5493 -osdk-demo-tenant=synthetic-credit -store=sqlite -sqlite-dsn="$d/demo.sqlite" \
   -pipeline-artifacts="$d/pipeline" -document-extractor=disabled -llm-config="$d/absent.yml" -model-pack="$d/ontology.yaml" & api=$!
 cd web
 VITE_CREDIT_DEMO=1 VITE_WEB_PC_MOCK_AUTH=1 COGNITIVE_LOCAL_SERVICE=http://127.0.0.1:5493 \

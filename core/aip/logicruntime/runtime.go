@@ -267,9 +267,16 @@ func (r *Runtime) Activate(ctx context.Context, space, id, version string, expec
 }
 
 func (r *Runtime) Run(ctx context.Context, space, id, actor string, inputs map[string]any) (*logicassets.Run, error) {
+	return r.RunPinned(ctx, space, id, "", actor, inputs, true)
+}
+
+func (r *Runtime) RunPinned(ctx context.Context, space, id, pinned, actor string, inputs map[string]any, persist bool) (*logicassets.Run, error) {
 	active, err := r.Store.GetActive(ctx, space, id)
 	if err != nil {
 		return nil, err
+	}
+	if pinned != "" && active.Version != pinned {
+		return nil, logicassets.ErrConflict
 	}
 	v, err := r.Store.GetVersion(ctx, space, id, active.Version)
 	if err != nil {
@@ -290,8 +297,10 @@ func (r *Runtime) Run(ctx context.Context, space, id, actor string, inputs map[s
 	}
 	run := logicassets.Run{ID: rand.Text(), LogicID: id, Version: v.Version, Actor: actor, Status: "running", Inputs: facts, StartedAt: time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z"), Trace: []logicassets.RunStep{{Stage: "resolve", Status: "completed", Detail: "immutable version " + v.Version}}}
 	run.Dependencies = p.Dependencies
-	if err = r.Store.CreateRun(ctx, space, run); err != nil {
-		return nil, err
+	if persist {
+		if err = r.Store.CreateRun(ctx, space, run); err != nil {
+			return nil, err
+		}
 	}
 	output, executionErr := executeTrace(ctx, p, facts, &run.Trace)
 	run.FinishedAt = time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z")
@@ -312,6 +321,9 @@ func (r *Runtime) Run(ctx context.Context, space, id, actor string, inputs map[s
 		stage = "expression"
 	}
 	run.Trace = append(run.Trace, logicassets.RunStep{Stage: stage, Status: run.Status, Detail: run.Error})
+	if !persist {
+		return &run, nil
+	}
 	finish, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 	defer cancel()
 	if err = r.Store.FinishRun(finish, space, run); err != nil {

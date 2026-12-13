@@ -18,6 +18,7 @@ import (
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/aip/logicruntime"
+	"dintal.io/harvest/aip/osdk"
 	factory "dintal.io/harvest/fde/factory"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
 	foundryassets "dintal.io/harvest/foundry/assets"
@@ -47,6 +48,8 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	OSDK               *osdk.Runtime
+	OSDKDemoTenant     string
 	LogicRuntime       *logicruntime.Runtime
 	LogicAssets        *logicassets.Store
 	Functions          *functions.Service
@@ -139,6 +142,9 @@ func NewHandler(deps Deps) http.Handler {
 	}
 	s := &server{deps: deps}
 	mux := http.NewServeMux()
+	if deps.OSDK != nil {
+		s.registerOSDK(mux)
+	}
 	mux.HandleFunc("/api/cognitive/ontology/schema-graph", s.handleSchemaGraph)
 	mux.HandleFunc("/api/cognitive/groups", s.handleGroups)
 	mux.HandleFunc("/api/cognitive/groups/", s.handleGroups)

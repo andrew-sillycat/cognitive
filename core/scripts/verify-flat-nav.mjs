@@ -54,7 +54,7 @@ try {
   }
   const copilot = page.locator('#global-copilot')
   const context = 'scope=project&workspace_id=nav-check&group=example&ux_mode=change'
-  const apps = ['本体管理', '对象浏览', '场景视图', '术语词典', '资源目录', 'AI 编排', '系统设置']
+  const apps = ['本体管理', '对象浏览', '场景视图', '术语词典', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
   const shot = async name => {
     if (name.endsWith('-copilot')) await copilot.locator('.availability').waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow')
@@ -336,16 +336,18 @@ try {
   await checkTarget('模型包', /model-pack-loading/)
   await switchApp('资源目录', '术语词典')
   await page.getByRole('heading', { name: '术语词典', exact: true }).waitFor()
-  await switchApp('术语词典', '系统设置')
+  await switchApp('术语词典', '开发者控制台')
+  await page.getByRole('heading', { name: '开发者控制台', exact: true }).waitFor()
+  await switchApp('开发者控制台', '系统设置')
   await page.getByRole('heading', { name: '模型与 AI 基础' }).waitFor()
   await openSwitcher('系统设置')
   await cancelSwitcher()
   await openSwitcher('系统设置')
   await page.goBack()
-  await page.getByRole('heading', { name: '术语词典', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '开发者控制台', exact: true }).waitFor()
   await nav.waitFor({ state: 'hidden' })
   await expectFocus(switcher)
-  await openSwitcher('术语词典')
+  await openSwitcher('开发者控制台')
   await page.goForward()
   await page.getByRole('heading', { name: '模型与 AI 基础' }).waitFor()
   await nav.waitFor({ state: 'hidden' })

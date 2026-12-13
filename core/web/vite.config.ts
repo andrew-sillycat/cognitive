@@ -34,7 +34,8 @@ export default defineConfig(({ command, mode }) => {
         '/api/knowledge-evolution': localServiceProxy,
         '/api/operational': localServiceProxy,
         '/api/objects': localServiceProxy,
-        '/api/relations': localServiceProxy
+        '/api/relations': localServiceProxy,
+        '/api/osdk': localServiceProxy
       }
     },
 
@@ -68,6 +69,7 @@ export default defineConfig(({ command, mode }) => {
       '/api/operational': localServiceProxy,
       '/api/objects': localServiceProxy,
       '/api/relations': localServiceProxy,
+      '/api/osdk': localServiceProxy,
       ...baseConfig.server?.proxy
     }
   }

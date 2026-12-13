@@ -52,8 +52,18 @@ func NewService(ctx context.Context, db *sql.DB, values *valuetypes.Service, mod
 	return &Service{db: sqlutil.Wrap(db), values: values, model: model}, nil
 }
 func (s *Service) Get(ctx context.Context, ns, id, version string) (*Definition, error) {
+	return s.GetRevision(ctx, ns, id, version, 0)
+}
+
+func (s *Service) GetRevision(ctx context.Context, ns, id, version string, revision int64) (*Definition, error) {
+	query := `SELECT payload FROM ontology_function_revision WHERE namespace=? AND id=? AND version=?`
+	args := []any{ns, id, version}
+	if revision != 0 {
+		query += ` AND revision=?`
+		args = append(args, revision)
+	}
 	var raw string
-	err := s.db.QueryRowContext(ctx, `SELECT payload FROM ontology_function_revision WHERE namespace=? AND id=? AND version=? ORDER BY revision DESC LIMIT 1`, ns, id, version).Scan(&raw)
+	err := s.db.QueryRowContext(ctx, query+` ORDER BY revision DESC LIMIT 1`, args...).Scan(&raw)
 	if err != nil {
 		return nil, err
 	}

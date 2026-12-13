@@ -78,7 +78,7 @@ const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityBoundView = computed(() => [
-  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGroups', 'CognitiveSceneViews'
+  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGroups', 'CognitiveSceneViews', 'CognitiveDeveloperConsole'
 ].includes(String(route.name)))
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null

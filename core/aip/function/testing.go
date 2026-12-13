@@ -36,33 +36,16 @@ func TestDefinition(ctx context.Context, contracts *functions.Service, namespace
 	if err := contracts.Validate(ctx, namespace, &req.Definition); err != nil {
 		return nil, err
 	}
-	if req.Definition.Spec.Mode == "ontology_query" || req.Definition.Implementation.Kind != "expression" || req.Definition.BindingStatus != "ready" {
-		return nil, ErrImplementationPending
-	}
 	f := req.Definition.Spec
-	for _, ports := range [][]schema.FunctionPort{f.Inputs, f.Outputs} {
-		for _, p := range ports {
-			if p.Type == "decimal" {
-				return nil, fmt.Errorf("%w: decimal 精确计算尚未接入表达式执行器", ErrImplementationPending)
-			}
-		}
-	}
-	if err := contracts.ValidateValues(ctx, namespace, f.Inputs, req.Inputs); err != nil {
+	started := time.Now()
+	got, err := EvaluateDefinition(ctx, contracts, namespace, req.Definition, req.Inputs)
+	if err != nil {
 		return nil, err
 	}
 	if req.Expected != nil {
 		if err := contracts.ValidateValues(ctx, namespace, f.Outputs, req.Expected); err != nil {
 			return nil, err
 		}
-	}
-	started := time.Now()
-	got, err := Evaluate(ctx, f, req.Inputs)
-	if err != nil {
-		return nil, fmt.Errorf("%w: %v", functions.ErrInvalid, err)
-	}
-	// Validate the output too: an expression cannot silently violate its signature.
-	if err = contracts.ValidateValues(ctx, namespace, f.Outputs, got.Outputs); err != nil {
-		return nil, err
 	}
 	raw, _ := json.Marshal(struct {
 		Definition functions.Definition
@@ -77,4 +60,30 @@ func TestDefinition(ctx context.Context, contracts *functions.Service, namespace
 		result.Passed = &passed
 	}
 	return result, nil
+}
+
+func EvaluateDefinition(ctx context.Context, contracts *functions.Service, namespace string, definition functions.Definition, inputs map[string]any) (*RunResponse, error) {
+	if definition.Spec.Mode == "ontology_query" || definition.Implementation.Kind != "expression" || definition.BindingStatus != "ready" {
+		return nil, ErrImplementationPending
+	}
+	f := definition.Spec
+	for _, ports := range [][]schema.FunctionPort{f.Inputs, f.Outputs} {
+		for _, p := range ports {
+			if p.Type == "decimal" {
+				return nil, fmt.Errorf("%w: decimal 精确计算尚未接入表达式执行器", ErrImplementationPending)
+			}
+		}
+	}
+	if err := contracts.ValidateValues(ctx, namespace, f.Inputs, inputs); err != nil {
+		return nil, err
+	}
+	got, err := Evaluate(ctx, f, inputs)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %v", functions.ErrInvalid, err)
+	}
+	// Validate the output too: an expression cannot silently violate its signature.
+	if err = contracts.ValidateValues(ctx, namespace, f.Outputs, got.Outputs); err != nil {
+		return nil, err
+	}
+	return got, nil
 }

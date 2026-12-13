@@ -86,6 +86,10 @@ const items = [
     related: ['CognitiveAiWorkbench', 'CognitiveAgentChat']
   },
   {
+    name: 'CognitiveDeveloperConsole', label: '开发者控制台', description: '管理 OSDK 应用范围、实时 SDK 文档与 Ontology MCP',
+    icon: 'm8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12'
+  },
+  {
     name: 'CognitiveFactorySettings', label: '系统设置', description: '管理模型、发布和权限',
     icon: 'M3 7h3m6 0h9M3 17h9m6 0h3M6 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0Zm6 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z',
     related: ['CognitiveAiFoundation', 'CognitivePermissionGovernance',
