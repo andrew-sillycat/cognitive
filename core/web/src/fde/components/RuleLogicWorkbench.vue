@@ -567,10 +567,6 @@
           <span>规则名称</span>
           <input v-model="newForm.name" type="text" required aria-label="新规则名称" placeholder="如：授信敞口资产负债率预警" />
         </label>
-        <label class="modal-field">
-          <span>规则唯一标识 (ID)</span>
-          <input v-model="newForm.id" type="text" required aria-label="新规则标识" placeholder="如：RULE_DEBT_RATIO_GATE" />
-        </label>
         <div class="modal-two">
           <label class="modal-field">
             <span>主评估对象</span>
@@ -592,6 +588,10 @@
           <span>业务意图 (Intent)</span>
           <textarea v-model="newForm.purpose" rows="2" aria-label="新规则业务意图" placeholder="简述该规则的业务判断目的与触发动作…" />
         </label>
+        <div class="auto-id-bar" aria-label="系统自动分配规则标识">
+          <span>系统自动分配标识</span>
+          <code data-generated-rule-id>{{ previewGeneratedId }}</code>
+        </div>
         <footer class="modal-foot">
           <button type="button" class="ghost-btn" @click="showCreateModal = false">取消</button>
           <button type="submit" class="primary-btn">创建并配置条件组</button>
@@ -732,12 +732,61 @@ const dryRunResult = ref<{ badge: string; tone: string; detail: string } | null>
 
 const showCreateModal = ref(false)
 const newForm = reactive({
-  id: '',
   name: '',
   hostObject: 'Organization',
   logicType: 'risk' as RuleCategory,
   purpose: '',
 })
+
+function generateSystemRuleId(hostObject: string, logicType: RuleCategory, rawName: string): string {
+  const hostAliases: Record<string, string> = {
+    Organization: 'ORG',
+    NaturalPerson: 'PERSON',
+    CreditFacility: 'FACILITY',
+    CollateralAsset: 'COLLATERAL',
+    BusinessContract: 'CONTRACT',
+  }
+  const catAliases: Record<RuleCategory, string> = {
+    risk: 'RISK',
+    validation: 'GATE',
+    trigger: 'TRIGGER',
+    constraint: 'POLICY',
+    inference: 'INFER',
+  }
+  const hostToken =
+    hostAliases[hostObject] ||
+    hostObject
+      .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+      .replace(/[^A-Za-z0-9]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .toUpperCase()
+      .slice(0, 14) ||
+    'OBJECT'
+  const catToken = catAliases[logicType] || 'RULE'
+  const existingIds = new Set(rules.value.map(r => r.id.toUpperCase()))
+
+  const alphaTokens = (rawName.match(/[A-Za-z][A-Za-z0-9]*/g) || [])
+    .join('_')
+    .toUpperCase()
+    .slice(0, 18)
+
+  if (alphaTokens.length >= 2) {
+    const base = `RULE_${hostToken}_${catToken}_${alphaTokens}`
+    if (!existingIds.has(base)) return base
+    let seq = 2
+    while (existingIds.has(`${base}_${String(seq).padStart(2, '0')}`)) seq++
+    return `${base}_${String(seq).padStart(2, '0')}`
+  }
+
+  const prefix = `RULE_${hostToken}_${catToken}_`
+  let seq = 1
+  while (existingIds.has(`${prefix}${String(seq).padStart(3, '0')}`)) seq++
+  return `${prefix}${String(seq).padStart(3, '0')}`
+}
+
+const previewGeneratedId = computed(() =>
+  generateSystemRuleId(newForm.hostObject || 'Organization', newForm.logicType, newForm.name),
+)
 
 const showProposalModal = ref(false)
 const proposalVersionInput = ref('1.0.0')
@@ -1510,13 +1559,9 @@ async function saveDraft() {
 }
 
 function confirmCreate() {
-  const cleanId = newForm.id.trim().replace(/[^A-Za-z0-9_-]/g, '_')
   const cleanName = newForm.name.trim()
-  if (!cleanId || !cleanName) return
-  if (rules.value.some(r => r.id === cleanId)) {
-    errorMsg.value = `规则标识 ${cleanId} 已存在，请更换唯一标识`
-    return
-  }
+  if (!cleanName) return
+  const cleanId = previewGeneratedId.value
   const hostEnt = entities.value.find(e => e.key === newForm.hostObject) || entities.value[0]
   const firstProp = hostEnt?.properties[0]?.key || 'credit_code'
   const created: RuleLogicModel = {
@@ -1549,7 +1594,6 @@ function confirmCreate() {
     activeVersion: '',
   }
   showCreateModal.value = false
-  newForm.id = ''
   newForm.name = ''
   newForm.purpose = ''
   current.value = created
@@ -2562,6 +2606,22 @@ html[data-theme='dark'] .eval-pill.review { color: #fcd34d; }
   font: 13px inherit;
 }
 .modal-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.auto-id-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  color: var(--muted);
+}
+.auto-id-bar code {
+  color: var(--blue);
+  font-weight: 650;
+}
 .check-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
 .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 

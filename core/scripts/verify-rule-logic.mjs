@@ -95,11 +95,13 @@ try {
 
   await page.getByRole('button', { name: '＋ 新建规则逻辑' }).click()
   await page.getByLabel('新规则名称').fill('采购合同大额结算复核')
-  await page.getByLabel('新规则标识').fill('RULE_CONTRACT_AMOUNT_CHECK')
   await page.getByLabel('新规则主评估对象').selectOption('BusinessContract')
   await page.getByLabel('新规则分类').selectOption('validation')
+  const generatedId = await page.locator('[data-generated-rule-id]').textContent()
+  assert.equal(generatedId?.trim(), 'RULE_CONTRACT_GATE_001')
   await page.getByRole('button', { name: '创建并配置条件组' }).click()
   await page.locator('.contract-head h2', { hasText: '采购合同大额结算复核' }).waitFor()
+  await page.locator('.contract-head .id-chip', { hasText: 'RULE_CONTRACT_GATE_001' }).waitFor()
   await previewTable.locator('tr', { hasText: '样例·采购合同' }).waitFor()
 
   // 7. Layout overflow checks across 1440px, 800px tablet, and 390px mobile
