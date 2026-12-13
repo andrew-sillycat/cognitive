@@ -26,7 +26,7 @@ type Publisher interface {
 var validVersionPattern = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$`)
 
 type DraftDiffItem struct {
-	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct"
+	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct" | "interface"
 	Action  string   `json:"action"` // "added" | "modified" | "deleted"
 	Key     string   `json:"key"`
 	Label   string   `json:"label"`
@@ -173,12 +173,24 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 							t += "[]"
 						}
 					}
+					if cp.ValueTypeRef != "" {
+						t += fmt.Sprintf(" · 值类型 %s@%s", cp.ValueTypeRef, cp.ValueTypeVersion)
+					}
 					details = append(details, fmt.Sprintf("新增属性 %s（%s）", pk, t))
 				case ohad && !chas:
 					details = append(details, fmt.Sprintf("移除属性 %s", pk))
 				case ohad && chas && !sameDefinition(op, cp):
 					if op.Type != cp.Type || op.StructRef != cp.StructRef {
 						details = append(details, fmt.Sprintf("属性 %s 类型变更：%s → %s", pk, op.Type, cp.Type))
+					} else if op.ValueTypeRef != cp.ValueTypeRef || op.ValueTypeVersion != cp.ValueTypeVersion {
+						switch {
+						case op.ValueTypeRef == "":
+							details = append(details, fmt.Sprintf("属性 %s 绑定值类型：%s@%s", pk, cp.ValueTypeRef, cp.ValueTypeVersion))
+						case cp.ValueTypeRef == "":
+							details = append(details, fmt.Sprintf("属性 %s 解除值类型：%s@%s", pk, op.ValueTypeRef, op.ValueTypeVersion))
+						default:
+							details = append(details, fmt.Sprintf("属性 %s 值类型变更：%s@%s → %s@%s", pk, op.ValueTypeRef, op.ValueTypeVersion, cp.ValueTypeRef, cp.ValueTypeVersion))
+						}
 					} else if op.Required != cp.Required {
 						if cp.Required {
 							details = append(details, fmt.Sprintf("属性 %s 约束收紧：可选 → 必填", pk))
@@ -299,6 +311,96 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 				Key:     k,
 				Label:   nonempty(cs.Alias, k),
 				Details: []string{fmt.Sprintf("共 %d 个字段", len(cs.Fields))},
+			})
+		}
+	}
+
+	// 4. Interfaces & object implementations
+	origIfaces := map[string]schema.InterfaceDef{}
+	for _, iface := range base.Interfaces {
+		origIfaces[iface.Name] = iface
+	}
+	curIfaces := map[string]schema.InterfaceDef{}
+	for _, iface := range next.Interfaces {
+		curIfaces[iface.Name] = iface
+	}
+	ifaceKeys := map[string]bool{}
+	for k := range origIfaces {
+		ifaceKeys[k] = true
+	}
+	for k := range curIfaces {
+		ifaceKeys[k] = true
+	}
+	sortedIfaces := make([]string, 0, len(ifaceKeys))
+	for k := range ifaceKeys {
+		sortedIfaces = append(sortedIfaces, k)
+	}
+	sort.Strings(sortedIfaces)
+	for _, k := range sortedIfaces {
+		oi, ohad := origIfaces[k]
+		ci, chas := curIfaces[k]
+		switch {
+		case !ohad && chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "interface",
+				Action:  "added",
+				Key:     k,
+				Label:   nonempty(ci.Alias, k),
+				Details: []string{fmt.Sprintf("新增接口契约，含 %d 个共享属性、%d 个实现对象", len(ci.SharedProperties), len(ci.Implementations))},
+			})
+		case ohad && !chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "interface",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(oi.Alias, k),
+			})
+		case ohad && chas && !sameDefinition(oi, ci):
+			details := []string{}
+			if !sameDefinition(oi.SharedProperties, ci.SharedProperties) {
+				details = append(details, fmt.Sprintf("共享属性契约调整（共 %d 项）", len(ci.SharedProperties)))
+			}
+			oImpl := map[string]schema.InterfaceImplDef{}
+			for _, impl := range oi.Implementations {
+				oImpl[impl.EntityType] = impl
+			}
+			cImpl := map[string]schema.InterfaceImplDef{}
+			for _, impl := range ci.Implementations {
+				cImpl[impl.EntityType] = impl
+			}
+			implEntities := map[string]bool{}
+			for ek := range oImpl {
+				implEntities[ek] = true
+			}
+			for ek := range cImpl {
+				implEntities[ek] = true
+			}
+			sortedImpls := make([]string, 0, len(implEntities))
+			for ek := range implEntities {
+				sortedImpls = append(sortedImpls, ek)
+			}
+			sort.Strings(sortedImpls)
+			for _, ek := range sortedImpls {
+				oldB, wasBound := oImpl[ek]
+				newB, isBound := cImpl[ek]
+				switch {
+				case !wasBound && isBound:
+					details = append(details, fmt.Sprintf("新增实现对象：%s", ek))
+				case wasBound && !isBound:
+					details = append(details, fmt.Sprintf("解除实现对象：%s", ek))
+				case wasBound && isBound && !sameDefinition(oldB, newB):
+					details = append(details, fmt.Sprintf("更新共享属性绑定：%s", ek))
+				}
+			}
+			if len(details) == 0 {
+				details = append(details, "更新接口名称或业务说明")
+			}
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "interface",
+				Action:  "modified",
+				Key:     k,
+				Label:   nonempty(ci.Alias, k),
+				Details: details,
 			})
 		}
 	}

@@ -9,6 +9,7 @@ import (
 
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
@@ -197,5 +198,90 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	}
 	if published.Version != "1.1" || published.Dirty || published.Revision != 0 || published.Base == first.Base || len(base.CurrentModel().EntityTypes) != 2 {
 		t.Fatalf("publish did not replace live model cleanly: %+v", published)
+	}
+}
+
+func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
+	db, err := sql.Open("sqlite", ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	db.SetMaxOpenConns(1)
+	t.Cleanup(func() { _ = db.Close() })
+
+	model := &schema.OntologyModel{
+		Domain:  "credit",
+		Version: "1.0.0",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Company": {
+				Alias:          "企业",
+				IdentityFields: []string{"id"},
+				Properties: map[string]schema.PropertyDef{
+					"id":   {Type: "string", Required: true},
+					"name": {Type: "string", Required: true},
+				},
+			},
+		},
+	}
+	live := snapshot.NewLive(model)
+	design, err := ontologydesign.New(t.Context(), db, "sqlite", live)
+	if err != nil {
+		t.Fatal(err)
+	}
+	values, err := valuetypes.NewService(t.Context(), db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := NewHandler(Deps{OntologyDesign: design, ValueTypes: values, Snapshot: live})
+	principal := authn.Principal{
+		TenantID:    "T1",
+		OrgID:       "O1",
+		Subject:     "architect",
+		Permissions: []string{"ontology:read", "ontology:write", "ontology:publish"},
+	}
+
+	req := func(method, path, payload string, want int) []byte {
+		t.Helper()
+		r := httptest.NewRequest(method, path, strings.NewReader(payload))
+		r = r.WithContext(authn.WithPrincipal(r.Context(), principal))
+		if payload != "" {
+			r.Header.Set("Content-Type", "application/json")
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != want {
+			t.Fatalf("%s %s = %d (%s), want %d", method, path, w.Code, w.Body.String(), want)
+		}
+		return w.Body.Bytes()
+	}
+
+	// Create Value Type in workspace ws-credit.
+	req("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-credit",
+		`{"id":"CreditCode","version":"1.0.0","name":"统一社会信用代码","base_type":"string","constraints":{"min_length":18,"max_length":18}}`, 200)
+
+	var draft designResponse
+	if err := json.Unmarshal(req("GET", designRoot, "", 200), &draft); err != nil {
+		t.Fatal(err)
+	}
+
+	// Wrong workspace ws-other cannot resolve ws-credit Value Type.
+	req("POST", designRoot+"/entities/Company/properties?scope=project&workspace_id=ws-other",
+		`{"base":"`+draft.Base+`","revision":0,"key":"credit_code","label":"信用代码","type":"string","required":true,"value_type_ref":"CreditCode","value_type_version":"1.0.0"}`, 422)
+
+	// Matching workspace ws-credit resolves and binds CreditCode@1.0.0.
+	req("POST", designRoot+"/entities/Company/properties?scope=project&workspace_id=ws-credit",
+		`{"base":"`+draft.Base+`","revision":0,"key":"credit_code","label":"信用代码","type":"string","required":true,"value_type_ref":"CreditCode","value_type_version":"1.0.0"}`, 201)
+
+	// Create Interface & bind Company to Interface.
+	req("POST", designRoot+"/interfaces",
+		`{"base":"`+draft.Base+`","revision":1,"key":"LegalSubject","label":"商事主体","description":"具备统一社会信用代码的法人主体","shared_properties":[{"key":"legal_name","type":"string","required":true},{"key":"registration_no","type":"string","required":true}]}`, 201)
+	req("POST", designRoot+"/entities/Company/interfaces",
+		`{"base":"`+draft.Base+`","revision":2,"key":"LegalSubject","property_bindings":{"legal_name":"name","registration_no":"credit_code"}}`, 201)
+
+	// Publish to active runtime snapshot and verify schema-graph projects both value_types and interfaces.
+	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":3,"version":"1.1.0"}`, 200)
+	graphRaw := string(req("GET", "/api/cognitive/ontology/schema-graph", "", 200))
+	if !strings.Contains(graphRaw, `"CreditCode@1.0.0"`) || !strings.Contains(graphRaw, `"LegalSubject"`) {
+		t.Fatalf("schema-graph did not project bound value_types and interfaces: %s", graphRaw)
 	}
 }

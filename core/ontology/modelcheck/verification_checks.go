@@ -279,6 +279,20 @@ func checkStructRefClosure(m *schema.OntologyModel, loc, codePrefix, typeName, s
 	}
 }
 
+func checkPropertyValueTypeClosure(loc, typeName, valueTypeRef, valueTypeVersion string, r *ModelValidationReport) {
+	ref, ver := strings.TrimSpace(valueTypeRef), strings.TrimSpace(valueTypeVersion)
+	if ref == "" && ver == "" {
+		return
+	}
+	if ref == "" || ver == "" {
+		r.add(SeverityError, "property.value_type_incomplete", loc, "value_type_ref and value_type_version must be specified together")
+		return
+	}
+	if typeName != "" && !schema.SupportsValueTypeBinding(typeName) {
+		r.add(SeverityError, "property.value_type_unsupported_type", loc, "value_type_ref %q is not supported on property type %q", ref, typeName)
+	}
+}
+
 func checkInterfaces(m *schema.OntologyModel, r *ModelValidationReport) {
 	seen := make(map[string]struct{}, len(m.Interfaces))
 	for i, iface := range m.Interfaces {
@@ -356,9 +370,13 @@ func checkInterfaces(m *schema.OntologyModel, r *ModelValidationReport) {
 					}
 					continue
 				}
-				if _, exists := et.Properties[targetProp]; !exists {
+				targetDef, exists := et.Properties[targetProp]
+				if !exists {
 					r.add(SeverityError, "interface.binding_dangling", iloc,
 						"property_bindings[%q] -> %q is not a declared property of %s", sp.Name, targetProp, impl.EntityType)
+				} else if sp.Type != "" && targetDef.Type != "" && !schema.CompatibleInterfacePropertyTypes(sp.Type, sp.StructRef, targetDef.Type, targetDef.StructRef) {
+					r.add(SeverityError, "interface.binding_type_mismatch", iloc,
+						"property_bindings[%q] -> %s.%s type %q is incompatible with interface property type %q", sp.Name, impl.EntityType, targetProp, targetDef.Type, sp.Type)
 				}
 			}
 
@@ -538,6 +556,7 @@ func checkEntityVerificationExtensions(
 			r.add(SeverityError, "property.type_invalid", ploc, "property type %q is not a supported logical type", pd.Type)
 		}
 		checkStructRefClosure(m, ploc, "property.struct", pd.Type, pd.StructRef, r)
+		checkPropertyValueTypeClosure(ploc, pd.Type, pd.ValueTypeRef, pd.ValueTypeVersion, r)
 		checkTruthPolicy(ploc+".truth_policy", pd.TruthPolicy, materialCodes, mappingKeys, r)
 	}
 

@@ -123,6 +123,75 @@ func ValidPropertyType(typeName string) bool {
 	}
 }
 
+// SupportsValueTypeBinding 判断属性类型是否支持绑定标量自定义值类型（Value Type）。
+func SupportsValueTypeBinding(propertyType string) bool {
+	switch propertyType {
+	case "string", "text", "enum",
+		"integer", "int", "int64", "long",
+		"float", "double", "number",
+		ValueTypeDecimal, ValueTypeMoneyFen, ValueTypeRateBps,
+		"boolean", "bool",
+		"date", "datetime", "timestamp":
+		return true
+	default:
+		return false
+	}
+}
+
+// CompatibleValueBaseType 判断自定义值类型 base_type 与本体属性逻辑类型是否兼容。
+func CompatibleValueBaseType(baseType, propertyType string) bool {
+	switch baseType {
+	case "string":
+		return propertyType == "string" || propertyType == "text" || propertyType == "enum"
+	case "integer":
+		return propertyType == "int" || propertyType == "integer" || propertyType == "int64" || propertyType == "long"
+	case "long":
+		return propertyType == "int64" || propertyType == "long" || propertyType == "int" || propertyType == "integer"
+	case "double":
+		return propertyType == "float" || propertyType == "double" || propertyType == "number" || propertyType == ValueTypeDecimal
+	case "decimal":
+		return propertyType == ValueTypeDecimal || propertyType == ValueTypeMoneyFen || propertyType == ValueTypeRateBps ||
+			propertyType == "float" || propertyType == "double" || propertyType == "number"
+	case "boolean":
+		return propertyType == "bool" || propertyType == "boolean"
+	case "date":
+		return propertyType == "date"
+	case "timestamp":
+		return propertyType == "timestamp" || propertyType == "datetime"
+	default:
+		return false
+	}
+}
+
+// CompatibleInterfacePropertyTypes 判断对象属性类型是否可满足接口共享属性契约。
+func CompatibleInterfacePropertyTypes(ifaceType, ifaceStructRef, propType, propStructRef string) bool {
+	if IsStructTypeRef(ifaceType) || IsStructTypeRef(propType) {
+		return ifaceType == propType && ifaceStructRef == propStructRef
+	}
+	if ifaceStructRef != "" || propStructRef != "" {
+		return false
+	}
+	canonical := func(t string) string {
+		switch t {
+		case "integer":
+			return "int"
+		case "long":
+			return "int64"
+		case "boolean":
+			return "bool"
+		case "double", "number":
+			return "float"
+		case "text":
+			return "string"
+		case "datetime":
+			return "timestamp"
+		default:
+			return t
+		}
+	}
+	return canonical(ifaceType) == canonical(propType)
+}
+
 // BuiltinStructTypes 返回平台内核预置的标准强类型复合结构体快照。
 // 每次调用返回独立副本，防止调用方意外篡改全局定义。
 func BuiltinStructTypes() map[string]StructTypeDef {

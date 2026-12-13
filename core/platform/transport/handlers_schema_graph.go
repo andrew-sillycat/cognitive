@@ -3,6 +3,7 @@ package transport
 import (
 	"dintal.io/harvest/foundry/groups"
 	"net/http"
+	"slices"
 	"sort"
 )
 
@@ -14,6 +15,8 @@ type schemaGraphNode struct {
 	Description   string   `json:"description"`
 	PropertyCount int      `json:"property_count"`
 	PropertyTypes []string `json:"property_types"`
+	ValueTypes    []string `json:"value_types,omitempty"`
+	Interfaces    []string `json:"interfaces,omitempty"`
 	GroupIDs      []string `json:"group_ids"`
 }
 type schemaGraphEdge struct {
@@ -53,19 +56,50 @@ func (s *server) handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 	nodes := []schemaGraphNode{}
 	edges := []schemaGraphEdge{}
 	unresolved := 0
+	entityInterfaces := map[string][]string{}
+	for _, iface := range m.Interfaces {
+		for _, impl := range iface.Implementations {
+			if !slices.Contains(entityInterfaces[impl.EntityType], iface.Name) {
+				entityInterfaces[impl.EntityType] = append(entityInterfaces[impl.EntityType], iface.Name)
+			}
+		}
+	}
 	for id, def := range m.EntityTypes {
 		types := map[string]bool{}
+		vtypes := map[string]bool{}
 		for _, p := range def.Properties {
 			types[p.Type] = true
+			if p.ValueTypeRef != "" {
+				ref := p.ValueTypeRef
+				if p.ValueTypeVersion != "" {
+					ref += "@" + p.ValueTypeVersion
+				}
+				vtypes[ref] = true
+			}
 		}
 		for _, p := range def.Features {
 			types[p.Type] = true
+			if p.ValueTypeRef != "" {
+				ref := p.ValueTypeRef
+				if p.ValueTypeVersion != "" {
+					ref += "@" + p.ValueTypeVersion
+				}
+				vtypes[ref] = true
+			}
 		}
 		n := schemaGraphNode{ID: id, Label: def.Alias, Description: def.Description, PropertyCount: len(def.Properties) + len(def.Features), PropertyTypes: []string{}, GroupIDs: []string{}}
 		for typ := range types {
 			n.PropertyTypes = append(n.PropertyTypes, typ)
 		}
 		sort.Strings(n.PropertyTypes)
+		for vt := range vtypes {
+			n.ValueTypes = append(n.ValueTypes, vt)
+		}
+		sort.Strings(n.ValueTypes)
+		if ifaces := entityInterfaces[id]; len(ifaces) > 0 {
+			n.Interfaces = append([]string{}, ifaces...)
+			sort.Strings(n.Interfaces)
+		}
 		for _, g := range registry {
 			if groups.Matches([]groups.Group{g}, []string{g.ID}, groups.AssetRef{Kind: "object_type", ID: id, Version: m.Version}) {
 				n.GroupIDs = append(n.GroupIDs, g.ID)
@@ -101,5 +135,5 @@ func (s *server) handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 	for _, g := range registry {
 		gs = append(gs, map[string]string{"id": g.ID, "name": g.Name})
 	}
-	writeJSON(w, map[string]any{"version": m.Version, "nodes": nodes, "edges": edges, "groups": gs, "unresolved_links": unresolved, "binding_note": "Property Types reflect current schema types; Value Type bindings are not yet modeled in PropertyDef."})
+	writeJSON(w, map[string]any{"version": m.Version, "nodes": nodes, "edges": edges, "groups": gs, "unresolved_links": unresolved, "binding_note": "Property Types reflect declared schema types; bound Value Types and Interfaces are projected on each node."})
 }

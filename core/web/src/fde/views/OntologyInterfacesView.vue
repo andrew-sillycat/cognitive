@@ -5,7 +5,12 @@
         <h1>{{ title }}</h1>
         <span class="scope"><template v-if="model">{{ model.domain }} {{ model.version }} · </template>生效模型 · 只读</span>
       </div>
-      <button type="button" class="refresh-btn" :disabled="loading" @click="load">刷新</button>
+      <div class="bar-actions">
+        <router-link class="draft-link" :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', manageInterfaces: '1' } }">
+          在草稿中管理接口 →
+        </router-link>
+        <button type="button" class="refresh-btn" :disabled="loading" @click="load">刷新</button>
+      </div>
     </header>
     <p class="intro">{{ shared
       ? '按声明接口查看共享属性。同名属性不会自动合并。'
@@ -217,6 +222,19 @@ h1 { font-size: 18px; font-weight: 680; }
   font-size: 11.5px;
 }
 .intro { margin: 6px 0 11px; }
+.bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.draft-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: var(--wash);
+  color: var(--accent);
+  font: 560 12.5px/1.4 inherit;
+  text-decoration: none;
+}
+.draft-link:hover { border-color: var(--accent); }
 .refresh-btn {
   border: 1px solid var(--border);
   background: var(--surface);

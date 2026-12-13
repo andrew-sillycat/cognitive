@@ -18,6 +18,9 @@
         <router-link v-if="reviewLinks && draft?.domain === reviewLinks.domain" class="overview"
           :to="{ query: { ...route.query, review: reviewLinks.start } }">{{ reviewLinks.label }}</router-link>
         <button :disabled="loading" @click="load()">刷新</button>
+        <button v-if="draft?.can_write" type="button" @click="openInterfaceModal('catalog')">
+          接口契约 ({{ draft.interfaces.length }})
+        </button>
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
           {{ downloading ? '导出中…' : '导出草稿 YAML' }}
         </button>
@@ -184,7 +187,18 @@
                         {{ p.struct_ref || '未解析' }}
                       </button>
                       <button v-else-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
-                      <code v-else>{{ p.type }}</code>
+                      <div v-else class="type-cell">
+                        <code>{{ p.type }}</code>
+                        <router-link
+                          v-if="p.value_type_ref"
+                          class="vt-chip"
+                          :title="`值类型约束 · ${p.value_type_ref}@${p.value_type_version || '1.0.0'}`"
+                          :to="{ name: 'CognitiveDataStandards', query: workspaceQuery(route.query) }"
+                        >
+                          <OntologyBadge :kind="p.value_type_ref" resource="value_type" :size="15" />
+                          <span>{{ p.value_type_ref }}<small v-if="p.value_type_version">@{{ p.value_type_version }}</small></span>
+                        </router-link>
+                      </div>
                     </td>
                     <td><span v-if="entity.primary_keys.includes(p.key)" class="badge">主键</span>
                       <span v-else>{{ p.required ? '必填' : '可选' }}</span>
@@ -211,6 +225,36 @@
               </table>
             </div>
             <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
+            <div class="section-head">
+              <h3>实现接口 <span>{{ entity.implements?.length || 0 }}</span></h3>
+              <div v-if="draft.can_write" class="toolbar">
+                <button type="button" class="text" @click="openInterfaceModal('catalog')">接口契约库 ({{ draft.interfaces.length }})</button>
+                <button type="button" class="text" @click="openInterfaceModal('bind')">＋ 绑定实现接口</button>
+              </div>
+            </div>
+            <div class="iface-bindings">
+              <div v-for="impl in entity.implements || []" :key="impl.key" class="iface-card">
+                <div class="iface-card-main">
+                  <OntologyBadge :kind="impl.key" resource="interface" :size="22" />
+                  <div class="iface-card-body">
+                    <div class="iface-card-title">
+                      <strong>{{ impl.label }}</strong>
+                      <code v-if="impl.key !== impl.label">{{ impl.key }}</code>
+                    </div>
+                    <div class="binding-pills">
+                      <span v-for="(targetProp, sharedProp) in impl.property_bindings" :key="sharedProp" class="binding-pill">
+                        <code>{{ sharedProp }}</code> → <strong>{{ targetProp }}</strong>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div v-if="draft.can_write" class="iface-card-actions">
+                  <button type="button" class="text" :aria-label="'配置接口绑定 ' + impl.key" @click="openInterfaceModal('bind', impl.key)">配置映射</button>
+                  <button type="button" class="text red" :aria-label="'解除接口实现 ' + impl.key" @click="unbindInterface(impl)">解除实现</button>
+                </div>
+              </div>
+              <p v-if="!entity.implements?.length" class="muted">当前对象尚未实现接口契约。{{ draft.can_write ? '可点击「绑定实现接口」将共享属性映射到当前对象属性。' : '' }}</p>
+            </div>
             <div class="section-head">
               <h3>关联关系 <span>{{ connected.length }}</span></h3>
               <button v-if="draft.can_write" class="text" :disabled="!canCreateRelation" @click="create('relation')">＋ 新建关系</button>
@@ -268,12 +312,22 @@
         :draft="draft" :command="editor" :choose-first="chooseFirst" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <OntologyDesignEditor v-else-if="editor" :draft="draft" :command="editor" @close="editor = null"
         @saved="onSaved" @reviewed="onReviewed" />
+      <EntityInterfaceModal
+        v-if="interfaceModal"
+        :draft="draft"
+        :entity="entity"
+        :initial-mode="interfaceModal.mode"
+        :initial-interface-key="interfaceModal.interfaceKey"
+        @close="interfaceModal = null"
+        @saved="onSaved"
+      />
       <OntologyPublishModal v-if="publishingDraft" :draft="draft" @close="publishingDraft = false" @published="onPublished" />
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import EntityInterfaceModal from '../components/EntityInterfaceModal.vue'
 import EntityUsagesPanel from '../components/EntityUsagesPanel.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
@@ -293,9 +347,9 @@ import StructFieldSummary from '../components/StructFieldSummary.vue'
 import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters } from '../composables/ontologyNavigation'
 import { draftSelectionKey } from '../composables/draftSelection'
 import { DesignError, downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
-  type DesignProperty, type Kind, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
+  type DesignProperty, type EntityInterfaceBinding, type Kind, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
 
-type CatalogKind = Exclude<Kind, 'property'>
+type CatalogKind = 'entity' | 'relation' | 'struct'
 type Entry = DesignEntity | DesignRelation | DesignStruct
 const nouns = { entity: '对象', relation: '关系', struct: '结构体' }
 const route = useRoute()
@@ -328,6 +382,7 @@ let lastRow: { kind: CatalogKind; key: string; index: number; scroll: number } |
 const loading = ref(false)
 const downloading = ref(false)
 const publishingDraft = ref(false)
+const interfaceModal = ref<{ mode: 'bind' | 'catalog' | 'define'; interfaceKey?: string } | null>(null)
 const error = ref('')
 const editor = ref<Command | null>(null)
 const showChanges = ref(false)
@@ -387,7 +442,9 @@ const changes = computed(() => {
     ...d.entities.filter(e => e.changed).map(e => '对象 · ' + e.label),
     ...d.relations.filter(r => r.changed).map(r => '关系 · ' + r.label),
     ...d.structs.filter(s => s.changed).map(s => '结构体 · ' + s.label),
+    ...d.interfaces.filter(i => i.changed).map(i => '接口 · ' + i.label),
     ...d.removed_structs.map(k => '已删除结构体 · ' + k),
+    ...d.removed_interfaces.map(k => '已删除接口 · ' + k),
     ...d.removed_entities.map(k => '已删除对象 · ' + k),
     ...d.removed_relations.map(k => '已删除关系 · ' + k)
   ]
@@ -508,7 +565,7 @@ function setSelection(which: CatalogKind, entry?: Entry, notice = '', history: '
   }
   if (route.name === 'CognitiveOntologyDesign') {
     const location = { name: route.name, query: {
-      ...route.query, add: undefined, property: undefined, edit: undefined,
+      ...route.query, add: undefined, property: undefined, edit: undefined, manageInterfaces: undefined,
       focusProperty: which === 'entity' && id && id === route.query.copilotEntity ? route.query.focusProperty : undefined,
       category: which, modelBase: draft.value?.base, copilotEntity: which === 'entity' ? id : undefined,
       copilotRelation: which === 'relation' && !ambiguous ? id : undefined,
@@ -532,7 +589,7 @@ watch(() => route.query, (query, previous) => {
     return
   }
   const { which, id } = routeSelection()
-  const request = query.add || query.edit || query.property
+  const request = query.add || query.edit || query.property || query.manageInterfaces
   const currentId = ambiguousRelation.value ? undefined : selected.value?.key
   if (!(import.meta.env.DEV && previous.review) && !request && query.modelBase === draft.value.base && which === kind.value && id === currentId) return
   editor.value = null
@@ -542,7 +599,7 @@ watch(() => route.query, (query, previous) => {
 // A legacy deep link can resolve to this same mounted view. Consume the
 // requested action once and keep only the selected definition in the URL.
 function showRouteSelection(openRequested: boolean) {
-  const { add, edit, property, modelBase } = route.query
+  const { add, edit, property, manageInterfaces, modelBase } = route.query
   const { which, id } = routeSelection()
   if (modelBase && modelBase !== draft.value?.base) {
     setSelection(which, undefined, '生效本体已切换，请在当前目录中重新选择定义。')
@@ -554,6 +611,10 @@ function showRouteSelection(openRequested: boolean) {
   }
   select(which, typeof id === 'string' ? id : undefined)
   if (!openRequested || !draft.value?.can_write || selectionNotice.value) return
+  if (manageInterfaces) {
+    openInterfaceModal(entity.value ? 'bind' : 'catalog')
+    return
+  }
   if (add === 'entity' || add === 'relation' || (add === 'struct' && draft.value.structs.length)) create(add)
   if (add === 'property' && id && entity.value?.key === id) create('property')
   if (edit === 'entity' && id && entity.value?.key === id) editSelected()
@@ -604,7 +665,17 @@ function editSelected(method = false) {
 
 function editProperty(p: DesignProperty) {
   editor.value = { action: 'update', kind: 'property', owner: entity.value!.key, key: p.key, type: p.type,
-    label: p.label, struct_ref: p.struct_ref, required: p.required, description: p.description }
+    label: p.label, struct_ref: p.struct_ref, value_type_ref: p.value_type_ref, value_type_version: p.value_type_version,
+    required: p.required, description: p.description }
+}
+
+function openInterfaceModal(mode: 'bind' | 'catalog' | 'define', interfaceKey?: string) {
+  interfaceModal.value = { mode, interfaceKey }
+}
+
+function unbindInterface(impl: EntityInterfaceBinding) {
+  if (!entity.value) return
+  editor.value = { action: 'delete', kind: 'entity_interface', owner: entity.value.key, key: impl.key, label: impl.label }
 }
 
 function remove(which: Kind, item: Definition) {
@@ -624,9 +695,12 @@ function onSaved(next: OntologyDraft, change: Command) {
   showChanges.value = false
   const reset = change.action === 'reset'
   if (reset) select(kind.value, selected.value?.key)
-  else if (change.kind === 'property') {
+  else if (change.kind === 'property' || change.kind === 'entity_interface') {
     select('entity', change.owner)
-    if (entity.value?.properties.some(p => p.key === change.key && p.type === 'struct')) expandedProperty.value = change.key
+    if (change.kind === 'property' && entity.value?.properties.some(p => p.key === change.key && p.type === 'struct')) expandedProperty.value = change.key
+  }
+  else if (change.kind === 'interface') {
+    select(kind.value, selected.value?.key)
   }
   else if (change.action === 'delete') setSelection(change.kind, undefined, '已从共享草稿删除该定义。请在目录中重新选择。')
   else {
@@ -802,6 +876,48 @@ th:last-child,td:last-child { text-align: right; padding-right: 18px; }
 .struct-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
 .struct-row { scroll-margin-block: 16px; }
 .struct-row td { border-top: 0; padding-block: 0 14px; white-space: normal; text-align: left; }
+.type-cell { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 560;
+}
+.vt-chip:hover { border-color: var(--blue); color: var(--blue); }
+.vt-chip small { color: var(--muted); font-weight: 450; }
+.iface-bindings { display: grid; gap: 8px; padding: 0 20px 14px; border-bottom: 1px solid var(--line); }
+.iface-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper-2);
+}
+.iface-card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.iface-card-body { display: grid; gap: 6px; min-width: 0; }
+.iface-card-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.binding-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.binding-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 11.5px;
+}
+.iface-card-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
 .linked { display: grid; padding: 0 20px 18px; gap: 7px; }
 .linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; padding: 9px 12px; border-radius: 6px; }
 .linked button:hover { background: var(--accent-soft); border-color: var(--blue); }

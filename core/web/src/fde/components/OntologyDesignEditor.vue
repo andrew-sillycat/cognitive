@@ -34,7 +34,13 @@
           <p v-else-if="'cardinality' in deletion">
             将移除 {{ deletion.source }} {{ directionSymbol(deletion.direction) }} {{ deletion.target }}（{{ cardinalityLabel(deletion.cardinality) }}）这条关系，保留两端对象。
           </p>
-          <p v-else>
+          <p v-else-if="form.kind === 'entity_interface'">
+            将解除对象 {{ owner?.label || form.owner }} 对接口「{{ form.label || form.key }}」的实现与共享属性映射，保留对象自身属性与接口契约定义。
+          </p>
+          <p v-else-if="'shared_properties' in deletion">
+            将移除接口契约 {{ deletion.key }}（含 {{ deletion.shared_properties.length }} 项共享属性）。
+          </p>
+          <p v-else-if="'type' in deletion">
             将从 {{ owner?.label }} 移除{{ deletion.required ? '必填' : '可选' }}属性 {{ deletion.key }}（{{ deletion.type }}）。
             <span v-if="deletion.struct_ref">保留结构体 {{ deletion.struct_ref }}。</span>
           </p>
@@ -71,6 +77,25 @@
           </label>
           <StructFieldSummary v-if="form.type === 'struct' && form.struct_ref"
             :definition="propertyStruct" :reference="form.struct_ref" :required="!!form.required" />
+          <div v-if="supportsValueTypeBinding(form.type)" class="vt-picker">
+            <label>绑定值类型（选填）
+              <select v-model="valueTypeChoice" aria-label="绑定值类型">
+                <option value="">不绑定（仅使用基础类型 {{ form.type }}）</option>
+                <option v-for="vt in compatibleValueTypes" :key="vt.id + '@' + vt.version" :value="vt.id + '@' + vt.version">
+                  {{ vt.name }} · {{ vt.id }}@{{ vt.version }}
+                </option>
+                <option v-if="valueTypeChoice && !selectedValueType" :value="valueTypeChoice">
+                  {{ valueTypeChoice }}（已绑定）
+                </option>
+              </select>
+            </label>
+            <p v-if="selectedValueType" class="vt-summary">
+              <strong>{{ selectedValueType.name }}</strong> · {{ formatValueTypeConstraints(selectedValueType) }}
+            </p>
+            <p v-else-if="valueTypesLoaded && !compatibleValueTypes.length" class="help">
+              当前工作区暂无兼容 {{ form.type }} 的自定义值类型，可在左侧「值类型」中创建正则、范围或枚举约束。
+            </p>
+          </div>
           <p v-if="typeProtection" class="help">{{ typeProtection }}</p>
         </template>
         <template v-if="form.kind === 'struct' && form.fields">
@@ -143,9 +168,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
-import { DesignError, saveOntologyDraft, type Command, type Definition, type OntologyDraft } from '../api/ontologyDesign.api'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { groupScope, listValueTypes, type ValueType } from '../api/groups.api'
+import { DesignError, saveOntologyDraft, type Command, type Definition, type Kind, type OntologyDraft } from '../api/ontologyDesign.api'
 import { cardinalities, cardinalityLabel, directionSymbol } from '../composables/relationDesign'
+import { compatibleValueBaseType, formatValueTypeConstraints, supportsValueTypeBinding } from '../composables/typeCompatibility'
 import StructFieldSummary from './StructFieldSummary.vue'
 import OntologyPropertyType from './OntologyPropertyType.vue'
 import OntologyDraftConflict from './OntologyDraftConflict.vue'
@@ -156,18 +184,30 @@ const emit = defineEmits<{
   saved: [draft: OntologyDraft, change: Command]
   reviewed: [draft: OntologyDraft]
 }>()
+const route = useRoute()
 const dialog = ref<HTMLDialogElement>()
 const form = ref<Command>({ ...props.command })
 const busy = ref(false)
 const error = ref('')
 const errorNotice = ref<HTMLElement>()
 const stale = ref(false)
-const nouns = { entity: '对象', property: '属性', relation: '关系', struct: '结构体' }
-const example = {
+const valueTypes = ref<ValueType[]>([])
+const valueTypesLoaded = ref(false)
+const nouns: Record<Kind, string> = {
+  entity: '对象',
+  property: '属性',
+  relation: '关系',
+  struct: '结构体',
+  interface: '接口',
+  entity_interface: '接口实现',
+}
+const example: Record<Kind, { label: string; key: string }> = {
   entity: { label: '例如，企业', key: 'Company' },
   property: { label: '例如，企业名称', key: 'company_name' },
   struct: { label: '例如，地址', key: 'PostalAddress' },
-  relation: { label: '例如，属于', key: 'belongs_to' }
+  relation: { label: '例如，属于', key: 'belongs_to' },
+  interface: { label: '例如，商事主体', key: 'LegalSubject' },
+  entity_interface: { label: '例如，商事主体', key: 'LegalSubject' },
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
 const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
@@ -175,7 +215,51 @@ const propertyTypes = computed(() => props.draft.structs.length ? [...scalarType
 const isStruct = (type?: string) => type === 'struct' || type === 'struct[]'
 const owner = computed(() => {
   const c = props.command
-  if (c.action !== 'reset' && c.kind === 'property') return props.draft.entities.find(e => e.key === c.owner)
+  if (c.action !== 'reset' && (c.kind === 'property' || c.kind === 'entity_interface')) {
+    return props.draft.entities.find(e => e.key === c.owner)
+  }
+})
+const originalProperty = computed(() => {
+  const c = props.command
+  if (c.action !== 'update' || c.kind !== 'property') return undefined
+  return owner.value?.properties.find(p => p.key === c.key)
+})
+const compatibleValueTypes = computed(() => {
+  const c = form.value
+  if (c.action === 'reset' || c.kind !== 'property' || !supportsValueTypeBinding(c.type)) return []
+  return valueTypes.value.filter(vt => compatibleValueBaseType(vt.base_type, c.type))
+})
+const valueTypeChoice = computed({
+  get() {
+    const c = form.value
+    if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return ''
+    return `${c.value_type_ref}@${c.value_type_version || '1.0.0'}`
+  },
+  set(raw: string) {
+    const c = form.value
+    if (c.action === 'reset' || c.kind !== 'property') return
+    if (!raw) {
+      c.value_type_ref = ''
+      c.value_type_version = ''
+      return
+    }
+    const at = raw.lastIndexOf('@')
+    c.value_type_ref = at > 0 ? raw.slice(0, at) : raw
+    c.value_type_version = at > 0 ? raw.slice(at + 1) : '1.0.0'
+  },
+})
+const selectedValueType = computed(() => {
+  const c = form.value
+  if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return undefined
+  return valueTypes.value.find(vt => vt.id === c.value_type_ref && vt.version === c.value_type_version)
+})
+watch(() => form.value.action !== 'reset' ? form.value.type : '', nextType => {
+  const c = form.value
+  if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return
+  if (!supportsValueTypeBinding(nextType) || (selectedValueType.value && !compatibleValueBaseType(selectedValueType.value.base_type, nextType))) {
+    c.value_type_ref = ''
+    c.value_type_version = ''
+  }
 })
 const isKey = computed(() => {
   const c = props.command
@@ -213,6 +297,8 @@ const deletion = computed(() => {
     case 'property': return owner.value?.properties.find(p => p.key === c.key)
     case 'relation': return props.draft.relations.find(r => r.key === c.key)
     case 'struct': return props.draft.structs.find(s => s.key === c.key)
+    case 'interface': return props.draft.interfaces.find(i => i.key === c.key)
+    case 'entity_interface': return owner.value?.implements?.find(i => i.key === c.key)
   }
 })
 const links = computed(() => {
@@ -225,10 +311,13 @@ const cannotSave = computed(() => {
   if (form.value.action !== 'delete') return false
   const item = deletion.value
   if (!item) return true
+  if (form.value.kind === 'entity_interface') return false
+  if ('shared_properties' in item) return !!item.references.length
   if ('fields' in item) return item.builtin || !!item.references.length
   if ('cardinality' in item) return item.readonly || !!item.structure_lock
   if ('properties' in item) return !!links.value.length
-  return !!item.source_column || owner.value?.primary_display === item.key || !!owner.value?.primary_keys.includes(item.key)
+  if ('type' in item) return !!item.source_column || owner.value?.primary_display === item.key || !!owner.value?.primary_keys.includes(item.key)
+  return false
 })
 const danger = computed(() => ['delete', 'reset'].includes(form.value.action))
 const title = computed(() => {
@@ -259,9 +348,20 @@ async function submit() {
     const submitted = { ...form.value }
     if (submitted.action !== 'reset') {
       if (!isStruct(submitted.type)) delete submitted.struct_ref
+      if (submitted.kind === 'property' && submitted.action !== 'delete') {
+        if (!supportsValueTypeBinding(submitted.type) || !submitted.value_type_ref) {
+          if (submitted.action === 'update' && originalProperty.value?.value_type_ref) {
+            submitted.value_type_ref = ''
+            submitted.value_type_version = ''
+          } else {
+            delete submitted.value_type_ref
+            delete submitted.value_type_version
+          }
+        }
+      }
       submitted.fields = submitted.fields?.map(f => ({ ...f, struct_ref: isStruct(f.type) ? f.struct_ref : undefined }))
     }
-    const saved = await saveOntologyDraft(props.draft, submitted)
+    const saved = await saveOntologyDraft(props.draft, submitted, groupScope(route.query))
     emit('saved', saved, submitted)
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '未能确认保存结果，请刷新后核对。'
@@ -273,7 +373,19 @@ async function submit() {
   }
 }
 
-onMounted(() => dialog.value?.showModal())
+onMounted(async () => {
+  dialog.value?.showModal()
+  if (props.command.action !== 'reset' && props.command.kind === 'property' && props.command.action !== 'delete') {
+    try {
+      const res = await listValueTypes(groupScope(route.query))
+      valueTypes.value = Array.isArray(res?.items) ? res.items : []
+    } catch {
+      valueTypes.value = []
+    } finally {
+      valueTypesLoaded.value = true
+    }
+  }
+})
 </script>
 
 <style scoped>
@@ -297,6 +409,9 @@ label { font-size: 13px; font-weight: 550; display: grid; gap: 5px; min-width: 0
 .columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto auto; gap: 12px; align-items: end; }
 .columns .check { align-self: center; white-space: nowrap; }
 .remove { font-size: 13px; }
+.vt-picker { display: grid; gap: 6px; }
+.vt-summary { padding: 7px 10px; border-radius: 6px; background: var(--paper-2); border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.vt-summary strong { color: var(--ink); }
 @media (max-width: 590px) {
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .columns .check { margin-top: 0; }

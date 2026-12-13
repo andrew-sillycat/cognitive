@@ -134,6 +134,9 @@ type server struct {
 
 // NewHandler 把 cognitive 服务层投影成 /api/cognitive/... 路由,返回可挂载的 http.Handler。
 func NewHandler(deps Deps) http.Handler {
+	if deps.OntologyDesign != nil && deps.ValueTypes != nil {
+		deps.OntologyDesign.WithValueTypes(deps.ValueTypes)
+	}
 	s := &server{deps: deps}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/cognitive/ontology/schema-graph", s.handleSchemaGraph)

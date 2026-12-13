@@ -1,6 +1,7 @@
 package ontologydesign
 
 import (
+	"context"
 	"fmt"
 	"regexp"
 	"slices"
@@ -28,7 +29,7 @@ func checkPropertyType(m *schema.OntologyModel, typ, ref string) error {
 	return checkStructRef(m, typ, ref)
 }
 
-func apply(d *draft, c Change) error {
+func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	m := d.model
 	if c.Action != "create" && c.Action != "update" && c.Action != "delete" {
 		return invalid("不支持的操作 %q", c.Action)
@@ -43,11 +44,17 @@ func apply(d *draft, c Change) error {
 	if !validText(c.Label, c.Description) {
 		return invalid("名称或说明过长，或包含非法字符")
 	}
-	if c.Action == "create" && c.Label == "" {
+	if c.Action == "create" && c.Label == "" && c.Kind != "entity_interface" {
 		return invalid("名称不能为空")
 	}
 	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
 		return invalid("仅新建对象时允许批量指定属性、显示标题和数据来源")
+	}
+	if c.Kind != "interface" && c.SharedProperties != nil {
+		return invalid("仅接口定义允许声明共享属性")
+	}
+	if c.Kind != "entity_interface" && c.PropertyBindings != nil {
+		return invalid("仅对象接口实现允许指定共享属性绑定")
 	}
 	if c.Kind != "relation" && c.Kind != "relation_source" {
 		if c.AdjudicationMode != nil || c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
@@ -65,15 +72,19 @@ func apply(d *draft, c Change) error {
 	var err error
 	switch c.Kind {
 	case "entity":
-		err = changeEntity(m, c)
+		err = s.changeEntity(ctx, m, c)
 	case "property":
-		err = changeProperty(m, c)
+		err = s.changeProperty(ctx, m, c)
 	case "relation":
 		err = d.changeRelation(c)
 	case "relation_source":
 		err = d.bindSource(c)
 	case "struct":
 		err = changeStruct(m, c)
+	case "interface":
+		err = changeInterface(m, c)
+	case "entity_interface":
+		err = changeEntityInterface(m, c)
 	default:
 		return invalid("不支持的定义种类 %q", c.Kind)
 	}
@@ -99,7 +110,7 @@ func checkExistence(c Change, exists bool) error {
 	return nil
 }
 
-func changeEntity(m *schema.OntologyModel, c Change) error {
+func (s *Service) changeEntity(ctx context.Context, m *schema.OntologyModel, c Change) error {
 	e, exists := m.EntityTypes[c.Key]
 	if err := checkExistence(c, exists); err != nil {
 		return err
@@ -119,7 +130,7 @@ func changeEntity(m *schema.OntologyModel, c Change) error {
 			return invalid("请填写有效的主键字段标识")
 		}
 		e = schema.EntityTypeDef{IdentityFields: []string{c.PrimaryKey}, LifecycleState: schema.EntityLifecycleExperimental}
-		if err := initializeProperties(m, &e, c); err != nil {
+		if err := s.initializeProperties(ctx, m, &e, c); err != nil {
 			return err
 		}
 		if m.Governance != nil && m.Governance.RiskTier == schema.RiskTierHighRiskDecision {
@@ -142,7 +153,7 @@ func changeEntity(m *schema.OntologyModel, c Change) error {
 	return nil
 }
 
-func changeProperty(m *schema.OntologyModel, c Change) error {
+func (s *Service) changeProperty(ctx context.Context, m *schema.OntologyModel, c Change) error {
 	e, exists := m.EntityTypes[c.Owner]
 	if !exists {
 		return fmt.Errorf("%w: 对象 %s", ErrNotFound, c.Owner)
@@ -178,8 +189,33 @@ func changeProperty(m *schema.OntologyModel, c Change) error {
 			return invalid("此属性包含结构、校验或绑定约束，不能直接修改类型")
 		}
 	}
+	nextVTRef, nextVTVer := p.ValueTypeRef, p.ValueTypeVersion
+	if c.ValueTypeRef != nil || c.ValueTypeVersion != nil {
+		rawRef, rawVer := "", ""
+		if c.ValueTypeRef != nil {
+			rawRef = *c.ValueTypeRef
+		}
+		if c.ValueTypeVersion != nil {
+			rawVer = *c.ValueTypeVersion
+		}
+		var vtErr error
+		nextVTRef, nextVTVer, vtErr = validateValueTypePair(c.Type, rawRef, rawVer)
+		if vtErr != nil {
+			return vtErr
+		}
+	} else if nextVTRef != "" && !schema.SupportsValueTypeBinding(c.Type) {
+		return invalid("属性类型 %q 不支持保留已绑定的标量值类型 %s@%s", c.Type, nextVTRef, nextVTVer)
+	}
+	vtChanged := nextVTRef != p.ValueTypeRef || nextVTVer != p.ValueTypeVersion
+	if nextVTRef != "" && (!exists || vtChanged || typeChanged) {
+		if err := s.verifyValueTypeInScope(ctx, c.Type, nextVTRef, nextVTVer, c.ValueNamespaces); err != nil {
+			return err
+		}
+	}
 	p.Type = c.Type
 	p.StructRef = c.StructRef
+	p.ValueTypeRef = nextVTRef
+	p.ValueTypeVersion = nextVTVer
 	if p.Required != c.Required && p.Cardinality != schema.CardinalityMany {
 		p.Cardinality = schema.CardinalityOptional
 		if c.Required {

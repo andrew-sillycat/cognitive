@@ -1,4 +1,5 @@
 import { cognitiveFetch } from './cognitiveFetch'
+import { groupQuery, type GroupScope } from './groups.api'
 
 export interface Definition {
   key: string
@@ -10,10 +11,37 @@ export interface DesignProperty extends Definition {
   type: string
   source_column?: string
   struct_ref?: string
+  value_type_ref?: string
+  value_type_version?: string
   required: boolean
 }
 
-export type StructField = Omit<DesignProperty, 'label' | 'source_column'>
+export type StructField = Omit<DesignProperty, 'label' | 'source_column' | 'value_type_ref' | 'value_type_version'>
+
+export interface SharedProperty {
+  key: string
+  type: string
+  struct_ref?: string
+  required: boolean
+}
+
+export interface InterfaceImplementation {
+  entity_type: string
+  property_bindings?: Record<string, string>
+}
+
+export interface DesignInterface extends Definition {
+  shared_properties: SharedProperty[]
+  implementations: InterfaceImplementation[]
+  references: string[]
+  changed: boolean
+}
+
+export interface EntityInterfaceBinding {
+  key: string
+  label: string
+  property_bindings: Record<string, string>
+}
 
 export interface DesignStruct extends Definition {
   fields: StructField[]
@@ -36,6 +64,7 @@ export interface DesignEntity extends Definition {
   primary_display?: string
   data_source?: string
   properties: DesignProperty[]
+  implements?: EntityInterfaceBinding[]
   usages?: EntityUsage[]
   changed: boolean
 }
@@ -117,12 +146,14 @@ export interface OntologyDraft {
   entities: DesignEntity[]
   relations: DesignRelation[]
   structs: DesignStruct[]
+  interfaces: DesignInterface[]
   removed_structs: string[]
+  removed_interfaces: string[]
   removed_entities: string[]
   removed_relations: string[]
 }
 
-export type Kind = 'entity' | 'property' | 'relation' | 'struct'
+export type Kind = 'entity' | 'property' | 'relation' | 'struct' | 'interface' | 'entity_interface'
 export type Edit = RelationOptions & {
   action: 'create' | 'update' | 'delete'
   kind: Kind
@@ -137,7 +168,11 @@ export type Edit = RelationOptions & {
   properties?: DesignProperty[]
   type?: string
   struct_ref?: string
+  value_type_ref?: string
+  value_type_version?: string
   fields?: StructField[]
+  shared_properties?: SharedProperty[]
+  property_bindings?: Record<string, string>
   required?: boolean
   source?: string
   target?: string
@@ -170,6 +205,10 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
     doc.structs = []
     doc.removed_structs = []
   }
+  if (doc && doc.interfaces === undefined && doc.removed_interfaces === undefined) {
+    doc.interfaces = []
+    doc.removed_interfaces = []
+  }
   if (!doc?.base || !Array.isArray(doc.entities) || !Array.isArray(doc.relations) || !Array.isArray(doc.structs)) {
     throw new Error('未收到本体草稿，请检查服务端版本。')
   }
@@ -195,7 +234,7 @@ export function bindRelationDataset({ base, revision }: OntologyDraft, key: stri
   })
 }
 
-export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {
+export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: GroupScope) {
   const { base, revision } = draft
   if (edit.action !== 'reset' && edit.kind === 'relation' && !(draft.relation_design && draft.relation_contract)) {
     if (edit.action === 'create') throw new Error('请升级本体服务后再新建关系。')
@@ -205,14 +244,20 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {
   let path = '/reset'
   let method = 'POST'
   if (edit.action !== 'reset') {
-    path = edit.kind === 'entity' ? '/entities' : edit.kind === 'relation' ? '/relations' : edit.kind === 'struct' ? '/structs'
+    path = edit.kind === 'entity' ? '/entities'
+      : edit.kind === 'relation' ? '/relations'
+      : edit.kind === 'struct' ? '/structs'
+      : edit.kind === 'interface' ? '/interfaces'
+      : edit.kind === 'entity_interface' ? '/entities/' + encodeURIComponent(edit.owner!) + '/interfaces'
       : '/entities/' + encodeURIComponent(edit.owner!) + '/properties'
     if (edit.action !== 'create') {
       method = edit.action === 'update' ? 'PATCH' : 'DELETE'
       path += '/' + encodeURIComponent(edit.key)
     }
   }
-  return readDraft(path, {
+  const hasExplicitScope = !!(scope && (scope.workspace_id || (scope.scope && scope.scope !== 'enterprise')))
+  const query = hasExplicitScope ? '?' + groupQuery(scope!) : ''
+  return readDraft(path + query, {
     method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...edit, base, revision })
@@ -220,7 +265,7 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {
 }
 
 export interface DraftDiffItem {
-  kind: 'entity' | 'relation' | 'struct'
+  kind: 'entity' | 'relation' | 'struct' | 'interface'
   action: 'added' | 'modified' | 'deleted'
   key: string
   label: string
@@ -284,6 +329,10 @@ export async function publishOntologyDraft({ base, revision }: OntologyDraft, ve
   if (doc && doc.structs === undefined && doc.removed_structs === undefined) {
     doc.structs = []
     doc.removed_structs = []
+  }
+  if (doc && doc.interfaces === undefined && doc.removed_interfaces === undefined) {
+    doc.interfaces = []
+    doc.removed_interfaces = []
   }
   return doc
 }

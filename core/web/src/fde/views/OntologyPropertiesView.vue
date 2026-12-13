@@ -64,7 +64,13 @@
               <code v-if="owner.key !== owner.label">{{ owner.key }}</code>
             </span>
           </span>
-          <code class="type">{{ type }}</code>
+          <span class="type-col">
+            <code class="type">{{ type }}</code>
+            <span v-if="property.value_type_ref" class="vt-tag" :title="`值类型 · ${property.value_type_ref}@${property.value_type_version || '1.0.0'}`">
+              <OntologyBadge :kind="property.value_type_ref" resource="value_type" :size="14" />
+              {{ property.value_type_ref }}
+            </span>
+          </span>
           <span class="constraint">
             <span v-if="owner.primary_keys.includes(property.key)" class="tag pk">主键</span>
             <span v-else>{{ property.required ? '必填' : '可选' }}</span>
@@ -113,6 +119,7 @@ const rows = computed(() => {
     const { struct_ref: struct, type: raw } = property
     const type = struct ? struct + (raw === 'struct[]' ? '[]' : '') : raw
     const search = [property.label, owner.key + '.' + property.key, owner.label, raw, type,
+      property.value_type_ref, property.value_type_version,
       struct && labels.get(struct), struct && (raw === 'struct[]' ? '结构体数组' : '结构体')].join(' ').toLowerCase()
     return { owner, property, type, search }
   })) ?? []
@@ -315,7 +322,20 @@ strong { font-size: 13.5px; font-weight: 640; }
 code { display: block; font: 11.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .owner { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .owner-text { min-width: 0; }
+.type-col { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .type { color: var(--ink-main); }
+.vt-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-main);
+  font-size: 11px;
+  font-weight: 560;
+}
 .tag.pk {
   display: inline-block;
   padding: 1px 6px;

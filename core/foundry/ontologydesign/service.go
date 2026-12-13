@@ -42,8 +42,13 @@ type Change struct {
 	Properties     []Property    `json:"properties,omitempty"`
 	Type           string        `json:"type,omitempty"`
 	StructRef      string        `json:"struct_ref,omitempty"`
-	Fields         []StructField `json:"fields,omitempty"`
-	Required       bool          `json:"required,omitempty"`
+	ValueTypeRef     *string           `json:"value_type_ref,omitempty"`
+	ValueTypeVersion *string           `json:"value_type_version,omitempty"`
+	ValueNamespaces  []string          `json:"-"`
+	Fields           []StructField     `json:"fields,omitempty"`
+	SharedProperties []SharedProperty  `json:"shared_properties,omitempty"`
+	PropertyBindings map[string]string `json:"property_bindings,omitempty"`
+	Required         bool              `json:"required,omitempty"`
 	Source         string        `json:"source,omitempty"`
 	Target         string        `json:"target,omitempty"`
 	Cardinality    string        `json:"cardinality,omitempty"`
@@ -73,13 +78,15 @@ type Document struct {
 	Version               string     `json:"version"`
 	Base                  string     `json:"base"`
 	Revision              int        `json:"revision"`
-	Entities              []Entity   `json:"entities"`
-	Relations             []Relation `json:"relations"`
-	Structs               []Struct   `json:"structs"`
-	RemovedStructs        []string   `json:"removed_structs"`
-	RemovedEntities       []string   `json:"removed_entities"`
-	RemovedRelations      []string   `json:"removed_relations"`
-	Dirty                 bool       `json:"dirty"`
+	Entities              []Entity    `json:"entities"`
+	Relations             []Relation  `json:"relations"`
+	Structs               []Struct    `json:"structs"`
+	Interfaces            []Interface `json:"interfaces"`
+	RemovedStructs        []string    `json:"removed_structs"`
+	RemovedInterfaces     []string    `json:"removed_interfaces"`
+	RemovedEntities       []string    `json:"removed_entities"`
+	RemovedRelations      []string    `json:"removed_relations"`
+	Dirty                 bool        `json:"dirty"`
 }
 
 type Entity struct {
@@ -89,19 +96,22 @@ type Entity struct {
 	PrimaryKeys    []string      `json:"primary_keys"`
 	PrimaryDisplay string        `json:"primary_display,omitempty"`
 	DataSource     string        `json:"data_source,omitempty"`
-	Properties     []Property    `json:"properties"`
-	Usages         []EntityUsage `json:"usages,omitempty"`
-	Changed        bool          `json:"changed"`
+	Properties     []Property               `json:"properties"`
+	Implements     []EntityInterfaceBinding `json:"implements,omitempty"`
+	Usages         []EntityUsage            `json:"usages,omitempty"`
+	Changed        bool                     `json:"changed"`
 }
 
 type Property struct {
-	Key          string `json:"key"`
-	Label        string `json:"label"`
-	Type         string `json:"type"`
-	StructRef    string `json:"struct_ref,omitempty"`
-	Description  string `json:"description"`
-	Required     bool   `json:"required"`
-	SourceColumn string `json:"source_column,omitempty"`
+	Key              string `json:"key"`
+	Label            string `json:"label"`
+	Type             string `json:"type"`
+	StructRef        string `json:"struct_ref,omitempty"`
+	ValueTypeRef     string `json:"value_type_ref,omitempty"`
+	ValueTypeVersion string `json:"value_type_version,omitempty"`
+	Description      string `json:"description"`
+	Required         bool   `json:"required"`
+	SourceColumn     string `json:"source_column,omitempty"`
 }
 
 type Relation struct {
@@ -154,6 +164,7 @@ type RelationUsage struct {
 type Service struct {
 	catalog snapshot.RelationCatalog
 	views   ViewStore
+	values  ValueTypeStore
 	db      *sqlutil.DB
 	snap    snapshot.Provider
 }
@@ -182,9 +193,10 @@ func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider
 // Only the editable sections are stored. Other declarations (including
 // legacy policies omitted by JSON) are always taken from the same pinned base.
 type definitions struct {
-	Entities  map[string]schema.EntityTypeDef
-	Relations []schema.RelationDef
-	Structs   map[string]schema.StructTypeDef
+	Entities   map[string]schema.EntityTypeDef
+	Relations  []schema.RelationDef
+	Structs    map[string]schema.StructTypeDef
+	Interfaces []schema.InterfaceDef
 }
 
 type draft struct {
@@ -228,6 +240,9 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 	if defs.Structs != nil {
 		d.model.StructTypes = defs.Structs
 	}
+	if defs.Interfaces != nil {
+		d.model.Interfaces = defs.Interfaces
+	}
 	return d, nil
 }
 
@@ -260,7 +275,7 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 	}
 	if c.Action == "reset" {
 		d.model = schema.CloneOntologyModel(d.published)
-	} else if err := apply(d, c); err != nil {
+	} else if err := s.apply(ctx, d, c); err != nil {
 		return nil, err
 	}
 	if c.Kind == "relation_source" {
@@ -268,7 +283,12 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 			return nil, invalid("无法绑定关联表。%s", check.Detail)
 		}
 	}
-	raw, err := json.Marshal(definitions{Entities: d.model.EntityTypes, Relations: d.model.Relations, Structs: d.model.StructTypes})
+	raw, err := json.Marshal(definitions{
+		Entities:   d.model.EntityTypes,
+		Relations:  d.model.Relations,
+		Structs:    d.model.StructTypes,
+		Interfaces: nonNilInterfaces(d.model.Interfaces),
+	})
 	if err != nil {
 		return nil, fmt.Errorf("encode ontology draft: %w", err)
 	}
@@ -341,7 +361,17 @@ func (d *draft) document() *Document {
 				label = nonempty(p.Semantic.Alias, label)
 				desc = nonempty(p.Semantic.Description, desc)
 			}
-			item.Properties = append(item.Properties, Property{Key: name, Label: nonempty(label, name), Type: p.Type, StructRef: p.StructRef, Description: desc, Required: p.Required, SourceColumn: columns[name]})
+			item.Properties = append(item.Properties, Property{
+				Key:              name,
+				Label:            nonempty(label, name),
+				Type:             p.Type,
+				StructRef:        p.StructRef,
+				ValueTypeRef:     p.ValueTypeRef,
+				ValueTypeVersion: p.ValueTypeVersion,
+				Description:      desc,
+				Required:         p.Required,
+				SourceColumn:     columns[name],
+			})
 		}
 		sort.Slice(item.Properties, func(i, j int) bool { return item.Properties[i].Key < item.Properties[j].Key })
 		doc.Entities = append(doc.Entities, item)
@@ -385,6 +415,7 @@ func (d *draft) document() *Document {
 	}
 	slices.Sort(doc.RemovedRelations)
 	d.describeStructs(doc)
+	d.describeInterfaces(doc)
 	doc.Dirty = doc.Dirty || len(doc.RemovedEntities) > 0 || len(doc.RemovedRelations) > 0
 	return doc
 }

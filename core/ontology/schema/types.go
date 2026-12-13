@@ -349,9 +349,11 @@ const (
 
 // PropertyDef 属性定义
 type PropertyDef struct {
-	Type         string          `yaml:"type"`
-	StructRef    string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"` // type=struct/struct[] 时引用的 StructTypeDef
-	Required     bool            `yaml:"required"`
+	Type             string          `yaml:"type"`
+	StructRef        string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"` // type=struct/struct[] 时引用的 StructTypeDef
+	ValueTypeRef     string          `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`
+	ValueTypeVersion string          `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"`
+	Required         bool            `yaml:"required"`
 	Description  string          `yaml:"description"`        // Deprecated: 迁移到 Semantic.Description，保留兼容读取
 	DisplayLabel string          `yaml:"display_label"`      // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
 	Scope        string          `yaml:"scope,omitempty"`    // instance(默认)/type — 实例级值 vs 类型级知识

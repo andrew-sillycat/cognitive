@@ -1,6 +1,7 @@
 package ontologydesign
 
 import (
+	"context"
 	"regexp"
 	"strings"
 
@@ -12,7 +13,7 @@ var sourceColumn = regexp.MustCompile(`^[\p{L}\p{N}\p{M}_. ()（）%\-]{1,128}$`
 
 // Build all properties and mappings on the new entity before adding it to the
 // tenant's draft. No actual source is opened and no record values are stored.
-func initializeProperties(m *schema.OntologyModel, e *schema.EntityTypeDef, c Change) error {
+func (s *Service) initializeProperties(ctx context.Context, m *schema.OntologyModel, e *schema.EntityTypeDef, c Change) error {
 	legacy := c.Properties == nil && c.PrimaryDisplay == "" && c.DataSource == ""
 	if legacy {
 		if c.PrimaryType == "" {
@@ -39,8 +40,23 @@ func initializeProperties(m *schema.OntologyModel, e *schema.EntityTypeDef, c Ch
 		if err := checkPropertyType(m, p.Type, p.StructRef); err != nil {
 			return err
 		}
-		prop := schema.PropertyDef{Type: p.Type, StructRef: p.StructRef, Required: p.Required,
-			Semantic: &schema.SemanticDef{Alias: p.Label, Description: p.Description}}
+		vtRef, vtVer, vtErr := validateValueTypePair(p.Type, p.ValueTypeRef, p.ValueTypeVersion)
+		if vtErr != nil {
+			return vtErr
+		}
+		if vtRef != "" {
+			if err := s.verifyValueTypeInScope(ctx, p.Type, vtRef, vtVer, c.ValueNamespaces); err != nil {
+				return err
+			}
+		}
+		prop := schema.PropertyDef{
+			Type:             p.Type,
+			StructRef:        p.StructRef,
+			ValueTypeRef:     vtRef,
+			ValueTypeVersion: vtVer,
+			Required:         p.Required,
+			Semantic:         &schema.SemanticDef{Alias: p.Label, Description: p.Description},
+		}
 		if p.SourceColumn != "" {
 			column := strings.TrimSpace(p.SourceColumn)
 			if c.DataSource == "" || column == "" || !sourceColumn.MatchString(p.SourceColumn) {
