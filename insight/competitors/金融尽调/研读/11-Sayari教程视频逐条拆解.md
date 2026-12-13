@@ -17,7 +17,7 @@
 | 取流 | `https://fast.wistia.net/embed/medias/<id>.json` → `assets.hd_mp4_video` 直链，1920×1108（两片 1280 宽） |
 | 抽帧 | ffmpeg 按等距时间点取 8 帧/片，等比缩到 1280 宽，`-q:v 3` |
 | 拼图 | 取第 1/3/5/7 帧拼 2×2 `sheet.jpg`，用于快速阅读理解叙事顺序 |
-| 落盘 | `data/screenshots/sayari/app/learn/<编号-slug>/frame-01…08.jpg` + `sheet.jpg` |
+| 落盘 | `data/evidence/sayari/screenshots/app/learn/<编号-slug>/frame-01…08.jpg` + `sheet.jpg` |
 
 **证据边界**　字段、按钮和可见状态记作 C。下文“读法”为推断 D 或我方建议 E。未转写音轨。画面里的 2020–2021 年日期属于演示数据，不能单独确定录制日期、发布版号或今日租户界面。
 
@@ -39,7 +39,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.1　Projects（83s）：项目是工作台的容器
 
-<!--capture Projects ../data/screenshots/sayari/app/learn/01-projects/sheet.jpg -->
+<!--capture Projects ../data/evidence/sayari/screenshots/app/learn/01-projects/sheet.jpg -->
 
 - 首页 = 左栏 Featured Content（User Guide / Search Tips / Coverage List / Graph Feedback，各自带 `Product` 或 `Support` 标签）+ 右栏 **Projects 卡**（Active / Archived 两个 tab，卡上是项目名 + Last Modified + `…`）。
 - 顶栏常驻一个**项目切换器**（`Rotenberg N…`）和一个 `Saved` 状态灯——所有检索、图谱、保存动作都发生在某个项目上下文里，不是无归属的会话。
@@ -51,7 +51,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.2　Saving Items（89s）：保存的是一个"带来源的对象"，不是一个链接
 
-<!--capture Saving Items ../data/screenshots/sayari/app/learn/02-saving-items/sheet.jpg -->
+<!--capture Saving Items ../data/evidence/sayari/screenshots/app/learn/02-saving-items/sheet.jpg -->
 
 - 检索 `3M China`，点开记录 `Company Record from China NECIPS`（结构化记录，右侧 Source 与 Country 均为 China，日期 2020-04-10），弹出 **`Save To` 对话框：`Name` / `Project`（下拉选中 Rotenberg Network）/ `Folder`（None）**，Cancel / Save。
 - 被保存的对象在左侧仍是完整记录视图：`Record Text` + `Entities Mentioned (4)`，即「明尼苏达矿业制造（中国）投资」「WEI CHEN MOLINE」「3M Hong Kong Limited」「徐继伟」，右侧并列关系列 `Director Of` / `Has Shareholder` / `Shareholder Of` / `Legal Representative Of` / `Supervisor Of`。
@@ -61,7 +61,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.3　Graph（91s）：从检索到图谱，一步带上下文过去
 
-<!--capture Graph ../data/screenshots/sayari/app/learn/03-graph-ownership/sheet.jpg -->
+<!--capture Graph ../data/evidence/sayari/screenshots/app/learn/03-graph-ownership/sheet.jpg -->
 
 - 检索 `Roka Investments` 得 `19 Entities / 154 Records`；结果卡是**可直接入图的半成品**：公司名 + 国别旗 + `Identifier`（`Florida Secretary of State Document Number - L17000066579`）+ 地址 + 右侧 `1 Source` / `1 Connections`，底部 **`Add to Graph ▾`**（下拉选项待核）。
 - 图谱页右侧实体卡 `MARKED NOMINEES LIMITED`：`5 Relationships / 12 Attributes`，连接为 `Expand All (5)` / `Has Director (4)` / `Shareholder Of (1)` / `Has Shareholder (4)`；画布上边标签直接写 `shareholder of`、`Director of`，节点名是人名与公司名混排。
@@ -71,7 +71,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.4　Entity Notification（48s）：变更是一条"差量"，不是一个提醒红点
 
-<!--capture Entity Notification ../data/screenshots/sayari/app/learn/04-entity-notification/sheet.jpg -->
+<!--capture Entity Notification ../data/evidence/sayari/screenshots/app/learn/04-entity-notification/sheet.jpg -->
 
 - 首页（双行标识）三栏：Featured Content（多了 `Ontology`）/ Projects / **Source List**（`5 New Sources`，列表是"国家—注册处"成对，如 `Afghanistan Central Business Registry`、`Albania Trade Register Bulletins`、`Argentina AFP CUT Registry`）。
 - 项目卡 `Rotenberg Network` 上有黄点 `New information!`；点进去是 `Back to Dashboard` + 项目头 `Sanctions Examples [Active] ⓘ` + **Saved 表：`Name` / `Date Modified` / `New information!`**——变更是**按被保存对象**标记的，不是按项目整体。
@@ -83,7 +83,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.5　Explore Section（139s）：查看关系方向与数量口径
 
-<!--capture Explore ../data/screenshots/sayari/app/learn/05-explore/sheet.jpg -->
+<!--capture Explore ../data/evidence/sayari/screenshots/app/learn/05-explore/sheet.jpg -->
 
 - 以海康威视（Hangzhou Hikvision Digital Technology Co., Ltd.）为例，Dossier 头部把**一个实体的全部锚点摊开**：`Legal Entity Identifier - 3003000T24CMHQ3B2Y71`、`China Registration Number - 331004000141`、`SWIFT/BIC Code - HHDCCNBHXXX`、`China Import/Export Enterprise Code - 3300733796106`、`Unified Social Credit Code - 91330000733796106P`、`China Organization Code - 733796106`；地址 `555 Qianmo Road, Binjiang District, Hangzhou` 高亮；`Sources` 写明 `SAIC (53)` 与 `Legal Entity Identifier (LEI) Registry (3rd Party Data) (5)`，后面 `Show 3 More`。
 - 左栏关系计数：`Linked To (1)`、`Has Branch (98)`、`Has Manager (1)`、`Shareholder Of (36)`、`Has Shareholder (45)`、`Has Director (15)`、`Has Supervisor (6)`、`Has Subsidiary (12)`、`Has Legal Representative (2)`；再往下 `Attributes`、`References (126)`、`Explore`（`All Relationships` / **`Beneficial Ownership`** / **`Downstream Holdings`** / **`Watchlist/PEP`**）、`Possibly Same As`（置灰）。
@@ -96,7 +96,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.6　Introduction to Graph（139s）：检索结果里就带着"待确认的同名"
 
-<!--capture Intro to Graph ../data/screenshots/sayari/app/learn/06-intro-graph/sheet.jpg -->
+<!--capture Intro to Graph ../data/evidence/sayari/screenshots/app/learn/06-intro-graph/sheet.jpg -->
 
 - 检索 `beijing taxi`：`105 Entities / 390 Records`，筛选条 `Sort By` / `Source` / `Source Type` / `Country` / `Region` / **`Structure Level`**（未展开）。结果卡是 `Government Procurement Record from USA USAspending.gov`，标 `UNSTRUCTURED RECORD`，`PUBLISHED 2018-07-03`，正文里 `Beijing` 等命中词加粗，右上 `⤢` 与 `⤓`（展开/下载），顶部 `Expand All`。
 - 示例原文保留了 `Page 116 of 122`，可逐页核对。其他类型的记录未必有页码。
@@ -106,7 +106,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.7　Original Records（136s）：结论必须能翻到原始会议记录那一页
 
-<!--capture Original Records ../data/screenshots/sayari/app/learn/07-original-records/sheet.jpg -->
+<!--capture Original Records ../data/evidence/sayari/screenshots/app/learn/07-original-records/sheet.jpg -->
 
 - 实体 `SGP TECH, S.A. DE C.V.`（墨西哥）：`Identifier` 列 `Mexico Public Registries of Commerce Internal ID Number - 0094_0N-2019057219_000805726` 与 `Mx Fme - N-2019057219`；`Address` 为瓜达拉哈拉地址；`Sources - Mexico Public Registries of Commerce (4)`。
 - 关系表把**持股数量写进关系本身**：`Has Shareholder` + `40 shares`（LUIZ DANIELA SEGURA GUZMÁN）、`Has Member Of The Board / Legal Representative / Has Shareholder 40 shares`（MONSERRAT SEGURA GUZMÁN，`PRESIDENTE`）、`Has Shareholder 20 shares`（LUIS HUMBERTO PIÑERA CORONADO，`TESORERO ⚠️`），日期区间 2019-10-22 至 2020-01-11。
@@ -117,7 +117,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.8　Entity Resolution and PSA（139s）：消歧的产出是"候选集 + 判据"
 
-<!--capture Entity Resolution ../data/screenshots/sayari/app/learn/08-entity-resolution-psa/sheet.jpg -->
+<!--capture Entity Resolution ../data/evidence/sayari/screenshots/app/learn/08-entity-resolution-psa/sheet.jpg -->
 
 - 检索得到 6 个实体和 20 条记录，多个同名结果并列。身份证件细节不在正文复述。
 - 两位候选以姓名和出生日期逐字段对照，日期精度分别到日和到月。
@@ -128,7 +128,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.9　Advanced Search Options（152s）：布尔构造器 + chip 化的条件
 
-<!--capture Advanced Search ../data/screenshots/sayari/app/learn/09-advanced-search/sheet.jpg -->
+<!--capture Advanced Search ../data/evidence/sayari/screenshots/app/learn/09-advanced-search/sheet.jpg -->
 
 - 检索框内条件被**chip 化**：`Identifier = 3456787654`，旁边一个 `⚙` 打开 **Advanced Search** 弹窗。
 - 弹窗结构：`Find results with` → `[And | Or | Without]` + `[Field ▾]` + 输入框 + `＋`（可叠加多组）；`Find results where` → `[Country ▾]` `[Source ▾]`；底部 `Clear` / `Search`。
@@ -140,7 +140,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.10　Graph Video（209s）：实体卡的字段密度，就是模型的信息密度
 
-<!--capture Graph ../data/screenshots/sayari/app/learn/10-graph-connect-dots/sheet.jpg -->
+<!--capture Graph ../data/evidence/sayari/screenshots/app/learn/10-graph-connect-dots/sheet.jpg -->
 
 - 检索 `igor rotenberg` → `3 Entities / 499 Records`；`IGOR ARKADIEVICH ROTENBERG`（乌克兰旗 + ⚠️），`Name` 一栏并列 `IGOR ARKADIEVICH ROTENBERG` / `Rotenberg Igor Arkadievich` / `Игорь Аркадьевич Ротенберг` / `Igor Arkadievich Rotenberg` / `IGOR ARKADYEVICH ROTENBERG`，**含西里尔原名**。
 - 自然人卡片可见名单编号、厂商内部编号、当地标识、地址与生日。此处只记字段类别。
@@ -152,7 +152,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.11　Exploring a network（233s）：演示脚本本身就是一份调查方法论
 
-<!--capture Network demo ../data/screenshots/sayari/app/learn/11-explore-network-demo/sheet.jpg -->
+<!--capture Network demo ../data/evidence/sayari/screenshots/app/learn/11-explore-network-demo/sheet.jpg -->
 
 - 案例 `agroganadera ri sa de cv` → 实体 `AGROGANADERA R.I., S.A.`（墨西哥旗），`Attributes` 全展开：`Address - ZONA CONURBADA DE GUADALAJARA, JALISCO`、`Company Type - Sociedad Anónima`、`Country - Mexico`、`Identifier - Mexico Public Registries of Commerce Internal ID Number: N-2017067501-0007188443`、`Miscellaneous Company Information - Oficina registral Guadalajara…`。每个属性组右上都有 `Expand All`。
 - 顶栏出现 `Translate` 按钮（西语界面）——多语言是**界面级**能力，不只是实体别名。
@@ -163,7 +163,7 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 
 ### 3.12　Entity Types（87s）：类型决定图标、也决定能不能进图
 
-<!--capture Entity Types ../data/screenshots/sayari/app/learn/12-entity-types/sheet.jpg -->
+<!--capture Entity Types ../data/evidence/sayari/screenshots/app/learn/12-entity-types/sheet.jpg -->
 
 - 一张"实体类型样例"图里同时摆了多种类型，且可见以下图形（类型是结合标签的推断）：绿色圆形头像 = `PERSON`（`VICTORIA CAROLINE BECKHAM`）、紫色票券 = 法律事项（`2012.0000005-6 Acção Penal - Procedimento Ordinário`、`2024330020`）、蓝色旗帜 + ⚠️ = 另一类法律/监管事项（`EP-ITK`）、橙色建筑 = 公司（`JPMORGAN CHASE & CO.`）、蓝色徽章/盾 = `ST CONFIDENCE`、`DE000SRQ2QZ3`（证券代码）等。
 - 点开 `JPMORGAN CHASE & CO.`：标 `POSSIBLY SAME AS GROUP`，`19 Possibly Same As Entities`、**`19333 Relationships`**、`127 Attributes`；连接清单是 `Expand All (19333)` / `Has Registered Agent (8)` / `Has Officer (41)` / `Has Member Of The Board Of (1)` / `Officer Of (3)` / `Linked To (7)` / **`Issuer Of (19058)`** / `Has Subsidiary (213)` / `Has Shareholder Of (2)` / `Has Director (1)`。
@@ -214,6 +214,6 @@ Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自�
 - 演示数据取自公开教程画面（含自然人姓名），仅作界面研究，不构成对任何主体的评价。
 - 待核验的还有匹配阈值可配置性、分析师记录复核和末次观测日期的计算方式。公开接口已经分列起止日与观测日。
 
-来源：`learn.sayari.com/tutoriales/`（12 个 Wistia 嵌入，2026-12-13 抓取解析）；Wistia media JSON 与 mp4 直链；本地抽帧见 `data/screenshots/sayari/app/learn/`。
+来源：`learn.sayari.com/tutoriales/`（12 个 Wistia 嵌入，2026-12-13 抓取解析）；Wistia media JSON 与 mp4 直链；本地抽帧见 `data/evidence/sayari/screenshots/app/learn/`。
 
 [返回综合研究报告](../综合研究报告.md) · [操作页面与产品特色](10-Sayari操作页面.md) · [模型设计](09-Sayari模型设计.md) · [证据来源](../data/证据来源.md)

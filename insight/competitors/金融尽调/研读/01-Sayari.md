@@ -10,21 +10,21 @@
 
 [产品页](https://sayari.com/products/)列出 Graph、Signal 等入口。[世界模型](https://sayari.com/foundation/world-model)介绍原始记录和知识图谱。[Ontology](https://sayari.com/foundation/ontology)介绍调查技能和常见推理错误。[Superconductor](https://sayari.com/foundation/superconductor)给出判断、理由、来源与建议升级人工的例子。下列规模和部署说明均按厂商口径，不能换算为实际召回率。
 
-<figure><!--capture Sayari 首页 ../data/screenshots/sayari/home.png --><figcaption>图 1　首页：Investigate. Screen. Resolve. Monitor.；12B+/550M+/650M+/250+ 口径（来源：sayari.com）</figcaption></figure>
+<figure><!--capture Sayari 首页 ../data/evidence/sayari/screenshots/home.png --><figcaption>图 1　首页：Investigate. Screen. Resolve. Monitor.；12B+/550M+/650M+/250+ 口径（来源：sayari.com）</figcaption></figure>
 
-<figure><!--capture Commercial World Model ../data/screenshots/sayari/world-model.png --><figcaption>图 2　World Model：Source Documents → Knowledge Graph → Ontology 三层，含确定性+概率性双路径与"预解析基底"（来源：sayari.com/foundation/world-model）</figcaption></figure>
+<figure><!--capture Commercial World Model ../data/evidence/sayari/screenshots/world-model.png --><figcaption>图 2　World Model：Source Documents → Knowledge Graph → Ontology 三层，含确定性+概率性双路径与"预解析基底"（来源：sayari.com/foundation/world-model）</figcaption></figure>
 
-<figure><!--capture Judgment Ontology ../data/screenshots/sayari/ontology.png --><figcaption>图 3　Ontology：7 项技能、13 类陷阱、67,000+ 标注决策，GREEN/AMBER/RED 判定（来源：sayari.com/foundation/ontology）</figcaption></figure>
+<figure><!--capture Judgment Ontology ../data/evidence/sayari/screenshots/ontology.png --><figcaption>图 3　Ontology：7 项技能、13 类陷阱、67,000+ 标注决策，GREEN/AMBER/RED 判定（来源：sayari.com/foundation/ontology）</figcaption></figure>
 
-<figure><!--capture Superconductor 评估层 ../data/screenshots/sayari/superconductor.png --><figcaption>图 4　Superconductor：模型无关的评估层，可 API/sidecar 接入，GREEN/AMBER/RED + 理由 + 来源 + 下一步（来源：sayari.com/foundation/superconductor）</figcaption></figure>
+<figure><!--capture Superconductor 评估层 ../data/evidence/sayari/screenshots/superconductor.png --><figcaption>图 4　Superconductor：模型无关的评估层，可 API/sidecar 接入，GREEN/AMBER/RED + 理由 + 来源 + 下一步（来源：sayari.com/foundation/superconductor）</figcaption></figure>
 
-<figure><!--capture Graph 实体消歧与所有权 ../data/screenshots/sayari/graph.png --><figcaption>图 5　Graph：实体消歧、关系映射与所有权情报，可加供应链/地理图层（来源：sayari.com/platform/graph）</figcaption></figure>
+<figure><!--capture Graph 实体消歧与所有权 ../data/evidence/sayari/screenshots/graph.png --><figcaption>图 5　Graph：实体消歧、关系映射与所有权情报，可加供应链/地理图层（来源：sayari.com/platform/graph）</figcaption></figure>
 
-<figure><!--capture Signal 风险筛查数据 ../data/screenshots/sayari/signal.png --><figcaption>图 6　Signal：制裁、出口管制与监管筛查数据，合并并解析到世界模型（来源：sayari.com/platform/signal）</figcaption></figure>
+<figure><!--capture Signal 风险筛查数据 ../data/evidence/sayari/screenshots/signal.png --><figcaption>图 6　Signal：制裁、出口管制与监管筛查数据，合并并解析到世界模型（来源：sayari.com/platform/signal）</figcaption></figure>
 
 ## 与操作界面的区别
 
-<figure><!--capture Sayari Graph Tutorial 视频封面 ../data/screenshots/sayari/app/cover.jpg --><figcaption>图 A　官方 Graph 教程封面（1280×720，来源：youtube.com/watch?v=rmf_zdAOJZc）</figcaption></figure>
+<figure><!--capture Sayari Graph Tutorial 视频封面 ../data/evidence/sayari/screenshots/app/cover.jpg --><figcaption>图 A　官方 Graph 教程封面（1280×720，来源：youtube.com/watch?v=rmf_zdAOJZc）</figcaption></figure>
 
 图 A 仅为[公开教程封面](https://www.youtube.com/watch?v=rmf_zdAOJZc)。另见[历史用户手册](https://d3bql97l1ytoxn.cloudfront.net/app_resources/298174/documentation/878305_en.pdf)。画面和产品页用途不同。前者能核对按钮和字段，后者能核对厂商如何介绍自己的方法。
 

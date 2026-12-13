@@ -81,9 +81,10 @@ def gallery(cards):
         f = by_id[p['编号']]
         assert all(f[x]==p[x] for x in ('功能域','厂商','功能','模块')), p
         path = Path(p['文件'])
-        if path.is_absolute() or '..' in path.parts:
-            raise ValueError(path)
-        if path.parts[0]!='screenshots' or hashlib.sha256(path.read_bytes()).hexdigest()!=p['SHA-256']:
+        if (path.parts[:2] != ('data','evidence') or len(path.parts) < 5
+                or path.parts[3] != 'screenshots' or '..' in path.parts):
+            raise ValueError(f'选图应指向厂商原图目录 {path}')
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=p['SHA-256']:
             raise ValueError(f'截图校验失败 {path}')
         per[f['编号']].append(p)
     coverage, research, tiles, sections = [], [], [], []

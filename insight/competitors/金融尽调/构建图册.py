@@ -73,13 +73,18 @@ try:
         texts.append(fix_links(p.read_text(encoding="utf-8"), p))
         meta.append((kind, key_of(p, kind), p))
 
-    captures = HERE / "data" / "screenshots"
-    if captures.is_dir():
-        with open("data/图像索引.csv", encoding="utf-8-sig", newline="") as inventory:
-            for entry in csv.DictReader(inventory):
-                path = HERE / entry["相对路径"]
-                if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry["SHA-256"]:
-                    raise ValueError(f"Missing or changed capture: {path}")
+    # 选图始终由 gallery 校验。只有本地完整归档才包含各厂商的网页和未入选图片。
+    with open("data/图像索引.csv", encoding="utf-8-sig", newline="") as inventory:
+        for entry in csv.DictReader(inventory):
+            rel = Path(entry["相对路径"])
+            if (rel.parts[:2] != ("data", "evidence") or len(rel.parts) < 5
+                    or rel.parts[3] != "screenshots" or ".." in rel.parts):
+                raise ValueError(f"原图应指向厂商目录 {rel}")
+            path = HERE / rel
+            if not path.exists() and not (HERE / "data" / "evidence" / rel.parts[2] / "pages").exists():
+                continue
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != entry["SHA-256"]:
+                raise ValueError(f"Missing or changed capture: {path}")
 
     node = (
         "import {marked} from 'marked';import fs from 'node:fs';\n"
