@@ -10,6 +10,7 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -468,6 +469,141 @@ func seedActionContracts(ctx context.Context, design *ontologydesign.Service, te
 	return doc
 }
 
+func enterpriseNamespace() string {
+	nsBytes, err := json.Marshal([]string{"", "", "enterprise", ""})
+	check(err)
+	nsSum := sha256.Sum256(nsBytes)
+	return hex.EncodeToString(nsSum[:])
+}
+
+func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.Service, vtSvc *valuetypes.Service, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
+	ifaceChanges := []ontologydesign.Change{
+		{
+			Kind:        "interface",
+			Action:      "update",
+			Key:         "CreditSubject",
+			Label:       "授信关联主体",
+			Description: "统一抽象企业法人与自然人授信关联主体的身份编码、登记名称及可核验净资产契约。",
+			SharedProperties: []ontologydesign.SharedProperty{
+				{Key: "subject_identity_code", Type: "string", Required: false},
+				{Key: "subject_display_name", Type: "text", Required: false},
+				{Key: "verifiable_net_worth_fen", Type: "money_fen", Required: false},
+			},
+		},
+		{
+			Kind:   "entity_interface",
+			Action: "update",
+			Owner:  "Organization",
+			Key:    "CreditSubject",
+			PropertyBindings: map[string]string{
+				"subject_identity_code":    "credit_code",
+				"subject_display_name":     "legal_name",
+				"verifiable_net_worth_fen": "net_assets_fen",
+			},
+		},
+		{
+			Kind:   "entity_interface",
+			Action: "update",
+			Owner:  "NaturalPerson",
+			Key:    "CreditSubject",
+			PropertyBindings: map[string]string{
+				"subject_identity_code":    "id_hash",
+				"subject_display_name":     "masked_name",
+				"verifiable_net_worth_fen": "net_worth_fen",
+			},
+		},
+		{
+			Kind:        "interface",
+			Action:      "update",
+			Key:         "GuaranteeProvider",
+			Label:       "担保提供方",
+			Description: "统一抽象保证人（企业/自然人）与抵质押物提供方的权属登记凭证及可折算净值契约。",
+			SharedProperties: []ontologydesign.SharedProperty{
+				{Key: "provider_cert_no", Type: "string", Required: false},
+				{Key: "guarantee_capacity_fen", Type: "money_fen", Required: false},
+			},
+		},
+		{
+			Kind:   "entity_interface",
+			Action: "update",
+			Owner:  "Organization",
+			Key:    "GuaranteeProvider",
+			PropertyBindings: map[string]string{
+				"provider_cert_no":       "credit_code",
+				"guarantee_capacity_fen": "net_assets_fen",
+			},
+		},
+		{
+			Kind:   "entity_interface",
+			Action: "update",
+			Owner:  "NaturalPerson",
+			Key:    "GuaranteeProvider",
+			PropertyBindings: map[string]string{
+				"provider_cert_no":       "id_hash",
+				"guarantee_capacity_fen": "net_worth_fen",
+			},
+		},
+		{
+			Kind:   "entity_interface",
+			Action: "update",
+			Owner:  "CollateralAsset",
+			Key:    "GuaranteeProvider",
+			PropertyBindings: map[string]string{
+				"provider_cert_no":       "asset_cert_no",
+				"guarantee_capacity_fen": "appraised_value_fen",
+			},
+		},
+	}
+	var err error
+	for _, ch := range ifaceChanges {
+		ch.Base = doc.Base
+		ch.Revision = doc.Revision
+		doc, err = design.Change(ctx, tenant, "demo", ch)
+		check(err)
+	}
+
+	ns := enterpriseNamespace()
+	vts := []valuetypes.ValueType{
+		{
+			ID:          "MoneyAmountFen",
+			Version:     "1.0.0",
+			Name:        "人民币金额(分)",
+			BaseType:    "long",
+			Constraints: map[string]any{"min": 0, "max": 900000000000000},
+			Source:      "JR/T 0197 金融数据元金额分值规范",
+		},
+		{
+			ID:          "BasisPointRate",
+			Version:     "1.0.0",
+			Name:        "抵质押率与保证金比例(bps)",
+			BaseType:    "integer",
+			Constraints: map[string]any{"min": 0, "max": 10000},
+			Source:      "授信风险敞口与抵质押率计量规范",
+		},
+		{
+			ID:          "CollateralCertCode",
+			Version:     "1.0.0",
+			Name:        "不动产及中登权属证书编号",
+			BaseType:    "string",
+			Constraints: map[string]any{"min_length": 4, "max_length": 64},
+			Source:      "不动产登记与动产融资统一登记规范",
+		},
+		{
+			ID:          "DesensitizedIdHash",
+			Version:     "1.0.0",
+			Name:        "自然人证件脱敏摘要标识",
+			BaseType:    "string",
+			Constraints: map[string]any{"regex": "^[A-Za-z0-9_-]{4,64}$", "min_length": 4, "max_length": 64},
+			Source:      "JR/T 0171 个人金融信息保护技术规范",
+		},
+	}
+	for _, vt := range vts {
+		_, err = vtSvc.Create(ctx, ns, vt)
+		check(err)
+	}
+	return doc
+}
+
 func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
@@ -482,6 +618,8 @@ func main() {
 	repo := infrastructure.NewSQLDatasetRepo(db)
 	check(repo.Migrate(ctx))
 	logicStore, err := logicassets.NewStore(ctx, db)
+	check(err)
+	vtSvc, err := valuetypes.NewService(ctx, db)
 	check(err)
 	design, err := ontologydesign.New(ctx, db, "sqlite", snapshot.NewLive(m))
 	check(err)
@@ -535,6 +673,7 @@ func main() {
 			log.Fatal(r.Key)
 		}
 	}
+	doc = seedInterfaceAndValueContracts(ctx, design, vtSvc, tenant, doc)
 	doc = seedActionContracts(ctx, design, tenant, doc)
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
 	check(err)
