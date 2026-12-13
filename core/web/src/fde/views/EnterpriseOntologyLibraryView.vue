@@ -251,7 +251,7 @@
               <ListPagination v-bind="bindingPage.controls" label="数据来源绑定分页" />
             </div>
           </template>
-          <router-link class="detail-entry" :to="{ name: 'CognitiveObjectExplorer', query: { entity: selectedEntity.name } }">查看完整对象目录 <span>↗</span></router-link>
+          <router-link class="detail-entry" :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery($route.query), type: selectedEntity.name } }">查看完整对象目录 <span>↗</span></router-link>
         </template>
         <template v-else-if="selectedRelation">
           <div class="detail-kicker"><span class="asset-mark relation-mark">R</span><span>RELATION DEFINITION</span><button type="button" aria-label="关闭关系详情" @click="clearDetail">×</button></div>
@@ -272,6 +272,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import { getBindings, getBusinessMapEntities, getBusinessMapRelations, getBusinessMapSummary, getObjectDetail } from '../api/businessMap.api'
 import { getFactoryWorkspaceDiff, listFactoryWorkspaceCommits, listFactoryWorkspaceReleases, listFactoryWorkspaces, mergeFactoryWorkspaceCommits, type FactoryCommitRecord, type FactoryDiffResponse, type FactoryMergeResponse, type FactoryReleaseRecord } from '../api/factoryWorkspace.api'
 import { getKnowledgeIntoGraphOntologyTypes } from '../api/knowledgeIntoGraph.api'

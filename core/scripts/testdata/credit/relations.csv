@@ -1,0 +1,14 @@
+relation,source,target,decision
+equity_ownership,ORG-B,ORG-A,synthetic-approved
+governance_role,PER-A,ORG-A,synthetic-approved
+kinship,PER-A,PER-B,synthetic-approved
+actual_control,PER-A,ORG-A,synthetic-approved
+consolidation,ORG-B,ORG-A,synthetic-approved
+credit_obligation,ORG-A,FIN-A,synthetic-approved
+facility_mitigation,ASSET-A,FIN-A,synthetic-approved
+external_guarantee,ORG-B,ORG-A,synthetic-approved
+asset_ownership,ORG-A,ASSET-A,synthetic-approved
+asset_lease,ORG-C,ASSET-A,synthetic-approved
+supply_trade,ORG-C,ORG-A,synthetic-approved
+contract_party,ORG-A,CON-A,synthetic-approved
+contract_party,ORG-C,CON-A,synthetic-approved

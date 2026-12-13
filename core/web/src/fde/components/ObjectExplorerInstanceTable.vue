@@ -5,7 +5,7 @@
         <tr><th v-if="showType">对象类型</th><th>实例</th><th>状态</th><th>关键字段</th><th aria-label="打开"></th></tr>
       </thead>
       <tbody>
-        <tr v-for="item in items" :key="item.id" tabindex="0" role="link" :aria-label="`打开对象 ${item.label}`" @click="$emit('open', item)" @keydown.enter="$emit('open', item)" @keydown.space.prevent="$emit('open', item)">
+        <tr v-for="item in items" :key="item.id" :data-instance="item.instance_id" :data-type="item.entity_type_key" tabindex="0" role="link" :aria-label="`打开对象 ${item.label}`" @click="$emit('open', item)" @keydown.enter="$emit('open', item)" @keydown.space.prevent="$emit('open', item)">
           <td v-if="showType"><span class="ox-type-chip">{{ item.entity_type || item.entity_type_key || '—' }}</span></td>
           <td><code class="ox-instance-id">{{ item.instance_id || item.id }}</code><b class="ox-instance-name">{{ item.label }}</b></td>
           <td><span :class="['ox-quality', qualityTone(item.quality)]">{{ qualityLabel(item.quality) }}</span></td>
@@ -29,7 +29,7 @@ function keyFields(item: InstanceGraphNode) {
 
 function qualityTone(quality?: string) {
   const value = String(quality || '').toLowerCase()
-  if (value.includes('active') || value.includes('verified') || value.includes('确认')) return 'good'
+  if (value === 'active' || value === 'verified' || value.includes('确认')) return 'good'
   if (value.includes('draft') || value.includes('pending') || value.includes('候选')) return 'warn'
   return 'neutral'
 }
@@ -56,4 +56,13 @@ function qualityLabel(quality?: string) {
 .ox-quality.warn:before { background: #c07935; }
 .ox-key-fields { display: block; max-width: 430px; color: #5f6e76; line-height: 1.6; }
 .ox-row-open { color: #176a82; text-align: right; font-size: 17px; }
+@media (max-width: 720px) {
+  .ox-instance-table { display: block; min-width: 0; }
+  thead { display: none; }
+  tbody { display: block; }
+  tr { display: grid; position: relative; padding: 12px 28px 12px 14px; border-bottom: 1px solid #e9edef; gap: 5px; }
+  .ox-instance-table td { border: none; padding: 0; min-height: 0; overflow-wrap: anywhere; }
+  .ox-row-open { position: absolute; right: 12px; top: 40%; }
+  .ox-instance-name { font-size: 15px; }
+}
 </style>

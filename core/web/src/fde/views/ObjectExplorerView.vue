@@ -1,27 +1,31 @@
 <template>
-  <section class="ox-page">
-    <header class="ox-topbar">
+  <section ref="page" class="ox-page">
+    <header v-if="!home" class="ox-topbar">
       <div class="ox-identity">
         <span class="ox-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <div>
           <div class="ox-kicker">OBJECT DATA CATALOG</div>
           <nav class="ox-breadcrumb" aria-label="当前位置">
             <button v-if="selectedTypeKey" type="button" @click="goHome">对象浏览器</button>
-            <span v-if="selectedTypeKey">/</span>
-            <button v-if="selectedInstanceId" type="button" @click="backToType">{{ selectedTypeLabel }} 实例</button>
-            <strong v-else-if="selectedTypeKey">{{ selectedTypeLabel }} 实例</strong>
-            <span v-if="selectedInstanceId">/</span>
-            <strong v-if="selectedInstanceId">{{ selectedInstance?.label || selectedInstanceId }}</strong>
-            <strong v-if="!selectedTypeKey">对象浏览器</strong>
-            <span v-if="fixtureMode" class="ox-sample-badge">样例数据</span>
+            <strong v-else>对象浏览器</strong>
+            <template v-if="selectedTypeKey && combinedState === ServiceStateEnum.Ready">
+              <span>/</span>
+              <button v-if="selectedInstanceId" type="button" @click="backToType">{{ selectedTypeLabel }} 实例</button>
+              <strong v-else>{{ selectedTypeLabel }} 实例</strong>
+              <span v-if="selectedInstanceId">/</span>
+              <strong v-if="selectedInstanceId">{{ selectedInstance?.label || selectedInstanceId }}</strong>
+            </template>
+            <span v-if="creditDemo" class="ox-sample-badge">隔离合成授信样例 · 非生产</span>
+            <span v-else-if="fixtureMode" class="ox-sample-badge">样例数据</span>
           </nav>
         </div>
       </div>
       <div class="ox-top-actions">
-        <button v-if="selectedTypeKey" class="ox-btn quiet" type="button" @click="selectedInstanceId ? backToType() : goHome()">
-          ← {{ selectedInstanceId ? '返回实例列表' : '全部对象' }}
+        <button v-if="selectedTypeKey || invalidLink" class="ox-btn quiet" type="button" @click="selectedInstanceId && !invalidLink ? backToType() : goHome()">
+          ← {{ selectedInstanceId && !invalidLink ? (fromRelation ? '返回上个对象' : '返回结果') : '全部对象' }}
         </button>
         <template v-else>
+          <button v-if="route.query.catalog" class="ox-btn" @click="goHome">全部对象</button>
           <router-link class="ox-btn" :to="{ name: 'CognitiveInstanceGraph', query: workspaceQuery(route.query) }">事实图谱</router-link>
           <router-link class="ox-btn" :to="{ name: 'CognitiveLineage', query: workspaceQuery(route.query) }">语义溯源</router-link>
         </template>
@@ -29,40 +33,53 @@
       </div>
     </header>
 
-    <section v-if="!selectedTypeKey" class="ox-search-band" aria-label="对象检索">
-      <div class="ox-explorer-intro">
-        <div>
-          <span class="ox-intro-kicker">企业对象目录</span>
-          <h1>探索业务对象</h1>
-          <p>统一查找已发布的对象类型、业务实例及其关系证据。</p>
+    <KeepAlive :key="context">
+      <ExplorerHome v-if="home" :library-key="libraryKey" :nodes="instanceNodes" :types="typeItems"
+      :sample="creditDemo ? '隔离合成授信样例 · 非生产' : fixtureMode ? '样例数据' : ''"
+      :truncated="graphResult.data?.truncated" @open="openInstance" @refresh="loadExplorer" />
+    </KeepAlive>
+    <div v-if="invalidLink" class="ox-empty" role="alert">对象链接无效，请从全部对象重新选择。</div>
+    <ServiceGapState
+      v-else-if="combinedState !== ServiceStateEnum.Ready"
+      :state="combinedState"
+      :message="resultMessage"
+      @retry="loadExplorer" />
+    <template v-else-if="!selectedTypeKey && !home">
+      <section class="ox-search-band" aria-label="对象检索">
+        <div class="ox-explorer-intro">
+          <div>
+            <span class="ox-intro-kicker">企业对象目录</span>
+            <h1>探索业务对象</h1>
+            <p>统一查找已发布的对象类型、业务实例及其关系证据。</p>
+          </div>
+          <div class="ox-intro-facts" aria-label="当前对象目录摘要">
+            <span><b>{{ typeItems.length }}</b> 对象类型</span>
+            <span><b>{{ instanceNodes.length }}</b> 可见实例</span>
+            <span><b>{{ Math.max(typeGroups.length - 1, 0) }}</b> 业务域</span>
+          </div>
         </div>
-        <div class="ox-intro-facts" aria-label="当前对象目录摘要">
-          <span><b>{{ typeItems.length }}</b> 对象类型</span>
-          <span><b>{{ instanceNodes.length }}</b> 可见实例</span>
-          <span><b>{{ Math.max(typeGroups.length - 1, 0) }}</b> 业务域</span>
+        <div class="ox-search-line">
+          <select v-model="searchScope" aria-label="检索范围">
+            <option value="all">全部</option>
+            <option value="types">对象类型</option>
+            <option value="instances">对象实例</option>
+          </select>
+          <div class="ox-search-box">
+            <span aria-hidden="true">⌕</span>
+            <input v-model="searchQuery" type="search" autocomplete="off" placeholder="搜索对象类型、实例名称、业务 ID 或关键字段" @keydown.enter="runSearch">
+            <button v-if="searchQuery" type="button" aria-label="清空搜索" @click="clearSearch">×</button>
+          </div>
+          <button class="ox-search-submit" type="button" @click="runSearch">搜索</button>
         </div>
-      </div>
-      <div class="ox-search-line">
-        <select v-model="searchScope" aria-label="检索范围">
-          <option value="all">全部</option>
-          <option value="types">对象类型</option>
-          <option value="instances">对象实例</option>
-        </select>
-        <div class="ox-search-box">
-          <span aria-hidden="true">⌕</span>
-          <input v-model="searchQuery" type="search" autocomplete="off" placeholder="搜索对象类型、实例名称、业务 ID 或关键字段" @keydown.enter="runSearch">
-          <button v-if="searchQuery" type="button" aria-label="清空搜索" @click="clearSearch">×</button>
+        <div class="ox-search-meta">
+          <span>数据源：KOS 类型目录 · OAG 已发布实例投影</span>
+          <code v-if="fixtureMode">fixture://object-explorer-demo</code>
+          <span v-if="graphResult.data?.truncated" class="warn">当前结果已截断，显示 {{ instanceNodes.length }} 条实例</span>
         </div>
-        <button class="ox-search-submit" type="button" @click="runSearch">搜索</button>
-      </div>
-      <div class="ox-search-meta">
-        <span>数据源：KOS 类型目录 · OAG 已发布实例投影</span>
-        <code v-if="fixtureMode">fixture://object-explorer-demo</code>
-        <span v-if="graphResult.data?.truncated" class="warn">当前结果已截断，显示 {{ instanceNodes.length }} 条实例</span>
-      </div>
-    </section>
-
-    <template v-if="!selectedTypeKey">
+        <button v-if="selectedGroup !== '全部'" class="ox-mobile-group ox-btn" type="button" @click="selectedGroup = '全部'">
+          <span>业务域 · {{ selectedGroup }}</span>清除筛选
+        </button>
+      </section>
       <nav class="ox-home-tabs" aria-label="对象浏览器视图">
         <button :class="{ active: homeView === 'types' }" type="button" @click="homeView = 'types'">对象类型 <span>{{ filteredTypes.length }}</span></button>
         <button :class="{ active: homeView === 'instances' }" type="button" @click="homeView = 'instances'">全部实例 <span>{{ filteredInstances.length }}</span></button>
@@ -87,46 +104,35 @@
         </aside>
 
         <main class="ox-content">
-          <ServiceGapState
-            v-if="typesResult.state !== ServiceStateEnum.Ready || graphResult.state !== ServiceStateEnum.Ready"
-            :state="combinedState"
-            :message="typesResult.message || graphResult.message"
-            @retry="loadExplorer" />
-          <template v-else>
-            <section v-if="showTypes" class="ox-section">
-              <div class="ox-section-head">
-                <div><span class="ox-section-kicker">TYPE CATALOG</span><h2>{{ homeView === 'search' ? '匹配的对象类型' : '对象类型目录' }}</h2><p>{{ homeView === 'search' ? `关键词「${searchQuery.trim()}」命中的对象类型。` : '按业务域组织当前发布版本中的对象类型。' }}</p></div>
-                <span>{{ filteredTypes.length }} 个类型</span>
-              </div>
-              <div v-if="filteredTypes.length" class="ox-type-grid">
-                <button v-for="type in visibleTypes" :key="type.name" class="ox-type-card" type="button" @click="openType(type.name)">
-                  <span :class="['ox-type-icon', typeTone(type.name)]">{{ typeInitials(type) }}</span>
-                  <span class="ox-type-copy"><span class="ox-type-domain">{{ type.domain_label || type.domain || '未分组' }}</span><span class="ox-type-name"><b>{{ type.alias || type.name }}</b><code>{{ type.name }}</code></span><small>{{ type.description || '已发布业务对象类型' }}</small></span>
-                  <span class="ox-type-count"><b>{{ instanceCount(type.name) }}</b><small>实例</small><i>→</i></span>
-                </button>
-              </div>
-              <div v-else class="ox-empty">没有匹配的对象类型</div>
-            </section>
+          <section v-if="showTypes" class="ox-section">
+            <div class="ox-section-head">
+              <div><span class="ox-section-kicker">TYPE CATALOG</span><h2>{{ homeView === 'search' ? '匹配的对象类型' : '对象类型目录' }}</h2><p>{{ homeView === 'search' ? `关键词「${searchQuery.trim()}」命中的对象类型。` : '按业务域组织当前发布版本中的对象类型。' }}</p></div>
+              <span>{{ filteredTypes.length }} 个类型</span>
+            </div>
+            <div v-if="filteredTypes.length" class="ox-type-grid">
+              <button v-for="type in visibleTypes" :key="type.name" class="ox-type-card" type="button" @click="openType(type.name)">
+                <span :class="['ox-type-icon', typeTone(type.name)]">{{ typeInitials(type) }}</span>
+                <span class="ox-type-copy"><span class="ox-type-domain">{{ type.domain_label || type.domain || '未分组' }}</span><span class="ox-type-name"><b>{{ type.alias || type.name }}</b><code>{{ type.name }}</code></span><small>{{ type.description || '已发布业务对象类型' }}</small></span>
+                <span class="ox-type-count"><b>{{ instanceCount(type.name) }}</b><small>实例</small><i>→</i></span>
+              </button>
+            </div>
+            <div v-else class="ox-empty">没有匹配的对象类型</div>
+          </section>
 
-            <section v-if="showInstances" class="ox-section">
-              <div class="ox-section-head">
-                <div><span class="ox-section-kicker">INSTANCE SEARCH</span><h2>{{ homeView === 'search' ? '匹配的对象实例' : '跨类型对象检索' }}</h2><p>{{ homeView === 'search' ? `关键词「${searchQuery.trim()}」命中的业务对象。` : '当前发布投影中的全部可见业务对象。' }}</p></div>
-                <span>{{ filteredInstances.length }} 个实例</span>
-              </div>
-              <InstanceTable v-if="visibleInstances.length" :items="visibleInstances" show-type @open="openInstance" />
-              <div v-else class="ox-empty">没有匹配的对象实例</div>
-            </section>
-          </template>
+          <section v-if="showInstances" class="ox-section">
+            <div class="ox-section-head">
+              <div><span class="ox-section-kicker">INSTANCE SEARCH</span><h2>{{ homeView === 'search' ? '匹配的对象实例' : '跨类型对象检索' }}</h2><p>{{ homeView === 'search' ? `关键词「${searchQuery.trim()}」命中的业务对象。` : '当前发布投影中的全部可见业务对象。' }}</p></div>
+              <span>{{ filteredInstances.length }} 个实例</span>
+            </div>
+            <InstanceTable v-if="visibleInstances.length" :items="visibleInstances" show-type @open="openInstance" />
+            <div v-else class="ox-empty">没有匹配的对象实例</div>
+          </section>
         </main>
       </div>
     </template>
 
-    <main v-else class="ox-focus-content">
-      <ServiceGapState
-        v-if="graphResult.state !== ServiceStateEnum.Ready"
-        :state="graphResult.state"
-        :message="graphResult.message"
-        @retry="loadGraph" />
+    <main v-else-if="selectedTypeKey" class="ox-focus-content">
+      <div v-if="!selectedType && !ontoNode(selectedTypeKey)" role="alert" class="ox-empty">当前目录中找不到此对象类型，请检查链接或访问范围。</div>
 
       <template v-else-if="!selectedInstanceId">
         <section class="ox-type-hero">
@@ -147,10 +153,10 @@
               <div><span class="ox-section-kicker">{{ selectedTypeKey }}</span><h2>{{ selectedTypeLabel }}实例</h2><p>仅显示当前类型的已发布对象投影。</p></div>
               <code>object://{{ selectedTypeKey }}/*</code>
             </header>
-            <div class="ox-filter-row"><input v-model="typeQuery" type="search" placeholder="搜索实例名称、业务 ID 或关键字段"><select v-model="qualityFilter"><option value="">全部业务状态</option><option v-for="quality in qualityOptions" :key="quality" :value="quality">{{ qualityLabel(quality) }}</option></select></div>
-            <div class="ox-result-line"><span>找到 <b>{{ filteredTypeInstances.length }}</b> 个对象实例</span><span>点击实例进入对象详情</span></div>
+            <div class="ox-filter-row"><input v-model="typeQuery" aria-label="搜索当前类型实例" type="search" placeholder="搜索实例名称、业务 ID 或关键字段"><select v-model="qualityFilter" aria-label="业务状态"><option value="">全部业务状态</option><option v-for="quality in qualityOptions" :key="quality" :value="quality">{{ qualityLabel(quality) }}</option></select></div>
+            <div class="ox-result-line"><span>找到 <b>{{ filteredTypeInstances.length }}</b> 个对象实例</span><span>{{ graphResult.data?.truncated ? "仅搜索当前已加载的实例" : "点击实例查看详情" }}</span></div>
             <InstanceTable v-if="filteredTypeInstances.length" :items="filteredTypeInstances" @open="openInstance" />
-            <div v-else class="ox-empty">当前类型没有匹配实例</div>
+            <div v-else class="ox-empty">{{ selectedTypeInstances.length ? "没有符合筛选条件的实例" : "此类型暂无可见实例" }} <button v-if="typeQuery || qualityFilter" class="ox-btn" @click="typeQuery = qualityFilter = ''">清除筛选</button></div>
           </section>
         </template>
         <section v-else class="ox-relation-workspace">
@@ -161,14 +167,18 @@
       </template>
 
       <template v-else-if="selectedInstance">
-        <section class="ox-instance-hero">
+        <section class="ox-instance-hero" tabindex="-1">
           <div class="ox-instance-kicker"><span :class="['ox-type-icon small', typeTone(selectedTypeKey)]">{{ selectedTypeInitials }}</span>{{ selectedTypeLabel }} · 对象实例</div>
-          <div class="ox-instance-title"><div><h1>{{ selectedInstance.label }}</h1><code>{{ selectedInstance.instance_id }}</code></div><div class="ox-type-actions"><button class="ox-btn" type="button" @click="copyObjectRef">复制引用</button><button class="ox-btn primary" type="button" @click="detailView = 'relations'">查看关系</button></div></div>
-          <div class="ox-instance-facts"><span>业务状态 <b :class="qualityTone(selectedInstance.quality)">{{ qualityLabel(selectedInstance.quality) }}</b></span><span>对象类型 <b>{{ selectedTypeLabel }}</b></span><span>健康度 <b>{{ selectedInstance.health ?? '—' }}%</b></span><span>当前投影 <b>OAG Snapshot</b></span></div>
+          <div class="ox-instance-title"><div><h1 tabindex="-1">{{ selectedInstance.label }}</h1><code>{{ selectedInstance.instance_id }}</code></div><div class="ox-type-actions">
+            <select v-if="siblings.length > 1" class="ox-btn" aria-label="切换结果中的实例" :value="selectedInstanceId" @change="switchInstance">
+              <option v-for="item in siblings" :key="item.id" :value="item.instance_id">{{ item.label }} · {{ item.instance_id }}</option>
+            </select>
+            <button class="ox-btn" type="button" @click="copyObjectRef">复制引用</button><button class="ox-btn primary" type="button" @click="detailView = 'relations'">查看关系</button></div></div>
+          <div class="ox-instance-facts"><span>业务状态 <b :class="qualityTone(selectedInstance.quality)">{{ qualityLabel(selectedInstance.quality) }}</b></span><span>对象类型 <b>{{ selectedTypeLabel }}</b></span><span>健康度 <b>{{ selectedInstance.health == null ? "—" : selectedInstance.health + "%" }}</b></span><span>当前投影 <b>OAG Snapshot</b></span></div>
         </section>
         <nav class="ox-instance-tabs" aria-label="实例详情视图">
           <button :class="{ active: detailView === 'overview' }" type="button" @click="detailView = 'overview'">概览</button>
-          <button :class="{ active: detailView === 'relations' }" type="button" @click="detailView = 'relations'">关系 <span>{{ selectedInstance.relations?.length || 0 }}</span></button>
+          <button :class="{ active: detailView === 'relations' }" type="button" @click="detailView = 'relations'">关系 <span>{{ relationCount }}</span></button>
           <button :class="{ active: detailView === 'evidence' }" type="button" @click="detailView = 'evidence'">证据 <span>{{ evidenceItems.length }}</span></button>
           <button :class="{ active: detailView === 'activity' }" type="button" @click="openActivity">活动</button>
         </nav>
@@ -178,14 +188,27 @@
             <section class="ox-panel"><header><h2>业务摘要</h2><span>由对象类型展示契约生成</span></header><div class="ox-panel-body"><p class="ox-summary">{{ instanceSummary }}</p><div class="ox-key-facts"><div v-for="property in primaryFactItems" :key="property.key"><span>{{ property.key }}</span><b>{{ property.value }}</b></div></div></div></section>
             <details class="ox-all-fields"><summary>全部字段 · {{ selectedInstance.properties?.length || 0 }}</summary><dl><template v-for="property in selectedInstance.properties || []" :key="property.key"><dt>{{ property.key }}</dt><dd>{{ property.value }}</dd></template></dl></details>
           </div>
-          <aside class="ox-panel"><header><h2>对象上下文</h2><span>Object identity</span></header><div class="ox-panel-body ox-context-list"><span>实例 ID <b>{{ selectedInstance.instance_id }}</b></span><span>类型 Key <b>{{ selectedTypeKey }}</b></span><span>业务域 <b>{{ selectedTypeGroup }}</b></span><span>关系 <b>{{ selectedInstance.relations?.length || 0 }} 条</b></span><span>证据来源 <b>{{ evidenceItems.length }} 项</b></span></div></aside>
+          <aside class="ox-panel"><header><h2>对象上下文</h2><span>Object identity</span></header><div class="ox-panel-body ox-context-list"><span>实例 ID <b>{{ selectedInstance.instance_id }}</b></span><span>类型 Key <b>{{ selectedTypeKey }}</b></span><span>业务域 <b>{{ selectedTypeGroup }}</b></span><span>关系 <b>{{ relationCount }}</b></span><span>证据来源 <b>{{ evidenceItems.length }} 项</b></span></div></aside>
         </div>
-        <div v-else-if="detailView === 'relations'" class="ox-record-list"><article v-for="(relation, index) in selectedInstance.relations || []" :key="`${relation.name}-${relation.target}`"><i>R{{ index + 1 }}</i><div><h3>{{ relation.direction === 'incoming' ? '←' : relation.direction === 'bidirectional' ? '↔' : '→' }} {{ relation.name }}</h3><p>{{ relation.target }}</p></div><code>relation://{{ selectedInstance.instance_id }}/{{ index + 1 }}</code></article><div v-if="!selectedInstance.relations?.length" class="ox-empty">当前实例没有可见关系</div></div>
+        <div v-else-if="detailView === 'relations'" class="ox-record-list">
+          <ServiceGapState v-if="neighbors && neighbors.state !== ServiceStateEnum.Ready" :state="neighbors.state" :message="neighbors.message" @retry="loadExplorer" />
+          <template v-else>
+            <p v-if="neighbors?.data?.truncated" role="status">仅显示当前图中可见的部分关系。</p>
+            <article v-for="(relation, index) in selectedInstance.relations" :key="index">
+              <i>R{{ index + 1 }}</i>
+              <div><h3>{{ relation.direction === 'incoming' ? '←' : relation.direction === 'bidirectional' ? '↔' : '→' }} {{ relation.name }}</h3>
+                <button v-if="relation.targetType && relation.targetId" class="ox-btn" :data-hop="hopKey(relation)" @click="follow(relation)">{{ relation.target }} · {{ relation.targetId }}</button>
+                <p v-else>{{ relation.target }}</p>
+              </div>
+            </article>
+            <div v-if="!selectedInstance.relations?.length" class="ox-empty">当前图中未找到可见关系</div>
+          </template>
+        </div>
         <div v-else-if="detailView === 'evidence'" class="ox-record-list"><article v-for="(evidence, index) in evidenceItems" :key="`${evidence.source}-${evidence.key}`"><i>E{{ index + 1 }}</i><div><h3>{{ evidence.source }}</h3><p>{{ evidence.key }} = {{ evidence.value }}</p></div><code>evidence://{{ selectedInstance.instance_id }}/{{ index + 1 }}</code></article><div v-if="!evidenceItems.length" class="ox-empty">当前投影没有返回来源证据</div></div>
         <section v-else class="ox-panel"><header><h2>对象活动</h2><span>{{ timelineResult.data?.total || 0 }} events</span></header><ServiceGapState v-if="timelineResult.state !== ServiceStateEnum.Ready" :state="timelineResult.state" :message="timelineResult.message" @retry="loadTimeline" /><div v-else class="ox-timeline"><article v-for="event in timelineResult.data?.events || []" :key="event.id"><time>{{ formatTime(event.occurred_at) }}</time><b>{{ event.title || activityLabel(event.type) }}</b><p>{{ activityCopy(event) }}</p></article><div v-if="!timelineResult.data?.events.length" class="ox-empty">当前实例没有活动记录</div></div></section>
       </template>
 
-      <div v-else class="ox-empty">当前对象实例不在可见投影中</div>
+      <div v-else class="ox-empty">当前结果中找不到此实例，请检查链接或访问范围。{{ graphResult.data?.truncated ? "当前数据已截断。" : "" }}</div>
     </main>
 
     <div v-if="notice" class="ox-toast" role="status">{{ notice }}</div>
@@ -193,10 +216,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { withVisibleRelations } from '../view-model/visibleRelations'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, shallowRef, toRefs, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getBusinessMapEntities, getInstanceGraph, getInstanceTimeline } from '../api/businessMap.api'
 import ServiceGapState from '../components/ServiceGapState.vue'
+import { parseJWT, useAuthStore } from '@dintal/auth'
+import ExplorerHome from '../components/ExplorerHome.vue'
 import InstanceTable from '../components/ObjectExplorerInstanceTable.vue'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { OBJECT_EXPLORER_FIXTURE_GRAPH, OBJECT_EXPLORER_FIXTURE_TYPES, objectExplorerFixtureTimeline } from '../mocks/objectExplorer.fixture'
@@ -209,23 +235,40 @@ const router = useRouter()
 const typesResult = ref<ServiceResult<BusinessMapEntityListContract>>({ state: ServiceStateEnum.Loading, data: null, message: '' })
 const graphResult = ref<ServiceResult<InstanceGraphContract>>({ state: ServiceStateEnum.Loading, data: null, message: '' })
 const timelineResult = ref<ServiceResult<InstanceTimelineContract>>({ state: ServiceStateEnum.Empty, data: null, message: '' })
-const searchScope = ref<'all' | 'types' | 'instances'>('all')
-const searchQuery = ref('')
-const selectedGroup = ref('全部')
-const homeView = ref<'types' | 'instances' | 'search'>('types')
+const defaultFilters = {
+  searchScope: 'all' as 'all' | 'types' | 'instances',
+  searchQuery: '',
+  selectedGroup: '全部',
+  homeView: 'types' as 'types' | 'instances' | 'search',
+  typeQuery: '',
+  qualityFilter: ''
+}
+const filters = reactive({ ...defaultFilters })
+const { searchScope, searchQuery, selectedGroup, homeView, typeQuery, qualityFilter } = toRefs(filters)
 const typeView = ref<'instances' | 'relations'>('instances')
 const detailView = ref<'overview' | 'relations' | 'evidence' | 'activity'>('overview')
-const typeQuery = ref('')
-const qualityFilter = ref('')
 const notice = ref('')
 let noticeTimer = 0
 
+const page = ref<HTMLElement>()
+const invalidLink = computed(() => ['type', 'instance'].some(k => k in route.query &&
+  (typeof route.query[k] !== 'string' || !route.query[k]?.trim())) || (!!route.query.instance && !route.query.type))
 const selectedTypeKey = computed(() => String(route.query.type || ''))
 const selectedInstanceId = computed(() => String(route.query.instance || ''))
+const creditDemo = import.meta.env.DEV && import.meta.env.VITE_CREDIT_DEMO === '1'
 const fixtureMode = computed(() => route.query.fixture === 'object-explorer-demo')
 const typeItems = computed(() => typesResult.value.data?.items || [])
 const graphNodes = computed(() => graphResult.value.data?.nodes || [])
-const instanceNodes = computed(() => graphNodes.value.filter((node): node is InstanceGraphNode => node.type === 'inst'))
+const neighbors = shallowRef<ServiceResult<InstanceGraphContract>>()
+type Edge = NonNullable<InstanceGraphNode['relations']>[number]
+const relationCount = computed(() => neighbors.value && neighbors.value.state !== ServiceStateEnum.Ready ? '—' : selectedInstance.value?.relations?.length ?? 0)
+const instanceNodes = computed(() => {
+  const allowed = new Set(typeItems.value.map(t => t.name))
+  const rows = graphNodes.value.filter(node => node.type === 'inst' && allowed.has(node.entity_type_key || ''))
+  const graph = selectedTypeKey.value ? neighbors.value?.data : graphResult.value.data
+  if (!graph) return rows
+  return withVisibleRelations(rows, graph, allowed)
+})
 const selectedType = computed(() => typeItems.value.find(type => type.name === selectedTypeKey.value))
 const selectedTypeLabel = computed(() => selectedType.value?.alias || ontoNode(selectedTypeKey.value)?.label || selectedTypeKey.value)
 const selectedTypeDescription = computed(() => selectedType.value?.description || ontoNode(selectedTypeKey.value)?.description || '该类型下的已发布对象实例。')
@@ -265,11 +308,20 @@ const visibleInstances = computed(() => filteredInstances.value)
 const showTypes = computed(() => homeView.value === 'types' || homeView.value === 'search')
 const showInstances = computed(() => homeView.value === 'instances' || homeView.value === 'search')
 const combinedState = computed(() => typesResult.value.state !== ServiceStateEnum.Ready ? typesResult.value.state : graphResult.value.state)
-const qualityOptions = computed(() => Array.from(new Set(selectedTypeInstances.value.map(node => node.quality || 'active'))))
+const home = computed(() => !invalidLink.value && !selectedTypeKey.value && route.query.catalog !== '1' && combinedState.value === ServiceStateEnum.Ready)
+const resultMessage = computed(() => {
+  switch (combinedState.value) {
+    case ServiceStateEnum.Error: return '暂时无法加载对象数据，请重试。'
+    case ServiceStateEnum.Forbidden: return '当前账号无权查看这些对象，请联系工作区管理员。'
+    case ServiceStateEnum.Empty: return '当前范围没有可显示的对象。'
+    default: return ''
+  }
+})
+const qualityOptions = computed(() => Array.from(new Set(selectedTypeInstances.value.map(node => node.quality || 'unknown'))))
 const filteredTypeInstances = computed(() => {
   const query = typeQuery.value.trim().toLowerCase()
   return selectedTypeInstances.value.filter(node => {
-    const matchesQuality = !qualityFilter.value || (node.quality || 'active') === qualityFilter.value
+    const matchesQuality = !qualityFilter.value || (node.quality || 'unknown') === qualityFilter.value
     const values = [node.label, node.instance_id, ...(node.properties || []).flatMap(property => [property.key, property.value])]
     return matchesQuality && (!query || values.some(value => String(value || '').toLowerCase().includes(query)))
   })
@@ -305,7 +357,7 @@ function ontoNode(key: string) { return graphNodes.value.find(node => node.type 
 function instanceCount(key: string) { return ontoNode(key)?.instance_count ?? instanceNodes.value.filter(node => node.entity_type_key === key).length }
 function typeInitials(type: BusinessMapEntityContract) { const text = type.name || type.alias || 'O'; const capitals = text.match(/[A-Z]/g)?.join(''); return (capitals || text).slice(0, 2).toUpperCase() }
 function typeTone(key: string) { const tones = ['blue', 'green', 'orange', 'violet', 'red']; return tones[Math.abs(Array.from(key).reduce((sum, char) => sum + char.charCodeAt(0), 0)) % tones.length] }
-function qualityTone(quality?: string) { const value = String(quality || '').toLowerCase(); if (value.includes('active') || value.includes('verified') || value.includes('确认')) return 'good'; if (value.includes('draft') || value.includes('pending') || value.includes('候选')) return 'warn'; return 'neutral' }
+function qualityTone(quality?: string) { const value = String(quality || '').toLowerCase(); if (value === 'active' || value === 'verified' || value.includes('确认')) return 'good'; if (value.includes('draft') || value.includes('pending') || value.includes('候选')) return 'warn'; return 'neutral' }
 function qualityLabel(quality?: string) { return ({ verified: '已验证', pending_review: '待审核', active: '有效', published: '已发布', draft: '草稿' } as Record<string, string>)[String(quality || '').toLowerCase()] || quality || '未知' }
 function runSearch() {
   if (searchScope.value === 'instances') homeView.value = 'instances'
@@ -313,57 +365,212 @@ function runSearch() {
   else homeView.value = searchQuery.value.trim() ? 'search' : 'types'
 }
 function clearSearch() { searchQuery.value = ''; homeView.value = 'types' }
-function explorerQuery(values: Record<string, string> = {}) { return fixtureMode.value ? { fixture: 'object-explorer-demo', ...values } : values }
-function openType(type: string) { typeView.value = 'instances'; typeQuery.value = ''; qualityFilter.value = ''; void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type }) }) }
-function openInstance(node: InstanceGraphNode) { if (!node.instance_id || !node.entity_type_key) return; detailView.value = 'overview'; void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type: node.entity_type_key, instance: node.instance_id }) }) }
-function goHome() { void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery() }) }
-function backToType() { void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type: selectedTypeKey.value }) }) }
-function openDefinitionCatalog() { void router.push({ name: 'CognitiveBusinessMap', query: { page: 'entities' } }) }
-function editTypeDefinition() { void router.push({ name: 'CognitiveEntityWorkbench', params: { entityType: selectedTypeKey.value } }) }
+function explorerQuery(values: Record<string, string> = {}) {
+  return { ...workspaceQuery(route.query), ...(fixtureMode.value ? { fixture: 'object-explorer-demo' } : {}), ...values }
+}
+function openType(type: string) {
+  void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type }) })
+}
+// Snapshot only identifiers. Labels and permissions always come from the current response.
+type ResultSelection = { type: string; id: string; top: number; ids: Set<string> }
+type ResultEntry = { path: string; filters: typeof defaultFilters; selection?: ResultSelection }
+const results = new Map<number, ResultEntry>()
+let currentList: ResultEntry | undefined
+let pendingFocus: ResultSelection | undefined
+const sourceIds = shallowRef<Set<string>>()
+const siblings = computed(() => selectedTypeInstances.value.filter(item =>
+  item.instance_id && (!sourceIds.value || sourceIds.value.has(item.instance_id))))
+function switchInstance(event: Event) {
+  const id = (event.target as HTMLSelectElement).value
+  const item = siblings.value.find(row => row.instance_id === id)
+  if (item) openInstance(item)
+}
+
+function openInstance(node: InstanceGraphNode) {
+  if (!node.instance_id || !node.entity_type_key) return
+  const query = explorerQuery({ type: node.entity_type_key, instance: node.instance_id })
+  if (selectedInstanceId.value) {
+    hops.delete(history.state.position)
+    void router.replace({ name: 'CognitiveObjectExplorer', query, state: { oxOrigin: history.state?.oxOrigin ?? null } })
+    return
+  }
+  if (!currentList) return
+  const position = history.state.position
+  const row = findRow(node.entity_type_key, node.instance_id)
+  const items = home.value ? [node] : selectedTypeKey.value ? filteredTypeInstances.value : filteredInstances.value
+  const ids = new Set<string>()
+  for (const item of items) {
+    if (item.entity_type_key === node.entity_type_key && item.instance_id) ids.add(item.instance_id)
+  }
+  currentList.selection = { type: node.entity_type_key, id: node.instance_id,
+    top: row?.getBoundingClientRect().top ?? 120, ids }
+  void router.push({ name: 'CognitiveObjectExplorer', query, state: { oxOrigin: position } })
+}
+function findRow(type: string, id: string) {
+  return page.value?.querySelector<HTMLElement>(`tr[data-type="${CSS.escape(type)}"][data-instance="${CSS.escape(id)}"]`)
+}
+function goHome() {
+  const fromCatalog = selectedInstanceId.value && results.get(history.state?.oxOrigin)?.path === history.state?.back &&
+    router.resolve(history.state.back || '/').query.catalog === '1'
+  void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery(fromCatalog ? { catalog: '1' } : {}) })
+}
+const fromRelation = computed(() => !!route.query.instance && !!history.state?.oxHop)
+const hops = new Map<number, { path: string; key: string }>()
+function hopKey(edge: Edge) { return JSON.stringify([edge.name, edge.direction, edge.targetType, edge.targetId]) }
+function follow(edge: Edge) {
+  if (!edge.targetType || !edge.targetId || (edge.targetType === selectedTypeKey.value && edge.targetId === selectedInstanceId.value)) return
+  hops.set(history.state.position, { path: route.fullPath, key: hopKey(edge) })
+  void router.push({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type: edge.targetType, instance: edge.targetId }), state: { oxHop: true } })
+}
+function backToType() {
+  if (history.state?.oxHop) { router.back(); return }
+  const origin = results.get(history.state?.oxOrigin)
+  if (origin && history.state.back === origin.path) router.back()
+  else void router.replace({ name: 'CognitiveObjectExplorer', query: explorerQuery({ type: selectedTypeKey.value }) })
+}
+function openDefinitionCatalog() { void router.push({ name: 'CognitiveBusinessMap', query: { ...workspaceQuery(route.query), page: 'entities' } }) }
+function editTypeDefinition() { void router.push({ name: 'CognitiveEntityWorkbench', params: { entityType: selectedTypeKey.value }, query: workspaceQuery(route.query) }) }
 function copyObjectRef() { if (!selectedInstance.value?.instance_id) return; const ref = `object://${selectedTypeKey.value}/${selectedInstance.value.instance_id}`; void navigator.clipboard?.writeText(ref); showNotice(`已复制 ${ref}`) }
 function showNotice(message: string) { notice.value = message; window.clearTimeout(noticeTimer); noticeTimer = window.setTimeout(() => { notice.value = '' }, 2200) }
 function formatTime(value: string) { const date = new Date(value); return Number.isNaN(date.getTime()) ? value : date.toLocaleString('zh-CN', { hour12: false }) }
 function activityLabel(type: string) { return ({ property_changed: '属性变更', relation_added: '新增关系', relation_removed: '移除关系', asset_changed: '资产变更' } as Record<string, string>)[type] || type }
 function activityCopy(event: InstanceTimelineEvent) { if (event.property_key) return `${event.property_key}: ${String(event.previous_value ?? '—')} → ${String(event.current_value ?? '—')}`; if (event.relation_key) return `${event.relation_key} · ${event.target_label || event.target_instance_id || ''}`; if (event.file_name) return event.file_name; return event.source || '对象活动' }
 
-async function loadGraph() {
+let revision = 0
+let activityRevision = 0
+const auth = useAuthStore()
+const libraryKey = computed(() => {
+  const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
+  const sample = fixtureMode.value ? 'fixture' : creditDemo ? 'credit' : ''
+  if (!sample && !claims?.sub) return ''
+  const { scope, workspace_id, group } = workspaceQuery(route.query)
+  return JSON.stringify([sample, claims?.iss, claims?.tenant_id, claims?.org_id, claims?.sub, scope, workspace_id, group])
+})
+const context = computed(() => JSON.stringify([workspaceQuery(route.query), fixtureMode.value, libraryKey.value]))
+async function loadExplorer() {
+  neighbors.value = undefined
+  const ticket = ++revision
+  const key = selectedTypeKey.value
+  ++activityRevision
+  detailView.value = 'overview'
+  notice.value = ''
   graphResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
+  typesResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
+  if (invalidLink.value) return
   if (fixtureMode.value) {
-    const key = selectedTypeKey.value
-    const nodes = key ? OBJECT_EXPLORER_FIXTURE_GRAPH.nodes.filter(node => (node.type === 'onto' && node.api_name === key) || (node.type === 'inst' && node.entity_type_key === key)) : OBJECT_EXPLORER_FIXTURE_GRAPH.nodes
+    typesResult.value = { state: ServiceStateEnum.Ready, data: OBJECT_EXPLORER_FIXTURE_TYPES, message: '' }
+    const nodes = OBJECT_EXPLORER_FIXTURE_GRAPH.nodes.filter(node => !key || node.api_name === key || node.entity_type_key === key)
     graphResult.value = { state: ServiceStateEnum.Ready, data: { ...OBJECT_EXPLORER_FIXTURE_GRAPH, nodes }, message: '' }
     return
   }
-  graphResult.value = await getInstanceGraph({ entity_type: selectedTypeKey.value || undefined, depth: 1, limit: selectedTypeKey.value ? 120 : 120 })
-}
-async function loadExplorer() {
-  typesResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
-  if (fixtureMode.value) {
-    typesResult.value = { state: ServiceStateEnum.Ready, data: OBJECT_EXPLORER_FIXTURE_TYPES, message: '' }
-    await loadGraph()
-    return
+  const workspace = Object.fromEntries(Object.entries(workspaceQuery(route.query)).filter(([k,v]) => k !== 'ux_mode' && typeof v === 'string'))
+  const [types, graph] = await Promise.all([
+    getBusinessMapEntities({ ...workspace, offset: 0, limit: 200 }),
+    getInstanceGraph({ entity_type: key || undefined, depth: 1, limit: 120 })
+  ])
+  if (ticket !== revision) return
+  const ready = types.state === ServiceStateEnum.Ready && graph.state === ServiceStateEnum.Ready
+  typesResult.value = ready ? types : { ...types, data: null }
+  graphResult.value = ready ? graph : { ...graph, data: null }
+  if (ready && key && types.data?.items.some(item => item.name === key)) {
+    neighbors.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
+    // The type-scoped graph omits edges to other types. Join only visible endpoints.
+    const related = await getInstanceGraph({ depth: 1, limit: 120 })
+    if (ticket !== revision) return
+    neighbors.value = related
   }
-  const [types] = await Promise.all([getBusinessMapEntities({ offset: 0, limit: 200 }), loadGraph()])
-  typesResult.value = types
 }
 async function loadTimeline() {
-  if (!selectedInstance.value?.instance_id || !selectedTypeKey.value) return
+  const instance = selectedInstance.value?.instance_id
+  const type = selectedTypeKey.value
+  if (!instance || !type) return
+  const ticket = ++activityRevision
   timelineResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
   if (fixtureMode.value) {
-    timelineResult.value = { state: ServiceStateEnum.Ready, data: objectExplorerFixtureTimeline(selectedInstance.value.instance_id, selectedTypeKey.value), message: '' }
+    timelineResult.value = { state: ServiceStateEnum.Ready, data: objectExplorerFixtureTimeline(instance, type), message: '' }
     return
   }
-  timelineResult.value = await getInstanceTimeline({ instance_id: selectedInstance.value.instance_id, entity_type_key: selectedTypeKey.value, event_type: 'all', limit: 50 })
+  const result = await getInstanceTimeline({ instance_id: instance, entity_type_key: type, event_type: 'all', limit: 50 })
+  if (ticket !== activityRevision) return
+  if (result.data && (result.data.instance_id !== instance || result.data.entity_type_key !== type)) {
+    timelineResult.value = { state: ServiceStateEnum.Error, data: null, message: '活动与当前实例不匹配，请重试。' }
+    return
+  }
+  timelineResult.value = result
 }
 function openActivity() { detailView.value = 'activity'; void loadTimeline() }
 
-watch(selectedTypeKey, () => { detailView.value = 'overview'; void loadGraph() })
-watch(selectedInstanceId, () => { timelineResult.value = { state: ServiceStateEnum.Empty, data: null, message: '' } })
-onMounted(loadExplorer)
+// Restore a list only on navigation. Retrying the requests must preserve live edits and focus.
+watch([() => route.fullPath, context], ([path, workspace], [, previousWorkspace]) => {
+  if (workspace !== previousWorkspace) { results.clear(); hops.clear() }
+  else if (currentList) currentList.filters = { ...filters }
+  currentList = undefined
+  pendingFocus = undefined
+  sourceIds.value = undefined
+  if (invalidLink.value) return
+  if (selectedInstanceId.value) {
+    const position = history.state?.oxOrigin
+    if (position != null) {
+      const origin = results.get(position)
+      sourceIds.value = origin?.path === history.state.back && origin?.selection?.type === selectedTypeKey.value
+        ? origin.selection.ids : new Set()
+    }
+    return
+  }
+  const position = history.state.position
+  const saved = results.get(position)
+  currentList = saved?.path === path ? saved : { path, filters: { ...defaultFilters } }
+  results.set(position, currentList)
+  Object.assign(filters, currentList.filters)
+  pendingFocus = currentList.selection
+}, { immediate: true })
+watch([context, selectedTypeKey, invalidLink], () => {
+  typeView.value = 'instances'
+  void loadExplorer()
+}, { immediate: true })
+watch([selectedTypeKey, selectedInstanceId, context], () => {
+  ++activityRevision
+  notice.value = ''
+  detailView.value = 'overview'
+  timelineResult.value = { state: ServiceStateEnum.Empty, data: null, message: '' }
+})
+watch([() => route.fullPath, combinedState, () => selectedInstanceId.value && hops.has(history.state?.position) && neighbors.value?.state], async (_, __, invalidate) => {
+  if (combinedState.value !== ServiceStateEnum.Ready) return
+  let cancelled = false
+  invalidate(() => { cancelled = true })
+  const previous = hops.get(history.state.position)
+  const hop = selectedInstance.value && previous?.path === route.fullPath && previous.key
+  if (hop && neighbors.value?.state === ServiceStateEnum.Loading) return
+  if (hop) detailView.value = 'relations'
+  const saved = pendingFocus
+  pendingFocus = undefined
+  await nextTick()
+  requestAnimationFrame(() => {
+    if (cancelled) return
+    if (saved) {
+      const row = findRow(saved.type, saved.id)
+      if (!row) {
+        page.value?.querySelector<HTMLElement>('.identity .more, .heading .more')?.focus()
+        return
+      }
+      row.focus({ preventScroll: true })
+      let host = row.parentElement
+      while (host && !(host.scrollHeight > host.clientHeight && /auto|scroll/.test(getComputedStyle(host).overflowY))) host = host.parentElement
+      ;(host || window).scrollBy(0, row.getBoundingClientRect().top - saved.top)
+    } else if (selectedInstance.value) {
+      const trigger = hop && page.value?.querySelector<HTMLElement>(`[data-hop="${CSS.escape(hop)}"]`)
+      if (trigger) { trigger.focus(); return }
+      const hero = page.value?.querySelector<HTMLElement>('.ox-instance-title h1')
+      hero?.focus({ preventScroll: true })
+      page.value?.scrollIntoView({ block: 'start' })
+    }
+  })
+}, { immediate: true, flush: 'post' })
+onBeforeUnmount(() => { ++revision; ++activityRevision; window.clearTimeout(noticeTimer) })
 </script>
 
 <style lang="scss" scoped>
-.ox-page { min-height: 100vh; overflow: auto; background: #f4f6f7; color: #20292e; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; --ox-accent: #176a82; --ox-accent-soft: #eaf3f5; --ox-line: #dce2e5; --ox-muted: #68777f; }
+.ox-page { min-height: 100vh; overflow: auto; background: #f4f6f7; color: #20292e; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; --ox-accent: #2563eb; --ox-accent-soft: #edf3ff; --ox-line: #dce2e5; --ox-muted: #68777f; }
 .ox-topbar { position: sticky; top: 0; z-index: 20; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 0 24px; border-bottom: 1px solid var(--ox-line); background: rgba(255, 255, 255, .98); box-shadow: 0 1px 0 rgba(31, 44, 50, .02); }
 .ox-top-actions { flex-wrap: wrap; padding-block: 5px; }
 .ox-top-actions a { display: inline-flex; align-items: center; white-space: nowrap; text-decoration: none; }
@@ -382,5 +589,25 @@ onMounted(loadExplorer)
 .ox-focus-content { max-width: 1260px; margin: 0 auto; padding: 24px 24px 48px; }.ox-type-hero,.ox-instance-hero { border: 1px solid var(--ox-line); background: #fff; }.ox-type-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 22px; border-left: 5px solid var(--ox-accent); border-radius: 7px 7px 0 0; }.ox-type-hero-main { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 15px; }.ox-stage-label { color: var(--ox-accent); }.ox-type-hero h1,.ox-instance-hero h1 { margin: 3px 0 0; color: #1f2a30; font-size: 23px; font-weight: 700; }.ox-type-key { display: block; margin-top: 2px; color: #77858c; font-size: 10px; }.ox-type-hero p { max-width: 720px; margin: 8px 0 0; color: #5f6e76; font-size: 11px; line-height: 1.65; }.ox-contract-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }.ox-contract-strip span { padding: 5px 8px; border: 1px solid #e0e5e7; border-radius: 4px; background: #f8fafb; color: #6d7a81; font-size: 9px; }.ox-contract-strip b { color: #334149; }.ox-type-hero>.ox-type-actions { margin-top: 9px; }.ox-type-tabs,.ox-instance-tabs { height: 48px; display: flex; align-items: end; gap: 3px; margin-bottom: 18px; padding: 0 10px; border: 1px solid var(--ox-line); border-top: 0; background: #fff; }.ox-instance-directory { min-width: 0; }.ox-directory-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 13px; }.ox-directory-head h2 { margin: 3px 0 0; color: #27343a; font-size: 17px; }.ox-directory-head p { margin: 4px 0 0; color: #69777f; font-size: 10px; }.ox-directory-head code { color: #7a878e; font-size: 9px; }.ox-filter-row { display: grid; grid-template-columns: minmax(220px, 1fr) 180px; gap: 9px; margin-bottom: 8px; }.ox-filter-row input,.ox-filter-row select { height: 38px; padding: 0 11px; border: 1px solid #c5ced3; border-radius: 6px; background: #fff; color: #46545c; font-size: 11px; }.ox-filter-row input:focus,.ox-filter-row select:focus { border-color: var(--ox-accent); outline: none; }.ox-result-line { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #79868d; font-size: 9px; }.ox-result-line b { color: #334149; }.ox-relation-workspace { min-height: 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: 14px; padding: 40px; border: 1px solid var(--ox-line); border-radius: 7px; background-color: #fff; background-image: linear-gradient(#edf0f2 1px, transparent 1px), linear-gradient(90deg, #edf0f2 1px, transparent 1px); background-size: 24px 24px; }.ox-relation-workspace article,.ox-relation-center { min-height: 76px; padding: 12px; border: 1px solid #cbd3d7; border-radius: 7px; background: #fff; color: #344149; text-align: center; }.ox-relation-center { border-color: #7eafbf; background: #eff7f9; }.ox-relation-workspace b,.ox-relation-workspace span { display: block; }.ox-relation-workspace b { font-size: 11px; }.ox-relation-workspace span { margin-top: 5px; color: #718087; font-size: 9px; line-height: 1.5; }
 .ox-instance-hero { padding: 22px 24px 18px; border-left: 5px solid var(--ox-accent); border-radius: 7px 7px 0 0; }.ox-instance-kicker { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; color: #607078; font-size: 10px; font-weight: 800; }.ox-instance-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }.ox-instance-title code { display: block; margin-top: 6px; color: #7e8b92; font-size: 10px; }.ox-instance-facts { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ox-line); color: #7c898f; font-size: 9px; }.ox-instance-facts span { min-width: 130px; }.ox-instance-facts b { display: block; margin-top: 4px; color: #3d4a52; font-size: 11px; }.ox-instance-facts b.good { color: #2f6b4f; }.ox-instance-facts b.warn { color: #9b5a2e; }.ox-instance-overview { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .72fr); gap: 14px; }.ox-panel { border: 1px solid var(--ox-line); border-radius: 7px; background: #fff; }.ox-panel>header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--ox-line); background: #fafbfb; }.ox-panel h2 { margin: 0; font-size: 12px; }.ox-panel header span { color: #7f8c92; font-size: 9px; }.ox-panel-body { padding: 15px; }.ox-summary { margin: 0; color: #425159; font-size: 11px; line-height: 1.75; }.ox-key-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }.ox-key-facts div { min-height: 64px; padding: 11px; border: 1px solid #e2e7e9; border-radius: 6px; background: #fafbfb; }.ox-key-facts span { display: block; color: #7b898f; font-size: 9px; }.ox-key-facts b { display: block; margin-top: 5px; color: #314047; font-size: 11px; }.ox-context-list { display: grid; }.ox-context-list>span { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 9px; padding: 9px 0; border-bottom: 1px solid #e9edef; color: #7e8b91; font-size: 9px; }.ox-context-list>span:last-child { border-bottom: 0; }.ox-context-list b { color: #3e4c54; text-align: right; word-break: break-word; }.ox-all-fields { margin-top: 14px; border: 1px solid var(--ox-line); border-radius: 7px; background: #fff; }.ox-all-fields summary { padding: 12px 14px; color: #46545c; font-size: 10px; font-weight: 800; cursor: pointer; }.ox-all-fields dl { display: grid; grid-template-columns: 140px minmax(0, 1fr); margin: 0; padding: 0 14px 12px; }.ox-all-fields dt,.ox-all-fields dd { margin: 0; padding: 10px 0; border-top: 1px solid #e9edef; font-size: 10px; }.ox-all-fields dt { color: #748188; }.ox-all-fields dd { color: #334149; font-weight: 700; }.ox-record-list { display: grid; gap: 9px; }.ox-record-list article { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 13px 14px; border: 1px solid var(--ox-line); border-radius: 7px; background: #fff; }.ox-record-list i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 6px; background: #edf4f6; color: var(--ox-accent); font-size: 9px; font-style: normal; font-weight: 900; }.ox-record-list h3 { margin: 0; color: #344149; font-size: 11px; }.ox-record-list p { margin: 5px 0 0; color: #64727a; font-size: 10px; }.ox-record-list code { color: #78868d; font-size: 9px; }.ox-timeline { position: relative; padding: 16px 18px 5px 35px; }.ox-timeline:before { content: ""; position: absolute; left: 22px; top: 20px; bottom: 20px; width: 1px; background: #c9d2d6; }.ox-timeline article { position: relative; padding: 0 0 17px 11px; }.ox-timeline article:before { content: ""; position: absolute; left: -17px; top: 4px; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: var(--ox-accent); box-shadow: 0 0 0 1px #a4b8c0; }.ox-timeline time { color: #7d8a90; font-size: 9px; }.ox-timeline b { display: block; margin-top: 4px; color: #38464e; font-size: 11px; }.ox-timeline p { margin: 4px 0 0; color: #627078; font-size: 10px; }.ox-toast { position: fixed; right: 20px; bottom: 20px; z-index: 60; padding: 10px 13px; border-radius: 6px; background: #26343b; color: #fff; box-shadow: 0 10px 26px rgba(25, 34, 39, .18); font-size: 10px; }
 @media (max-width: 1040px) { .ox-home-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; }.ox-type-grid { grid-template-columns: 1fr; }.ox-intro-facts span { min-width: 82px; padding: 2px 11px; } }
-@media (max-width: 720px) { .ox-topbar { padding: 0 12px; }.ox-top-actions .quiet { display: none; }.ox-kicker { display: none; }.ox-search-band { padding: 16px 12px 10px; }.ox-explorer-intro { display: grid; gap: 13px; margin-bottom: 16px; }.ox-explorer-intro h1 { font-size: 23px; }.ox-intro-facts { justify-content: stretch; }.ox-intro-facts span { min-width: 0; flex: 1; padding-left: 10px; }.ox-search-line { grid-template-columns: 84px minmax(0, 1fr) 48px; }.ox-search-meta>span:first-child { display: none; }.ox-search-meta code { margin-left: 0; }.ox-home-tabs { padding: 0 12px; overflow: auto; }.ox-home-layout { grid-template-columns: 1fr; padding: 18px 12px 32px; }.ox-facets { display: none; }.ox-type-card { grid-template-columns: 42px minmax(0, 1fr) 52px; padding: 13px; }.ox-focus-content { padding: 16px 12px 32px; }.ox-type-hero { display: grid; padding: 17px 14px; }.ox-type-hero-main { grid-template-columns: 46px minmax(0, 1fr); }.ox-type-icon.large { width: 46px; height: 46px; }.ox-filter-row { grid-template-columns: 1fr; }.ox-directory-head { display: grid; }.ox-directory-head code { overflow-wrap: anywhere; }.ox-instance-title { display: grid; }.ox-instance-overview { grid-template-columns: 1fr; }.ox-key-facts { grid-template-columns: 1fr; }.ox-record-list article { grid-template-columns: 30px minmax(0, 1fr); }.ox-record-list code { grid-column: 2; }.ox-relation-workspace { grid-template-columns: 1fr; padding: 18px; }.ox-breadcrumb strong { max-width: 210px; }.ox-sample-badge { display: none; } }
+@media (max-width: 720px) { .ox-topbar { padding: 0 12px; }.ox-top-actions .quiet { display: inline-flex; }.ox-kicker { display: none; }.ox-search-band { padding: 16px 12px 10px; }.ox-explorer-intro { display: grid; gap: 13px; margin-bottom: 16px; }.ox-explorer-intro h1 { font-size: 23px; }.ox-intro-facts { justify-content: stretch; }.ox-intro-facts span { min-width: 0; flex: 1; padding-left: 10px; }.ox-search-line { grid-template-columns: 84px minmax(0, 1fr) 48px; }.ox-search-meta>span:first-child { display: none; }.ox-search-meta code { margin-left: 0; }.ox-home-tabs { padding: 0 12px; overflow: auto; }.ox-home-layout { grid-template-columns: 1fr; padding: 18px 12px 32px; }.ox-facets { display: none; }.ox-type-card { grid-template-columns: 42px minmax(0, 1fr) 52px; padding: 13px; }.ox-focus-content { padding: 16px 12px 32px; }.ox-type-hero { display: grid; padding: 17px 14px; }.ox-type-hero-main { grid-template-columns: 46px minmax(0, 1fr); }.ox-type-icon.large { width: 46px; height: 46px; }.ox-filter-row { grid-template-columns: 1fr; }.ox-directory-head { display: grid; }.ox-directory-head code { overflow-wrap: anywhere; }.ox-instance-title { display: grid; }.ox-instance-overview { grid-template-columns: 1fr; }.ox-key-facts { grid-template-columns: 1fr; }.ox-record-list article { grid-template-columns: 30px minmax(0, 1fr); }.ox-record-list code { grid-column: 2; }.ox-relation-workspace { grid-template-columns: 1fr; padding: 18px; }.ox-breadcrumb strong { max-width: 210px; }.ox-sample-badge { flex-shrink: 0; } }
+.ox-type-actions { flex-wrap: wrap; min-width: 0; }
+.ox-type-actions select { max-width: min(100%, 280px); text-overflow: ellipsis; }
+.ox-instance-hero:focus { outline: none; }
+.ox-mobile-group.ox-btn { display: none; }
+@media (max-width: 720px) {
+  .ox-mobile-group.ox-btn { display: flex; width: 100%; min-height: 40px; height: auto; justify-content: space-between; gap: 12px; }
+  .ox-mobile-group span { min-width: 0; white-space: normal; text-align: left; }
+  .ox-breadcrumb { flex-wrap: wrap; }
+  .ox-identity, .ox-instance-title > div, .ox-instance-directory, .ox-instance-overview > * { min-width: 0; overflow-wrap: anywhere; }
+  .ox-page { overflow-wrap: anywhere; }
+  .ox-type-tabs, .ox-instance-tabs { overflow: auto; padding-inline: 4px; }
+  .ox-instance-tabs button, .ox-type-tabs button { white-space: nowrap; padding-inline: 8px; }
+  .ox-instance-tabs span { margin-left: 2px; }
+  .ox-instance-hero { padding: 16px 14px; }
+  .ox-instance-facts { gap: 10px 14px; }
+  .ox-instance-title .ox-type-actions { justify-content: flex-start; }
+  .ox-type-actions select { width: 100%; }
+  .ox-panel header { flex-wrap: wrap; }
+  .ox-instance-title, .ox-instance-overview { grid-template-columns: minmax(0, 1fr); }
+}
 </style>

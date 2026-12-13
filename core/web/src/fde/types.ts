@@ -1218,6 +1218,8 @@ export interface InstanceGraphNodeProperty {
 }
 
 export interface InstanceGraphNodeRelation {
+  targetType?: string
+  targetId?: string
   direction: 'incoming' | 'outgoing' | 'bidirectional'
   target: string
   name: string

@@ -3,7 +3,7 @@
     <CognitivePageHeader
       class="ig-page-header"
       :title="t('cognitive.nav.shell.factGraph')"
-      subtitle="对象身份、稳定关系与可解释摘要的遍历视图" />
+      :subtitle="creditDemo ? '隔离合成授信样例 · 非生产' : '对象身份、稳定关系与可解释摘要的遍历视图'" />
     <div class="ig-header">
       <div class="ig-filters">
         <input v-model="filterQ" class="ig-input" placeholder="图内搜索" @input="applyFilters">
@@ -33,7 +33,6 @@
       <!-- On-demand node inspector -->
       <aside v-if="selectedNode" class="ig-detail">
         <button class="detail-close" type="button" aria-label="关闭节点检查器" title="关闭" @click="clearSelectedNode">×</button>
-        <template>
           <!-- Onto detail -->
           <template v-if="selectedNode.type === 'onto'">
             <div class="nd-header"><span class="nd-type onto">对象定义</span><h3>{{ selectedNode.label }}</h3><div class="nd-sub">{{ selectedNode.description }} · {{ selectedNode.domain }}</div></div>
@@ -54,11 +53,10 @@
               <div class="nd-prop"><span class="pk">entity_type_key</span><span class="pv">{{ selectedNode.entity_type_key || '—' }}</span></div>
             </div>
             <div v-if="selectedNode.relations?.length" class="nd-section"><h4>当前有效关系 ({{ selectedNode.relations.length }})</h4>
-              <ul class="nd-rels"><li v-for="r in selectedNode.relations" :key="`${r.direction}-${r.target}-${r.name}`"><span class="dir">{{ r.direction === 'incoming' ? '←' : r.direction === 'bidirectional' ? '↔' : '→' }}</span>{{ r.target }}<span class="rname">{{ r.name }}</span></li></ul>
+              <ul class="nd-rels"><li v-for="r in selectedNode.relations" :key="`${r.direction}-${r.targetType}-${r.targetId || r.target}-${r.name}`"><span class="dir">{{ r.direction === 'incoming' ? '←' : r.direction === 'bidirectional' ? '↔' : '→' }}</span><button v-if="r.targetId && r.targetType" @click="selectNeighbor(r.targetType, r.targetId)">{{ r.target }}</button><span v-else>{{ r.target }}</span><span class="rname">{{ r.name }}</span></li></ul>
             </div>
             <button class="nd-cta" @click="goToObject(selectedNode)">在对象浏览中查看完整对象 →</button>
           </template>
-        </template>
       </aside>
 
       <!-- Right graph -->
@@ -91,13 +89,17 @@
 <!-- SCRIPT_PLACEHOLDER -->
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { withVisibleRelations } from '../view-model/visibleRelations'
+import { workspaceQuery } from '../composables/workspaceQuery'
+import { useRoute, useRouter } from 'vue-router'
 import { t } from '@dintal/i18n'
 import { getBusinessMapRelations, getInstanceGraph } from '../api/businessMap.api'
 import CognitivePageHeader from '../components/CognitivePageHeader.vue'
 import { ServiceStateEnum } from '../types'
 import type { BusinessMapRelationContract, InstanceGraphDomain, InstanceGraphLink, InstanceGraphNode, InstanceGraphRelationFilter } from '../types'
 
+const route = useRoute()
+const creditDemo = import.meta.env.DEV && import.meta.env.VITE_CREDIT_DEMO === '1'
 const router = useRouter()
 const svgRef = ref<SVGSVGElement | null>(null)
 const graphBoxRef = ref<HTMLElement | null>(null)
@@ -137,7 +139,7 @@ const truncationCopy = computed(() => {
   const hiddenCopy = parts.length ? `服务端隐藏：${parts.join('、')}` : ''
   const omittedCopy = omittedFeatureNodes.value ? `属性与媒体节点 ${omittedFeatureNodes.value} 个已归入对象浏览` : ''
   const detail = [hiddenCopy, omittedCopy].filter(Boolean).join('；')
-  return `当前展示 ${visibleNodes.value} 个对象节点、${visibleLinks.value} 条关系；${detail}。`
+  return `当前展示 ${visibleNodes.value} 个对象节点、${visibleLinks.value} 条连线（含类型归属）；${detail}。`
 })
 const graphNoticeTitle = computed(() => isTruncated.value ? '图谱已截断' : '已按事实图谱边界简化')
 
@@ -437,12 +439,16 @@ function healthDotClass(health?: number) {
   return 'miss'
 }
 
-function goToWorkbench(entityType: string) { router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } }) }
+function goToWorkbench(entityType: string) { router.push({ name: 'CognitiveEntityWorkbench', params: { entityType }, query: workspaceQuery(route.query) }) }
 function goToObject(node: InstanceGraphNode) {
   router.push({
     name: 'CognitiveObjectExplorer',
-    query: { type: node.entity_type_key || node.entity_type, instance: node.instance_id }
+    query: { ...workspaceQuery(route.query), type: node.entity_type_key || node.entity_type, instance: node.instance_id }
   })
+}
+function selectNeighbor(type: string, id: string) {
+  selectedNode.value = gNodes.find(n => n.entity_type_key === type && n.instance_id === id) || null
+  markSelected()
 }
 function clearSelectedNode() {
   selectedNode.value = null
@@ -450,15 +456,18 @@ function clearSelectedNode() {
 }
 function reloadGraph() { void loadGraph() }
 
+let graphRequest = 0
 async function loadGraph() {
+  const ticket = ++graphRequest
   isGraphLoading.value = true
   graphError.value = ''
   selectedNode.value = null
   hideTooltip()
   const [res, ontologyRelations] = await Promise.all([
     getInstanceGraph({ domain: filterDomain.value, relation: filterRelation.value, limit: graphLimit.value }),
-    loadOntologyRelations()
+    filterRelation.value === 'all' ? loadOntologyRelations() : []
   ])
+  if (ticket !== graphRequest) return
   isGraphLoading.value = false
   if (res.state !== ServiceStateEnum.Ready || !res.data) {
     graphError.value = res.message || '实例图谱暂不可用'
@@ -486,7 +495,8 @@ async function loadGraph() {
   isTruncated.value = !!d.truncated
   hiddenNodesByType.value = d.hidden_nodes_by_type || {}
 
-  gNodes = factNodes.map((n, i) => {
+  const types = new Set(factNodes.map(n => n.entity_type_key || ''))
+  gNodes = withVisibleRelations(factNodes, d, types).map((n, i) => {
     const a = i * 2.399 + 0.5, rr = 80 + Math.sqrt(i + 1) * 42
     return { ...n, x: W / 2 + Math.cos(a) * rr, y: H / 2 + Math.sin(a) * rr * 0.65, vx: 0, vy: 0, el: null, elc: null, lw: Math.min((n.label || '').length, 6) * 12 + 10 }
   })
@@ -536,6 +546,7 @@ onBeforeUnmount(() => { if (rafId) cancelAnimationFrame(rafId) })
 .nd-type { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px; margin-bottom: 5px; &.onto { background: rgba(181, 122, 78, 0.1); color: var(--graph); } &.inst { background: rgba(181, 122, 78, 0.08); color: var(--graph); } &.prop { background: rgba(155, 107, 61, 0.08); color: #9b6b3d; } &.asset { background: rgba(124, 58, 237, 0.09); color: #7c3aed; } }
 .nd-section { margin-bottom: 14px; h4 { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } }
 .nd-prop { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.04); font-size: 12px; gap: 8px; .pk { color: var(--muted); white-space: nowrap; } .pv { font-weight: 600; text-align: right; word-break: break-all; &.warn { color: var(--gap); } } }
+.nd-rels button { color: var(--primary, #126578); text-decoration: underline; cursor: pointer; border: 0; background: transparent; }
 .nd-rels { list-style: none; padding: 0; li { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: rgba(255, 255, 255, 0.5); margin-bottom: 3px; font-size: 11px; } .dir { font-weight: 700; color: var(--graph); } .rname { margin-left: auto; font-size: 9px; color: var(--muted); } }
 .nd-cta { display: block; width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 9px; background: var(--graph); color: #F3F4F6; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; &:hover { opacity: 0.9; } &:disabled { background: var(--color-bg-layout); color: var(--color-text-disabled); cursor: not-allowed; opacity: 1; } }
 .nd-gap { margin-top: var(--spacing-8); color: var(--color-text-tertiary); font-size: var(--font-size-12); line-height: 1.6; }

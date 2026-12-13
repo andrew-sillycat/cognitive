@@ -1,0 +1,9 @@
+id,type,name
+ORG-A,Organization,样例·青川制造
+ORG-B,Organization,样例·青川集团
+ORG-C,Organization,样例·星桥供应链
+PER-A,NaturalPerson,样例·林甲
+PER-B,NaturalPerson,样例·林乙
+FIN-A,CreditFacility,样例·设备融资
+ASSET-A,CollateralAsset,样例·一号厂房
+CON-A,BusinessContract,样例·采购合同
