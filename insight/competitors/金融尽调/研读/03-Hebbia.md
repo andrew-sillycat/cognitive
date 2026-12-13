@@ -1,10 +1,12 @@
 # 03　Hebbia｜一份旧的授信意见，能回答今天的问题吗？
 
-2026-12-13 · E-HEB-01 · B · 公开资料，未实测租户
+2026-12-13 · E-HEB-01 · B/C · 公开资料，未实测租户
 
 ## 一手材料
 
 [私募信贷使用场景](https://www.hebbia.com/blog/how-private-credit-teams-use-hebbia)介绍把投资委员会的历史备忘录整理到一起，按交易特征查找先例，展示带来源链接的表格或文字。另见 [Matrix 产品介绍](https://www.hebbia.com/blog/introducing-matrix-the-interface-to-agi)。
+
+**查图 · UI-HEB**　[引用预览](../index.html#F04)、[研究参数](../index.html#F30)、[分部财务表](../index.html#F36)来自公开发布说明。来源预览可以帮助找到原文，是否支持一句话仍要逐项核实。
 
 ## 放回办案现场
 

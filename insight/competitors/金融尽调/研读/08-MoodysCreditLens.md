@@ -1,10 +1,12 @@
 # 08　Moody’s CreditLens｜先对数据，再谈评级
 
-2026-12-13 · E-MO-01 · B · 公开资料，未实测租户
+2026-12-13 · E-MO-01 · B/C · 公开资料，未实测租户
 
 ## 一手材料
 
 [Southern First 案例，第 3 页起](https://www.moodys.com/web/en/us/hosted-assets/cl-cre-southern-first-case-study.pdf#page=3)将数据质量规则、交易跟踪、物业和组合分析列为不同项目，列举净经营收入、偿债覆盖率和贷款价值比等指标，也提到租金明细的标准化处理。
+
+**查图 · UI-MO**　[导入租金表](../index.html#F37)、[查看偿债覆盖率](../index.html#F39)和[授信报告预览](../index.html#F41)分别指向 2022 年课件第 9、14、15 页。课件界面与客户案例分开引用，无法据此确认 Southern First 所用版本。
 
 ## 放回办案现场
 

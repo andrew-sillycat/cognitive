@@ -1,0 +1,46 @@
+﻿编号,功能域,功能,厂商,模块,收录数,状态,参考页,详情
+F01,主体识别,同名候选逐项比对,Sayari,Possibly Same As,3,已收图,https://fast.wistia.net/embed/iframe/jxi54uei3q,index.html#F01
+F02,股权与控制,逐层查看持股路径,企查查,受益所有人识别,2,已收图,https://b-r.qcc.com/portal/information-center/articles/944e39cc8b0b56ded47a922e32bc229d,index.html#F02
+F03,材料核验,回到原件核对异常,Ocrolus,Detect,3,已收图,https://docs.ocrolus.com/docs/detect,index.html#F03
+F04,报告与引用,从一句话打开出处,Hebbia,Citations,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F04
+F05,检索与取证,按条件检索主体,Sayari,Advanced Search,3,已收图,https://fast.wistia.net/embed/iframe/o6deb4xvjz,index.html#F05
+F06,收件与整理,建立材料夹并上传,Ocrolus,Books,4,已收图,https://docs.ocrolus.com/docs/dashboard-instant,index.html#F06
+F07,关系分析,从节点展开关联方,Sayari,Graph,4,已收图,https://fast.wistia.net/embed/iframe/a7hgh5xxcx,index.html#F07
+F08,股权与控制,核对比例、金额和口径,Sayari,Explore,3,已收图,https://fast.wistia.net/embed/iframe/b4dqqwdqqi,index.html#F08
+F09,主体识别,比对跨国标识和别名,Sayari,Entity Profile,3,已收图,https://fast.wistia.net/embed/iframe/a7hgh5xxcx,index.html#F09
+F10,主体识别,区分人员角色和认定依据,企查查,受益人类型,3,已收图,https://b-r.qcc.com/portal/information-center/articles/944e39cc8b0b56ded47a922e32bc229d,index.html#F10
+F11,主体识别,辨别个人、企业、案件与证券,Sayari,Entity Types,3,已收图,https://fast.wistia.net/embed/iframe/swdl5l6vpq,index.html#F11
+F12,检索与取证,查数据源覆盖范围,Sayari,Source List,2,已收图,https://fast.wistia.net/embed/iframe/i23yj28plc,index.html#F12
+F13,检索与取证,按记录筛选和回读,Sayari,Records,3,已收图,https://learn.sayari.com/,index.html#F13
+F14,检索与取证,翻回原始登记页,Sayari,Original Records,4,已收图,https://fast.wistia.net/embed/iframe/vbpkndszxk,index.html#F14
+F15,检索与取证,识别分析师记录,Sayari,Watchlist Entry,3,已收图,https://fast.wistia.net/embed/iframe/o6deb4xvjz,index.html#F15
+F16,检索与取证,按条件筛出研究对象,Hebbia,Company Screening,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F16
+F17,股权与控制,分开看股权和表决权,企查查,控制链,3,已收图,https://b-r.qcc.com/portal/information-center/articles/944e39cc8b0b56ded47a922e32bc229d,index.html#F17
+F18,股权与控制,保留股数和表决权区间,Sayari,Ownership,3,已收图,https://fast.wistia.net/embed/iframe/swdl5l6vpq,index.html#F18
+F19,股权与控制,查关系的观测日期,Sayari,Relationships,1,已收图,https://fast.wistia.net/embed/iframe/b4dqqwdqqi,index.html#F19
+F20,关系分析,按受益人反查关联客户,企查查,关联客户,1,已收图,https://b-r.qcc.com/portal/information-center/articles/944e39cc8b0b56ded47a922e32bc229d,index.html#F20
+F21,关系分析,把检索结果加入关系图,Sayari,Add to Graph,3,已收图,https://fast.wistia.net/embed/iframe/snklyxqttx,index.html#F21
+F22,关系分析,沿指定关系查找路径,Sayari,Explore,3,已收图,https://learn.sayari.com/,index.html#F22
+F23,关系分析,调整关系图布局,Sayari,Graph View,3,已收图,https://fast.wistia.net/embed/iframe/a7hgh5xxcx,index.html#F23
+F24,收件与整理,选择材料类型,Ocrolus,File Uploader,2,已收图,https://docs.ocrolus.com/docs/detect,index.html#F24
+F25,收件与整理,查看批量上传进度,Hebbia,Uploads,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F25
+F26,材料核验,区分处理方式和完成状态,Ocrolus,Instant,4,已收图,https://docs.ocrolus.com/docs/dashboard-instant,index.html#F26
+F27,材料核验,辨别暂不支持的文件,Ocrolus,Instant,2,已收图,https://docs.ocrolus.com/docs/dashboard-instant,index.html#F27
+F28,材料核验,转换处理范围,Ocrolus,Convert to Complete,3,已收图,https://docs.ocrolus.com/docs/dashboard-instant,index.html#F28
+F29,材料核验,在信贷系统内核查原件,Ocrolus,Encompass Detect,1,已收图,https://docs.ocrolus.com/docs/encompass-detect,index.html#F29
+F30,报告与引用,配置可复用的研究参数,Hebbia,Matrix Inputs,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F30
+F31,报告与引用,选择分析材料范围,Hebbia,Matrix Agent,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F31
+F32,报告与引用,把分析转成汇报材料,Hebbia,Presentations,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F32
+F33,办理与跟踪,保存到指定项目,Sayari,Projects,4,已收图,https://fast.wistia.net/embed/iframe/4gk3ivgntu,index.html#F33
+F34,办理与跟踪,跟进关系变更,Sayari,Entity Notification,3,已收图,https://fast.wistia.net/embed/iframe/i23yj28plc,index.html#F34
+F35,办理与跟踪,核对导出与共享入口,Ocrolus,Book Actions,2,已收图,https://docs.ocrolus.com/docs/dashboard-instant,index.html#F35
+F36,财务分析,对照历年分部财务数据,Hebbia,Financial Summary,1,已收图,https://www.hebbia.com/blog/the-disclosure-december-2025,index.html#F36
+F37,财务分析,对照租金表原件与录入值,Moody’s CreditLens,Rent Roll · 第 9 页,0,原文页码,https://ma.moodys.com/rs/961-KCJ-308/images/ASKTHE~1.PDF#page=9,index.html#F37
+F38,财务分析,追查净经营收入取数,Moody’s CreditLens,NOI Analysis · 第 11 页,0,原文页码,https://ma.moodys.com/rs/961-KCJ-308/images/ASKTHE~1.PDF#page=11,index.html#F38
+F39,财务分析,核对偿债覆盖率,Moody’s CreditLens,NOI Results · 第 14 页,0,原文页码,https://ma.moodys.com/rs/961-KCJ-308/images/ASKTHE~1.PDF#page=14,index.html#F39
+F40,财务分析,筛掉没有数值的科目,Moody’s CreditLens,Financial Analysis · 第 20 页,0,原文页码,https://ma.moodys.com/rs/961-KCJ-308/images/ASKTHE~1.PDF#page=20,index.html#F40
+F41,报告与引用,预览授信报告,Moody’s CreditLens,Credit Presentation · 第 15 页,0,原文页码,https://ma.moodys.com/rs/961-KCJ-308/images/ASKTHE~1.PDF#page=15,index.html#F41
+F42,财务分析,合看多家企业和担保人现金流,Abrigo,Bank of Cadiz 案例,0,仅文档,https://www.abrigo.com/success-stories/bank-of-cadiz-and-trust-credit-risk-solution/,index.html#F42
+F43,办理与跟踪,年度复核与授信备忘录,nCino,Emprise Bank 案例,0,仅文档,https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino,index.html#F43
+F44,办理与跟踪,确认信贷作业交接位置,宇信科技,宇信信贷作业平台,0,仅文档,https://www.yusys.com.cn/solution-detail/146.html,index.html#F44
+F45,办理与跟踪,区分综合信贷与小微入口,长亮科技,长亮信贷系统目录,0,仅文档,https://www.sunline.cn/service.html,index.html#F45

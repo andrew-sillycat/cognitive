@@ -1,10 +1,12 @@
 # 02　Ocrolus｜没有风险信号，还是文档没处理完？
 
-2026-12-13 · E-OCR-01 · A/B · 公开资料，未实测租户
+2026-12-13 · E-OCR-01 · A/B/C · 公开资料，未实测租户
 
 ## 一手材料
 
 [DocumentAnalysis 字段表](https://docs.ocrolus.com/reference/documentanalysis-definition)把上传文档编号和检测状态分开。检测对象可能是对账单、工资单或表单。图片型 PDF 有些文件篡改信号可能不可用。[信号解释](https://docs.ocrolus.com/docs/detect-signals)可用于了解返回项。没有本行样本的准确率。
+
+**查图 · UI-OCR**　[原件标红](../index.html#F03)、[处理方式与完成状态](../index.html#F26)、[不支持的文件](../index.html#F27)分别解决三个问题。客户经理先确认文件处理到了哪一步，再看原件上标了什么。
 
 ## 放回办案现场
 
