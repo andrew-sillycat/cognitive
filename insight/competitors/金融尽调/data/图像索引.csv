@@ -1,0 +1,123 @@
+﻿编号,采集日,研读,参考位置,来源或媒体编号,相对路径,SHA-256
+IMG-01,2026-12-13,10-Sayari操作页面.md,Sayari Dossier 左栏与 References,历史教程或手册，见来源清单,data/screenshots/sayari/app/01-dossier-references.png,713855b3fc736abd60025819bd312c185169a04340a70f751417413db3174379
+IMG-02,2026-12-13,10-Sayari操作页面.md,Sayari Explore 面板,历史教程或手册，见来源清单,data/screenshots/sayari/app/02-explore-watchlist-pep.png,56d5cda7e5fbe8ae9b84239e671762876541cf8add2aea66da6532bbdca4b490
+IMG-03,2026-12-13,10-Sayari操作页面.md,Sayari 高级检索与筛选 chips,历史教程或手册，见来源清单,data/screenshots/sayari/app/03-search-advanced-third-party.png,4cfbe13144169d0c968b67a4c0723957930e106f6ab3e12d47b223c633c173ca
+IMG-04,2026-12-13,10-Sayari操作页面.md,Sayari Records 检索与命中高亮,历史教程或手册，见来源清单,data/screenshots/sayari/app/04-records-filter-hits.png,22d75b5fb1976f542931a566c9e862037a1c27ff4c1639c2ab290c6cf9b8e6b8
+IMG-05,2026-12-13,10-Sayari操作页面.md,Sayari Record Text 视图,历史教程或手册，见来源清单,data/screenshots/sayari/app/05-record-text.png,3d3a910aa57f715d59c1da700d6f1efeb7d94d7cd9b356c8a12b327f423bd382
+IMG-06,2026-12-13,10-Sayari操作页面.md,Sayari Graph 关系图,历史教程或手册，见来源清单,data/screenshots/sayari/app/06-graph-relations.png,892c7436fb742f7475c274d57784e1d69a4c2074b62fcb0ad1669c8ff46b746d
+IMG-07,2026-12-13,01-Sayari.md,Sayari Graph Tutorial 视频封面,历史教程或手册，见来源清单,data/screenshots/sayari/app/cover.jpg,a655a2ec6454a95d31862e664459264c40174a7f4493ccc7176b145b20ac76ed
+IMG-08,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/sheet.jpg,75a0c6fe7da0b15b34472cc162518a11e56e203265630f1a2566f9287f4ffed9
+IMG-08-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-01.jpg,66b0b8d361333e9dc5df9d2798cddb714a0ed1ab01d7d8993c3da812021a14f5
+IMG-08-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-02.jpg,cfa659d54de0f695f6d48d51ba96185ca3ebc3c80e17d32d3b4f7a109b99e8f2
+IMG-08-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-03.jpg,46caf39534585d57758d5f354e9927946517255757f271f3addc398ff8b451be
+IMG-08-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-04.jpg,28c5355e43dd9db3a4ed8850df2a9ffd61b9fced962be898e7b63e0eec6defa7
+IMG-08-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-05.jpg,06dba546e8016d65cd5d996c6794d2208106bfa81d79cb7e4cbcce835187b4d6
+IMG-08-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-06.jpg,c985071092e67650cbdf78cc6fb0d89376567ec983a1ef7f0d358fd146812759
+IMG-08-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-07.jpg,51c9ce0965a34360cebe096e09102db5e1c0c2a4727483446c10dcdcc3a5e0e2
+IMG-08-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Projects,3vwbrcahk2,data/screenshots/sayari/app/learn/01-projects/frame-08.jpg,983ac93d9c04abbc3caf0849ddb30eb0a1768b19d07a30243fd5b8a0cc6db3d4
+IMG-09,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/sheet.jpg,38ad84369306668a318c49a9a0605b75144c04165a897d81ffa24583e258c1a4
+IMG-09-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-01.jpg,2b08aeb609c4578ce8667924e5b2ed7857d931437ff137fda14e4c3303dd4260
+IMG-09-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-02.jpg,dcb882b04deec24a0c9f05437018aedfb9c1cb66b2c42bb47f36b30fdc9459f2
+IMG-09-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-03.jpg,056dba5109d87818ff9e47336b562f229c40bc9a1c4d43c371140a7eaa6b5a80
+IMG-09-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-04.jpg,7e9022adc22c9aaffcbf6acae8000db36259886c8e518c919cf2a0d76e0259ad
+IMG-09-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-05.jpg,c25ff2384f770d53f1d471332ab71b401bd12af6246a500071fff9b088dd57f6
+IMG-09-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-06.jpg,320fd741a3d420d7280d6c6f85a716b7b92bdf2c1247b9e33b2f029bcb606414
+IMG-09-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-07.jpg,2576dd50a0b5a7b04df0b59ca292fad302d814897438a1bc7aad597b801f3001
+IMG-09-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Saving Items,4gk3ivgntu,data/screenshots/sayari/app/learn/02-saving-items/frame-08.jpg,1c05dc5c63becce36fc5211379927d7a6df4b67127adac00c03ba6f70c9d2c27
+IMG-10,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/sheet.jpg,dcbc14ccf25dbc123479dde0d4a2bb3af72167f9031597c0008d7a8ecbabb40f
+IMG-10-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-01.jpg,25df306928a1cd267af9db737da0253693f21336ba044cfa13fe187243b7b60f
+IMG-10-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-02.jpg,88e2c9c87dc98f686fb8d871ebad80a4ef128b8b90f9c7df093a1d37c510fc59
+IMG-10-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-03.jpg,eeb8fa96340ceabe9c0ee62930528ba80fb0fa60e3716d52f6d48ab0d08ef9b9
+IMG-10-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-04.jpg,b84cc4cb6f995ca7b9b4d1aa3d6e01c507842281ec57bff0cb11b6666397d7c8
+IMG-10-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-05.jpg,cace19a478ce7e7b4771e4b3413b342ef3a03d0195c9ee72bb106dc658e5e5c9
+IMG-10-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-06.jpg,d9000ef2d9577b148e766831ff996e1bf2a51acae277c2181c96c86c039a0856
+IMG-10-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-07.jpg,968f8b02ae0df491123f5807755b7a98044ab5beb6a1dc5361fd6f053f3cc616
+IMG-10-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,snklyxqttx,data/screenshots/sayari/app/learn/03-graph-ownership/frame-08.jpg,30f6aad5d7b91dc229867d48df49519493fc39d4aafdce3a735778fe9fe3b241
+IMG-11,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/sheet.jpg,521073e2d314aee2b6edfaa9f6836c0908750d1df3bae69d3608f6b8d27f49a0
+IMG-11-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-01.jpg,e757778c0012a7ae3758ec1ab1117f162df20dd9b17e858771e02d9db17392a9
+IMG-11-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-02.jpg,50f8c6a73ea9225711e98f5a332cba697ec106de26e1871b9e22e2a20eb15a74
+IMG-11-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-03.jpg,677a664230760d815e3173d38474dd4599812dfa20e77bf45a03309cf646b4c8
+IMG-11-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-04.jpg,a1f0c0c873316c472d3e5e0585542b71d9195d3eca4f685b57a8de92617fb7ce
+IMG-11-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-05.jpg,b34ecfe53151e6acb42bec3f00ccaf6e692ecb7f8caf1756565570ffb8b1fdff
+IMG-11-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-06.jpg,553e87d3b68d315ad2d5ec58f9b960760b841eb466fd20b073737960875ecf30
+IMG-11-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-07.jpg,aca44cbadafa836f4bae9a17309cdee96e1830371cdd4f707102bf156de6aa01
+IMG-11-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Notification,i23yj28plc,data/screenshots/sayari/app/learn/04-entity-notification/frame-08.jpg,c92a252d5b72dff7d1be92603637bd2cca8e140d7284a0e85b3af860f6d09678
+IMG-12,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/sheet.jpg,dd8461e421628fa54ad9ea85b467a6315bff4078ccc4ea3031ecc10a157bbeb7
+IMG-12-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-01.jpg,05c005e3d72213d980ae87c8c00f9dde1f547ce5859996067824fc671f294727
+IMG-12-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-02.jpg,bf0aafc481da56d873b6007ae3bcbd553e655012eab110e72864e999e1d103b7
+IMG-12-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-03.jpg,9bca093542a7434af85b9d6524c5f651d2a540214e55ca240e7e1eb2fd187b83
+IMG-12-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-04.jpg,ce6975da4a5453ae216bc6c40689f172a916c304d8be62484429c5eaee09fba1
+IMG-12-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-05.jpg,f174bcab14a2b9ccde59b0baee07ba492a62c72aa430a0fd15104990cdf73173
+IMG-12-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-06.jpg,4c5c7f7f2b2265cd0c375a58871ac1428ee6b568138823ad9d70a2004f033ea4
+IMG-12-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-07.jpg,48e4cadf00c64ce619f721e4738da46c5f733aa346fa1e519b4e907ad242935d
+IMG-12-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Explore,b4dqqwdqqi,data/screenshots/sayari/app/learn/05-explore/frame-08.jpg,e6447389697f6cfb88c24426b6f67d9d7dfbbe9421e7ee3d9f597f7fae2839b8
+IMG-13,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/sheet.jpg,062345308d0d63eeb265e26daafcbb86fc6ec85da340404cc40314e849056fae
+IMG-13-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-01.jpg,63207e95385de888db55a0f00eef87ed060e09add84a245d9359bb32712330f1
+IMG-13-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-02.jpg,94631dd4ad188ba9f0e729150812a608c3b918b943771281e660d2f670a00225
+IMG-13-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-03.jpg,14bc9db6da04eff7c6f1328611b3b5c8cf87c59a352f06327db3b7fc8a9ce127
+IMG-13-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-04.jpg,8d0a67256ec1e9d9709cbb6cb694fa6e96b7e3de5520a7adb06208c63efce6a7
+IMG-13-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-05.jpg,10c8fb187371e3f5f7fe84484c700548b6ef2f403a6be80c660d782f1be0467f
+IMG-13-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-06.jpg,5e59ccc974a07a9e174bf8e16843c100035339a577f30e5543d654011611434b
+IMG-13-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-07.jpg,e98a985382c7532720aadb562b8b64ac1868a953f9a49a721f87ab48d2ea795c
+IMG-13-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Intro to Graph,fron0v05p2,data/screenshots/sayari/app/learn/06-intro-graph/frame-08.jpg,2668fd14e6542f23af7e7f4ae9a83b5095413ac848b06bd761910d435379053f
+IMG-14,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/sheet.jpg,1371b52fb2207afe36a8bf4b2ab1d27d04dc6c92a0fd88eb7cee60ceb9397edf
+IMG-14-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-01.jpg,4ee5086f5133f450b3fbebffbd9e22edca0a3a448e77151dc21a49f7617dd6c5
+IMG-14-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-02.jpg,30ef561b5c4190d243b2d601827b822fcfcf01802ace3ae2e8b643da6427a968
+IMG-14-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-03.jpg,c26e10ef47d69f655fe3eeb26b61079b2ac967ec70bd16d122b02101e7bf3d15
+IMG-14-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-04.jpg,9ce4e3b8aca5def678c3026b8dd5d2c0f4a63c26d3dfeee03b1489b27d8364cf
+IMG-14-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-05.jpg,c0bf83f314896faee62ff7fc22b9f444f2ab93e38604c2751180671e661dfb96
+IMG-14-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-06.jpg,575bfcbd4e40b986ef25c4f192961d2f21e248e0ce3008fe42bd48177e414606
+IMG-14-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-07.jpg,383b4c9572a5c35c24a52c2d18ed3bdfa012a0dd22baa98db913f09fa2f42c07
+IMG-14-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Original Records,vbpkndszxk,data/screenshots/sayari/app/learn/07-original-records/frame-08.jpg,5518c1587c4c83afee503536771bcee7d683291693c7411a866f3f367df0e809
+IMG-15,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/sheet.jpg,50ce2ee1bc5f031875ac516010f8032e5485b295c9b6ece70156324647880d84
+IMG-15-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-01.jpg,741135c41f373d16abb8e73acb1319e736e4949b3dcebee3d9ffcf37a375fcec
+IMG-15-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-02.jpg,1734f7afef5d02fd76a8a66a5213a2286b1a34ec617be86aa82c4278469a2b3c
+IMG-15-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-03.jpg,a211cc7da6696e9165858232b93754c0e7c6eea633a2c8882e5b2e423f77a93c
+IMG-15-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-04.jpg,0a4bc339fdb4c80fa9a05ce4c1934ac2bf6a5e8b869e665a8112ab3dbafbfbba
+IMG-15-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-05.jpg,5f4d0f33eff3adf7291fd7c487bf169f92edf9e1895173c8991862d57e9d32af
+IMG-15-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-06.jpg,3df0aaf62409dbd5a90de116d7b7a3143cad469b7b0bfe6bb8d802d4ffa1356f
+IMG-15-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-07.jpg,41d59959d376a691b9f7056481fbc8f518b1299d738305054939d9370745a25d
+IMG-15-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Resolution,jxi54uei3q,data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-08.jpg,de92e97bdee2ad8926846988dc350461b7551c0cce8acc742c64384746aa6ba3
+IMG-16,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/sheet.jpg,b0a0392893429a606bfd71622fb5c0bc9451463ab6059a49d465d2f7b0c424b9
+IMG-16-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-01.jpg,bedc1238316d8a225e795f828f69ee80ec9b1d076b5579678010451dc38eb577
+IMG-16-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-02.jpg,2336a7aa7e4bb6f13bb1a3b02b6ec39b3c87973fd3c05ea014ba9a7427e76567
+IMG-16-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-03.jpg,12111c5d0a1337112d5e41397197c102483139f3416b427c79677b27e56d92ea
+IMG-16-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-04.jpg,c2d4ed3238066580bb7b232fabe10fd10a5d1d21d9f529985e76d2b3eb55ce42
+IMG-16-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-05.jpg,f872bdcf5eba8796f656150105713c42753ab984ddb2947bd9aa6b5be75d7e71
+IMG-16-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-06.jpg,1ec2ad1954735f4f28b6816d94dabe755bb1cbf9bf7afc4ee147e9dac3f31670
+IMG-16-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-07.jpg,e2f66570969f30a977b121c196203e9d41c9caab8b910bd8b6e1accc8e779c7f
+IMG-16-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Advanced Search,o6deb4xvjz,data/screenshots/sayari/app/learn/09-advanced-search/frame-08.jpg,f9e3e11c630b0660e72282efc762a955cdde6c96f274c0122bdb7ca8e3dedfd5
+IMG-17,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/sheet.jpg,4475447ce0d23469cfb845f8bd274a1ec3c2d3d1538084fd8943012c1e707578
+IMG-17-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-01.jpg,516330ec0275d1b3f97fb3781697d10c26c58a849c1d6bd0db8cf1edd9f19193
+IMG-17-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-02.jpg,cbc1dcfc993f6d547201b140d5131da1a486d21dca8aa07534ddb749816f9555
+IMG-17-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-03.jpg,d600a79124c865f389ba365e48fcb41e33d040cff18f16ad857aaaf2765ec70f
+IMG-17-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-04.jpg,bfdf8cd041a8864f4021c098e9ba7a8f4049e1c41fb2730ef6a1f67c7a6ecf15
+IMG-17-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-05.jpg,dd5aedd94161a0b4932c90d82cc5e4fb475c704732ecd2453a3af1a9306cde5b
+IMG-17-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-06.jpg,db63d3983d3a689efd6ed5bc28e663638cecde8f0ad426e8e01becbf26887a0f
+IMG-17-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-07.jpg,19c62199e2321bacaef3f83026ab197b463aa61310c9a26fcfb867e942dbe2cb
+IMG-17-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Graph,a7hgh5xxcx,data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-08.jpg,ac939303318a0a65f07bd99d256725b9b8bb90b5e39182ea96571cf58bd7bcaf
+IMG-18,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/sheet.jpg,960f2ff99f05e756ceed7dea37bbed4837ce0c671123dfff600cc68ec812c0d2
+IMG-18-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-01.jpg,3049fe5917b3421816f755abf747800455d395b5b6a63b148643523bf998310e
+IMG-18-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-02.jpg,7b607a706fa8e612ac6f948cd8be98024b6a4b5ac127398196c9429f32df2866
+IMG-18-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-03.jpg,12c4170e2fe2bd2ef36e1961d903dff759aaf5690a69dac81abf2775df78adf1
+IMG-18-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-04.jpg,a1f2370e06655e79d6b4e7bc85cd61b2d799e1cdc37d6f1cf16aa4e5c9592e0c
+IMG-18-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-05.jpg,a1bef8d8a36e5bc9ea4caf507a9e95f98a7fad4c4d7732d4c2d33441dbce0388
+IMG-18-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-06.jpg,35a2e918404c14263179d81dc53f6e128f662c2c54a9e208831fe2916bfc52f1
+IMG-18-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-07.jpg,a4fcdf42fceaa89d45043b3a3286505c09a8bb1d8bea1d9ac373859edf07f533
+IMG-18-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Network demo,10x82fviu9,data/screenshots/sayari/app/learn/11-explore-network-demo/frame-08.jpg,c86529ecfc80ad62c4722f55256b8f61fe754655762957d56b3a4e0e22fe47ce
+IMG-19,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/sheet.jpg,b0facf89d8e9dbf25ab98a77b46d16eec900d097aa8ad0d079f36a56228e0be1
+IMG-19-1,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-01.jpg,8d92bb81ad1fce90c0bc56c6aacc73d0fc9d7b8469f894ab729599df0125a88c
+IMG-19-2,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-02.jpg,28e0c08b0c2072c8a7f9ce7bbbb462eae749bae7b27340adbe288c5a615b1dc4
+IMG-19-3,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-03.jpg,3422e1a45d1f4e8fddf8d21b9690e889723cdeda12f316b460d9931c3f95df71
+IMG-19-4,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-04.jpg,b2593c4c3d6be1e1f3091a9e893acd459703df2a4fbe6b3c43292bb71a367774
+IMG-19-5,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-05.jpg,55111209d784bc0a77d482cb6f7a3f15d9eb01c0a9af02ada23856a0ea821085
+IMG-19-6,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-06.jpg,1fb40a9d20d80304181a30696590c13c6146512ee5359bb91bda4cbf1e074e03
+IMG-19-7,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-07.jpg,155699be51892cd3db0186076c9be78a7cd8106e52ead854d6d929cac519b1cc
+IMG-19-8,2026-12-13,11-Sayari教程视频逐条拆解.md,Entity Types,swdl5l6vpq,data/screenshots/sayari/app/learn/12-entity-types/frame-08.jpg,8c9a7719810b2adb1de790188eda61af35b7436d3c21cd06246438bf7f322944
+IMG-20,2026-12-13,01-Sayari.md,Graph 实体消歧与所有权,sayari.com 公开产品页,data/screenshots/sayari/graph.png,0ecd990101be1b0c5d27b3df7230830055980607a8af595886d92ed7ecba547a
+IMG-21,2026-12-13,01-Sayari.md,Sayari 首页,sayari.com 公开产品页,data/screenshots/sayari/home.png,ddac2ac0744528ba1419ac0a6d642f1bd84468b0de4b68dc196e5544212bd38d
+IMG-22,2026-12-13,01-Sayari.md,Judgment Ontology,sayari.com 公开产品页,data/screenshots/sayari/ontology.png,e9e2176b1d1319d90e9c60798a4568ec5c257584c4b3feffef9e7f9680ece739
+IMG-23,2026-12-13,10-Sayari操作页面.md,Sayari See the Difference 对照图,用户提供，版本未核,data/screenshots/sayari/see-the-difference.png,2a5c6c90c6a003068496df0bf7c5eeb45427cf07df043f58539e6c351aa3ef50
+IMG-24,2026-12-13,01-Sayari.md,Signal 风险筛查数据,sayari.com 公开产品页,data/screenshots/sayari/signal.png,0629d4ec521d1f01aafd5fdc94cef7a4abb2a380b082f5a6e3967c669ee72e75
+IMG-25,2026-12-13,01-Sayari.md,Superconductor 评估层,sayari.com 公开产品页,data/screenshots/sayari/superconductor.png,1cafcc21d78b64271fbd7672256a8c4ea7fa2833c935843327230f045447d617
+IMG-26,2026-12-13,01-Sayari.md,Commercial World Model,sayari.com 公开产品页,data/screenshots/sayari/world-model.png,1664f6bfb6b436bc7e750e1c12e7e9f2fd57fcbf75cd1e1b5b2f4c9ee0519967

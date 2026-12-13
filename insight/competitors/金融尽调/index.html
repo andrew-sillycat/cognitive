@@ -1,0 +1,2328 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>金融尽调竞品研究图册</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f6;color:#19303a;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#006b62;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;border:1px solid #ccd6d8;border-radius:6px;background:#fff;padding:8px 11px;cursor:pointer}
+button:hover,a:hover{color:#008578}
+header{position:sticky;top:0;z-index:5;min-height:60px;padding:0 22px;display:flex;gap:18px;align-items:center;background:#102834;color:#fff;flex-wrap:nowrap}
+header a{color:#d6eee9;text-decoration:none;font-size:14px}
+header a:first-child{font-size:18px;font-weight:700;color:#fff;margin-right:auto;white-space:nowrap}
+#nav{position:fixed;top:60px;left:0;bottom:0;z-index:4;width:270px;padding:18px 12px 48px;overflow:auto;background:#fff;border-right:1px solid #d8e2e3}
+#nav a,#nav summary{display:flex;align-items:center;gap:10px;text-align:left;border:none;text-decoration:none;color:#324e59;font-size:14px;line-height:1.45;width:100%;padding:9px 11px;background:none;border-radius:6px}
+#nav summary{font-weight:650;color:#183946;list-style:none}
+#nav summary::-webkit-details-marker{display:none}
+#nav summary:after{content:"";width:6px;height:6px;transform:rotate(-45deg);border:solid #69848a;border-width:0 1.6px 1.6px 0;margin-left:auto}
+#nav details[open] summary:after{transform:rotate(45deg)}
+#nav details{margin:10px 0 0;border-top:1px solid #e5ebec;padding-top:8px}
+#nav a:hover,#nav summary:hover{background:#f1f6f6}
+#nav [aria-current]{color:#00665b;background:#def2ed;font-weight:650;box-shadow:inset 3px 0 #008578}
+#nav small{margin-left:auto;font:12px ui-monospace,monospace;color:#607b80}
+#layout{margin-left:270px}
+main{padding:28px clamp(18px,3vw,48px) 80px;max-width:1280px}
+h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3vw,36px);margin:12px 0}
+h2{font-size:22px;margin:30px 0 12px}
+p{margin:10px 0 16px}
+.muted,small{color:#546c77;font-size:13px}
+.eyebrow{color:#007067;font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1.2px}
+.chips,.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px;align-items:center}
+.bar input{flex:1;min-width:190px;cursor:text}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:17px}
+.card{display:block;background:#fff;border:1px solid #dce3e3;border-radius:9px;overflow:hidden;text-decoration:none;color:inherit;padding:16px 18px}
+.card:hover{border-color:#2b9186;box-shadow:0 4px 18px #19303a14}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card strong{display:block;font-size:20px;margin:8px 0 4px}
+.card p{margin:4px 0;font-size:14px}
+.pill{display:inline-block;border:1px solid #c8dcda;background:#eef6f4;text-decoration:none;font-size:12px;border-radius:999px;padding:4px 10px}
+.ev{font:700 12px ui-monospace,monospace;border-radius:5px;padding:2px 7px}
+.ev-B{background:#e7f4ec;color:#1a7a4f;border:1px solid #bfe3cd}
+.ev-D{background:#fdf0e3;color:#9a5a12;border:1px solid #f0d3ad}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dot{font-size:12px;border-radius:5px;padding:2px 8px;border:1px solid transparent}
+.r-strong{background:#e7f4ec;color:#1a7a4f;border-color:#bfe3cd}
+.r-mid{background:#e6f0f6;color:#2b6f92;border-color:#c3dbe8}
+.r-part{background:#fdf0e3;color:#8f5a19;border-color:#f0d3ad}
+.r-weak{background:#eef1f2;color:#7a878d;border-color:#dde3e5}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.dims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:18px 0}
+.dim{border:1px solid #e0e7e8;border-radius:8px;padding:10px 13px;background:#fff}
+.dim b{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#2c4a55}
+.panel{border:1px solid #dbe2e3;border-radius:8px;background:#fff;padding:16px 18px;margin:14px 0}
+.panel h3{margin:0 0 8px;font-size:15px;color:#126961}
+.back{margin-bottom:10px}
+article h1,article h2,article h3{scroll-margin-top:70px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid #dde5e5;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef4f4;font-weight:600}
+blockquote{border-left:3px solid #bcd6d2;margin:12px 0;padding:2px 14px;color:#4a636c;background:#f7fbfa}
+code{background:#eef1f1;border-radius:4px;padding:1px 5px;font-size:13px}
+pre{background:#12242c;color:#d9e7e5;padding:14px;border-radius:8px;overflow:auto}
+pre code{background:none;color:inherit;padding:0}article img{max-width:100%;height:auto;border:1px solid #dbe2e3;border-radius:8px;margin:10px 0;background:#fff}.mermaid{background:#fff;border:1px solid #dbe2e3;border-radius:8px;padding:14px;margin:14px 0;overflow:auto;text-align:center}
+details.mm-src{margin:-6px 0 16px}details.mm-src summary{cursor:pointer;color:#546c77;font-size:13px}
+article summary{cursor:pointer;color:#006b62}figure{margin:16px 0}figcaption{color:#546c77;font-size:13px;margin-top:4px;line-height:1.5}
+.flow{background:#eef4f4;border:1px dashed #b9cfcb;border-radius:8px;padding:12px 14px;margin:12px 0;color:#2c4a55}
+/* 静态优先：每个视图默认隐藏，:target 显示；无 hash 时显示首页 */
+.view{display:none}
+#view-home{display:block}
+.view:target{display:block}
+body:has(.view:target) #view-home{display:none}
+body:has(#view-home:target) #view-home{display:block}
+@media(max-width:900px){#layout{margin:0}#nav{position:static;width:auto;height:auto;border-right:none;border-bottom:1px solid #d8e2e3}main{padding:18px 16px 60px}}
+@media(max-width:560px){header a.hl,header a[download]{display:none}}
+@media print{#nav,header{display:none}#layout{margin:0}.view{display:block!important}}
+
+.view{scroll-margin-top:80px}.view,.panel,.card{overflow-wrap:anywhere}.lead a{display:inline-block}.lead p{max-width:56em}
+table{line-height:1.6}td{min-width:8em}td:first-child{min-width:6em}
+article h2{padding-top:16px;border-top:1px solid #ccdcd7}
+.ev{color:#076457;background:#e5f1ee;white-space:nowrap}
+.lead{border-top:3px solid #1e766a;background:#eaf3f0;padding:22px 26px 16px;margin:16px 0 20px}
+.lead h2{margin:5px 0;font-size:clamp(20px,2.2vw,28px);color:#11394a}
+.lead a{font-weight:600;margin-right:1em}
+.lead p{max-width:56em}
+#nav summary{cursor:pointer}.card .muted{color:#3a5960}
+figure img{display:block}.card .dot{color:#245b58;background:#edf4f2}
+@media(max-width:900px){#nav{max-height:156px;overflow:auto}td{min-width:7em}header{padding:0 15px}.lead{padding:15px}}
+@media print{.view{display:none!important}.view:target{display:block!important}body:not(:has(.view:target)) #view-home{display:block!important}header,#nav,.back,.bar{display:none}table{display:table;table-layout:fixed;font-size:10pt}td{min-width:0;overflow-wrap:anywhere}tr,figure{break-inside:avoid}main{padding:0}}
+</style><noscript><style>.bar{display:none}</style></noscript></head><body>
+<header><a href="#view-home">金融尽调　/　竞品研究</a><a class="hl" href="#doc-综合研究报告">综合研究报告</a><a href="竞品矩阵.csv" download>证据矩阵 ↓</a></header>
+<nav id="nav" aria-label="研究导航"><a href="#view-home">竞品总览 <small>8 组</small></a><a href="#doc-综合研究报告">综合研究报告</a><a href="#doc-能力地图">能力地图</a><a href="#doc-全局架构与元模型">全局架构与元模型</a><a href="#doc-六视角研究矩阵">六视角研究矩阵</a><a href="#doc-验证实验设计">验证实验设计</a><a href="#doc-研究周报">研究周报</a><details open><summary>办案专题</summary><a href="#doc-身份与受益所有人">身份与受益所有人</a><a href="#doc-文档智能与五管道">文档智能与五管道</a><a href="#doc-确定性勾稽与缺证停算">确定性勾稽与缺证停算</a><a href="#doc-关系穿透与担保">关系穿透与担保</a><a href="#doc-AI成文与证据评估层">AI成文与证据评估层</a><a href="#doc-作业流与导出门禁封存">作业流与导出门禁封存</a></details><details open><summary>竞品研读</summary><a href="#doc-Sayari">Sayari</a><a href="#doc-Ocrolus">Ocrolus</a><a href="#doc-Hebbia">Hebbia</a><a href="#doc-企查查">企查查</a><a href="#doc-宇信长亮">宇信长亮</a><a href="#doc-nCino">nCino</a><a href="#doc-Abrigo">Abrigo</a><a href="#doc-MoodysCreditLens">MoodysCreditLens</a><a href="#doc-Sayari模型设计">Sayari模型设计</a><a href="#doc-Sayari操作页面">Sayari操作页面</a><a href="#doc-Sayari教程视频逐条拆解">Sayari教程视频逐条拆解</a><a href="#doc-Sayari接口与界面互证">Sayari接口与界面互证</a></details><details open><summary>方法与出处</summary><a href="#doc-实体消歧的技术证据">实体消歧的技术证据</a><a href="#doc-研究协议与证据口径">研究协议与证据口径</a><a href="#doc-证据来源">证据来源</a></details><details><summary>数据下载</summary><a href="竞品矩阵.csv" download>竞品矩阵 ↓</a><a href="六视角.csv" download>六视角 ↓</a><a href="data/卡片数据.csv" download>卡片数据 ↓</a><a href="data/图像索引.csv" download>图像索引 ↓</a><a href="data/V09-表税版次对照.csv" download>V09-表税版次对照 ↓</a><a href="data/V10-股权摘录对照.csv" download>V10-股权摘录对照 ↓</a></details></nav>
+<div id="layout"><main><section class="view" id="view-home"><div class="eyebrow">COMPETITIVE RESEARCH　/　2026.12.13</div><h1>金融尽调研究</h1><div class="lead"><div class="eyebrow">本期复核题　/　股权与时间</div><h2>“截至 2024 年 3 月 31 日，股东持股 75%。”这句话能签吗？</h2><p>两项信息都能在接口里找到，却分属不同年份的记录。顺着一笔续贷，查看客户经理怎样核对来源、补证和签字。</p><p><a href="#doc-综合研究报告">读综合报告 →</a> <a href="#doc-Sayari接口与界面互证">对照接口原例</a> <a href="#doc-验证实验设计">22 行复算</a></p></div><div class="chips"><a class="pill" href="#doc-能力地图">能力地图</a><a class="pill" href="#doc-全局架构与元模型">全局架构与元模型</a><a class="pill" href="#doc-六视角研究矩阵">六视角研究矩阵</a><a class="pill" href="#doc-Sayari教程视频逐条拆解">Sayari教程视频逐条拆解</a><a class="pill" href="#doc-实体消歧的技术证据">实体消歧的技术证据</a><a class="pill" href="#doc-证据来源">证据来源</a><a class="pill" href="#doc-研究周报">研究周报</a></div><p class="muted">8 组 · 9 家厂商 · 10 个专题 · 12 篇研读　｜　A 接口　B 文档及案例　C 画面　横线表示缺证。标记只说明资料来源。</p><div class="bar"><input id="q" aria-label="搜索" placeholder="搜索竞品、类别、借鉴点"><span class="muted" id="status" aria-live="polite"></span></div><div class="grid"><a class="card" data-key="逐条记录核对比例和日期检查候选路径、截断和原件E-ENT-06" href="#c-1"><div class="top"><span class="pill">实体与股权</span><span class="ev">A/B/C</span></div><strong>Sayari</strong><p class="muted">国际　·　同一关系里的区间、数字和日期能否支持一句话</p><div class="dots"><span class="dot r-strong">身份 A</span><span class="dot r-strong">外部数据 A</span><span class="dot r-part">文档 C</span><span class="dot r-strong">关系 A</span><span class="dot r-mid">流程 B</span><span class="dot r-mid">AI 引用 B</span><span class="dot r-part">来源 C</span><span class="dot r-mid">部署 B</span></div></a><a class="card" data-key="先查检测状态再解读信号分开统计漏检、误报和缺测E-OCR-01" href="#c-2"><div class="top"><span class="pill">文档检测</span><span class="ev">A/B</span></div><strong>Ocrolus</strong><p class="muted">国际　·　哪些文档没有完成检测，为什么</p><div class="dots"><span class="dot r-strong">文档 A</span></div></a><a class="card" data-key="按问题找先例和引用旧结论回到原件后再判断E-HEB-01" href="#c-3"><div class="top"><span class="pill">金融研究</span><span class="ev">B</span></div><strong>Hebbia</strong><p class="muted">国际　·　历史备忘录怎样返回出处</p><div class="dots"><span class="dot r-mid">文档 B</span><span class="dot r-mid">报告 B</span><span class="dot r-mid">AI 引用 B</span></div></a><a class="card" data-key="区分穿透路径与兜底信息检查返回分支和判定依据E-QCC-01" href="#c-4"><div class="top"><span class="pill">受益所有人</span><span class="ev">A</span></div><strong>企查查</strong><p class="muted">国内　·　没穿透到自然人，为何仍有姓名</p><div class="dots"><span class="dot r-strong">身份 A</span><span class="dot r-strong">外部数据 A</span><span class="dot r-strong">关系 A</span></div></a><a class="card" data-key="逐家核对目标行的业务入口拿到回执契约与失败案例E-YU-01 / E-SUN-01" href="#c-5"><div class="top"><span class="pill">银行信贷系统</span><span class="ev">B</span></div><strong>宇信科技 / 长亮科技</strong><p class="muted">国内　·　尽调交给行内系统时，谁接收，谁确认</p><div class="dots"><span class="dot r-mid">流程 B</span></div></a><a class="card" data-key="年度复核与授信备忘录核对续贷复制和新旧责任人E-NC-01" href="#c-6"><div class="top"><span class="pill">银行作业</span><span class="ev">B</span></div><strong>nCino</strong><p class="muted">国际　·　年度复核怎样沿用既有调查材料</p><div class="dots"><span class="dot r-mid">文档 B</span><span class="dot r-mid">流程 B</span><span class="dot r-mid">报告 B</span></div></a><a class="card" data-key="对照统一本行输入与叙述报告借款人与担保人是否重复计入E-AB-01" href="#c-7"><div class="top"><span class="pill">信用分析</span><span class="ev">B</span></div><strong>Abrigo</strong><p class="muted">国际　·　多家企业和担保人怎样统一录入</p><div class="dots"><span class="dot r-mid">流程 B</span><span class="dot r-mid">报告 B</span></div></a><a class="card" data-key="把校验与指标计算分开核对本次输入版本能否重放E-MO-01" href="#c-8"><div class="top"><span class="pill">商业地产信贷</span><span class="ev">B</span></div><strong>Moody’s CreditLens</strong><p class="muted">国际　·　数据质量检查怎样影响物业指标</p><div class="dots"><span class="dot r-mid">文档 B</span><span class="dot r-mid">流程 B</span></div></a></div></section><section class="view" id="c-1"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　实体与股权</div><div class="detail-head"><h1>Sayari</h1><span class="ev">证据 A/B/C</span></div><p>同一关系里的区间、数字和日期能否支持一句话 · E-ENT-06</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-strong">A</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-strong">A</span></div><div class="dim"><b>文档处理</b><span class="dot r-part">C</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-strong">A</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-mid">B</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-weak">—</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-mid">B</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-part">C</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-mid">B</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>逐条记录核对比例和日期</p></div><div class="panel"><h3>待复核的问题</h3><p>检查候选路径、截断和原件</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://documentation.sayari.com/api/api-reference/traversal/ubo">https://documentation.sayari.com/api/api-reference/traversal/ubo ↗</a></p><a class="pill" href="#doc-Sayari">查看研读 · Sayari →</a></div></section><section class="view" id="c-2"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　文档检测</div><div class="detail-head"><h1>Ocrolus</h1><span class="ev">证据 A/B</span></div><p>哪些文档没有完成检测，为什么 · E-OCR-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-strong">A</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-weak">—</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-weak">—</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>先查检测状态再解读信号</p></div><div class="panel"><h3>待复核的问题</h3><p>分开统计漏检、误报和缺测</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://docs.ocrolus.com/reference/documentanalysis-definition">https://docs.ocrolus.com/reference/documentanalysis-definition ↗</a></p><a class="pill" href="#doc-Ocrolus">查看研读 · Ocrolus →</a></div></section><section class="view" id="c-3"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　金融研究</div><div class="detail-head"><h1>Hebbia</h1><span class="ev">证据 B</span></div><p>历史备忘录怎样返回出处 · E-HEB-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-mid">B</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-weak">—</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-mid">B</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-mid">B</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>按问题找先例和引用</p></div><div class="panel"><h3>待复核的问题</h3><p>旧结论回到原件后再判断</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://www.hebbia.com/blog/how-private-credit-teams-use-hebbia">https://www.hebbia.com/blog/how-private-credit-teams-use-hebbia ↗</a></p><a class="pill" href="#doc-Hebbia">查看研读 · Hebbia →</a></div></section><section class="view" id="c-4"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国内　/　受益所有人</div><div class="detail-head"><h1>企查查</h1><span class="ev">证据 A</span></div><p>没穿透到自然人，为何仍有姓名 · E-QCC-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-strong">A</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-strong">A</span></div><div class="dim"><b>文档处理</b><span class="dot r-weak">—</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-strong">A</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-weak">—</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-weak">—</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>区分穿透路径与兜底信息</p></div><div class="panel"><h3>待复核的问题</h3><p>检查返回分支和判定依据</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://openapi.qcc.com/dataApi/1003">https://openapi.qcc.com/dataApi/1003 ↗</a></p><a class="pill" href="#doc-企查查">查看研读 · 企查查 →</a></div></section><section class="view" id="c-5"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国内　/　银行信贷系统</div><div class="detail-head"><h1>宇信科技 / 长亮科技</h1><span class="ev">证据 B</span></div><p>尽调交给行内系统时，谁接收，谁确认 · E-YU-01 / E-SUN-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-weak">—</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-mid">B</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-weak">—</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>逐家核对目标行的业务入口</p></div><div class="panel"><h3>待复核的问题</h3><p>拿到回执契约与失败案例</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://www.yusys.com.cn/solution-detail/146.html">https://www.yusys.com.cn/solution-detail/146.html ↗</a></p><a class="pill" href="#doc-宇信长亮">查看研读 · 宇信科技 / 长亮科技 →</a></div></section><section class="view" id="c-6"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　银行作业</div><div class="detail-head"><h1>nCino</h1><span class="ev">证据 B</span></div><p>年度复核怎样沿用既有调查材料 · E-NC-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-mid">B</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-mid">B</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-mid">B</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>年度复核与授信备忘录</p></div><div class="panel"><h3>待复核的问题</h3><p>核对续贷复制和新旧责任人</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino">https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino ↗</a></p><a class="pill" href="#doc-nCino">查看研读 · nCino →</a></div></section><section class="view" id="c-7"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　信用分析</div><div class="detail-head"><h1>Abrigo</h1><span class="ev">证据 B</span></div><p>多家企业和担保人怎样统一录入 · E-AB-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-weak">—</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-mid">B</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-mid">B</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>对照统一本行输入与叙述报告</p></div><div class="panel"><h3>待复核的问题</h3><p>借款人与担保人是否重复计入</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://www.abrigo.com/success-stories/bank-of-cadiz-and-trust-credit-risk-solution/">https://www.abrigo.com/success-stories/bank-of-cadiz-and-trust-credit-risk-solution/ ↗</a></p><a class="pill" href="#doc-Abrigo">查看研读 · Abrigo →</a></div></section><section class="view" id="c-8"><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><div class="eyebrow">国际　/　商业地产信贷</div><div class="detail-head"><h1>Moody’s CreditLens</h1><span class="ev">证据 B</span></div><p>数据质量检查怎样影响物业指标 · E-MO-01</p><p class="muted">A 接口　B 文档及案例　C 画面　横线表示缺证。图中标记不作评分。</p><div class="dims"><div class="dim"><b>身份与受益所有人</b><span class="dot r-weak">—</span></div><div class="dim"><b>外部数据采集</b><span class="dot r-weak">—</span></div><div class="dim"><b>文档处理</b><span class="dot r-mid">B</span></div><div class="dim"><b>本体与关系穿透</b><span class="dot r-weak">—</span></div><div class="dim"><b>确定性财务勾稽</b><span class="dot r-weak">—</span></div><div class="dim"><b>信贷作业流</b><span class="dot r-mid">B</span></div><div class="dim"><b>报告或备忘录</b><span class="dot r-weak">—</span></div><div class="dim"><b>AI辅助与证据引用</b><span class="dot r-weak">—</span></div><div class="dim"><b>历史记录与来源</b><span class="dot r-weak">—</span></div><div class="dim"><b>合规或部署形态</b><span class="dot r-weak">—</span></div></div><div class="panel"><h3>最值得借鉴</h3><p>把校验与指标计算分开核对</p></div><div class="panel"><h3>待复核的问题</h3><p>本次输入版本能否重放</p></div><div class="panel"><h3>来源与研读</h3><p><a target="_blank" rel="noopener" href="https://www.moodys.com/web/en/us/hosted-assets/cl-cre-southern-first-case-study.pdf#page=3">https://www.moodys.com/web/en/us/hosted-assets/cl-cre-southern-first-case-study.pdf#page=3 ↗</a></p><a class="pill" href="#doc-MoodysCreditLens">查看研读 · Moody’s CreditLens →</a></div></section><section class="view" id="doc-综合研究报告"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a></div><h1>谁把“持股 75%”写进了尽调报告？</h1>
+<p><strong>金融尽调竞品研究　·　2026 年 12 月 13 日　·　产品与架构评审稿</strong></p>
+<p>假设你在复核一笔续贷。报告写着“截至 2024 年 3 月 31 日，股东持股 75%”。客户经理点开引用，的确能在数据里找到 75，也能找到 3 月 31 日。你会签字吗？</p>
+<p>我会先让他把这两个字段所在的记录分别打开。</p>
+<p><a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">Sayari 受益所有人接口的公开样例</a>里，带数字 75 的那条记录采集于 <strong>2019 年 6 月 10 日</strong>。同一条记录还写着 <strong>75% 至 100% 的股份</strong>，另列了表决权区间。到 <strong>2024 年 3 月 31 日</strong>，关系仍有观测记录，但这一项的属性是空的。把两条记录拼起来，报告就多出了一项原件没有证明的事实。这里的报告句子是我们构造的反例，厂商只提供了接口样例。 <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">E-ENT-06 字段核对</a></p>
+<p>这件事值得放在立项会的第一页。只检查引用能否打开，这句话可能顺利通过。要查出问题，得知道这句话里的<strong>哪个数、哪个日期、哪一种权利，分别由什么证据支持</strong>。</p>
+<h2>一、这次建议花钱做什么</h2>
+<p>先拿现有底稿做一次复核，查清多少错误来自找不到原件，多少来自原件根本支持不了那句话。对公授信产品与架构负责人据此选择自建、采购或者沿用现有能力。当前没有本行的误采率、人工用时和采购报价，不能据此排厂商名次或算投资回报。</p>
+<table>
+<thead>
+<tr>
+<th>决定</th>
+<th>先做什么</th>
+<th>代价和改变决定的条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>采用证据复核标准</td>
+<td>把主体、期间、口径、量纲、原件位置和采信人列入验收。先查现有双屏能否完成复核</td>
+<td>需要逐条做小样本标注。若 V05 显示现有定位已准确且省时，保留现有界面</td>
+</tr>
+<tr>
+<td>试验外部股权数据</td>
+<td>用同一批已查清的企业对照候选、路径和缺口。先测 V01、V02、V06，再谈采购</td>
+<td>增加查询费和人工筛选。若有误并或没有新增有效线索，暂停扩大接入</td>
+</tr>
+<tr>
+<td>试验材料质量评估</td>
+<td>V04 分开测字段识别、异常检出和无法检测的比例</td>
+<td>要覆盖五类处理路径。若错误集中在单位和期间，先改取数核对，暂缓买反欺诈服务</td>
+</tr>
+<tr>
+<td>暂缓独立 AI 评估服务</td>
+<td>先用 V03 比较同一批草稿中，新增证据检查究竟多拦了哪些错句</td>
+<td>增加复核量和维护成本。若现有规则已经拦住同一批错误，只补回归样例</td>
+</tr>
+</tbody></table>
+<p>这里说的“采用”是采用验收方法。V01–V08 还没做业务实测。V09 和 V10 已用合成数据核算，共 22 行，能揭示两种错误做法的后果。<a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">查看对照表和复算方法</a></p>
+<h2>二、跟着客户经理办一笔续贷</h2>
+<p>以下企业与数字均为模拟。把不同厂商的材料放到同一张工作台上讨论，便于比较在每个环节能借鉴什么。没有任何一家厂商演示过下面这条完整流程。</p>
+<h3>第一次核对，名单上为什么有这个人</h3>
+<p>客户经理从往年报告抄出一个名字，准备写进本年的受益所有人栏。复核人看到的第一个问题很简单。“这人是沿股权链查到的，还是因为查不到，系统另外给了一位联系人？”</p>
+<p><a href="https://openapi.qcc.com/dataApi/1003">企查查接口</a>把这两种情况分开了。股权路径有自己的列表和计算过程。按设定比例未能穿透到自然人时，另一些字段仍可能给出姓名、任职和理由。只取第一个非空姓名，两条不同的调查路径在报告里就长得一模一样。<a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">E-QCC-01</a></p>
+<p>我们的建议是让 AI 整理同名候选、登记编号和路径差异。客户经理可以采信某份登记材料里的任职信息，同时保留“控制依据待补”。法定代表人、实际控制人、受益所有人分别记录依据，一次确认只解决经办人看过的那个问题。</p>
+<h3>第二次核对，原件能证明到哪一步</h3>
+<p>旧版 Sayari 教程里，墨西哥会议记录出现 40 股和 20 股，英国材料给出表决权区间，另一张关系卡同时显示比例、金额和注册资本口径。三者放在一张表里，最容易出错的设计就是只留一个“持股比例”数字框。<a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">视频 05、07、12</a></p>
+<p>一份材料能支持几项判断，一项判断也可能需要几份材料。我们把这种带来源的具体说法称为<strong>断言</strong>。比如“某记录披露股东甲持有 40 股”。分母缺失，系统仍然可以准确摘录 40 股。要算占比，再去找同期总股数。要认定控制权，还要检查协议、表决权安排等材料。</p>
+<p>这也是为什么尽调系统需要一份独立底稿。左边按材料类型收件，中间保存企业、自然人、合同、担保等对象的关系和逐项证据，右边按申报书章节组织文字。底稿保留了证据能证明到哪一步，模板改版后也能继续使用。<a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">全局架构与元模型</a></p>
+<h3>第三次核对，材料上明明有数字，为什么还要等</h3>
+<p>在 <a href="https://docs.ocrolus.com/reference/documentanalysis-definition">Ocrolus 文档检测契约</a>里，处理中、完成、无法处理、不支持、已删除是五种不同的结果。图片型 PDF 还可能缺少一部分检测信号。一个空白风险栏，可能只是检测还没做完。<a href="#doc-Ocrolus">E-OCR-01</a></p>
+<p>假如流水金额读对了，检测却没完成，客户经理可以继续整理材料。调查意见里“未见异常”的字样要先拿掉。工作台应告诉人究竟是等结果、换原件，还是由谁复核。财务分析也一样。AI 从合同里找出担保人和金额后，还得核对被担保债务、余额时点和反担保安排，才能决定哪些金额可以相加。<a href="#doc-%E5%85%B3%E7%B3%BB%E7%A9%BF%E9%80%8F%E4%B8%8E%E6%8B%85%E4%BF%9D">担保核查</a></p>
+<h3>第四次核对，去年的 9% 怎么没提示</h3>
+<p>假设两案的主体、年度、单位和调整口径均已核清。营业收入 1,000 万元，调整后的申报金额 910 万元。以营收为分母，绝对偏差为 9%。本例的阈值只演示一家银行的版本管理。</p>
+<table>
+<thead>
+<tr>
+<th>核对位置</th>
+<th>老案 · 本行第 1 版</th>
+<th>新案 · 本行第 2 版</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>治理人员按指定版本试算同一组数</td>
+<td>10%，不提示</td>
+<td>8%，提示核对</td>
+</tr>
+<tr>
+<td>客户经理打开办案核验卡</td>
+<td>显示第 1 版、10%、9% 和两份原件</td>
+<td>显示第 2 版、8%、9% 和待核原因</td>
+</tr>
+<tr>
+<td>税表入账后复核</td>
+<td>沿用老案版次，不因今天的规则补发提示</td>
+<td>记录差额并请经办人解释，保留原始金额</td>
+</tr>
+</tbody></table>
+<p>表里写的是<strong>预期行为</strong>。在 <a href="data/V09-%E8%A1%A8%E7%A8%8E%E7%89%88%E6%AC%A1%E5%AF%B9%E7%85%A7.csv">V09 的 12 行合成数据</a>里，如果每次都取最新的 8%，有 3 行老案会多出提示，包括恰好等于旧阈值的一行。我们没有在这轮研究里操作工作台。</p>
+<p>基础知识包由交付团队（FDE）维护。行内治理人员在包外起草获准修改的参数，保存草稿不影响办案。复核、发布后形成新的本行生效版。旧案保留原版。以后基础包修改了分母或取数范围，原来批准的 8% 要重新评审。<strong>批准一个比例，前提是知道它在比较哪两个数。</strong></p>
+<h2>三、到哪家产品里看哪一步</h2>
+<p>共 8 组研究对象，涉及 9 家厂商。宇信与长亮沿用一个研究入口，证据分开列。A 表示公开接口契约，B 表示文档或厂商案例，C 表示具体画面。空白表示缺证。完整出处见<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">证据索引</a>。</p>
+<table>
+<thead>
+<tr>
+<th>组别</th>
+<th>这轮能核到的内容</th>
+<th>还要什么证据才能选型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#doc-Sayari">Sayari</a> · A/B/C</td>
+<td>关系下有多条带来源的值，教程展示候选与原文页</td>
+<td>目标辖区的实际覆盖、截断处理和路径误并</td>
+</tr>
+<tr>
+<td><a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">企查查</a> · A</td>
+<td>穿透结果与未穿透时的返回字段可分辨</td>
+<td>目标样本的完整路径、更新和撤回</td>
+</tr>
+<tr>
+<td><a href="#doc-Ocrolus">Ocrolus</a> · A/B</td>
+<td>检测状态与文档标识分列</td>
+<td>本行材料上的缺测率、误报和人工成本</td>
+</tr>
+<tr>
+<td><a href="#doc-Hebbia">Hebbia</a> · B</td>
+<td>私募信贷案例描述了历史备忘录检索与来源链接</td>
+<td>对照旧件和更正版，能否定位到支持这句话的具体内容</td>
+</tr>
+<tr>
+<td><a href="#doc-nCino">nCino</a> · B</td>
+<td>Emprise 案例提到年度复核和授信备忘录</td>
+<td>续贷沿用旧值时，谁重新确认</td>
+</tr>
+<tr>
+<td><a href="#doc-Abrigo">Abrigo</a> · B</td>
+<td>Cadiz 案例谈统一录入、现金流分析和叙述报告</td>
+<td>关联方去重、公式可重算性</td>
+</tr>
+<tr>
+<td><a href="#doc-MoodysCreditLens">Moody’s CreditLens</a> · B</td>
+<td>Southern First 案例列数据质量规则和物业层指标</td>
+<td>规则改版后能否按旧口径回放</td>
+</tr>
+<tr>
+<td><a href="#doc-%E5%AE%87%E4%BF%A1%E9%95%BF%E4%BA%AE">宇信与长亮</a> · B</td>
+<td>两家分别列出信贷作业或综合信贷产品</td>
+<td>目标银行的接口、权限、失败回执和重复提交</td>
+</tr>
+</tbody></table>
+<h2>四、人按下最后那个红色按钮，银行留下什么</h2>
+<p>续贷时最有价值的一句话，往往是上任经理留的“去年核过，差额里还有 30 万元没解释清”。下一任经理需要看见他当时查了哪几份材料，为什么采信其中一部分，剩下的准备向谁追问。把上年的结论自动写成本年的事实，恰好会把这个问题抹掉。</p>
+<p>旧版 Sayari 搜索结果把分析师生成的条目与登记公报列在一起。画面只证明两类记录都能被找到。给银行的启发是给人的结论单独留出处。<strong>客户经理可以为本案签字，改变全行调查方法还要经过另一次决定。</strong></p>
+<p>比如几位经理都发现，系统会把未穿透时返回的任职人写成股东。AI 可以找出相似案件，整理原件与经理更正前后的差别，再找一条“同一人确实兼任股东”的反例。治理人员据此拟一条核查要求，拿历史样本试算，交另一人复核。发布后，新经理查到同类返回值，系统先问他“这次有股权路径吗”。若每次仍得靠资深同事口头提醒，组织就还没学会。</p>
+<p>我会用一次交接来验收这套系统。把案子交给没参与过调查的人，让他解释报告里的 75% 和去年的 9%。他能指出哪句话应该删掉、哪条规则当时有效、明天该向客户要什么材料，这份底稿才算留住了做尽调的经验。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">按办案步骤查看证据</a>　·　<a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a>　·　<a href="#doc-%E5%AE%9E%E4%BD%93%E6%B6%88%E6%AD%A7%E7%9A%84%E6%8A%80%E6%9C%AF%E8%AF%81%E6%8D%AE">代码、论文与专利对照</a>　·　<a href="#doc-%E7%A0%94%E7%A9%B6%E5%91%A8%E6%8A%A5">复核记录</a></p>
+</article></section><section class="view" id="doc-研究协议与证据口径"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>00　这套研究怎样复核</h1>
+<p>2026-12-13 · 对照《产品与技术洞察研究指南》的航班改签案例。对应到银行，关键问题是“查询有结果，是否足以写进正式底稿？”</p>
+<h2>一、决策卡</h2>
+<p>产品与架构负责人在三种选择之间取舍。复用现有校验、补充离线核查、采购外部能力。先核对客户经理的实际工作量与错采情况，再扩大投入。当前只有内部需求、外部材料和合成对照。人工用时、误并率及采购费用待测。</p>
+<p>正常案例要求证据明确时可以继续。失败案例要求出现错误时有人接手，并能回到原件。若新方法没有减少错误，或者误并污染已确认的报告，撤回相应的自动采用建议。逐项门槛见<a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">实验记录</a>。</p>
+<h2>二、四层结论和材料类别</h2>
+<table>
+<thead>
+<tr>
+<th>结论</th>
+<th>写作与核对办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>事实</td>
+<td>给原始出处、查阅时间和适用范围。A 表示接口契约，B 表示厂商文档或自述，C 表示画面。接口示例也不等于实测</td>
+</tr>
+<tr>
+<td>推断 D</td>
+<td>给出至少一种替代解释和区分两者需要的材料。同一官网的转载、截图与文本不重复计算</td>
+</tr>
+<tr>
+<td>建议 E</td>
+<td>写使用者、收益、代价和放弃条件。缺证处保留空白，不评弱</td>
+</tr>
+<tr>
+<td>验证 V</td>
+<td>写固定输入、对照、唯一变化、预期与实际。注明是手算、离线模拟、授权实测还是待做</td>
+</tr>
+</tbody></table>
+<h2>三、证据编号</h2>
+<p>新增接口、非 Sayari 材料、源码、论文、专利和内部依据统一登记在<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">来源索引首表</a>。下表保留早期编号供旧资料回查，按 2026-12-13 采集记录。年份指存档或演示时间线索，产品构建号未取得。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>证据簇</th>
+<th>构成</th>
+<th>能力</th>
+<th>等级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>E-ENT-01</code></td>
+<td>Sayari 官网产品页存档</td>
+<td>7 页 HTML + 去标签正文（<code>data/pages/sayari/</code>）</td>
+<td>身份</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-ENT-02</code></td>
+<td>Graph 产品页</td>
+<td>实体消歧、所有权与供应链图层表述</td>
+<td>身份</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-ENT-03</code></td>
+<td>官方教程 12 段录屏</td>
+<td>约 26 分钟、96 帧、12 张四宫格（<code>app/learn/</code>）</td>
+<td>身份</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-ENT-04</code></td>
+<td>Dossier 存档图</td>
+<td><code>app/01-dossier-references.png</code>（2020-10 界面）</td>
+<td>身份</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-ENT-05</code></td>
+<td>Explore 真实截图</td>
+<td><code>app/02-explore-watchlist-pep.png</code>（2020-11 界面）</td>
+<td>身份</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-DOC-01</code></td>
+<td>Records / Record Text 截图</td>
+<td><code>app/03→05</code>（检索命中、逐页原文、Entities Mentioned）</td>
+<td>文档</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-DOC-02</code></td>
+<td>官方用户手册</td>
+<td><code>sayari-graph-user-guide-2020.pdf</code>（16 页，2020-02）</td>
+<td>文档</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-EXT-01</code></td>
+<td>第三方源条件检索截图</td>
+<td><code>app/03-search-advanced-third-party.png</code>（Cedar Rose）</td>
+<td>外部</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-ONT-01</code></td>
+<td>Ontology 产品页</td>
+<td>7 技能 / 13 陷阱 / 67,000 标注</td>
+<td>本体</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-ONT-02</code></td>
+<td>教程第 11 篇的六项观察</td>
+<td>由 E-ENT-03 归纳，非一手</td>
+<td>本体</td>
+<td>D</td>
+</tr>
+<tr>
+<td><code>E-AI-01</code></td>
+<td>Superconductor 产品页</td>
+<td>GREEN/AMBER/RED、来源归属、<code>escalate_to_analyst</code></td>
+<td>AI证据</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-AI-02</code></td>
+<td>See the Difference 两版</td>
+<td>用户截图（代码式，Delaware/0.91）vs 官网当前版（Malta/Baikal）</td>
+<td>AI证据</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>E-FLOW-01</code></td>
+<td>Signal + Guide 产品页</td>
+<td>名单筛查与 TPRM 工单</td>
+<td>作业流</td>
+<td>B</td>
+</tr>
+<tr>
+<td><code>E-COMP-01</code></td>
+<td>部署与合规</td>
+<td>气隙交付、SOC 2 Type II（自述）</td>
+<td>合规</td>
+<td>B</td>
+</tr>
+</tbody></table>
+<h2>四、从画面回到实验</h2>
+<p>打开<a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a>，挑一条路径。先读官方样例，再到<a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角表</a>找出需要验证的责任和输入。最后按<a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">两张全局图</a>检查哪些箭头仍是建议。数据源、聚合策略和写权限须分别取证。</p>
+<h2>五、一页复核卡</h2>
+<table>
+<thead>
+<tr>
+<th>要填写的项目</th>
+<th>复核要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>问题、研究人、复核人、日期</td>
+<td>谁要决定什么，现行流程和失败代价是什么</td>
+</tr>
+<tr>
+<td>事实</td>
+<td>编号、原始链接、画面位置或字段、取得时间、版本</td>
+</tr>
+<tr>
+<td>推断</td>
+<td>另一个合理解释和缺少的证据</td>
+</tr>
+<tr>
+<td>方案</td>
+<td>哪个角色改变状态，谁能撤回，模型在哪一步停下</td>
+</tr>
+<tr>
+<td>对照</td>
+<td>正例、反例、固定条件、单一变化、预期和实测分列</td>
+</tr>
+<tr>
+<td>决定</td>
+<td>采用、试验、暂缓或放弃，代价、推翻条件、复查日期</td>
+</tr>
+</tbody></table>
+<p>由没参加原分析的同事独立找一条证据，再提出一个反例。找不到出处就降为待核。按周记录<a href="#doc-%E7%A0%94%E7%A9%B6%E5%91%A8%E6%8A%A5">新增、修正与撤回</a>。客户数据、凭据、内部绝对路径和未经授权原件不随稿分享。</p>
+</article></section><section class="view" id="doc-身份与受益所有人"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>01　同名的人，谁能进入本案？</h1>
+<p>2026-12-13　·　E-ENT-06 / E-QCC-01　·　产品规格 SUB-01　·　REQ-ENT-02</p>
+<p>客户经理点选本案企业，发起一次获准的外部查询。先对名称、登记辖区和编号，再看持股路径。</p>
+<p><strong>失败样例</strong>　外部回包仍有人名，股权明细却为空。若按姓名填入受益人，下游担保关系也可能挂错人。</p>
+<p><strong>建议的处置</strong>　保留供应商返回分支与每一段路径。法定代表人、实际控制人和受益所有人可由同一人担任，依据分开核对。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-Sayari">查第一份材料</a>　·　<a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>同名行可能是同一人的两种转写，也可能是两个自然人。优先看编号的签发机构、类型和可比性。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>角色类型、判断版本</td>
+<td>本次获取、供应商更新、人工采用分列</td>
+<td>人、企业、任职、控制与受益路径</td>
+<td>查询经授权触发，客户经理认定</td>
+<td>列同名差异，不替人确认</td>
+<td>保留候选和拆回记录</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V01、V02。多看候选会增加时间。若扩展只带来错误路径，改为经办人按需展开。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-文档智能与五管道"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>02　读对金额，能说明流水没问题吗？</h1>
+<p>2026-12-13　·　E-OCR-01 / E-BANK-01　·　产品规格 SUB-03　·　REQ-PIPE-01/02/03</p>
+<p>经办人交一份年度审计报告，系统按材料类型定位报表与附注。同一材料可以有多个文件，78 指材料类型数。</p>
+<p><strong>失败样例</strong>　影像能读出金额，检测能力却不覆盖这种文件。另一种错误是把合并报表的本年金额写进本部上年栏。</p>
+<p><strong>建议的处置</strong>　财报回看表题、单位、列头、行名、金额。卡证征信核身份和有效期，散票核重复，合同核上下文，现场照片核时间、地点和所见对象。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-Ocrolus">查第一份材料</a>　·　<a href="#doc-Hebbia">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>未见信号可能是检查过且无命中，也可能无法检测。先查文档状态，再查信号的适用范围。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>材料类型、解析版本</td>
+<td>原件指纹、页、坐标、检测状态</td>
+<td>文档、摘录、字段候选</td>
+<td>经办人逐条核对冲突</td>
+<td>标出疑点和原文，缺项留空</td>
+<td>正确抽取、缺测、漏检分别计数</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V04、V05。标注成本较高。若错误集中在列头，把复核优先放在列头和期间，另评估异常检测的价值。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-确定性勾稽与缺证停算"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>03　同一笔 9% 的差额，为何只有新案要问？</h1>
+<p>2026-12-13　·　E-AB-01 / E-MO-01 / H-09　·　产品规格 SUB-04 / SUB-05　·　REQ-OP-01/02、REQ-RULE-01/03</p>
+<p>经办人先把财报收入和纳税申报额按同一主体、期间、单位和调整口径列出来，说明允许比较的依据。</p>
+<p><strong>失败样例</strong>　集团收入与本部申报额直接相减，结果算得再准也解释不了差异。分母为零或者调整表缺失，暂停这项比较。</p>
+<p><strong>建议的处置</strong>　在示例口径下，收入 1,000 万元，调整后的申报额 910 万元。差额 90 万元。若 60 万元已由补充材料解释，剩下 30 万元仍单列。解释进度不覆盖原始值。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-Abrigo">查第一份材料</a>　·　<a href="#doc-MoodysCreditLens">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>同样的金额可能因输入修订或规则修订产生不同结论。锁住一项再变另一项，逐版本回算。厂商案例不披露底层数值类型。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取数定义、阈值与生效版</td>
+<td>主体、期间、单位、取数版本</td>
+<td>两笔观察、调节项、差额</td>
+<td>算式给结果，客户经理解释</td>
+<td>找反证，不能补造分母</td>
+<td>旧案、新案、等号和零收入</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V09。要维护版次和输入快照。若现有三处回读一致，只保留回归用例。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-关系穿透与担保"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>04　两份材料都写了 500 万，需不需要相加？</h1>
+<p>2026-12-13　·　E-ENT-06 / E-BANK-01　·　产品规格 SUB-06　·　REQ-PAPER-05</p>
+<p>审计附注和征信同时提及一笔担保。按债务人、担保人、债权人、合同号、余额日查两条记录。</p>
+<p><strong>失败样例</strong>　一份是合同上限，一份是同笔余额。或反担保针对担保人的追偿安排。把金额相加会误报，按金额去重又可能漏掉另一笔。</p>
+<p><strong>建议的处置</strong>　先列主债务和各方角色，再核担保与反担保分别指向什么。审计附注、征信、企业自报融资表并排，保留冲突交经办人处理。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-Sayari">查第一份材料</a>　·　<a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>两条路径出现同一主体可能是循环，也可能是候选扩展。没有担保原件，不能由股权路径认定担保关系。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>关系方向、数量类型、时点</td>
+<td>合同、附注、征信、自报表</td>
+<td>债务、保证、反担保分列</td>
+<td>经理核实后才纳入敞口</td>
+<td>提示漏项与重复，不自动相加</td>
+<td>环、截断、同额异债与一债多证</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V06、V07、V10。路径越长复核成本越高。若多走一层仍无新增有效关系，保留按需展开和截断提示。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-AI成文与证据评估层"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>05　链接能打开，为什么还不能写进报告？</h1>
+<p>2026-12-13　·　E-HEB-01 / E-AI-01 / E-ENT-06　·　产品规格 SUB-06　·　REQ-PAPER-07/08、REQ-RULE-03</p>
+<p>经理从报告句子点开数字，左右核对原文与来源时间。AI 同时找一份可能推翻这句话的证据。</p>
+<p><strong>失败样例</strong>　原文能找到 75，记录日期也能找到 2024 年。带数值的记录却在 2019 年，原文还有区间。</p>
+<p><strong>建议的处置</strong>　允许写“2019 年采集的记录载明股份区间为 75% 至 100%”。保留 2024 年未提供新比例的说明。不能自行收窄区间。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-Hebbia">查第一份材料</a>　·　<a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>链接可能指向同一实体的另一份记录。跳到正确页面和证明整句话是两道独立检查。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>句子、引用、修订号</td>
+<td>原件页与引用快照</td>
+<td>一个判断可依赖多份证据</td>
+<td>经办人采信或退回</td>
+<td>指出哪几个字超出证据</td>
+<td>同值异期、区间与原件撤回</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V03、V05、V10。额外审查会多打断经理。若新增检查没有多发现错误，沿用原有规则。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-作业流与导出门禁封存"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>06　经理按下确认后，哪个版本送到了审批人手里？</h1>
+<p>2026-12-13　·　E-NC-01 / E-YU-01 / E-SUN-01　·　产品规格 SUB-07　·　REQ-EXP-01/02/03/04</p>
+<p>客户经理确认本案底稿，按模板要求完成复核，再请求生成正式版本。保留材料、规则和报告的版本对应。</p>
+<p><strong>失败样例</strong>　签字后新材料到达，或者送件请求超时。前者需识别哪些结论已受影响，后者不能凭页面提示认定对方是否收到。</p>
+<p><strong>建议的处置</strong>　检查未处理的阻断项、高风险及未确认草稿。生成和接收分别留凭据。回执未知先查状态，同一业务请求只能形成一次有效交接。</p>
+<h2>证据能回答哪一步</h2>
+<p><a href="#doc-%E5%AE%87%E4%BF%A1%E9%95%BF%E4%BA%AE">查第一份材料</a>　·　<a href="#doc-nCino">查第二份材料</a>　·　<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">本行需求出处与版本</a></p>
+<p>银行可能用接口，也可能靠人工收件。厂商公开目录不证明目标行已提供去重或回执接口。</p>
+<h2>评审时摊开这六项</h2>
+<table>
+<thead>
+<tr>
+<th>定义与版本</th>
+<th>输入</th>
+<th>对象关系</th>
+<th>谁能改变状态</th>
+<th>AI 能做什么</th>
+<th>要复现什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>案卷版、模板版、请求号</td>
+<td>底稿、规则指纹与接收回执</td>
+<td>定稿、修订、送件分开</td>
+<td>有权人员确认，接收方回执</td>
+<td>汇总变更，不能代签或导出</td>
+<td>撤件、越权、重试与历史重放</td>
+</tr>
+</tbody></table>
+<p><strong>如何决定是否采用</strong>　V09 及下方交接演练。联调需配合行内系统。已有回执能查清结果就复用，未具备时先保留人工登记。</p>
+<h3>交接演练（待联调）</h3>
+<p>固定一份已签定稿及请求号。首次应取得一份接收回执。第二次模拟首个响应丢失，按原请求号查收件记录后重试，接收方有效记录应仍为一份。第三次只撤回一条关键引用，重试前须提示人工复核，原定稿保留。另用无权限的助手请求正式导出，预期无新版本。分别核对版本、接收次数、操作者与拒绝原因。</p>
+<p><a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六视角对照</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-六视角研究矩阵"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>07　客户经理遇到的六种问题，分别由谁解决</h1>
+<p><a href="%E5%85%AD%E8%A7%86%E8%A7%92.csv">下载六视角 CSV</a> · <a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">来源索引</a> · <a href="%E7%AB%9E%E5%93%81%E7%9F%A9%E9%98%B5.csv">八组竞品在十个维度上的证据</a></p>
+<p><strong>读法</strong>　按行走一次办案动作。以下是银行工作台的设计建议。第一列可回到业务问题、来源、替代解释和放弃条件。表中没有推断厂商采用什么服务架构。DDD 指领域驱动设计，这里看谁有权改变业务状态。Harness 指运行控制和可复现的检查。</p>
+<table>
+<thead>
+<tr>
+<th>办案步骤</th>
+<th>元模型</th>
+<th>数据集成</th>
+<th>本体</th>
+<th>DDD</th>
+<th>大模型</th>
+<th>Harness</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#doc-%E8%BA%AB%E4%BB%BD%E4%B8%8E%E5%8F%97%E7%9B%8A%E6%89%80%E6%9C%89%E4%BA%BA">身份与受益所有人</a></td>
+<td>角色类型、判断版本</td>
+<td>本次获取、供应商更新、人工采用分列</td>
+<td>人、企业、任职、控制与受益路径</td>
+<td>查询经授权触发，客户经理认定</td>
+<td>列同名差异，不替人确认</td>
+<td>保留候选和拆回记录</td>
+<td>V01、V02</td>
+</tr>
+<tr>
+<td><a href="#doc-%E6%96%87%E6%A1%A3%E6%99%BA%E8%83%BD%E4%B8%8E%E4%BA%94%E7%AE%A1%E9%81%93">文档智能与五管道</a></td>
+<td>材料类型、解析版本</td>
+<td>原件指纹、页、坐标、检测状态</td>
+<td>文档、摘录、字段候选</td>
+<td>经办人逐条核对冲突</td>
+<td>标出疑点和原文，缺项留空</td>
+<td>正确抽取、缺测、漏检分别计数</td>
+<td>V04、V05</td>
+</tr>
+<tr>
+<td><a href="#doc-%E7%A1%AE%E5%AE%9A%E6%80%A7%E5%8B%BE%E7%A8%BD%E4%B8%8E%E7%BC%BA%E8%AF%81%E5%81%9C%E7%AE%97">确定性勾稽与缺证停算</a></td>
+<td>取数定义、阈值与生效版</td>
+<td>主体、期间、单位、取数版本</td>
+<td>两笔观察、调节项、差额</td>
+<td>算式给结果，客户经理解释</td>
+<td>找反证，不能补造分母</td>
+<td>旧案、新案、等号和零收入</td>
+<td>V09</td>
+</tr>
+<tr>
+<td><a href="#doc-%E5%85%B3%E7%B3%BB%E7%A9%BF%E9%80%8F%E4%B8%8E%E6%8B%85%E4%BF%9D">关系穿透与担保</a></td>
+<td>关系方向、数量类型、时点</td>
+<td>合同、附注、征信、自报表</td>
+<td>债务、保证、反担保分列</td>
+<td>经理核实后才纳入敞口</td>
+<td>提示漏项与重复，不自动相加</td>
+<td>环、截断、同额异债与一债多证</td>
+<td>V06、V07、V10</td>
+</tr>
+<tr>
+<td><a href="#doc-AI%E6%88%90%E6%96%87%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%AF%84%E4%BC%B0%E5%B1%82">AI成文与证据评估层</a></td>
+<td>句子、引用、修订号</td>
+<td>原件页与引用快照</td>
+<td>一个判断可依赖多份证据</td>
+<td>经办人采信或退回</td>
+<td>指出哪几个字超出证据</td>
+<td>同值异期、区间与原件撤回</td>
+<td>V03、V05、V10</td>
+</tr>
+<tr>
+<td><a href="#doc-%E4%BD%9C%E4%B8%9A%E6%B5%81%E4%B8%8E%E5%AF%BC%E5%87%BA%E9%97%A8%E7%A6%81%E5%B0%81%E5%AD%98">作业流与导出门禁封存</a></td>
+<td>案卷版、模板版、请求号</td>
+<td>底稿、规则指纹与接收回执</td>
+<td>定稿、修订、送件分开</td>
+<td>有权人员确认，接收方回执</td>
+<td>汇总变更，不能代签或导出</td>
+<td>撤件、越权、重试与历史重放</td>
+<td>V09 及下方交接演练</td>
+</tr>
+</tbody></table>
+<h2>各家公开材料能讲到哪一层</h2>
+<p>下表和上表回答不同问题。这里记证据，到产品自述为止。空格用“—”表示本轮没有足够证据。宇信、长亮分列，因此是八组九行。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>元模型</th>
+<th>数据集成</th>
+<th>本体</th>
+<th>职责</th>
+<th>大模型</th>
+<th>运行控制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sayari · E-ENT-06/07、E-AI-01</td>
+<td>关系值和属性</td>
+<td>来源、采集日</td>
+<td>主体、候选、股东路径</td>
+<td>归并策略有说明，写权限未知</td>
+<td>厂商介绍评估输出</td>
+<td>查询深度、截断标记</td>
+</tr>
+<tr>
+<td>企查查 · E-QCC-01</td>
+<td>返回分支</td>
+<td>名称或代码</td>
+<td>人、股权路径</td>
+<td>—</td>
+<td>—</td>
+<td>命中标志及判定理由</td>
+</tr>
+<tr>
+<td>Ocrolus · E-OCR-01</td>
+<td>文档类型与状态</td>
+<td>上传文档编号</td>
+<td>文档与表单</td>
+<td>—</td>
+<td>—</td>
+<td>处理与缺测状态</td>
+</tr>
+<tr>
+<td>Hebbia · E-HEB-01</td>
+<td>—</td>
+<td>历史备忘录</td>
+<td>—</td>
+<td>—</td>
+<td>信贷先例检索</td>
+<td>来源链接，未测定位</td>
+</tr>
+<tr>
+<td>宇信 · E-YU-01</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>信贷作业产品目录</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>长亮 · E-SUN-01</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>综合信贷产品目录</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>nCino · E-NC-01</td>
+<td>—</td>
+<td>集中文件</td>
+<td>—</td>
+<td>年审和备忘录</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Abrigo · E-AB-01</td>
+<td>—</td>
+<td>统一录入</td>
+<td>担保人参与分析</td>
+<td>经办人分析</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CreditLens · E-MO-01</td>
+<td>—</td>
+<td>租金明细标准化</td>
+<td>物业与组合</td>
+<td>交易跟踪</td>
+<td>—</td>
+<td>数据质量规则</td>
+</tr>
+</tbody></table>
+<h2>从哪里继续查</h2>
+<p>产品看<a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">视频与原图</a>，架构看<a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">接口字段</a>，开源、学术和专利看<a href="#doc-%E5%AE%9E%E4%BD%93%E6%B6%88%E6%AD%A7%E7%9A%84%E6%8A%80%E6%9C%AF%E8%AF%81%E6%8D%AE">实体消歧的技术证据</a>，产业看 <a href="#doc-nCino">Emprise</a>、<a href="#doc-Abrigo">Cadiz</a> 和 <a href="#doc-MoodysCreditLens">Southern First</a> 三份厂商客户案例。客户故事不能充当本行收益基线。</p>
+<p><a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">全局图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合研究报告</a></p>
+</article></section><section class="view" id="doc-全局架构与元模型"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>08　从外部查询到本案签字</h1>
+<p>两张图都围绕“这个股东到底持有多少股份”。实线只表示有记录可查的字段关系或接口输入输出。虚线是我们提出的业务联系和验收建议。图里的节点无需分别建设成服务。</p>
+<h2>图一　一次请求经过哪些人和系统</h2>
+<p><img src="data/%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%86%99%E5%85%A5.svg" alt="查询、采信、退回与送件"></p>
+<table>
+<thead>
+<tr>
+<th>图上编号</th>
+<th>依据</th>
+<th>如何读</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A1、A2</td>
+<td><a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">E-ENT-06</a></td>
+<td>以主体编号查路径。沿返回路径读关系里的多条值，第二步不要求再次调用接口</td>
+</tr>
+<tr>
+<td>H1、H2、H3</td>
+<td><a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">E-BANK-01</a> 与 V01、V10</td>
+<td>记录查询范围，向经理展示路径，保存时带上原始引用。三条向下的线表示信息依赖，<strong>只有 H5 授权成功才写入</strong></td>
+</tr>
+<tr>
+<td>H4、H5</td>
+<td>V02、V07</td>
+<td>AI 交候选，客户经理选择采用或退回。案卷校验身份、权限及底稿版次，通过后写入本案。并发变化时展示差异再确认</td>
+</tr>
+<tr>
+<td>H6、H7</td>
+<td>V06、V08</td>
+<td>查询失败、只得部分、疑似同名或证据冲突分开处理。未查全时不给否定结论</td>
+</tr>
+<tr>
+<td>H8</td>
+<td><a href="#doc-%E4%BD%9C%E4%B8%9A%E6%B5%81%E4%B8%8E%E5%AF%BC%E5%87%BA%E9%97%A8%E7%A6%81%E5%B0%81%E5%AD%98">交接演练</a></td>
+<td>经办或复核人员按权限确认定稿。生成文件与对方收件各有记录</td>
+</tr>
+</tbody></table>
+<h2>图二　什么跟着关系，什么跟着案件</h2>
+<p><img src="data/%E5%AF%B9%E8%B1%A1%E4%B8%8E%E7%89%88%E6%9C%AC.svg" alt="主体、关系、多条证据、采信与定稿版次"></p>
+<table>
+<thead>
+<tr>
+<th>图上编号</th>
+<th>证据或试验</th>
+<th>对象和约束</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M1、M2</td>
+<td>E-ENT-06/07</td>
+<td>路径关联两个主体。一条关系可以带多个记录值，某次空属性不刷新旧比例的日期</td>
+</tr>
+<tr>
+<td>M3、M6、M8</td>
+<td>H-09、V09</td>
+<td>一家企业可以有多案，每个案卷锁定适用的本行版。试算另选版本不改变案卷</td>
+</tr>
+<tr>
+<td>M4、M5、M7</td>
+<td>E-DOC-01、V05、V10</td>
+<td>关系产生待核问题，记录提供引用。采信判断可引用多条证据，一条证据也能支持多个判断。换件后重新评估受影响的判断</td>
+</tr>
+<tr>
+<td>M9、M10</td>
+<td>E-NC-01、V07</td>
+<td>定稿时冻结当时依据。下次续贷可查旧判断，新材料须重新确认</td>
+</tr>
+</tbody></table>
+<h2>为什么底稿得比报告多记一点</h2>
+<p><strong>定义层</strong>（T-Box）规定哪些对象可以建立关系、哪些属性要记录单位和时间、哪些规则可配置以及谁能做什么动作。<strong>本案底稿</strong>记录某家企业在某次调查中拿出了哪份材料、出现了什么矛盾、谁依据哪一版规则作出判断。</p>
+<p>材料类型是收件视图。78 类材料给出预期证据，具体文件可以是一份、几份或一份混合文件。关系图保留企业、自然人、合同、融资和抵质押物之间的业务联系。字段背后再挂表格位置、原文、照片及可得的拍摄时间地点。现场照片能说明拍到的情况，不能靠照片认定产权。</p>
+<p>报告模板是使用视图。逻辑（Logic）负责检查可比性、计算差额、识别缺口。动作（Action）把补件、确认、撤回和定稿交给有权限的人。同一项已采信收入可以支持多节报告。原件更正时，按引用找回受影响的段落。若经理退回一句话，工作台应能指出该补哪份材料。</p>
+<p><a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">查看接口原例</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">对照试验</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-实体消歧的技术证据"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>09　同一个人，还是同一个名字？</h1>
+<p><strong>要决定的事</strong>　客户经理查到两个姓名接近的股东，工作台该把两人的关系合起来吗？本轮建议展示匹配理由，保留原始身份与路径。合并本案主体另行授权。先用 V01、V02 检验新增有效线索是否抵得过误并与复核成本。</p>
+<h2>六种入口，围绕一个失败</h2>
+<table>
+<thead>
+<tr>
+<th>入口</th>
+<th>2026-12-13 查到的材料</th>
+<th>能回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品 E-ENT-03</td>
+<td><a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">教程 08</a></td>
+<td>年月和完整日期可以并排核对。两者相容也不能据此认定同一人</td>
+</tr>
+<tr>
+<td>架构 E-ENT-06/07</td>
+<td><a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">公开接口和数据模型</a></td>
+<td>候选扩展影响路径。检索到、归入同一实体、被本案采信是三件事</td>
+</tr>
+<tr>
+<td>开源 E-OSS-01</td>
+<td><a href="https://github.com/megagonlabs/ditto/blob/52985564a93fb11308439516d3e17a033d43ec8f/matcher.py#L92-L148">Ditto 的推理代码</a></td>
+<td>输出的高分究竟表示哪一类</td>
+</tr>
+<tr>
+<td>学术 E-PAPER-01</td>
+<td><a href="https://arxiv.org/pdf/2004.00584#page=7">Ditto 论文，表 5 与第 4.4 节</a></td>
+<td>不同类型的成对记录上，统一指标会掩盖什么</td>
+</tr>
+<tr>
+<td>专利 E-PAT-01</td>
+<td><a href="https://patents.google.com/patent/US20250165857A1/en#claims">US20250165857A1，权利要求</a></td>
+<td>产生匹配、加入集合、产生代表记录如何拆开</td>
+</tr>
+<tr>
+<td>产业 E-AB-01</td>
+<td><a href="#doc-Abrigo">Abrigo 客户案例</a></td>
+<td>多家公司和担保人会一起进入分析。案例没有披露其实体匹配方法</td>
+</tr>
+</tbody></table>
+<h2>一个容易读反的分数</h2>
+<p><strong>源码事实</strong>　固定 Ditto 提交 <code>52985564a93fb11308439516d3e17a033d43ec8f</code>。在 <code>matcher.py</code> 第 100–106 行，分类器用类别 1 的概率和阈值比较，未传阈值时取 0.5，等于阈值分到 0。第 143–148 行输出的 <code>match_confidence</code> 则取<strong>预测类别</strong>的分数。另有<a href="https://github.com/megagonlabs/ditto/blob/52985564a93fb11308439516d3e17a033d43ec8f/matcher.py#L177-L230">验证集选阈值的入口</a>。</p>
+<p><strong>手算反例</strong>　若两个类别的概率分别是 0.97 和 0.03，默认阈值下结果为 0，输出置信度仍是 0.97。单看置信度超过 0.9 就归并，会把明确的负例当正例。这是沿代码手算，未训练或运行模型。验收时正负两类都要给高分样例，保留标签、阈值和模型版。</p>
+<p><strong>论文事实</strong>　论文表 5 的结构化 Fodors–Zagats 数据上，既有基线和完整方法的 F1 同为 100。Dirty Walmart–Amazon 一行则从 53.8 到 85.69。作者还比较了去掉增强等组件的变体。不同数据集的收益差异很大。精确率和召回率的调和平均数 F1 没有单独反映一个错误合并污染了几份报告。V02 另计拆回后残留引用数。不能用商品或论文数据给银行自然人匹配设上线门槛。</p>
+<h2>一份专利里，哪一步才改变了身份</h2>
+<p><strong>原文范围</strong>　Palantir 的美国公开申请 US20250165857A1。以下按公开文本对读，未判断授权范围、产品采用情况或法律风险。</p>
+<table>
+<thead>
+<tr>
+<th>权利要求</th>
+<th>拆开的必要动作</th>
+<th>与本案的差别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>独立项 1，方法</td>
+<td>管理含记录类型的本体。维护源记录和目标记录，目标建立含向量的语义表示。检测新增，比较得到匹配集，将新增记录分到匹配项对应的簇，选择并输出代表记录</td>
+<td>只展示两位候选人，无法证明已经归簇或选代表</td>
+</tr>
+<tr>
+<td>独立项 13，系统</td>
+<td>存储器和处理器执行上述记录维护、语义比对、分簇、选代表及输出</td>
+<td>界面看不到这些执行部件</td>
+</tr>
+<tr>
+<td>独立项 20，存储介质</td>
+<td>指令令处理器完成相应的两组记录维护、匹配、分簇和输出</td>
+<td>产品截图无法证明该指令链</td>
+</tr>
+<tr>
+<td>从属项 7、10、12</td>
+<td>分别涉及用户确认反馈、改派后重选两簇代表并改进后续处理、保存为新版本</td>
+<td>三项附加条件须分开读，不能一并当成独立项 1 的前提</td>
+</tr>
+</tbody></table>
+<p><strong>推断和替代解释</strong>　保留归并前的来源，可能使误并拆回更容易。另一种实现是一直保留两份主体，仅在查询时扩展两人的路径。两种做法都可能在屏幕上画出同一张关系图。应在撤销候选后检查主体编号、原始记录归属、路径和已签报告，单看节点数量无从区分。</p>
+<p><strong>对我们产品的取舍</strong>　经理在本案点“这两条说的是同一人”，先记下本次判断、证据与适用范围。若要改变其他案件或全行匹配规则，走另一次复核。成本是日后需要管理撤回和受影响的引用。若只读扩展已满足查证需要，暂不建跨案自动归并。</p>
+<p><a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">两张全局图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证计划</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">返回综合报告</a></p>
+</article></section><section class="view" id="doc-Sayari"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>01　Sayari｜外部调查能给银行留下什么</h1>
+<p><a href="data/%E5%9B%BE%E5%83%8F%E7%B4%A2%E5%BC%95.csv">逐图索引</a></p>
+<p>2026-12-13　·　E-ENT-01 至 07、E-ONT-01、E-AI-01　·　A 接口，B 产品介绍，C 教程画面</p>
+<p>一位股东有多少个名字、出现在哪份登记里、最后一次见于何时，适合交给查询系统。要在今年的贷款里认定他的身份，还得看原件支持到什么程度。先读<a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">接口反例</a>，再看<a href="#doc-Sayari%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1">模型设计</a>、<a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">操作页面</a>和<a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">十二段教程</a>。</p>
+<h2>官网如何介绍产品</h2>
+<p><a href="https://sayari.com/products/">产品页</a>列出 Graph、Signal 等入口。<a href="https://sayari.com/foundation/world-model">世界模型</a>介绍原始记录和知识图谱。<a href="https://sayari.com/foundation/ontology">Ontology</a>介绍调查技能和常见推理错误。<a href="https://sayari.com/foundation/superconductor">Superconductor</a>给出判断、理由、来源与建议升级人工的例子。下列规模和部署说明均按厂商口径，不能换算为实际召回率。</p>
+<figure><img src="data/screenshots/sayari/home.png" alt="Sayari 首页" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 1　首页：Investigate. Screen. Resolve. Monitor.；12B+/550M+/650M+/250+ 口径（来源：sayari.com）</figcaption></figure>
+
+<figure><img src="data/screenshots/sayari/world-model.png" alt="Commercial World Model" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 2　World Model：Source Documents → Knowledge Graph → Ontology 三层，含确定性+概率性双路径与"预解析基底"（来源：sayari.com/foundation/world-model）</figcaption></figure>
+
+<figure><img src="data/screenshots/sayari/ontology.png" alt="Judgment Ontology" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 3　Ontology：7 项技能、13 类陷阱、67,000+ 标注决策，GREEN/AMBER/RED 判定（来源：sayari.com/foundation/ontology）</figcaption></figure>
+
+<figure><img src="data/screenshots/sayari/superconductor.png" alt="Superconductor 评估层" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 4　Superconductor：模型无关的评估层，可 API/sidecar 接入，GREEN/AMBER/RED + 理由 + 来源 + 下一步（来源：sayari.com/foundation/superconductor）</figcaption></figure>
+
+<figure><img src="data/screenshots/sayari/graph.png" alt="Graph 实体消歧与所有权" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 5　Graph：实体消歧、关系映射与所有权情报，可加供应链/地理图层（来源：sayari.com/platform/graph）</figcaption></figure>
+
+<figure><img src="data/screenshots/sayari/signal.png" alt="Signal 风险筛查数据" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 6　Signal：制裁、出口管制与监管筛查数据，合并并解析到世界模型（来源：sayari.com/platform/signal）</figcaption></figure>
+
+<h2>与操作界面的区别</h2>
+<figure><img src="data/screenshots/sayari/app/cover.jpg" alt="Sayari Graph Tutorial 视频封面" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 A　官方 Graph 教程封面（1280×720，来源：youtube.com/watch?v=rmf_zdAOJZc）</figcaption></figure>
+
+<p>图 A 仅为<a href="https://www.youtube.com/watch?v=rmf_zdAOJZc">公开教程封面</a>。另见<a href="https://d3bql97l1ytoxn.cloudfront.net/app_resources/298174/documentation/878305_en.pdf">历史用户手册</a>。画面和产品页用途不同。前者能核对按钮和字段，后者能核对厂商如何介绍自己的方法。</p>
+<h2>给授信产品的建议</h2>
+<p>先保留原始记录和路径，再讨论是否自动采用。把模型答得很肯定但证据来自两期的情况加入复核样例。评估服务能否降低错误采信，交 V03 比较。数据查询是否扩大到疑似同一主体，交 V01 比较。不要把营销示例里的置信数字、技能数量或分档直接当成本行的判断规则。</p>
+<p><a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a> · <a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">证据来源</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a></p>
+</article></section><section class="view" id="doc-Ocrolus"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>02　Ocrolus｜没有风险信号，还是文档没处理完？</h1>
+<p>2026-12-13 · E-OCR-01 · A/B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://docs.ocrolus.com/reference/documentanalysis-definition">DocumentAnalysis 字段表</a>把上传文档编号和检测状态分开。检测对象可能是对账单、工资单或表单。图片型 PDF 有些文件篡改信号可能不可用。<a href="https://docs.ocrolus.com/docs/detect-signals">信号解释</a>可用于了解返回项。没有本行样本的准确率。</p>
+<h2>放回办案现场</h2>
+<table>
+<thead>
+<tr>
+<th>检测状态</th>
+<th>工作台可以怎样回应（建议）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PENDING</td>
+<td>保留待办，稍后按同一文档编号取结果</td>
+</tr>
+<tr>
+<td>COMPLETED</td>
+<td>打开具体信号和覆盖范围，再判断是否需要核查</td>
+</tr>
+<tr>
+<td>UNABLE_TO_PROCESS</td>
+<td>说明处理失败，请经办人换件或手工检查</td>
+</tr>
+<tr>
+<td>UNSUPPORTED</td>
+<td>提示格式不支持，保留原件和原因</td>
+</tr>
+<tr>
+<td>DELETED</td>
+<td>确认当前引用是否还有效，不能沿用旧结论</td>
+</tr>
+</tbody></table>
+<h2>复核建议与边界</h2>
+<p>一份流水如果金额提取得很准，却没有运行相关检测，不能把空结果显示成“核验通过”。另一种可能是检测已完成且确实无命中。先看状态，再核具体信号是否适用。V04 分母须包含无法处理的材料，同时单列可检测子集。缺测量大就缩小试点。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-Hebbia"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>03　Hebbia｜一份旧的授信意见，能回答今天的问题吗？</h1>
+<p>2026-12-13 · E-HEB-01 · B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://www.hebbia.com/blog/how-private-credit-teams-use-hebbia">私募信贷使用场景</a>介绍把投资委员会的历史备忘录整理到一起，按交易特征查找先例，展示带来源链接的表格或文字。另见 <a href="https://www.hebbia.com/blog/introducing-matrix-the-interface-to-agi">Matrix 产品介绍</a>。</p>
+<h2>放回办案现场</h2>
+<p>客户经理接手续贷，先问“上次为什么没有采信客户的收入解释”。检索旧意见能找到曾经查过的问题。复核人还要拨回当时引用的底稿，看看那份文件后来是否出了更正版。</p>
+<h2>复核建议与边界</h2>
+<p>链接可能止于备忘录，也可能继续定位到附件段落。公开案例没有证明每个数字都能跳到正确坐标。V05 同时测旧页、同页更正版与无权限场景。如果只能回到旧意见，就标为调查线索，别给它当期证据的外观。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-企查查"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>04　企查查｜返回一个姓名，能填到哪一栏？</h1>
+<p>2026-12-13 · E-QCC-01 · A · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://openapi.qcc.com/dataApi/1003">受益所有人接口 1003</a>接受企业名称或统一社会信用代码。下表保留文档原拼写。字段含义只适用于该页所述接口，不能据此制定银行认定标准。</p>
+<h2>放回办案现场</h2>
+<table>
+<thead>
+<tr>
+<th>读到的位置</th>
+<th>能判断什么</th>
+<th>还要问什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FindMatched</td>
+<td>按接口定义是否存在直接或间接控股的企业受益股东</td>
+<td>查询本身是否成功，有无完整返回</td>
+</tr>
+<tr>
+<td>BreakThroughList</td>
+<td>人名、类型、总持股比例及 Calculation 计算过程</td>
+<td>同一人多条路径是否重叠</td>
+</tr>
+<tr>
+<td>DetailInfoList</td>
+<td>Level、Path、各层比例</td>
+<td>每一层主体与材料如何对应</td>
+</tr>
+<tr>
+<td>OperName、BenifitType、Position、Remark</td>
+<td>未按设定比例穿透出自然人时，仍可能返回人员和判定理由</td>
+<td>该姓名为何出现，有没有独立的控制依据</td>
+</tr>
+</tbody></table>
+<h2>复核建议与边界</h2>
+<p>模拟返回 FindMatched=N 且 OperName 有值。把姓名放到“待查任职人”，保留供应商原始理由。若另有股权路径，可另行认定。V01 和 V07 复查人名相同但依据不同的两组记录。不能把返回失败、未穿透和确无此关系混在一起。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-宇信长亮"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>05　宇信科技 / 长亮科技｜报告送出以后，哪一方知道办完了？</h1>
+<p>2026-12-13 · E-YU-01 / E-SUN-01 · B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://www.yusys.com.cn/solution-detail/146.html">宇信信贷作业平台</a>与<a href="https://www.yusys.com.cn/solution-detail/139.html">综合信贷系统</a>列出业务入口。长亮的<a href="https://www.sunline.cn/service.html">服务目录</a>列出综合信贷、小微信贷和银行贷款业务系统。<a href="https://www.sunline.cn/u_file/fileUpload/2026-04/15/2026041596007.pdf#page=15">长亮 2025 年报</a>还披露信贷相关项目。两家分别取证，不能用一家补另一家的功能。</p>
+<h2>放回办案现场</h2>
+<p>试想工作台生成正式报告，提交后网络超时。经办人最关心“对面到底收到了没有”。能看到信贷系统产品名，不足以回答这个问题。交接可能是接口送件，也可能由人上传。</p>
+<h2>复核建议与边界</h2>
+<p>分别向目标行核对案件号、报告版号、接收状态和补送规则。用一份已接收但回执延迟的报告作反例。若存在按业务号查回执的现成入口，优先复用。没有接口时保留人工核对记录。见专题 06，联调待做。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-nCino"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>06　nCino｜年审时，哪些材料可以沿用？</h1>
+<p>2026-12-13 · E-NC-01 · B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino">Emprise Bank 案例</a>提到商业银行业务从 2020 年开始采用相关方案，2021 年扩展至组合分析、年度复核和授信备忘录等。原文另有零售贷款自动决策数据，不能拿来估算对公授信效率。</p>
+<h2>放回办案现场</h2>
+<p>上一年客户经理核过一次担保余额，今年的经理看到相同的数字，可以沿用去年的文件位置，却仍要核对本期余额。案例未交代旧值如何复制，也可能只是把文件集中供人查看。</p>
+<h2>复核建议与边界</h2>
+<p>新旧案并排看同一数字，要求新经理辨认材料日期、上次确认人和本次确认状态。V05 若已有年审界面能说明这些信息，就不另建第二份清单。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-Abrigo"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>07　Abrigo｜两位经理算出来的现金流为什么不一样？</h1>
+<p>2026-12-13 · E-AB-01 · B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p>在 <a href="https://www.abrigo.com/success-stories/bank-of-cadiz-and-trust-credit-risk-solution/">Bank of Cadiz and Trust 案例</a>中，银行面临分散分析造成的不一致。厂商介绍了统一录入和叙述报告，受访者谈到涉及多家有限责任公司与担保人的综合现金流分析。</p>
+<h2>放回办案现场</h2>
+<p>一种解释是软件减少了差异，另一种是银行要求所有经办人采用统一流程。案例没有把两项影响拆开，也没有公开算术精度或内部抵销算法。</p>
+<h2>复核建议与边界</h2>
+<p>同一笔债务在两个主体下出现，先让两名经理独立填写，再比较主体范围与抵销依据。若换统一表单就能消除差异，先沿用现有计算。若输入相同、结果仍不同，再取公式和版本核查。见专题 03、04。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-MoodysCreditLens"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>08　Moody’s CreditLens｜先对数据，再谈评级</h1>
+<p>2026-12-13 · E-MO-01 · B · 公开资料，未实测租户</p>
+<h2>一手材料</h2>
+<p><a href="https://www.moodys.com/web/en/us/hosted-assets/cl-cre-southern-first-case-study.pdf#page=3">Southern First 案例，第 3 页起</a>将数据质量规则、交易跟踪、物业和组合分析列为不同项目，列举净经营收入、偿债覆盖率和贷款价值比等指标，也提到租金明细的标准化处理。</p>
+<h2>放回办案现场</h2>
+<p>案例表明这些业务问题值得一起核对。它没有给出版本锁定、舍入方式或具体部署的权限表。效率变化也可能来自客户整理数据和调整流程。</p>
+<h2>复核建议与边界</h2>
+<p>准备两版租金明细，只改一处起租日，看哪些指标、报告和待办变化。旧报告能否重现当时口径，须独立验证。V09 用表税差额说明同一种版本问题，未测试 CreditLens。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证设计</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-Sayari模型设计"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>09　Sayari 模型设计｜一个值归谁，一次判断归谁</h1>
+<p>2026-12-13　·　<a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">接口逐项核对</a> · <a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">操作页面</a> · <a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">教程拆解</a></p>
+<p>给股东关系加一个百分比和一个更新时间，看上去方便，代价是难以回答“这次更新的是关系，还是比例”。同一条关系的两次采集可以给出不同内容。建模时先找出每项信息属于哪个对象。</p>
+<h2>一、哪些结构有公开依据</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>可观察的结构</th>
+<th>解释边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主体</td>
+<td>多组标识符与名称，另有疑似同一主体候选。E-ENT-03、07</td>
+<td>部分记录可归到同一主体，候选画面只展示尚不能确认的部分</td>
+</tr>
+<tr>
+<td>关系</td>
+<td>有方向和类型。Get Entity 文档分列观测和起止字段。E-ENT-06</td>
+<td>不同接口字段集不同。所有权、表决权、董事任职不能互相替代</td>
+</tr>
+<tr>
+<td>关系下的一条值</td>
+<td>记录号、采集日和可能为空的属性集合。E-ENT-06</td>
+<td>末次观测不能自动成为每项历史属性的截至日</td>
+</tr>
+<tr>
+<td>原文与来源</td>
+<td>Records、References、逐页文本及分析师来源。E-DOC-01、E-ENT-03</td>
+<td>能检索不保证每个字段都有原文坐标，更不说明客户可直接改公共图</td>
+</tr>
+<tr>
+<td>评估</td>
+<td>官网展示判断、来源、理由、转交人工的建议。E-AI-01</td>
+<td>未见写权限、服务拓扑或完整运行日志</td>
+</tr>
+</tbody></table>
+<h2>二、三条值得追问的架构推断</h2>
+<table>
+<thead>
+<tr>
+<th>厂商表述或画面</th>
+<th>推断</th>
+<th>替代解释</th>
+<th>能分辨的证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://sayari.com/foundation/world-model">World Model</a> 提及确定性与概率性处理</td>
+<td>两路解析可能分别产出有来源的候选</td>
+<td>也可能在同一流程按材料走不同步骤</td>
+<td>同一来源发生冲突时的处理日志和取值历史。不能断言原件永久保存或物理隔离</td>
+</tr>
+<tr>
+<td><a href="https://sayari.com/foundation/ontology">Ontology</a> 提到 7 项技能、13 类陷阱和 67,000 条标注决策</td>
+<td>调查过程可能受显式规则约束</td>
+<td>分类也可能用于训练或评测</td>
+<td>取一条失败样本，查看改变规则版本后哪一步发生变化。上述数量均为厂商自述</td>
+</tr>
+<tr>
+<td><a href="https://sayari.com/foundation/superconductor">Superconductor</a> 宣传 API 和 sidecar 部署</td>
+<td>评估可以独立于事实处理运行</td>
+<td>外置接入仍可能依赖共享服务，判断也可能由模型直接产生</td>
+<td>写权限表、拒绝响应和运行轨迹。不能由部署方式推断评估仅读或大模型只写理由</td>
+</tr>
+</tbody></table>
+<h2>三、把同一问题交给银行</h2>
+<p>对原件保留来源，对模型产出保留候选，对人保留采信动作。以“查无异常”为例，AI 可以指出哪些名单已查、覆盖何时截止、哪些路径依赖同名候选。若结果不完整，经办人应看到具体缺口。要把它写成肯定结论，需要补完相应核查。</p>
+<p><a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">请求架构与元模型两张图</a>分开标出接口事实和我方建议。V03 测新增核查有没有帮助，不可能反向证明厂商怎样实现。若现有规则已经发现同样的错误，保留样例即可。</p>
+<p><a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">证据索引</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-Sayari操作页面"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>10　Sayari 操作页面｜逐屏查什么</h1>
+<p><a href="data/%E5%9B%BE%E5%83%8F%E7%B4%A2%E5%BC%95.csv">逐图索引</a></p>
+<p>2026-12-13 · 旧教程及用户手册。图 1–6 是历史画面，图 7 是用户提供的对照示例。下列顺序供复核人阅读，未实测连续操作。</p>
+<h2>1　检索范围</h2>
+<p>E-EXT-01　核对查询范围。第三方来源与国家条件同时存在。无结果时先看过滤条件，不能直接得出“此企业不存在”。</p>
+<figure><img src="data/screenshots/sayari/app/03-search-advanced-third-party.png" alt="Sayari 高级检索与筛选 chips" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 1　检索视图：条件 chips（Country = Iran AND Source = Cedar Rose 3rd Party Data）、Entities/Records 双 tab、列头 Name/Identifier/Address/Contact、结果卡的 Source/Connection 计数与 Add to Graph（2020–2021 版 UI，来源：learn.sayari.com 存档，经 Wayback 取原图）</figcaption></figure>
+
+<h2>2　主体档案</h2>
+<p>E-ENT-04　References 显示记录名、来源和记录日期。要验证某一项股权，仍要找出具体哪份记录给了这个值。</p>
+<figure><img src="data/screenshots/sayari/app/01-dossier-references.png" alt="Sayari Dossier 左栏与 References" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 2　Dossier：左栏关系树按关系类型计数、References 以「记录名 + 来源 + 记录日期」三列落证据；顶部多标签页（实体 / 记录 / 检索）并行，主搜索框常驻（2020–2021 版 UI，2708×1366，来源：learn.sayari.com 存档）</figcaption></figure>
+
+<h2>3　关系探索</h2>
+<p>E-ENT-05　不同模板支持不同问题。筛选面板能显示距离，不等于系统已经找到全链。</p>
+<figure><img src="data/screenshots/sayari/app/02-explore-watchlist-pep.png" alt="Sayari Explore 面板" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 3　Explore → Watchlist/PEP：按关系与所有权扩网，先筛实体类型与距离，再一次性扫描并列出与制裁/政治人物相关的链路；CLEAR／SUBMIT 显式提交（2020–2021 版 UI，来源：learn.sayari.com 存档）</figcaption></figure>
+
+<h2>4　逐页原文</h2>
+<p>E-DOC-01　原文和提及的实体可以并排核对。被一篇文章提及不等于被它认定为股东。</p>
+<figure><img src="data/screenshots/sayari/app/05-record-text.png" alt="Sayari Record Text 视图" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 4　Record 视图：Document Text 逐页原文 + Entities Mentioned 计数，原文与解析结果并存（英文标题/波斯语原文，示例为伊朗官报）（2020–2021 版 UI，来源：learn.sayari.com 存档）</figcaption></figure>
+
+<h2>5　正文命中</h2>
+<p>E-DOC-01　先缩小命中范围。命中次数不可当作独立来源数，同一份记录可以重复出现名称。</p>
+<figure><img src="data/screenshots/sayari/app/04-records-filter-hits.png" alt="Sayari Records 检索与命中高亮" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 5　Records：按标识符检索得到 134 条记录，原文中命中的身份证号逐个加粗；右侧提供下载与翻译按钮，Expand All 一次展开全部命中段落（2020–2021 版 UI，来源：learn.sayari.com 存档）</figcaption></figure>
+
+<h2>6　关系画布</h2>
+<p>E-DOC-02　关系标签留在两端主体之间。担保调查还需核对主债务、方向与金额口径。</p>
+<figure><img src="data/screenshots/sayari/app/06-graph-relations.png" alt="Sayari Graph 关系图" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 6　Graph：WEI YAO 以 manager of 连到三家巴西华为系公司，公司之间以 shareholder of 相连；节点角标为连接数（来源：Sayari Graph User Guide PDF，2020 版）</figcaption></figure>
+
+<h2>7　两版演示的差异</h2>
+<p>E-AI-02　代码式演示列出技能和风险提示。对照页面时须记录来源版本。</p>
+<figure><img src="data/screenshots/sayari/see-the-difference.png" alt="Sayari See the Difference 对照图" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><figcaption>图 7　See the Difference（代码式版本）：左 GENERIC AI，右 SAYARI'S AGENTS (ONTOLOGY-GUIDED)，同一 query "Assess Meridian Trading LLC"（用户提供的截图，2406×1654；官网未定位到该图原始地址，与首页当前文案版同题异构）</figcaption></figure>
+
+<p>图 7 的示例以 Delaware 注册为起点，展示 0.91 与 ESCALATE 两种输出。2026-12-13 保存的<a href="https://sayari.com/">官网首页</a>则从 Malta 注册、Baikal 关联与登记资料不全展开。两种示例都谈不确定性。口径不同，不能据此比较同一模型的前后表现，也不能把画面里的函数名当作可调用的 API。</p>
+<h2>画面没有回答的问题</h2>
+<p>官网介绍了 Signal 筛查、Superconductor 评估与 Guide 工作流。本轮未看到一笔从检索到审批的连续、有权限信息的记录。三者可能由同一工作流串起，也可能各自嵌入不同客户系统。侧栏布局、只读权限、自动派单、审计日志和最终存储位置均待核实。向供应商索取一次带角色和失败回执的演示，比要求再看一张成功截图更有用。</p>
+<p><a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">原始材料索引</a> · <a href="#doc-Sayari%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1">模型推断</a> · <a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">十二段教程</a> · <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">接口复核</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-Sayari教程视频逐条拆解"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>11　Sayari 官方教程 12 个视频逐条拆解</h1>
+<p><a href="data/%E5%9B%BE%E5%83%8F%E7%B4%A2%E5%BC%95.csv">逐图索引</a></p>
+<p>2026-12-13　·　E-ENT-03　·　下列画面供核对历史演示，字段语义另参照 <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">12 接口与界面互证</a>。</p>
+<p>先看 05 的持股浮层、06 的记录筛选和 09 的分析师来源。把三处画面放在一起，能看出调查员可以核对哪些内容，也能发现仅凭界面无法决定的事情。</p>
+<p><a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">10 操作页面</a> · <a href="#doc-Sayari%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1">09 模型设计</a> · <a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">视频编号与来源</a></p>
+<h2>一、这批素材是什么、怎么取的</h2>
+<p>教程站 <code>learn.sayari.com/tutoriales/</code>（<strong>西班牙语版</strong>）共 12 个嵌入视频，全部托管在 Wistia，<strong>无字幕轨</strong>（<code>captions: []</code>），按所列片长合计 25 分 45 秒。原始域名 <code>learn.sayari.com</code> 现已迁到 Notion 托管，<code>curl</code> 只能取到空壳、直连返回 403，因此走的是&quot;浏览器读页面 → 取 Wistia media id → 直下 mp4 → 本地抽帧&quot;的路径。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>取流</td>
+<td><code>https://fast.wistia.net/embed/medias/&lt;id&gt;.json</code> → <code>assets.hd_mp4_video</code> 直链，1920×1108（两片 1280 宽）</td>
+</tr>
+<tr>
+<td>抽帧</td>
+<td>ffmpeg 按等距时间点取 8 帧/片，等比缩到 1280 宽，<code>-q:v 3</code></td>
+</tr>
+<tr>
+<td>拼图</td>
+<td>取第 1/3/5/7 帧拼 2×2 <code>sheet.jpg</code>，用于快速阅读理解叙事顺序</td>
+</tr>
+<tr>
+<td>落盘</td>
+<td><code>data/screenshots/sayari/app/learn/&lt;编号-slug&gt;/frame-01…08.jpg</code> + <code>sheet.jpg</code></td>
+</tr>
+</tbody></table>
+<p><strong>证据边界</strong>　字段、按钮和可见状态记作 C。下文“读法”为推断 D 或我方建议 E。未转写音轨。画面里的 2020–2021 年日期属于演示数据，不能单独确定录制日期、发布版号或今日租户界面。</p>
+<h2>二、同一批教程里的两种首页</h2>
+<p>有两种界面组合。可能来自不同时期、不同配置或演示账号。下表按标识区别，先后顺序待核。</p>
+<table>
+<thead>
+<tr>
+<th>对照项</th>
+<th>单行标识（01/02/03/05/06/07/08/09/10/12）</th>
+<th>双行标识（04/11）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标识</td>
+<td>单行 <code>SAYARI</code></td>
+<td>双行 <code>SAYARI / GRAPH</code></td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td>检索框 + 项目下拉 <code>Rotenberg N…</code> + <code>Saved</code>（高亮）</td>
+<td>检索框 + <code>Saved ▾</code> + <strong><code>Translate</code></strong>（西语界面翻译）</td>
+</tr>
+<tr>
+<td>首页右侧</td>
+<td>只有 Featured Content + Projects 两栏</td>
+<td>多出 <strong><code>Source List</code></strong>：<code>5 New Sources</code> / <code>Check out the countries we cover</code>，按国家列注册处与公报，可按 Type / Country 筛选</td>
+</tr>
+<tr>
+<td>项目卡</td>
+<td>只有名称与 Last Modified</td>
+<td>多出黄点 <strong><code>New information!</code></strong> 徽标</td>
+</tr>
+<tr>
+<td>首页入口</td>
+<td>User Guide / Search Tips / Coverage List / Graph Feedback</td>
+<td>再加 <strong><code>Ontology</code></strong></td>
+</tr>
+</tbody></table>
+<p>Source List 可以帮助调查员查覆盖。项目上的黄点也可能来自已保存实体的变化，视频没有证明新增数据源会触发每个项目的提醒。</p>
+<h2>三、逐条拆解</h2>
+<h3>3.1　Projects（83s）：项目是工作台的容器</h3>
+<p><img src="data/screenshots/sayari/app/learn/01-projects/sheet.jpg" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-01.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-02.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-03.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-04.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-05.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-06.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-07.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/01-projects/frame-08.jpg" loading="lazy" alt="Projects" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>首页 = 左栏 Featured Content（User Guide / Search Tips / Coverage List / Graph Feedback，各自带 <code>Product</code> 或 <code>Support</code> 标签）+ 右栏 <strong>Projects 卡</strong>（Active / Archived 两个 tab，卡上是项目名 + Last Modified + <code>…</code>）。</li>
+<li>顶栏常驻一个<strong>项目切换器</strong>（<code>Rotenberg N…</code>）和一个 <code>Saved</code> 状态灯——所有检索、图谱、保存动作都发生在某个项目上下文里，不是无归属的会话。</li>
+<li>图谱页的证据：实体卡 <code>Yoswal Alexander Gavidia Flores</code>，<code>3 Relationships / 22 Attributes</code>，下面 <strong>Entity Connections 逐条带数字</strong>：<code>Expand All (3)</code>、<code>Has Member Of The Board Of (1)</code>、<code>Linked To (1)</code>、<code>Director Of (1)</code>、<code>Family Of (1)</code>；已展开的条目前面是<strong>绿色进度条</strong>，未展开是 <code>+ Add</code>。</li>
+<li>同一图里另一张卡 <code>INVERSIONES DIFUSION LATINA MAGICA C.A.</code>：<code>17 Relationships / 12 Attributes</code>，连接项为 <code>Has Auditor</code>、<code>Has Employee</code>、<code>Has Shareholder (2)</code>、<code>Has Member Of The Board Of (1)</code>、<code>Has Legal Representative (1)</code>。</li>
+<li>顶部绿色 toast：<code>Success · Graph Saved</code>。</li>
+</ul>
+<p><strong>读法</strong>　项目、图谱和实体可以分层浏览。分类计数便于调查员挑选下一条路径，不能据此识别底层数据库。</p>
+<h3>3.2　Saving Items（89s）：保存的是一个&quot;带来源的对象&quot;，不是一个链接</h3>
+<p><img src="data/screenshots/sayari/app/learn/02-saving-items/sheet.jpg" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-01.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-02.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-03.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-04.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-05.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-06.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-07.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/02-saving-items/frame-08.jpg" loading="lazy" alt="Saving Items" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索 <code>3M China</code>，点开记录 <code>Company Record from China NECIPS</code>（结构化记录，右侧 Source 与 Country 均为 China，日期 2020-04-10），弹出 <strong><code>Save To</code> 对话框：<code>Name</code> / <code>Project</code>（下拉选中 Rotenberg Network）/ <code>Folder</code>（None）</strong>，Cancel / Save。</li>
+<li>被保存的对象在左侧仍是完整记录视图：<code>Record Text</code> + <code>Entities Mentioned (4)</code>，即「明尼苏达矿业制造（中国）投资」「WEI CHEN MOLINE」「3M Hong Kong Limited」「徐继伟」，右侧并列关系列 <code>Director Of</code> / <code>Has Shareholder</code> / <code>Shareholder Of</code> / <code>Legal Representative Of</code> / <code>Supervisor Of</code>。</li>
+<li>保存后标签页变成 <code>3M China Graph (44)</code>，图谱是 44 个节点的放射状结构，节点分黄色（公司）与蓝色（人）。</li>
+</ul>
+<p><strong>读法</strong>　画面可见名称、项目和文件夹，文件夹可以显示 None。保存后是否冻结证据版本还需重开项目核对。</p>
+<h3>3.3　Graph（91s）：从检索到图谱，一步带上下文过去</h3>
+<p><img src="data/screenshots/sayari/app/learn/03-graph-ownership/sheet.jpg" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-01.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-02.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-03.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-04.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-05.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-06.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-07.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/03-graph-ownership/frame-08.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索 <code>Roka Investments</code> 得 <code>19 Entities / 154 Records</code>；结果卡是<strong>可直接入图的半成品</strong>：公司名 + 国别旗 + <code>Identifier</code>（<code>Florida Secretary of State Document Number - L17000066579</code>）+ 地址 + 右侧 <code>1 Source</code> / <code>1 Connections</code>，底部 <strong><code>Add to Graph ▾</code></strong>（下拉选项待核）。</li>
+<li>图谱页右侧实体卡 <code>MARKED NOMINEES LIMITED</code>：<code>5 Relationships / 12 Attributes</code>，连接为 <code>Expand All (5)</code> / <code>Has Director (4)</code> / <code>Shareholder Of (1)</code> / <code>Has Shareholder (4)</code>；画布上边标签直接写 <code>shareholder of</code>、<code>Director of</code>，节点名是人名与公司名混排。</li>
+<li>切回项目图谱 <code>Rotenberg Graph (33)</code>，图中出现俄文/西里尔公司名（<code>ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ &quot;РУТОЛ&quot;</code>），实体卡 <code>4 Relationships / 49 Attributes</code>。</li>
+</ul>
+<p><strong>读法</strong>　多种转写可在同一界面下查看。要判断别名是否来自同一主体，仍要看编号和来源。</p>
+<h3>3.4　Entity Notification（48s）：变更是一条&quot;差量&quot;，不是一个提醒红点</h3>
+<p><img src="data/screenshots/sayari/app/learn/04-entity-notification/sheet.jpg" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-01.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-02.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-03.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-04.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-05.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-06.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-07.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/04-entity-notification/frame-08.jpg" loading="lazy" alt="Entity Notification" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>首页（双行标识）三栏：Featured Content（多了 <code>Ontology</code>）/ Projects / <strong>Source List</strong>（<code>5 New Sources</code>，列表是&quot;国家—注册处&quot;成对，如 <code>Afghanistan Central Business Registry</code>、<code>Albania Trade Register Bulletins</code>、<code>Argentina AFP CUT Registry</code>）。</li>
+<li>项目卡 <code>Rotenberg Network</code> 上有黄点 <code>New information!</code>；点进去是 <code>Back to Dashboard</code> + 项目头 <code>Sanctions Examples [Active] ⓘ</code> + <strong>Saved 表：<code>Name</code> / <code>Date Modified</code> / <code>New information!</code></strong>——变更是<strong>按被保存对象</strong>标记的，不是按项目整体。</li>
+<li>实体 <code>Satish Seemar</code> 页：左栏 <code>Relationships (11) ●</code>、<code>Attributes ●</code>、<code>Records (40) ●</code>——<strong>绿点标在&quot;有新增的类别&quot;上</strong>，点开 <code>Linked To (4)</code>，其中一条指向 <code>Ramzan Akhmatovich Kadyrov ⚠️</code>。</li>
+<li>右下浮出 toast：<code>New Linked To — Ramzan Akhmatovich Kadyrov — 2021-03-23 at 9:00 PM — [Dismiss All]</code>。</li>
+<li>关系表里能看到非标准化的控制关系表述：<code>Has significant influence or control</code>、<code>Has right to appoint and remove directors or a member of a firm</code>（英国 PSC 口径）。</li>
+</ul>
+<p><strong>读法</strong>　通知能够定位到一条具体关系，并显示时间。时间可能指生成通知、导入数据或发布事件。现有画面无法证明股权生效日，也无法区分时序数据库与单独的变更日志。</p>
+<h3>3.5　Explore Section（139s）：查看关系方向与数量口径</h3>
+<p><img src="data/screenshots/sayari/app/learn/05-explore/sheet.jpg" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-01.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-02.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-03.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-04.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-05.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-06.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-07.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/05-explore/frame-08.jpg" loading="lazy" alt="Explore" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>以海康威视（Hangzhou Hikvision Digital Technology Co., Ltd.）为例，Dossier 头部把<strong>一个实体的全部锚点摊开</strong>：<code>Legal Entity Identifier - 3003000T24CMHQ3B2Y71</code>、<code>China Registration Number - 331004000141</code>、<code>SWIFT/BIC Code - HHDCCNBHXXX</code>、<code>China Import/Export Enterprise Code - 3300733796106</code>、<code>Unified Social Credit Code - 91330000733796106P</code>、<code>China Organization Code - 733796106</code>；地址 <code>555 Qianmo Road, Binjiang District, Hangzhou</code> 高亮；<code>Sources</code> 写明 <code>SAIC (53)</code> 与 <code>Legal Entity Identifier (LEI) Registry (3rd Party Data) (5)</code>，后面 <code>Show 3 More</code>。</li>
+<li>左栏关系计数：<code>Linked To (1)</code>、<code>Has Branch (98)</code>、<code>Has Manager (1)</code>、<code>Shareholder Of (36)</code>、<code>Has Shareholder (45)</code>、<code>Has Director (15)</code>、<code>Has Supervisor (6)</code>、<code>Has Subsidiary (12)</code>、<code>Has Legal Representative (2)</code>；再往下 <code>Attributes</code>、<code>References (126)</code>、<code>Explore</code>（<code>All Relationships</code> / <strong><code>Beneficial Ownership</code></strong> / <strong><code>Downstream Holdings</code></strong> / <strong><code>Watchlist/PEP</code></strong>）、<code>Possibly Same As</code>（置灰）。</li>
+<li>关系表是四列：<strong><code>Relationship</code> | <code>Entity</code> | <code>First Observed</code> | <code>Last Observed</code></strong>——示例有观测字段；<code>Has Shareholder</code> 一行直接标 <code>(5)</code> 条、<code>Has Branch (98)</code> 展开是 Granville Korea、Haikou Branch、Harbin branch、Changchun Branch、Xian Branch、Hikvision Canada LLC…</li>
+<li>Explore 视图：<code>155 Entities scanned</code>，树形链路 <code>HANGZHOU HIKVISION… → GLOBAL POWER HALKANG GROUP → State Council / China Electronics Technology / State-owned Assets Supervision / Construction Holding / Mingli Group Holdings</code>。</li>
+<li>点边浮出明细卡：<code>Has Shareholder</code>，<code>Date 2018-09-12 Record Publication Date</code>，<code>Shareholder Type Company</code>，<strong><code>Monetary Value 46000</code></strong>，<strong><code>Percentage 100</code></strong>，<code>Type: Registered Capital</code>；下一条 <code>Date 2019-09-27</code>、<code>Percentage 100</code>。</li>
+<li>状态栏可见实体资源路径。关系是否有独立、稳定、跨版本的链接仍待核。</li>
+</ul>
+<p><strong>读法</strong>　比例、金额、类型与日期同时展示。这里没有足够信息认定金额的币种、实缴状态或股份比例的计算方法。</p>
+<h3>3.6　Introduction to Graph（139s）：检索结果里就带着&quot;待确认的同名&quot;</h3>
+<p><img src="data/screenshots/sayari/app/learn/06-intro-graph/sheet.jpg" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-01.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-02.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-03.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-04.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-05.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-06.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-07.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/06-intro-graph/frame-08.jpg" loading="lazy" alt="Intro to Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索 <code>beijing taxi</code>：<code>105 Entities / 390 Records</code>，筛选条 <code>Sort By</code> / <code>Source</code> / <code>Source Type</code> / <code>Country</code> / <code>Region</code> / <strong><code>Structure Level</code></strong>（未展开）。结果卡是 <code>Government Procurement Record from USA USAspending.gov</code>，标 <code>UNSTRUCTURED RECORD</code>，<code>PUBLISHED 2018-07-03</code>，正文里 <code>Beijing</code> 等命中词加粗，右上 <code>⤢</code> 与 <code>⤓</code>（展开/下载），顶部 <code>Expand All</code>。</li>
+<li>示例原文保留了 <code>Page 116 of 122</code>，可逐页核对。其他类型的记录未必有页码。</li>
+<li>实体页 <code>北京北汽九龙出租汽车股份有限公司</code>：左栏 <code>Relationships (43)</code>…<code>References (17)</code>…<code>Possibly Same As (2)</code>；右栏标题 <code>Possibly Same As — The following entities may be the same as … based on similar attributes and relationships</code>，逐条对比 <strong><code>Current Entity</code> vs <code>Possibly Same As Entity</code></strong> 的 <code>Name</code>（本公司 vs 北京北汽九龙出租汽车股份有限公司）、<code>Identifier</code> 三串数字（710936778 / 110100410182037 / 110105710936778 vs 1101000182037 / 110105710936778），每条带 <code>Connections ↗</code>。</li>
+</ul>
+<p><strong>读法</strong>　第 4 帧（<code>06-intro-graph/frame-04.jpg</code>）的筛选条位于 Records 页，旁边还有 UNSTRUCTURED RECORD。它可能指记录的结构化程度。未见菜单展开，不能据此推出股权层数。疑似同一主体的候选可以逐字段比较，后台如何归并须另查契约。</p>
+<h3>3.7　Original Records（136s）：结论必须能翻到原始会议记录那一页</h3>
+<p><img src="data/screenshots/sayari/app/learn/07-original-records/sheet.jpg" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-01.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-02.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-03.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-04.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-05.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-06.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-07.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/07-original-records/frame-08.jpg" loading="lazy" alt="Original Records" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>实体 <code>SGP TECH, S.A. DE C.V.</code>（墨西哥）：<code>Identifier</code> 列 <code>Mexico Public Registries of Commerce Internal ID Number - 0094_0N-2019057219_000805726</code> 与 <code>Mx Fme - N-2019057219</code>；<code>Address</code> 为瓜达拉哈拉地址；<code>Sources - Mexico Public Registries of Commerce (4)</code>。</li>
+<li>关系表把<strong>持股数量写进关系本身</strong>：<code>Has Shareholder</code> + <code>40 shares</code>（LUIZ DANIELA SEGURA GUZMÁN）、<code>Has Member Of The Board / Legal Representative / Has Shareholder 40 shares</code>（MONSERRAT SEGURA GUZMÁN，<code>PRESIDENTE</code>）、<code>Has Shareholder 20 shares</code>（LUIS HUMBERTO PIÑERA CORONADO，<code>TESORERO ⚠️</code>），日期区间 2019-10-22 至 2020-01-11。</li>
+<li>记录 <code>M2 | Asamblea (25/10/2019)</code> 标 <code>UNSTRUCTURED RECORD</code>，<code>Acquisition Date 2020-01-11</code>；左栏 <code>Entities Mentioned (6)</code> 全部可点，右栏 <strong><code>Document Text — The page-by-page text of the original document</code></strong>，<code>1 of 5</code> 翻页，正文是西语原文（<code>Registro Público de Comercio, Guadalajara, Asamblea (FME: N-2019057219) …, Folio mercantil electrónico…</code>）。</li>
+<li><code>Save To</code> 的下拉里能看到全部项目：<code>Rotenberg Network</code> / <code>3M China</code> / <code>AML Investigation</code> / <code>Sample Project</code> / <strong><code>Create a New Project</code></strong>。</li>
+</ul>
+<p><strong>读法</strong>　页面可以翻查会议记录。下一步应核对字段所在页，尤其要区分 40 股和 40%。仅凭同屏不能确认每个抽取值都有坐标。</p>
+<h3>3.8　Entity Resolution and PSA（139s）：消歧的产出是&quot;候选集 + 判据&quot;</h3>
+<p><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/sheet.jpg" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-01.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-02.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-03.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-04.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-05.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-06.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-07.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/08-entity-resolution-psa/frame-08.jpg" loading="lazy" alt="Entity Resolution" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索得到 6 个实体和 20 条记录，多个同名结果并列。身份证件细节不在正文复述。</li>
+<li>两位候选以姓名和出生日期逐字段对照，日期精度分别到日和到月。</li>
+<li>换一位示例人物，<code>Possibly Same As (7)</code> 提示七条候选，各有连接数。</li>
+<li>搜索结果同一行中可查看多种姓名写法。</li>
+</ul>
+<p><strong>读法</strong>　候选可以逐项比对。官方实体解析文档还描述了高置信记录归并，不能由候选界面推断所有匹配均由人裁决。</p>
+<h3>3.9　Advanced Search Options（152s）：布尔构造器 + chip 化的条件</h3>
+<p><img src="data/screenshots/sayari/app/learn/09-advanced-search/sheet.jpg" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-01.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-02.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-03.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-04.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-05.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-06.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-07.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/09-advanced-search/frame-08.jpg" loading="lazy" alt="Advanced Search" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索框内条件被<strong>chip 化</strong>：<code>Identifier = 3456787654</code>，旁边一个 <code>⚙</code> 打开 <strong>Advanced Search</strong> 弹窗。</li>
+<li>弹窗结构：<code>Find results with</code> → <code>[And | Or | Without]</code> + <code>[Field ▾]</code> + 输入框 + <code>＋</code>（可叠加多组）；<code>Find results where</code> → <code>[Country ▾]</code> <code>[Source ▾]</code>；底部 <code>Clear</code> / <code>Search</code>。</li>
+<li>结果 <code>2 Entities / 115 Records</code>：<code>ASAN SHIPPING ENTERPRISE LIMITED</code>（马耳他旗 + ⚠️），<code>Identifier</code> 一栏堆了四套编号——<code>USA Treasury OFAC SDN Number - 15136</code>、<code>Sayari Internal ID Number - 5c4878d5dd67c03866fceb</code>、<code>Malta Company Registration Number - C-43965</code>、<code>Unknown: Subject to Secondary Sanctions</code>；地址 <code>85, ST JOHN STREET, VALLETTA VLT 1165 MALTA</code>。</li>
+<li>记录侧两类并列：西班牙商业登记公报原文（<code>Apoderado… Datos registrales… Page 5 of 9</code>）与 <strong><code>Watchlist Entry Record from Sayari Intel (Analyst-generated sanctions networks)</code></strong>，标 <code>STRUCTURED RECORD</code>、<code>ACQUIRED 2020-11-18</code>、正文 <code>ASAN SHIPPING ENTERPRISE LIMITED</code>。</li>
+<li>结果卡右上恒定一对图标：<code>ⓘ Source</code> 与 <code>ⓘ Connections</code>，底部 <code>Add to Graph ▾</code>。</li>
+</ul>
+<p><strong>读法</strong>　分析师制作的条目能和公报一同检索。另一种解释是厂商编辑部门统一导入名单。客户能否直接写回、谁能复核、哪类证据优先，画面均未交代。</p>
+<h3>3.10　Graph Video（209s）：实体卡的字段密度，就是模型的信息密度</h3>
+<p><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/sheet.jpg" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-01.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-02.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-03.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-04.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-05.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-06.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-07.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/10-graph-connect-dots/frame-08.jpg" loading="lazy" alt="Graph" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>检索 <code>igor rotenberg</code> → <code>3 Entities / 499 Records</code>；<code>IGOR ARKADIEVICH ROTENBERG</code>（乌克兰旗 + ⚠️），<code>Name</code> 一栏并列 <code>IGOR ARKADIEVICH ROTENBERG</code> / <code>Rotenberg Igor Arkadievich</code> / <code>Игорь Аркадьевич Ротенберг</code> / <code>Igor Arkadievich Rotenberg</code> / <code>IGOR ARKADYEVICH ROTENBERG</code>，<strong>含西里尔原名</strong>。</li>
+<li>自然人卡片可见名单编号、厂商内部编号、当地标识、地址与生日。此处只记字段类别。</li>
+<li>图谱节点上的边标签带<strong>比例</strong>：<code>shareholder of 50%</code>、<code>Member Of The Board Of</code>、<code>Beneficial Owner Of</code>、<code>Linked To</code>；同名实体在画布上用小字标注 <code>Igor Rotenberg</code>。</li>
+<li>实体卡展开后是<strong>分组的标识符清单</strong>：<code>Russia INN</code> / <code>Ru Kpp</code> / <code>Russia OGRN</code> / <code>Ru ОКПО</code> / <code>Ru ОКТМО</code> / <code>License Number</code> / <code>Sayari Intel Internal ID</code> / 地址 / <code>Contact</code>（官网 <code>http://www.tok-mosenergo.ru/</code>），卡底 <code>Save Entity</code>。</li>
+<li>浮层卡 <code>LIMITED LIABILITY COMPANY GREENPROJECT</code>：<code>9 Relationships / 35 Attributes</code>，连接 <code>Expand All (9)</code> / <code>Add</code> 分列 <code>Shareholder Of (3)</code> / <code>Has Shareholder (4)</code> / <code>Has Legal Representative (1)</code> / <code>Linked To (3)</code> / <code>Has Director (1)</code>；另有标签页以俄文法定全称命名（<code>ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ…</code>）。</li>
+</ul>
+<p><strong>读法</strong>　不同卡片分别展示了多组编号和五种姓名写法。国别、发号机构和类型要同编号一起保留。这几帧没有证明所有字段属于同一自然人。</p>
+<h3>3.11　Exploring a network（233s）：演示脚本本身就是一份调查方法论</h3>
+<p><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/sheet.jpg" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-01.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-02.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-03.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-04.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-05.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-06.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-07.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/11-explore-network-demo/frame-08.jpg" loading="lazy" alt="Network demo" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>案例 <code>agroganadera ri sa de cv</code> → 实体 <code>AGROGANADERA R.I., S.A.</code>（墨西哥旗），<code>Attributes</code> 全展开：<code>Address - ZONA CONURBADA DE GUADALAJARA, JALISCO</code>、<code>Company Type - Sociedad Anónima</code>、<code>Country - Mexico</code>、<code>Identifier - Mexico Public Registries of Commerce Internal ID Number: N-2017067501-0007188443</code>、<code>Miscellaneous Company Information - Oficina registral Guadalajara…</code>。每个属性组右上都有 <code>Expand All</code>。</li>
+<li>顶栏出现 <code>Translate</code> 按钮（西语界面）——多语言是<strong>界面级</strong>能力，不只是实体别名。</li>
+<li>图谱从 <code>New Graph(12)</code>（单层放射：一个公司 + 一圈人）扩到 <code>New Graph(32)</code>（两层：上排是股东/董事/法定代表，下排是子公司与关联公司），边标签 <code>Director Of</code>、<code>Has Director</code>、<code>Shareholder Of</code>、<code>Has Shareholder</code>、<code>Linked To</code>、<code>Registered Agent Of</code>。</li>
+<li>右侧 <code>Source List</code> 面板：<code>4 New Sources</code>，<code>Filter/Sort</code> + <code>Type</code> + <code>Country</code>，逐国列注册处（<code>Afghanistan Central Business Registry</code> … <code>Brazil CGU PEP List</code>）。</li>
+</ul>
+<p><strong>读法</strong>　图上对象数从 12 增到 32。若要复现一条所有权路径，应逐边检查关系类型、方向和主体。新增节点个数不能换算成跳数。</p>
+<h3>3.12　Entity Types（87s）：类型决定图标、也决定能不能进图</h3>
+<p><img src="data/screenshots/sayari/app/learn/12-entity-types/sheet.jpg" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"><details><summary>展开此段的 8 帧原图</summary><figure><figcaption>第 1 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-01.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 2 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-02.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 3 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-03.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 4 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-04.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 5 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-05.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 6 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-06.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 7 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-07.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure><figure><figcaption>第 8 帧</figcaption><img src="data/screenshots/sayari/app/learn/12-entity-types/frame-08.jpg" loading="lazy" alt="Entity Types" onerror="this.replaceWith(document.createTextNode(this.alt + &quot; · 本地采集件未随稿附送，见来源索引&quot;))"></figure></details></p>
+<ul>
+<li>一张&quot;实体类型样例&quot;图里同时摆了多种类型，且可见以下图形（类型是结合标签的推断）：绿色圆形头像 = <code>PERSON</code>（<code>VICTORIA CAROLINE BECKHAM</code>）、紫色票券 = 法律事项（<code>2012.0000005-6 Acção Penal - Procedimento Ordinário</code>、<code>2024330020</code>）、蓝色旗帜 + ⚠️ = 另一类法律/监管事项（<code>EP-ITK</code>）、橙色建筑 = 公司（<code>JPMORGAN CHASE &amp; CO.</code>）、蓝色徽章/盾 = <code>ST CONFIDENCE</code>、<code>DE000SRQ2QZ3</code>（证券代码）等。</li>
+<li>点开 <code>JPMORGAN CHASE &amp; CO.</code>：标 <code>POSSIBLY SAME AS GROUP</code>，<code>19 Possibly Same As Entities</code>、<strong><code>19333 Relationships</code></strong>、<code>127 Attributes</code>；连接清单是 <code>Expand All (19333)</code> / <code>Has Registered Agent (8)</code> / <code>Has Officer (41)</code> / <code>Has Member Of The Board Of (1)</code> / <code>Officer Of (3)</code> / <code>Linked To (7)</code> / <strong><code>Issuer Of (19058)</code></strong> / <code>Has Subsidiary (213)</code> / <code>Has Shareholder Of (2)</code> / <code>Has Director (1)</code>。</li>
+<li>英国示例显示重大控制人登记与公司登记两类来源，关系备注分别出现 <code>75-100% of voting rights</code> 和 <code>75-100% of shares</code>。二者不可换用。</li>
+<li>关系表仍是四列：<code>Relationship | Entity | First Observed | Last Observed</code>（如 <code>Director Of - BECKHAM RETAIL LIMITED - 2013-09-27 / 2020-09-30</code>、<code>Registered Agent Of - FOOTWORK PRODUCTIONS LIMITED - 2003-12-16 / 2020-09-30</code>）。</li>
+</ul>
+<p><strong>读法</strong>　画面里有实体类型图元、发行关系与区间表达。不了解图例时无法仅凭颜色认定具体类型。公开接口样例里，区间旁还可以同时出现单个数字。</p>
+<h2>四、六条可带回设计评审的观察</h2>
+<p>这六项分别列明看到了什么，以及哪些结论还需要别的证据。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>主题</th>
+<th>所见（视频号）</th>
+<th>检查边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>主体身份</td>
+<td>多组编号、别名和不同文字转写（05、10、12）</td>
+<td>区分不同卡片。编号须带命名空间</td>
+</tr>
+<tr>
+<td>2</td>
+<td>关系时间</td>
+<td>First / Last Observed（05、07、12），通知时间（04）</td>
+<td>观测、通知和实际起止日分开保存</td>
+</tr>
+<tr>
+<td>3</td>
+<td>权利与数量</td>
+<td>注册资本（05）、股数（07）、持股比例（10）、表决权区间（12）</td>
+<td>不能把区间下界写成精确持股</td>
+</tr>
+<tr>
+<td>4</td>
+<td>证据位置</td>
+<td>References（05）、有页码的原文（06、07、09）</td>
+<td>测试能否回到支持结论的那一页</td>
+</tr>
+<tr>
+<td>5</td>
+<td>实体消歧</td>
+<td>候选与逐字段比较（06、08、12）</td>
+<td>区分高置信归并、候选扩展和本案确认</td>
+</tr>
+<tr>
+<td>6</td>
+<td>检索与穿透</td>
+<td>Records 上有 Structure Level（06），另有不同方向的 Explore 操作（05、11）</td>
+<td>穿透深度另查 Ubo 参数，不能与旧筛选项画等号</td>
+</tr>
+</tbody></table>
+<p><strong>另一个值得保留的发现</strong>　09 里分析师记录与公报并列。若银行也让新经理检索前任的判断，应保留判断人的依据、适用案件和撤回历史。这里讨论的是我们的设计选择。</p>
+<h2>五、抽帧索引与复现</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>视频（Wistia 名）</th>
+<th>中文</th>
+<th>时长</th>
+<th>原始尺寸</th>
+<th>目录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><code>Projects_ES</code></td>
+<td>项目工作台</td>
+<td>83s</td>
+<td>1920×1108</td>
+<td><code>app/learn/01-projects/</code></td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>Saving_Items_ES</code></td>
+<td>保存条目到项目</td>
+<td>89s</td>
+<td>1920×1108</td>
+<td><code>app/learn/02-saving-items/</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>Graph_ES</code></td>
+<td>检索入图与关系卡</td>
+<td>91s</td>
+<td>1920×1108</td>
+<td><code>app/learn/03-graph-ownership/</code></td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>Entity_Notification_ES</code></td>
+<td>实体变更提醒</td>
+<td>48s</td>
+<td>1920×1108</td>
+<td><code>app/learn/04-entity-notification/</code></td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>Explore_section_ES</code></td>
+<td>Explore 穿透（海康威视）</td>
+<td>139s</td>
+<td>1920×1108</td>
+<td><code>app/learn/05-explore/</code></td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>Introduction_to_Graph_ES</code></td>
+<td>Graph 入门（北京出租）</td>
+<td>139s</td>
+<td>1920×1108</td>
+<td><code>app/learn/06-intro-graph/</code></td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>Original_Records_ES</code></td>
+<td>原始单据与逐页原文</td>
+<td>136s</td>
+<td>1920×1108</td>
+<td><code>app/learn/07-original-records/</code></td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>Entity_Resolution_and_PSA_ES</code></td>
+<td>实体消歧与 PSA</td>
+<td>139s</td>
+<td>1920×1108</td>
+<td><code>app/learn/08-entity-resolution-psa/</code></td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>Advanced_Search_Options_ES</code></td>
+<td>高级检索（And/Or/Without）</td>
+<td>152s</td>
+<td>1920×1108</td>
+<td><code>app/learn/09-advanced-search/</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Graph_Video_ES</code></td>
+<td>图谱实操（Rotenberg）</td>
+<td>209s</td>
+<td>1280×738</td>
+<td><code>app/learn/10-graph-connect-dots/</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>Exploring_a_network…Agroganadera…_ES</code></td>
+<td>网络穿透演示</td>
+<td>233s</td>
+<td>1920×1108</td>
+<td><code>app/learn/11-explore-network-demo/</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>Entity_Types_ES</code></td>
+<td>实体类型与图标</td>
+<td>87s</td>
+<td>1280×738</td>
+<td><code>app/learn/12-entity-types/</code></td>
+</tr>
+</tbody></table>
+<p>每个目录内：<code>frame-01.jpg</code> … <code>frame-08.jpg</code>（等距 8 帧，1280 宽）+ <code>sheet.jpg</code>（第 1/3/5/7 帧拼 2×2）。
+复核流程见<a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">来源清单</a>。每行列有视频编号、媒体标识和片长。先核对四宫格，再查对应帧。原件下载权限及托管路径可能变化。</p>
+<h2>六、边界与待核验</h2>
+<ul>
+<li><strong>无字幕、未做 ASR</strong>：本文对&quot;讲了什么&quot;的判断来自帧内界面文本与画面推进，标 D。若要逐句语义，需要对 12 个 mp4 做语音转写（本轮未做）。</li>
+<li><strong>界面差异</strong>　同批素材有两种标识。营销页另有两版文字，见<a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">操作页面图 7</a>。</li>
+<li><strong>未登录租户</strong>：Explore 的穿透层数上限、PSA 的算法阈值、<code>Structure Level</code> 的具体档位、通知的推送延迟，均无法验证。</li>
+<li>演示数据取自公开教程画面（含自然人姓名），仅作界面研究，不构成对任何主体的评价。</li>
+<li>待核验的还有匹配阈值可配置性、分析师记录复核和末次观测日期的计算方式。公开接口已经分列起止日与观测日。</li>
+</ul>
+<p>来源：<code>learn.sayari.com/tutoriales/</code>（12 个 Wistia 嵌入，2026-12-13 抓取解析）；Wistia media JSON 与 mp4 直链；本地抽帧见 <code>data/screenshots/sayari/app/learn/</code>。</p>
+<p><a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">返回综合研究报告</a> · <a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">操作页面与产品特色</a> · <a href="#doc-Sayari%E6%A8%A1%E5%9E%8B%E8%AE%BE%E8%AE%A1">模型设计</a> · <a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">证据来源</a></p>
+</article></section><section class="view" id="doc-Sayari接口与界面互证"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>12　Sayari 接口与界面互证</h1>
+<p>2026-12-13 · 授信尽调 / 企业身份与受益所有人 · 独立复核<a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">第 11 篇教程拆解</a> · 公开资料，未登录租户、未调用付费接口。</p>
+<p><strong>客户经理能否据此写下「截至 2024 年 3 月 31 日，该股东持股 75%」？</strong> 不能。Sayari 的<a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">受益所有人响应示例</a>里，2019 年采集的同一条材料同时出现 75%–100% 和数字 75。2024 年 3 月 31 日那条材料没有填比例。把最近一次看见股东关系的日期配上旧比例，会把两份材料拼成一句没有原件支持的结论。</p>
+<p><strong>要做的决定</strong>　产品与架构负责人要判断外部股权路径能否自动填入授信底稿。以客户经理逐份核对登记原件为基线，建议先试验展示路径和出处，保留人工认定。风险是错认控制人，代价是需要多看原件。下文给出可以改变这项建议的测试。</p>
+<h2>一、复核范围与证据</h2>
+<p>以下材料均于 2026-12-13 复核。A 说明公开接口约定及其样例，B 说明厂商如何解释数据，C 只说明录制当时可见的界面。三者不互相替代。</p>
+<table>
+<thead>
+<tr>
+<th>证据簇</th>
+<th>版本与一手出处</th>
+<th>能查到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E-ENT-06 · A</td>
+<td>API v1 <a href="https://documentation.sayari.com/api/api-reference/entity/get-entity">Get Entity</a>、<a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">Ubo</a>、<a href="https://documentation.sayari.com/api/api-reference/search/search-record-get">Search Record GET</a></td>
+<td>字段、查询默认值、官方返回样例。样例无法证明全部数据的生成规则</td>
+</tr>
+<tr>
+<td>E-ENT-07 · B</td>
+<td>官方在线版 <a href="https://documentation.sayari.com/sayari-library/entity-resolution/entity-resolution">Entity Resolution</a>、<a href="https://documentation.sayari.com/sayari-library/data-model/data-model">Data Model</a>、<a href="https://documentation.sayari.com/sayari-library/ontology/attributes">Attributes</a>、<a href="https://documentation.sayari.com/bulk-data/bulk-data/flat-file-format">Flat File Schema</a></td>
+<td>归并策略、属性字典、批量文件说明。批量文件与 API 字段须分开读</td>
+</tr>
+<tr>
+<td>E-ENT-03 · C</td>
+<td>约 2020–2021 年的 Graph 界面，重看视频 06 四宫格（<code>06-intro-graph/sheet.jpg</code>）和视频 09 四宫格（<code>09-advanced-search/sheet.jpg</code>）</td>
+<td>筛选项在哪个页签、候选对照、分析师记录来源。未看到筛选菜单展开或审批过程</td>
+</tr>
+</tbody></table>
+<h2>二、把一条股东关系拆回逐份材料</h2>
+<p><strong>事实 · E-ENT-06</strong>　进入 <a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">GET /v1/ubo/:id</a> 的 200 响应示例，定位 <code>data[0].path[0].relationships.has_shareholder</code>。下表字段都从该对象开始读。UBO 指最终受益所有人，接口返回的是查找这类人的路径。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>官方示例里的值</th>
+<th>可复核的事实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>values[0].acquisition_date</code> 和 <code>values[0].record</code></td>
+<td>2019-06-10，记录号以 <code>/06517802/1560176240192</code> 结尾</td>
+<td>对应一条具体材料的采集日</td>
+</tr>
+<tr>
+<td><code>values[0].attributes.position[].value</code></td>
+<td><code>Owns 75-100% of shares</code>、<code>Owns 75-100% of voting rights</code>，另列任免董事权</td>
+<td>股份、表决权、任免权是不同陈述</td>
+</tr>
+<tr>
+<td><code>values[0].attributes.shares[0].percentage</code></td>
+<td><code>75</code></td>
+<td>同一条材料中同时有区间文本和单个数字</td>
+</tr>
+<tr>
+<td><code>values</code> 最后一项</td>
+<td><code>acquisition_date</code> 为 2024-03-31，<code>attributes</code> 为 <code>{}</code></td>
+<td>该项没有提供新比例</td>
+</tr>
+<tr>
+<td><code>last_observed</code></td>
+<td>2024-03-31</td>
+<td>日期挂在关系上。样例没有给数字 75 标注这个日期</td>
+</tr>
+</tbody></table>
+<p><strong>事实 · E-ENT-07</strong>　<a href="https://documentation.sayari.com/sayari-library/ontology/attributes">Shares 字典</a>将股数 <code>num_shares</code>、金额 <code>monetary_value</code>、币种 <code>currency</code>、比例 <code>percentage</code>、股份类型 <code>type</code> 都列为可选。另有截至日 <code>date</code>、起日 <code>from_date</code>、止日 <code>to_date</code>。<a href="https://documentation.sayari.com/bulk-data/bulk-data/flat-file-format">批量文件的 Shares Table (Relationship)</a>明确区分所有权起止日和截至日。金额缺少币种或分母时，不能据此换算持股比例。</p>
+<p><strong>推断 · D</strong>　样例里的 75 恰与区间下界一致，可能方便按下界筛选。<strong>替代解释</strong>是上游另有独立数值，或演示样例只展示了部分字段。仍缺原始申报及转换规则。应撤回「系统始终只保留区间」的推论，也不能反过来断言系统一律取下界。</p>
+<h2>三、逐项复核旧教程的另外四个判断</h2>
+<h3>1　观测时间与生效时间</h3>
+<p><strong>事实 · E-ENT-06</strong>　<a href="https://documentation.sayari.com/api/api-reference/entity/get-entity.md">Get Entity 的 RelationshipData 字段表</a>在 <code>relationships.data[]</code> 下并列 <code>first_observed</code>、<code>last_observed</code>、<code>start_date</code>、<code>end_date</code>、<code>former</code>，均为可选字段。<a href="https://documentation.sayari.com/api/api-reference/traversal/ubo.md">Ubo 的 TraversalRelationshipData</a>列出 <code>last_observed</code>、<code>start_date</code>、<code>end_date</code>、<code>former</code>，此处未列 <code>first_observed</code>。两处返回结构不同。<a href="https://documentation.sayari.com/api/api-reference/search/search-record-get">记录检索样例</a>还区分 <code>data[].publication_date</code> 与 <code>data[].acquisition_date</code>，分别是 2009-03-10 和 2023-10-18。</p>
+<p><strong>解释与待核</strong>　可将前两项标为首次、末次观测。公开字段表未说明如何选择发布日期、采集日或其他日期，也没有授权把末次观测当作终止日。通知上显示的时间同样不足以认定股权发生变更的时刻。待用起止日明确且延迟发布的记录验证。</p>
+<h3>2　疑似同一主体会不会影响穿透</h3>
+<p><strong>事实 · E-ENT-07 / E-ENT-06</strong>　厂商在<a href="https://documentation.sayari.com/sayari-library/entity-resolution/entity-resolution">实体解析说明</a>和<a href="https://documentation.sayari.com/sayari-library/data-model/data-model">数据模型实例</a>中区分两步。高置信的多份记录可以归入同一主体。证据还不足以归并时，可把不同实体列为疑似同一主体（Possibly Same As，简称 PSA）。<a href="https://documentation.sayari.com/api/api-reference/entity/get-entity">Get Entity</a>列出 <code>psa_count</code>，其 <code>possibly_same_as</code> 返回属性已标为弃用。<a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">Ubo</a>默认允许继续探索疑似同一主体的关系。</p>
+<p><strong>解释与待核</strong>　视频 06 右下角（<code>06-intro-graph/sheet.jpg</code>）的逐字段对照能证明候选可见，不能证明所有归并都由人审批。查询开关 <code>psa</code> 控制是否沿候选继续查，无法据此推定租户能调匹配阈值。仍缺设置页或明确的阈值参数。</p>
+<h3>3　Structure Level 能否说明母公司层数</h3>
+<p><strong>事实 · E-ENT-03 / E-ENT-06</strong>　视频 06 第 4 帧（<code>06-intro-graph/frame-04.jpg</code>）选中的是 <code>390 Records</code>，同屏有 <code>Structure Level</code> 和 <code>UNSTRUCTURED RECORD</code>。视频 09 右上角（<code>09-advanced-search/sheet.jpg</code>）还出现了 <code>STRUCTURED RECORD</code>。旧版筛选项没有展开。</p>
+<p><strong>推断 · D</strong>　它更可能筛选记录的结构化程度。按企业层数筛选是另一种解释，现有画面不能证实。需要打开同版下拉菜单，或取得同版帮助文本。先撤回「该项就是离最终控制人的跳数」这一判断。</p>
+<p><strong>可单独核实的深度</strong>　<a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">Ubo 查询参数</a>中 <code>min_depth</code> 默认 1、<code>max_depth</code> 默认 4，<code>limit</code> 默认 10、最大 50。4 是默认搜索深度，50 是返回数限制。文档未在这里说明深度硬上限。默认关系还包括合伙、子公司和分支机构等。即使设置了正的 <code>min_shares</code>，<code>include_unknown_shares</code> 默认仍为真，比例未知的关系也可能参与穿透。查询结果须连同参数、分页和 <code>partial_results</code> 一起审阅，不能据一次未命中断言没有受益人。</p>
+<h3>4　谁写了分析师记录，谁能复核</h3>
+<p><strong>事实 · E-ENT-03 / E-ENT-06</strong>　视频 09 右上角（<code>09-advanced-search/sheet.jpg</code>）在记录列表中并列显示西班牙商业登记公报和 <code>Sayari Intel (Analyst-generated sanctions networks)</code>，后者标为结构化名单记录，采集于 2020-11-18。<a href="https://documentation.sayari.com/api/api-reference/search/search-record-get">记录检索样例</a>返回 <code>data[].source</code>、<code>record_url</code> 和 <code>source_url</code>，该样例取自美国证券申报文件。</p>
+<p><strong>解释与待核</strong>　可确认当时能检索厂商分析师制作的材料。厂商可能把编辑部维护的名单作为独立来源收录。没有该条记录的详情、审批日志或权限说明，不能推定客户经理能把判断直接写回公共图谱，或分析师意见与登记原件具备相同证明力。</p>
+<h2>四、给授信工作台的试验</h2>
+<p><strong>建议 · E</strong>　先把外部路径放在待核材料里。展示每条关系的来源、原文口径、观测日期和查询条件。出现区间与数字并存，或路径依赖 PSA 时，提示客户经理复核。代价是多一次核对，也可能增加无效提醒。</p>
+<p><strong>验证 · 未执行，补充 <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">V01、V06、V08</a></strong>　固定同一批已核实的三层股权链，包含跨登记处的同一人和同名异人。保持数据快照、深度、关系类型、比例条件和分页一致，只改变 <code>psa=false/true</code>。比较新增的正确受益人、误认人数、每案复核时间。另将第二节样例作为固定回归用例，检查系统能否拒绝生成「2024 年确认持股 75%」，同时保留原文区间及来源。</p>
+<p><strong>可推翻建议的新反例</strong>　如果开启 PSA 后新增路径全部来自同名异人，没有增加任何正确受益人，还延长了复核时间，就撤回默认展示 PSA 扩展路径的建议，改为调查员按需展开。这个反例是预设判据，尚未观察到实验结果。</p>
+<p><a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">返回综合研究报告</a> · <a href="#doc-%E7%A0%94%E7%A9%B6%E5%8D%8F%E8%AE%AE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8F%A3%E5%BE%84">研究协议</a> · <a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">教程逐条拆解</a></p>
+</article></section><section class="view" id="doc-证据来源"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>金融尽调研究证据索引</h1>
+<p>查阅及整理日为 2026-12-13（北京时间）。A 为公开接口契约及示例，B 为厂商文档或案例，C 为可见画面。未运行竞品服务。开源、学术、专利、内部规格和模拟分别另记，材料种类不代表研究结论强弱。</p>
+<h2>本次补证</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>一手来源</th>
+<th>适用范围</th>
+<th>证据与复核入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E-ENT-06</td>
+<td><a href="https://documentation.sayari.com/api/api-reference/traversal/ubo">Sayari</a></td>
+<td>API v1，Ubo、Get Entity、Search Record GET</td>
+<td>A · <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">同一关系里的区间、数字和日期能否支持一句话</a></td>
+</tr>
+<tr>
+<td>E-OCR-01</td>
+<td><a href="https://docs.ocrolus.com/reference/documentanalysis-definition">Ocrolus</a></td>
+<td>DocumentAnalysis，在线版</td>
+<td>A · <a href="#doc-Ocrolus">哪些文档没有完成检测，为什么</a></td>
+</tr>
+<tr>
+<td>E-HEB-01</td>
+<td><a href="https://www.hebbia.com/blog/how-private-credit-teams-use-hebbia">Hebbia</a></td>
+<td>私募信贷案例，在线版</td>
+<td>B · <a href="#doc-Hebbia">历史备忘录怎样返回出处</a></td>
+</tr>
+<tr>
+<td>E-QCC-01</td>
+<td><a href="https://openapi.qcc.com/dataApi/1003">企查查</a></td>
+<td>接口 1003，在线版</td>
+<td>A · <a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">没穿透到自然人，为何仍有姓名</a></td>
+</tr>
+<tr>
+<td>E-YU-01 / E-SUN-01</td>
+<td><a href="https://www.yusys.com.cn/solution-detail/146.html">宇信科技 / 长亮科技</a> · <a href="https://www.sunline.cn/service.html">长亮服务目录</a></td>
+<td>各自产品目录，另核长亮 2025 年报</td>
+<td>B · <a href="#doc-%E5%AE%87%E4%BF%A1%E9%95%BF%E4%BA%AE">尽调交给行内系统时，谁接收，谁确认</a></td>
+</tr>
+<tr>
+<td>E-NC-01</td>
+<td><a href="https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino">nCino</a></td>
+<td>Emprise 客户案例</td>
+<td>B · <a href="#doc-nCino">年度复核怎样沿用既有调查材料</a></td>
+</tr>
+<tr>
+<td>E-AB-01</td>
+<td><a href="https://www.abrigo.com/success-stories/bank-of-cadiz-and-trust-credit-risk-solution/">Abrigo</a></td>
+<td>Cadiz 客户案例</td>
+<td>B · <a href="#doc-Abrigo">多家企业和担保人怎样统一录入</a></td>
+</tr>
+<tr>
+<td>E-MO-01</td>
+<td><a href="https://www.moodys.com/web/en/us/hosted-assets/cl-cre-southern-first-case-study.pdf#page=3">Moody’s CreditLens</a></td>
+<td>Southern First，PDF 第 3 页起</td>
+<td>B · <a href="#doc-MoodysCreditLens">数据质量检查怎样影响物业指标</a></td>
+</tr>
+<tr>
+<td>E-ENT-07</td>
+<td><a href="https://documentation.sayari.com/sayari-library/entity-resolution/entity-resolution">实体归并</a> · <a href="https://documentation.sayari.com/sayari-library/ontology/attributes">属性字典</a></td>
+<td>Sayari Library 在线版</td>
+<td>B · 参照第 12 篇，勿将批量字段平移到单一接口</td>
+</tr>
+<tr>
+<td>E-OSS-01</td>
+<td><a href="https://github.com/megagonlabs/ditto/blob/52985564a93fb11308439516d3e17a033d43ec8f/matcher.py#L92-L148">Ditto 推理入口</a></td>
+<td>提交 52985564a93fb11308439516d3e17a033d43ec8f</td>
+<td>源码阅读，未训练或跑分</td>
+</tr>
+<tr>
+<td>E-PAPER-01</td>
+<td><a href="https://arxiv.org/abs/2004.00584">Ditto 原论文</a></td>
+<td>arXiv 2004.00584，表 5、第 4.4 节</td>
+<td>公开基准与消融，不能外推至银行</td>
+</tr>
+<tr>
+<td>E-PAT-01</td>
+<td><a href="https://patents.google.com/patent/US20250165857A1/en#claims">美国公开申请</a></td>
+<td>US20250165857A1，第 1、13、20 及 7、10、12 项</td>
+<td><a href="#doc-%E5%AE%9E%E4%BD%93%E6%B6%88%E6%AD%A7%E7%9A%84%E6%8A%80%E6%9C%AF%E8%AF%81%E6%8D%AE">独立与从属项对照</a></td>
+</tr>
+<tr>
+<td>E-BANK-01</td>
+<td>授信尽调工作台本地规格，需求基线及材料字典</td>
+<td>下列指纹及需求编号</td>
+<td>内部需求，未复测交付状态</td>
+</tr>
+<tr>
+<td>H-09</td>
+<td>本行规则版次教学案例</td>
+<td>收入作分母，严格大于 10% 或 8%</td>
+<td><a href="data/V09-%E8%A1%A8%E7%A8%8E%E7%89%88%E6%AC%A1%E5%AF%B9%E7%85%A7.csv">合成测试数据</a>，非厂商参数或监管口径</td>
+</tr>
+</tbody></table>
+<h3>我方产品的只读对照</h3>
+<p>读取 dintal-harvest 工作区，基准提交 <code>15e36e5a40dbabe36880cf4203d0aae0e8da741b</code>。需求表含本地修改，按文件指纹标识这次查阅的版本，不能只认提交号。</p>
+<ul>
+<li><code>specs/01-需求基线与编码总表.md</code>，SHA-256 为 <code>6528a7b6d09539fd564b2f5826a96ccbd07a6d3d1d26afab38ce614e93ed1263</code>。第 37、57–60、63–67、76–80、88–91 行覆盖受控查询、口径、缺证、双屏、签字和归档。需求里的性能与年限是规格目标。</li>
+<li><code>model_packs/njcb-credit-dd/ontology/materials_78.yaml</code>，SHA-256 为 <code>7389a6860b2e0d6a8383719192cca94d0ced277361638e7267ad07a7ea528d78</code>。8 组 78 类，M09 年度审计报告，M20 增值税申报表。未复制行内配置或客户材料。</li>
+</ul>
+<h2>首轮抓取日志（历史记录）</h2>
+<p>首页抓取失败只表示当次请求没有取得内容。本轮已改从产品页、客户案例或年报取证。请以上表为本轮判断依据。</p>
+<table>
+<thead>
+<tr>
+<th>竞品</th>
+<th>抓取 URL</th>
+<th>结果</th>
+<th>等级</th>
+<th>可引用要点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sayari</td>
+<td><a href="https://sayari.com/products/">https://sayari.com/products/</a> · /platform/guide/</td>
+<td>200</td>
+<td>B</td>
+<td>Commercial World Model（12B+ 记录/550M 企业/650M 个人/250+ 辖区）、Ontology（11 年方法论/7 技能/13 陷阱/67,000 标注）、Superconductor 评估层（GREEN/AMBER/RED、来源归属、escalate_to_analyst）、部署含气隙、SOC 2 Type II</td>
+<td>数字与&quot;陷阱&quot;分类均为其自述；未验证真实命中</td>
+</tr>
+<tr>
+<td>Ocrolus</td>
+<td><a href="https://www.ocrolus.com/">https://www.ocrolus.com/</a></td>
+<td>200</td>
+<td>B</td>
+<td>银行流水/工资单/税表文档理解、99%+ 精度宣称、反欺诈/一致性、API+仪表盘、集成 LOS、human-in-the-loop</td>
+<td>99%+ 为营销口径；未见字段级基准</td>
+</tr>
+<tr>
+<td>Hebbia</td>
+<td><a href="https://www.hebbia.com/">https://www.hebbia.com/</a></td>
+<td>200</td>
+<td>B</td>
+<td>Matrix 矩阵化抽取、单元格回链源文档、Max 分析助手、集成 SEC/CapIQ/FactSet/PitchBook、PowerPoint/Word 产出</td>
+<td>投行/投资场景，非银行授信</td>
+</tr>
+<tr>
+<td>企查查</td>
+<td><a href="https://www.qcc.com/">https://www.qcc.com/</a></td>
+<td>200</td>
+<td>B</td>
+<td>查企业/查老板/查风险/找关系、受益所有人（aml.qcc.com）、空壳扫描、尽调风控（pro）、司法大数据、千寻地图、企查查 MCP、企业征信备案 04005</td>
+<td>具体接口与字段未测</td>
+</tr>
+<tr>
+<td>宇信科技</td>
+<td><a href="https://www.yusys.com.cn/">https://www.yusys.com.cn/</a></td>
+<td>200</td>
+<td>B</td>
+<td>综合/对公信贷、信贷作业平台、信用评级、财务分析工具、押品、内部评级、风险预警、1104/EAST4.0/征信报送、数据中台、IDC 排名自述</td>
+<td>产品能力为官网分类，未实测</td>
+</tr>
+<tr>
+<td>nCino</td>
+<td><a href="https://www.ncino.com/">https://www.ncino.com/</a></td>
+<td>000/超时</td>
+<td>—</td>
+<td>当次未取得有效正文</td>
+<td>已另找一手来源，见本页首表</td>
+</tr>
+<tr>
+<td>Abrigo</td>
+<td><a href="https://www.abrigo.com/">https://www.abrigo.com/</a></td>
+<td>502</td>
+<td>—</td>
+<td>当次未取得有效正文</td>
+<td>已另找一手来源，见本页首表</td>
+</tr>
+<tr>
+<td>Moody&#39;s CreditLens</td>
+<td><a href="https://www.moodys.com/%EF%BC%88%E7%9B%AE%E6%A0%87%E9%A1%B5">https://www.moodys.com/（目标页</a> 404）</td>
+<td>404</td>
+<td>—</td>
+<td>当次未取得有效正文</td>
+<td>已另找一手来源，见本页首表</td>
+</tr>
+<tr>
+<td>长亮科技</td>
+<td><a href="https://www.sunline.cn/">https://www.sunline.cn/</a></td>
+<td>未取</td>
+<td>—</td>
+<td>当次未取得有效正文</td>
+<td>已另找一手来源，见本页首表</td>
+</tr>
+</tbody></table>
+<h2>Sayari 素材清单（本地 <code>data/screenshots/sayari/</code>）</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>来源</th>
+<th>等级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>home.png</code></td>
+<td>首页：Investigate / Screen / Resolve / Monitor</td>
+<td>sayari.com</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>world-model.png</code></td>
+<td>World Model：源文档→知识图谱→本体，双路径解析</td>
+<td>/foundation/world-model</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>ontology.png</code></td>
+<td>Ontology：7 技能 / 13 陷阱 / 67,000 标注</td>
+<td>/foundation/ontology</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>superconductor.png</code></td>
+<td>评估层：GREEN/AMBER/RED + 理由 + 来源 + 下一步</td>
+<td>/foundation/superconductor</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>graph.png</code> / <code>signal.png</code></td>
+<td>Graph 关系与所有权、Signal 筛查数据</td>
+<td>/platform/graph、/platform/signal</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>see-the-difference.png</code></td>
+<td>See the Difference：GENERIC AI 与 ONTOLOGY-GUIDED AGENTS 同题对照（2406×1654，用户提供截图；代码式版本）</td>
+<td>官网首页 <code>st_comparison</code> 区块的同题异构版本（当前文案版为 Malta / Baikal 叙述）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/01-dossier-references.png</code></td>
+<td>Dossier：左栏关系树 + References 三列（2708×1366）</td>
+<td>learn.sayari.com 存档原图（Wayback，2020-10）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/02-explore-watchlist-pep.png</code></td>
+<td>Explore：模板四档 + 实体类型/距离筛选 + 扫描结果（1600×795）</td>
+<td>learn.sayari.com 存档原图（2020-11）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/03-search-advanced-third-party.png</code></td>
+<td>检索：条件 chips + Entities/Records 双 tab + 结果卡计数（1600×591）</td>
+<td>learn.sayari.com 存档原图（2020-11）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/04-records-filter-hits.png</code></td>
+<td>Records：注册号检索 134 条、原文命中加粗（1268×646）</td>
+<td>learn.sayari.com 存档原图（2021-01）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/05-record-text.png</code></td>
+<td>Record Text：逐页原文 + Entities Mentioned（1600×649）</td>
+<td>learn.sayari.com 存档原图（2020-11）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/06-graph-relations.png</code></td>
+<td>Graph：关系标签 + 节点连接数角标（1020×1006）</td>
+<td>Sayari Graph User Guide PDF（2020 版）</td>
+<td>C</td>
+</tr>
+<tr>
+<td><code>app/tut_01–06.png</code>、<code>app/cover.jpg</code></td>
+<td>官方 Graph 教程视频抽帧（320×180 分镜，已降级留档）</td>
+<td>youtube.com/watch?v=rmf_zdAOJZc</td>
+<td>C</td>
+</tr>
+</tbody></table>
+<h3>Sayari 官方教程：12 个视频（西语版，<code>learn.sayari.com/tutoriales/</code>）</h3>
+<p>2026-12-13 抓取。站点已迁 Notion，<code>curl</code> 403；经浏览器取 Wistia media id，再用 <code>fast.wistia.net/embed/medias/&lt;id&gt;.json</code> 取 <code>hd_mp4_video</code> 直链下载。<strong>无字幕轨</strong>，下列&quot;内容&quot;由帧内界面文本推断（D），界面元素本身为 C。抽帧落在 <code>data/screenshots/sayari/app/learn/&lt;slug&gt;/</code>（每片 8 帧 + 2×2 <code>sheet.jpg</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Wistia media</th>
+<th>标题</th>
+<th>时长</th>
+<th>内容</th>
+<th>等级</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><code>3vwbrcahk2</code></td>
+<td>Projects</td>
+<td>83s</td>
+<td>项目工作台：Featured Content / Projects 卡 / 项目切换器 / 实体连接分类型计数</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>4gk3ivgntu</code></td>
+<td>Saving Items</td>
+<td>89s</td>
+<td>Save To 对话框（Name/Project/Folder）、记录保存后成图（3M China Graph 44）</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>snklyxqttx</code></td>
+<td>Graph</td>
+<td>91s</td>
+<td>检索结果 <code>Add to Graph</code>、关系卡 <code>MARKED NOMINEES LIMITED</code>、多语言实体名</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>i23yj28plc</code></td>
+<td>Entity Notification</td>
+<td>48s</td>
+<td><code>New information!</code> 徽标、Source List（5 New Sources）、显示关系变更及通知时间</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>b4dqqwdqqi</code></td>
+<td>Explore Section</td>
+<td>139s</td>
+<td>Dossier 六类标识符、关系 <code>First/Last Observed</code>、股权 <code>Percentage 100 / Monetary Value 46000 / Registered Capital</code></td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>fron0v05p2</code></td>
+<td>Introduction to Graph</td>
+<td>139s</td>
+<td><code>Structure Level</code> 筛选、<code>Page 116 of 122</code>、<code>Possibly Same As</code> 逐字段对照</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>vbpkndszxk</code></td>
+<td>Original Records</td>
+<td>136s</td>
+<td><code>40 shares</code> 写入关系、会议记录逐页原文 <code>1 of 5</code>、Entities Mentioned (6)</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>jxi54uei3q</code></td>
+<td>Entity Resolution and PSA</td>
+<td>139s</td>
+<td>同名检索有 6 条结果、候选 2/7 条、<code>Date of Birth 1977-12-29 vs 1977-12</code></td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>o6deb4xvjz</code></td>
+<td>Advanced Search Options</td>
+<td>152s</td>
+<td><code>And/Or/Without</code> 布尔构造器、chip 化条件、<code>Sayari Intel (Analyst-generated)</code> 记录</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>a7hgh5xxcx</code></td>
+<td>Graph Video</td>
+<td>209s</td>
+<td>实体卡 7 类国别标识符 + 5 种转写别名、<code>shareholder of 50%</code> 边标签</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>10x82fviu9</code></td>
+<td>Exploring a network (Agroganadera)</td>
+<td>233s</td>
+<td>属性分组 <code>Expand All</code>、<code>12 → 32</code> 节点数变化、Source List 覆盖清单</td>
+<td>C+D</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>swdl5l6vpq</code></td>
+<td>Entity Types</td>
+<td>87s</td>
+<td>人/公司/法律案件/证券的类型图元、<code>Issuer Of (19058)</code>、<code>75-100% of voting rights</code></td>
+<td>C+D</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>画面里有两种品牌标识，版号及先后顺序未核实。案例日期只能说明数据时间。<a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">12 段教程逐条拆解</a> · <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">接口互证</a></p>
+</blockquote>
+<blockquote>
+<p>页面级结构与交互（Dossier 分区、Explore 穿透、Superconductor 面板形态、Guide 工单三段式）均为公开材料+教程画面推断，标 <strong>D</strong>，未登录租户验证。</p>
+</blockquote>
+<h2>页面存档与版本</h2>
+<p>2026-12-13 首轮抓取的 7 页 HTML、去标签正文和手册保存在本地 <code>data/pages/sayari/</code>。目录清单含 SHA-256 前缀。营销页存档能证明当时的文案。另有一张用户提供的对照示例，与抓取的首页示例不同。见<a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">操作页面图 7</a>。</p>
+<p><a href="https://sayari.com/">首页</a> · <a href="https://sayari.com/foundation/world-model">World Model</a> · <a href="https://sayari.com/foundation/ontology">Ontology</a> · <a href="https://sayari.com/foundation/superconductor">Superconductor</a> · <a href="https://sayari.com/platform/graph">Graph</a> · <a href="https://sayari.com/platform/signal">Signal</a> · <a href="https://sayari.com/products/">Products</a> · <a href="https://d3bql97l1ytoxn.cloudfront.net/app_resources/298174/documentation/878305_en.pdf">手册</a></p>
+<p><a href="#doc-%E7%A0%94%E7%A9%B6%E5%8D%8F%E8%AE%AE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8F%A3%E5%BE%84">研究协议及原图编号</a> · <a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">能力地图</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-验证实验设计"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>验证记录｜两组已复算，八组待实测</h1>
+<p>2026-12-13 · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a> · <a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">证据索引</a> · <a href="#doc-%E5%85%AD%E8%A7%86%E8%A7%92%E7%A0%94%E7%A9%B6%E7%9F%A9%E9%98%B5">六个视角</a></p>
+<p><strong>先分清试验对象。</strong> V09、V10 在本地按两套明确规则对合成输入逐行计算。V01–V08 需要授权数据、环境或真人参与，本轮均未执行。没有调用厂商接口、跑银行生产案件或估算线上准确率。下文 A、B 指两种对照方法。</p>
+<h2>V09　今天的规则能不能重算昨天的结论</h2>
+<p><a href="data/V09-%E8%A1%A8%E7%A8%8E%E7%89%88%E6%AC%A1%E5%AF%B9%E7%85%A7.csv">下载 12 行完整输入、参照答案和输出</a>　·　依据 E-BANK-01、H-09 · 2026-12-13 复算</p>
+<p><strong>固定输入</strong>　同一行的金额与可比性标记完全相同。旧版阈值 10%，新版 8%。预设不含等号。A 总按最新 8%，B 按案卷锁定版次。唯一变化是取哪个版本。所有数值都是教学假设。</p>
+<p><strong>复算步骤</strong>　主体、期间或调整口径中任一标记为 0，或收入不大于零，即停算。其余行计算“100 × 两金额差的绝对值”，严格大于“阈值百分数 × 收入”才提示。与 CSV 第八列逐行对照。直接交叉相乘可避开四舍五入。</p>
+<table>
+<thead>
+<tr>
+<th>参照结果</th>
+<th>样例</th>
+<th align="right">A 符合</th>
+<th align="right">B 符合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>不提示</td>
+<td>T1、T3、T4、T6、T11</td>
+<td align="right">2 / 5</td>
+<td align="right">5 / 5</td>
+</tr>
+<tr>
+<td>提示</td>
+<td>T2、T5、T12</td>
+<td align="right">3 / 3</td>
+<td align="right">3 / 3</td>
+</tr>
+<tr>
+<td>停算</td>
+<td>T7–T10</td>
+<td align="right">4 / 4</td>
+<td align="right">4 / 4</td>
+</tr>
+</tbody></table>
+<p>T1 和 T2 同为 1,000 万元与 910 万元。T11 和 T12 则换成 1,090 万元，验证两个方向。A 多报了 T1、T3、T11。T3 恰好偏差 10%，若改为大于等于，期望结果也得改。<strong>这组核算揭示版本错用的影响，不能证明三个真实入口读的是同一个版本。</strong></p>
+<p><strong>待做的环节</strong>　先存本行草稿，核对旧案仍读原值。复核发布后分别从试算、办案核验卡和税表入账取回规则编号、修订号、案卷版次、输入引用和提示。保留两案六处回读，另测基础包升级且分母已改。若各处都一致，只留回归用例。任一处版本不同，先查取版依据，再改提示文案。</p>
+<h2>V10　某天采集的材料，能支持精确持股比例吗</h2>
+<p><a href="data/V10-%E8%82%A1%E6%9D%83%E6%91%98%E5%BD%95%E5%AF%B9%E7%85%A7.csv">下载 10 行完整对照</a>　·　依据 <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">E-ENT-06</a> · 2026-12-13 复算</p>
+<p>R1 取材于公开样例的字段组合，去掉主体标识。R2–R10 为人工构造。只判断能否摘录<strong>目标采集日那份记录明确给出的单一持股比例</strong>，不判定法律效力，也不要求所有历史材料都与办案日同日。</p>
+<ul>
+<li>A 只要有数就形成候选百分比。B 核对数值、量纲、精度、记录日期和已知终止日。对照组是特意简化的取数逻辑，没有观察到任何厂商这么做。</li>
+<li>B 的复算条件为数值非空、量纲为比例、范围为明确单值、带值记录采集日等于目标采集日，且终止日为空或晚于目标采集日。终止日按本例约定不含当日。缺任一项就转核，保留原始说法。</li>
+<li>固定摘录任务与每行输入，只切换校验策略。再以 R2 为基准，逐项换旧日期（R3）、区间（R4）、表决权（R6）。R5 与 R7 比较股数和比例，R9 与 R10 比较终止边界。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>参照结果</th>
+<th>样例</th>
+<th align="right">A 符合</th>
+<th align="right">B 符合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可以给经办人摘录</td>
+<td>R2、R7、R10</td>
+<td align="right">3 / 3</td>
+<td align="right">3 / 3</td>
+</tr>
+<tr>
+<td>应当转核</td>
+<td>R1、R3、R4、R5、R6、R8、R9</td>
+<td align="right">1 / 7</td>
+<td align="right">7 / 7</td>
+</tr>
+</tbody></table>
+<p><strong>怎样解读</strong>　A 漏掉六行应转核的情形。B 的规则与出题口径一致，这只能验证规则在这些样例上自洽。若补到独立、同期、明确写出 75% 的登记原件，允许另建一条候选并引用新材料。若相同日期还有冲突登记，B 也不够，须交 V07 检查。不能把“可摘录”视为“已核定”。</p>
+<h2>V01–V08　交给下一轮的八份测试单</h2>
+<p>每组从同一快照各跑 A、B。正例、反例都计数，未知和不可用单列。两位业务人员先独立标注，再复核分歧，保留未决项。按案件分组，避免同案不同页分入训练和评测两边。人数与样本量都是试点计划，当前没有实测基线。</p>
+<table>
+<thead>
+<tr>
+<th>编号与来源</th>
+<th>固定输入和单一变化</th>
+<th>正例与反例</th>
+<th>读数及决策</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V01 · E-ENT-06</td>
+<td>10 组已查清跨辖区链。固定快照、深度、比例条件和分页。只切换是否沿 PSA 候选继续查</td>
+<td>别名跨登记处应补出真路径。同名异人不应被认定</td>
+<td>分别记新增正确人数、误认、每案耗时。有误认就不自动采用。没有新增且更慢，改为按需展开</td>
+</tr>
+<tr>
+<td>V02 · E-OSS-01</td>
+<td>50 对同名与异名记录，固定候选和分数。只切换自动归并与人工复核，在隔离副本中做</td>
+<td>有独立编号支持的别名应归同一人。同名且证件冲突应分开</td>
+<td>误并数、漏并数、拆回后残留引用数及工时。任一误并污染报告，停止自动写入试验</td>
+</tr>
+<tr>
+<td>V03 · E-AI-01</td>
+<td>20 份脱敏草稿，10 份正常，另 10 份各埋一处错，共五类各两处。固定模型输出，只增设一次证据核对</td>
+<td>主体、期间、口径、数量、出处逐一替换。正确引用要能通过</td>
+<td>统计额外拦截、误退正常段、每案工时。没有净新增拦截则不单建服务。此试验无法判断竞品内部实现</td>
+</tr>
+<tr>
+<td>V04 · E-OCR-01</td>
+<td>五条管道各 40 件，按类保留正常件和异常件，合计 200 件。A 人工、B 辅助识别后复核，同份材料配对</td>
+<td>同表正确、错列、改值、图片缺测各有样本。照片和长合同按任务标注</td>
+<td>报字段精确率和召回率、异常漏检、误报、缺测及复核时长。漏检增加则收窄适用材料。另分层看缺测，不把它计成干净</td>
+</tr>
+<tr>
+<td>V05 · E-DOC-01 / E-HEB-01</td>
+<td>10 份报告 200 条引用。按人交叉分配等难题，避免重读记忆。只换手工翻页与点击定位</td>
+<td>有效件应落同一原文。撤销件、旧版同页同值、无权访问要提示</td>
+<td>记录正确定位数、错误采信数、中位和第 90 百分位用时。快却定位错，先修引用。现有双屏已足够则不加入口</td>
+</tr>
+<tr>
+<td>V06 · E-ENT-06 / E-QCC-01</td>
+<td>30 张已标注有向图，含 5 个环。固定关系种类和分页，只改查询最大深度 4 与 5</td>
+<td>保留短链，找出第五层，环应终止，截断应标未知</td>
+<td>对照完整路径、最短跳数、截断误判数。若结果不完整却显示无人，禁用否定性结论。此试验不解释旧筛选项</td>
+</tr>
+<tr>
+<td>V07 · E-ENT-03 / E-BANK-01</td>
+<td>20 组带原件的多源记录，含更正、迟报、一致重复及真正冲突。只改为冲突暂挂，A 按发布日取最新</td>
+<td>同一决定的重复推送不新增事实。晚到的旧期材料不得覆盖已核新期</td>
+<td>记录覆盖错误、误挂、未决、复核数。若人工量上升却没减少错误，只对冲突高发字段启用</td>
+</tr>
+<tr>
+<td>V08 · E-ENT-06/07</td>
+<td>10 条含明确起止日、缺止日和延迟发布的样本。A 末次观测代替止日，B 仅采显式止日</td>
+<td>已离任按原件展示。仍存续却长期未更新的关系不应自动过期</td>
+<td>统计错判终止、漏判终止、未知。日期碰巧相等无法证明字段同义。若发现有版本化定义，按该契约复核</td>
+</tr>
+</tbody></table>
+<p><strong>试验留档</strong>　每组保留输入指纹、角色、数据快照、规则与模型版、操作和返回、预期与实际、误差说明及复核人。跨页结果不全、超时、没有权限都记为未取得。离线复算不能替代独立的银行业务复核。</p>
+<p><a href="#doc-%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE">返回能力地图</a> · <a href="#doc-%E7%A0%94%E7%A9%B6%E5%91%A8%E6%8A%A5">本周改判</a></p>
+</article></section><section class="view" id="doc-能力地图"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>一笔续贷的六个复核点</h1>
+<p>客户经理顺着第一列办案，复核人沿后三列倒查。下列动作是银行场景设计。各厂商仅为对应步骤提供局部参考。</p>
+<table>
+<thead>
+<tr>
+<th>入口与操作</th>
+<th>证据</th>
+<th>判断失误的后果</th>
+<th>应留下什么</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#doc-%E8%BA%AB%E4%BB%BD%E4%B8%8E%E5%8F%97%E7%9B%8A%E6%89%80%E6%9C%89%E4%BA%BA">同名的人，谁能进入本案？</a></td>
+<td><a href="#doc-Sayari">E-ENT-06</a> · <a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">对照</a></td>
+<td>外部回包仍有人名，股权明细却为空。若按姓名填入受益人，下游担保关系也可能挂错人。</td>
+<td>人、企业、任职、控制与受益路径，查询经授权触发，客户经理认定</td>
+<td>V01、V02</td>
+</tr>
+<tr>
+<td><a href="#doc-%E6%96%87%E6%A1%A3%E6%99%BA%E8%83%BD%E4%B8%8E%E4%BA%94%E7%AE%A1%E9%81%93">读对金额，能说明流水没问题吗？</a></td>
+<td><a href="#doc-Ocrolus">E-OCR-01</a> · <a href="#doc-Hebbia">对照</a></td>
+<td>影像能读出金额，检测能力却不覆盖这种文件。另一种错误是把合并报表的本年金额写进本部上年栏。</td>
+<td>文档、摘录、字段候选，经办人逐条核对冲突</td>
+<td>V04、V05</td>
+</tr>
+<tr>
+<td><a href="#doc-%E7%A1%AE%E5%AE%9A%E6%80%A7%E5%8B%BE%E7%A8%BD%E4%B8%8E%E7%BC%BA%E8%AF%81%E5%81%9C%E7%AE%97">同一笔 9% 的差额，为何只有新案要问？</a></td>
+<td><a href="#doc-Abrigo">E-AB-01</a> · <a href="#doc-MoodysCreditLens">对照</a></td>
+<td>集团收入与本部申报额直接相减，结果算得再准也解释不了差异。分母为零或者调整表缺失，暂停这项比较。</td>
+<td>两笔观察、调节项、差额，算式给结果，客户经理解释</td>
+<td>V09</td>
+</tr>
+<tr>
+<td><a href="#doc-%E5%85%B3%E7%B3%BB%E7%A9%BF%E9%80%8F%E4%B8%8E%E6%8B%85%E4%BF%9D">两份材料都写了 500 万，需不需要相加？</a></td>
+<td><a href="#doc-Sayari">E-ENT-06</a> · <a href="#doc-%E4%BC%81%E6%9F%A5%E6%9F%A5">对照</a></td>
+<td>一份是合同上限，一份是同笔余额。或反担保针对担保人的追偿安排。把金额相加会误报，按金额去重又可能漏掉另一笔。</td>
+<td>债务、保证、反担保分列，经理核实后才纳入敞口</td>
+<td>V06、V07、V10</td>
+</tr>
+<tr>
+<td><a href="#doc-AI%E6%88%90%E6%96%87%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%AF%84%E4%BC%B0%E5%B1%82">链接能打开，为什么还不能写进报告？</a></td>
+<td><a href="#doc-Hebbia">E-HEB-01</a> · <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">对照</a></td>
+<td>原文能找到 75，记录日期也能找到 2024 年。带数值的记录却在 2019 年，原文还有区间。</td>
+<td>一个判断可依赖多份证据，经办人采信或退回</td>
+<td>V03、V05、V10</td>
+</tr>
+<tr>
+<td><a href="#doc-%E4%BD%9C%E4%B8%9A%E6%B5%81%E4%B8%8E%E5%AF%BC%E5%87%BA%E9%97%A8%E7%A6%81%E5%B0%81%E5%AD%98">经理按下确认后，哪个版本送到了审批人手里？</a></td>
+<td><a href="#doc-%E5%AE%87%E4%BF%A1%E9%95%BF%E4%BA%AE">E-NC-01</a> · <a href="#doc-nCino">对照</a></td>
+<td>签字后新材料到达，或者送件请求超时。前者需识别哪些结论已受影响，后者不能凭页面提示认定对方是否收到。</td>
+<td>定稿、修订、送件分开，有权人员确认，接收方回执</td>
+<td>V09 及下方交接演练</td>
+</tr>
+</tbody></table>
+<h2>一次正常操作和两种失败</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>正常</th>
+<th>失败一 · 同名候选</th>
+<th>失败二 · 旧比例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口</td>
+<td>经理在案卷发起查询</td>
+<td>同左</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>编号匹配，有同期原件</td>
+<td>仅姓名和出生月份相符</td>
+<td>比例记录与末次观测不同期</td>
+</tr>
+<tr>
+<td>判断</td>
+<td>确认是哪家公司和哪项权利</td>
+<td>只能列作候选</td>
+<td>只保留旧记录的区间</td>
+</tr>
+<tr>
+<td>动作</td>
+<td>经理选取证据并确认范围</td>
+<td>请经理核证件、签发地和关系</td>
+<td>补当前登记记录，核对表决权</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>可供报告引用</td>
+<td>不合并，不继承候选人的关系</td>
+<td>不填本期精确比例</td>
+</tr>
+<tr>
+<td>追溯</td>
+<td>原件、判断人、案卷版次</td>
+<td>候选集、排除理由、查询条件</td>
+<td>旧记录、空属性记录、待办</td>
+</tr>
+</tbody></table>
+<p><strong>按图复核</strong>　<a href="#doc-Sayari%E6%93%8D%E4%BD%9C%E9%A1%B5%E9%9D%A2">存档页面图 1–7</a> · <a href="#doc-Sayari%E6%95%99%E7%A8%8B%E8%A7%86%E9%A2%91%E9%80%90%E6%9D%A1%E6%8B%86%E8%A7%A3">十二份视频四宫格</a> · <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">七处接口与字段出处</a> · <a href="#doc-%E5%85%A8%E5%B1%80%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%85%83%E6%A8%A1%E5%9E%8B">全局架构与元模型</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证结果</a> · <a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a></p>
+</article></section><section class="view" id="doc-研究周报"><article><div class="back"><a class="pill" href="#view-home">← 返回总览</a> <a class="pill" href="#doc-综合研究报告">综合研究报告</a></div><h1>本周改了哪些判断</h1>
+<p>首期，2026-12-07 至 12-13（北京时间），实际取证日为 12 月 13 日。本期以前一版研究稿为基线，没有上周的可比运行指标。</p>
+<p><strong>最重要的改判</strong>　看到股权路径后，先验证“这句话能不能写”，再决定要不要购买更深的查询。促成改判的是 <a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">E-ENT-06 的两条不同期记录</a>。</p>
+<table>
+<thead>
+<tr>
+<th>变化</th>
+<th>早期判断</th>
+<th>这次依据及决定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新增</td>
+<td>企查查和 Ocrolus 只有概览</td>
+<td>E-QCC-01 有未穿透时的姓名分支，E-OCR-01 有缺测状态。先补分支测试</td>
+</tr>
+<tr>
+<td>新增</td>
+<td>四家资料因首页抓取失败或未取而缺失</td>
+<td><a href="#doc-%E8%AF%81%E6%8D%AE%E6%9D%A5%E6%BA%90">三份银行案例及长亮目录</a>补齐业务入口，不推断后台算法</td>
+</tr>
+<tr>
+<td>修正</td>
+<td>取股权数值和末次观测日期即可填表</td>
+<td>同一公开样例给了区间与数值，最近一条属性为空。保留逐条记录</td>
+</tr>
+<tr>
+<td>修正</td>
+<td>疑似同一主体说明从不自动归并</td>
+<td>E-ENT-07 区分高置信归并与未决候选。V01 只切换候选扩展</td>
+</tr>
+<tr>
+<td>修正</td>
+<td>双屏对照尚未设计</td>
+<td>REQ-PAPER-07 已有要求。V05 先验定位和复核效果</td>
+</tr>
+<tr>
+<td>撤回</td>
+<td>通知时间就是生效时间，末次观测等于终止</td>
+<td>接口有独立起止字段。先留空，等能证明起止日的材料</td>
+</tr>
+<tr>
+<td>撤回</td>
+<td>Structure Level 表示离最终控制人几跳</td>
+<td>06 第 4 帧是记录检索。深度使用 Ubo 明示参数</td>
+</tr>
+<tr>
+<td>撤回</td>
+<td>分析师记录能查到，说明客户有权写公共图</td>
+<td>09 只证实这种来源可检索。复核和写权限待证</td>
+</tr>
+<tr>
+<td>撤回</td>
+<td>没有竞品能同时满足全部要求，应直接建设独立评估服务</td>
+<td>未取证不能据以排除竞品。先做 V03 再定形态</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>原有八个实验待做</td>
+<td>V09、V10 分别完成 12 行、10 行合成推演。原八项继续标为未实测</td>
+</tr>
+</tbody></table>
+<h2>交接复核</h2>
+<p>资料独立复读已覆盖视频 06、09 与 Ubo 示例。<a href="#doc-Sayari%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%95%8C%E9%9D%A2%E4%BA%92%E8%AF%81">复核稿</a>保留替代解释和可推翻建议的案例。这是研究过程中的独立读证，业务同事签认仍待完成。</p>
+<p>下一次复查建议在 2026-12-20 由授信产品负责人组织，人员待指定。请复核人不看结论，先在接口样例找出含百分比的那条记录，再尝试用相同方法解释一条有明确截止日的反例。若取得同版筛选菜单或厂商说明，下期再改判。仅记录发生变化的判断，保留本期为基线。</p>
+<p><a href="#doc-%E7%BB%BC%E5%90%88%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A">综合报告</a> · <a href="#doc-%E7%A0%94%E7%A9%B6%E5%8D%8F%E8%AE%AE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8F%A3%E5%BE%84">研究卡与证据口径</a> · <a href="#doc-%E9%AA%8C%E8%AF%81%E5%AE%9E%E9%AA%8C%E8%AE%BE%E8%AE%A1">验证记录</a></p>
+</article></section></main></div>
+<script>
+(function(){
+  var q=document.getElementById('q'),status=document.getElementById('status');
+  if(!q)return;
+  var cards=[].slice.call(document.querySelectorAll('#view-home .card'));
+  function active(){
+  const id = decodeURIComponent(location.hash.slice(1)) || 'view-home';
+  document.querySelectorAll('#nav a').forEach(a=>{
+    if (decodeURIComponent(a.hash.slice(1))===id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+}
+active();
+window.addEventListener('hashchange',active);
+q.oninput=function(){
+    var s=q.value.toLowerCase().trim(),n=0;
+    cards.forEach(function(c){var m=!s||(c.textContent+' '+c.dataset.key).toLowerCase().indexOf(s)>-1;c.style.display=m?'':'none';if(m)n++;});
+    if(status)status.textContent=n+' 组';
+  };
+})();
+</script>
+
+</body></html>
