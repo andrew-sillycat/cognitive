@@ -197,8 +197,16 @@ func dependency(m *schema.OntologyModel, c Change) string {
 		}
 	}
 	for _, j := range m.Journeys {
-		if ref(j.SubjectType) || ref(j.TrackedObjectType) || j.ContextContract != nil && (refs(j.ContextContract.Reads) || refs(j.ContextContract.RelatedObjectPaths)) {
+		tracked := nonempty(j.TrackedObjectType, j.BoundObjectType)
+		if ref(j.SubjectType) || ref(tracked) || j.ContextContract != nil && (refs(j.ContextContract.Reads) || refs(j.ContextContract.RelatedObjectPaths)) {
 			return "业务流程 " + j.ID
+		}
+		if c.Kind == "property" && c.Owner == tracked {
+			for _, sc := range j.SuccessCriteria {
+				if sc.Field == c.Key {
+					return "业务流程 " + j.ID
+				}
+			}
 		}
 		for _, p := range j.Participants {
 			if ref(p.EntityType) {

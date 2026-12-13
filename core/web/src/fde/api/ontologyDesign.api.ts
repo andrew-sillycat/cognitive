@@ -43,6 +43,59 @@ export interface EntityInterfaceBinding {
   property_bindings: Record<string, string>
 }
 
+export interface ActionParameter {
+  name: string
+  type: string
+  required: boolean
+  source?: string
+}
+
+export interface ActionEffect {
+  effect_type: 'update_property' | 'create_object' | 'link_objects' | 'delete_object' | string
+  target: string
+  expression?: string
+}
+
+export interface ActionStateTransition {
+  object_type: string
+  property: string
+  from: string
+  to: string
+}
+
+export interface DesignAction extends Definition {
+  target_entity: string
+  skill_id?: string
+  requires_approval: boolean
+  allowed_actor_kinds?: string[]
+  parameters: ActionParameter[]
+  preconditions: string[]
+  effects: ActionEffect[]
+  state_transitions: ActionStateTransition[]
+  references: string[]
+  changed: boolean
+}
+
+export interface JourneyStage {
+  id: string
+  name: string
+  description?: string
+  action_refs: string[]
+  next_stages?: string[]
+}
+
+export interface DesignJourney extends Definition {
+  tracked_object_type: string
+  subject_type?: string
+  objective: string
+  reads: string[]
+  approval_required: boolean
+  success_field?: string
+  success_value?: string
+  stages: JourneyStage[]
+  changed: boolean
+}
+
 export interface DesignStruct extends Definition {
   fields: StructField[]
   builtin: boolean
@@ -147,13 +200,17 @@ export interface OntologyDraft {
   relations: DesignRelation[]
   structs: DesignStruct[]
   interfaces: DesignInterface[]
+  actions: DesignAction[]
+  journeys: DesignJourney[]
   removed_structs: string[]
   removed_interfaces: string[]
+  removed_actions: string[]
+  removed_journeys: string[]
   removed_entities: string[]
   removed_relations: string[]
 }
 
-export type Kind = 'entity' | 'property' | 'relation' | 'struct' | 'interface' | 'entity_interface'
+export type Kind = 'entity' | 'property' | 'relation' | 'struct' | 'interface' | 'entity_interface' | 'action' | 'journey'
 export type Edit = RelationOptions & {
   action: 'create' | 'update' | 'delete'
   kind: Kind
@@ -173,6 +230,21 @@ export type Edit = RelationOptions & {
   fields?: StructField[]
   shared_properties?: SharedProperty[]
   property_bindings?: Record<string, string>
+  target_entity?: string
+  skill_id?: string
+  requires_approval?: boolean
+  allowed_actor_kinds?: string[]
+  parameters?: ActionParameter[]
+  preconditions?: string[]
+  effects?: ActionEffect[]
+  state_transitions?: ActionStateTransition[]
+  tracked_object_type?: string
+  subject_type?: string
+  objective?: string
+  reads?: string[]
+  success_field?: string
+  success_value?: string
+  stages?: JourneyStage[]
   required?: boolean
   source?: string
   target?: string
@@ -208,6 +280,14 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
   if (doc && doc.interfaces === undefined && doc.removed_interfaces === undefined) {
     doc.interfaces = []
     doc.removed_interfaces = []
+  }
+  if (doc && doc.actions === undefined && doc.removed_actions === undefined) {
+    doc.actions = []
+    doc.removed_actions = []
+  }
+  if (doc && doc.journeys === undefined && doc.removed_journeys === undefined) {
+    doc.journeys = []
+    doc.removed_journeys = []
   }
   if (!doc?.base || !Array.isArray(doc.entities) || !Array.isArray(doc.relations) || !Array.isArray(doc.structs)) {
     throw new Error('未收到本体草稿，请检查服务端版本。')
@@ -248,6 +328,8 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: G
       : edit.kind === 'relation' ? '/relations'
       : edit.kind === 'struct' ? '/structs'
       : edit.kind === 'interface' ? '/interfaces'
+      : edit.kind === 'action' ? '/actions'
+      : edit.kind === 'journey' ? '/journeys'
       : edit.kind === 'entity_interface' ? '/entities/' + encodeURIComponent(edit.owner!) + '/interfaces'
       : '/entities/' + encodeURIComponent(edit.owner!) + '/properties'
     if (edit.action !== 'create') {
@@ -265,7 +347,7 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: G
 }
 
 export interface DraftDiffItem {
-  kind: 'entity' | 'relation' | 'struct' | 'interface'
+  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey'
   action: 'added' | 'modified' | 'deleted'
   key: string
   label: string
@@ -333,6 +415,14 @@ export async function publishOntologyDraft({ base, revision }: OntologyDraft, ve
   if (doc && doc.interfaces === undefined && doc.removed_interfaces === undefined) {
     doc.interfaces = []
     doc.removed_interfaces = []
+  }
+  if (doc && doc.actions === undefined && doc.removed_actions === undefined) {
+    doc.actions = []
+    doc.removed_actions = []
+  }
+  if (doc && doc.journeys === undefined && doc.removed_journeys === undefined) {
+    doc.journeys = []
+    doc.removed_journeys = []
   }
   return doc
 }

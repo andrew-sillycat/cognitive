@@ -48,6 +48,14 @@
         <OntologyBadge resource="struct" :size="18" />
         <span>结构体</span><b>{{ draft.structs.length }}</b>
       </button>
+      <button type="button" class="metric-chip" @click="router.push({ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions' } })">
+        <OntologyBadge resource="action" :size="18" />
+        <span>行动类型</span><b>{{ draft.actions.length }}</b>
+      </button>
+      <button type="button" class="metric-chip" @click="router.push({ name: 'CognitiveJourneyDefinitions', query: context })">
+        <OntologyBadge resource="journey" :size="18" />
+        <span>业务旅程</span><b>{{ draft.journeys.length }}</b>
+      </button>
       <button v-if="pendingRelationChecks" type="button" class="metric-chip warn" @click="goDesign('relation')">
         <span>待核查关系来源</span><b>{{ pendingRelationChecks }}</b>
       </button>
@@ -194,6 +202,7 @@ interface SearchHit {
   meta: string
   badgeKind: string
   resource: OntologyResourceKind
+  targetRoute?: string
   targetQuery: Record<string, string>
 }
 
@@ -260,6 +269,51 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
   }
+  for (const iface of draft.value.interfaces) {
+    if ([iface.label, iface.key, iface.description].some(v => v?.toLowerCase().includes(q))) {
+      hits.push({
+        id: `iface:${iface.key}`,
+        label: iface.label,
+        code: iface.key,
+        kindLabel: '接口类型',
+        meta: `${iface.shared_properties.length} 共享属性`,
+        badgeKind: iface.key,
+        resource: 'interface',
+        targetRoute: 'CognitiveOntologyInterfaces',
+        targetQuery: { interface: iface.key },
+      })
+    }
+  }
+  for (const act of draft.value.actions) {
+    if ([act.label, act.key, act.description, act.target_entity].some(v => v?.toLowerCase().includes(q))) {
+      hits.push({
+        id: `action:${act.key}`,
+        label: act.label,
+        code: act.key,
+        kindLabel: '行动类型',
+        meta: `目标 ${act.target_entity}`,
+        badgeKind: act.key,
+        resource: 'action',
+        targetRoute: 'CognitiveBusinessMap',
+        targetQuery: { page: 'actions', action: act.key },
+      })
+    }
+  }
+  for (const j of draft.value.journeys) {
+    if ([j.label, j.key, j.objective, j.tracked_object_type].some(v => v?.toLowerCase().includes(q))) {
+      hits.push({
+        id: `journey:${j.key}`,
+        label: j.label,
+        code: j.key,
+        kindLabel: '业务旅程',
+        meta: `跟踪 ${j.tracked_object_type} · ${j.stages.length} 阶段`,
+        badgeKind: j.key,
+        resource: 'journey',
+        targetRoute: 'CognitiveJourneyDefinitions',
+        targetQuery: { journey: j.key },
+      })
+    }
+  }
   return hits.slice(0, 24)
 })
 
@@ -293,7 +347,7 @@ function browseInstances(key: string) {
 
 function openHit(hit: SearchHit) {
   void router.push({
-    name: 'CognitiveOntologyDesign',
+    name: hit.targetRoute || 'CognitiveOntologyDesign',
     query: { ...context.value, ...hit.targetQuery },
   })
 }

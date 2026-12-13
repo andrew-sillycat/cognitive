@@ -26,7 +26,7 @@ type Publisher interface {
 var validVersionPattern = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$`)
 
 type DraftDiffItem struct {
-	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct" | "interface"
+	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct" | "interface" | "action" | "journey"
 	Action  string   `json:"action"` // "added" | "modified" | "deleted"
 	Key     string   `json:"key"`
 	Label   string   `json:"label"`
@@ -401,6 +401,119 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 				Key:     k,
 				Label:   nonempty(ci.Alias, k),
 				Details: details,
+			})
+		}
+	}
+
+	// 5. Actions
+	origActions := map[string]schema.ActionDef{}
+	for _, a := range base.Actions {
+		if a.ID != "" {
+			origActions[a.ID] = a
+		}
+	}
+	curActions := map[string]schema.ActionDef{}
+	for _, a := range next.Actions {
+		if a.ID != "" {
+			curActions[a.ID] = a
+		}
+	}
+	actionKeys := map[string]bool{}
+	for k := range origActions {
+		actionKeys[k] = true
+	}
+	for k := range curActions {
+		actionKeys[k] = true
+	}
+	sortedActions := make([]string, 0, len(actionKeys))
+	for k := range actionKeys {
+		sortedActions = append(sortedActions, k)
+	}
+	sort.Strings(sortedActions)
+	for _, k := range sortedActions {
+		oa, ohad := origActions[k]
+		ca, chas := curActions[k]
+		switch {
+		case !ohad && chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "action",
+				Action: "added",
+				Key:    k,
+				Label:  nonempty(ca.Alias, nonempty(ca.Name, k)),
+				Details: []string{fmt.Sprintf("目标对象 %s · %d 个入参 · %d 项写回/状态流转",
+					ca.TargetEntity, len(ca.Parameters), len(ca.Effects)+len(ca.StateTransitions))},
+			})
+		case ohad && !chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "action",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(oa.Alias, nonempty(oa.Name, k)),
+			})
+		case ohad && chas && !sameDefinition(oa, ca):
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "action",
+				Action: "modified",
+				Key:    k,
+				Label:  nonempty(ca.Alias, nonempty(ca.Name, k)),
+				Details: []string{fmt.Sprintf("更新行动契约（目标对象 %s · %d 个入参 · %d 项写回/状态流转）",
+					ca.TargetEntity, len(ca.Parameters), len(ca.Effects)+len(ca.StateTransitions))},
+			})
+		}
+	}
+
+	// 6. Journeys
+	origJourneys := map[string]schema.JourneyDef{}
+	for _, j := range base.Journeys {
+		if j.ID != "" {
+			origJourneys[j.ID] = j
+		}
+	}
+	curJourneys := map[string]schema.JourneyDef{}
+	for _, j := range next.Journeys {
+		if j.ID != "" {
+			curJourneys[j.ID] = j
+		}
+	}
+	journeyKeys := map[string]bool{}
+	for k := range origJourneys {
+		journeyKeys[k] = true
+	}
+	for k := range curJourneys {
+		journeyKeys[k] = true
+	}
+	sortedJourneys := make([]string, 0, len(journeyKeys))
+	for k := range journeyKeys {
+		sortedJourneys = append(sortedJourneys, k)
+	}
+	sort.Strings(sortedJourneys)
+	for _, k := range sortedJourneys {
+		oj, ohad := origJourneys[k]
+		cj, chas := curJourneys[k]
+		tracked := nonempty(cj.TrackedObjectType, cj.BoundObjectType)
+		switch {
+		case !ohad && chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "journey",
+				Action:  "added",
+				Key:     k,
+				Label:   nonempty(cj.Alias, nonempty(cj.Name, k)),
+				Details: []string{fmt.Sprintf("跟踪对象 %s · %d 个推进阶段", tracked, len(cj.Stages))},
+			})
+		case ohad && !chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "journey",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(oj.Alias, nonempty(oj.Name, k)),
+			})
+		case ohad && chas && !sameDefinition(oj, cj):
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "journey",
+				Action:  "modified",
+				Key:     k,
+				Label:   nonempty(cj.Alias, nonempty(cj.Name, k)),
+				Details: []string{fmt.Sprintf("更新生命周期契约（跟踪对象 %s · %d 个推进阶段）", tracked, len(cj.Stages))},
 			})
 		}
 	}

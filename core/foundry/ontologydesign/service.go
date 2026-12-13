@@ -46,9 +46,24 @@ type Change struct {
 	ValueTypeVersion *string           `json:"value_type_version,omitempty"`
 	ValueNamespaces  []string          `json:"-"`
 	Fields           []StructField     `json:"fields,omitempty"`
-	SharedProperties []SharedProperty  `json:"shared_properties,omitempty"`
-	PropertyBindings map[string]string `json:"property_bindings,omitempty"`
-	Required         bool              `json:"required,omitempty"`
+	SharedProperties  []SharedProperty        `json:"shared_properties,omitempty"`
+	PropertyBindings  map[string]string       `json:"property_bindings,omitempty"`
+	TargetEntity      string                  `json:"target_entity,omitempty"`
+	SkillID           string                  `json:"skill_id,omitempty"`
+	RequiresApproval  *bool                   `json:"requires_approval,omitempty"`
+	AllowedActorKinds []string                `json:"allowed_actor_kinds,omitempty"`
+	Parameters        []ActionParameter       `json:"parameters,omitempty"`
+	Preconditions     []string                `json:"preconditions,omitempty"`
+	Effects           []ActionEffect          `json:"effects,omitempty"`
+	StateTransitions  []ActionStateTransition `json:"state_transitions,omitempty"`
+	TrackedObjectType string                  `json:"tracked_object_type,omitempty"`
+	SubjectType       string                  `json:"subject_type,omitempty"`
+	Objective         string                  `json:"objective,omitempty"`
+	Reads             []string                `json:"reads,omitempty"`
+	SuccessField      string                  `json:"success_field,omitempty"`
+	SuccessValue      string                  `json:"success_value,omitempty"`
+	Stages            []JourneyStage          `json:"stages,omitempty"`
+	Required          bool                    `json:"required,omitempty"`
 	Source         string        `json:"source,omitempty"`
 	Target         string        `json:"target,omitempty"`
 	Cardinality    string        `json:"cardinality,omitempty"`
@@ -82,8 +97,12 @@ type Document struct {
 	Relations             []Relation  `json:"relations"`
 	Structs               []Struct    `json:"structs"`
 	Interfaces            []Interface `json:"interfaces"`
+	Actions               []Action    `json:"actions"`
+	Journeys              []Journey   `json:"journeys"`
 	RemovedStructs        []string    `json:"removed_structs"`
 	RemovedInterfaces     []string    `json:"removed_interfaces"`
+	RemovedActions        []string    `json:"removed_actions"`
+	RemovedJourneys       []string    `json:"removed_journeys"`
 	RemovedEntities       []string    `json:"removed_entities"`
 	RemovedRelations      []string    `json:"removed_relations"`
 	Dirty                 bool        `json:"dirty"`
@@ -197,6 +216,8 @@ type definitions struct {
 	Relations  []schema.RelationDef
 	Structs    map[string]schema.StructTypeDef
 	Interfaces []schema.InterfaceDef
+	Actions    []schema.ActionDef
+	Journeys   []schema.JourneyDef
 }
 
 type draft struct {
@@ -243,6 +264,12 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 	if defs.Interfaces != nil {
 		d.model.Interfaces = defs.Interfaces
 	}
+	if defs.Actions != nil {
+		d.model.Actions = defs.Actions
+	}
+	if defs.Journeys != nil {
+		d.model.Journeys = defs.Journeys
+	}
 	return d, nil
 }
 
@@ -288,6 +315,8 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 		Relations:  d.model.Relations,
 		Structs:    d.model.StructTypes,
 		Interfaces: nonNilInterfaces(d.model.Interfaces),
+		Actions:    nonNilActions(d.model.Actions),
+		Journeys:   nonNilJourneys(d.model.Journeys),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("encode ontology draft: %w", err)
@@ -416,6 +445,9 @@ func (d *draft) document() *Document {
 	slices.Sort(doc.RemovedRelations)
 	d.describeStructs(doc)
 	d.describeInterfaces(doc)
+	d.describeActions(doc)
+	d.describeJourneys(doc)
+	// Re-index reverse entity usages after all editable sections are loaded in d.model.
 	doc.Dirty = doc.Dirty || len(doc.RemovedEntities) > 0 || len(doc.RemovedRelations) > 0
 	return doc
 }

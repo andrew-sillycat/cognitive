@@ -120,11 +120,11 @@ function usageRoute(u: EntityUsage): RouteLocationRaw {
     case 'logic':
       return { name: 'CognitiveBusinessMap', query: { ...q, page: 'logic', logic_id: u.key } }
     case 'action':
-      return { name: 'CognitiveBusinessMap', query: { ...q, page: 'actions' } }
+      return { name: 'CognitiveBusinessMap', query: { ...q, page: 'actions', action: u.key } }
     case 'function':
       return { name: 'CognitiveFunctions', query: { ...q, object_type: props.entity.key, function_id: u.key } }
     case 'journey':
-      return { name: 'CognitiveJourneyDefinitions', query: q }
+      return { name: 'CognitiveJourneyDefinitions', query: { ...q, journey: u.key } }
     default:
       return { name: 'CognitiveOntologyDefinitionLibrary', query: q }
   }

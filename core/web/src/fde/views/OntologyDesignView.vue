@@ -443,8 +443,12 @@ const changes = computed(() => {
     ...d.relations.filter(r => r.changed).map(r => '关系 · ' + r.label),
     ...d.structs.filter(s => s.changed).map(s => '结构体 · ' + s.label),
     ...d.interfaces.filter(i => i.changed).map(i => '接口 · ' + i.label),
+    ...d.actions.filter(a => a.changed).map(a => '行动 · ' + a.label),
+    ...d.journeys.filter(j => j.changed).map(j => '旅程 · ' + j.label),
     ...d.removed_structs.map(k => '已删除结构体 · ' + k),
     ...d.removed_interfaces.map(k => '已删除接口 · ' + k),
+    ...d.removed_actions.map(k => '已删除行动 · ' + k),
+    ...d.removed_journeys.map(k => '已删除旅程 · ' + k),
     ...d.removed_entities.map(k => '已删除对象 · ' + k),
     ...d.removed_relations.map(k => '已删除关系 · ' + k)
   ]
@@ -699,7 +703,7 @@ function onSaved(next: OntologyDraft, change: Command) {
     select('entity', change.owner)
     if (change.kind === 'property' && entity.value?.properties.some(p => p.key === change.key && p.type === 'struct')) expandedProperty.value = change.key
   }
-  else if (change.kind === 'interface') {
+  else if (change.kind === 'interface' || change.kind === 'action' || change.kind === 'journey') {
     select(kind.value, selected.value?.key)
   }
   else if (change.action === 'delete') setSelection(change.kind, undefined, '已从共享草稿删除该定义。请在目录中重新选择。')

@@ -184,7 +184,16 @@ func indexEntityUsages(m *schema.OntologyModel) map[string][]EntityUsage {
 		}
 		sort.Strings(keys)
 		for _, entityKey := range keys {
-			fields := extractEntityFields(entityKey, append(slices.Clone(a.SkillRef.Reads), a.SkillRef.Writes...))
+			refs := append(slices.Clone(a.SkillRef.Reads), a.SkillRef.Writes...)
+			for _, ef := range a.Effects {
+				refs = append(refs, ef.Target)
+			}
+			for _, p := range a.Parameters {
+				if p.Source != "" {
+					refs = append(refs, p.Source)
+				}
+			}
+			fields := extractEntityFields(entityKey, refs)
 			for _, st := range a.StateTransitions {
 				if st.ObjectType == entityKey && st.Property != "" && !slices.Contains(fields, st.Property) {
 					fields = append(fields, st.Property)
@@ -193,7 +202,7 @@ func indexEntityUsages(m *schema.OntologyModel) map[string][]EntityUsage {
 			add(entityKey, EntityUsage{
 				Kind:   "action",
 				Key:    a.ID,
-				Label:  nonempty(a.Name, a.ID),
+				Label:  nonempty(a.Alias, nonempty(a.Name, a.ID)),
 				Role:   matched[entityKey],
 				Fields: fields,
 			})
@@ -246,9 +255,13 @@ func indexEntityUsages(m *schema.OntologyModel) map[string][]EntityUsage {
 		if j.ID == "" {
 			continue
 		}
+		tracked := j.TrackedObjectType
+		if tracked == "" {
+			tracked = j.BoundObjectType
+		}
 		matched := map[string]string{}
-		if j.TrackedObjectType != "" {
-			matched[j.TrackedObjectType] = "跟踪对象"
+		if tracked != "" {
+			matched[tracked] = "跟踪对象"
 		}
 		if j.SubjectType != "" && matched[j.SubjectType] == "" {
 			matched[j.SubjectType] = "主体对象"
@@ -258,20 +271,36 @@ func indexEntityUsages(m *schema.OntologyModel) map[string][]EntityUsage {
 				matched[p.EntityType] = "参与对象"
 			}
 		}
-		keys := make([]string, 0, len(matched))
-		for k := range keys {
-			_ = k
+		if j.ContextContract != nil {
+			for entityKey := range m.EntityTypes {
+				if matched[entityKey] == "" && referencesEntity(entityKey, j.ContextContract.Reads) {
+					matched[entityKey] = "上下文读取"
+				}
+			}
 		}
+		keys := make([]string, 0, len(matched))
 		for k := range matched {
 			keys = append(keys, k)
 		}
 		sort.Strings(keys)
 		for _, entityKey := range keys {
+			var fields []string
+			if j.ContextContract != nil {
+				fields = extractEntityFields(entityKey, j.ContextContract.Reads)
+			}
+			if entityKey == tracked {
+				for _, sc := range j.SuccessCriteria {
+					if sc.Field != "" && !slices.Contains(fields, sc.Field) {
+						fields = append(fields, sc.Field)
+					}
+				}
+			}
 			add(entityKey, EntityUsage{
-				Kind:  "journey",
-				Key:   j.ID,
-				Label: nonempty(j.Name, j.ID),
-				Role:  matched[entityKey],
+				Kind:   "journey",
+				Key:    j.ID,
+				Label:  nonempty(j.Alias, nonempty(j.Name, j.ID)),
+				Role:   matched[entityKey],
+				Fields: fields,
 			})
 		}
 	}

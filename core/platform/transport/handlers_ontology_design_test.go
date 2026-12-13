@@ -278,8 +278,17 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	req("POST", designRoot+"/entities/Company/interfaces",
 		`{"base":"`+draft.Base+`","revision":2,"key":"LegalSubject","property_bindings":{"legal_name":"name","registration_no":"credit_code"}}`, 201)
 
+	// Create Action & Journey contracts before publishing.
+	req("POST", designRoot+"/actions",
+		`{"base":"`+draft.Base+`","revision":3,"key":"verify_registration","label":"核验商事登记","target_entity":"Company","skill_id":"credit.verify_reg","requires_approval":true,"allowed_actor_kinds":["human"],"parameters":[{"name":"new_code","type":"string","required":true}],"preconditions":["name != ''"],"effects":[{"effect_type":"update_property","target":"Company.credit_code","expression":"params.new_code"}]}`, 201)
+	req("POST", designRoot+"/journeys",
+		`{"base":"`+draft.Base+`","revision":4,"key":"company_onboarding","label":"企业准入核验旅程","tracked_object_type":"Company","objective":"核验企业商事主体资格并落库信用代码","reads":["Company.name","Company.credit_code"],"requires_approval":true,"success_field":"credit_code","stages":[{"id":"check","name":"资格核验","action_refs":["verify_registration"]}]}`, 201)
+
 	// Publish to active runtime snapshot and verify schema-graph projects both value_types and interfaces.
-	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":3,"version":"1.1.0"}`, 200)
+	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":5,"version":"1.1.0"}`, 200)
+	if len(live.CurrentModel().Actions) != 1 || len(live.CurrentModel().Journeys) != 1 {
+		t.Fatalf("expected published actions and journeys on live model: %+v", live.CurrentModel())
+	}
 	graphRaw := string(req("GET", "/api/cognitive/ontology/schema-graph", "", 200))
 	if !strings.Contains(graphRaw, `"CreditCode@1.0.0"`) || !strings.Contains(graphRaw, `"LegalSubject"`) {
 		t.Fatalf("schema-graph did not project bound value_types and interfaces: %s", graphRaw)

@@ -441,63 +441,8 @@
       <!-- Logic shares the actual editor with the original HTML. -->
       <LogicWorkbench v-else-if="activePage === 'logic'" />
 
-      <!-- 行动 -->
-      <section v-else-if="activePage === 'actions'" class="subpage">
-        <div class="subpage-head">
-          <div class="page-head">
-            <div>
-              <h1 class="page-title">行动类型 <span v-if="actionsResult.data" class="title-count">{{ actionCount }}</span></h1>
-              <p class="page-subtitle">定义对业务对象发起的受控写回操作、执行条件与绑定技能（Action Types）。</p>
-            </div>
-            <div class="page-actions">
-              <n-button class="filter-action" @click="router.push({ name: 'CognitiveBusinessMap', query: { ...workspaceQuery(route.query), page: 'logic' } })">业务逻辑</n-button>
-              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: workspaceQuery(route.query) })">对象草稿</n-button>
-            </div>
-          </div>
-          <div class="filter-row">
-            <n-input v-model:value="actionObjectType" class="filter-search" clearable placeholder="关联对象 API 标识" />
-            <n-input v-model:value="actionKeyword" class="filter-search" clearable placeholder="搜索行动..." />
-            <n-select v-model:value="selectedActionStatus" class="filter-select" :options="actionStatusOptions" />
-          </div>
-        </div>
-        <div v-if="actionsResult.state === ServiceStateEnum.Empty || (actionsResult.state === ServiceStateEnum.Ready && actionsResult.data?.total === 0)"
-          role="status" class="action-empty">
-          <OntologyBadge resource="action" :size="30" />
-          <p>{{ actionObjectType || actionKeyword || selectedActionStatus !== 'all' ? '没有符合筛选条件的行动类型。' : '当前模型暂无已绑定的行动类型。可在模型包中声明 ActionDef 并关联目标对象与校验规则。' }}</p>
-        </div>
-        <ServiceGapState
-          v-else-if="actionsResult.state !== ServiceStateEnum.Ready || !actionsResult.data"
-          :state="actionsResult.state"
-          :message="actionsResult.message"
-          @retry="loadActions" />
-        <template v-else>
-          <table class="index-table">
-            <thead><tr><th>行动</th><th>目标对象</th><th>绑定 Skill</th><th>状态</th></tr></thead>
-            <tbody>
-              <tr v-for="action in actionsResult.data.items" :key="action.name">
-                <td>
-                  <span class="bm-inline-badge table-name">
-                    <OntologyBadge :kind="action.name" resource="action" :size="22" />
-                    <span>{{ action.name }}</span>
-                  </span>
-                </td>
-                <td>
-                  <span class="bm-inline-badge">
-                    <OntologyBadge v-if="action.target_entity" :kind="action.target_entity" :size="18" />
-                    <span>{{ action.target_entity || '—' }}</span>
-                  </span>
-                </td>
-                <td><code>{{ action.skill }}</code></td>
-                <td><span :class="['table-status', action.status === 'bound' ? 'good' : 'bad']">{{ action.status }}</span></td>
-              </tr>
-            </tbody>
-          </table>
-          <ListPagination
-            v-model:offset="actionPg.offset.value"
-            v-model:limit="actionPg.limit.value"
-            :total="actionPg.total.value" />
-        </template>
-      </section>
+      <!-- 行动类型契约编辑器 -->
+      <ActionTypesWorkbench v-else-if="activePage === 'actions'" />
 
     </main>
   </section>
@@ -511,13 +456,13 @@ import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  getBusinessMapActions,
   getBusinessMapEntities,
   getBusinessMapRelations,
   getCategoryDetail,
   getCategoryTree,
   getInstanceGraph
 } from '../api/businessMap.api'
+import ActionTypesWorkbench from '../components/ActionTypesWorkbench.vue'
 import LogicWorkbench from '../components/LogicWorkbench.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import ServiceGapState from '../components/ServiceGapState.vue'
@@ -530,7 +475,6 @@ import { useForceGraph, type ForceNode, type ForceLink } from '../composables/us
 import {
   ServiceStateEnum,
   type ServiceResult,
-  type BusinessMapActionListContract,
   type BusinessMapEntityListContract,
   type BusinessMapRelationContract,
   type BusinessMapRelationListContract,
@@ -716,28 +660,21 @@ const baseGraph = useForceGraph(baseSvgRef, baseBoardRef, baseNodes, baseLinks, 
 // ── 列表页 state ──
 const entityKeyword = ref('')
 const relationKeyword = ref('')
-const actionKeyword = ref('')
-const actionObjectType=ref(String(route.query.object_type||''))
-watch(()=>route.query.object_type,value=>{actionObjectType.value=String(value||'')})
 const selectedDomain = ref('all')
 const selectedLifecycle = ref('all')
 const selectedRelationMode = ref('all')
-const selectedActionStatus = ref('all')
 const selectedRelationKey = ref('')
 const selectedRelation = ref<BusinessMapRelationContract | null>(null)
 const relationDetailVisible = ref(false)
 
 const entityPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 const relationPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
-const actionPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 
 const entitiesResult = ref<ServiceResult<BusinessMapEntityListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/entities 未实现' })
 const relationsResult = ref<ServiceResult<BusinessMapRelationListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/relations 未实现' })
-const actionsResult = ref<ServiceResult<BusinessMapActionListContract>>({ state: ServiceStateEnum.Gap, data: null, message: '/api/cognitive/business-map/actions 未实现' })
 
 const entityCount = computed(() => entitiesResult.value.data?.total ?? 0)
 const relationCount = computed(() => relationsResult.value.data?.total ?? 0)
-const actionCount = computed(() => actionsResult.value.data?.total ?? 0)
 
 const domainOptions = computed(() => {
   const domains = new Map<string, string>()
@@ -760,7 +697,6 @@ const lifecycleOptions = computed(() => {
   ]
 })
 const relationModeOptions = [{ label: '发现模式：全部', value: 'all' }, { label: '显式声明', value: 'declared' }, { label: '推断发现', value: 'learned' }]
-const actionStatusOptions = [{ label: '状态: 全部', value: 'all' }, { label: '已绑定', value: 'bound' }, { label: '未实现', value: 'missing' }]
 
 const displayedEntities = computed(() => entitiesResult.value.data?.items ?? [])
 const lifecycleSummary = computed(() => {
@@ -801,10 +737,6 @@ async function loadEntities() {
 async function loadRelations() {
   relationsResult.value = await getBusinessMapRelations({ keyword: relationKeyword.value, mode: selectedRelationMode.value, offset: relationPg.offset.value, limit: relationPg.limit.value })
   relationPg.setTotal(relationsResult.value.data?.total ?? 0)
-}
-async function loadActions() {
-  actionsResult.value = await getBusinessMapActions({ object_type: actionObjectType.value, keyword: actionKeyword.value, status: selectedActionStatus.value, offset: actionPg.offset.value, limit: actionPg.limit.value })
-  actionPg.setTotal(actionsResult.value.data?.total ?? 0)
 }
 
 function openEntity(entityType: string) {
@@ -871,12 +803,9 @@ watch(() => route.query.page, (page) => {
 watch([relationKeyword, selectedRelationMode], () => { relationDetailVisible.value = false; relationPg.setPage(1); void loadRelations() })
 watch([() => entityPg.offset.value, () => entityPg.limit.value], () => { void loadEntities() })
 watch([() => relationPg.offset.value, () => relationPg.limit.value], () => { relationDetailVisible.value = false; void loadRelations() })
-watch([() => actionPg.offset.value, () => actionPg.limit.value], () => { void loadActions() })
-watch([actionObjectType, actionKeyword, selectedActionStatus], () => { actionPg.setPage(1); void loadActions() })
 
 void loadEntities()
 void loadRelations()
-void loadActions()
 void loadBizGraph()
 </script>
 <style lang="scss" scoped>

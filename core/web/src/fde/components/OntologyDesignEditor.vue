@@ -200,6 +200,8 @@ const nouns: Record<Kind, string> = {
   struct: '结构体',
   interface: '接口',
   entity_interface: '接口实现',
+  action: '行动类型',
+  journey: '业务旅程',
 }
 const example: Record<Kind, { label: string; key: string }> = {
   entity: { label: '例如，企业', key: 'Company' },
@@ -208,6 +210,8 @@ const example: Record<Kind, { label: string; key: string }> = {
   relation: { label: '例如，属于', key: 'belongs_to' },
   interface: { label: '例如，商事主体', key: 'LegalSubject' },
   entity_interface: { label: '例如，商事主体', key: 'LegalSubject' },
+  action: { label: '例如，批复额度', key: 'approve_limit' },
+  journey: { label: '例如，授信审批旅程', key: 'credit_journey' },
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
 const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
@@ -299,6 +303,8 @@ const deletion = computed(() => {
     case 'struct': return props.draft.structs.find(s => s.key === c.key)
     case 'interface': return props.draft.interfaces.find(i => i.key === c.key)
     case 'entity_interface': return owner.value?.implements?.find(i => i.key === c.key)
+    case 'action': return props.draft.actions.find(a => a.key === c.key)
+    case 'journey': return props.draft.journeys.find(j => j.key === c.key)
   }
 })
 const links = computed(() => {

@@ -56,6 +56,15 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	if c.Kind != "entity_interface" && c.PropertyBindings != nil {
 		return invalid("仅对象接口实现允许指定共享属性绑定")
 	}
+	if c.Kind != "action" && (c.TargetEntity != "" || c.SkillID != "" || c.Parameters != nil || c.Preconditions != nil || c.Effects != nil || c.StateTransitions != nil || c.AllowedActorKinds != nil) {
+		return invalid("仅行动类型允许指定目标对象、参数、前置条件与写回效果")
+	}
+	if c.Kind != "journey" && (c.TrackedObjectType != "" || c.SubjectType != "" || c.Objective != "" || c.Reads != nil || c.Stages != nil || c.SuccessField != "" || c.SuccessValue != "") {
+		return invalid("仅业务旅程允许指定跟踪对象、业务目标与阶段定义")
+	}
+	if c.RequiresApproval != nil && c.Kind != "action" && c.Kind != "journey" {
+		return invalid("仅行动类型或业务旅程允许指定审批门禁")
+	}
 	if c.Kind != "relation" && c.Kind != "relation_source" {
 		if c.AdjudicationMode != nil || c.Direction != nil || c.Mapping != nil || c.Timeline != nil || c.IdentityProps != nil || c.RelationProperties != nil ||
 			c.ForwardAPI != nil || c.ReverseAPI != nil || c.ForwardLabel != nil || c.ReverseLabel != nil {
@@ -85,6 +94,10 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 		err = changeInterface(m, c)
 	case "entity_interface":
 		err = changeEntityInterface(m, c)
+	case "action":
+		err = changeAction(m, c)
+	case "journey":
+		err = changeJourney(m, c)
 	default:
 		return invalid("不支持的定义种类 %q", c.Kind)
 	}

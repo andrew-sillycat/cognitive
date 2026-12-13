@@ -30,6 +30,8 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 		"/entities/{owner}/properties": "property",
 		"/entities/{owner}/interfaces": "entity_interface",
 		"/interfaces":                  "interface",
+		"/actions":                     "action",
+		"/journeys":                    "journey",
 		"/relations":                   "relation",
 		"/structs":                     "struct",
 	} {
