@@ -438,8 +438,8 @@
         </template>
       </section>
 
-      <!-- Logic shares the actual editor with the original HTML. -->
-      <LogicWorkbench v-else-if="activePage === 'logic'" />
+      <!-- 规则逻辑 (Foundry Rules 三段式工作台) -->
+      <RuleLogicWorkbench v-else-if="activePage === 'logic'" />
 
       <!-- 行动类型契约编辑器 -->
       <ActionTypesWorkbench v-else-if="activePage === 'actions'" />
@@ -463,7 +463,7 @@ import {
   getInstanceGraph
 } from '../api/businessMap.api'
 import ActionTypesWorkbench from '../components/ActionTypesWorkbench.vue'
-import LogicWorkbench from '../components/LogicWorkbench.vue'
+import RuleLogicWorkbench from '../components/RuleLogicWorkbench.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import GroupFilter from '../components/GroupFilter.vue'

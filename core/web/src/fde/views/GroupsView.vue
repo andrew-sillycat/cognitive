@@ -114,7 +114,7 @@ const tabs: Array<{ kind: AssetKind | 'all'; name: string }> = [
   { kind: 'object_type', name: '对象类型' },
   { kind: 'link_type', name: '关系类型' },
   { kind: 'value_type', name: '值类型' },
-  { kind: 'logic', name: '业务逻辑' },
+  { kind: 'logic', name: '规则逻辑' },
   { kind: 'action_type', name: '行动类型' },
   { kind: 'function', name: '函数' },
   { kind: 'terminology', name: '术语' },

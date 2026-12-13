@@ -353,13 +353,13 @@
       :relation="relation" @saved="emit('saved', $event)" />
     <template v-else>
       <section v-if="draft.relation_design">
-        <header><h3>业务逻辑引用 <small>{{ relation.usages?.length || 0 }}</small></h3></header>
-        <p v-if="!usages.items.length">当前模型没有声明直接引用此关系的业务逻辑。</p>
+        <header><h3>规则逻辑引用 <small>{{ relation.usages?.length || 0 }}</small></h3></header>
+        <p v-if="!usages.items.length">当前模型没有声明直接引用此关系的规则逻辑。</p>
         <RouterLink v-for="u in usages.items" :key="u.key + u.role"
           :to="{name: 'CognitiveBusinessMap', query: {...workspaceQuery(route.query), page: 'logic', logic_id: u.key}}">
           {{ useLabel(u.role) }}　{{ u.label || u.key }} <code>{{ u.key }}</code>
         </RouterLink>
-        <ListPagination v-bind="usages.controls" label="业务逻辑引用分页" />
+        <ListPagination v-bind="usages.controls" label="规则逻辑引用分页" />
       </section>
       <section>
         <header><h3>路径预览</h3>

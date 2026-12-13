@@ -55,7 +55,7 @@ const route = useRoute()
 const context = computed(() => workspaceQuery(route.query))
 const items = [
   {
-    name: 'CognitiveOntologyDesign', label: '本体管理', description: '管理对象、属性、接口、关系、逻辑与行动',
+    name: 'CognitiveOntologyDesign', label: '本体管理', description: '管理对象、属性、接口、关系、规则逻辑与行动',
     icon: 'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
     related: ontologyRoutes
   },
@@ -81,7 +81,7 @@ const items = [
       'CognitiveGraphFormationDetail', 'CognitiveFileAssetProcessing']
   },
   {
-    name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '配置智能体和工具',
+    name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '配置智能体、AI Logic 与工具',
     icon: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6',
     related: ['CognitiveAiWorkbench', 'CognitiveAgentChat']
   },

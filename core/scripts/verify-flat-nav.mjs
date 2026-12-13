@@ -30,7 +30,7 @@ try {
   const features = page.getByRole('navigation', { name: '本体功能', exact: true })
   const feature = name => features.getByRole('link', { name, exact: true })
   const featureToggle = button('本体功能')
-  const featureNames = ['本体总览', '对象类型', '属性目录', '共享属性', '关系类型', '接口类型', '结构体', '值类型', '业务逻辑', '行动类型', '函数', '业务旅程', '资产分组']
+  const featureNames = ['本体总览', '对象类型', '属性目录', '共享属性', '关系类型', '接口类型', '结构体', '值类型', '规则逻辑', '行动类型', '函数', '业务旅程', '资产分组']
   const rail = page.locator('aside#ontology-features')
   const expectExpandedRail = async name => {
     await expectFeature(name)
@@ -317,7 +317,7 @@ try {
   await checkTarget('共享属性', /ontology\/shared-properties/, features)
   await checkTarget('接口类型', /ontology\/interfaces/, features)
   await checkTarget('资产分组', /settings\/groups/, features)
-  await checkTarget('业务逻辑', /page=logic/, features)
+  await checkTarget('规则逻辑', /page=logic/, features)
   await checkTarget('行动类型', /page=actions/, features)
   await checkTarget('函数', /ontology\/functions/, features)
   await checkTarget('业务旅程', /ontology\/journeys/, features)
@@ -370,7 +370,7 @@ try {
   await property.waitFor()
   assert.equal(await propSearch.inputValue(), 'Organization.')
   for (const [label, selector, shotName] of [
-    ['业务逻辑', '.lg-heading h1', 'logic'],
+    ['规则逻辑', '.lg-heading h1', 'logic'],
     ['行动类型', '.page-title', 'actions'],
     ['资产分组', '.groups-page h1 span', 'groups'],
     ['接口类型', '.contracts .catalog', 'interfaces-live'],

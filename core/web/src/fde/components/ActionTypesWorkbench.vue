@@ -11,7 +11,7 @@
         </template>
       </div>
       <div class="bar-tools">
-        <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">业务逻辑</router-link>
+        <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">规则逻辑</router-link>
         <router-link class="ghost-link" :to="{ name: 'CognitiveJourneyDefinitions', query: context }">业务旅程</router-link>
         <button v-if="draft?.can_write && draft.dirty" type="button" class="btn publish-btn" @click="publishingDraft = true">预检并发布</button>
         <button type="button" class="btn" :disabled="loading" @click="load">刷新</button>

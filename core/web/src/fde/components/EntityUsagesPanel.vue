@@ -45,7 +45,7 @@
       <ListPagination v-bind="page.controls" label="下游引用分页" />
     </div>
     <p v-else class="empty-note">
-      当前对象尚未被场景视图、接口、业务逻辑、行动或函数引用。可前往
+      当前对象尚未被场景视图、接口、规则逻辑、行动或函数引用。可前往
       <router-link :to="{ name: 'CognitiveSceneViews', query: context }">场景视图</router-link>
       基于已生效定义配置业务页面。
     </p>
@@ -76,7 +76,7 @@ const usages = computed(() => props.entity.usages ?? [])
 const kindLabels: Record<EntityUsage['kind'], string> = {
   view: '场景视图',
   interface: '接口类型',
-  logic: '业务逻辑',
+  logic: '规则逻辑',
   action: '行动类型',
   function: '函数',
   journey: '业务旅程',

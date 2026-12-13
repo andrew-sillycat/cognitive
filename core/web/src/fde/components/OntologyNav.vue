@@ -96,7 +96,7 @@ const items = computed<Item[]>(() => {
       icon: 'M9 3H8a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M15 3h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1' },
     { id: 'values', label: '值类型', term: 'Value types', route: 'CognitiveDataStandards', query: context,
       icon: 'M3 3h9l10 10-9 9L3 12ZM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z' },
-    { id: 'logic', label: '业务逻辑', term: 'Logic', route: 'CognitiveBusinessMap', query: { ...context, page: 'logic' }, divider: true,
+    { id: 'logic', label: '规则逻辑', term: 'Rule logic', route: 'CognitiveBusinessMap', query: { ...context, page: 'logic' }, count: resources.logic, divider: true,
       icon: 'M12 3V6M8 2h8v4H8zM5 16v-5h14v5M12 6v5M2 16h6v5H2zM16 16h6v5h-6z' },
     { id: 'actions', label: '行动类型', term: 'Action types', route: 'CognitiveBusinessMap', query: { ...context, page: 'actions' },
       icon: 'M14 2 4 14h7l-1 8 10-12h-7Z' },

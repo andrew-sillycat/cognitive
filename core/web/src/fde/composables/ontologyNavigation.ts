@@ -10,7 +10,7 @@ export type DefinitionCounts = Record<Category, number>
 export const definitionCountsKey: InjectionKey<ShallowRef<DefinitionCounts | undefined>> = Symbol('definitionCounts')
 
 // Only show counts reported by the corresponding model or workspace, never inferred from draft field names.
-export type ResourceCounts = Partial<Record<'interfaces' | 'shared' | 'groups', number>>
+export type ResourceCounts = Partial<Record<'interfaces' | 'shared' | 'groups' | 'logic', number>>
 export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
 
 export function emptyCatalogFilters(base = '') {
