@@ -4,9 +4,12 @@ package main
 import (
 	"context"
 	"crypto/sha256"
+	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/infrastructure"
+	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
@@ -604,6 +607,191 @@ func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.
 	return doc
 }
 
+func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Service, fnSvc *functions.Service, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
+	journeyChanges := []ontologydesign.Change{
+		{
+			Kind:              "journey",
+			Action:            "create",
+			Key:               "credit_due_diligence_lifecycle",
+			Label:             "对公授信风险尽调与押品核查旅程",
+			Description:       "串联融资申请主体的政信隐债红线筛查、工业厂房破租承诺补件与抵质押率增信核定的三阶段生命周期状态机。",
+			TrackedObjectType: "CreditFacility",
+			SubjectType:       "Organization",
+			Objective:         "完成对公融资申请的风险红线穿透核查、押品足值增信核定并转入本行存续授信台账",
+			Reads: []string{
+				"CreditFacility.exposure_amount_fen",
+				"CreditFacility.nominal_amount_fen",
+				"CreditFacility.margin_ratio_bps",
+			},
+			RequiresApproval: boolPtr(true),
+			SuccessField:     "scope",
+			SuccessValue:     "our_bank_existing",
+			Stages: []ontologydesign.JourneyStage{
+				{
+					ID:          "risk_screening",
+					Name:        "准入与红线筛查",
+					Description: "核验融资主体及担保集团的政信隐债红线与净资产准入规模。",
+					ActionRefs:  []string{"freeze_lgfv_redline_facility"},
+					NextStages:  []string{"collateral_verify"},
+				},
+				{
+					ID:          "collateral_verify",
+					Name:        "押品估值与破租核查",
+					Description: "核收工业厂房破租承诺函并按评估净值核定补充保证金比例。",
+					ActionRefs:  []string{"request_lease_waiver_supplement", "confirm_collateral_ltv_margin"},
+					NextStages:  []string{"final_closing"},
+				},
+				{
+					ID:          "final_closing",
+					Name:        "终审归档与台账生效",
+					Description: "校验全部前置条件闭环后归档尽调底稿并锁定存续授信契约状态。",
+					ActionRefs:  []string{},
+					NextStages:  []string{},
+				},
+			},
+		},
+		{
+			Kind:              "journey",
+			Action:            "create",
+			Key:               "collateral_pledge_audit_journey",
+			Label:             "工业厂房抵质押物权与租赁核验旅程",
+			Description:       "围绕工业厂房抵质押物开展权属顺位核验、承租人破租承诺补件及最高抵质押率折算。",
+			TrackedObjectType: "CollateralAsset",
+			SubjectType:       "Organization",
+			Objective:         "确保第一顺位他项权登记完备且租赁对抗风险已通过破租承诺函消除",
+			Reads: []string{
+				"CollateralAsset.appraised_value_fen",
+				"CollateralAsset.discount_cap_bps",
+				"CollateralAsset.lien_rank",
+			},
+			RequiresApproval: boolPtr(true),
+			SuccessField:     "lien_rank",
+			SuccessValue:     "1",
+			Stages: []ontologydesign.JourneyStage{
+				{
+					ID:          "lease_check",
+					Name:        "租赁备案与破租补件",
+					Description: "核实厂房承租占用关系并派发破租承诺函补件行动。",
+					ActionRefs:  []string{"request_lease_waiver_supplement"},
+					NextStages:  []string{"lien_lock"},
+				},
+				{
+					ID:          "lien_lock",
+					Name:        "顺位登记与估值封存",
+					Description: "确认第一顺位抵押登记凭证并锁定押品评估净值台账。",
+					ActionRefs:  []string{},
+					NextStages:  []string{},
+				},
+			},
+		},
+	}
+	var err error
+	for _, ch := range journeyChanges {
+		ch.Base = doc.Base
+		ch.Revision = doc.Revision
+		doc, err = design.Change(ctx, tenant, "demo", ch)
+		check(err)
+	}
+
+	ns := enterpriseNamespace()
+	actor := groups.Actor{ID: "credit-seeder", Admin: true}
+	fnDefs := []functions.Definition{
+		{
+			Spec: schema.FunctionSpec{
+				DefinitionEnvelope: schema.DefinitionEnvelope{
+					ID:          "calc_collateral_ltv_bps",
+					Name:        "计算押品风险敞口抵质押率(bps)",
+					Version:     "1.0.0",
+					Description: "根据融资风险敞口(分)与押品第三方评估净值(分)确定性计算抵质押率万分比(bps)。",
+				},
+				Mode:          "calculation",
+				Deterministic: true,
+				Inputs: []schema.FunctionPort{
+					{Kind: "value", Name: "exposure_amount_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "appraised_value_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+				},
+				Outputs: []schema.FunctionPort{
+					{Kind: "value", Name: "ltv_bps", ValueTypeRef: "BasisPointRate", ValueTypeVersion: "1.0.0", Required: true},
+				},
+			},
+			Implementation: functions.Implementation{
+				Kind:   "expression",
+				Source: "round(exposure_amount_fen * 10000 / max(1, appraised_value_fen), 0)",
+			},
+		},
+		{
+			Spec: schema.FunctionSpec{
+				DefinitionEnvelope: schema.DefinitionEnvelope{
+					ID:          "calc_effective_collateral_limit",
+					Name:        "折算抵质押物最高可担保额度(分)",
+					Version:     "1.0.0",
+					Description: "按评估净值(分)乘以最高抵质押率(bps)确定性折算押品可覆盖授信敞口上限。",
+				},
+				Mode:          "calculation",
+				Deterministic: true,
+				Inputs: []schema.FunctionPort{
+					{Kind: "value", Name: "appraised_value_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "discount_cap_bps", ValueTypeRef: "BasisPointRate", ValueTypeVersion: "1.0.0", Required: true},
+				},
+				Outputs: []schema.FunctionPort{
+					{Kind: "value", Name: "effective_limit_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+				},
+			},
+			Implementation: functions.Implementation{
+				Kind:   "expression",
+				Source: "round(appraised_value_fen * discount_cap_bps / 10000, 0)",
+			},
+		},
+		{
+			Spec: schema.FunctionSpec{
+				DefinitionEnvelope: schema.DefinitionEnvelope{
+					ID:          "query_group_guarantee_exposure",
+					Name:        "穿透汇总集团关联对外担保敞口",
+					Version:     "1.0.0",
+					Description: "围绕指定企业主体受限读取对外担保关系与净资产属性，汇总关联互保风险敞口。",
+				},
+				Mode:            "ontology_query",
+				OntologyVersion: "2.1.0",
+				Deterministic:   false,
+				AllowedReads: []schema.FunctionReadScope{
+					{
+						ObjectType: "Organization",
+						Properties: []string{"credit_code", "legal_name", "net_assets_fen"},
+						Links:      []string{"external_guarantee"},
+					},
+				},
+				Inputs: []schema.FunctionPort{
+					{Kind: "object_ref", Name: "subject", ObjectTypeRef: "Organization", Required: true},
+				},
+				Outputs: []schema.FunctionPort{
+					{Kind: "value", Name: "guarantee_exposure_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+				},
+			},
+			Implementation: functions.Implementation{
+				Kind: "python",
+				Body: "    # 受限遍历 AllowedReads 声明的 Organization.external_guarantee 关联边\n    return 0",
+			},
+		},
+	}
+	var savedLtv *functions.Definition
+	for _, fd := range fnDefs {
+		saved, saveErr := fnSvc.Save(ctx, ns, actor, fd, true)
+		check(saveErr)
+		if saved.Spec.ID == "calc_collateral_ltv_bps" {
+			savedLtv = saved
+		}
+	}
+	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{
+		Definition: *savedLtv,
+		Inputs:     map[string]any{"exposure_amount_fen": float64(4500000000), "appraised_value_fen": float64(6000000000)},
+	})
+	check(err)
+	if testRes.Outputs["ltv_bps"] != float64(7500) {
+		log.Fatalf("unexpected seeded function test output: %#v", testRes.Outputs)
+	}
+	return doc
+}
+
 func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
@@ -620,6 +808,8 @@ func main() {
 	logicStore, err := logicassets.NewStore(ctx, db)
 	check(err)
 	vtSvc, err := valuetypes.NewService(ctx, db)
+	check(err)
+	fnSvc, err := functions.NewService(ctx, db, vtSvc, snapshot.NewLive(m))
 	check(err)
 	design, err := ontologydesign.New(ctx, db, "sqlite", snapshot.NewLive(m))
 	check(err)
@@ -675,6 +865,7 @@ func main() {
 	}
 	doc = seedInterfaceAndValueContracts(ctx, design, vtSvc, tenant, doc)
 	doc = seedActionContracts(ctx, design, tenant, doc)
+	doc = seedJourneysAndFunctions(ctx, design, fnSvc, tenant, doc)
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
 	check(err)
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))

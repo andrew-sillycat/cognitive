@@ -9,8 +9,8 @@
           <template v-if="draft">
             <span class="status-pill" :class="draft.dirty ? 'dirty' : 'ok'">
               <i class="status-dot" aria-hidden="true" />
-              {{ (draft.actions ?? []).length }} 项行动契约 ·
-              {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
+              <span>{{ (draft.actions ?? []).length }} 项行动契约 ·</span>
+              <span>{{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}</span>
             </span>
           </template>
         </div>
