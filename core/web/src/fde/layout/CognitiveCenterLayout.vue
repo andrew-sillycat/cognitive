@@ -90,7 +90,7 @@ provide(resourceCountsKey, resourceCounts)
 const catalogFilters = reactive(emptyCatalogFilters())
 provide(catalogFiltersKey, catalogFilters)
 watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
-  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.groups = resourceCounts.logic = undefined
+  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.groups = resourceCounts.logic = resourceCounts.values = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
   Object.assign(catalogFilters, emptyCatalogFilters())
 })
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))

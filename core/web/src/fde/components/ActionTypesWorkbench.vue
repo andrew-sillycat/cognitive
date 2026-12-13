@@ -1,165 +1,284 @@
 <template>
   <section class="actions-workbench" aria-label="行动类型">
-    <header class="bar">
-      <div class="title-group">
-        <h1 class="page-title">行动类型</h1>
-        <template v-if="draft">
-          <span class="sub">Action Types · {{ visibleActions.length }} 项 · {{ draft.domain }} {{ draft.version }}</span>
-          <span class="pill" :class="{ dirty: draft.dirty }">
-            {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
-          </span>
-        </template>
-      </div>
-      <div class="bar-tools">
-        <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">规则逻辑</router-link>
-        <router-link class="ghost-link" :to="{ name: 'CognitiveJourneyDefinitions', query: context }">业务旅程</router-link>
-        <button v-if="draft?.can_write && draft.dirty" type="button" class="btn publish-btn" @click="publishingDraft = true">预检并发布</button>
-        <button type="button" class="btn" :disabled="loading" @click="load">刷新</button>
-        <button v-if="draft?.can_write" type="button" class="btn primary" :disabled="!draft.entities.length" @click="openCreate">＋ 新建行动类型</button>
-      </div>
-    </header>
-    <p class="intro">声明对业务对象发起的受控变更意图、动作入参、执行前置条件、属性写回与状态流转契约。</p>
+    <!-- Top Hero Governance & Filter Card -->
+    <div class="hero-card">
+      <header class="bar">
+        <div class="title-group">
+          <h1 class="page-title">行动类型</h1>
+          <span class="subtitle-chip">Action types · 受控对象变更与审批写回契约</span>
+          <template v-if="draft">
+            <span class="status-pill" :class="draft.dirty ? 'dirty' : 'ok'">
+              <i class="status-dot" aria-hidden="true" />
+              {{ (draft.actions ?? []).length }} 项行动契约 ·
+              {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
+            </span>
+          </template>
+        </div>
+        <div class="bar-tools">
+          <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">
+            规则逻辑 ↗
+          </router-link>
+          <router-link class="ghost-link" :to="{ name: 'CognitiveJourneyDefinitions', query: context }">
+            业务旅程 ↗
+          </router-link>
+          <button v-if="draft?.can_write && draft.dirty" type="button" class="btn publish-btn" @click="publishingDraft = true">
+            预检并发布
+          </button>
+          <button type="button" class="btn" :disabled="loading" @click="load">刷新</button>
+          <button v-if="draft?.can_write" type="button" class="btn primary" :disabled="!draft.entities.length" @click="openCreate">
+            ＋ 新建行动类型
+          </button>
+        </div>
+      </header>
 
-    <label class="search">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-      <input
-        v-model="keyword"
-        type="search"
-        aria-label="搜索行动类型"
-        placeholder="搜索行动名称、API 标识、目标对象或写回属性…"
-      />
-      <button v-if="keyword || targetFilter" type="button" class="clear-btn" @click="keyword = ''; targetFilter = ''">清除筛选</button>
-    </label>
+      <div class="filter-bar">
+        <div v-if="draft && orderedEntities.length" class="filters" role="group" aria-label="按目标对象筛选">
+          <button type="button" :class="{ active: !targetFilter }" @click="targetFilter = ''">
+            全部 <small>{{ (draft.actions ?? []).length }}</small>
+          </button>
+          <button
+            v-for="e in orderedEntities"
+            :key="e.key"
+            type="button"
+            :class="{ active: targetFilter === e.key }"
+            @click="targetFilter = targetFilter === e.key ? '' : e.key"
+          >
+            <i class="obj-dot" :style="{ background: objectTone(e.key) }" aria-hidden="true" />
+            <span>{{ e.label }}</span>
+            <small v-if="actionCountForEntity(e.key)">{{ actionCountForEntity(e.key) }}</small>
+          </button>
+        </div>
 
-    <div v-if="draft && orderedEntities.length" class="filters" role="group" aria-label="按目标对象筛选">
-      <button type="button" :class="{ active: !targetFilter }" @click="targetFilter = ''">全部目标对象</button>
-      <button
-        v-for="e in orderedEntities"
-        :key="e.key"
-        type="button"
-        :class="{ active: targetFilter === e.key }"
-        @click="targetFilter = targetFilter === e.key ? '' : e.key"
-      >
-        <OntologyBadge :kind="e.key" :size="17" />{{ e.label }}
-      </button>
+        <label class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+          <input
+            v-model="keyword"
+            type="search"
+            aria-label="搜索行动类型"
+            placeholder="搜索行动名称、API 标识、目标对象或写回属性…"
+          />
+          <button v-if="keyword || targetFilter" type="button" class="clear-btn" @click="keyword = ''; targetFilter = ''">
+            清除
+          </button>
+        </label>
+      </div>
     </div>
 
     <p v-if="error" role="alert" class="notice err">{{ error }}</p>
-    <p v-else-if="loading" role="status" class="notice">正在读取本体行动契约…</p>
+    <p v-else-if="loading && !draft" role="status" class="notice">正在读取本体行动契约…</p>
 
     <div v-else-if="draft" class="catalog">
       <div v-if="!visibleActions.length" class="empty-box" role="status">
-        <OntologyBadge resource="action" :size="32" />
-        <strong>{{ draft.actions.length ? '没有符合筛选条件的行动类型' : '当前本体草稿尚未定义行动类型' }}</strong>
-        <span>{{ draft.actions.length ? '请调整搜索词或目标对象筛选。' : '点击右上角「＋ 新建行动类型」，配置动作入参、对象属性写回与状态流转契约。' }}</span>
+        <OntologyBadge resource="action" :size="34" />
+        <strong>{{ (draft.actions ?? []).length ? '没有符合筛选条件的行动类型' : '当前本体草稿尚未定义行动类型' }}</strong>
+        <span>{{ (draft.actions ?? []).length ? '请调整搜索词或目标对象筛选。' : '点击右上角「＋ 新建行动类型」，配置动作入参、准入门禁、对象属性写回与状态流转契约。' }}</span>
       </div>
 
-      <div v-else class="action-list">
-        <article
-          v-for="act in actionPage.items"
-          :key="act.key"
-          class="action-card"
-          :class="{ focused: focusedAction === act.key }"
-        >
-          <div class="card-head">
-            <div class="card-id">
-              <OntologyBadge :kind="act.key" resource="action" :size="30" />
-              <div>
-                <div class="title-line">
-                  <strong>{{ act.label }}</strong>
-                  <code>{{ act.key }}</code>
-                  <span v-if="act.changed" class="pill dirty">草稿已改动</span>
-                </div>
-                <div class="meta-line">
-                  <span>目标对象</span>
-                  <router-link
-                    v-if="act.target_entity"
-                    class="obj-chip"
-                    :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: act.target_entity } }"
-                  >
-                    <OntologyBadge :kind="act.target_entity" :size="16" />
-                    <span>{{ entityLabel(act.target_entity) }}</span>
-                  </router-link>
-                  <span class="gov-pill" :class="{ strict: act.requires_approval }">
-                    {{ act.requires_approval ? '需人工审批' : '免批执行' }}
-                  </span>
-                  <span v-for="actor in act.allowed_actor_kinds || ['human']" :key="actor" class="actor-pill">
-                    {{ actorLabel(actor) }}
-                  </span>
-                  <code v-if="act.skill_id" class="skill-code">Skill: {{ act.skill_id }}</code>
-                </div>
+      <div v-else class="workspace-grid">
+        <!-- Left Action Catalog Rail -->
+        <aside class="catalog-rail" aria-label="行动类型目录">
+          <button
+            v-for="act in actionPage.items"
+            :key="act.key"
+            type="button"
+            class="action-card"
+            :class="{ active: selectedAction?.key === act.key, focused: focusedAction === act.key }"
+            :data-action-key="act.key"
+            @click="selectAction(act.key)"
+          >
+            <div class="ac-top">
+              <span class="host-pill" :style="{ '--hue': objectTone(act.target_entity || 'Organization') }">
+                {{ entityLabel(act.target_entity) }}
+                <code v-if="act.target_entity">{{ act.target_entity }}</code>
+              </span>
+              <span v-if="act.changed" class="gov-badge dirty">草稿已改动</span>
+              <span v-else class="gov-badge" :class="act.requires_approval ? 'approval' : 'auto'">
+                {{ act.requires_approval ? '需人工审批' : '规则免批派发' }}
+              </span>
+            </div>
+            <strong class="ac-name">{{ act.label }}</strong>
+            <code class="ac-key">{{ act.key }}</code>
+            <div class="ac-foot">
+              <code v-if="act.skill_id" class="skill-mini">{{ act.skill_id }}</code>
+              <span v-else class="muted">受控事务写回</span>
+              <small class="ac-stat">{{ act.parameters.length }} 入参 · {{ act.effects.length + act.state_transitions.length }} 变更</small>
+            </div>
+          </button>
+          <ListPagination v-bind="actionPage.controls" label="行动类型分页" />
+        </aside>
+
+        <!-- Right Palantir 4-Stage Action Contract Inspector -->
+        <article v-if="selectedAction" class="detail-panel" aria-label="行动契约详情">
+          <header class="detail-head">
+            <div class="dh-top">
+              <div class="dh-identity">
+                <h2>{{ selectedAction.label }}</h2>
+                <code class="id-chip">{{ selectedAction.key }}</code>
+                <router-link
+                  v-if="selectedAction.target_entity"
+                  class="host-link"
+                  :style="{ '--hue': objectTone(selectedAction.target_entity) }"
+                  :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: selectedAction.target_entity } }"
+                >
+                  <OntologyBadge :kind="selectedAction.target_entity" :size="16" />
+                  <span>{{ entityLabel(selectedAction.target_entity) }} <code>{{ selectedAction.target_entity }}</code></span>
+                </router-link>
+                <span class="gov-badge" :class="selectedAction.requires_approval ? 'approval' : 'auto'">
+                  {{ selectedAction.requires_approval ? '需人工审批' : '免批执行' }}
+                </span>
+                <span v-for="actor in selectedAction.allowed_actor_kinds || ['human']" :key="actor" class="actor-pill">
+                  {{ actorLabel(actor) }}
+                </span>
+                <code v-if="selectedAction.skill_id" class="skill-code">Skill ID: {{ selectedAction.skill_id }}</code>
+              </div>
+
+              <div class="dh-actions">
+                <button
+                  v-if="draft.can_write"
+                  type="button"
+                  class="btn small"
+                  :aria-label="'编辑行动 ' + selectedAction.key"
+                  @click="openEdit(selectedAction)"
+                >
+                  编辑契约
+                </button>
+                <button type="button" class="btn small primary" @click="toggleSimulator">
+                  {{ showSimulator ? '收起模拟试运行' : '模拟试运行' }}
+                </button>
+                <button
+                  v-if="draft.can_write"
+                  type="button"
+                  class="btn small danger-text"
+                  :disabled="selectedAction.references.length > 0"
+                  :title="selectedAction.references.length ? `仍被 ${selectedAction.references[0]} 引用` : '删除此行动类型'"
+                  :aria-label="'删除行动 ' + selectedAction.key"
+                  @click="confirmDelete(selectedAction)"
+                >
+                  删除
+                </button>
               </div>
             </div>
-            <div v-if="draft.can_write" class="card-actions">
-              <button type="button" class="btn small" :aria-label="'编辑行动 ' + act.key" @click="openEdit(act)">编辑契约</button>
-              <button
-                type="button"
-                class="btn small danger-text"
-                :disabled="act.references.length > 0"
-                :title="act.references.length ? `仍被 ${act.references[0]} 引用` : '删除此行动类型'"
-                :aria-label="'删除行动 ' + act.key"
-                @click="confirmDelete(act)"
-              >
-                删除
-              </button>
+
+            <p v-if="selectedAction.description" class="desc-banner">{{ selectedAction.description }}</p>
+
+            <!-- Dry-Run Sandbox Simulator -->
+            <section v-if="showSimulator" class="sim-drawer" aria-label="行动沙箱模拟试运行">
+              <div class="sim-head">
+                <strong>行动沙箱模拟试运行（Dry-Run Object Edits Preview）</strong>
+                <span class="muted">不改写线上事实库，仅基于目标对象当前属性值预演准入门禁与事务变更计划</span>
+              </div>
+              <div class="sim-grid">
+                <label class="sim-field">
+                  <span>选择目标实例 ({{ entityLabel(selectedAction.target_entity) }})</span>
+                  <select v-model="simInstanceId" aria-label="模拟目标实例" @change="hydrateSimParams">
+                    <option v-if="!targetInstances.length" value="">当前无已加载实例（按空白默认值预演）</option>
+                    <option v-for="inst in targetInstances" :key="inst.id" :value="inst.id">
+                      {{ inst.label }} ({{ inst.id }})
+                    </option>
+                  </select>
+                </label>
+                <label v-for="p in selectedAction.parameters" :key="p.name" class="sim-field">
+                  <span>入参 <code>{{ p.name }}</code> ({{ p.type }}{{ p.required ? '*' : '' }})</span>
+                  <input v-model="simParams[p.name]" type="text" :aria-label="'模拟入参 ' + p.name" :placeholder="p.source || p.type" />
+                </label>
+              </div>
+              <div class="sim-foot">
+                <button type="button" class="btn small primary" @click="runDrySimulation">执行沙箱预演</button>
+                <div v-if="simResult" class="sim-output" data-action-sim-result>
+                  <span class="gov-badge" :class="simResult.ok ? 'auto' : 'dirty'">{{ simResult.verdict }}</span>
+                  <code>{{ simResult.summary }}</code>
+                </div>
+              </div>
+            </section>
+          </header>
+
+          <!-- Stage 1: Parameters -->
+          <section class="stage-section" aria-label="Parameters 动作入参">
+            <div class="stage-head">
+              <span class="stage-num">1</span>
+              <strong>Parameters · 动作入参</strong>
+              <span class="stage-meta">{{ selectedAction.parameters.length }} 项入参定义</span>
             </div>
-          </div>
-
-          <p v-if="act.description" class="desc">{{ act.description }}</p>
-
-          <div class="contract-grid">
-            <div class="contract-col">
-              <small>动作入参 ({{ act.parameters.length }})</small>
-              <div v-if="act.parameters.length" class="chip-wrap">
-                <span v-for="p in act.parameters" :key="p.name" class="c-chip">
+            <div v-if="selectedAction.parameters.length" class="param-cards">
+              <div v-for="p in selectedAction.parameters" :key="p.name" class="param-card c-chip">
+                <div class="pc-main">
                   <code>{{ p.name }}</code>
-                  <em>{{ p.type }}{{ p.required ? '*' : '' }}</em>
-                  <span v-if="p.source" class="src-hint">← {{ p.source }}</span>
-                </span>
+                  <em class="type-badge">{{ p.type }}{{ p.required ? '*' : '' }}</em>
+                </div>
+                <small class="src-hint">{{ p.source ? `默认读取 ← ${p.source}` : '人工/调用方传入' }}</small>
               </div>
-              <span v-else class="muted">无附加业务入参</span>
             </div>
+            <p v-else class="muted">此行动无需额外业务入参，直接作用于目标对象标识。</p>
+          </section>
 
-            <div class="contract-col">
-              <small>前置条件 ({{ act.preconditions.length }})</small>
-              <div v-if="act.preconditions.length" class="chip-wrap">
-                <code v-for="(cond, idx) in act.preconditions" :key="idx" class="cond-chip">{{ cond }}</code>
+          <!-- Stage 2: Submission Criteria & Rule Gates -->
+          <section class="stage-section" aria-label="Submission Criteria 准入条件与规则逻辑门禁">
+            <div class="stage-head">
+              <span class="stage-num">2</span>
+              <strong>Submission Criteria &amp; Rule Gates · 准入条件与规则逻辑门禁</strong>
+              <span class="stage-meta">{{ selectedAction.preconditions.length ? 'AND 全部满足可提交' : '无附加准入限制' }}</span>
+            </div>
+            <div v-if="selectedAction.preconditions.length" class="criteria-list">
+              <div v-for="(cond, idx) in selectedAction.preconditions" :key="idx" class="criterion-row">
+                <span class="crit-icon" aria-hidden="true">✓</span>
+                <code class="cond-chip">{{ cond }}</code>
+                <router-link
+                  v-if="extractRuleId(cond)"
+                  class="rule-jump"
+                  :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic', logic_id: extractRuleId(cond) } }"
+                >
+                  查看规则逻辑 {{ extractRuleId(cond) }} ↗
+                </router-link>
               </div>
-              <span v-else class="muted">无显式前置条件</span>
             </div>
+            <p v-else class="muted">未配置显式准入条件，由角色权限与审批流控制执行边界。</p>
+          </section>
 
-            <div class="contract-col">
-              <small>写回与状态流转 ({{ act.effects.length + act.state_transitions.length }})</small>
-              <div v-if="act.effects.length || act.state_transitions.length" class="chip-wrap">
-                <span v-for="(ef, idx) in act.effects" :key="'ef:' + idx" class="effect-chip">
-                  <b>{{ effectTypeLabel(ef.effect_type) }}</b>
-                  <code>{{ ef.target }}</code>
-                  <span v-if="ef.expression">← {{ ef.expression }}</span>
-                </span>
-                <span v-for="(st, idx) in act.state_transitions" :key="'st:' + idx" class="state-chip">
-                  <b>状态流转</b>
-                  <code>{{ st.object_type }}.{{ st.property }}</code>
-                  <span>{{ st.from }} → <strong>{{ st.to }}</strong></span>
-                </span>
+          <!-- Stage 3: Rules & Object Edits -->
+          <section class="stage-section" aria-label="Rules and Object Edits 属性写回与状态流转">
+            <div class="stage-head">
+              <span class="stage-num">3</span>
+              <strong>Rules &amp; Object Edits · 属性写回与状态流转</strong>
+              <span class="stage-meta">受控原子事务写回</span>
+            </div>
+            <div v-if="selectedAction.effects.length || selectedAction.state_transitions.length" class="edits-list">
+              <div v-for="(ef, idx) in selectedAction.effects" :key="'ef:' + idx" class="edit-row effect-chip">
+                <span class="edit-verb modify">{{ effectTypeLabel(ef.effect_type) }}</span>
+                <code>{{ ef.target }}</code>
+                <span v-if="ef.expression" class="expr-arrow">← <code>{{ ef.expression }}</code></span>
               </div>
-              <span v-else class="muted">未声明对象写回效果</span>
+              <div v-for="(st, idx) in selectedAction.state_transitions" :key="'st:' + idx" class="edit-row state-chip">
+                <span class="edit-verb transition">State Transition</span>
+                <code>{{ st.object_type }}.{{ st.property }}</code>
+                <span class="expr-arrow">: <code>{{ st.from }}</code> → <strong class="to-state">{{ st.to }}</strong></span>
+              </div>
             </div>
-          </div>
+            <p v-else class="muted">当前行动尚未声明对象属性写回或状态流转契约。</p>
+          </section>
 
-          <div v-if="act.references.length" class="refs-line">
-            <span>下游挂载：</span>
-            <router-link
-              v-for="ref in act.references"
-              :key="ref"
-              class="ref-link"
-              :to="{ name: 'CognitiveJourneyDefinitions', query: context }"
-            >
-              {{ ref }} ↗
-            </router-link>
-          </div>
+          <!-- Stage 4: Downstream Bindings -->
+          <section class="stage-section" aria-label="Downstream Bindings 下游业务旅程挂载">
+            <div class="stage-head">
+              <span class="stage-num">4</span>
+              <strong>Downstream Bindings · 下游业务旅程挂载</strong>
+              <span class="stage-meta">{{ selectedAction.references.length }} 处下游引用</span>
+            </div>
+            <div v-if="selectedAction.references.length" class="refs-wrap">
+              <router-link
+                v-for="ref in selectedAction.references"
+                :key="ref"
+                class="ref-card"
+                :to="{ name: 'CognitiveJourneyDefinitions', query: context }"
+              >
+                <OntologyBadge resource="journey" :size="18" />
+                <span>{{ ref }}</span>
+                <small>查看旅程阶段 ↗</small>
+              </router-link>
+            </div>
+            <p v-else class="muted">暂未被业务旅程阶段挂载，可在「业务旅程」中将该行动绑定至具体推进阶段。</p>
+          </section>
         </article>
       </div>
-      <ListPagination v-bind="actionPage.controls" label="行动类型分页" />
     </div>
 
     <!-- Visual Action Contract Editor Modal -->
@@ -177,7 +296,14 @@
           <div class="pair">
             <label>
               行动名称
-              <input v-model.trim="form.label" aria-label="行动名称" required maxlength="256" placeholder="例如，批复授信额度" />
+              <input
+                v-model.trim="form.label"
+                aria-label="行动名称"
+                required
+                maxlength="256"
+                placeholder="例如，批复融资额度"
+                @input="syncAutoActionKey"
+              />
             </label>
             <label>
               唯一标识
@@ -189,6 +315,7 @@
                 pattern="[A-Za-z_][A-Za-z0-9_]*"
                 :disabled="form.action === 'update'"
                 placeholder="approve_credit_facility"
+                @input="manualKeyEdited = true"
               />
             </label>
           </div>
@@ -196,13 +323,13 @@
           <div class="pair">
             <label>
               目标对象 / 接口
-              <select v-model="form.target_entity" aria-label="目标对象" required>
+              <select v-model="form.target_entity" aria-label="目标对象" required @change="syncAutoActionKey">
                 <option value="" disabled>选择行动作用的目标对象</option>
                 <optgroup label="对象类型">
                   <option v-for="e in orderedEntities" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
                 </optgroup>
-                <optgroup v-if="draft.interfaces.length" label="接口类型">
-                  <option v-for="iface in draft.interfaces" :key="iface.key" :value="iface.key">{{ iface.label }} · {{ iface.key }}</option>
+                <optgroup v-if="(draft.interfaces ?? []).length" label="接口类型">
+                  <option v-for="iface in draft.interfaces ?? []" :key="iface.key" :value="iface.key">{{ iface.label }} · {{ iface.key }}</option>
                 </optgroup>
               </select>
             </label>
@@ -274,17 +401,23 @@
             </div>
           </section>
 
-          <!-- Preconditions -->
+          <!-- Preconditions & Rule Logic Quick Bind -->
           <section class="sub-card" aria-label="前置条件配置">
             <div class="sub-head">
-              <strong>执行前置条件 · {{ form.preconditions.length }}</strong>
-              <button type="button" class="btn small" @click="form.preconditions.push('')">＋ 新增条件</button>
+              <strong>准入条件与规则逻辑门禁 · {{ form.preconditions.length }}</strong>
+              <div class="sub-tools">
+                <select v-if="ruleLogicIds.length" class="quick-rule-select" aria-label="快速插入规则逻辑门禁" @change="insertRuleGate($event)">
+                  <option value="">＋ 关联规则逻辑门禁…</option>
+                  <option v-for="rl in ruleLogicIds" :key="rl.id" :value="rl.id">{{ rl.name }} ({{ rl.id }})</option>
+                </select>
+                <button type="button" class="btn small" @click="form.preconditions.push('')">＋ 新增条件</button>
+              </div>
             </div>
             <div v-for="(_, idx) in form.preconditions" :key="idx" class="cond-row">
               <input
                 v-model="form.preconditions[idx]"
                 :aria-label="'前置条件 ' + (idx + 1)"
-                placeholder="例如，credit_code != '' 或 status == 'pending'"
+                placeholder="例如，!RULE_CORP_LGFV_REDLINE 或 exposure_amount_fen >= 0"
               />
               <button type="button" class="btn small danger-text" @click="form.preconditions.splice(idx, 1)">移除</button>
             </div>
@@ -385,9 +518,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMessage } from 'naive-ui'
+import { cognitiveFetch } from '../api/cognitiveFetch'
 import { groupScope } from '../api/groups.api'
 import {
   getOntologyDraft,
@@ -399,16 +533,25 @@ import {
   type OntologyDraft,
   type PublishOntologyResponse,
 } from '../api/ontologyDesign.api'
-import { knownObjectKinds } from '../composables/objectTone'
+import { knownObjectKinds, objectTone } from '../composables/objectTone'
+import { resourceCountsKey } from '../composables/ontologyNavigation'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from './ListPagination.vue'
 import OntologyBadge from './OntologyBadge.vue'
 import OntologyPublishModal from './OntologyPublishModal.vue'
 
+interface SimInstance {
+  id: string
+  entityType: string
+  label: string
+  props: Record<string, string>
+}
+
 const route = useRoute()
 const message = useMessage()
 const context = computed(() => workspaceQuery(route.query))
+const resourceCounts = inject(resourceCountsKey, {})
 
 const draft = shallowRef<OntologyDraft>()
 const loading = ref(false)
@@ -416,12 +559,21 @@ const error = ref('')
 const keyword = ref('')
 const targetFilter = ref(String(route.query.object_type || ''))
 const focusedAction = computed(() => String(route.query.action || ''))
+const selectedKey = ref(String(route.query.action || ''))
 const publishingDraft = ref(false)
+
+const ruleLogicIds = ref<Array<{ id: string; name: string }>>([])
+const graphInstances = ref<SimInstance[]>([])
+const showSimulator = ref(false)
+const simInstanceId = ref('')
+const simParams = reactive<Record<string, string>>({})
+const simResult = ref<{ ok: boolean; verdict: string; summary: string } | null>(null)
 
 const modal = ref<HTMLDialogElement>()
 const editorOpen = ref(false)
 const saving = ref(false)
 const formError = ref('')
+const manualKeyEdited = ref(false)
 
 const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp']
 const actorOptions = [
@@ -469,18 +621,27 @@ const entityLabelMap = computed(() => {
 })
 const entityLabel = (key: string) => entityLabelMap.value.get(key) || key
 
+function actionCountForEntity(entityKey: string): number {
+  return (draft.value?.actions ?? []).filter(a => a.target_entity === entityKey).length
+}
+
 function actorLabel(k: string) {
   return k === 'human' ? '人工触发' : k === 'agent' ? 'AI Agent' : k === 'deterministic_pipeline' ? '确定性管线' : k
 }
 
 function effectTypeLabel(t: string) {
   switch (t) {
-    case 'update_property': return '写回属性'
-    case 'create_object': return '创建对象'
-    case 'link_objects': return '建立关系'
-    case 'delete_object': return '归档对象'
+    case 'update_property': return 'Modify'
+    case 'create_object': return 'Create'
+    case 'link_objects': return 'Create Link'
+    case 'delete_object': return 'Archive'
     default: return t
   }
+}
+
+function extractRuleId(cond: string): string {
+  const m = cond.match(/\b(RULE_[A-Z0-9_]+)\b/)
+  return m?.[1] || ''
 }
 
 const visibleActions = computed(() => {
@@ -499,6 +660,75 @@ const visibleActions = computed(() => {
 })
 
 const actionPage = useLocalList(() => visibleActions.value, () => [keyword.value, targetFilter.value])
+
+const selectedAction = computed<DesignAction | undefined>(() => {
+  const list = visibleActions.value
+  if (!list.length) return undefined
+  return list.find(a => a.key === selectedKey.value) || list.find(a => a.key === focusedAction.value) || list[0]
+})
+
+function selectAction(key: string) {
+  selectedKey.value = key
+  simResult.value = null
+  if (showSimulator.value) hydrateSimParams()
+}
+
+const targetInstances = computed(() => {
+  const target = selectedAction.value?.target_entity
+  if (!target) return []
+  return graphInstances.value.filter(i => i.entityType === target)
+})
+
+function toggleSimulator() {
+  showSimulator.value = !showSimulator.value
+  simResult.value = null
+  if (showSimulator.value) {
+    simInstanceId.value = targetInstances.value[0]?.id || ''
+    hydrateSimParams()
+  }
+}
+
+function hydrateSimParams() {
+  const act = selectedAction.value
+  if (!act) return
+  for (const k of Object.keys(simParams)) delete simParams[k]
+  const inst = targetInstances.value.find(i => i.id === simInstanceId.value)
+  for (const p of act.parameters) {
+    const bareProp = p.source?.split('.').pop() || ''
+    simParams[p.name] = (bareProp && inst?.props[bareProp]) || (p.type === 'money_fen' ? '5000000000' : p.type === 'rate_bps' ? '2500' : '模拟输入值')
+  }
+  simResult.value = null
+}
+
+function runDrySimulation() {
+  const act = selectedAction.value
+  if (!act) return
+  const missing = act.parameters.find(p => p.required && !String(simParams[p.name] ?? '').trim())
+  if (missing) {
+    simResult.value = {
+      ok: false,
+      verdict: '准入拦截',
+      summary: `缺少必填参数 ${missing.name} (${missing.type})`,
+    }
+    return
+  }
+  const inst = targetInstances.value.find(i => i.id === simInstanceId.value)
+  const targetDesc = inst ? `${inst.label} (${inst.id})` : `${act.target_entity} 沙箱实例`
+  const edits: string[] = []
+  for (const ef of act.effects) {
+    const paramMatch = ef.expression?.match(/^params\.([A-Za-z0-9_]+)$/)
+    const val = paramMatch?.[1] ? simParams[paramMatch[1]] : ef.expression || '已计算值'
+    edits.push(`${ef.target} := ${val}`)
+  }
+  for (const st of act.state_transitions) {
+    edits.push(`${st.object_type}.${st.property}: ${st.from} -> ${st.to}`)
+  }
+  simResult.value = {
+    ok: true,
+    verdict: act.requires_approval ? '预检通过 · 待人工审批签发' : '预检通过 · 可直接执行',
+    summary: `[${targetDesc}] ${edits.join(' ; ') || '无属性变更'}`,
+  }
+}
 
 function propertiesOf(entityKey: string) {
   return draft.value?.entities.find(e => e.key === entityKey)?.properties ?? []
@@ -523,14 +753,44 @@ const writablePropertyOptions = computed(() => {
   )
 })
 
+function buildSuggestedActionKey(): string {
+  const entitySnake = (form.target_entity || 'object')
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/[^A-Za-z0-9]+/g, '_')
+    .toLowerCase()
+  const asciiWords = (form.label.match(/[A-Za-z][A-Za-z0-9]*/g) || []).join('_').toLowerCase().slice(0, 20)
+  const existing = new Set((draft.value?.actions ?? []).map(a => a.key.toLowerCase()))
+  if (asciiWords.length >= 2) {
+    const candidate = `action_${entitySnake}_${asciiWords}`
+    if (!existing.has(candidate)) return candidate
+  }
+  let seq = 1
+  while (existing.has(`action_${entitySnake}_${String(seq).padStart(2, '0')}`)) seq++
+  return `action_${entitySnake}_${String(seq).padStart(2, '0')}`
+}
+
+function syncAutoActionKey() {
+  if (form.action !== 'create' || manualKeyEdited.value) return
+  form.key = buildSuggestedActionKey()
+}
+
+function insertRuleGate(ev: Event) {
+  const sel = ev.target as HTMLSelectElement
+  const ruleId = sel.value
+  if (!ruleId) return
+  form.preconditions.push(`!${ruleId}`)
+  sel.value = ''
+}
+
 async function openCreate() {
   if (!draft.value) return
   formError.value = ''
+  manualKeyEdited.value = false
   form.action = 'create'
-  form.key = ''
   form.label = ''
   form.description = ''
   form.target_entity = targetFilter.value || orderedEntities.value[0]?.key || ''
+  form.key = buildSuggestedActionKey()
   form.skill_id = ''
   form.requires_approval = true
   form.allowed_actor_kinds = ['human']
@@ -545,6 +805,7 @@ async function openCreate() {
 
 async function openEdit(act: DesignAction) {
   formError.value = ''
+  manualKeyEdited.value = true
   form.action = 'update'
   form.key = act.key
   form.label = act.label
@@ -612,12 +873,13 @@ async function submitForm() {
   saving.value = true
   formError.value = ''
   try {
+    const targetKey = form.key.trim()
     const saved = await saveOntologyDraft(
       draft.value,
       {
         action: form.action,
         kind: 'action',
-        key: form.key.trim(),
+        key: targetKey,
         label: form.label.trim(),
         description: form.description.trim(),
         target_entity: form.target_entity,
@@ -646,6 +908,8 @@ async function submitForm() {
       groupScope(route.query),
     )
     draft.value = saved
+    resourceCounts.actions = (saved.actions ?? []).length
+    selectedKey.value = targetKey
     editorOpen.value = false
     message.success(`行动契约已保存 · 修订 ${saved.revision}`)
   } catch (reason) {
@@ -664,6 +928,7 @@ async function confirmDelete(act: DesignAction) {
       groupScope(route.query),
     )
     draft.value = saved
+    resourceCounts.actions = (saved.actions ?? []).length
     message.success(`已从草稿移除行动「${act.label}」 · 修订 ${saved.revision}`)
   } catch (reason) {
     message.error(reason instanceof Error ? reason.message : '移除行动失败。')
@@ -673,6 +938,7 @@ async function confirmDelete(act: DesignAction) {
 function onPublished(next: PublishOntologyResponse) {
   publishingDraft.value = false
   draft.value = next
+  resourceCounts.actions = (next.actions ?? []).length
   message.success(`生效本体已更新至 ${next.version} · 基线 ${next.base.slice(0, 8)}`)
 }
 
@@ -680,7 +946,42 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    draft.value = await getOntologyDraft()
+    const [ontRes, rulesRes, graphRes] = await Promise.allSettled([
+      getOntologyDraft(),
+      cognitiveFetch('/api/cognitive/logic-assets/drafts').then(r => (r.ok ? r.json() : { items: [] })),
+      cognitiveFetch('/api/cognitive/instance-graph?depth=1').then(r => (r.ok ? r.json() : { nodes: [] })),
+    ])
+    if (ontRes.status === 'fulfilled') {
+      draft.value = ontRes.value
+      resourceCounts.actions = (ontRes.value.actions ?? []).length
+    } else {
+      throw ontRes.reason
+    }
+    if (rulesRes.status === 'fulfilled' && Array.isArray(rulesRes.value?.items)) {
+      ruleLogicIds.value = rulesRes.value.items.map((x: any) => ({ id: String(x.id), name: String(x.name || x.id) }))
+    }
+    if (graphRes.status === 'fulfilled' && Array.isArray(graphRes.value?.nodes)) {
+      graphInstances.value = graphRes.value.nodes
+        .filter((n: any) => n && n.type === 'inst' && n.entity_type_key)
+        .map((n: any) => {
+          const entDef = draft.value?.entities.find(e => e.key === n.entity_type_key)
+          const propsMap: Record<string, string> = {}
+          if (Array.isArray(n.properties)) {
+            for (const p of n.properties) {
+              if (!p?.key) continue
+              propsMap[String(p.key)] = String(p.value ?? '')
+              const matched = entDef?.properties.find(ep => ep.key === p.key || ep.label === p.key)
+              if (matched) propsMap[matched.key] = String(p.value ?? '')
+            }
+          }
+          return {
+            id: String(n.instance_id || String(n.id || '').replace(/^I:/, '')),
+            entityType: String(n.entity_type_key),
+            label: String(n.full_name || n.label || n.id),
+            props: propsMap,
+          }
+        })
+    }
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '无法读取本体草稿。'
   } finally {
@@ -692,24 +993,28 @@ watch(() => route.query.object_type, val => {
   if (typeof val === 'string') targetFilter.value = val
 })
 
+watch(() => route.query.action, val => {
+  if (typeof val === 'string' && val) selectedKey.value = val
+})
+
 onMounted(load)
 </script>
 
 <style scoped>
 .actions-workbench {
-  --soft: #f3f5f8;
+  --soft: #f4f6fb;
   --surface: #ffffff;
-  --surface-2: #f7f9fc;
-  --ink-main: #18263b;
-  --ink-sub: #54667a;
-  --border: #dee4eb;
+  --surface-2: #f8f9fd;
+  --ink-main: #182234;
+  --ink-sub: #5a697e;
+  --border: #dfe5ef;
   --accent: #225bda;
-  --danger: #c62828;
+  --danger: #dc2626;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   container-type: inline-size;
   box-sizing: border-box;
-  min-height: 100%;
-  padding: clamp(12px, 1.8vw, 24px);
+  min-height: var(--app-content-height, 100vh);
+  padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
   color: var(--ink-main);
   font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
@@ -718,82 +1023,128 @@ onMounted(load)
 html[data-theme='dark'] .actions-workbench {
   --soft: #111827;
   --surface: #1b2433;
-  --surface-2: #151e2c;
+  --surface-2: #151d2a;
   --ink-main: #e6edf6;
-  --ink-sub: #a3b2c7;
+  --ink-sub: #9fb0c6;
   --border: #313e52;
-  --accent: #8cb4ff;
+  --accent: #7daeff;
   --danger: #f87171;
 }
 * { box-sizing: border-box; }
 h1, h2, p { margin: 0; }
-.page-title { font-size: 18px; font-weight: 680; }
-.bar, .title-group, .bar-tools {
+code { font: 11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink-sub); }
+
+/* Hero Card */
+.hero-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+}
+.bar, .title-group, .bar-tools, .filter-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 12px;
 }
-.sub, .intro, .muted, small { color: var(--ink-sub); font-size: 12px; }
-.intro { margin: 6px 0 11px; }
-.pill {
+.page-title { font-size: 20px; font-weight: 720; letter-spacing: -0.2px; }
+.subtitle-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-sub);
+  font-size: 12px;
+}
+.status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-sub);
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 11.5px;
+  font-weight: 620;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-sub);
 }
-.pill.dirty {
+.status-pill.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.11);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+html[data-theme='dark'] .status-pill.ok { color: #34d399; }
+.status-pill.dirty {
   color: var(--accent);
   background: var(--wash);
-  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
-  font-weight: 600;
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
 }
+.status-dot { width: 6.5px; height: 6.5px; border-radius: 999px; background: currentColor; }
+
 .btn, .ghost-link {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 6px 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--ink-main);
-  font: 550 12.5px/1.4 inherit;
+  font: 600 12.5px/1.3 inherit;
   text-decoration: none;
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
-.btn:hover:enabled, .ghost-link:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
+.btn:hover:enabled, .ghost-link:hover { border-color: var(--accent); color: var(--accent); background: var(--wash); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.btn.primary:hover:enabled { filter: brightness(0.94); color: #ffffff; background: var(--accent); }
 html[data-theme='dark'] .btn.primary { color: #0f172a; }
-.btn.publish-btn {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-  color: var(--accent);
-  background: var(--wash);
-}
-.btn.small { padding: 4px 9px; font-size: 12px; }
+.btn.publish-btn { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--accent); background: var(--wash); }
+.btn.small { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 .btn:disabled { opacity: 0.52; cursor: not-allowed; }
 .danger-text { color: var(--danger); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-sub);
+  font: 560 12px/1.25 inherit;
+  cursor: pointer;
+}
+.filters button small { opacity: 0.85; }
+.filters button.active {
+  color: var(--accent);
+  background: var(--wash);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  font-weight: 650;
+}
+.obj-dot { width: 7.5px; height: 7.5px; border-radius: 999px; flex: none; }
+
 .search {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 12px;
+  gap: 6px;
+  width: min(310px, 100%);
+  height: 35px;
+  padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
+  border-radius: 8px;
+  background: var(--surface-2);
   color: var(--ink-sub);
 }
-.search:focus-within { border-color: var(--accent); }
-.search svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.85; flex: none; }
+.search:focus-within { border-color: var(--accent); background: var(--surface); }
+.search svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.85; flex: none; }
 .search input {
   flex: 1;
   min-width: 0;
@@ -802,113 +1153,289 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
   outline: 0;
   background: transparent !important;
   color: var(--ink-main);
-  font: inherit;
+  font: 12.5px inherit;
 }
-.clear-btn { border: 0; background: none; color: var(--accent); cursor: pointer; font: 550 12px/1.4 inherit; }
-.filters { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
-.filters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--ink-main);
-  font: 12px/1.3 inherit;
-  cursor: pointer;
-}
-.filters button:hover { background: var(--surface); }
-.filters button.active {
-  color: var(--accent);
-  background: var(--wash);
-  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
-  font-weight: 650;
-}
+.clear-btn { border: 0; background: none; color: var(--accent); cursor: pointer; font: 600 12px/1 inherit; }
+
+.muted, small { color: var(--ink-sub); font-size: 12px; }
 .notice, .empty-box {
-  margin-top: 12px;
-  padding: 24px 16px;
+  margin-top: 14px;
+  padding: 28px 18px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--surface);
   text-align: center;
   color: var(--ink-sub);
 }
-.empty-box { display: grid; justify-items: center; gap: 6px; }
-.empty-box strong { color: var(--ink-main); font-size: 14px; }
+.empty-box { display: grid; justify-items: center; gap: 8px; }
+.empty-box strong { color: var(--ink-main); font-size: 14.5px; }
 .notice.err { color: var(--danger); }
-.catalog { margin-top: 12px; display: grid; gap: 10px; }
-.action-list { display: grid; gap: 10px; }
-.action-card {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+
+/* Master-Detail Workspace */
+.catalog { margin-top: 14px; }
+.workspace-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
 }
-.action-card.focused { border-color: var(--accent); box-shadow: 0 0 0 2px var(--wash); }
-.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.card-id { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
-.title-line, .meta-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
-.title-line strong { font-size: 14.5px; font-weight: 660; }
-.meta-line { margin-top: 4px; font-size: 12px; color: var(--ink-sub); }
-code { font: 11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink-sub); }
-.obj-chip {
+.catalog-rail { display: grid; gap: 10px; min-width: 0; }
+.action-card {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 13px 15px;
+  text-align: left;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink-main);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.action-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.action-card.active, .action-card.focused {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(34, 91, 218, 0.09);
+}
+.ac-top, .ac-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.host-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--hue, var(--accent)) 12%, var(--surface));
+  color: var(--hue, var(--accent));
+  font-size: 11px;
+  font-weight: 630;
+}
+.host-pill code { font-size: 10.5px; color: inherit; opacity: 0.9; }
+html[data-theme='dark'] .host-pill { color: color-mix(in srgb, var(--hue, var(--accent)) 65%, #fff); }
+
+.gov-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 630;
+}
+.gov-badge.approval { color: #b45309; background: rgba(245, 158, 11, 0.14); }
+.gov-badge.auto { color: #059669; background: rgba(16, 185, 129, 0.13); }
+.gov-badge.dirty { color: var(--accent); background: var(--wash); }
+html[data-theme='dark'] .gov-badge.approval { color: #fcd34d; }
+html[data-theme='dark'] .gov-badge.auto { color: #34d399; }
+
+.ac-name { font-size: 14px; font-weight: 680; line-height: 1.35; margin-top: 2px; }
+.ac-key { font-size: 11px; }
+.ac-foot { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); }
+.skill-mini { font-size: 11px; }
+.ac-stat { font-size: 11.5px; }
+
+/* Right 4-Stage Detail Panel */
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+  min-width: 0;
+  overflow: hidden;
+}
+.detail-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+.dh-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.dh-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.dh-identity h2 { font-size: 19px; font-weight: 720; }
+.id-chip, .actor-pill, .skill-code {
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  color: var(--ink-sub);
+}
+.host-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--hue, var(--accent)) 10%, var(--surface));
+  color: var(--hue, var(--accent));
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 620;
+}
+.host-link code { color: inherit; }
+.dh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.desc-banner {
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-sub);
+  font-size: 12.5px;
+}
+
+/* Simulator Drawer */
+.sim-drawer {
+  display: grid;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: var(--surface-2);
+}
+.sim-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.sim-field { display: grid; gap: 4px; font-size: 12px; }
+.sim-field input, .sim-field select {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-main);
+  font: 12.5px inherit;
+}
+.sim-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sim-output { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* Four Stages */
+.stage-section {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 11px;
+}
+.stage-section:last-child { border-bottom: 0; }
+.stage-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.stage-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  flex: none;
+}
+.stage-head strong { font-size: 14px; font-weight: 680; }
+.stage-meta {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+}
+
+.param-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.param-card {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  gap: 4px;
+}
+.pc-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pc-main code { color: var(--ink-main); font-weight: 650; }
+.type-badge {
+  font-style: normal;
+  padding: 1px 7px;
   border-radius: 5px;
+  background: var(--wash);
+  color: var(--accent);
+  font: 600 11px ui-monospace, monospace;
+}
+
+.criteria-list, .edits-list { display: grid; gap: 8px; }
+.criterion-row, .edit-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.crit-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cond-chip { color: var(--ink-main); font-weight: 560; }
+.rule-jump {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.rule-jump:hover { text-decoration: underline; }
+
+.edit-verb {
+  padding: 2px 8px;
+  border-radius: 5px;
+  font: 650 11px ui-monospace, monospace;
+}
+.edit-verb.modify { color: var(--accent); background: var(--wash); }
+.edit-verb.transition { color: #6d28d9; background: rgba(124, 58, 237, 0.12); }
+html[data-theme='dark'] .edit-verb.transition { color: #c4b5fd; }
+.edit-row > code { color: var(--ink-main); font-weight: 620; }
+.to-state { color: #059669; font-family: ui-monospace, monospace; }
+html[data-theme='dark'] .to-state { color: #34d399; }
+
+.refs-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.ref-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--ink-main);
   text-decoration: none;
   font-weight: 560;
 }
-.obj-chip:hover { border-color: var(--accent); color: var(--accent); }
-.gov-pill, .actor-pill, .skill-code {
-  padding: 1px 7px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  font-size: 11px;
-}
-.gov-pill.strict { color: #b45309; border-color: rgba(217, 119, 6, 0.35); }
-.card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.desc { color: var(--ink-sub); font-size: 12.5px; }
-.contract-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-}
-.contract-col { display: grid; align-content: start; gap: 6px; min-width: 0; }
-.chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
-.c-chip, .cond-chip, .effect-chip, .state-chip {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 3px 7px;
-  border-radius: 5px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  font-size: 11.5px;
-}
-.c-chip em { font-style: normal; color: var(--accent); }
-.effect-chip b, .state-chip b { color: var(--ink-main); font-weight: 620; }
-.refs-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--ink-sub);
-}
-.ref-link { color: var(--accent); text-decoration: none; font-weight: 550; }
-.ref-link:hover { text-decoration: underline; }
+.ref-card:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Modal */
 .action-dialog {
@@ -919,7 +1446,7 @@ code { font: 11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; colo
   width: min(760px, 95vw);
   max-height: 90dvh;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink-main);
   box-shadow: 0 24px 80px rgba(15, 23, 42, 0.25);
@@ -960,7 +1487,7 @@ label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 560; min-width:
   min-width: 0;
   padding: 7px 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--surface);
   color: var(--ink-main);
   font: 13px/1.4 inherit;
@@ -968,12 +1495,14 @@ label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 560; min-width:
 .sub-card {
   padding: 11px 13px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface-2);
   display: grid;
   gap: 9px;
 }
 .sub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sub-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quick-rule-select { max-width: 220px; font-size: 12px !important; padding: 4px 8px !important; }
 .actor-checks { display: flex; flex-wrap: wrap; gap: 14px; }
 .inline-check {
   display: inline-flex;
@@ -996,10 +1525,12 @@ label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 560; min-width:
   color: var(--danger);
   font-size: 12.5px;
 }
-@container (max-width: 780px) {
-  .contract-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1120px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
+  .hero-card, .detail-head, .stage-section { padding: 14px; }
+  .search { width: 100%; }
   .pair, .param-grid, .effect-grid, .state-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

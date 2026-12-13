@@ -383,6 +383,91 @@ func seedRuleLogicAssets(ctx context.Context, logicStore *logicassets.Store) {
 	}
 }
 
+func boolPtr(v bool) *bool { return &v }
+
+func seedActionContracts(ctx context.Context, design *ontologydesign.Service, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
+	changes := []ontologydesign.Change{
+		{
+			Kind:              "action",
+			Action:            "create",
+			Key:               "confirm_collateral_ltv_margin",
+			Label:             "核定押品增信与保证金补足",
+			Description:       "当押品评估净值敞口覆盖率（LTV）超阈值命中时，经双签审批核定补充保证金比例并下调存续风险敞口。",
+			TargetEntity:      "CreditFacility",
+			SkillID:           "credit.confirm_ltv_margin",
+			RequiresApproval:  boolPtr(true),
+			AllowedActorKinds: []string{"human", "deterministic_pipeline"},
+			Parameters: []ontologydesign.ActionParameter{
+				{Name: "supplement_margin_bps", Type: "rate_bps", Required: true, Source: "CreditFacility.margin_ratio_bps"},
+				{Name: "adjusted_exposure_fen", Type: "money_fen", Required: true, Source: "CreditFacility.exposure_amount_fen"},
+			},
+			Preconditions: []string{
+				"RULE_FACILITY_COLLATERAL_LTV == true",
+				"exposure_amount_fen > 0",
+			},
+			Effects: []ontologydesign.ActionEffect{
+				{EffectType: "update_property", Target: "CreditFacility.margin_ratio_bps", Expression: "params.supplement_margin_bps"},
+				{EffectType: "update_property", Target: "CreditFacility.exposure_amount_fen", Expression: "params.adjusted_exposure_fen"},
+			},
+			StateTransitions: []ontologydesign.ActionStateTransition{
+				{ObjectType: "CreditFacility", Property: "scope", From: "apply_this_case", To: "our_bank_existing"},
+			},
+		},
+		{
+			Kind:              "action",
+			Action:            "create",
+			Key:               "freeze_lgfv_redline_facility",
+			Label:             "冻结政信隐债红线授信申请",
+			Description:       "针对命中政信平台隐性债务红线的融资主体，冻结自动授信批复并记录总行合规复核行业赛道认定。",
+			TargetEntity:      "Organization",
+			SkillID:           "risk.freeze_lgfv_subject",
+			RequiresApproval:  boolPtr(true),
+			AllowedActorKinds: []string{"human", "deterministic_pipeline"},
+			Parameters: []ontologydesign.ActionParameter{
+				{Name: "verified_track", Type: "string", Required: true, Source: "Organization.track"},
+				{Name: "compliance_opinion", Type: "text", Required: true},
+			},
+			Preconditions: []string{
+				"RULE_CORP_LGFV_REDLINE == true",
+				"!is_exempt_public_utility",
+			},
+			Effects: []ontologydesign.ActionEffect{
+				{EffectType: "update_property", Target: "Organization.track", Expression: "params.verified_track"},
+			},
+		},
+		{
+			Kind:              "action",
+			Action:            "create",
+			Key:               "request_lease_waiver_supplement",
+			Label:             "派发厂房破租承诺函补件行动",
+			Description:       "已出租工业厂房押品抵质押率触达阈值时，由确定性规则管线派发承租人放弃优先购买权及破租承诺函补件核收。",
+			TargetEntity:      "CollateralAsset",
+			SkillID:           "collateral.request_lease_waiver",
+			RequiresApproval:  boolPtr(false),
+			AllowedActorKinds: []string{"human", "deterministic_pipeline"},
+			Parameters: []ontologydesign.ActionParameter{
+				{Name: "adjusted_discount_cap_bps", Type: "rate_bps", Required: true, Source: "CollateralAsset.discount_cap_bps"},
+				{Name: "waiver_archive_no", Type: "string", Required: true},
+			},
+			Preconditions: []string{
+				"RULE_LEASE_WAIVER_TRIGGER == true",
+				"collateral_kind == 'industrial_plant'",
+			},
+			Effects: []ontologydesign.ActionEffect{
+				{EffectType: "update_property", Target: "CollateralAsset.discount_cap_bps", Expression: "params.adjusted_discount_cap_bps"},
+			},
+		},
+	}
+	var err error
+	for _, ch := range changes {
+		ch.Base = doc.Base
+		ch.Revision = doc.Revision
+		doc, err = design.Change(ctx, tenant, "demo", ch)
+		check(err)
+	}
+	return doc
+}
+
 func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
@@ -450,6 +535,7 @@ func main() {
 			log.Fatal(r.Key)
 		}
 	}
+	doc = seedActionContracts(ctx, design, tenant, doc)
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
 	check(err)
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))
