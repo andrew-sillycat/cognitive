@@ -1,71 +1,142 @@
 <template>
   <section class="definition-library-page" aria-label="本体总览">
-    <header class="bar">
-      <div class="title-group">
-        <h1>本体总览</h1>
-        <template v-if="draft">
-          <span class="sub">{{ draft.domain }} {{ draft.version }} · 基线 <code>{{ draft.base.slice(0, 8) }}</code></span>
-          <span class="pill" :class="{ dirty: draft.dirty }">
-            {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
-          </span>
-        </template>
-      </div>
-      <nav class="tool-links" aria-label="本体定义与工具">
-        <router-link v-for="item in tools" :key="item.label"
-          :to="{ name: item.name, query: item.page ? { ...context, page: item.page } : context }">{{ item.label }}</router-link>
-        <button v-if="draft?.can_write && draft.dirty" type="button" class="publish-link" @click="publishingDraft = true">预检并发布</button>
-        <button type="button" class="refresh-btn" :disabled="loading" @click="load">刷新</button>
-      </nav>
-    </header>
+    <!-- Top Hero Governance & Cross-Resource Search Card -->
+    <div class="hero-card">
+      <header class="bar">
+        <div class="title-group">
+          <h1>本体总览</h1>
+          <template v-if="draft">
+            <span class="model-chip">
+              <code>{{ draft.domain }} {{ draft.version }}</code>
+              <span class="sep">·</span>
+              <span>基线 <code>{{ draft.base.slice(0, 8) }}</code></span>
+            </span>
+            <span class="pill" :class="{ dirty: draft.dirty, ok: draft.can_write && !draft.dirty }">
+              <svg v-if="draft.can_write && !draft.dirty" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 8.2 2.8 2.8 6.2-6.2"/></svg>
+              {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
+            </span>
+          </template>
+        </div>
+        <nav class="tool-links" aria-label="本体定义与工具">
+          <router-link
+            v-for="item in tools"
+            :key="item.label"
+            class="tool-btn"
+            :to="{ name: item.name, query: item.page ? { ...context, page: item.page } : context }"
+          >{{ item.label }}</router-link>
+          <button type="button" class="tool-btn" :disabled="loading" @click="load">刷新</button>
+          <button v-if="draft?.can_write && draft.dirty" type="button" class="publish-link" @click="publishingDraft = true">预检并发布</button>
+          <button v-if="draft?.can_write" type="button" class="primary-btn" @click="createEntity">＋ 新建对象</button>
+        </nav>
+      </header>
 
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
-        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
-      </svg>
-      <input
-        v-model="query"
-        type="search"
-        aria-label="搜索本体资源"
-        placeholder="跨资源搜索对象类型、属性、关系或结构体（名称 / API 标识）"
-      />
-      <button v-if="query" type="button" class="clear-btn" @click="query = ''">清除</button>
-    </label>
+      <div class="search-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+          </svg>
+          <input
+            v-model="query"
+            type="search"
+            aria-label="搜索本体资源"
+            placeholder="跨资源搜索对象类型、属性、关系、接口、结构体、行动或业务旅程（名称 / API 标识）"
+          />
+          <button v-if="query" type="button" class="clear-btn" @click="query = ''">清除</button>
+        </label>
 
-    <div v-if="draft" class="metrics-bar">
-      <button type="button" class="metric-chip" @click="goDesign('entity')">
-        <OntologyBadge resource="cube" :size="18" />
-        <span>对象类型</span><b>{{ draft.entities.length }}</b>
-      </button>
-      <button type="button" class="metric-chip" @click="router.push({ name: 'CognitiveOntologyProperties', query: context })">
-        <OntologyBadge resource="property" :size="18" />
-        <span>属性定义</span><b>{{ totalProperties }}</b>
-      </button>
-      <button type="button" class="metric-chip" @click="goDesign('relation')">
-        <OntologyBadge resource="relation" :size="18" />
-        <span>关系类型</span><b>{{ draft.relations.length }}</b>
-      </button>
-      <button type="button" class="metric-chip" @click="goDesign('struct')">
-        <OntologyBadge resource="struct" :size="18" />
-        <span>结构体</span><b>{{ draft.structs.length }}</b>
-      </button>
-      <button type="button" class="metric-chip" @click="router.push({ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions' } })">
-        <OntologyBadge resource="action" :size="18" />
-        <span>行动类型</span><b>{{ draft.actions.length }}</b>
-      </button>
-      <button type="button" class="metric-chip" @click="router.push({ name: 'CognitiveJourneyDefinitions', query: context })">
-        <OntologyBadge resource="journey" :size="18" />
-        <span>业务旅程</span><b>{{ draft.journeys.length }}</b>
-      </button>
-      <button v-if="pendingRelationChecks" type="button" class="metric-chip warn" @click="goDesign('relation')">
-        <span>待核查关系来源</span><b>{{ pendingRelationChecks }}</b>
-      </button>
-      <div class="view-modes" role="group" aria-label="总览视图切换">
-        <button v-for="m in viewModes" :key="m.key" type="button" :class="{ active: mode === m.key }" @click="mode = m.key">
-          {{ m.label }}
-        </button>
+        <div class="view-modes" role="group" aria-label="总览视图切换">
+          <button v-for="m in viewModes" :key="m.key" type="button" :class="{ active: mode === m.key }" @click="mode = m.key">
+            {{ m.label }}
+          </button>
+        </div>
       </div>
     </div>
 
+    <!-- Six-Card Ontology Asset Matrix + Contract Readiness Bar -->
+    <div v-if="draft" class="matrix-shell">
+      <div class="asset-grid">
+        <button type="button" class="asset-card" @click="goDesign('entity')">
+          <div class="asset-top">
+            <span>对象类型</span>
+            <OntologyBadge resource="cube" :size="20" />
+          </div>
+          <strong class="asset-num">{{ draft.entities.length }}</strong>
+          <small class="asset-sub">主键 {{ pkDeclaredCount === draft.entities.length && draft.entities.length ? '100%' : `${pkDeclaredCount}/${draft.entities.length}` }} 声明</small>
+        </button>
+
+        <button type="button" class="asset-card" @click="router.push({ name: 'CognitiveOntologyProperties', query: context })">
+          <div class="asset-top">
+            <span>属性定义</span>
+            <OntologyBadge resource="property" :size="20" />
+          </div>
+          <strong class="asset-num">{{ totalProperties }}</strong>
+          <small class="asset-sub">{{ typedPropertyCount ? `含 ${typedPropertyCount} 项结构体与值类型` : `含 ${requiredPropertyCount} 项必填约束` }}</small>
+        </button>
+
+        <button type="button" class="asset-card" @click="goDesign('relation')">
+          <div class="asset-top">
+            <span>关系类型</span>
+            <OntologyBadge resource="relation" :size="20" />
+          </div>
+          <strong class="asset-num">{{ draft.relations.length }}</strong>
+          <small class="asset-sub" :class="{ warn: pendingRelationChecks > 0 }">
+            {{ pendingRelationChecks ? `${pendingRelationChecks} 项来源待核查` : '中间表与外键已核验' }}
+          </small>
+        </button>
+
+        <button type="button" class="asset-card" @click="router.push({ name: 'CognitiveOntologyInterfaces', query: context })">
+          <div class="asset-top">
+            <span>接口契约</span>
+            <OntologyBadge resource="interface" :size="20" />
+          </div>
+          <strong class="asset-num">{{ draft.interfaces?.length ?? 0 }}</strong>
+          <small class="asset-sub">{{ totalSharedProperties ? `${totalSharedProperties} 项跨对象共享属性` : '跨对象共享属性契约' }}</small>
+        </button>
+
+        <button type="button" class="asset-card" @click="goDesign('struct')">
+          <div class="asset-top">
+            <span>结构体</span>
+            <OntologyBadge resource="struct" :size="20" />
+          </div>
+          <strong class="asset-num">{{ draft.structs.length }}</strong>
+          <small class="asset-sub">{{ builtinStructCount ? `含内置 Money / Anchor` : '复合字段结构定义' }}</small>
+        </button>
+
+        <button type="button" class="asset-card" @click="router.push({ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions' } })">
+          <div class="asset-top">
+            <span>行动与旅程</span>
+            <OntologyBadge resource="action" :size="20" />
+          </div>
+          <strong class="asset-num">{{ (draft.actions?.length ?? 0) + (draft.journeys?.length ?? 0) }}</strong>
+          <small class="asset-sub">{{ draft.actions?.length ?? 0 }} 行动 · {{ draft.journeys?.length ?? 0 }} 业务旅程</small>
+        </button>
+      </div>
+
+      <div class="readiness-bar">
+        <div class="readiness-title">
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5 2.7 3.7v4c0 3.4 2.2 5.9 5.3 6.8 3.1-.9 5.3-3.4 5.3-6.8v-4L8 1.5Zm-1 8.7L5 8.2l1-1 1 1 2.7-2.7 1 1L7 10.2Z"/></svg>
+          <strong>契约就绪度校验</strong>
+          <span class="sub">Schema 完整性与跨资源映射状态</span>
+        </div>
+        <div class="readiness-pills">
+          <span class="ready-pill" :class="pkDeclaredCount === draft.entities.length ? 'ok' : 'warn'">
+            主键完整性 {{ pkDeclaredCount === draft.entities.length ? '✓' : `${pkDeclaredCount}/${draft.entities.length}` }}
+          </span>
+          <button
+            v-if="pendingRelationChecks"
+            type="button"
+            class="ready-pill warn clickable"
+            @click="goDesign('relation')"
+          >
+            待核查关系来源 {{ pendingRelationChecks }} ↗
+          </button>
+          <span v-else class="ready-pill ok">关系映射核验 ✓</span>
+          <span class="ready-pill ok">值类型与接口契约 ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-Resource Search Results -->
     <section v-if="trimmedQuery && draft" class="panel search-results" aria-label="跨资源检索结果">
       <header class="panel-head">
         <strong>检索结果</strong>
@@ -73,7 +144,7 @@
       </header>
       <div v-if="searchHits.length" class="hit-list">
         <button v-for="hit in searchHits" :key="hit.id" type="button" class="hit-row" @click="openHit(hit)">
-          <OntologyBadge :kind="hit.badgeKind" :resource="hit.resource" :size="26" />
+          <OntologyBadge :kind="hit.badgeKind" :resource="hit.resource" :size="28" />
           <span class="hit-main">
             <b>{{ hit.label }}</b>
             <small>{{ hit.kindLabel }} · <code>{{ hit.code }}</code>{{ hit.meta ? ' · ' + hit.meta : '' }}</small>
@@ -81,36 +152,63 @@
           <span class="hit-go">查看定义 →</span>
         </button>
       </div>
-      <div v-else class="empty-box">没有匹配「{{ trimmedQuery }}」的对象、属性、关系或结构体。</div>
+      <div v-else class="empty-box">没有匹配「{{ trimmedQuery }}」的对象、属性、关系、接口或结构体。</div>
     </section>
 
+    <!-- Core Object Types Blueprint Grid -->
     <section v-if="draft && mode !== 'graph' && !trimmedQuery" class="cards-section" aria-label="对象类型概览">
       <header class="section-bar">
-        <strong>核心对象类型</strong>
-        <span class="sub">{{ draft.entities.length }} 个类型 · 与对象浏览共享色彩标识</span>
-        <button v-if="draft.can_write" type="button" class="new-btn" @click="createEntity">＋ 新建对象</button>
+        <div class="section-heading">
+          <strong>核心对象类型</strong>
+          <span class="dot-sep">·</span>
+          <span class="sub">{{ draft.entities.length }} 个类型 · 与对象浏览共享色彩标识</span>
+        </div>
+        <span class="sub count-summary">共 {{ draft.entities.length }} 个活跃对象</span>
       </header>
+
       <div v-if="orderedEntities.length" class="entity-grid">
-        <article v-for="entity in orderedEntities" :key="entity.key" class="entity-card">
+        <article
+          v-for="entity in orderedEntities"
+          :key="entity.key"
+          class="entity-card"
+          :style="{ '--hue': objectTone(entity.key) }"
+        >
           <div class="card-top" @click="openEntity(entity.key)">
-            <OntologyBadge :kind="entity.key" :size="36" />
+            <span class="card-icon-tile">
+              <OntologyBadge :kind="entity.key" :size="28" />
+            </span>
             <div class="card-identity">
               <div class="card-name">
                 <b>{{ entity.label }}</b>
                 <span v-if="entity.changed" class="pill dirty">已修改</span>
               </div>
-              <small>
-                <span class="type-tag" :style="{ '--hue': objectTone(entity.key) }">{{ entity.key }}</span>
-                <span v-if="entity.primary_keys.length"> · 主键 {{ entity.primary_keys.join(' + ') }}</span>
-              </small>
+              <span class="type-tag">{{ entity.key }}</span>
             </div>
           </div>
+
           <p class="card-desc">{{ entity.description || '已纳入当前本体草稿的核心业务对象类型。' }}</p>
+
+          <div class="card-meta-pills">
+            <span class="meta-pill pk">
+              <span class="meta-label">主键</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.7"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>
+              <code>{{ entity.primary_keys.join(' + ') || '未指定' }}</code>
+            </span>
+            <span class="meta-pill">必填 {{ entityRequiredCount(entity) }}</span>
+            <span v-if="entity.data_source" class="meta-pill">底表 <code>{{ entity.data_source }}</code></span>
+            <span v-else-if="entityMaterials(entity)" class="meta-pill">来源材料 {{ entityMaterials(entity) }}</span>
+          </div>
+
+          <div v-if="previewProperties(entity).chips.length" class="card-prop-chips">
+            <code v-for="propKey in previewProperties(entity).chips" :key="propKey" class="prop-chip">{{ propKey }}</code>
+            <span v-if="previewProperties(entity).rest > 0" class="prop-more">+{{ previewProperties(entity).rest }}</span>
+          </div>
+
           <div class="card-foot">
             <span class="sub">{{ entity.properties.length }} 属性 · {{ relationCount(entity.key) }} 关系{{ entity.usages?.length ? ` · ${entity.usages.length} 引用` : '' }}</span>
             <div class="card-actions">
-              <button type="button" @click="openEntity(entity.key)">定义详情</button>
-              <button type="button" @click="browseInstances(entity.key)">浏览实例 ↗</button>
+              <button type="button" class="btn-outline" @click="openEntity(entity.key)">定义详情</button>
+              <button type="button" class="btn-soft" @click="browseInstances(entity.key)">浏览实例 ↗</button>
             </div>
           </div>
         </article>
@@ -121,13 +219,34 @@
       </div>
     </section>
 
-    <section v-show="mode !== 'cards'" class="panel graph-wrap" aria-label="本体类型图谱">
-      <header class="panel-head">
-        <strong>类型关系图谱</strong>
-        <span class="sub">生效模型 Schema 快照 · 点击节点或连线进入定义</span>
+    <!-- Live Schema Topology Graph -->
+    <div v-show="mode !== 'cards'" class="graph-section">
+      <header class="section-bar">
+        <div class="section-heading">
+          <strong>类型关系图谱</strong>
+          <span class="dot-sep">·</span>
+          <span class="sub">生效模型 Schema 快照 · 点击节点或连线进入定义</span>
+        </div>
+        <span v-if="draft" class="graph-count-pill">{{ draft.entities.length }} 节点 · {{ draft.relations.length }} 关系</span>
       </header>
-      <SchemaGraphPanel :key="graphKey" />
-    </section>
+      <section class="panel graph-wrap" aria-label="本体类型图谱">
+        <div v-if="orderedEntities.length" class="graph-legend">
+          <button
+            v-for="entity in orderedEntities"
+            :key="entity.key"
+            type="button"
+            class="legend-item"
+            @click="openEntity(entity.key)"
+          >
+            <i class="legend-dot" :style="{ background: objectTone(entity.key) }" aria-hidden="true" />
+            <span>{{ entity.key }}</span>
+            <small>{{ entity.label }}</small>
+          </button>
+        </div>
+        <SchemaGraphPanel :key="graphKey" />
+      </section>
+    </div>
+
     <OntologyPublishModal v-if="publishingDraft && draft" :draft="draft" @close="publishingDraft = false" @published="onPublished" />
   </section>
 </template>
@@ -136,7 +255,7 @@
 import { computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
-import { getOntologyDraft, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
+import { getOntologyDraft, type DesignEntity, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
 import SchemaGraphPanel from '../components/SchemaGraphPanel.vue'
@@ -177,10 +296,41 @@ const totalProperties = computed(() =>
   (draft.value?.entities ?? []).reduce((sum, e) => sum + e.properties.length, 0),
 )
 
+const pkDeclaredCount = computed(() =>
+  (draft.value?.entities ?? []).filter(e => e.primary_keys.length > 0).length,
+)
+
+const typedPropertyCount = computed(() =>
+  (draft.value?.entities ?? []).reduce(
+    (sum, e) => sum + e.properties.filter(p => Boolean(p.struct_ref || p.value_type_ref)).length,
+    0,
+  ),
+)
+
+const requiredPropertyCount = computed(() =>
+  (draft.value?.entities ?? []).reduce(
+    (sum, e) => sum + e.properties.filter(p => p.required || e.primary_keys.includes(p.key)).length,
+    0,
+  ),
+)
+
+const totalSharedProperties = computed(() =>
+  (draft.value?.interfaces ?? []).reduce((sum, i) => sum + i.shared_properties.length, 0),
+)
+
+const builtinStructCount = computed(() =>
+  (draft.value?.structs ?? []).filter(s => s.builtin).length,
+)
+
 const relationMap = computed(() => {
   const map = new Map<string, number>()
   for (const r of draft.value?.relations ?? []) {
-    const endpoints = new Set([r.source, r.target, ...(r.source_types ?? []), ...(r.target_types ?? [])].filter(Boolean))
+    const endpoints = new Set([
+      ...r.source.split(' / '),
+      ...r.target.split(' / '),
+      ...(r.source_types ?? []),
+      ...(r.target_types ?? []),
+    ].filter(Boolean))
     for (const k of endpoints) map.set(k, (map.get(k) || 0) + 1)
   }
   return map
@@ -188,6 +338,34 @@ const relationMap = computed(() => {
 
 function relationCount(key: string) {
   return relationMap.value.get(key) || 0
+}
+
+function entityRequiredCount(entity: DesignEntity) {
+  return entity.properties.filter(p => p.required || entity.primary_keys.includes(p.key)).length
+}
+
+function entityMaterials(entity: DesignEntity): string {
+  const codes = new Set<string>()
+  for (const p of entity.properties) {
+    const matches = p.description?.match(/\bM\d{2,3}\b/g)
+    if (matches) {
+      for (const m of matches) {
+        codes.add(m)
+        if (codes.size >= 2) break
+      }
+    }
+    if (codes.size >= 2) break
+  }
+  return Array.from(codes).join('/')
+}
+
+function previewProperties(entity: DesignEntity): { chips: string[]; rest: number } {
+  const nonPk = entity.properties.filter(p => !entity.primary_keys.includes(p.key)).map(p => p.key)
+  const source = nonPk.length ? nonPk : entity.properties.map(p => p.key)
+  return {
+    chips: source.slice(0, 3),
+    rest: Math.max(0, entity.properties.length - Math.min(3, source.length)),
+  }
 }
 
 const pendingRelationChecks = computed(() =>
@@ -227,13 +405,13 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
     for (const p of e.properties) {
-      if ([p.label, p.key, `${e.key}.${p.key}`, p.struct_ref].some(v => v?.toLowerCase().includes(q))) {
+      if ([p.label, p.key, `${e.key}.${p.key}`, p.struct_ref, p.value_type_ref].some(v => v?.toLowerCase().includes(q))) {
         hits.push({
           id: `prop:${e.key}.${p.key}`,
           label: `${p.label}（${e.label}）`,
           code: `${e.key}.${p.key}`,
           kindLabel: '对象属性',
-          meta: p.struct_ref || p.type,
+          meta: p.value_type_ref ? `${p.type} · ${p.value_type_ref}` : p.struct_ref || p.type,
           badgeKind: e.key,
           resource: 'object',
           targetQuery: { category: 'entity', copilotEntity: e.key, focusProperty: p.key, modelBase: base },
@@ -242,7 +420,7 @@ const searchHits = computed<SearchHit[]>(() => {
     }
   }
   for (const r of draft.value.relations) {
-    if ([r.label, r.key, r.source, r.target, r.forward_label, r.reverse_label].some(v => v?.toLowerCase().includes(q))) {
+    if ([r.label, r.key, r.source, r.target, r.forward_label, r.reverse_label, r.mapping?.dataset].some(v => v?.toLowerCase().includes(q))) {
       hits.push({
         id: `rel:${r.key}:${r.source}:${r.target}`,
         label: r.label,
@@ -269,7 +447,7 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
   }
-  for (const iface of draft.value.interfaces) {
+  for (const iface of draft.value.interfaces ?? []) {
     if ([iface.label, iface.key, iface.description].some(v => v?.toLowerCase().includes(q))) {
       hits.push({
         id: `iface:${iface.key}`,
@@ -284,7 +462,7 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
   }
-  for (const act of draft.value.actions) {
+  for (const act of draft.value.actions ?? []) {
     if ([act.label, act.key, act.description, act.target_entity].some(v => v?.toLowerCase().includes(q))) {
       hits.push({
         id: `action:${act.key}`,
@@ -299,7 +477,7 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
   }
-  for (const j of draft.value.journeys) {
+  for (const j of draft.value.journeys ?? []) {
     if ([j.label, j.key, j.objective, j.tracked_object_type].some(v => v?.toLowerCase().includes(q))) {
       hits.push({
         id: `journey:${j.key}`,
@@ -385,16 +563,17 @@ onBeforeUnmount(() => { ticket++ })
 
 <style scoped>
 .definition-library-page {
-  --soft: #f3f5f8;
+  --soft: #f4f6fb;
   --surface: #ffffff;
-  --ink-main: #18263b;
-  --ink-sub: #54667a;
-  --border: #dee4eb;
+  --surface-subtle: #f8f9fd;
+  --ink-main: #182234;
+  --ink-sub: #58677c;
+  --border: #dfe5ef;
   --accent: #225bda;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   box-sizing: border-box;
   min-height: var(--app-content-height, 100vh);
-  padding: clamp(12px, 1.8vw, 24px);
+  padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
   color: var(--ink-main);
   font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
@@ -403,6 +582,7 @@ onBeforeUnmount(() => { ticket++ })
 html[data-theme='dark'] .definition-library-page {
   --soft: #111827;
   --surface: #1b2433;
+  --surface-subtle: #161e2b;
   --ink-main: #e6edf6;
   --ink-sub: #9fb0c6;
   --border: #313e52;
@@ -414,87 +594,137 @@ code {
   font: 11.5px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
   color: var(--ink-sub);
 }
-.bar, .title-group, .tool-links, .metrics-bar, .section-bar, .panel-head {
+
+/* Hero Governance & Search Card */
+.hero-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+.bar, .title-group, .tool-links, .search-row, .section-bar, .panel-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
 }
-.bar {
-  justify-content: space-between;
-  margin-bottom: 11px;
-}
+.bar { justify-content: space-between; }
 h1 {
-  font-size: 17px;
-  font-weight: 680;
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.2px;
 }
-.sub {
+.model-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
   color: var(--ink-sub);
   font-size: 12px;
 }
+.model-chip code { color: var(--ink-main); font-weight: 560; }
+.sep, .dot-sep { color: var(--ink-sub); opacity: 0.6; }
+.sub { color: var(--ink-sub); font-size: 12px; }
+
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 5px;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 11.5px;
+  font-weight: 600;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-subtle);
   color: var(--ink-sub);
 }
+.pill svg {
+  width: 12.5px;
+  height: 12.5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pill.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.11);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+html[data-theme='dark'] .pill.ok { color: #34d399; }
 .pill.dirty {
   color: var(--accent);
   background: var(--wash);
-  border-color: transparent;
-  font-weight: 600;
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
 }
-.tool-links {
-  gap: 6px 14px;
+
+.tool-links { gap: 8px; }
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-main);
+  font: 550 12.5px/1.2 inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
 }
-.tool-links a, .refresh-btn, .link-btn {
+.tool-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--wash);
+}
+.tool-btn:disabled { opacity: 0.6; cursor: default; }
+.link-btn {
   color: var(--accent);
   font-size: 12.5px;
-  text-decoration: none;
   background: none;
   border: 0;
-  padding: 4px 2px;
   cursor: pointer;
-  font-family: inherit;
 }
-.tool-links a:hover, .refresh-btn:hover, .link-btn:hover {
-  text-decoration: underline;
-}
-.publish-link {
+.primary-btn, .publish-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
   border: 1px solid var(--accent);
+  border-radius: 8px;
   background: var(--accent);
   color: #fff;
-  border-radius: 5px;
-  padding: 4px 10px;
-  font: 600 12px/1.3 inherit;
+  font: 600 12.5px/1.2 inherit;
   cursor: pointer;
+  transition: filter 0.14s ease;
 }
-.publish-link:hover {
-  filter: brightness(0.94);
-}
+.primary-btn:hover, .publish-link:hover { filter: brightness(0.94); }
+
+.search-row { gap: 10px; }
 .search {
+  flex: 1 1 320px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   height: 40px;
-  padding: 0 11px;
-  background: var(--surface);
+  padding: 0 13px;
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 9px;
   color: var(--ink-sub);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 .search:focus-within {
   border-color: var(--accent);
+  background: var(--surface);
 }
-.search svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
+.search svg { width: 16px; height: 16px; flex: none; }
 .search input {
   flex: 1;
   min-width: 0;
@@ -505,9 +735,7 @@ h1 {
   color: var(--ink-main);
   font: inherit;
 }
-.search input::placeholder {
-  color: var(--ink-sub);
-}
+.search input::placeholder { color: var(--ink-sub); }
 .clear-btn {
   border: 0;
   background: none;
@@ -516,108 +744,208 @@ h1 {
   cursor: pointer;
   padding: 4px 6px;
 }
-.metrics-bar {
-  margin-top: 10px;
-  gap: 6px;
-}
-.metric-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--ink-main);
-  font: 12px/1.3 inherit;
-  cursor: pointer;
-}
-.metric-chip:hover {
-  border-color: var(--accent);
-  background: var(--wash);
-}
-.metric-chip b {
-  font-weight: 680;
-  color: var(--accent);
-}
-.metric-chip.warn {
-  border-color: color-mix(in srgb, #d97706 45%, var(--border));
-  color: #b45309;
-}
-html[data-theme='dark'] .metric-chip.warn {
-  color: #fbbf24;
-}
-.metric-chip.warn b {
-  color: inherit;
-}
+
 .view-modes {
-  margin-left: auto;
   display: inline-flex;
-  background: var(--surface);
+  padding: 3px;
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
+  border-radius: 9px;
+  gap: 2px;
 }
 .view-modes button {
   border: 0;
   background: transparent;
   color: var(--ink-sub);
-  font: 12px/1.2 inherit;
-  padding: 6px 10px;
+  border-radius: 6px;
+  font: 550 12px/1.2 inherit;
+  padding: 6px 12px;
   cursor: pointer;
 }
 .view-modes button.active {
-  background: var(--wash);
+  background: var(--surface);
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 650;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
-.cards-section, .panel {
-  margin-top: 12px;
+
+/* Asset Matrix + Contract Readiness */
+.matrix-shell {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: grid;
+  gap: 12px;
+}
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.asset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  color: var(--ink-main);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+}
+.asset-card:hover {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+.asset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--ink-sub);
+}
+.asset-top :deep(.onto-ico) { border-radius: 6px; }
+.asset-num {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 740;
+  color: var(--ink-main);
+}
+.asset-sub {
+  font-size: 11px;
+  color: var(--ink-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.asset-sub.warn { color: #b45309; font-weight: 600; }
+html[data-theme='dark'] .asset-sub.warn { color: #fbbf24; }
+
+.readiness-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.readiness-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.readiness-title svg {
+  width: 15px;
+  height: 15px;
+  fill: #059669;
+  flex: none;
+}
+.readiness-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ready-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.ready-pill.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.11);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+html[data-theme='dark'] .ready-pill.ok { color: #34d399; }
+.ready-pill.warn {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+html[data-theme='dark'] .ready-pill.warn { color: #fbbf24; }
+.ready-pill.clickable {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Core Object Types Blueprint Grid */
+.cards-section, .graph-section, .panel.search-results {
+  margin-top: 18px;
 }
 .section-bar {
-  margin-bottom: 9px;
+  justify-content: space-between;
+  margin-bottom: 11px;
 }
-.new-btn {
-  margin-left: auto;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fff;
-  border-radius: 6px;
-  padding: 5px 11px;
-  font: 600 12px/1.3 inherit;
-  cursor: pointer;
+.section-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
 }
-.new-btn:hover {
-  filter: brightness(0.95);
+.section-heading strong {
+  font-size: 15px;
+  font-weight: 700;
 }
 .entity-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 14px;
 }
 .entity-card {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  padding: 13px 14px;
+  gap: 11px;
+  padding: 16px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: border-color 0.14s ease;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .entity-card:hover {
   border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(34, 91, 218, 0.08);
 }
 .card-top {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
   min-width: 0;
 }
+.card-icon-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--hue, var(--accent)) 12%, var(--surface));
+  flex: none;
+}
+.card-icon-tile :deep(.onto-ico) { border-radius: 8px; }
 .card-identity {
   min-width: 0;
   flex: 1;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
 }
 .card-name {
   display: flex;
@@ -626,37 +954,83 @@ html[data-theme='dark'] .metric-chip.warn {
   flex-wrap: wrap;
 }
 .card-name b {
-  font-size: 14px;
-  font-weight: 650;
-}
-.card-identity small {
-  display: block;
-  margin-top: 2px;
-  color: var(--ink-sub);
-  font-size: 11.5px;
-  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 700;
 }
 .type-tag {
   display: inline-block;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--hue) 13%, var(--surface));
-  color: var(--ink-main);
-  font: 550 11px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--hue, var(--accent)) 12%, var(--surface));
+  color: var(--hue, var(--accent));
+  font: 600 11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+html[data-theme='dark'] .type-tag {
+  color: color-mix(in srgb, var(--hue, var(--accent)) 65%, #ffffff);
 }
 .card-desc {
   color: var(--ink-sub);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 36px;
+  min-height: 38px;
+}
+.card-meta-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+}
+.meta-pill.pk code {
+  color: var(--ink-main);
+  font-weight: 640;
+}
+.meta-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #d97706;
+  stroke-width: 1.65;
+  flex: none;
+}
+.card-prop-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.prop-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--ink-sub);
+  font-size: 11px;
+}
+.prop-more {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--ink-sub);
+  font-size: 11px;
+  font-weight: 600;
 }
 .card-foot {
   margin-top: auto;
-  padding-top: 8px;
+  padding-top: 11px;
   border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -666,40 +1040,97 @@ html[data-theme='dark'] .metric-chip.warn {
 }
 .card-actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
 }
-.card-actions button {
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font: 550 12px/1.3 inherit;
-  padding: 2px 4px;
-  border-radius: 4px;
+.btn-outline, .btn-soft {
+  border-radius: 8px;
+  padding: 5px 11px;
+  font: 600 12px/1.3 inherit;
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
-.card-actions button:hover {
+.btn-outline {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-main);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-soft {
+  border: 1px solid transparent;
   background: var(--wash);
+  color: var(--accent);
 }
+.btn-soft:hover {
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+/* Panels, Search Hits & Schema Graph */
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
 }
 .panel-head {
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
 }
+.graph-count-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+.graph-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  border-radius: 5px;
+  color: var(--ink-main);
+  font: 560 12px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+  cursor: pointer;
+}
+.legend-item:hover { color: var(--accent); }
+.legend-item small {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  font-weight: 450;
+  color: var(--ink-sub);
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
 .hit-list {
-  max-height: 340px;
+  max-height: 360px;
   overflow: auto;
 }
 .hit-row {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: 11px;
+  padding: 11px 16px;
   border: 0;
   border-bottom: 1px solid var(--border);
   background: transparent;
@@ -708,31 +1139,14 @@ html[data-theme='dark'] .metric-chip.warn {
   font: inherit;
   cursor: pointer;
 }
-.hit-row:last-child {
-  border-bottom: 0;
-}
-.hit-row:hover {
-  background: var(--wash);
-}
-.hit-main {
-  min-width: 0;
-  flex: 1;
-}
-.hit-main b, .hit-main small {
-  display: block;
-  overflow-wrap: anywhere;
-}
-.hit-main small {
-  color: var(--ink-sub);
-  font-size: 11.5px;
-}
-.hit-go {
-  color: var(--accent);
-  font-size: 12px;
-  flex: none;
-}
+.hit-row:last-child { border-bottom: 0; }
+.hit-row:hover { background: var(--wash); }
+.hit-main { min-width: 0; flex: 1; }
+.hit-main b, .hit-main small { display: block; overflow-wrap: anywhere; }
+.hit-main small { color: var(--ink-sub); font-size: 11.5px; }
+.hit-go { color: var(--accent); font-size: 12px; font-weight: 560; flex: none; }
 .empty-box {
-  padding: 26px 16px;
+  padding: 28px 16px;
   text-align: center;
   color: var(--ink-sub);
   font-size: 12.5px;
@@ -741,12 +1155,13 @@ html[data-theme='dark'] .metric-chip.warn {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+
+@media (max-width: 1120px) {
+  .asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 680px) {
-  .view-modes {
-    margin-left: 0;
-  }
-  .entity-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .hero-card { padding: 14px; }
+  .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entity-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

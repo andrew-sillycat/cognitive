@@ -19,7 +19,7 @@
           :to="{ query: { ...route.query, review: reviewLinks.start } }">{{ reviewLinks.label }}</router-link>
         <button :disabled="loading" @click="load()">刷新</button>
         <button v-if="draft?.can_write" type="button" @click="openInterfaceModal('catalog')">
-          接口契约 ({{ draft.interfaces.length }})
+          接口契约 ({{ draft.interfaces?.length ?? 0 }})
         </button>
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
           {{ downloading ? '导出中…' : '导出草稿 YAML' }}
@@ -108,9 +108,14 @@
                 </span>
               </span>
               <template v-if="'properties' in item">
-                <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
-                <span>{{ item.properties.length }} 个属性</span>
-                <span>{{ relationCounts.get(item.key) || 0 }} 条关系{{ item.usages?.length ? ` · ${item.usages.length} 引用` : '' }}</span>
+                <span>
+                  <code class="pk-pill">
+                    <svg v-if="item.primary_keys.length" aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>
+                    {{ item.primary_keys.join(' + ') || '未指定' }}
+                  </code>
+                </span>
+                <span class="cat-metric">{{ item.properties.length }} 个属性</span>
+                <span class="cat-metric">{{ relationCounts.get(item.key) || 0 }} 条关系{{ item.usages?.length ? ` · ${item.usages.length} 引用` : '' }}</span>
               </template>
               <template v-else-if="'cardinality' in item">
                 <span class="from"><OntologyBadge v-if="endpointKeys(item, 'source')[0]" :kind="endpointKeys(item, 'source')[0]" :size="18" /><span>{{ endpoint(item, 'source') }}</span></span>
@@ -139,11 +144,11 @@
             <p v-else>暂无{{ nouns[kind] }}。</p>
           </div>
         </section>
-        <article v-else class="details">
-          <div class="summary">
+        <article v-else class="details" :class="{ 'entity-details-shell': !!entity }">
+          <div class="summary" :class="{ 'entity-summary': !!entity }">
             <div class="row">
               <div class="detail-identity">
-                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="44" />
+                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="46" />
                 <div>
                   <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
                   <div class="detail-title-row">
@@ -162,27 +167,65 @@
             </div>
             <p v-if="!relation" class="description">{{ selected.description || '尚未填写业务说明' }}</p>
             <div v-if="entity" class="identity">
-              <span>主键　<code>{{ entity.primary_keys.join(' + ') || '未指定' }}</code></span>
-              <span v-if="entity.primary_display">标题属性　<code>{{ entity.primary_display }}</code></span>
-              <span v-if="entity.data_source">逻辑来源　<code>{{ entity.data_source }}</code></span>
+              <span class="id-item">
+                主键
+                <code class="pk-pill">
+                  <svg v-if="entity.primary_keys.length" aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>
+                  {{ entity.primary_keys.join(' + ') || '未指定' }}
+                </code>
+              </span>
+              <span v-if="entity.primary_display" class="id-item">标题属性 <code>{{ entity.primary_display }}</code></span>
+              <span v-if="entity.data_source" class="id-item">逻辑来源 <code>{{ entity.data_source }}</code></span>
+              <span class="id-stats">
+                · 共 <b>{{ entity.properties.length }}</b> 个属性 · <b>{{ entityRequiredPropCount }}</b> 项必填 · 关联 <b>{{ connected.length }}</b> 类关系
+              </span>
             </div>
           </div>
 
           <template v-if="entity">
-            <div class="section-head">
-              <h3>属性 <span>{{ entity.properties.length }}</span></h3>
-              <button v-if="draft.can_write" class="text" @click="create('property')">＋ 新增属性</button>
+            <div class="section-head prop-head">
+              <div class="prop-head-left">
+                <h3>属性 <span class="count-pill">{{ entity.properties.length }}</span></h3>
+                <div v-if="entity.properties.length" class="prop-filters" role="group" aria-label="按属性约束筛选">
+                  <button type="button" :class="{ active: propFilter === 'all' }" @click="propFilter = 'all'">
+                    全部 {{ entity.properties.length }}
+                  </button>
+                  <button type="button" :class="{ active: propFilter === 'required' }" @click="propFilter = 'required'">
+                    主键 / 必填 {{ entityKeyOrRequiredCount }}
+                  </button>
+                  <button type="button" :class="{ active: propFilter === 'optional' }" @click="propFilter = 'optional'">
+                    可选 {{ entity.properties.length - entityKeyOrRequiredCount }}
+                  </button>
+                </div>
+              </div>
+              <div class="prop-head-right">
+                <label v-if="entity.properties.length" class="prop-search">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                  <input v-model="propSearch" type="search" aria-label="筛选属性名称或标识" placeholder="筛选属性名称或标识…" />
+                </label>
+                <button v-if="draft.can_write" type="button" class="primary add-prop-btn" @click="create('property')">＋ 新增属性</button>
+              </div>
             </div>
-            <div class="table-wrap">
+            <div class="table-wrap entity-table-wrap">
               <table aria-label="对象属性">
-                <thead><tr><th>名称与标识</th><th v-if="entity.data_source">来源列</th><th>类型</th><th>约束</th><th v-if="draft.can_write">操作</th></tr></thead>
+                <thead>
+                  <tr>
+                    <th>名称与标识</th>
+                    <th v-if="entity.data_source">来源列</th>
+                    <th>类型</th>
+                    <th>约束</th>
+                    <th v-if="entityHasMaterials">来源材料</th>
+                    <th v-if="draft.can_write">操作</th>
+                  </tr>
+                </thead>
                 <tbody v-for="p in detailProps.items" :key="p.key">
                   <tr>
                     <td>
-                      <strong>{{ p.label }}</strong><code v-if="p.key !== p.label">{{ p.key }}</code>
-                      <p v-if="p.description">{{ p.description }}</p>
+                      <strong>{{ p.label }}</strong>
+                      <code v-if="p.key !== p.label" :class="{ 'pk-code': entity.primary_keys.includes(p.key) }">{{ p.key }}</code>
+                      <p v-if="cleanPropDescription(p.description)">{{ cleanPropDescription(p.description) }}</p>
                     </td>
-                    <td v-if="entity.data_source"><code>{{ p.source_column || '未映射' }}</code></td>
+                    <td v-if="entity.data_source"><code class="type-pill">{{ p.source_column || '未映射' }}</code></td>
                     <td>
                       <button v-if="p.type === 'struct'" class="text struct-toggle" type="button"
                         :aria-expanded="expandedProperty === p.key" :aria-controls="'struct-fields-' + p.key"
@@ -193,7 +236,7 @@
                       </button>
                       <button v-else-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
                       <div v-else class="type-cell">
-                        <code>{{ p.type }}</code>
+                        <code class="type-pill">{{ p.type }}</code>
                         <router-link
                           v-if="p.value_type_ref"
                           class="vt-chip"
@@ -205,10 +248,21 @@
                         </router-link>
                       </div>
                     </td>
-                    <td><span v-if="entity.primary_keys.includes(p.key)" class="badge">主键</span>
-                      <span v-else>{{ p.required ? '必填' : '可选' }}</span>
+                    <td>
+                      <span v-if="entity.primary_keys.includes(p.key)" class="badge pk-constraint">
+                        <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>主键
+                      </span>
+                      <span v-else-if="p.required" class="badge req-constraint">必填</span>
+                      <span v-else class="badge opt-constraint">可选</span>
                       <span v-if="p.key === entity.primary_display" class="badge changed">标题</span>
-                      <span v-if="propertyUsageSummary(p.key)" class="badge ref-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span></td>
+                      <span v-if="propertyUsageSummary(p.key)" class="badge ref-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span>
+                    </td>
+                    <td v-if="entityHasMaterials">
+                      <div v-if="propMaterials(p.description).length" class="mat-chips">
+                        <code v-for="m in propMaterials(p.description)" :key="m" class="mat-chip">{{ m }}</code>
+                      </div>
+                      <span v-else class="muted">—</span>
+                    </td>
                     <td v-if="draft.can_write">
                       <router-link v-if="reviewLinks && draft.domain === reviewLinks.domain && reviewTarget(entity.key, p)" class="overview"
                         :to="{ query: { ...route.query, review: reviewTarget(entity.key, p) } }">{{ reviewLinks.mapping }}</router-link>
@@ -227,26 +281,27 @@
                   </tr>
                 </tbody>
                 <tbody v-if="!entity.properties.length"><tr><td :colspan="propertyColumnCount" class="empty">暂无属性</td></tr></tbody>
+                <tbody v-else-if="!filteredEntityProps.length"><tr><td :colspan="propertyColumnCount" class="empty">没有匹配当前筛选条件的属性</td></tr></tbody>
               </table>
             </div>
             <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
             <div class="section-head">
-              <h3>实现接口 <span>{{ entity.implements?.length || 0 }}</span></h3>
+              <h3>实现接口 <span class="count-pill">{{ entity.implements?.length || 0 }}</span></h3>
               <div v-if="draft.can_write" class="toolbar">
-                <button type="button" class="text" @click="openInterfaceModal('catalog')">接口契约库 ({{ draft.interfaces.length }})</button>
+                <button type="button" class="text" @click="openInterfaceModal('catalog')">接口契约库 ({{ draft.interfaces?.length ?? 0 }})</button>
                 <button type="button" class="text" @click="openInterfaceModal('bind')">＋ 绑定实现接口</button>
               </div>
             </div>
             <div class="iface-bindings">
               <div v-for="impl in entity.implements || []" :key="impl.key" class="iface-card">
                 <div class="iface-card-main">
-                  <OntologyBadge :kind="impl.key" resource="interface" :size="22" />
+                  <OntologyBadge :kind="impl.key" resource="interface" :size="24" />
                   <div class="iface-card-body">
                     <div class="iface-card-title">
                       <strong>{{ impl.label }}</strong>
                       <code v-if="impl.key !== impl.label">{{ impl.key }}</code>
                     </div>
-                    <div class="binding-pills">
+                    <div v-if="Object.keys(impl.property_bindings || {}).length" class="binding-pills">
                       <span v-for="(targetProp, sharedProp) in impl.property_bindings" :key="sharedProp" class="binding-pill">
                         <code>{{ sharedProp }}</code> → <strong>{{ targetProp }}</strong>
                       </span>
@@ -261,18 +316,24 @@
               <p v-if="!entity.implements?.length" class="muted">当前对象尚未实现接口契约。{{ draft.can_write ? '可点击「绑定实现接口」将共享属性映射到当前对象属性。' : '' }}</p>
             </div>
             <div class="section-head">
-              <h3>关联关系 <span>{{ connected.length }}</span></h3>
+              <h3>关联关系 <span class="count-pill">{{ connected.length }}</span></h3>
               <button v-if="draft.can_write" class="text" :disabled="!canCreateRelation" @click="create('relation')">＋ 新建关系</button>
             </div>
             <p v-if="draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
             <div class="linked">
               <button v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
-                <span class="rel-title"><OntologyBadge :kind="r.key" resource="relation" :size="20" /><strong>{{ r.label }}</strong></span>
+                <span class="rel-title">
+                  <OntologyBadge :kind="r.key" resource="relation" :size="22" />
+                  <strong>{{ r.label }}</strong>
+                  <code>{{ r.key }}</code>
+                </span>
                 <span class="rel-ends">
                   <OntologyBadge v-if="endpointKeys(r, 'source')[0]" :kind="endpointKeys(r, 'source')[0]" :size="16" />
                   {{ endpoint(r, 'source') }} {{ directionSymbol(r.direction) }}
                   <OntologyBadge v-if="endpointKeys(r, 'target')[0]" :kind="endpointKeys(r, 'target')[0]" :size="16" />
-                  {{ endpoint(r, 'target') }}　{{ cardinalityLabel(r.cardinality) }}
+                  {{ endpoint(r, 'target') }}
+                  <span class="rel-card-pill">{{ cardinalityLabel(r.cardinality) }}</span>
+                  <code v-if="methodCarrier(r)" class="rel-carrier-pill">{{ methodCarrier(r) }}</code>
                 </span>
               </button>
               <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
@@ -399,7 +460,46 @@ onBeforeUnmount(() => {
   if (draftSelection) draftSelection.value = undefined
 })
 const entity = computed(() => selected.value && 'properties' in selected.value ? selected.value : undefined)
-const propertyColumnCount = computed(() => 3 + Number(!!entity.value?.data_source) + Number(!!draft.value?.can_write))
+const propFilter = ref<'all' | 'required' | 'optional'>('all')
+const propSearch = ref('')
+function propMaterials(desc?: string): string[] {
+  if (!desc) return []
+  return Array.from(new Set(desc.match(/\bM\d{2,3}\b/g) ?? []))
+}
+function cleanPropDescription(desc?: string): string {
+  if (!desc) return ''
+  const stripped = desc.replace(/^(?:来源材料|参考材料)\s*[：:]?\s*(?:M\d{2,3}[\s、,，/]*)+$/u, '').trim()
+  return stripped
+}
+const entityHasMaterials = computed(() => !!entity.value?.properties.some(p => propMaterials(p.description).length > 0))
+const entityKeyOrRequiredCount = computed(() => {
+  const e = entity.value
+  if (!e) return 0
+  return e.properties.filter(p => p.required || e.primary_keys.includes(p.key)).length
+})
+const entityRequiredPropCount = computed(() => {
+  const e = entity.value
+  if (!e) return 0
+  return e.properties.filter(p => p.required && !e.primary_keys.includes(p.key)).length
+})
+const filteredEntityProps = computed(() => {
+  const all = entity.value?.properties ?? []
+  const pks = entity.value?.primary_keys ?? []
+  const byConstraint = propFilter.value === 'required'
+    ? all.filter(p => p.required || pks.includes(p.key))
+    : propFilter.value === 'optional'
+      ? all.filter(p => !p.required && !pks.includes(p.key))
+      : all
+  const q = propSearch.value.trim().toLowerCase()
+  if (!q) return byConstraint
+  return byConstraint.filter(p =>
+    [p.label, p.key, p.type, p.struct_ref, p.value_type_ref, p.source_column, p.description]
+      .some(v => v?.toLowerCase().includes(q)),
+  )
+})
+const propertyColumnCount = computed(() =>
+  3 + Number(!!entity.value?.data_source) + Number(entityHasMaterials.value) + Number(!!draft.value?.can_write),
+)
 function propertyUsageSummary(propKey: string): { label: string; title: string } | undefined {
   const usages = entity.value?.usages
   if (!usages?.length) return undefined
@@ -447,15 +547,15 @@ const changes = computed(() => {
     ...d.entities.filter(e => e.changed).map(e => '对象 · ' + e.label),
     ...d.relations.filter(r => r.changed).map(r => '关系 · ' + r.label),
     ...d.structs.filter(s => s.changed).map(s => '结构体 · ' + s.label),
-    ...d.interfaces.filter(i => i.changed).map(i => '接口 · ' + i.label),
-    ...d.actions.filter(a => a.changed).map(a => '行动 · ' + a.label),
-    ...d.journeys.filter(j => j.changed).map(j => '旅程 · ' + j.label),
-    ...d.removed_structs.map(k => '已删除结构体 · ' + k),
-    ...d.removed_interfaces.map(k => '已删除接口 · ' + k),
-    ...d.removed_actions.map(k => '已删除行动 · ' + k),
-    ...d.removed_journeys.map(k => '已删除旅程 · ' + k),
-    ...d.removed_entities.map(k => '已删除对象 · ' + k),
-    ...d.removed_relations.map(k => '已删除关系 · ' + k)
+    ...(d.interfaces ?? []).filter(i => i.changed).map(i => '接口 · ' + i.label),
+    ...(d.actions ?? []).filter(a => a.changed).map(a => '行动 · ' + a.label),
+    ...(d.journeys ?? []).filter(j => j.changed).map(j => '旅程 · ' + j.label),
+    ...(d.removed_structs ?? []).map(k => '已删除结构体 · ' + k),
+    ...(d.removed_interfaces ?? []).map(k => '已删除接口 · ' + k),
+    ...(d.removed_actions ?? []).map(k => '已删除行动 · ' + k),
+    ...(d.removed_journeys ?? []).map(k => '已删除旅程 · ' + k),
+    ...(d.removed_entities ?? []).map(k => '已删除对象 · ' + k),
+    ...(d.removed_relations ?? []).map(k => '已删除关系 · ' + k)
   ]
 })
 const list = (which: CatalogKind): Entry[] => (which === 'struct' ? draft.value?.structs : which === 'entity' ? draft.value?.entities : draft.value?.relations) ?? []
@@ -504,12 +604,21 @@ function pageFor(category: CatalogKind) {
 const catalogs = { entity: pageFor('entity'), relation: pageFor('relation'), struct: pageFor('struct') }
 const catalogPage = computed(() => catalogs[kind.value])
 const changePage = useLocalList(() => changes.value, () => draft.value?.revision)
-const detailProps = useLocalList(() => entity.value?.properties ?? [], () => entity.value?.key)
+const detailProps = useLocalList(() => filteredEntityProps.value, () => [entity.value?.key, propFilter.value, propSearch.value])
 const detailLinks = useLocalList(() => connected.value, () => entity.value?.key)
 const detailFields = useLocalList(() => struct.value?.fields ?? [], () => struct.value?.key)
 const detailRefs = useLocalList(() => struct.value?.references ?? [], () => struct.value?.key)
-watch([() => entity.value?.key, () => route.query.focusProperty], ([owner, field]) => {
+watch(() => entity.value?.key, () => {
+  propFilter.value = 'all'
+  propSearch.value = ''
+})
+watch([() => entity.value?.key, () => route.query.focusProperty], async ([owner, field]) => {
   if (field && owner === route.query.copilotEntity) {
+    if (propFilter.value !== 'all' || propSearch.value !== '') {
+      propFilter.value = 'all'
+      propSearch.value = ''
+      await nextTick()
+    }
     detailProps.reveal(entity.value?.properties.findIndex(p => p.key === field) ?? -1)
   }
 }, { flush: 'post' })
@@ -867,8 +976,20 @@ button.item:focus-visible { box-shadow: inset 3px 0 var(--blue); }
 .summary h2:focus { outline: 0; }
 .name-text code, td:first-child code { display: block; margin-top: 1px; }
 .summary { padding: 18px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.details.entity-details-shell {
+  background: color-mix(in srgb, var(--panel) 96%, var(--paper) 4%);
+  border-radius: 12px;
+}
+.summary.entity-summary {
+  margin: 14px 18px 10px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+}
 .detail-identity { display: flex; align-items: center; gap: 13px; min-width: 0; }
-.detail-identity :deep(.onto-ico) { border-radius: 10px; }
+.detail-identity :deep(.onto-ico) { border-radius: 11px; }
 .detail-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
 .type-tag {
   display: inline-block;
@@ -880,18 +1001,152 @@ button.item:focus-visible { box-shadow: inset 3px 0 var(--blue); }
   font-size: 12.5px;
   font-weight: 560;
 }
-.description { white-space: pre-line; margin: 11px 0 0; color: var(--muted); font-size: 13px; }
-.identity { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; margin-top: 12px; }
-.identity code { color: var(--blue); background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; }
+.description { white-space: pre-line; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+.identity { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; margin-top: 10px; }
+.id-item { display: inline-flex; align-items: center; gap: 6px; }
+.id-stats { color: var(--muted); font-size: 12px; }
+.id-stats b { color: var(--ink); font-weight: 640; }
+.identity code { color: var(--blue); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+.pk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--blue);
+  font-weight: 620;
+}
+.pk-pill svg, .pk-constraint svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  flex: none;
+}
+.cat-metric { color: var(--ink); font-size: 12.5px; }
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
 .section-head { padding: 12px 20px; }
+.prop-head { padding: 8px 18px 10px; gap: 10px 16px; }
+.prop-head-left, .prop-head-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.prop-filters { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.prop-filters button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 560;
+}
+.prop-filters button:hover { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 26%, transparent); }
+.prop-filters button.active {
+  background: var(--accent-soft);
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 28%, transparent);
+  font-weight: 650;
+}
+.prop-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.prop-search svg {
+  position: absolute;
+  left: 9px;
+  width: 13.5px;
+  height: 13.5px;
+  stroke: var(--muted);
+  fill: none;
+  stroke-width: 1.85;
+  pointer-events: none;
+}
+.prop-search input {
+  height: 32px;
+  width: 186px;
+  padding: 0 10px 0 28px;
+  border-radius: 7px;
+  font-size: 12px;
+  background: var(--panel);
+}
+.prop-search input:focus { border-color: var(--blue); outline: 0; }
+.add-prop-btn { height: 32px; padding: 0 13px; border-radius: 7px; font-size: 12.5px; font-weight: 620; }
 .table-wrap { overflow-x: auto; border-bottom: 1px solid var(--line); }
+.entity-table-wrap {
+  margin: 0 18px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
-th, td { padding: 10px 12px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
+th, td { padding: 9.5px 12px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
+.entity-table-wrap thead tr th { border-top: 0; }
 th { font-weight: 600; background: var(--paper-2); color: var(--muted); font-size: 11.5px; padding-block: 8px; }
-th:first-child,td:first-child { padding-left: 20px; }
+th:first-child,td:first-child { padding-left: 18px; }
 td:first-child { white-space: normal; min-width: 110px; overflow-wrap: anywhere; }
+td:first-child code.pk-code { color: var(--blue); font-weight: 620; }
 td p { font-size: 12px; color: var(--muted); margin-top: 3px; }
 th:last-child,td:last-child { text-align: right; padding-right: 18px; }
+.type-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 560;
+}
+.pk-constraint {
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--blue) 28%, transparent);
+  color: var(--blue);
+  font-weight: 640;
+}
+.req-constraint {
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #9a3412;
+  border-color: #9a3412;
+  color: #fff;
+  font-weight: 640;
+}
+html[data-theme="dark"] .req-constraint {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(249, 115, 22, 0.45);
+  color: #fdba74;
+}
+.opt-constraint {
+  border-radius: 999px;
+  padding: 2px 9px;
+  color: var(--muted);
+}
+.mat-chips { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.mat-chip {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 560;
+}
 .struct-toggle { display: inline-flex; align-items: center; gap: 3px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .struct-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
 .struct-row { scroll-margin-block: 16px; }
@@ -912,16 +1167,16 @@ th:last-child,td:last-child { text-align: right; padding-right: 18px; }
 }
 .vt-chip:hover { border-color: var(--blue); color: var(--blue); }
 .vt-chip small { color: var(--muted); font-weight: 450; }
-.iface-bindings { display: grid; gap: 8px; padding: 0 20px 14px; border-bottom: 1px solid var(--line); }
+.iface-bindings { display: grid; gap: 8px; padding: 0 18px 14px; border-bottom: 1px solid var(--line); }
 .iface-card {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 13px;
+  padding: 11px 14px;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--paper-2);
+  border-radius: 10px;
+  background: var(--panel);
 }
 .iface-card-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
 .iface-card-body { display: grid; gap: 6px; min-width: 0; }
@@ -932,17 +1187,32 @@ th:last-child,td:last-child { text-align: right; padding-right: 18px; }
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: 6px;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--paper-2);
   font-size: 11.5px;
 }
 .iface-card-actions { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
-.linked { display: grid; padding: 0 20px 18px; gap: 7px; }
-.linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; padding: 9px 12px; border-radius: 6px; }
+.linked { display: grid; padding: 0 18px 16px; gap: 8px; }
+.linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; padding: 10px 14px; border-radius: 10px; background: var(--panel); }
 .linked button:hover { background: var(--accent-soft); border-color: var(--blue); }
-.rel-title, .rel-ends { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rel-title, .rel-ends { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .linked span.rel-ends { font-size: 12px; color: var(--muted); }
+.rel-card-pill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 620;
+}
+.rel-carrier-pill {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  font-size: 11px;
+}
 .empty { text-align: center; padding: 28px 12px; }
 .relations .catalog-bar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
 .relations .catalog-search { flex: 1 1 220px; max-width: 420px; min-width: 0; }
@@ -1000,7 +1270,13 @@ button.primary:disabled, button.text:disabled { opacity: .6; }
     padding-inline: 14px;
   }
   .summary { padding: 16px; }
+  .summary.entity-summary { margin: 10px 10px 8px; padding: 14px; }
+  .entity-table-wrap { margin-inline: 10px; }
+  .prop-head { padding-inline: 12px; }
+  .prop-search, .prop-search input { width: 100%; }
+  .prop-head-right { width: 100%; justify-content: space-between; }
   .section-head { padding: 12px 14px; }
+  .iface-bindings, .linked { padding-inline: 12px; }
 }
 @container (max-width: 539px) {
   .columns { display: none; }
