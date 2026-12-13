@@ -208,6 +208,10 @@ function reset() {
 }
 
 function report(err: unknown) {
+  if (scene.value && err instanceof CopilotError && ['view_changed', 'invalid_view', 'view_missing'].includes(err.code ?? '')) {
+    discardScene()
+    window.dispatchEvent(new CustomEvent('cognitive:view-invalidated'))
+  }
   if (err instanceof CopilotError && (err.status === 401 || err.status === 403 || err.code === 'not_found')) reset()
   error.value = err instanceof CopilotError ? err.message : '助手服务暂时无法连接，请检查会话记录后重试。'
 }

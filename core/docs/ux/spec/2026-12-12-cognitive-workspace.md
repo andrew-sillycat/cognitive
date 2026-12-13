@@ -1,4 +1,6 @@
-# Cognitive 产品设计定稿建议
+# Cognitive 尽调工作区交互样例
+
+本文保留尽调领域的设计推演，供验证对象、复合属性和场景视图复用。平台入口、开发顺序和通用验收标准见[本体稳定性与页面边界](2026-12-12-ontology-stability.md)。卸载样例后，建模、配置视图和全局助手仍应独立工作。
 
 2026-12-12　·　[直接使用尽调样稿](../prototypes/cognitive-workspace.html)　·　[看 16 张原图与设计取舍](cognitive-palantir-atlas.html)　·　[试验复合值核验](../prototypes/cognitive-workspace.html#model/lab)
 
@@ -94,7 +96,7 @@
 
 **索引和表达式必须单独验证。** [PostgreSQL JSON 索引](https://www.postgresql.org/docs/16/datatype-json.html#JSON-INDEXING)列出了 `jsonb_path_ops` 可支持的操作符。金额提取后转整数再做范围过滤，需考虑[表达式索引](https://www.postgresql.org/docs/15/indexes-expressional.html)并用实际数据检查执行计划。向规则语言 CEL 传入动态字典不会自动提供本体子字段的拼写校验。相关决定与[既有 Struct 评审稿](../../architecture/05-本体/11-Struct复合值修改方案-评审稿.md)一起评审，不能宣称已部署。
 
-## 5. 先移植哪一页
+## 5. 当时的样例移植建议
 
 1. **先迁移对象浏览和场景记录。** 复用[现有外壳](../../../web/src/fde/layout/CognitiveCenterLayout.vue)、[对象浏览](../../../web/src/fde/views/ObjectExplorerView.vue)、[场景视图](../../../web/src/fde/views/SceneViewsView.vue)和[助手](../../../web/src/fde/components/GlobalCopilot.vue)。在现有路由增加可恢复的视图与记录选择。第一项验收是刷新仍可返回 DD-001，切换场景不串证据。先使用合成记录。
 2. **拆出视图配置页。** [场景接口](../../../foundry/sceneview/README.md)已有选字段、排序、草稿和发布。前端复用同一服务，补发布前差异、影响与失效链接提示。用第二种对象验证复用，避免为合同再开发专用详情。

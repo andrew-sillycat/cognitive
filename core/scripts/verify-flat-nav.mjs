@@ -189,7 +189,7 @@ try {
   await expectFeature('关系类型')
   checkContext(page.url())
   await page.locator('.catalog .item').first().click()
-  await page.locator('.endpoints').waitFor()
+  await page.locator('.relation-details .diagram .endpoint').nth(1).waitFor()
   await expectFeature('关系类型')
   await button('← 返回关系列表').click()
   await selectCategory('结构体', 'struct')

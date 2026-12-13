@@ -2,7 +2,7 @@
   <section class="scenes" aria-label="场景视图">
     <header class="bar">
       <h1>场景视图</h1>
-      <span v-if="catalog" class="model">{{ modelName }} <code>v{{ catalog.version }}</code></span>
+      <span v-if="catalog" class="model">{{ catalog.domain }} <code :title="catalog.base">{{ catalog.version }} · {{ catalog.base.slice(0, 8) }}</code></span>
       <div class="grow"></div>
       <button :disabled="busy" @click="reload">刷新</button>
       <button v-if="catalog?.can_write && !draft" class="primary" :disabled="busy || !catalog.entities.length" @click="create">＋ 新建视图</button>
@@ -36,16 +36,17 @@
             <button type="submit" :disabled="!canSave">保存草稿</button>
             <button type="button" class="primary" :disabled="!canSave" @click="change('publish')">发布视图</button>
           </div>
+          <ScenePublicationSummary class="hint" :fields="draft.fields" :published="draft.id === current?.id ? current.published_fields : undefined" />
           <fieldset v-if="!preview" :disabled="busy">
             <div class="columns inputs">
-              <label>视图名称<input v-model="draft.name" required placeholder="例如，押品租赁核查" maxlength="80" /></label>
+              <label>视图名称<input v-model="draft.name" required placeholder="例如，基本信息" maxlength="80" /></label>
               <label>对象类型
                 <select v-model="draft.entity" :disabled="!!draft.id" @change="draft.fields = []">
                   <option v-for="e in catalog.entities" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
                 </select>
               </label>
             </div>
-            <p class="hint">选择 1 至 128 个字段。发布后，AIP 只能读取所选记录的这些字段及其证据。</p>
+            <p class="summary">最多选择 128 个字段。保存草稿不会更新已发布视图。</p>
             <div class="columns">
               <div>
                 <div class="row"><h3>可用字段</h3><small>{{ fieldMap.size }}</small></div>
@@ -105,20 +106,24 @@
         </div>
         <p class="summary">{{ entityName(current.entity) }} <code>{{ current.entity }}</code>　·　{{ shownFields.length }} 个字段</p>
         <div v-if="!current.published_revision || current.revision > current.published_revision" class="row wrap hint">
-          <span class="grow">草稿「{{ current.name }}」修订 {{ current.revision }} 尚未发布。{{ current.published_revision ? '下方展示已发布版本。' : '发布后即可查看记录。' }}</span>
+          <div class="grow">
+            <p>草稿「{{ current.name }}」修订 {{ current.revision }} 尚未发布。{{ current.published_revision ? '下方展示已发布版本。' : '下方仅展示字段定义。' }}</p>
+            <ScenePublicationSummary :fields="current.fields" :published="current.published_fields" />
+          </div>
           <button v-if="catalog.can_write" :disabled="busy" @click="change('publish', current)">发布草稿</button>
         </div>
         <p class="muted" v-if="recordPending">正在读取已发布记录…</p>
         <p class="notice error" role="alert" v-else-if="recordError">{{ recordError }}</p>
         <template v-else>
-          <div v-if="record" class="row wrap record-bar">
+          <div v-if="records.length" class="row wrap record-bar">
             <label for="scene-record">当前记录</label>
             <select id="scene-record" v-model="recordId" @change="clearAssistant">
+              <option v-if="!record" disabled value="">原记录不可用，请重新选择</option>
               <option v-for="r in records" :value="r.id" :key="r.id">{{ r.label }} · {{ r.id }}</option>
             </select>
             <small v-if="sample">合成示例</small>
             <div class="grow"></div>
-            <button class="ask" :disabled="busy" @click="ask">
+            <button v-if="record" class="ask" :disabled="busy" @click="ask">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                 <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2V8M16 5H22"/>
               </svg>
@@ -135,7 +140,7 @@
                 <tr v-if="groupName(path) !== groupName(shownFields[i - 1])" class="section-row">
                   <th class="divider" :colspan="record ? 3 : 2">
                     {{ groupName(path) }}
-                    <router-link v-if="fieldMap.get(path)?.group" :to="{ name: 'CognitiveOntologyDesign', query: { category: 'struct', struct: fieldMap.get(path)?.group } }">查看结构体</router-link>
+                    <router-link v-if="fieldMap.get(path)?.group" :to="{ name: 'CognitiveOntologyDesign', query: { category: 'struct', struct: fieldMap.get(path)?.group, modelBase: catalog.base } }">查看结构体草稿</router-link>
                   </th>
                 </tr>
                 <tr class="data">
@@ -149,6 +154,14 @@
           </table>
         </template>
       </article>
+      <article v-else-if="selectionNotice || catalog.views.length" class="empty" role="status">
+        <h2>{{ selectionNotice || '请选择视图' }}</h2>
+        <p>{{ catalog.views.length ? '请从目录重新选择视图。' : '当前本体下暂无可用视图。' }}</p>
+      </article>
+      <article v-else-if="!catalog.entities.length" class="empty">
+        <h2>当前本体还没有对象类型</h2>
+        <p>对象类型生效后，可选择其字段创建视图。</p>
+      </article>
       <article v-else class="empty">
         <h2>暂无场景视图</h2>
         <p>{{ catalog.can_write ? '新建一个视图，选择业务对象与需要核对的字段。' : '当前没有可查看的视图。' }}</p>
@@ -161,6 +174,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { useMessage } from 'naive-ui'
+import ScenePublicationSummary from '../components/ScenePublicationSummary.vue'
 import {
   sceneCatalog, sceneRecords, SceneError, type SceneCatalog, type SceneField, type SceneRecord,
   type SceneView, type ViewAction, type ViewDraft
@@ -173,6 +187,7 @@ const draft = ref<ViewDraft>()
 const preview = ref(false)
 const busy = ref(false)
 const error = ref('')
+const selectionNotice = ref('')
 const recordPending = ref(false)
 const recordError = ref('')
 const recordId = ref('')
@@ -182,7 +197,6 @@ const sample = ref(false)
 // Keep the same object selected when comparing published views. Only reuse
 // the identifier when the server still returns it for the new view.
 let lastRecord: { base: string; entity: string; id: string } | undefined
-const modelName = computed(() => catalog.value?.domain === 'njcb_corporate_credit_dd' ? '对公授信尽调' : catalog.value?.domain)
 const canSave = computed(() => !busy.value && !!draft.value?.name.trim() && !!draft.value.fields.length)
 const shownFields = computed(() => current.value?.published_revision ? current.value.published_fields ?? [] : current.value?.fields ?? [])
 const entity = (key?: string) => catalog.value?.entities.find(e => e.key === key)
@@ -205,6 +219,10 @@ const canDiscard = () => !draft.value || JSON.stringify(draft.value) === origina
 function clearAssistant() {
   window.dispatchEvent(new CustomEvent('cognitive:clear-view'))
 }
+function invalidateView() {
+  clearRecords()
+  recordError.value = '当前视图或记录引用已失效，请刷新目录后再核对。'
+}
 function clearRecords() {
   if (catalog.value && current.value && record.value) {
     lastRecord = { base: catalog.value.base, entity: current.value.entity, id: record.value.id }
@@ -222,12 +240,8 @@ function viewStatus(v: SceneView) {
 function groupName(path?: string) {
   if (!path) return ''
   const group = fieldMap.value.get(path)?.group
-  if (catalog.value?.domain === 'njcb_corporate_credit_dd') {
-    if (group === 'CollateralLeaseInfo') return '租赁与破租承诺 · ' + group
-    if (group === 'ContractFulfillmentInfo') return '合同履约 · ' + group
-    if (group === 'NjcbSourceAnchor') return '原件定位 · ' + group
-  }
-  return group || (path.includes('.') ? path.slice(0, path.lastIndexOf('.')) : '基础属性')
+  const parent = path.includes('.') ? path.slice(0, path.lastIndexOf('.')) : ''
+  return [parent, group].filter(Boolean).join(' · ') || '基础属性'
 }
 function fieldLabel(path: string) {
   return fieldMap.value.get(path)?.label || path
@@ -252,6 +266,7 @@ function ask() {
 }
 function selectView(view?: SceneView) {
   if (!canDiscard()) return
+  if (view) selectionNotice.value = ''
   draft.value = undefined
   error.value = ''
   clearRecords()
@@ -265,9 +280,13 @@ function selectView(view?: SceneView) {
     records.value = result.records
     sample.value = result.sample
     const prior = lastRecord && lastRecord.base === catalog.value?.base && lastRecord.entity === view.entity ? lastRecord.id : ''
-    recordId.value = result.records.find(r => r.id === prior)?.id ?? result.records[0]?.id ?? ''
+    recordId.value = prior ? result.records.find(r => r.id === prior)?.id ?? '' : result.records[0]?.id ?? ''
   }).catch(err => {
-    if (!signal.aborted) recordError.value = err.message
+    if (signal.aborted) return
+    if (accessDenied(err)) {
+      clearCatalog()
+      error.value = err.message
+    } else recordError.value = err.message
   }).finally(() => {
     if (!signal.aborted) recordPending.value = false
   })
@@ -299,6 +318,15 @@ function remove(view: SceneView) {
     void change('delete', view)
   }
 }
+function accessDenied(e: unknown): e is SceneError {
+  return e instanceof SceneError && (e.status === 401 || e.status === 403)
+}
+function clearCatalog() {
+  clearRecords()
+  lastRecord = undefined
+  catalog.value = current.value = draft.value = undefined
+  selectionNotice.value = '请重新确认视图'
+}
 async function reload() {
   if (!busy.value && canDiscard()) await sync()
 }
@@ -314,24 +342,44 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
   try {
     const data = await sceneCatalog(context.signal, command)
     if (context.signal.aborted) return
-    const id = data.changed_id || command?.id || current.value?.id
+    const previous = catalog.value
+    const id = command ? data.changed_id || command.id : current.value?.id
+    const next = data.views.find(v => v.id === id)
     catalog.value = data
     draft.value = undefined
-    selectView(data.views.find(v => v.id === id) ?? data.views.find(v => v.id === 'collateral-lease') ?? data.views[0])
+    if (previous && previous.base !== data.base) {
+      lastRecord = undefined
+      current.value = undefined
+      selectionNotice.value = '生效本体已切换，原视图引用已解除'
+    } else if (id && !next) {
+      current.value = undefined
+      selectionNotice.value = command?.action === 'delete' ? '视图已删除' : '原视图已不可用'
+    } else if (next) {
+      selectView(next)
+    } else if (!previous && !selectionNotice.value) {
+      selectView(data.views[0])
+    }
     if (command) message.success({ save: '已保存草稿', publish: '已发布视图', delete: '已删除视图' }[command.action])
   } catch (e) {
     if (context.signal.aborted) return
-    if (!command || (e instanceof SceneError && (e.status === 401 || e.status === 403))) {
-      catalog.value = current.value = draft.value = undefined
-    }
-    error.value = e instanceof Error ? e.message : '视图操作失败，请刷新重试。'
+    if (!command || accessDenied(e)) clearCatalog()
+    error.value = !command && e instanceof SceneError && e.status === 404
+      ? '未找到生效本体。请确认服务已加载本体，再刷新视图目录。'
+      : e instanceof Error ? e.message : '视图操作失败，请刷新重试。'
   } finally {
     busy.value = false
   }
 }
-onMounted(reload)
+onMounted(() => {
+  window.addEventListener('cognitive:view-invalidated', invalidateView)
+  void reload()
+})
 onBeforeRouteLeave(() => !busy.value && canDiscard())
-onBeforeUnmount(() => { context.abort(); clearRecords() })
+onBeforeUnmount(() => {
+  window.removeEventListener('cognitive:view-invalidated', invalidateView)
+  context.abort()
+  clearRecords()
+})
 </script>
 
 <style scoped>
@@ -424,7 +472,7 @@ fieldset { border:0; padding:0; margin:0 }
   .columns { gap:16px }
 }
 @container(max-width:620px) {
-  .model { display:none }
+  .model { order:1; width:100%; margin:0; padding:0; border:0 }
   .bar { gap:6px; padding:12px; min-height:60px }
   h1 { font-size:20px }
   h2 { font-size:18px }
