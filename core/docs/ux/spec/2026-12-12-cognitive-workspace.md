@@ -60,12 +60,12 @@
 
 ## 3. Palantir 的依据和 Cognitive 的取舍
 
-已核对[用户图册](../../../../insight/reports/2026-12-12-Palantir-功能截图/index.html)的 15 个功能域、128 个模块、366 个图片条目及本地文件。重点对照建模、对象浏览、视图配置、应用与助手。图册来自不同产品和版本，不能把全部截图拼成一张“官方当前菜单”。[交互对照页](cognitive-palantir-atlas.html)列出 16 张代表图、来源与对应样稿。
+已核对[用户图册](../../../../insight/competitors/palantir/screenshots/index.html)的 15 个功能域、128 个模块、366 个图片条目及本地文件。重点对照建模、对象浏览、视图配置、应用与助手。图册来自不同产品和版本，不能把全部截图拼成一张“官方当前菜单”。[交互对照页](cognitive-palantir-atlas.html)列出 16 张代表图、来源与对应样稿。
 
 | 可核实的 Palantir 做法 | 我们采用什么 | 我们暂缓什么 |
 | --- | --- | --- |
 | [Carbon 工作区](https://www.palantir.com/docs/foundry/carbon/getting-started)按范围组织搜索和应用。[Object Explorer](https://www.palantir.com/docs/foundry/object-explorer/getting-started)可搜索记录和类型 | 业务人员直接打开押品或场景，搜索结果明确种类 | 暂不要求每个团队先定制首页 |
-| [Ontology Manager](https://www.palantir.com/docs/foundry/ontology-manager/overview)提供顶栏搜索、新建和本体资源导航。[图册首页](../../../../insight/reports/2026-12-12-Palantir-功能截图/05%20本体建模与动作/ontology-manager/oma-navigation-annotated.png)明确有 Value types，[创建文档](https://www.palantir.com/docs/foundry/object-link-types/create-value-type)也说明有独立管理应用 | 修正此前依据简略列表得出的判断。共享定义提供入口，属性配置[按需选择业务值类型](https://www.palantir.com/docs/foundry/object-link-types/use-value-type) | 不把所有资源平铺到平台全局导航，也不假设每个部署菜单相同 |
+| [Ontology Manager](https://www.palantir.com/docs/foundry/ontology-manager/overview)提供顶栏搜索、新建和本体资源导航。[图册首页](../../../../insight/competitors/palantir/screenshots/05%20本体建模与动作/ontology-manager/oma-navigation-annotated.png)明确有 Value types，[创建文档](https://www.palantir.com/docs/foundry/object-link-types/create-value-type)也说明有独立管理应用 | 修正此前依据简略列表得出的判断。共享定义提供入口，属性配置[按需选择业务值类型](https://www.palantir.com/docs/foundry/object-link-types/use-value-type) | 不把所有资源平铺到平台全局导航，也不假设每个部署菜单相同 |
 | [创建对象类型](https://www.palantir.com/docs/foundry/object-link-types/create-object-type)支持是否绑定来源、属性映射、身份与标题、行动等步骤 | 用租约主键冲突和实际记录的预览验证身份设计 | 仅抽样不能证明全量唯一，不自动创建写入行动或授予权限 |
 | [Object Views](https://www.palantir.com/docs/foundry/object-views/overview)保留标准视图和配置视图，[配置视图](https://www.palantir.com/docs/foundry/object-views/config-object-views)可用 Workshop 构建 | 对象基本信息与任务视图共存。角色有权访问时才能切换。读视图和配置视图共用一份定义 | 暂缓自由画布、插件市场和任意嵌套布局 |
 | [Workshop](https://www.palantir.com/docs/foundry/workshop/getting-started)让详情和行动共用当前选中的记录。[Action Types](https://www.palantir.com/docs/foundry/action-types/getting-started)另有提交条件 | 当前选择同步给详情、证据、助手和补件草稿。对象切换后不沿用旧引用 | 不凭模型答复执行写入，不把本体草稿发布与业务审批合并 |
