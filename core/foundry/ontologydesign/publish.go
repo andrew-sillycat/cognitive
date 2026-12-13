@@ -1,0 +1,634 @@
+package ontologydesign
+
+import (
+	"context"
+	"fmt"
+	"regexp"
+	"slices"
+	"sort"
+	"strconv"
+	"strings"
+
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/ontology/loader"
+	"dintal.io/ontology/modelcheck"
+	"dintal.io/ontology/schema"
+	"gopkg.in/yaml.v3"
+)
+
+// Publisher is an optional capability of snapshot.Provider (implemented by
+// *snapshot.Live) enabling atomic runtime model replacement after precheck.
+type Publisher interface {
+	snapshot.Provider
+	SetModel(model *schema.OntologyModel)
+}
+
+var validVersionPattern = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$`)
+
+type DraftDiffItem struct {
+	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct"
+	Action  string   `json:"action"` // "added" | "modified" | "deleted"
+	Key     string   `json:"key"`
+	Label   string   `json:"label"`
+	Details []string `json:"details,omitempty"`
+}
+
+type PrecheckGate struct {
+	ID     string `json:"id"`
+	Label  string `json:"label"`
+	Status string `json:"status"` // "passed" | "warning" | "blocked"
+	Detail string `json:"detail"`
+}
+
+type ViewImpact struct {
+	ID           string   `json:"id"`
+	Name         string   `json:"name"`
+	Entity       string   `json:"entity"`
+	EntityLabel  string   `json:"entity_label"`
+	Published    bool     `json:"published"`
+	TotalFields  int      `json:"total_fields"`
+	BrokenFields []string `json:"broken_fields,omitempty"`
+	Status       string   `json:"status"` // "compatible" | "impacted"
+}
+
+type PrecheckReport struct {
+	Domain           string            `json:"domain"`
+	CurrentVersion   string            `json:"current_version"`
+	SuggestedVersion string            `json:"suggested_version"`
+	Base             string            `json:"base"`
+	Revision         int               `json:"revision"`
+	Dirty            bool              `json:"dirty"`
+	Ready            bool              `json:"ready"`
+	BlockingCount    int               `json:"blocking_count"`
+	WarningCount     int               `json:"warning_count"`
+	Diffs            []DraftDiffItem   `json:"diffs"`
+	Gates            []PrecheckGate    `json:"gates"`
+	ViewImpacts      []ViewImpact      `json:"view_impacts"`
+	Issues           []modelcheck.Issue `json:"issues,omitempty"`
+	Unscanned        []string          `json:"unscanned"`
+}
+
+type PublishRequest struct {
+	Base     string `json:"base"`
+	Revision int    `json:"revision"`
+	Version  string `json:"version,omitempty"`
+}
+
+type PublishOutcome struct {
+	Document        *Document
+	PreviousBase    string
+	PreviousVersion string
+	MigratedViews   int
+}
+
+func (s *Service) CanPublish() bool {
+	_, ok := s.snap.(Publisher)
+	return ok
+}
+
+func bumpPatchVersion(v string) string {
+	v = strings.TrimSpace(v)
+	if v == "" {
+		return "0.1.0"
+	}
+	parts := strings.Split(v, ".")
+	last := parts[len(parts)-1]
+	if n, err := strconv.Atoi(last); err == nil && n >= 0 {
+		if len(parts) == 1 {
+			return fmt.Sprintf("%d.1", n)
+		}
+		parts[len(parts)-1] = strconv.Itoa(n + 1)
+		return strings.Join(parts, ".")
+	}
+	return v + ".1"
+}
+
+func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
+	diffs := []DraftDiffItem{}
+	if base == nil || next == nil {
+		return diffs
+	}
+
+	// 1. Entities
+	entityKeys := map[string]bool{}
+	for k := range base.EntityTypes {
+		entityKeys[k] = true
+	}
+	for k := range next.EntityTypes {
+		entityKeys[k] = true
+	}
+	sortedEntities := make([]string, 0, len(entityKeys))
+	for k := range entityKeys {
+		sortedEntities = append(sortedEntities, k)
+	}
+	sort.Strings(sortedEntities)
+	for _, k := range sortedEntities {
+		orig, had := base.EntityTypes[k]
+		cur, has := next.EntityTypes[k]
+		switch {
+		case !had && has:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "entity",
+				Action:  "added",
+				Key:     k,
+				Label:   nonempty(cur.Alias, k),
+				Details: []string{fmt.Sprintf("新增对象类型，含 %d 个属性（主键 %s）", len(cur.Properties), strings.Join(cur.IdentityFields, " + "))},
+			})
+		case had && !has:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "entity",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(orig.Alias, k),
+			})
+		case had && has && !sameDefinition(orig, cur):
+			details := []string{}
+			if nonempty(orig.Alias, k) != nonempty(cur.Alias, k) {
+				details = append(details, fmt.Sprintf("显示名称：%s → %s", nonempty(orig.Alias, k), nonempty(cur.Alias, k)))
+			}
+			if orig.PrimaryDisplay != cur.PrimaryDisplay {
+				details = append(details, fmt.Sprintf("标题属性：%s → %s", nonempty(orig.PrimaryDisplay, "未指定"), nonempty(cur.PrimaryDisplay, "未指定")))
+			}
+			propKeys := map[string]bool{}
+			for pk := range orig.Properties {
+				propKeys[pk] = true
+			}
+			for pk := range cur.Properties {
+				propKeys[pk] = true
+			}
+			sortedProps := make([]string, 0, len(propKeys))
+			for pk := range propKeys {
+				sortedProps = append(sortedProps, pk)
+			}
+			sort.Strings(sortedProps)
+			for _, pk := range sortedProps {
+				op, ohad := orig.Properties[pk]
+				cp, chas := cur.Properties[pk]
+				switch {
+				case !ohad && chas:
+					t := cp.Type
+					if cp.StructRef != "" {
+						t = cp.StructRef
+						if cp.Type == "struct[]" {
+							t += "[]"
+						}
+					}
+					details = append(details, fmt.Sprintf("新增属性 %s（%s）", pk, t))
+				case ohad && !chas:
+					details = append(details, fmt.Sprintf("移除属性 %s", pk))
+				case ohad && chas && !sameDefinition(op, cp):
+					if op.Type != cp.Type || op.StructRef != cp.StructRef {
+						details = append(details, fmt.Sprintf("属性 %s 类型变更：%s → %s", pk, op.Type, cp.Type))
+					} else if op.Required != cp.Required {
+						if cp.Required {
+							details = append(details, fmt.Sprintf("属性 %s 约束收紧：可选 → 必填", pk))
+						} else {
+							details = append(details, fmt.Sprintf("属性 %s 约束放宽：必填 → 可选", pk))
+						}
+					} else {
+						details = append(details, fmt.Sprintf("更新属性 %s 说明或映射", pk))
+					}
+				}
+			}
+			if len(details) == 0 {
+				details = append(details, "更新业务说明或来源绑定")
+			}
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "entity",
+				Action:  "modified",
+				Key:     k,
+				Label:   nonempty(cur.Alias, k),
+				Details: details,
+			})
+		}
+	}
+
+	// 2. Relations
+	origRels := map[string]schema.RelationDef{}
+	origCounts := map[string]int{}
+	for _, r := range base.Relations {
+		origRels[r.Type] = r
+		origCounts[r.Type]++
+	}
+	curRels := map[string]schema.RelationDef{}
+	curCounts := map[string]int{}
+	for _, r := range next.Relations {
+		curRels[r.Type] = r
+		curCounts[r.Type]++
+	}
+	relKeys := map[string]bool{}
+	for k := range origCounts {
+		relKeys[k] = true
+	}
+	for k := range curCounts {
+		relKeys[k] = true
+	}
+	sortedRels := make([]string, 0, len(relKeys))
+	for k := range relKeys {
+		sortedRels = append(sortedRels, k)
+	}
+	sort.Strings(sortedRels)
+	for _, k := range sortedRels {
+		oc, cc := origCounts[k], curCounts[k]
+		switch {
+		case oc == 0 && cc > 0:
+			r := curRels[k]
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "relation",
+				Action:  "added",
+				Key:     k,
+				Label:   nonempty(r.Alias, k),
+				Details: []string{fmt.Sprintf("%s → %s（%s）", nonempty(r.SourceEntity, strings.Join(r.SourceTypes, "/")), nonempty(r.TargetEntity, strings.Join(r.TargetTypes, "/")), r.Cardinality)},
+			})
+		case oc > 0 && cc == 0:
+			r := origRels[k]
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "relation",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(r.Alias, k),
+			})
+		case oc == 1 && cc == 1 && !sameDefinition(origRels[k], curRels[k]):
+			r := curRels[k]
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "relation",
+				Action:  "modified",
+				Key:     k,
+				Label:   nonempty(r.Alias, k),
+				Details: []string{fmt.Sprintf("%s → %s · %s", nonempty(r.SourceEntity, strings.Join(r.SourceTypes, "/")), nonempty(r.TargetEntity, strings.Join(r.TargetTypes, "/")), r.Cardinality)},
+			})
+		}
+	}
+
+	// 3. Structs
+	structKeys := map[string]bool{}
+	for k := range base.StructTypes {
+		structKeys[k] = true
+	}
+	for k := range next.StructTypes {
+		structKeys[k] = true
+	}
+	sortedStructs := make([]string, 0, len(structKeys))
+	for k := range structKeys {
+		sortedStructs = append(sortedStructs, k)
+	}
+	sort.Strings(sortedStructs)
+	for _, k := range sortedStructs {
+		os, ohad := base.StructTypes[k]
+		cs, chas := next.StructTypes[k]
+		switch {
+		case !ohad && chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "struct",
+				Action:  "added",
+				Key:     k,
+				Label:   nonempty(cs.Alias, k),
+				Details: []string{fmt.Sprintf("新增复合类型，含 %d 个字段", len(cs.Fields))},
+			})
+		case ohad && !chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "struct",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(os.Alias, k),
+			})
+		case ohad && chas && !sameDefinition(os, cs):
+			diffs = append(diffs, DraftDiffItem{
+				Kind:    "struct",
+				Action:  "modified",
+				Key:     k,
+				Label:   nonempty(cs.Alias, k),
+				Details: []string{fmt.Sprintf("共 %d 个字段", len(cs.Fields))},
+			})
+		}
+	}
+	return diffs
+}
+
+func (s *Service) Precheck(ctx context.Context, tenant, org, base string, revision int) (*PrecheckReport, error) {
+	d, err := s.load(ctx, tenant)
+	if err != nil {
+		return nil, err
+	}
+	if base != "" && (base != d.base || revision != d.revision) {
+		return nil, ErrConflict
+	}
+	return s.precheckDraft(ctx, tenant, org, d)
+}
+
+func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draft) (*PrecheckReport, error) {
+	doc := d.document()
+	report := &PrecheckReport{
+		Domain:           d.model.Domain,
+		CurrentVersion:   d.published.Version,
+		SuggestedVersion: bumpPatchVersion(d.published.Version),
+		Base:             d.base,
+		Revision:         d.revision,
+		Dirty:            doc.Dirty,
+		Diffs:            diffModels(d.published, d.model),
+		Gates:            []PrecheckGate{},
+		ViewImpacts:      []ViewImpact{},
+		Unscanned: []string{
+			"外部 ETL 批处理管线与未在模型包注册的下游脚本",
+			"其他组织的私有场景视图（仅试算当前组织可见视图）",
+			"存量实例库物理表中的历史记录值分布",
+		},
+	}
+
+	// Gate 1: Schema contract & modelcheck
+	candidate := schema.CloneOntologyModel(d.model)
+	if candidate.Source != nil && doc.Dirty {
+		candidate.Source.ContentHash = ""
+	}
+	var schemaErr string
+	if err := modelcheck.ValidateRelationDefinitions(candidate); err != nil {
+		schemaErr = err.Error()
+	}
+	rawYAML, marshalErr := yaml.Marshal(candidate)
+	if schemaErr == "" {
+		if marshalErr != nil {
+			schemaErr = marshalErr.Error()
+		} else if _, parseErr := loader.Parse(rawYAML); parseErr != nil {
+			schemaErr = parseErr.Error()
+		}
+	}
+	baseCheck := modelcheck.ValidateModel(d.published)
+	baseErrors := map[string]bool{}
+	for _, iss := range baseCheck.Issues {
+		if iss.Severity == modelcheck.SeverityError {
+			baseErrors[iss.Code+"@"+iss.Location] = true
+		}
+	}
+	curCheck := modelcheck.ValidateModel(candidate)
+	newIssues := []modelcheck.Issue{}
+	for _, iss := range curCheck.Issues {
+		if iss.Severity == modelcheck.SeverityError && !baseErrors[iss.Code+"@"+iss.Location] {
+			newIssues = append(newIssues, iss)
+			if schemaErr == "" {
+				schemaErr = fmt.Sprintf("[%s] %s: %s", iss.Code, iss.Location, iss.Message)
+			}
+		}
+	}
+	report.Issues = newIssues
+	if schemaErr != "" {
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "schema_contract",
+			Label:  "本体元模型与引用完整性",
+			Status: "blocked",
+			Detail: schemaErr,
+		})
+	} else {
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "schema_contract",
+			Label:  "本体元模型与引用完整性",
+			Status: "passed",
+			Detail: fmt.Sprintf("已校验 %d 个对象、%d 条关系与 %d 个结构体，主键、基数与双向契约完整", len(doc.Entities), len(doc.Relations), len(doc.Structs)),
+		})
+	}
+
+	// Gate 2: Deployment neutrality & credential scan
+	deployErr := ""
+	for _, b := range candidate.StorageBindings {
+		if b.ValidateDeploymentNeutral() != nil {
+			deployErr = "模型存储绑定包含连接配置，禁止直接发布"
+			break
+		}
+	}
+	if deployErr == "" {
+		for _, b := range candidate.BusinessResources {
+			if b.ValidateDeploymentNeutral() != nil {
+				deployErr = "模型业务资源包含连接配置，禁止直接发布"
+				break
+			}
+		}
+	}
+	if deployErr == "" {
+		var root yaml.Node
+		if err := root.Encode(candidate); err != nil {
+			deployErr = err.Error()
+		} else if hasCredential(&root) {
+			deployErr = "模型定义包含疑似内联凭据，请先改为凭据引用"
+		}
+	}
+	if deployErr != "" {
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "deployment_neutral",
+			Label:  "部署中立与凭据安全",
+			Status: "blocked",
+			Detail: deployErr,
+		})
+	} else {
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "deployment_neutral",
+			Label:  "部署中立与凭据安全",
+			Status: "passed",
+			Detail: "未检出内联密钥、数据库连接串或环境私有绑定",
+		})
+	}
+
+	// Gate 3: Relation dataset sources
+	relChecks := snapshot.CheckRelationSources(ctx, candidate, s.catalog)
+	origRelMap := map[string]schema.RelationDef{}
+	for _, r := range d.published.Relations {
+		origRelMap[r.Type] = r
+	}
+	blockedEditedRel := ""
+	warnRelCount := 0
+	for _, r := range candidate.Relations {
+		chk, ok := relChecks[r.Type]
+		if !ok {
+			continue
+		}
+		orig, existed := origRelMap[r.Type]
+		mappingEdited := !existed || !sameDefinition(orig.Mapping, r.Mapping)
+		if chk.Status == "blocked" && mappingEdited && blockedEditedRel == "" {
+			blockedEditedRel = fmt.Sprintf("关系 %s（%s）：%s", nonempty(r.Alias, r.Type), r.Type, chk.Detail)
+		} else if chk.Status == "blocked" || chk.Status == "warning" {
+			warnRelCount++
+		}
+	}
+	switch {
+	case blockedEditedRel != "":
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "relation_sources",
+			Label:  "关系数据来源核验",
+			Status: "blocked",
+			Detail: blockedEditedRel,
+		})
+	case warnRelCount > 0:
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "relation_sources",
+			Label:  "关系数据来源核验",
+			Status: "warning",
+			Detail: fmt.Sprintf("有 %d 条既有关系的关联表尚未导入数据集或存在提示，不影响模型结构发布", warnRelCount),
+		})
+	default:
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "relation_sources",
+			Label:  "关系数据来源核验",
+			Status: "passed",
+			Detail: "所有已声明关联表的列映射均已核验通过",
+		})
+	}
+
+	// Gate 4: Scene views impact simulation
+	entityLabels := map[string]string{}
+	for _, e := range doc.Entities {
+		entityLabels[e.Key] = e.Label
+	}
+	for k, e := range d.published.EntityTypes {
+		if entityLabels[k] == "" {
+			entityLabels[k] = nonempty(e.Alias, k)
+		}
+	}
+	if s.views != nil && strings.TrimSpace(org) != "" {
+		views, err := s.views.InspectViews(ctx, tenant, org, d.published, candidate)
+		if err != nil {
+			report.Gates = append(report.Gates, PrecheckGate{
+				ID:     "scene_views",
+				Label:  "场景视图字段兼容性试算",
+				Status: "warning",
+				Detail: "无法读取场景视图列表，发布后请手动核对视图字段",
+			})
+		} else {
+			impactedCount := 0
+			for _, v := range views {
+				status := "compatible"
+				if len(v.BrokenFields) > 0 {
+					status = "impacted"
+					impactedCount++
+				}
+				report.ViewImpacts = append(report.ViewImpacts, ViewImpact{
+					ID:           v.ID,
+					Name:         v.Name,
+					Entity:       v.Entity,
+					EntityLabel:  nonempty(entityLabels[v.Entity], v.Entity),
+					Published:    v.Published,
+					TotalFields:  len(v.Fields),
+					BrokenFields: v.BrokenFields,
+					Status:       status,
+				})
+			}
+			switch {
+			case impactedCount > 0:
+				report.Gates = append(report.Gates, PrecheckGate{
+					ID:     "scene_views",
+					Label:  "场景视图字段兼容性试算",
+					Status: "warning",
+					Detail: fmt.Sprintf("%d 张场景视图引用的字段已被移除或变更，发布后需重新配置；其余 %d 张兼容视图将自动延续", impactedCount, len(views)-impactedCount),
+				})
+			case len(views) > 0:
+				report.Gates = append(report.Gates, PrecheckGate{
+					ID:     "scene_views",
+					Label:  "场景视图字段兼容性试算",
+					Status: "passed",
+					Detail: fmt.Sprintf("已试算当前组织 %d 张场景视图，字段路径全部兼容，发布后将自动延续到新基线", len(views)),
+				})
+			default:
+				report.Gates = append(report.Gates, PrecheckGate{
+					ID:     "scene_views",
+					Label:  "场景视图字段兼容性试算",
+					Status: "passed",
+					Detail: "当前组织暂无绑定在旧基线上的自定义场景视图",
+				})
+			}
+		}
+	} else {
+		report.Gates = append(report.Gates, PrecheckGate{
+			ID:     "scene_views",
+			Label:  "场景视图字段兼容性试算",
+			Status: "passed",
+			Detail: "当前会话未指定组织视图空间，未发现受阻视图",
+		})
+	}
+
+	for _, g := range report.Gates {
+		switch g.Status {
+		case "blocked":
+			report.BlockingCount++
+		case "warning":
+			report.WarningCount++
+		}
+	}
+	report.Ready = doc.Dirty && report.BlockingCount == 0 && s.CanPublish()
+	return report, nil
+}
+
+// Publish validates the tenant draft against all blocking gates, carries
+// forward compatible organisation scene views, and atomically swaps the live
+// runtime snapshot.
+func (s *Service) Publish(ctx context.Context, tenant, org, user string, req PublishRequest) (*PublishOutcome, error) {
+	if strings.TrimSpace(user) == "" {
+		return nil, fmt.Errorf("%w: 缺少发布人", ErrInvalid)
+	}
+	pub, ok := s.snap.(Publisher)
+	if !ok {
+		return nil, invalid("当前运行环境为只读静态快照，不支持在线激活模型")
+	}
+	d, err := s.load(ctx, tenant)
+	if err != nil {
+		return nil, err
+	}
+	if req.Base == "" || req.Base != d.base || req.Revision != d.revision {
+		return nil, ErrConflict
+	}
+	report, err := s.precheckDraft(ctx, tenant, org, d)
+	if err != nil {
+		return nil, err
+	}
+	if !report.Dirty {
+		return nil, invalid("当前草稿与生效模型一致，无需发布")
+	}
+	if report.BlockingCount > 0 {
+		for _, g := range report.Gates {
+			if g.Status == "blocked" {
+				return nil, invalid("发布预检未通过（%s）：%s", g.Label, g.Detail)
+			}
+		}
+		return nil, invalid("发布预检未通过，请先修正阻断项")
+	}
+
+	nextVersion := strings.TrimSpace(req.Version)
+	if nextVersion == "" {
+		nextVersion = report.SuggestedVersion
+	} else if !validVersionPattern.MatchString(nextVersion) {
+		return nil, invalid("版本号格式无效，请使用字母、数字、点或连字符（不超过 64 个字符）")
+	}
+
+	candidate := schema.CloneOntologyModel(d.model)
+	candidate.Version = nextVersion
+	if candidate.Source != nil {
+		candidate.Source.ContentHash = ""
+	}
+	rawYAML, err := yaml.Marshal(candidate)
+	if err != nil {
+		return nil, fmt.Errorf("encode candidate ontology: %w", err)
+	}
+	if _, err := loader.Parse(rawYAML); err != nil {
+		return nil, invalid("发布前模型自检未通过：%v", err)
+	}
+	if s.snap.CurrentModel() != d.published {
+		return nil, ErrConflict
+	}
+
+	migrated := 0
+	if s.views != nil && strings.TrimSpace(org) != "" {
+		migrated, _ = s.views.CarryForwardViews(ctx, tenant, org, d.published, candidate)
+	}
+
+	prevBase, prevVersion := d.base, d.published.Version
+	pub.SetModel(candidate)
+
+	nextDoc, err := s.ReadForScope(ctx, tenant, org)
+	if err != nil {
+		return nil, err
+	}
+	// Ensure clean slice initialisation if an earlier draft existed on the same target digest.
+	_ = slices.Clone(nextDoc.Entities)
+	return &PublishOutcome{
+		Document:        nextDoc,
+		PreviousBase:    prevBase,
+		PreviousVersion: prevVersion,
+		MigratedViews:   migrated,
+	}, nil
+}

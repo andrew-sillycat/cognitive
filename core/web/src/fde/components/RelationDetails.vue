@@ -22,6 +22,7 @@
             <div class="endpoint">
               <small>{{ i ? '终点' : '起点' }}{{ endpointKeys(relation, side).length > 1 ? ' · 联合类型' : '' }}</small>
               <button v-for="key in endpointKeys(relation, side)" :key="key" :disabled="!entities.has(key)" @click="emit('entity', key)">
+                <OntologyBadge :kind="key" :size="22" />
                 <strong>{{ label(key) }}</strong><code v-if="label(key) !== key">{{ key }}</code>
               </button>
             </div>
@@ -108,9 +109,9 @@
         <p>按端点类型查找可继续访问的关系。路径只表示类型可以衔接，具体结论仍需实例和规则验证。</p>
         <div class="route">{{ start }} <b>{{ pathSymbol }} {{ directedName(relation, reverse) }} {{ pathSymbol }}</b> {{ end }}</div>
         <button v-for="(hop,i) in paths.items" :key="i" class="hop" :disabled="hop.link === relation" @click="emit('relation', hop.link)">
-          <span>{{ hop.via.map(label).join(' / ') }}</span>
+          <span class="hop-end"><OntologyBadge v-if="hop.via[0]" :kind="hop.via[0]" :size="18" />{{ hop.via.map(label).join(' / ') }}</span>
           <span>{{ hop.link.direction === 'directed' && hop.reverse ? '←' : directionSymbol(hop.link.direction) }} {{ directedName(hop.link, hop.reverse) }}<small>{{ hop.reverse ? '反向' : '正向' }} · {{ hop.link.key }}</small></span>
-          <span>{{ hop.to.map(label).join(' / ') }}</span>
+          <span class="hop-end"><OntologyBadge v-if="hop.to[0]" :kind="hop.to[0]" :size="18" />{{ hop.to.map(label).join(' / ') }}</span>
         </button>
         <p v-if="!paths.items.length">该方向暂无其他可衔接的关系。</p>
         <ListPagination v-bind="paths.controls" label="路径预览分页" />
@@ -124,6 +125,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import type { DesignRelation, OntologyDraft } from '../api/ontologyDesign.api'
 import { cardinalityDescription, cardinalityLabel, directedName, directionLabel, directionSymbol, endpointKeys, methods, nextHops, linkMethod, relationSource, sources, sourceHelp } from '../composables/relationDesign'
+import OntologyBadge from './OntologyBadge.vue'
 import RelationGovernance from './RelationGovernance.vue'
 import RelationMethodDiagram from './RelationMethodDiagram.vue'
 import { useLocalList } from '../composables/useLocalList'
@@ -198,9 +200,19 @@ nav [aria-current] { color: var(--blue); border-color: currentColor; font-weight
   nav { gap: 0 14px; padding: 0 14px; font-size: 12px; }
   .governance { margin-left: 0; }
 }
-.diagram { display: grid; grid-template-columns: minmax(0,1fr) minmax(72px,18%) minmax(0,1fr); align-items: center; gap: 12px; margin: 14px 0; }
-.endpoint { display: grid; gap: 6px; align-self: stretch; padding: 12px 16px; border: 1px solid var(--line); background: var(--paper-2); border-radius: 7px; }
-.endpoint button, .property span:first-child { display: flex; gap: 2px 10px; flex-wrap: wrap; align-items: center; }
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(72px,18%) minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: radial-gradient(circle at 1px 1px, var(--line) 0.65px, transparent 1px) 0 0 / 15px 15px;
+}
+.endpoint { display: grid; gap: 6px; align-self: stretch; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; }
+.endpoint button, .property span:first-child, .hop-end { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
 strong { font-size: 15px; }
 .connector { color: var(--blue); text-align: center; }
 .connector svg { display: block; stroke: currentColor; fill: none; width: 100%; margin-top: 4px; }

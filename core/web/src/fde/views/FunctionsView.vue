@@ -1,5 +1,5 @@
 <template>
-  <section class="functions-page">
+  <section class="functions-page" aria-label="函数">
     <p v-if="error" role="alert">{{ error }}</p>
     <div ref="host" class="fx-workbench"></div>
   </section>
@@ -34,4 +34,17 @@ onMounted(async()=>{
 })
 onBeforeUnmount(()=>{disposed=true;workbench?.destroy()})
 </script>
-<style scoped>.functions-page{min-height:100vh;background:#f5f7fa;padding:24px 28px;min-width:0}.functions-page>p{color:#b4544d;font-size:12px}@media(max-width:700px){.functions-page{padding:16px 12px}}</style>
+<style scoped>
+.functions-page {
+  min-height: var(--app-content-height, 100vh);
+  background: var(--paper, #f3f5f8);
+  padding: clamp(12px, 1.8vw, 24px);
+  min-width: 0;
+  box-sizing: border-box;
+}
+html[data-theme='dark'] .functions-page {
+  background: #111827;
+}
+.functions-page > p { color: #b63737; font-size: 12.5px; }
+@media (max-width: 700px) { .functions-page { padding: 12px; } }
+</style>

@@ -1,51 +1,84 @@
 <template>
-  <section class="journey-catalog-page">
-    <header class="page-head">
-      <div>
-
-        <h1>Journey 定义</h1>
-        <p>查看围绕长期业务对象推进的生命周期定义。Journey 只引用对象、事件、Logic、Policy、Action 和 Evidence，不承载工具编排细节。</p>
+  <section class="journey-catalog-page" aria-label="业务旅程">
+    <header class="bar">
+      <div class="title-group">
+        <h1>业务旅程</h1>
+        <span class="sub">Journeys · {{ filteredRows.length }} 项生命周期定义</span>
       </div>
-      <div class="head-actions">
-        <router-link class="outline-button" :to="{ name: 'CognitiveOntologyDefinitionLibrary' }">返回定义库</router-link>
+      <div class="bar-tools">
+        <router-link class="link-btn" :to="{ name: 'CognitiveOntologyDefinitionLibrary', query: context }">本体总览</router-link>
+        <button class="btn" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
       </div>
     </header>
+    <p class="intro">围绕长期业务对象推进的生命周期契约。业务旅程串联目标对象、状态事件、规则闸门（Logic）、授权行动（Action）与证据要求。</p>
 
-    <section class="summary-grid" aria-label="Journey 统计">
-      <article><span>已发现定义</span><strong>{{ rows.length }}</strong><small>来自项目草稿与 Release</small></article>
-      <article><span>已发布</span><strong>{{ publishedCount }}</strong><small>不可变版本</small></article>
-      <article><span>待确认</span><strong>{{ draftCount }}</strong><small>项目中的候选定义</small></article>
-      <article><span>当前项目</span><strong>{{ projectCount }}</strong><small>提供 Journey 上下文</small></article>
-    </section>
+    <label class="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+      <input v-model="search" type="search" placeholder="搜索业务旅程名称、跟踪对象或所属项目…" aria-label="搜索 Journey" />
+      <button v-if="search || activeTab !== 'all'" type="button" class="link-btn" @click="search = ''; activeTab = 'all'">清除筛选</button>
+    </label>
 
-    <section class="catalog-toolbar" aria-label="Journey 筛选">
-      <label class="search-box"><span aria-hidden="true">⌕</span><input v-model="search" type="search" placeholder="搜索 Journey、目标对象或项目" aria-label="搜索 Journey" /></label>
-      <div class="status-tabs"><button v-for="tab in tabs" :key="tab.key" type="button" :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">{{ tab.label }} <b>{{ tab.key === 'all' ? rows.length : tab.key === 'published' ? publishedCount : draftCount }}</b></button></div>
-      <button class="refresh-button" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
-    </section>
+    <div class="filters" role="group" aria-label="旅程状态筛选">
+      <button v-for="tab in tabs" :key="tab.key" type="button" :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
+        {{ tab.label }} <span class="count">{{ tab.key === 'all' ? rows.length : tab.key === 'published' ? publishedCount : draftCount }}</span>
+      </button>
+      <span class="meta-summary">已发布 {{ publishedCount }} · 待确认 {{ draftCount }} · 关联项目 {{ projectCount }}</span>
+    </div>
 
-    <div v-if="error" class="notice" role="status">{{ error }}</div>
-    <section v-if="loading" class="empty-state" role="status"><strong>正在读取 Journey 定义</strong><span>从项目草稿和不可变 Release 汇总真实语义资产…</span></section>
-    <section v-else-if="!filteredRows.length" class="empty-state"><span class="empty-mark">J</span><strong>{{ rows.length ? '没有匹配的 Journey 定义' : '还没有 Journey 定义' }}</strong></section>
-    <section v-else class="journey-list" aria-label="Journey 定义列表">
-      <article v-for="row in journeyPage.items" :key="row.key" class="journey-card">
-        <div class="journey-card-mark">J</div>
-        <div class="journey-card-main">
-          <div class="journey-title"><h2>{{ row.title }}</h2><span :class="['state-badge', row.published ? 'published' : 'draft']">{{ row.published ? '已发布' : '待确认' }}</span></div>
-          <p>{{ row.reason || '尚未填写 Journey 目标说明。' }}</p>
-          <div class="journey-meta"><span>项目：{{ row.projectName }}</span><span>版本：{{ row.revision || 'draft' }}</span><span>来源：{{ row.source || '项目目标' }}</span></div>
+    <div v-if="error" class="notice-banner" role="status">{{ error }}</div>
+
+    <div class="catalog">
+      <div v-if="loading" class="empty-box" role="status">正在汇总项目草稿与已发布版本中的业务旅程定义…</div>
+      <div v-else-if="!filteredRows.length" class="empty-box" role="status">
+        <OntologyBadge resource="journey" :size="32" />
+        <strong>{{ rows.length ? '没有匹配的业务旅程定义' : '当前范围暂无业务旅程定义' }}</strong>
+        <span>{{ rows.length ? '请尝试更换关键词或切换状态筛选。' : '在项目空间创建或发布围绕核心对象的生命周期定义后，将在此集中展示。' }}</span>
+      </div>
+      <template v-else>
+        <div class="columns" aria-hidden="true">
+          <span>旅程名称与业务目标</span>
+          <span>跟踪对象</span>
+          <span>来源项目 / 版本</span>
+          <span>状态</span>
         </div>
-        <div class="journey-card-side"><span>{{ row.trackedObject || '未声明跟踪对象' }}</span></div>
-      </article>
-      <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
-    </section>
+        <article v-for="row in journeyPage.items" :key="row.key" class="j-row">
+          <div class="j-main">
+            <OntologyBadge :kind="row.title" resource="journey" :size="28" />
+            <div class="j-copy">
+              <strong>{{ row.title }}</strong>
+              <p>{{ row.reason || '围绕核心业务对象推进长期业务目标。' }}</p>
+            </div>
+          </div>
+          <div class="j-target">
+            <template v-if="row.trackedObject && row.trackedObject !== '待补充'">
+              <router-link class="obj-chip" :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: row.trackedObject } }">
+                <OntologyBadge :kind="row.trackedObject" :size="18" />
+                <span>{{ row.trackedObject }}</span>
+              </router-link>
+            </template>
+            <span v-else class="sub">未声明跟踪对象</span>
+          </div>
+          <div class="j-meta">
+            <span>{{ row.projectName }}</span>
+            <code>{{ row.revision || 'draft' }} · {{ row.source || '项目目标' }}</code>
+          </div>
+          <div>
+            <span :class="['pill', row.published ? 'pub' : 'draft']">{{ row.published ? '已发布' : '待确认' }}</span>
+          </div>
+        </article>
+        <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
+      </template>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import ListPagination from '../components/ListPagination.vue'
+import OntologyBadge from '../components/OntologyBadge.vue'
 import { useLocalList } from '../composables/useLocalList'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { getFactoryWorkspaceCognition, getFactoryWorkspaceDraft, listFactoryWorkspaceReleases, listFactoryWorkspaces, type FactoryReleaseRecord, type FactoryWorkspaceRecord } from '../api/factoryWorkspace.api'
 import { ServiceStateEnum } from '../types'
 
@@ -62,6 +95,8 @@ interface JourneyRow {
   published: boolean
 }
 
+const route = useRoute()
+const context = computed(() => workspaceQuery(route.query))
 const rows = ref<JourneyRow[]>([])
 const projects = ref<FactoryWorkspaceRecord[]>([])
 const search = ref('')
@@ -145,10 +180,16 @@ async function load(): Promise<void> {
   loading.value = true
   error.value = ''
   const result = await listFactoryWorkspaces()
+  if (result.state === ServiceStateEnum.Empty) {
+    rows.value = []
+    projects.value = []
+    loading.value = false
+    return
+  }
   if (result.state !== ServiceStateEnum.Ready || !result.data) {
     rows.value = []
     projects.value = []
-    error.value = result.message || '无法读取项目空间'
+    error.value = result.message || ''
     loading.value = false
     return
   }
@@ -161,11 +202,188 @@ async function load(): Promise<void> {
 onMounted(load)
 </script>
 
-<style lang="scss" scoped>
-.journey-catalog-page { min-height:100vh; padding:30px clamp(18px,3.5vw,46px) 56px; color:#111827; background:#f5f1eb; }
-.page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; max-width:1160px; margin:0 auto 22px; padding:24px 26px; border:1px solid #E5E7EB; border-radius:10px; background:linear-gradient(115deg,#FFFFFF,#f6eee5); }.eyebrow { color:#2563EB; font-size:10px; font-weight:700; letter-spacing:.14em; }.page-head h1 { margin:8px 0 7px; font:700 31px/1.15 system-ui,sans-serif; }.page-head p { max-width:700px; margin:0; color:#6B7280; font-size:12px; line-height:1.7; }.head-actions { display:flex; gap:8px; white-space:nowrap; }.outline-button,.refresh-button { display:inline-flex; align-items:center; justify-content:center; padding:9px 12px; border-radius:6px; font-size:10px; font-weight:700; text-decoration:none; cursor:pointer; }.outline-button,.refresh-button { border:1px solid #d9cbbd; background:#FFFFFF; color:#2563EB; }.refresh-button:disabled { opacity:.55; cursor:wait; }
-.summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:1160px; margin:0 auto 13px; }.summary-grid article { padding:14px 16px; border:1px solid #E5E7EB; border-radius:7px; background:#FFFFFF; }.summary-grid span,.summary-grid small { display:block; color:#9CA3AF; font-size:10px; }.summary-grid strong { display:block; margin:5px 0 3px; font:700 24px system-ui, sans-serif; color:#111827; }
-.catalog-toolbar { display:flex; align-items:center; gap:10px; max-width:1160px; margin:0 auto 13px; padding:8px; border:1px solid #E5E7EB; border-radius:7px; background:#FFFFFF; }.search-box { display:flex; align-items:center; gap:7px; flex:1; padding:0 8px; color:#a49a90; }.search-box input { width:100%; border:0; outline:0; background:transparent; color:#111827; font-size:11px; }.status-tabs { display:flex; gap:2px; }.status-tabs button { padding:7px 9px; border:0; border-radius:5px; background:transparent; color:#81776e; font-size:10px; cursor:pointer; }.status-tabs button.active { background:#f4e9dd; color:#2563EB; }.status-tabs b { margin-left:3px; font-size:10.5px; }
-.journey-list { display:grid; gap:8px; max-width:1160px; margin:0 auto; }.journey-card { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:12px; align-items:center; padding:15px 17px; border:1px solid #E5E7EB; border-radius:8px; background:#fff; }.journey-card-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:8px; background:#e8eee9; color:#4d7160; font:900 12px system-ui, sans-serif; }.journey-card-main { min-width:0; }.journey-title { display:flex; align-items:center; gap:8px; }.journey-title h2 { margin:0; font:700 16px system-ui,sans-serif; }.state-badge { padding:4px 6px; border-radius:4px; font-size:10px; font-weight:700; }.state-badge.published { background:#DCFCE7; color:#16A34A; }.state-badge.draft { background:#f6eadc; color:#946740; }.journey-card-main p { margin:5px 0 8px; color:#6B7280; font-size:10px; line-height:1.5; }.journey-meta { display:flex; flex-wrap:wrap; gap:6px 14px; color:#9b938b; font-size:10.5px; }.journey-card-side { display:flex; flex-direction:column; align-items:flex-end; gap:8px; color:#2563EB; font-size:10.5px; }.journey-card-side span { padding:5px 7px; border-radius:4px; background:#f3eee9; color:#6B7280; }.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:260px; max-width:1160px; margin:0 auto; padding:30px; border:1px dashed #D1D5DB; border-radius:8px; background:#FFFFFF; text-align:center; }.empty-state strong { font:700 18px system-ui,sans-serif; }.empty-state span,.empty-state p { color:#8f857c; font-size:10px; }.empty-state p { max-width:360px; line-height:1.6; }.empty-mark { display:grid; place-items:center; width:45px; height:45px; margin-bottom:9px; border:1px solid #c8d8d0; border-radius:50%; color:#4d7160; font:700 20px system-ui, sans-serif; }.notice { max-width:1160px; margin:0 auto 12px; padding:10px 12px; border:1px solid #ead0c4; border-radius:6px; background:#fff6f2; color:#DC2626; font-size:10px; }
-@media (max-width:720px) { .page-head { align-items:flex-start; flex-direction:column; }.head-actions { width:100%; }.head-actions > * { flex:1; }.summary-grid { grid-template-columns:repeat(2,1fr); }.catalog-toolbar { align-items:stretch; flex-wrap:wrap; }.search-box { min-width:100%; }.status-tabs { flex:1; }.status-tabs button { flex:1; }.journey-card { grid-template-columns:30px minmax(0,1fr); }.journey-card-side { grid-column:2; align-items:flex-start; flex-direction:row; } }
+<style scoped>
+.journey-catalog-page {
+  --soft: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --ink-main: #18263b;
+  --ink-sub: #54667a;
+  --border: #dee4eb;
+  --accent: #225bda;
+  --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-height: var(--app-content-height, 100vh);
+  padding: clamp(12px, 1.8vw, 24px);
+  color: var(--ink-main);
+  background: var(--soft);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme='dark'] .journey-catalog-page {
+  --soft: #111827;
+  --surface: #1b2433;
+  --surface-2: #151e2c;
+  --ink-main: #e6edf6;
+  --ink-sub: #a3b2c7;
+  --border: #313e52;
+  --accent: #8cb4ff;
+}
+* { box-sizing: border-box; }
+h1, p { margin: 0; }
+h1 { font-size: 18px; font-weight: 680; }
+.bar, .title-group, .bar-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.sub, .intro, .meta-summary { color: var(--ink-sub); font-size: 12px; }
+.intro { margin: 6px 0 11px; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-main);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: 550 12.5px/1.4 inherit;
+  cursor: pointer;
+}
+.btn:hover:enabled { border-color: var(--accent); color: var(--accent); }
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 12.5px/1.4 inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+.link-btn:hover { text-decoration: underline; }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink-sub);
+}
+.search:focus-within { border-color: var(--accent); }
+.search svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.85; flex: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  color: var(--ink-main);
+  font: inherit;
+}
+.search input::placeholder { color: var(--ink-sub); }
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-main);
+  font: 12px/1.3 inherit;
+  cursor: pointer;
+}
+.filters button.active {
+  background: var(--wash);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-weight: 650;
+}
+.count { font-size: 11px; color: var(--ink-sub); }
+.filters button.active .count { color: inherit; }
+.meta-summary { margin-left: auto; }
+.notice-banner {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 12px;
+}
+.catalog {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.columns, .j-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr) 80px;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 16px;
+}
+.columns { background: var(--surface-2); color: var(--ink-sub); font-size: 11.5px; font-weight: 600; padding-block: 8px; }
+.j-row { border-top: 1px solid var(--border); }
+.j-row:hover { background: var(--wash); }
+.j-main { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.j-copy { min-width: 0; }
+.j-copy strong { font-size: 13.5px; font-weight: 650; }
+.j-copy p { font-size: 12px; color: var(--ink-sub); margin-top: 2px; }
+.obj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-main);
+  font-size: 12px;
+  text-decoration: none;
+}
+.obj-chip:hover { border-color: var(--accent); color: var(--accent); }
+.j-meta span { display: block; font-size: 12.5px; }
+code { display: block; font: 11.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--ink-sub); }
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.pill.pub { background: color-mix(in srgb, #16a34a 14%, var(--surface)); color: #15803d; }
+html[data-theme='dark'] .pill.pub { color: #4ade80; }
+.pill.draft { background: var(--wash); color: var(--accent); }
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--ink-sub);
+}
+.empty-box strong { color: var(--ink-main); font-size: 14px; }
+.empty-box span { max-width: 420px; font-size: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@container (max-width: 680px) {
+  .columns { display: none; }
+  .j-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .meta-summary { margin-left: 0; width: 100%; }
+}
 </style>

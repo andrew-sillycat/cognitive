@@ -693,6 +693,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize scene views: %v", err)
 	}
+	ontologyDesign.WithViewStore(designViewStore{views: sceneViews})
 	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 

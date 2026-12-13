@@ -1,5 +1,6 @@
 <template>
-  <section class="studio" aria-label="本体管理">
+  <CompositeReview v-if="reviewing && CompositeReview" :draft="draft" :error="error" />
+  <section v-else class="studio" aria-label="本体管理">
     <header class="bar">
       <div>
         <div class="crumb">{{ draft?.domain || '模型定义' }} <span v-if="draft">{{ draft.version }} · 生效模型 <code :title="draft.base">{{ draft.base.slice(0, 8) }}</code></span></div>
@@ -14,9 +15,14 @@
       <div class="toolbar">
         <button v-if="kind === 'relation' && !selected && draft?.relations.some(r => r.source_check)"
           :aria-expanded="showChecks" @click="showChecks = !showChecks">变更检查</button>
+        <router-link v-if="reviewLinks && draft?.domain === reviewLinks.domain" class="overview"
+          :to="{ query: { ...route.query, review: reviewLinks.start } }">{{ reviewLinks.label }}</router-link>
         <button :disabled="loading" @click="load()">刷新</button>
         <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
           {{ downloading ? '导出中…' : '导出草稿 YAML' }}
+        </button>
+        <button v-if="draft?.can_write && draft.dirty" type="button" :class="{ primary: !!selected }" :disabled="loading" @click="publishingDraft = true">
+          预检并发布
         </button>
         <button v-if="!selected && draft?.can_write && (kind !== 'struct' || draft.structs.length)" class="primary" :disabled="loading || (kind === 'relation' && !canCreateRelation)" @click="create(kind)">
           ＋ 新建{{ nouns[kind] }}
@@ -91,16 +97,22 @@
             </div>
             <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
               :data-index="catalogPage.offset + i" @click="openFromList(item, catalogPage.offset + i)">
-              <span class="name"><strong>{{ item.label }}</strong><span v-if="item.changed && kind !== 'relation'" class="badge changed">已修改</span><code v-if="item.key !== item.label">{{ item.key }}</code></span>
+              <span class="name">
+                <OntologyBadge :kind="item.key" :resource="kind === 'entity' ? 'object' : kind" :size="28" />
+                <span class="name-text">
+                  <span><strong>{{ item.label }}</strong><span v-if="item.changed && kind !== 'relation'" class="badge changed">已修改</span></span>
+                  <code v-if="item.key !== item.label">{{ item.key }}</code>
+                </span>
+              </span>
               <template v-if="'properties' in item">
                 <code>{{ item.primary_keys.join(' + ') || '未指定' }}</code>
                 <span>{{ item.properties.length }} 个属性</span>
-                <span>{{ relationCounts.get(item.key) || 0 }} 条关系</span>
+                <span>{{ relationCounts.get(item.key) || 0 }} 条关系{{ item.usages?.length ? ` · ${item.usages.length} 引用` : '' }}</span>
               </template>
               <template v-else-if="'cardinality' in item">
-                <span class="from">{{ endpoint(item, 'source') }}</span>
+                <span class="from"><OntologyBadge v-if="endpointKeys(item, 'source')[0]" :kind="endpointKeys(item, 'source')[0]" :size="18" /><span>{{ endpoint(item, 'source') }}</span></span>
                 <span class="multiplicity" :title="directionLabel(item.direction)">{{ cardinalityLabel(item.cardinality) }}</span>
-                <span class="to">{{ endpoint(item, 'target') }}</span>
+                <span class="to"><OntologyBadge v-if="endpointKeys(item, 'target')[0]" :kind="endpointKeys(item, 'target')[0]" :size="18" /><span>{{ endpoint(item, 'target') }}</span></span>
                 <span class="method" :title="item.mapping?.dataset || item.mapping?.bridge_entity || ''">{{ methodLabel(item) }}</span>
                 <span class="link-state" :class="{ edited: item.changed }">{{ relationStatus(item) }}</span>
               </template>
@@ -124,14 +136,20 @@
         <article v-else class="details">
           <div class="summary">
             <div class="row">
-              <div>
-                <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
-                <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
-                <code>{{ selected.key }}</code>
+              <div class="detail-identity">
+                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="40" />
+                <div>
+                  <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
+                  <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
+                  <code class="type-tag" :style="{ '--hue': objectTone(selected.key, kind === 'entity' ? 'object' : kind) }">{{ selected.key }}</code>
+                </div>
               </div>
-              <div v-if="draft.can_write && !relation?.readonly && !struct?.builtin" class="toolbar">
-                <button @click="editSelected()">编辑{{ nouns[kind] }}</button>
-                <button v-if="!struct?.references.length && !relation?.structure_lock" class="red" @click="remove(kind, selected)">删除</button>
+              <div class="toolbar">
+                <router-link v-if="entity" class="overview" :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: entity.key } }">浏览实例 ↗</router-link>
+                <template v-if="draft.can_write && !relation?.readonly && !struct?.builtin">
+                  <button @click="editSelected()">编辑{{ nouns[kind] }}</button>
+                  <button v-if="!struct?.references.length && !relation?.structure_lock" class="red" @click="remove(kind, selected)">删除</button>
+                </template>
               </div>
             </div>
             <p v-if="!relation" class="description">{{ selected.description || '尚未填写业务说明' }}</p>
@@ -170,8 +188,11 @@
                     </td>
                     <td><span v-if="entity.primary_keys.includes(p.key)" class="badge">主键</span>
                       <span v-else>{{ p.required ? '必填' : '可选' }}</span>
-                      <span v-if="p.key === entity.primary_display" class="badge changed">标题</span></td>
+                      <span v-if="p.key === entity.primary_display" class="badge changed">标题</span>
+                      <span v-if="propertyUsageSummary(p.key)" class="badge ref-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span></td>
                     <td v-if="draft.can_write">
+                      <router-link v-if="reviewLinks && draft.domain === reviewLinks.domain && reviewTarget(entity.key, p)" class="overview"
+                        :to="{ query: { ...route.query, review: reviewTarget(entity.key, p) } }">{{ reviewLinks.mapping }}</router-link>
                       <button class="text" :aria-label="'编辑属性 ' + p.key" @click="editProperty(p)">编辑</button>
                       <button v-if="!entity.primary_keys.includes(p.key) && !p.source_column && p.key !== entity.primary_display" class="text red"
                         :aria-label="'删除属性 ' + p.key" @click="remove('property', p)">删除</button>
@@ -197,11 +218,18 @@
             <p v-if="draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
             <div class="linked">
               <button v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
-                <strong>{{ r.label }}</strong><span>{{ endpoint(r, 'source') }} {{ directionSymbol(r.direction) }} {{ endpoint(r, 'target') }}　{{ cardinalityLabel(r.cardinality) }}</span>
+                <span class="rel-title"><OntologyBadge :kind="r.key" resource="relation" :size="20" /><strong>{{ r.label }}</strong></span>
+                <span class="rel-ends">
+                  <OntologyBadge v-if="endpointKeys(r, 'source')[0]" :kind="endpointKeys(r, 'source')[0]" :size="16" />
+                  {{ endpoint(r, 'source') }} {{ directionSymbol(r.direction) }}
+                  <OntologyBadge v-if="endpointKeys(r, 'target')[0]" :kind="endpointKeys(r, 'target')[0]" :size="16" />
+                  {{ endpoint(r, 'target') }}　{{ cardinalityLabel(r.cardinality) }}
+                </span>
               </button>
               <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
             </div>
             <ListPagination v-bind="detailLinks.controls" label="关联关系分页" />
+            <EntityUsagesPanel :entity="entity" />
           </template>
           <template v-if="struct">
             <div class="section-head"><h3>字段 <span>{{ struct.fields.length }}</span></h3></div>
@@ -240,17 +268,23 @@
         :draft="draft" :command="editor" :choose-first="chooseFirst" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <OntologyDesignEditor v-else-if="editor" :draft="draft" :command="editor" @close="editor = null"
         @saved="onSaved" @reviewed="onReviewed" />
+      <OntologyPublishModal v-if="publishingDraft" :draft="draft" @close="publishingDraft = false" @published="onPublished" />
     </template>
   </section>
 </template>
 
 <script setup lang="ts">
+import EntityUsagesPanel from '../components/EntityUsagesPanel.vue'
+import OntologyBadge from '../components/OntologyBadge.vue'
+import OntologyPublishModal from '../components/OntologyPublishModal.vue'
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
+import { objectTone } from '../composables/objectTone'
 import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methods, methodLabel, linkMethod, relationStatus } from '../composables/relationDesign'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from '../components/ListPagination.vue'
 import { useLocalList } from '../composables/useLocalList'
-import { computed, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, defineAsyncComponent, inject, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import OntologyDesignEditor from '../components/OntologyDesignEditor.vue'
@@ -259,13 +293,22 @@ import StructFieldSummary from '../components/StructFieldSummary.vue'
 import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters } from '../composables/ontologyNavigation'
 import { draftSelectionKey } from '../composables/draftSelection'
 import { DesignError, downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
-  type DesignProperty, type Kind, type OntologyDraft } from '../api/ontologyDesign.api'
+  type DesignProperty, type Kind, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
 
 type CatalogKind = Exclude<Kind, 'property'>
 type Entry = DesignEntity | DesignRelation | DesignStruct
 const nouns = { entity: '对象', relation: '关系', struct: '结构体' }
 const route = useRoute()
 const router = useRouter()
+const reviewLinks = import.meta.env.DEV ? { domain: 'reference', start: 'money', label: '复合值评审', mapping: '映射评审' } : null
+const CompositeReview = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('../components/composite/CompositeReview.vue')) : null
+const reviewing = computed(() => import.meta.env.DEV && ['money', 'leases', 'truth', 'version'].includes(String(route.query.review)))
+function reviewTarget(owner: string, property: DesignProperty) {
+  if (!import.meta.env.DEV) return
+  if (owner === 'Organization' && property.key === 'registered_capital' && property.struct_ref === 'Money') return 'money'
+  if (owner === 'Asset' && property.key === 'leases' && property.type === 'struct[]') return 'leases'
+}
 const message = useMessage()
 const draftSelection = inject(draftSelectionKey)
 const draft = shallowRef<OntologyDraft>()
@@ -284,6 +327,7 @@ const detailHeading = ref<HTMLElement>()
 let lastRow: { kind: CatalogKind; key: string; index: number; scroll: number } | undefined
 const loading = ref(false)
 const downloading = ref(false)
+const publishingDraft = ref(false)
 const error = ref('')
 const editor = ref<Command | null>(null)
 const showChanges = ref(false)
@@ -296,6 +340,20 @@ onBeforeUnmount(() => {
 })
 const entity = computed(() => selected.value && 'properties' in selected.value ? selected.value : undefined)
 const propertyColumnCount = computed(() => 3 + Number(!!entity.value?.data_source) + Number(!!draft.value?.can_write))
+function propertyUsageSummary(propKey: string): { label: string; title: string } | undefined {
+  const usages = entity.value?.usages
+  if (!usages?.length) return undefined
+  const matched = usages.filter(u =>
+    u.fields?.some(f => f === propKey || f.startsWith(propKey + '.')),
+  )
+  if (!matched.length) return undefined
+  const views = matched.filter(u => u.kind === 'view').length
+  const label = views === matched.length ? `视图 · ${views}` : `引用 · ${matched.length}`
+  return {
+    label,
+    title: '被引用：' + matched.map(u => u.label).join('、'),
+  }
+}
 watch(expandedProperty, async key => {
   if (!key) return
   await nextTick()
@@ -466,12 +524,17 @@ function routeSelection() {
   return { which, id: which === 'struct' ? struct : which === 'entity' ? copilotEntity : copilotRelation }
 }
 
-watch(() => route.query, query => {
+watch(() => route.query, (query, previous) => {
   if (route.name !== 'CognitiveOntologyDesign' || !draft.value) return
+  if (reviewing.value) {
+    editor.value = null
+    if (draftSelection) draftSelection.value = undefined
+    return
+  }
   const { which, id } = routeSelection()
   const request = query.add || query.edit || query.property
   const currentId = ambiguousRelation.value ? undefined : selected.value?.key
-  if (!request && query.modelBase === draft.value.base && which === kind.value && id === currentId) return
+  if (!(import.meta.env.DEV && previous.review) && !request && query.modelBase === draft.value.base && which === kind.value && id === currentId) return
   editor.value = null
   showRouteSelection(true)
 })
@@ -576,6 +639,16 @@ function onSaved(next: OntologyDraft, change: Command) {
   message.success((reset ? '共享草稿已重置' : '共享草稿已保存') + ' · 修订 ' + next.revision)
 }
 
+function onPublished(next: PublishOntologyResponse) {
+  publishingDraft.value = false
+  showChanges.value = false
+  filters.base = next.base
+  draft.value = next
+  select(kind.value, selected.value?.key)
+  const viewNote = next.migrated_views ? `（已延续 ${next.migrated_views} 张兼容视图）` : ''
+  message.success(`生效本体已更新至 ${next.version} · 基线 ${next.base.slice(0, 8)}${viewNote}`)
+}
+
 async function load(openRequested = false) {
   if (loading.value) return
   loading.value = true
@@ -591,7 +664,7 @@ async function load(openRequested = false) {
     if (!active || route.name !== 'CognitiveOntologyDesign') return
     if (filters.base !== doc.base) Object.assign(filters, emptyCatalogFilters(doc.base))
     draft.value = doc
-    showRouteSelection(openRequested)
+    if (!reviewing.value) showRouteSelection(openRequested)
   } catch (reason) {
     error.value = reason instanceof DesignError && reason.status === 404
       ? '未找到生效本体。请确认服务已加载本体，再刷新以创建或编辑共享草稿。'
@@ -618,119 +691,144 @@ onMounted(() => load(true))
 
 <style scoped>
 .studio {
-  --muted: #566579;
+  --paper: #f3f5f8;
+  --panel: #ffffff;
+  --paper-2: #f7f9fc;
+  --ink: #18263b;
+  --muted: #54667a;
+  --line: #dee4eb;
   --danger: #b63737;
-  --blue: #2058bd;
+  --blue: #225bda;
+  --accent-soft: color-mix(in srgb, var(--blue) 10%, var(--panel));
   container-type: inline-size;
   box-sizing: border-box;
-  min-height: 100vh;
-  padding: clamp(14px, 2.2vw, 30px);
+  min-height: var(--app-content-height, 100vh);
+  padding: clamp(12px, 1.8vw, 24px);
   background: var(--paper);
   color: var(--ink);
-  font-size: 14px;
-  line-height: 1.5;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 html[data-theme="dark"] .studio {
-  --muted: #b3bfd2;
+  --muted: #a3b2c7;
   --danger: #ff9b97;
-  --blue: #92baff;
-  --paper: #101620;
-  --panel: #192230;
-  --paper-2: #141d2a;
+  --blue: #8cb4ff;
+  --paper: #111827;
+  --panel: #1b2433;
+  --paper-2: #151e2c;
   --ink: #e6edf6;
-  --line: #344153;
+  --line: #313e52;
   --accent-soft: #213656;
   color-scheme: dark;
 }
 h1,h2,h3,p { margin: 0; }
-h1 { font-size: 25px; font-weight: 680; }
-h2 { font-size: 22px; margin: 6px 0 1px; font-weight: 650; }
-h3 { font-size: 15px; }
+h1 { font-size: 18px; font-weight: 680; }
+h2 { font-size: 18px; margin: 3px 0 2px; font-weight: 660; }
+h3 { font-size: 14px; font-weight: 650; }
 h3 span, .tabs b { margin-left: 5px; font-weight: 500; font-size: 12px; color: var(--muted); }
 .bar, .row, .toolbar, .title, .status, .section-head, .changes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bar, .status, .row, .section-head { justify-content: space-between; }
-.crumb, .status, .muted, .empty, small { font-size: 13px; color: var(--muted); }
+.crumb, .status, .muted, .empty, small { font-size: 12px; color: var(--muted); }
 .crumb { overflow-wrap: anywhere; }
 .crumb span { margin-left: 5px; }
-.status { margin: 12px 0 18px; min-height: 28px; }
+.status { margin: 8px 0 12px; min-height: 26px; }
 .status b { color: var(--ink); }
-code { font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
-.badge { display: inline-flex; padding: 3px 8px; border-radius: 5px; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); font-size: 12px; }
-.changed { color: var(--blue); background: var(--accent-soft); border-color: transparent; }
-button, input, select { font: inherit; line-height: 1.5; border: 1px solid var(--line); border-radius: 7px; padding: 7px 13px; background: var(--panel); color: var(--ink); }
-button { cursor: pointer; font-size: 13px; font-weight: 550; }
+code { font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px; color: var(--muted); background: var(--paper-2); border: 1px solid var(--line); font-size: 11.5px; }
+.changed { color: var(--blue); background: var(--accent-soft); border-color: transparent; font-weight: 600; }
+.ref-badge { margin-left: 5px; color: #0f766e; background: color-mix(in srgb, #0d9488 12%, var(--panel)); border-color: transparent; }
+html[data-theme="dark"] .ref-badge { color: #5eead4; }
+button, input, select { font: inherit; line-height: 1.45; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; background: var(--panel); color: var(--ink); }
+button { cursor: pointer; font-size: 12.5px; font-weight: 550; }
 button:hover:not(:disabled) { color: var(--blue); border-color: var(--blue); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 button:disabled { cursor: default; }
-.primary, button.primary:hover { border-color: #1f5ad1; color: #fff; background: #205ccc; }
-button.primary:hover:not(:disabled) { background: #1a49a1; color: #fff; }
-.text { border: 0; color: var(--blue); padding: 5px; background: transparent; }
+.primary, button.primary:hover { border-color: var(--blue); color: #fff; background: var(--blue); }
+button.primary:hover:not(:disabled) { filter: brightness(0.94); color: #fff; }
+.text { border: 0; color: var(--blue); padding: 4px 5px; background: transparent; }
 .text:hover { text-decoration: underline; }
 .red, .red:hover:not(:disabled) { color: var(--danger); }
-.notice,.changes { margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; font-size: 13px; }
+.notice,.changes { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; font-size: 12.5px; }
 .warn { color: var(--danger); }
-.changes span { background: var(--paper-2); border-radius: 5px; padding: 4px 7px; overflow-wrap: anywhere; }
-.overview { font-size: 13px; color: var(--blue); text-decoration: none; padding: 7px 4px; }
-.overview:hover { text-decoration: underline; }
-.back { font-size: 15px; padding-left: 0; }
-.catalog, .details { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.catalog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-.catalog-search { position: relative; display: flex; align-items: center; width: min(320px, 72%); }
-.catalog-search svg { position: absolute; left: 10px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
-.catalog-search input { font-size: 13px; padding-left: 33px; width: 100%; min-width: 0; box-sizing: border-box; }
-.catalog .notice { margin: 12px 20px; }
-.item, .columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.45fr) minmax(80px, .8fr) minmax(80px, .8fr) 16px; gap: 16px; padding: 10px 22px; align-items: center; color: var(--muted); }
-.columns { background: var(--paper-2); font-size: 12px; }
-.item { text-align: left; width: 100%; min-height: 66px; font-weight: 400; border: 0; border-radius: 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
-button.item:hover:not(:disabled) { background: var(--paper-2); color: var(--muted); border-color: var(--line); }
-.name strong { color: var(--ink); font-size: 14px; font-weight: 600; }
-.name .badge { padding: 1px 5px; margin-left: 8px; }
+.changes span { background: var(--paper-2); border-radius: 5px; padding: 3px 7px; overflow-wrap: anywhere; }
+.overview { font-size: 12.5px; color: var(--blue); text-decoration: none; padding: 5px 6px; border-radius: 5px; }
+.overview:hover { background: var(--accent-soft); text-decoration: none; }
+.back { font-size: 13.5px; padding-left: 0; font-weight: 600; }
+.catalog, .details { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.catalog-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.catalog-search { position: relative; display: flex; align-items: center; width: min(380px, 74%); }
+.catalog-search svg { position: absolute; left: 11px; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.85; pointer-events: none; }
+.catalog-search input { font-size: 13px; height: 38px; padding: 0 11px 0 34px; width: 100%; min-width: 0; box-sizing: border-box; border-radius: 6px; }
+.catalog-search input:focus { border-color: var(--blue); outline: 0; }
+.catalog .notice { margin: 10px 16px; }
+.item, .columns { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.35fr) minmax(80px, .8fr) minmax(80px, .8fr) 16px; gap: 14px; padding: 9px 18px; align-items: center; color: var(--muted); }
+.columns { background: var(--paper-2); font-size: 11.5px; font-weight: 600; }
+.item { text-align: left; width: 100%; min-height: 58px; font-weight: 400; border: 0; border-radius: 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; transition: background-color 0.12s ease; }
+button.item:hover:not(:disabled) { background: var(--accent-soft); color: var(--muted); border-color: var(--line); box-shadow: inset 3px 0 var(--blue); }
+button.item:focus-visible { box-shadow: inset 3px 0 var(--blue); }
+.name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.name-text { min-width: 0; }
+.name strong { color: var(--ink); font-size: 13.5px; font-weight: 640; }
+.name .badge { padding: 1px 5px; margin-left: 7px; }
 .item:hover strong, .item:focus-visible strong { color: var(--blue); }
-.arrow-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.from, .to { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink); }
+.arrow-icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .summary h2:focus { outline: 0; }
-.name code,td:first-child code { display: block; margin-top: 2px; }
-.summary { padding: 22px 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.description { white-space: pre-line; margin: 12px 0 0; color: var(--muted); }
-.identity { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; margin-top: 15px; }
-.identity code { color: var(--blue); background: var(--accent-soft); padding: 3px 6px; border-radius: 4px; }
-.section-head { padding: 13px 22px; }
+.name-text code, td:first-child code { display: block; margin-top: 1px; }
+.summary { padding: 18px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.detail-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.type-tag {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--hue, var(--blue)) 12%, var(--panel));
+  color: var(--ink);
+  font-weight: 550;
+}
+.description { white-space: pre-line; margin: 11px 0 0; color: var(--muted); font-size: 13px; }
+.identity { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 12.5px; margin-top: 12px; }
+.identity code { color: var(--blue); background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; }
+.section-head { padding: 12px 20px; }
 .table-wrap { overflow-x: auto; border-bottom: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
-th, td { padding: 12px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
-th { font-weight: 500; background: var(--paper-2); color: var(--muted); font-size: 12px; padding-block: 9px; }
-th:first-child,td:first-child { padding-left: 23px; }
+th, td { padding: 10px 12px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; background: var(--paper-2); color: var(--muted); font-size: 11.5px; padding-block: 8px; }
+th:first-child,td:first-child { padding-left: 20px; }
 td:first-child { white-space: normal; min-width: 110px; overflow-wrap: anywhere; }
-td p { font-size: 12px; color: var(--muted); margin-top: 4px; }
-th:last-child,td:last-child { text-align: right; padding-right: 19px; }
+td p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+th:last-child,td:last-child { text-align: right; padding-right: 18px; }
 .struct-toggle { display: inline-flex; align-items: center; gap: 3px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .struct-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
 .struct-row { scroll-margin-block: 16px; }
 .struct-row td { border-top: 0; padding-block: 0 14px; white-space: normal; text-align: left; }
-.linked { display: grid; padding: 0 22px 20px; gap: 8px; }
-.linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; }
-.linked span { font-size: 12px; color: var(--muted); }
-.empty { text-align: center; padding: 30px 12px; }
+.linked { display: grid; padding: 0 20px 18px; gap: 7px; }
+.linked button { font-weight: 400; text-align: left; display: flex; align-items: center; gap: 8px; justify-content: space-between; overflow-wrap: anywhere; padding: 9px 12px; border-radius: 6px; }
+.linked button:hover { background: var(--accent-soft); border-color: var(--blue); }
+.rel-title, .rel-ends { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.linked span.rel-ends { font-size: 12px; color: var(--muted); }
+.empty { text-align: center; padding: 28px 12px; }
 .relations .catalog-bar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
 .relations .catalog-search { flex: 1 1 220px; max-width: 420px; min-width: 0; }
-.relations select { padding: 7px 8px; font-size: 13px; height: 36px; max-width: 142px; }
+.relations select { padding: 6px 8px; font-size: 12.5px; height: 38px; max-width: 146px; }
 .relations .catalog-bar select:has(option:not([value=""]):checked) { border-color: var(--blue); color: var(--blue); }
 .relations .catalog-bar .muted { margin-left: auto; }
-.quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 20px; font-size: 13px; color: var(--muted); }
-.quantities span { margin-right: 6px; }
-.quantities button { padding: 5px 9px; }
-.quantities small { margin-left: 4px; font-size: 12px; }
-.quantities [aria-pressed=true] { background: var(--accent-soft); color: var(--blue); border-color: currentColor; }
+.quantities { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 8px 16px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.quantities span { margin-right: 4px; }
+.quantities button { padding: 4px 8px; border-radius: 5px; font-size: 12px; }
+.quantities small { margin-left: 4px; font-size: 11.5px; }
+.quantities [aria-pressed=true] { background: var(--accent-soft); color: var(--blue); border-color: color-mix(in srgb, var(--blue) 28%, transparent); font-weight: 600; }
 .quantities [aria-pressed=true] small { color: inherit; }
 button.primary:disabled, button.text:disabled { opacity: .6; }
-.relations .name code { font-size: 11.5px; }
-.multiplicity { font-weight: 550; color: var(--blue); font-variant-numeric: tabular-nums; }
-.review { border-bottom: 1px solid var(--line); padding: 16px 20px; max-height: 42dvh; overflow: auto; font-size: 13px; }
+.relations .name-text code { font-size: 11px; }
+.multiplicity { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.review { border-bottom: 1px solid var(--line); padding: 14px 18px; max-height: 42dvh; overflow: auto; font-size: 12.5px; }
 .review header { display: flex; align-items: center; justify-content: space-between; }
 .review p { color: var(--muted); }
 .review-item { display: flex; flex-wrap: wrap; width: 100%; gap: 6px 14px; text-align: left; border: none; border-top: 1px solid var(--line); border-radius: 0; }
 .review-item > :first-child, .link-state.edited { color: var(--blue); }
 .relations .item, .relations .columns {
-  grid-template-columns: minmax(140px,1.34fr) minmax(125px,1.4fr) minmax(84px,.8fr) minmax(120px,1.3fr) minmax(76px,.76fr) minmax(64px,.6fr) 12px;
+  grid-template-columns: minmax(148px,1.4fr) minmax(130px,1.4fr) minmax(80px,.76fr) minmax(130px,1.35fr) minmax(76px,.76fr) minmax(64px,.6fr) 12px;
   column-gap: 12px;
 }
 @container (max-width: 824px) {

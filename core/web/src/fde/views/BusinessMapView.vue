@@ -277,9 +277,9 @@
               <p class="page-subtitle">这里展示已发布对象与实例入口。对象、属性和关系的改动统一保存在本体草稿中。</p>
             </div>
             <div class="page-actions">
-              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览</n-button>
-              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign' })">管理草稿</n-button>
-              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { add: 'entity' } })">＋ 新建对象</n-button>
+              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer', query: workspaceQuery(route.query) })">对象浏览</n-button>
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: workspaceQuery(route.query) })">管理草稿</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { ...workspaceQuery(route.query), add: 'entity' } })">＋ 新建对象</n-button>
             </div>
           </div>
           <div class="filter-row">
@@ -302,9 +302,14 @@
             <tbody>
               <tr v-for="entity in displayedEntities" :key="entity.name" @click="openEntity(entity.name)">
                 <td>
-                  <span class="table-name">{{ entity.alias || entity.name }}</span>
-                  <span class="table-alias">{{ entity.name }}</span>
-                  <div v-if="entity.description" class="table-desc">{{ entity.description }}</div>
+                  <div class="bm-cell-id">
+                    <OntologyBadge :kind="entity.name" :size="26" />
+                    <div>
+                      <span class="table-name">{{ entity.alias || entity.name }}</span>
+                      <span class="table-alias">{{ entity.name }}</span>
+                      <div v-if="entity.description" class="table-desc">{{ entity.description }}</div>
+                    </div>
+                  </div>
                 </td>
                 <td>{{ getSemanticLabel(entity.domain_label) }}</td>
                 <td><span :class="['table-tag', entity.lifecycle_state || 'missing']">{{ getSemanticLabel(entity.lifecycle_label) }}</span></td>
@@ -341,8 +346,8 @@
               <p class="page-subtitle">这里展示已发布关系。请在本体管理中编辑草稿。</p>
             </div>
             <div class="page-actions">
-              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: { category: 'relation' } })">管理草稿</n-button>
-              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { category: 'relation', add: 'relation' } })">＋ 新建关系</n-button>
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: { ...workspaceQuery(route.query), category: 'relation' } })">管理草稿</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { ...workspaceQuery(route.query), category: 'relation', add: 'relation' } })">＋ 新建关系</n-button>
             </div>
           </div>
           <div class="filter-row">
@@ -366,15 +371,20 @@
                   :class="{ selected: relationDetailVisible && selectedRelationKey === getRelationKey(relation) }"
                   @click="selectRelation(relation, $event)">
                   <td>
-                    <button type="button" class="table-name relation-open" aria-haspopup="dialog"
+                    <button type="button" class="table-name relation-open bm-inline-badge" aria-haspopup="dialog"
                       :aria-expanded="relationDetailVisible && selectedRelationKey === getRelationKey(relation)">
-                      {{ getRelationLabelGap(relation.name, '未命名关系') }}
+                      <OntologyBadge :kind="relation.key || relation.name" resource="relation" :size="22" />
+                      <span>{{ getRelationLabelGap(relation.name, '未命名关系') }}</span>
                     </button>
                   </td>
                   <td>
-                    <span>{{ getRelationLabelGap(relation.source, '缺少源对象中文名') }}</span>
-                    <span class="relation-arrow">→</span>
-                    <span>{{ getRelationLabelGap(relation.target, '缺少目标对象中文名') }}</span>
+                    <span class="bm-inline-badge">
+                      <OntologyBadge v-if="relation.source" :kind="relation.source" :size="18" />
+                      <span>{{ getRelationLabelGap(relation.source, '缺少源对象中文名') }}</span>
+                      <span class="relation-arrow">→</span>
+                      <OntologyBadge v-if="relation.target" :kind="relation.target" :size="18" />
+                      <span>{{ getRelationLabelGap(relation.target, '缺少目标对象中文名') }}</span>
+                    </span>
                   </td>
                   <td>{{ cardinalityLabel(relation.cardinality) }}</td>
                   <td><span :class="['table-tag', relation.discovery_mode]">{{ getRelationLabelGap(relation.discovery_mode_label, '缺少发现模式中文名') }}</span></td>
@@ -437,6 +447,11 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">行动类型 <span v-if="actionsResult.data" class="title-count">{{ actionCount }}</span></h1>
+              <p class="page-subtitle">定义对业务对象发起的受控写回操作、执行条件与绑定技能（Action Types）。</p>
+            </div>
+            <div class="page-actions">
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveBusinessMap', query: { ...workspaceQuery(route.query), page: 'logic' } })">业务逻辑</n-button>
+              <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: workspaceQuery(route.query) })">对象草稿</n-button>
             </div>
           </div>
           <div class="filter-row">
@@ -445,8 +460,11 @@
             <n-select v-model:value="selectedActionStatus" class="filter-select" :options="actionStatusOptions" />
           </div>
         </div>
-        <p v-if="actionsResult.state === ServiceStateEnum.Empty || (actionsResult.state === ServiceStateEnum.Ready && actionsResult.data?.total === 0)"
-          role="status" class="action-empty">{{ actionObjectType || actionKeyword || selectedActionStatus !== 'all' ? '没有符合筛选条件的行动类型。' : '当前模型暂无行动类型。' }}</p>
+        <div v-if="actionsResult.state === ServiceStateEnum.Empty || (actionsResult.state === ServiceStateEnum.Ready && actionsResult.data?.total === 0)"
+          role="status" class="action-empty">
+          <OntologyBadge resource="action" :size="30" />
+          <p>{{ actionObjectType || actionKeyword || selectedActionStatus !== 'all' ? '没有符合筛选条件的行动类型。' : '当前模型暂无已绑定的行动类型。可在模型包中声明 ActionDef 并关联目标对象与校验规则。' }}</p>
+        </div>
         <ServiceGapState
           v-else-if="actionsResult.state !== ServiceStateEnum.Ready || !actionsResult.data"
           :state="actionsResult.state"
@@ -457,9 +475,19 @@
             <thead><tr><th>行动</th><th>目标对象</th><th>绑定 Skill</th><th>状态</th></tr></thead>
             <tbody>
               <tr v-for="action in actionsResult.data.items" :key="action.name">
-                <td class="table-name">{{ action.name }}</td>
-                <td>{{ action.target_entity }}</td>
-                <td>{{ action.skill }}</td>
+                <td>
+                  <span class="bm-inline-badge table-name">
+                    <OntologyBadge :kind="action.name" resource="action" :size="22" />
+                    <span>{{ action.name }}</span>
+                  </span>
+                </td>
+                <td>
+                  <span class="bm-inline-badge">
+                    <OntologyBadge v-if="action.target_entity" :kind="action.target_entity" :size="18" />
+                    <span>{{ action.target_entity || '—' }}</span>
+                  </span>
+                </td>
+                <td><code>{{ action.skill }}</code></td>
                 <td><span :class="['table-status', action.status === 'bound' ? 'good' : 'bad']">{{ action.status }}</span></td>
               </tr>
             </tbody>
@@ -491,10 +519,12 @@ import {
   getInstanceGraph
 } from '../api/businessMap.api'
 import LogicWorkbench from '../components/LogicWorkbench.vue'
+import OntologyBadge from '../components/OntologyBadge.vue'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import GroupFilter from '../components/GroupFilter.vue'
 import AssetGroups from '../components/AssetGroups.vue'
 import { groupScope } from '../api/groups.api'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from '../components/ListPagination.vue'
 import { useForceGraph, type ForceNode, type ForceLink } from '../composables/useForceGraph'
 import {
@@ -948,35 +978,34 @@ void loadBizGraph()
 
 .definition-toolbar a:hover,
 .definition-toolbar a.router-link-active {
-  border-color: #E5E7EB;
-  background: #f6efe8;
-  color: var(--graph);
+  border-color: var(--line);
+  background: var(--accent-soft, #eff6ff);
+  color: var(--blue, #225bda);
 }
 
 .definition-toolbar a.definition-toolbar-home,
 .definition-toolbar a.definition-toolbar-journey {
-  border-color: #E5E7EB;
-  background: #f6efe8;
-  color: var(--graph);
+  border-color: var(--line);
+  background: var(--accent-soft, #eff6ff);
+  color: var(--blue, #225bda);
 }
 
 .definition-toolbar-spacer { flex: 1 1 auto; }
 
 .definition-toolbar a.definition-toolbar-secondary {
-  border-color: #E5E7EB;
-  color: var(--graph);
+  border-color: var(--line);
+  color: var(--blue, #225bda);
 }
 
 .definition-toolbar a.definition-toolbar-primary {
-  border-color: var(--graph);
-  background: var(--graph);
+  border-color: var(--blue, #225bda);
+  background: var(--blue, #225bda);
   color: #fff;
   padding-inline: 12px;
 }
 
 .definition-toolbar a.definition-toolbar-primary:hover {
-  border-color: #965f38;
-  background: #965f38;
+  filter: brightness(0.94);
   color: #fff;
 }
 
@@ -1094,7 +1123,7 @@ void loadBizGraph()
   z-index: var(--z-sticky);
   padding: var(--spacing-4) 0 var(--spacing-8);
   margin: calc(-1 * var(--spacing-12)) 0 var(--spacing-8);
-  background: var(--paper-2);
+  background: var(--paper);
 }
 
 .page-head {
@@ -1178,26 +1207,33 @@ void loadBizGraph()
 }
 
 .action-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   background: var(--panel);
   color: var(--muted);
   text-align: center;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 40px 14px;
-  font-size: 14px;
+  padding: 36px 16px;
+  font-size: 13px;
   margin: 12px 0;
 }
+.action-empty p { margin: 0; max-width: 480px; }
+.bm-cell-id { display: flex; align-items: flex-start; gap: 10px; }
+.bm-inline-badge { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-6); margin-bottom: var(--spacing-8); }
 .readonly-badge { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; }
-.filter-search { max-width: 200px; min-width: 140px; }
-.filter-select { width: 120px; }
-.filter-select.wide { width: 150px; }
+.filter-search { max-width: 220px; min-width: 150px; }
+.filter-select { width: 130px; }
+.filter-select.wide { width: 160px; }
 .filter-action { margin-left: auto; }
 
-.index-table { width: 100%; border-collapse: collapse; border-radius: 14px; background: var(--panel); font-size: 13px; overflow: hidden; }
-.index-table th { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); background: var(--line-soft); color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-align: left; text-transform: uppercase; }
-.index-table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
-.index-table tbody tr { cursor: pointer; transition: background 0.1s; &:hover { background: var(--line-soft); } }
+.index-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; overflow: hidden; }
+.index-table th { padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--paper-2); color: var(--muted); font-size: 11.5px; font-weight: 600; text-align: left; }
+.index-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.index-table tbody tr { cursor: pointer; transition: background 0.12s; &:hover { background: var(--accent-soft, #eff6ff); box-shadow: inset 3px 0 var(--blue, #225bda); } }
 .object-table { min-width: 920px; }
 .object-actions { min-width: 140px; white-space: nowrap; }.object-action { padding: 5px 7px; border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); background: var(--color-bg-container); color: var(--muted); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); cursor: pointer; }.object-action+.object-action { margin-left: 4px; }.object-action.primary { border-color: #b8d1da; background: #eef7f9; color: #176b87; }.object-action:hover { border-color: #9eabb3; }
 .table-name { color: var(--ink); font-weight: 700; }

@@ -83,14 +83,15 @@ type Document struct {
 }
 
 type Entity struct {
-	Key            string     `json:"key"`
-	Label          string     `json:"label"`
-	Description    string     `json:"description"`
-	PrimaryKeys    []string   `json:"primary_keys"`
-	PrimaryDisplay string     `json:"primary_display,omitempty"`
-	DataSource     string     `json:"data_source,omitempty"`
-	Properties     []Property `json:"properties"`
-	Changed        bool       `json:"changed"`
+	Key            string        `json:"key"`
+	Label          string        `json:"label"`
+	Description    string        `json:"description"`
+	PrimaryKeys    []string      `json:"primary_keys"`
+	PrimaryDisplay string        `json:"primary_display,omitempty"`
+	DataSource     string        `json:"data_source,omitempty"`
+	Properties     []Property    `json:"properties"`
+	Usages         []EntityUsage `json:"usages,omitempty"`
+	Changed        bool          `json:"changed"`
 }
 
 type Property struct {
@@ -152,6 +153,7 @@ type RelationUsage struct {
 
 type Service struct {
 	catalog snapshot.RelationCatalog
+	views   ViewStore
 	db      *sqlutil.DB
 	snap    snapshot.Provider
 }
@@ -230,14 +232,22 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 }
 
 func (s *Service) Read(ctx context.Context, tenant string) (*Document, error) {
+	return s.ReadForScope(ctx, tenant, "")
+}
+
+func (s *Service) ReadForScope(ctx context.Context, tenant, org string) (*Document, error) {
 	d, err := s.load(ctx, tenant)
 	if err != nil {
 		return nil, err
 	}
-	return s.designDocument(ctx, d), nil
+	return s.designDocumentForScope(ctx, d, tenant, org), nil
 }
 
 func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*Document, error) {
+	return s.ChangeForScope(ctx, tenant, "", user, c)
+}
+
+func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, c Change) (*Document, error) {
 	if strings.TrimSpace(user) == "" {
 		return nil, fmt.Errorf("%w: 缺少编辑人", ErrInvalid)
 	}
@@ -284,7 +294,7 @@ func (s *Service) Change(ctx context.Context, tenant, user string, c Change) (*D
 		return nil, ErrConflict
 	}
 	d.revision++
-	return s.designDocument(ctx, d), nil
+	return s.designDocumentForScope(ctx, d, tenant, org), nil
 }
 
 func nonempty(label, fallback string) string {
@@ -318,11 +328,12 @@ func (d *draft) document() *Document {
 		Entities: []Entity{}, Relations: []Relation{}, RemovedEntities: []string{}, RemovedRelations: []string{}}
 	doc.RelationPolicyEnabled = m.Governance != nil && strings.TrimSpace(m.Governance.RiskTier) != ""
 	doc.SampleModel = m.Source != nil && m.Source.Kind == "sample"
+	entityUsages := indexEntityUsages(m)
 	for key, e := range m.EntityTypes {
 		orig, exists := b.EntityTypes[key]
 		source, columns := entitySource(e)
 		item := Entity{Key: key, Label: nonempty(e.Alias, key), Description: e.Description, PrimaryDisplay: e.PrimaryDisplay, DataSource: source,
-			PrimaryKeys: append([]string{}, e.IdentityFields...), Properties: []Property{}, Changed: !exists || !sameDefinition(orig, e)}
+			PrimaryKeys: append([]string{}, e.IdentityFields...), Properties: []Property{}, Usages: entityUsages[key], Changed: !exists || !sameDefinition(orig, e)}
 		doc.Dirty = doc.Dirty || item.Changed
 		for name, p := range e.Properties {
 			label, desc := p.DisplayLabel, p.Description

@@ -18,6 +18,8 @@ const designRoot = "/api/cognitive/ontology-design"
 func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 	mux.HandleFunc("POST "+designRoot+"/join-tables", s.ontologyDesignHandler("", "generate-join"))
 	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
+	mux.HandleFunc("GET "+designRoot+"/precheck", s.ontologyDesignHandler("", "precheck"))
+	mux.HandleFunc("POST "+designRoot+"/publish", s.ontologyDesignHandler("", "publish"))
 	mux.HandleFunc("GET "+designRoot+"/export", s.ontologyDesignHandler("", "export"))
 	mux.HandleFunc("POST "+designRoot+"/reset", s.ontologyDesignHandler("", "reset"))
 	mux.HandleFunc("PATCH "+designRoot+"/relations/{key}/source", s.ontologyDesignHandler("relation_source", "update"))
@@ -37,7 +39,22 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 // (e.g. the entity and both relation endpoints). No second, racing list call.
 type designResponse struct {
 	*ontologydesign.Document
-	CanWrite bool `json:"can_write"`
+	CanWrite   bool `json:"can_write"`
+	CanPublish bool `json:"can_publish"`
+}
+
+type precheckResponse struct {
+	*ontologydesign.PrecheckReport
+	CanPublish bool `json:"can_publish"`
+}
+
+type publishResponse struct {
+	*ontologydesign.Document
+	CanWrite        bool   `json:"can_write"`
+	CanPublish      bool   `json:"can_publish"`
+	PreviousBase    string `json:"previous_base"`
+	PreviousVersion string `json:"previous_version"`
+	MigratedViews   int    `json:"migrated_views"`
 }
 
 // A nil *string alone cannot distinguish an omitted PATCH field from JSON
@@ -49,6 +66,10 @@ func (field *relationText) UnmarshalJSON(data []byte) error {
 	return json.Unmarshal(data, field.value)
 }
 
+func hasOntologyPublishPermission(r *http.Request) bool {
+	return hasFactoryPermission(r, "factory:publish") || hasFactoryPermission(r, "ontology:publish")
+}
+
 func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "private, no-store")
@@ -56,24 +77,27 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			writeJSONStatus(w, code, map[string]string{"message": msg})
 		}
 		ctx := r.Context()
-		tenant, actor := strings.TrimSpace(TenantID(ctx)), strings.TrimSpace(UserID(ctx))
-		if _, verified := authn.PrincipalFromContext(ctx); !verified && tenant == "" && actor == "" && OrgID(ctx) == "" {
+		tenant, org, actor := strings.TrimSpace(TenantID(ctx)), strings.TrimSpace(OrgID(ctx)), strings.TrimSpace(UserID(ctx))
+		if _, verified := authn.PrincipalFromContext(ctx); !verified && tenant == "" && actor == "" && org == "" {
 			if id, ok := s.localDemoID(w, r); ok {
-				tenant, actor = "local-demo:"+id, "demo:"+id
+				tenant, org, actor = "local-demo:"+id, "demo", "demo:"+id
 			}
 		}
 		if tenant == "" || actor == "" {
 			fail(http.StatusUnauthorized, "请登录后操作本体设计。")
 			return
 		}
-		canWrite := hasFactoryPermission(r, "factory:write")
-		if !hasFactoryPermission(r, "factory:read") || (action != "read" && !canWrite) {
-			fail(http.StatusForbidden, "当前账号无权执行该本体操作。")
-			return
-		}
 		service := s.deps.OntologyDesign
 		if service == nil {
 			fail(http.StatusServiceUnavailable, "本体设计服务未启用。")
+			return
+		}
+		canWrite := hasFactoryPermission(r, "factory:write")
+		canPublish := canWrite && hasOntologyPublishPermission(r) && service.CanPublish()
+		if !hasFactoryPermission(r, "factory:read") ||
+			(action != "read" && action != "precheck" && !canWrite) ||
+			(action == "publish" && !hasOntologyPublishPermission(r)) {
+			fail(http.StatusForbidden, "当前账号无权执行该本体操作。")
 			return
 		}
 
@@ -98,6 +122,57 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				return
 			}
 			err = createErr
+		case "precheck":
+			base := r.URL.Query().Get("base")
+			revision := 0
+			if rawRev := r.URL.Query().Get("revision"); rawRev != "" || base != "" {
+				parsed, parseErr := strconv.Atoi(rawRev)
+				if base == "" || parseErr != nil || parsed < 0 {
+					fail(http.StatusBadRequest, "预检前请确认草稿基线和修订号。")
+					return
+				}
+				revision = parsed
+			}
+			report, preErr := service.Precheck(ctx, tenant, org, base, revision)
+			if preErr == nil {
+				report.Ready = report.Dirty && report.BlockingCount == 0 && canPublish
+				writeJSONStatus(w, http.StatusOK, precheckResponse{PrecheckReport: report, CanPublish: canPublish})
+				return
+			}
+			err = preErr
+		case "publish":
+			if t, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); t != "application/json" {
+				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交发布请求。")
+				return
+			}
+			var body struct {
+				Base     string `json:"base"`
+				Revision *int   `json:"revision"`
+				Version  string `json:"version"`
+			}
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&body) != nil || decoder.Decode(new(any)) != io.EOF || body.Base == "" || body.Revision == nil || *body.Revision < 0 {
+				fail(http.StatusBadRequest, "请提供有效的草稿基线和修订号。")
+				return
+			}
+			outcome, pubErr := service.Publish(ctx, tenant, org, actor, ontologydesign.PublishRequest{
+				Base:     body.Base,
+				Revision: *body.Revision,
+				Version:  body.Version,
+			})
+			if pubErr == nil {
+				writeJSONStatus(w, http.StatusOK, publishResponse{
+					Document:        outcome.Document,
+					CanWrite:        canWrite,
+					CanPublish:      canPublish,
+					PreviousBase:    outcome.PreviousBase,
+					PreviousVersion: outcome.PreviousVersion,
+					MigratedViews:   outcome.MigratedViews,
+				})
+				return
+			}
+			err = pubErr
 		case "export":
 			base := r.URL.Query().Get("base")
 			revision, parseErr := strconv.Atoi(r.URL.Query().Get("revision"))
@@ -114,7 +189,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				return
 			}
 		case "read":
-			doc, err = service.Read(ctx, tenant)
+			doc, err = service.ReadForScope(ctx, tenant, org)
 		default:
 			if mediaType, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); mediaType != "application/json" {
 				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交本体定义。")
@@ -150,7 +225,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			if key != "" {
 				change.Key = key
 			}
-			doc, err = service.Change(ctx, tenant, actor, change)
+			doc, err = service.ChangeForScope(ctx, tenant, org, actor, change)
 		}
 		switch {
 		case err == nil:
@@ -158,7 +233,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			if action == "create" {
 				code = http.StatusCreated
 			}
-			writeJSONStatus(w, code, designResponse{doc, canWrite})
+			writeJSONStatus(w, code, designResponse{doc, canWrite, canPublish})
 		case errors.Is(err, ontologydesign.ErrConflict):
 			fail(http.StatusConflict, "其他人已保存修改或切换了本体版本。请刷新并核对后重试。")
 		case errors.Is(err, ontologydesign.ErrInvalid):

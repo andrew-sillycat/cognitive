@@ -9,12 +9,43 @@ import (
 )
 
 func (s *Service) designDocument(ctx context.Context, d *draft) *Document {
+	return s.designDocumentForScope(ctx, d, "", "")
+}
+
+func (s *Service) designDocumentForScope(ctx context.Context, d *draft, tenant, org string) *Document {
 	doc := d.document()
 	_, doc.CanGenerateJoinTable = s.catalog.(datasetWriter)
 	checks := snapshot.CheckRelationSources(ctx, d.model, s.catalog)
 	for i, r := range doc.Relations {
 		if check, ok := checks[r.Key]; ok {
 			doc.Relations[i].SourceCheck = &check
+		}
+	}
+	if s.views != nil && tenant != "" && org != "" {
+		if views, err := s.views.InspectViews(ctx, tenant, org, d.published, d.model); err == nil && len(views) > 0 {
+			byEntity := map[string][]EntityUsage{}
+			for _, v := range views {
+				role := "视图草稿"
+				if v.Published {
+					role = "已发布视图"
+				}
+				if len(v.BrokenFields) > 0 {
+					role += " · 字段受影响"
+				}
+				byEntity[v.Entity] = append(byEntity[v.Entity], EntityUsage{
+					Kind:   "view",
+					Key:    v.ID,
+					Label:  v.Name,
+					Role:   role,
+					Fields: v.Fields,
+					Broken: v.BrokenFields,
+				})
+			}
+			for i := range doc.Entities {
+				if vu := byEntity[doc.Entities[i].Key]; len(vu) > 0 {
+					doc.Entities[i].Usages = append(vu, doc.Entities[i].Usages...)
+				}
+			}
 		}
 	}
 	return doc

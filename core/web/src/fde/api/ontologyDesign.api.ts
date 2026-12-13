@@ -22,11 +22,21 @@ export interface DesignStruct extends Definition {
   changed: boolean
 }
 
+export interface EntityUsage {
+  kind: 'view' | 'interface' | 'logic' | 'action' | 'function' | 'journey' | 'event'
+  key: string
+  label: string
+  role?: string
+  fields?: string[]
+  broken?: string[]
+}
+
 export interface DesignEntity extends Definition {
   primary_keys: string[]
   primary_display?: string
   data_source?: string
   properties: DesignProperty[]
+  usages?: EntityUsage[]
   changed: boolean
 }
 
@@ -102,6 +112,7 @@ export interface OntologyDraft {
   base: string
   revision: number
   can_write: boolean
+  can_publish?: boolean
   dirty: boolean
   entities: DesignEntity[]
   relations: DesignRelation[]
@@ -206,6 +217,75 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...edit, base, revision })
   })
+}
+
+export interface DraftDiffItem {
+  kind: 'entity' | 'relation' | 'struct'
+  action: 'added' | 'modified' | 'deleted'
+  key: string
+  label: string
+  details?: string[]
+}
+
+export interface PrecheckGate {
+  id: string
+  label: string
+  status: 'passed' | 'warning' | 'blocked'
+  detail: string
+}
+
+export interface ViewImpact {
+  id: string
+  name: string
+  entity: string
+  entity_label: string
+  published: boolean
+  total_fields: number
+  broken_fields?: string[]
+  status: 'compatible' | 'impacted'
+}
+
+export interface PrecheckReport {
+  domain: string
+  current_version: string
+  suggested_version: string
+  base: string
+  revision: number
+  dirty: boolean
+  ready: boolean
+  can_publish: boolean
+  blocking_count: number
+  warning_count: number
+  diffs: DraftDiffItem[]
+  gates: PrecheckGate[]
+  view_impacts: ViewImpact[]
+  issues?: Array<{ severity: string; code: string; location: string; message: string }>
+  unscanned: string[]
+}
+
+export interface PublishOntologyResponse extends OntologyDraft {
+  previous_base: string
+  previous_version: string
+  migrated_views: number
+}
+
+export async function precheckOntologyDraft({ base, revision }: OntologyDraft): Promise<PrecheckReport> {
+  const reply = await request('/precheck?' + new URLSearchParams({ base, revision: String(revision) }))
+  return reply.json()
+}
+
+export async function publishOntologyDraft({ base, revision }: OntologyDraft, version?: string): Promise<PublishOntologyResponse> {
+  const reply = await request('/publish', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, revision, ...(version ? { version } : {}) }),
+  })
+  const doc = await reply.json()
+  if (doc && doc.structs === undefined && doc.removed_structs === undefined) {
+    doc.structs = []
+    doc.removed_structs = []
+  }
+  return doc
 }
 
 export async function downloadOntologyDraft({ base, revision }: OntologyDraft) {

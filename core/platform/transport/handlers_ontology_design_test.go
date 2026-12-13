@@ -176,4 +176,26 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	if err := db.QueryRow("SELECT tenant_id, changed_by FROM ontology_design_draft").Scan(&tenant, &changedBy); err != nil || tenant != "A" || changedBy != "alice" {
 		t.Fatalf("wrong editor: %v %q %q", err, tenant, changedBy)
 	}
+
+	// Precheck is available to authors, while Publish enforces a separate publish permission boundary.
+	precheckURL := "/precheck?base=" + first.Base + "&revision=16"
+	if raw := call(author, "GET", precheckURL, "", 200); !strings.Contains(raw, `"dirty":true`) || !strings.Contains(raw, `"can_publish":false`) {
+		t.Fatalf("unexpected author precheck: %s", raw)
+	}
+	pubBody := body(map[string]any{"revision": 16, "version": "1.1"})
+	call(author, "POST", "/publish", pubBody, 403)
+
+	publisher := authn.Principal{TenantID: "A", Subject: "carol", Permissions: []string{"ontology:read", "ontology:write", "ontology:publish"}}
+	if raw := call(publisher, "GET", precheckURL, "", 200); !strings.Contains(raw, `"can_publish":true`) || !strings.Contains(raw, `"ready":true`) {
+		t.Fatalf("unexpected publisher precheck: %s", raw)
+	}
+	call(publisher, "POST", "/publish", body(map[string]any{"revision": 15, "version": "1.1"}), 409)
+	publishedRaw := call(publisher, "POST", "/publish", pubBody, 200)
+	var published publishResponse
+	if err := json.Unmarshal([]byte(publishedRaw), &published); err != nil {
+		t.Fatal(err)
+	}
+	if published.Version != "1.1" || published.Dirty || published.Revision != 0 || published.Base == first.Base || len(base.CurrentModel().EntityTypes) != 2 {
+		t.Fatalf("publish did not replace live model cleanly: %+v", published)
+	}
 }
