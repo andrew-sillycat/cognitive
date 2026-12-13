@@ -10,23 +10,149 @@
       <section aria-label="方向与数量关系">
         <header><h3>方向与数量关系</h3><span>{{ directionLabel(relation.direction) }}</span></header>
         <div class="diagram">
-          <template v-for="(side, i) in sides" :key="side">
-            <div v-if="i" class="connector">
+          <div class="endpoint">
+            <small>起点{{ endpointKeys(relation, 'source').length > 1 ? ' · 联合类型' : '' }}</small>
+            <button v-for="key in endpointKeys(relation, 'source')" :key="key" :disabled="!entities.has(key)" @click="emit('entity', key)">
+              <OntologyBadge :kind="key" :size="24" />
+              <span class="ep-copy">
+                <span class="ep-title"><strong>{{ label(key) }}</strong><code v-if="label(key) !== key">{{ key }}</code></span>
+                <small v-if="entityKeys(key)" class="ep-pk">主键 <code>{{ entityKeys(key) }}</code><template v-if="entityDataSource(key)"> · 表 <code>{{ entityDataSource(key) }}</code></template></small>
+              </span>
+            </button>
+          </div>
+
+          <div class="bridge-stage">
+            <div class="connector">
               <b>{{ cardinalityLabel(relation.cardinality) }}</b>
-              <svg aria-hidden="true" viewBox="0 0 100 12">
-                <path d="M0 6h99"/>
-                <path v-if="relation.direction === 'directed' || relation.direction === 'bidirectional'" d="M92 1l7 5-7 5"/>
-                <path v-if="relation.direction === 'bidirectional'" d="M8 1l-7 5 7 5"/>
+              <svg aria-hidden="true" viewBox="0 0 320 14">
+                <path d="M1 7h318"/>
+                <path v-if="relation.direction === 'directed' || relation.direction === 'bidirectional'" d="M311 2l8 5-8 5"/>
+                <path v-if="relation.direction === 'bidirectional'" d="M9 2l-8 5 8 5"/>
               </svg>
             </div>
-            <div class="endpoint">
-              <small>{{ i ? '终点' : '起点' }}{{ endpointKeys(relation, side).length > 1 ? ' · 联合类型' : '' }}</small>
-              <button v-for="key in endpointKeys(relation, side)" :key="key" :disabled="!entities.has(key)" @click="emit('entity', key)">
-                <OntologyBadge :kind="key" :size="22" />
-                <strong>{{ label(key) }}</strong><code v-if="label(key) !== key">{{ key }}</code>
-              </button>
+
+            <div class="datasource-node" :class="[carrierKind, { unbound: source === 'unconfigured' }]" aria-label="中间数据源与映射载体">
+              <div class="ds-head">
+                <span class="ds-badge">
+                  <OntologyBadge v-if="mapping?.mode === 'backing_object' && mapping.bridge_entity" :kind="mapping.bridge_entity" :size="18" />
+                  <svg v-else class="ds-icon" aria-hidden="true" viewBox="0 0 20 20">
+                    <ellipse cx="10" cy="4.5" rx="6.5" ry="2.5" />
+                    <path d="M3.5 4.5v5.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V4.5M3.5 10v5.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V10" />
+                  </svg>
+                  <span>{{ carrierTitle }}</span>
+                </span>
+                <span v-if="checkBadge" class="ds-status" :class="checkBadge.tone">{{ checkBadge.text }}</span>
+              </div>
+
+              <!-- Join Table Backing Datasource -->
+              <template v-if="mapping?.mode === 'join_table'">
+                <div class="ds-main">
+                  <span class="ds-caption">数据集 / 中间表</span>
+                  <code class="ds-name">{{ mapping.dataset || '未命名关联表' }}</code>
+                </div>
+                <div class="ds-cols">
+                  <div class="ds-col">
+                    <small>← 起点外键列</small>
+                    <code>{{ mapping.source_field || '—' }}</code>
+                    <span v-if="pkSummary('source')" class="pk-ref">映射 {{ pkSummary('source') }}</span>
+                  </div>
+                  <div class="ds-col right">
+                    <small>终点外键列 →</small>
+                    <code>{{ mapping.target_field || '—' }}</code>
+                    <span v-if="pkSummary('target')" class="pk-ref">映射 {{ pkSummary('target') }}</span>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Backing Bridge Object -->
+              <template v-else-if="mapping?.mode === 'backing_object'">
+                <div class="ds-main">
+                  <span class="ds-caption">桥接业务对象</span>
+                  <button type="button" class="ds-entity-link" :disabled="!entities.has(mapping.bridge_entity || '')" @click="emit('entity', mapping.bridge_entity!)">
+                    <strong>{{ label(mapping.bridge_entity || '') }}</strong>
+                    <code>{{ mapping.bridge_entity }}</code>
+                  </button>
+                </div>
+                <div class="ds-cols">
+                  <div class="ds-col">
+                    <small>← 起点关系 (N:1)</small>
+                    <code>{{ mapping.source_link || '—' }}</code>
+                  </div>
+                  <div class="ds-col right">
+                    <small>终点关系 (N:1) →</small>
+                    <code>{{ mapping.target_link || '—' }}</code>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Foreign Key Direct Mapping -->
+              <template v-else-if="mapping?.mode === 'foreign_key'">
+                <div class="ds-main" v-if="fkCarrierSource">
+                  <span class="ds-caption">承载数据表</span>
+                  <code class="ds-name">{{ fkCarrierSource }}</code>
+                </div>
+                <div class="ds-cols">
+                  <div class="ds-col">
+                    <small>← 起点关联列</small>
+                    <code>{{ relation.source }}.{{ mapping.source_field || '—' }}</code>
+                  </div>
+                  <div class="ds-col right">
+                    <small>终点关联列 →</small>
+                    <code>{{ relation.target }}.{{ mapping.target_field || '—' }}</code>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Derived / API / Manual / Unconfigured -->
+              <template v-else>
+                <div class="ds-cols">
+                  <div class="ds-col">
+                    <small>← 起点标识键</small>
+                    <code>{{ pkSummary('source') || '起点主键' }}</code>
+                  </div>
+                  <div class="ds-col right">
+                    <small>终点标识键 →</small>
+                    <code>{{ pkSummary('target') || '终点主键' }}</code>
+                  </div>
+                </div>
+                <p class="ds-hint">
+                  {{ source !== 'unconfigured' ? sourceHelp[source] : (relation.cardinality === 'M:N' ? '多对多关系需绑定含双端主键列的中间关联表或桥接对象。' : '尚未绑定外键列或关联数据集。') }}
+                </p>
+              </template>
+
+              <div v-if="relation.relation_properties?.length" class="ds-props">
+                <small>表内载荷属性 ({{ relation.relation_properties.length }})</small>
+                <div class="ds-prop-chips">
+                  <code v-for="rp in relation.relation_properties.slice(0, 4)" :key="rp.name" class="ds-prop-chip">
+                    {{ rp.name }}<em v-if="relation.identity_props?.includes(rp.name)">*</em>
+                  </code>
+                  <span v-if="relation.relation_properties.length > 4" class="ds-more">+{{ relation.relation_properties.length - 4 }}</span>
+                </div>
+              </div>
+
+              <div class="ds-foot">
+                <small v-if="sampleSummary" class="ds-sample">{{ sampleSummary }}</small>
+                <button
+                  type="button"
+                  class="ds-jump"
+                  @click="source === 'unconfigured' && canChoose ? emit('choose-method') : (tab = 'sources')"
+                >
+                  {{ source === 'unconfigured' && canChoose ? '绑定中间数据源 ↗' : '数据源与列映射 ↗' }}
+                </button>
+              </div>
             </div>
-          </template>
+          </div>
+
+          <div class="endpoint">
+            <small>终点{{ endpointKeys(relation, 'target').length > 1 ? ' · 联合类型' : '' }}</small>
+            <button v-for="key in endpointKeys(relation, 'target')" :key="key" :disabled="!entities.has(key)" @click="emit('entity', key)">
+              <OntologyBadge :kind="key" :size="24" />
+              <span class="ep-copy">
+                <span class="ep-title"><strong>{{ label(key) }}</strong><code v-if="label(key) !== key">{{ key }}</code></span>
+                <small v-if="entityKeys(key)" class="ep-pk">主键 <code>{{ entityKeys(key) }}</code><template v-if="entityDataSource(key)"> · 表 <code>{{ entityDataSource(key) }}</code></template></small>
+              </span>
+            </button>
+          </div>
         </div>
         <div class="directions">
           <div v-for="rev in [false,true]" :key="String(rev)">
@@ -140,7 +266,14 @@ const tab = ref<keyof typeof tabs | 'governance'>('overview')
 const legs = computed(() => new Map(props.draft.relations.map(r => [r.key, r])))
 const route = useRoute()
 const entities = computed(() => new Map(props.draft.entities.map(e => [e.key, e.label])))
+const entityDefs = computed(() => new Map(props.draft.entities.map(e => [e.key, e])))
 const label = (k: string) => entities.value.get(k) ?? k
+const entityKeys = (k: string) => entityDefs.value.get(k)?.primary_keys.join(' + ') || ''
+const entityDataSource = (k: string) => entityDefs.value.get(k)?.data_source || ''
+const pkSummary = (side: 'source' | 'target') => {
+  const pks = [...new Set(endpointKeys(props.relation, side).map(entityKeys).filter(Boolean))]
+  return pks.join(' / ')
+}
 const sides = ['source', 'target'] as const
 const canChoose = computed(() => props.draft.relation_design && props.draft.can_write && !props.relation.readonly &&
   !props.relation.structure_lock && !props.relation.usages?.length && props.relation.discovery !== 'explicit_human_only' &&
@@ -159,6 +292,37 @@ const explanation = computed(() => {
   return cardinalityDescription(r.cardinality, single ? label(r.source) : '起点对象', single ? label(r.target) : '终点对象')
 })
 const mapping = computed(() => props.relation.mapping)
+const carrierKind = computed(() => mapping.value?.mode || source.value)
+const carrierTitle = computed(() => {
+  switch (mapping.value?.mode) {
+    case 'join_table': return '中间关联表 · Join Table'
+    case 'backing_object': return '中间桥接对象 · Backing Object'
+    case 'foreign_key': return '外键直连映射 · Foreign Key'
+    default:
+      return source.value !== 'unconfigured' ? `关系供给载体 · ${sources[source.value]}` : '中间数据源 · 待绑定'
+  }
+})
+const fkCarrierSource = computed(() => {
+  if (mapping.value?.mode !== 'foreign_key') return ''
+  return entityDataSource(props.relation.source) || entityDataSource(props.relation.target)
+})
+const checkBadge = computed<{ text: string; tone: string } | undefined>(() => {
+  const st = props.relation.source_check?.status
+  if (st === 'checked') return { text: '✓ 已核验', tone: 'ok' }
+  if (st === 'empty') return { text: '空表就绪', tone: 'neutral' }
+  if (st === 'warning') return { text: '待复核', tone: 'warn' }
+  if (st === 'blocked' && mapping.value?.mode) return { text: '映射待修正', tone: 'warn' }
+  return undefined
+})
+const sampleSummary = computed(() => {
+  const detail = props.relation.source_check?.detail || ''
+  if (props.relation.source_check?.status === 'checked') {
+    const m = detail.match(/来源共\s*\d+\s*行/)
+    return m ? `${m[0]} · 列映射已通过` : '列映射及样本已校验'
+  }
+  if (props.relation.source_check?.status === 'empty') return '表结构有效（当前 0 行样本）'
+  return ''
+})
 const useLabel = (role: string) => role === 'reads' ? '读取' : role === 'writes' ? '写入' : '规则引用'
 const reverse = ref(false)
 const pathSymbol = computed(() => directionSymbol(props.relation.direction))
@@ -202,20 +366,194 @@ nav [aria-current] { color: var(--blue); border-color: currentColor; font-weight
 }
 .diagram {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(72px,18%) minmax(0,1fr);
-  align-items: center;
+  grid-template-columns: minmax(175px, 0.92fr) minmax(245px, 1.35fr) minmax(175px, 0.92fr);
+  align-items: stretch;
   gap: 12px;
   margin: 14px 0;
-  padding: 14px;
+  padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: radial-gradient(circle at 1px 1px, var(--line) 0.65px, transparent 1px) 0 0 / 15px 15px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 1px 1px, var(--line) 0.7px, transparent 1px) 0 0 / 15px 15px;
 }
-.endpoint { display: grid; gap: 6px; align-self: stretch; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); border-radius: 7px; }
-.endpoint button, .property span:first-child, .hop-end { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
-strong { font-size: 15px; }
-.connector { color: var(--blue); text-align: center; }
-.connector svg { display: block; stroke: currentColor; fill: none; width: 100%; margin-top: 4px; }
+.endpoint {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 8px;
+  min-width: 0;
+}
+.endpoint button {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper-2, rgba(148, 163, 184, 0.07));
+  width: 100%;
+  min-width: 0;
+  text-decoration: none;
+}
+.endpoint button:hover:not(:disabled) {
+  border-color: var(--blue);
+  text-decoration: none;
+}
+.ep-copy { display: grid; gap: 2px; min-width: 0; }
+.ep-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
+.ep-pk { font-size: 11px; color: var(--muted); }
+.ep-pk code { font-size: 11px; color: var(--ink); }
+.property span:first-child, .hop-end { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
+strong { font-size: 14px; }
+.bridge-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.connector { color: var(--blue); text-align: center; font-size: 12.5px; }
+.connector svg { display: block; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; width: 100%; height: auto; margin-top: 3px; }
+.datasource-node {
+  display: grid;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid color-mix(in srgb, var(--blue) 34%, var(--line));
+  border-top: 3px solid var(--blue);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  min-width: 0;
+}
+.datasource-node.unbound {
+  border-style: dashed;
+  border-top-width: 2px;
+  border-color: var(--line);
+  box-shadow: none;
+}
+.ds-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.ds-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.6;
+  flex: none;
+}
+.ds-status {
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+.ds-status.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.ds-status.warn {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+.ds-status.neutral {
+  color: var(--muted);
+  background: var(--paper-2, rgba(148, 163, 184, 0.1));
+}
+.ds-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft, rgba(34, 91, 218, 0.08));
+}
+.ds-caption { font-size: 11px; color: var(--muted); }
+.ds-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.ds-entity-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.ds-entity-link strong { font-size: 13px; }
+.ds-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ds-col {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2, rgba(148, 163, 184, 0.06));
+  min-width: 0;
+}
+.ds-col.right { text-align: right; }
+.ds-col small { font-size: 10.5px; }
+.ds-col code { color: var(--ink); font-weight: 600; font-size: 11.5px; }
+.pk-ref { font-size: 10.5px; color: var(--muted); }
+.ds-hint { margin-top: 0; font-size: 11.5px; line-height: 1.45; }
+.ds-props {
+  display: grid;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+}
+.ds-props small { font-size: 11px; }
+.ds-prop-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ds-prop-chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--paper-2, rgba(148, 163, 184, 0.08));
+  color: var(--ink);
+  font-size: 11px;
+}
+.ds-prop-chip em { font-style: normal; color: var(--blue); margin-left: 2px; }
+.ds-more { font-size: 11px; color: var(--muted); align-self: center; }
+.ds-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.ds-sample { font-size: 11px; color: #059669; }
+.ds-jump { margin-left: auto; font-size: 12px; font-weight: 560; }
+@container (max-width: 760px) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .ds-col.right { text-align: left; }
+}
 .property, .hop { display: grid; grid-template-columns: 1.25fr 1fr .7fr; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .property span:last-child { text-align: right; }
 .hop { width: 100%; grid-template-columns: 1fr 1.3fr 1fr; color: var(--ink); }

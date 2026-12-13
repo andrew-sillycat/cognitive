@@ -116,7 +116,10 @@
                 <span class="from"><OntologyBadge v-if="endpointKeys(item, 'source')[0]" :kind="endpointKeys(item, 'source')[0]" :size="18" /><span>{{ endpoint(item, 'source') }}</span></span>
                 <span class="multiplicity" :title="directionLabel(item.direction)">{{ cardinalityLabel(item.cardinality) }}</span>
                 <span class="to"><OntologyBadge v-if="endpointKeys(item, 'target')[0]" :kind="endpointKeys(item, 'target')[0]" :size="18" /><span>{{ endpoint(item, 'target') }}</span></span>
-                <span class="method" :title="item.mapping?.dataset || item.mapping?.bridge_entity || ''">{{ methodLabel(item) }}</span>
+                <span class="method" :title="item.mapping?.dataset || item.mapping?.bridge_entity || ''">
+                  <span>{{ methodLabel(item) }}</span>
+                  <small v-if="methodCarrier(item)" class="method-sub">{{ methodCarrier(item) }}</small>
+                </span>
                 <span class="link-state" :class="{ edited: item.changed }">{{ relationStatus(item) }}</span>
               </template>
               <template v-else>
@@ -457,6 +460,14 @@ const list = (which: CatalogKind): Entry[] => (which === 'struct' ? draft.value?
 const entityLabels = computed(() => new Map(draft.value?.entities.map(e => [e.key, e.label])))
 const endpoint = (r: DesignRelation, side: 'source' | 'target') =>
   endpointKeys(r, side).map(k => entityLabels.value.get(k) ?? k).join(' / ')
+function methodCarrier(r: DesignRelation): string {
+  const m = r.mapping
+  if (!m) return ''
+  if (m.mode === 'join_table') return m.dataset || ''
+  if (m.mode === 'backing_object') return m.bridge_entity || ''
+  if (m.mode === 'foreign_key' && m.source_field) return `${m.source_field}→${m.target_field || ''}`
+  return ''
+}
 const hasFilters = computed(() => !!filters[kind.value].trim() || (kind.value === 'relation' && Object.values(filters.links).some(Boolean)))
 function clearLinkFilters() {
   filters.relation = ''
@@ -941,6 +952,8 @@ th:last-child,td:last-child { text-align: right; padding-right: 18px; }
 .quantities [aria-pressed=true] small { color: inherit; }
 button.primary:disabled, button.text:disabled { opacity: .6; }
 .relations .name-text code { font-size: 11px; }
+.method { display: grid; gap: 1px; min-width: 0; }
+.method-sub { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .multiplicity { font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
 .review { border-bottom: 1px solid var(--line); padding: 14px 18px; max-height: 42dvh; overflow: auto; font-size: 12.5px; }
 .review header { display: flex; align-items: center; justify-content: space-between; }
