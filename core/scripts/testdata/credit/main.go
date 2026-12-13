@@ -3,7 +3,6 @@ package main
 
 import (
 	"context"
-	"crypto/sha256"
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/datasupply/domain"
@@ -13,6 +12,7 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
+	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/loader"
@@ -21,7 +21,6 @@ import (
 	"dintal.io/ontology/store/sqlite"
 	"embed"
 	"encoding/csv"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -89,6 +88,11 @@ func extraObjectProps(id string) map[string]any {
 		}
 	case "FIN-A":
 		return map[string]any{
+			"provenance": map[string]any{
+				"facility_id": "M40 · 融资申请表 1 页", "scope": "M40 · 融资申请表 1 页",
+				"exposure_amount_fen": sceneview.EvidenceAnchor{Code: "M41", Title: "融资敞口测算表", Page: 2, Locator: "表 1 风险敞口", Quote: "本笔敞口 4,500 万元"},
+				"nominal_amount_fen":  "M40 · 融资申请表 2 页", "margin_ratio_bps": "M41 · 保证金测算表 2 页",
+			},
 			"scope":               "apply_this_case",
 			"exposure_amount_fen": int64(4500000000),
 			"nominal_amount_fen":  int64(5000000000),
@@ -96,10 +100,22 @@ func extraObjectProps(id string) map[string]any {
 		}
 	case "ASSET-A":
 		return map[string]any{
+			"lease_info": map[string]any{"is_leased": true, "lessee_name": "样例·星桥供应链", "lease_end_date": "2028-12-31", "has_waiver_letter": false},
+			"provenance": map[string]any{
+				"asset_cert_no": "M51 · 不动产权证书 1 页", "lien_rank": "M57 · 抵押登记 2 页", "discount_cap_bps": "M56 · 折扣上限 4 页",
+				"appraised_value_fen":  sceneview.EvidenceAnchor{Code: "M56", Title: "押品评估报告底稿", Page: 3, Locator: "表 2-1 评估净值栏", Quote: "厂房评估净值 6,000 万元"},
+				"lease_info.is_leased": "M77 · 厂房租约 1 页", "lease_info.lessee_name": "M77 · 厂房租约 1 页", "lease_info.lease_end_date": "M77 · 厂房租约 2 页", "lease_info.has_waiver_letter": "M78 · 破租承诺函未收齐",
+			},
 			"collateral_kind":     "industrial_plant",
 			"appraised_value_fen": int64(6000000000),
 			"discount_cap_bps":    7000,
 			"lien_rank":           1,
+		}
+	case "ASSET-B":
+		return map[string]any{
+			"collateral_kind": "commercial_realty", "appraised_value_fen": int64(2400000000), "discount_cap_bps": 6000, "lien_rank": 2,
+			"lease_info": map[string]any{"is_leased": true, "lessee_name": "样例·青川制造", "lease_end_date": "2027-12-31", "has_waiver_letter": true},
+			"evidence":   map[string]string{"asset_cert_no": "M51 · 不动产权证书 2 页", "appraised_value_fen": "M56 · 商铺评估底稿 4 页", "lien_rank": "M57 · 抵押登记 3 页", "lease_info.is_leased": "M77 · 商铺租约 1 页", "lease_info.has_waiver_letter": "M78 · 破租承诺函 1 页"},
 		}
 	case "CON-A":
 		return map[string]any{
@@ -122,11 +138,7 @@ type seededRuleSpec struct {
 	Activate bool
 }
 
-func seedRuleLogicAssets(ctx context.Context, logicStore *logicassets.Store) {
-	nsBytes, err := json.Marshal([]string{"", "", "enterprise", ""})
-	check(err)
-	nsSum := sha256.Sum256(nsBytes)
-	space := hex.EncodeToString(nsSum[:])
+func seedRuleLogicAssets(ctx context.Context, logicStore *logicassets.Store, space string) {
 	rt := &logicruntime.Runtime{Store: logicStore}
 
 	specs := []seededRuleSpec{
@@ -474,11 +486,10 @@ func seedActionContracts(ctx context.Context, design *ontologydesign.Service, te
 }
 
 func enterpriseNamespace() string {
-	nsBytes, err := json.Marshal([]string{"", "", "enterprise", ""})
-	check(err)
-	nsSum := sha256.Sum256(nsBytes)
-	return hex.EncodeToString(nsSum[:])
+	return sceneview.Scope{}.Namespace()
 }
+
+var creditScope = sceneview.Scope{Tenant: "synthetic-credit", Org: "demo"}
 
 func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.Service, vtSvc *valuetypes.Service, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
 	ifaceChanges := []ontologydesign.Change{
@@ -603,6 +614,8 @@ func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.
 	}
 	for _, vt := range vts {
 		_, err = vtSvc.Create(ctx, ns, vt)
+		check(err)
+		_, err = vtSvc.Create(ctx, creditScope.Namespace(), vt)
 		check(err)
 	}
 	return doc
@@ -780,6 +793,8 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 		check(saveErr)
 		if saved.Spec.ID == "calc_collateral_ltv_bps" {
 			savedLtv = saved
+			_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), actor, fd, true)
+			check(saveErr)
 		}
 	}
 	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{
@@ -791,6 +806,48 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 		log.Fatalf("unexpected seeded function test output: %#v", testRes.Outputs)
 	}
 	return doc
+}
+
+func seedSceneViews(ctx context.Context, service *sceneview.Service) {
+	catalog, err := service.Read(ctx, creditScope, true)
+	check(err)
+	threshold := int64(7000)
+	columns := []string{"facility_id", "scope", "exposure_amount_fen", "margin_ratio_bps"}
+	assets := []string{"asset_cert_no", "collateral_kind", "appraised_value_fen", "discount_cap_bps", "lien_rank"}
+	party := []string{"credit_code", "legal_name", "ownership_nature", "net_assets_fen"}
+	changes := []sceneview.Change{
+		{ID: "credit-facility-review", Name: "授信押品与敞口复核台", Entity: "CreditFacility",
+			Queue: &sceneview.QueueSpec{Columns: columns, Controls: []string{"scope"}, SortField: "exposure_amount_fen", SortDir: "desc"},
+			Perspectives: []sceneview.Perspective{
+				{ID: "exposure-collateral", Name: "敞口与增信押品", Fields: append(slices.Clone(columns), "nominal_amount_fen"), Links: []sceneview.LinkSection{
+					{ID: "collateral", Label: "增信押品", Relation: "facility_mitigation", Direction: "inverse", TargetEntity: "CollateralAsset", Fields: assets},
+				}},
+				{ID: "borrower-guarantee", Name: "借款主体与外部担保", Fields: []string{"facility_id", "scope", "nominal_amount_fen"}, Links: []sceneview.LinkSection{
+					{ID: "borrower", Label: "借款主体", Relation: "credit_obligation", Direction: "inverse", TargetEntity: "Organization", Fields: party},
+					{ID: "guarantor", Label: "本笔融资的外部增信担保方", Relation: "facility_mitigation", Direction: "inverse", TargetEntity: "Organization", Fields: party},
+				}},
+			},
+			Checks: []sceneview.CheckSpec{
+				{ID: "ltv", Label: "敞口抵质押率", Kind: "function", Ref: "calc_collateral_ltv_bps", ThresholdBps: &threshold, Inputs: map[string]string{"exposure_amount_fen": "$primary.exposure_amount_fen", "appraised_value_fen": "$link.collateral.appraised_value_fen"}},
+				{ID: "ltv-rule", Label: "押品覆盖率门禁", Kind: "rule", Ref: "RULE_FACILITY_COLLATERAL_LTV", Inputs: map[string]string{"exposure_amount_fen": "$primary.exposure_amount_fen", "appraised_value_fen": "$link.collateral.appraised_value_fen", "lien_rank": "$link.collateral.lien_rank"}},
+			}, Actions: []string{"confirm_collateral_ltv_margin"},
+		},
+		{ID: "collateral-instance-review", Name: "抵质押物实地与顺位核查台", Entity: "CollateralAsset",
+			Queue: &sceneview.QueueSpec{Columns: assets, Controls: []string{"collateral_kind"}},
+			Perspectives: []sceneview.Perspective{
+				{ID: "lease", Name: "实地租赁核查", Fields: []string{"asset_cert_no", "collateral_kind", "lease_info.is_leased", "lease_info.lessee_name", "lease_info.lease_end_date", "lease_info.has_waiver_letter"}},
+				{ID: "rank", Name: "顺位与关联融资", Fields: assets, Links: []sceneview.LinkSection{{ID: "facility", Label: "关联融资", Relation: "facility_mitigation", Direction: "forward", TargetEntity: "CreditFacility", Fields: columns}}},
+			}, Checks: []sceneview.CheckSpec{{ID: "waiver", Kind: "builtin", Ref: "lease_waiver", Label: "破租承诺函核查"}, {ID: "rank", Kind: "builtin", Ref: "lien_rank", Label: "顺位核查"}},
+		},
+	}
+	for _, change := range changes {
+		if slices.ContainsFunc(catalog.Views, func(view sceneview.View) bool { return view.ID == change.ID }) {
+			continue
+		}
+		change.Action, change.Source, change.Base = "publish", "instances", catalog.Base
+		catalog, err = service.Change(ctx, creditScope, change)
+		check(err)
+	}
 }
 
 func main() {
@@ -820,11 +877,12 @@ func main() {
 	design, err := ontologydesign.New(ctx, db, "sqlite", snapshot.NewLive(m))
 	check(err)
 	design.WithRelationCatalog(repo)
-	const tenant = "synthetic-credit"
+	tenant := creditScope.Tenant
 	doc, err := design.Read(ctx, tenant)
 	check(err)
 	types := map[string]string{}
-	for _, row := range rows("objects.csv", "id,type,name") {
+	objects := append(rows("objects.csv", "id,type,name"), []string{"ASSET-B", "CollateralAsset", "样例·二号商铺"})
+	for _, row := range objects {
 		id, t, name := row[0], row[1], row[2]
 		keys := m.EntityTypes[t].IdentityFields
 		if id == "" || types[id] != "" || len(keys) != 1 || !strings.HasPrefix(name, "样例·") {
@@ -832,10 +890,14 @@ func main() {
 		}
 		types[id] = t
 		props := map[string]any{keys[0]: id, "name": name}
+		if t == "Organization" {
+			props["legal_name"] = name
+		}
 		maps.Copy(props, extraObjectProps(id))
 		check(store.Put(ctx, &registry.Entity{ID: id, EntityType: t, TenantID: tenant, SourceID: "objects.csv", IdentityFields: map[string]any{keys[0]: id}, Props: props, LifecycleState: registry.LifecycleActive}))
 	}
 	edges := rows("relations.csv", "relation,source,target,decision")
+	edges = append(edges, []string{"facility_mitigation", "ORG-B", "FIN-A", "synthetic-approved"})
 	matched := 0
 	for _, r := range m.Relations {
 		ds, err := domain.NewDataset("demo_"+r.Type, "ds_local_upload", "合成·"+r.Alias, domain.KindFile)
@@ -879,9 +941,13 @@ func main() {
 		ref := fmt.Sprintf("relations.csv:%d", i+2)
 		check(store.PutRelation(ctx, &registry.RelationInstance{ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive}))
 	}
-	seedRuleLogicAssets(ctx, logicStore)
+	seedRuleLogicAssets(ctx, logicStore, enterpriseNamespace())
+	seedRuleLogicAssets(ctx, logicStore, creditScope.Namespace())
 	model, err := loader.Parse(raw)
 	check(err)
+	views, err := sceneview.New(ctx, db, "sqlite", snapshot.NewLive(model))
+	check(err)
+	seedSceneViews(ctx, views.WithAssets(fnSvc, logicStore))
 	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore, vtSvc)
 	check(err)
 	_, err = apps.UpsertSeededApp(ctx, enterpriseNamespace(), osdk.Application{

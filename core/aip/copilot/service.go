@@ -30,11 +30,12 @@ var (
 )
 
 type Reference struct {
-	Kind     string `json:"kind"`
-	ID       string `json:"id"`
-	Base     string `json:"base,omitempty"`
-	Revision int    `json:"revision,omitempty"`
-	RecordID string `json:"record_id,omitempty"`
+	Kind        string `json:"kind"`
+	ID          string `json:"id"`
+	Base        string `json:"base,omitempty"`
+	Revision    int    `json:"revision,omitempty"`
+	RecordID    string `json:"record_id,omitempty"`
+	Perspective string `json:"perspective,omitempty"`
 }
 
 type Request struct {
@@ -188,14 +189,14 @@ func (s *Service) Send(ctx context.Context, owner string, req Request) (*Convers
 	if owner == "" || req.Message == "" || strings.ContainsRune(req.Message, 0) || utf8.RuneCountInString(req.Message) > 2000 {
 		return nil, ErrInvalid
 	}
-	if req.UseSceneModel && (req.Context == nil || req.Context.Kind != "scene_view" || !s.SceneModelAvailable()) {
+	if req.UseSceneModel && (req.Context == nil || req.Context.Kind != "scene_view" || !s.SceneModelAvailable() || req.Scene != nil && req.Scene.SourceKind == "tenant_instances") {
 		return nil, ErrInvalid
 	}
 	if ref := req.Context; ref != nil {
 		if ref.ID == "" || len(ref.ID) > 256 {
 			return nil, ErrInvalid
 		}
-		if ref.Kind != "scene_view" && (ref.Revision != 0 || ref.RecordID != "" || ref.Base != "") {
+		if ref.Kind != "scene_view" && (ref.Revision != 0 || ref.RecordID != "" || ref.Base != "" || ref.Perspective != "") {
 			return nil, ErrInvalid
 		}
 		switch ref.Kind {

@@ -4,7 +4,7 @@ package sceneview
 
 import (
 	"context"
-	"crypto/sha256"
+	"crypto/rand"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -15,8 +15,10 @@ import (
 	"unicode/utf8"
 
 	"github.com/google/uuid"
-	"gopkg.in/yaml.v3"
 
+	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/instances"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 	"dintal.io/ontology/store/sqlutil"
@@ -30,51 +32,81 @@ var (
 )
 
 type Scope struct {
-	Tenant string
-	Org    string
+	Tenant     string
+	Org        string
+	User       string
+	DemoTenant string
+	Evaluator  CheckEvaluator
 }
 
 type View struct {
-	ID                string   `json:"id"`
-	Name              string   `json:"name"`
-	Entity            string   `json:"entity"`
-	Fields            []string `json:"fields"`
-	Revision          int      `json:"revision"`
-	PublishedRevision int      `json:"published_revision"`
-	PublishedFields   []string `json:"published_fields"`
-	PublishedName     string   `json:"published_name"`
+	ID                    string        `json:"id"`
+	Name                  string        `json:"name"`
+	Entity                string        `json:"entity"`
+	Fields                []string      `json:"fields"`
+	Revision              int           `json:"revision"`
+	PublishedRevision     int           `json:"published_revision"`
+	PublishedFields       []string      `json:"published_fields"`
+	PublishedName         string        `json:"published_name"`
+	Source                string        `json:"source,omitempty"`
+	PublishedSource       string        `json:"published_source,omitempty"`
+	Queue                 *QueueSpec    `json:"queue,omitempty"`
+	PublishedQueue        *QueueSpec    `json:"published_queue,omitempty"`
+	Perspectives          []Perspective `json:"perspectives,omitempty"`
+	PublishedPerspectives []Perspective `json:"published_perspectives,omitempty"`
+	Checks                []CheckSpec   `json:"checks,omitempty"`
+	PublishedChecks       []CheckSpec   `json:"published_checks,omitempty"`
+	Actions               []string      `json:"actions,omitempty"`
+	PublishedActions      []string      `json:"published_actions,omitempty"`
 }
 
 type Catalog struct {
-	sample    bool
-	Base      string   `json:"base"`
-	Domain    string   `json:"domain"`
-	Version   string   `json:"version"`
-	Entities  []Entity `json:"entities"`
-	Views     []View   `json:"views"`
-	ChangedID string   `json:"changed_id,omitempty"`
+	sample        bool
+	Base          string                   `json:"base"`
+	Domain        string                   `json:"domain"`
+	Version       string                   `json:"version"`
+	Entities      []Entity                 `json:"entities"`
+	Views         []View                   `json:"views"`
+	ChangedID     string                   `json:"changed_id,omitempty"`
+	SolutionViews []SolutionViewDiagnostic `json:"solution_views"`
 }
 
 type Change struct {
-	Base     string   `json:"base"`
-	Action   string   `json:"action"`
-	ID       string   `json:"id"`
-	Name     string   `json:"name"`
-	Entity   string   `json:"entity"`
-	Fields   []string `json:"fields"`
-	Revision int      `json:"revision"`
+	Base         string        `json:"base"`
+	Action       string        `json:"action"`
+	ID           string        `json:"id"`
+	Name         string        `json:"name"`
+	Entity       string        `json:"entity"`
+	Fields       []string      `json:"fields"`
+	Revision     int           `json:"revision"`
+	Source       string        `json:"source,omitempty"`
+	Queue        *QueueSpec    `json:"queue,omitempty"`
+	Perspectives []Perspective `json:"perspectives,omitempty"`
+	Checks       []CheckSpec   `json:"checks,omitempty"`
+	Actions      []string      `json:"actions,omitempty"`
 }
 
 type Service struct {
-	db   *sqlutil.DB
-	snap snapshot.Provider
+	db        *sqlutil.DB
+	snap      snapshot.Provider
+	reader    *instances.ScopedReader
+	secret    []byte
+	functions *functions.Service
+	rules     *logicassets.Store
+}
+
+func (s *Service) WithAssets(fn *functions.Service, rules *logicassets.Store) *Service {
+	configured := *s
+	configured.functions, configured.rules = fn, rules
+	return &configured
 }
 
 func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider) (*Service, error) {
 	if db == nil || snap == nil || (dialect != "sqlite" && dialect != "postgres") {
 		return nil, errors.New("scene views require a model provider and sqlite/postgres store")
 	}
-	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS scene_view (
+	store := sqlutil.WrapWithDialect(db, dialect)
+	_, err := store.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS scene_view (
 		tenant_id TEXT NOT NULL, org_id TEXT NOT NULL, base_digest TEXT NOT NULL,
 		view_id TEXT NOT NULL, revision BIGINT NOT NULL, definition TEXT NOT NULL,
 		PRIMARY KEY(tenant_id,org_id,base_digest,view_id)
@@ -82,7 +114,20 @@ func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider
 	if err != nil {
 		return nil, err
 	}
-	return &Service{db: sqlutil.WrapWithDialect(db, dialect), snap: snap}, nil
+	if _, err = store.ExecContext(ctx, requestSchema); err != nil {
+		return nil, err
+	}
+	service := &Service{db: store, snap: snap, secret: []byte(rand.Text()), reader: instances.NewScopedReader(db)}
+	if dialect == "sqlite" {
+		var count int
+		if err := store.QueryRowContext(ctx, `SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='entity'`).Scan(&count); err != nil {
+			return nil, err
+		}
+		if count == 0 {
+			service.reader = nil
+		}
+	}
+	return service, nil
 }
 
 // A blank stored definition is a tombstone. Neither a deleted demo view nor
@@ -94,11 +139,11 @@ func (s *Service) load(ctx context.Context, scope Scope, m *schema.OntologyModel
 	if m == nil {
 		return nil, nil, ErrNotFound
 	}
-	raw, err := yaml.Marshal(m)
+	base, err := modelDigest(m)
 	if err != nil {
 		return nil, nil, err
 	}
-	c := &Catalog{Base: fmt.Sprintf("%x", sha256.Sum256(raw)), Domain: m.Domain, Version: m.Version, Entities: entities(m), Views: []View{}}
+	c := &Catalog{Base: base, Domain: m.Domain, Version: m.Version, Entities: entities(m), Views: []View{}, sample: isSampleModel(m)}
 	rows, err := s.db.QueryContext(ctx, `SELECT view_id,revision,definition FROM scene_view WHERE tenant_id=? AND org_id=? AND base_digest=? ORDER BY view_id`, scope.Tenant, scope.Org, c.Base)
 	if err != nil {
 		return nil, nil, err
@@ -122,12 +167,23 @@ func (s *Service) load(ctx context.Context, scope Scope, m *schema.OntologyModel
 		if id != v.ID || revision != v.Revision {
 			return nil, nil, errors.New("invalid stored scene view revision")
 		}
+		v.defaults(c.sample)
 		c.Views = append(c.Views, v)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, nil, err
 	}
-	c.sample = isSampleModel(m)
+	if scope.DemoTenant != "" && strings.HasPrefix(scope.Tenant, "local-demo:") {
+		seed, _, err := s.load(ctx, Scope{Tenant: scope.DemoTenant, Org: scope.Org}, m)
+		if err != nil {
+			return nil, nil, err
+		}
+		for _, v := range seed.Views {
+			if !stored[v.ID] && v.PublishedRevision > 0 && v.PublishedSource == "instances" {
+				c.Views = append(c.Views, v.published())
+			}
+		}
+	}
 	if c.sample {
 		for _, v := range initialViews() {
 			if !stored[v.ID] && c.validate(v) == nil {
@@ -140,8 +196,13 @@ func (s *Service) load(ctx context.Context, scope Scope, m *schema.OntologyModel
 }
 
 func (s *Service) Read(ctx context.Context, scope Scope, canWrite bool) (*Catalog, error) {
-	c, _, err := s.load(ctx, scope, s.snap.CurrentModel())
+	model := s.snap.CurrentModel()
+	c, _, err := s.load(ctx, scope, model)
 	if err != nil {
+		return nil, err
+	}
+	c.SolutionViews = solutionViews(model)
+	if err := s.addChecks(ctx, scope, c); err != nil {
 		return nil, err
 	}
 	if !canWrite {
@@ -158,6 +219,7 @@ func (s *Service) Read(ctx context.Context, scope Scope, canWrite bool) (*Catalo
 
 func (v View) published() View {
 	v.Name, v.Fields, v.Revision = v.PublishedName, v.PublishedFields, v.PublishedRevision
+	v.Source, v.Queue, v.Perspectives, v.Checks, v.Actions = v.PublishedSource, v.PublishedQueue, v.PublishedPerspectives, v.PublishedChecks, v.PublishedActions
 	return v
 }
 
@@ -233,11 +295,24 @@ func (s *Service) Change(ctx context.Context, scope Scope, in Change) (*Catalog,
 			return nil, fmt.Errorf("%w：请新建视图以更换对象类型", ErrInvalid)
 		}
 		v.Name, v.Fields = strings.TrimSpace(in.Name), in.Fields
+		if in.Source != "" {
+			v.Source = in.Source
+		}
+		v.Queue, v.Perspectives, v.Checks, v.Actions = in.Queue, in.Perspectives, in.Checks, in.Actions
+		if err := c.normalize(&v); err != nil {
+			return nil, err
+		}
 		if err := c.validate(v); err != nil {
 			return nil, err
 		}
 		if in.Action == "publish" {
-			v.PublishedRevision, v.PublishedFields, v.PublishedName = v.Revision, v.Fields, v.Name
+			if err := s.addChecks(ctx, scope, c); err != nil {
+				return nil, err
+			}
+			if err := c.compile(v, m); err != nil {
+				return nil, err
+			}
+			v.publish()
 		}
 		data, err := json.Marshal(v)
 		if err != nil {

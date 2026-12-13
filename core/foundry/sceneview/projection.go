@@ -2,9 +2,12 @@ package sceneview
 
 import (
 	"cmp"
-	"context"
+	"encoding/json"
 	"maps"
+	"math"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"dintal.io/ontology/schema"
@@ -19,21 +22,38 @@ type Field struct {
 }
 
 type Entity struct {
-	Key    string  `json:"key"`
-	Label  string  `json:"label"`
-	Fields []Field `json:"fields"`
+	Key              string                 `json:"key"`
+	Label            string                 `json:"label"`
+	Fields           []Field                `json:"fields"`
+	Relations        []EntityRelationOption `json:"relations"`
+	AvailableChecks  []CheckOption          `json:"available_checks"`
+	AvailableActions []ActionOption         `json:"available_actions"`
 }
 
 type Record struct {
-	ID       string            `json:"id"`
-	Label    string            `json:"label"`
-	Values   map[string]any    `json:"values"`
-	Evidence map[string]string `json:"evidence"`
+	ID              string                    `json:"id"`
+	Label           string                    `json:"label"`
+	Values          map[string]any            `json:"values"`
+	Evidence        map[string]string         `json:"evidence"`
+	EvidenceAnchors map[string]EvidenceAnchor `json:"evidence_anchors,omitempty"`
+}
+
+type EvidenceAnchor struct {
+	Code       string `json:"code,omitempty"`
+	Title      string `json:"title,omitempty"`
+	Page       int    `json:"page,omitempty"`
+	Locator    string `json:"locator,omitempty"`
+	Quote      string `json:"quote,omitempty"`
+	Accessible bool   `json:"accessible"`
 }
 
 type Projection struct {
-	Records []Record `json:"records"`
-	Sample  bool     `json:"sample"`
+	Records       []Record `json:"records"`
+	Sample        bool     `json:"sample"`
+	SourceKind    string   `json:"source_kind"`
+	NextPageToken string   `json:"next_page_token"`
+	HasMore       bool     `json:"has_more"`
+	TotalLoaded   int      `json:"total_loaded"`
 }
 
 func initialViews() []View {
@@ -47,8 +67,9 @@ func initialViews() []View {
 	}
 	for i := range views {
 		v := &views[i]
-		v.Revision, v.PublishedRevision = 1, 1
-		v.PublishedName, v.PublishedFields = v.Name, v.Fields
+		v.Revision = 1
+		v.defaults(true)
+		v.publish()
 	}
 	return views
 }
@@ -80,6 +101,7 @@ func entities(m *schema.OntologyModel) []Entity {
 			}
 			e.expand(m, Field{Path: name, Label: cmp.Or(label, name), Type: p.Type, Required: p.Required}, p.StructRef, nil)
 		}
+		e.options(m)
 		out = append(out, e)
 	}
 	return out
@@ -116,65 +138,84 @@ func (e *Entity) expand(m *schema.OntologyModel, field Field, ref string, ancest
 	}
 }
 
-func project(r Record, fields []string) Record {
-	out := Record{ID: r.ID, Label: r.Label, Values: map[string]any{}, Evidence: map[string]string{}}
+func leaf(values map[string]any, path string) (any, bool) {
+	if value, ok := values[path]; ok {
+		return value, true
+	}
+	key, rest, nested := strings.Cut(path, ".")
+	if child, ok := values[key].(map[string]any); ok && nested {
+		return leaf(child, rest)
+	}
+	return nil, false
+}
+
+var evidenceText = regexp.MustCompile(`^(?:(M\d+)\s*·\s*)?(.*?)(?:\s+第?(\d+)\s*页)?$`)
+
+func anchorFor(record Record, path string) (string, EvidenceAnchor) {
+	text, anchor := record.Evidence[path], record.EvidenceAnchors[path]
+	for _, key := range []string{"evidence", "provenance", "evidence_anchors"} {
+		sources, _ := record.Values[key].(map[string]any)
+		source, _ := leaf(sources, path)
+		switch value := source.(type) {
+		case string:
+			text = value
+		case map[string]any:
+			raw, _ := json.Marshal(value)
+			if json.Unmarshal(raw, &anchor) != nil {
+				continue
+			}
+			if code, ok := value["material_code"].(string); ok {
+				anchor.Code = code
+			}
+			if quote, ok := value["raw_text"].(string); ok {
+				anchor.Quote = quote
+			}
+		}
+	}
+	if parts := evidenceText.FindStringSubmatch(text); parts != nil && text != "" {
+		anchor.Code, anchor.Title = cmp.Or(anchor.Code, parts[1]), cmp.Or(anchor.Title, parts[2])
+		if anchor.Page == 0 {
+			anchor.Page, _ = strconv.Atoi(parts[3])
+		}
+	}
+	anchor.Accessible = false
+	if text == "" {
+		text = strings.Trim(anchor.Code+" · "+anchor.Title, " ·")
+		if anchor.Page > 0 {
+			text += " 第" + strconv.Itoa(anchor.Page) + "页"
+		}
+		if anchor.Locator != "" {
+			text += " · " + anchor.Locator
+		}
+	}
+	return text, anchor
+}
+
+func project(r Record, fields []string, metadata ...Entity) Record {
+	out := Record{ID: r.ID, Label: r.Label, Values: map[string]any{}, Evidence: map[string]string{}, EvidenceAnchors: map[string]EvidenceAnchor{}}
 	for _, path := range fields {
-		if val, ok := r.Values[path]; ok {
+		if val, ok := leaf(r.Values, path); ok {
+			if len(metadata) > 0 {
+				switch metadata[0].field(path).Type {
+				case "money_fen", "rate_bps", "integer", "int", "int64", "long":
+					if number, ok := val.(float64); ok {
+						if math.Trunc(number) != number || math.Abs(number) > 1<<53-1 {
+							val = nil
+						} else {
+							val = int64(number)
+						}
+					}
+				}
+			}
 			switch val.(type) {
 			case bool, string, int, int32, int64, float32, float64, nil:
 				out.Values[path] = val
 			}
 		}
-		if source, ok := r.Evidence[path]; ok {
+		if source, anchor := anchorFor(r, path); source != "" || anchor != (EvidenceAnchor{}) {
 			out.Evidence[path] = source
+			out.EvidenceAnchors[path] = anchor
 		}
 	}
 	return out
-}
-
-func (s *Service) records(ctx context.Context, scope Scope, base, id string, revision int) (View, Projection, error) {
-	if base == "" || revision <= 0 || !validID.MatchString(id) {
-		return View{}, Projection{}, ErrInvalid
-	}
-	c, err := s.Read(ctx, scope, false)
-	if err != nil {
-		return View{}, Projection{}, err
-	}
-	if c.Base != base {
-		return View{}, Projection{}, ErrConflict
-	}
-	v, ok := c.find(id)
-	if !ok {
-		return View{}, Projection{}, ErrNotFound
-	}
-	if v.Revision != revision || c.validate(v) != nil {
-		return View{}, Projection{}, ErrConflict
-	}
-	out := Projection{Records: []Record{}, Sample: c.sample}
-	if out.Sample {
-		for _, record := range sampleRecords(v.Entity) {
-			out.Records = append(out.Records, project(record, v.Fields))
-		}
-	}
-	return v, out, nil
-}
-
-// Resolve accepts only a pinned, published reference. All values and evidence
-// are reconstructed on the server using the same projection as the UI.
-func (s *Service) Resolve(ctx context.Context, scope Scope, base, viewID string, revision int, recordID string) (View, Record, error) {
-	v, p, err := s.records(ctx, scope, base, viewID, revision)
-	if err != nil {
-		return View{}, Record{}, err
-	}
-	for _, r := range p.Records {
-		if r.ID == recordID {
-			return v, r, nil
-		}
-	}
-	return View{}, Record{}, ErrNotFound
-}
-
-func (s *Service) Records(ctx context.Context, scope Scope, base, id string, revision int) (Projection, error) {
-	_, p, err := s.records(ctx, scope, base, id, revision)
-	return p, err
 }

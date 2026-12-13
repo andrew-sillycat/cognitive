@@ -13,11 +13,34 @@ const SceneSystemPrompt = "你是 Cognitive 的场景视图只读助手。用中
 // SceneReport is the read-only result of a local AIP check. No model prompt or
 // assistant history is used as a source for the selected, published record.
 type SceneReport struct {
-	ViewName    string      `json:"view_name"`
-	RecordLabel string      `json:"record_label"`
-	Findings    []string    `json:"findings"`
-	Facts       []SceneFact `json:"facts"`
-	Explanation string      `json:"explanation,omitempty"`
+	SourceKind   string                  `json:"source_kind,omitempty"`
+	CheckResults []sceneview.CheckResult `json:"check_results,omitempty"`
+	ViewName     string                  `json:"view_name"`
+	RecordLabel  string                  `json:"record_label"`
+	Findings     []string                `json:"findings"`
+	Facts        []SceneFact             `json:"facts"`
+	Explanation  string                  `json:"explanation,omitempty"`
+}
+
+func InspectDetail(view sceneview.View, detail sceneview.Detail) *SceneReport {
+	report := InspectScene(view, detail.Record)
+	report.SourceKind, report.CheckResults = detail.SourceKind, detail.CheckResults
+	for _, perspective := range view.Perspectives {
+		for _, link := range perspective.Links {
+			for _, peer := range detail.Linked[link.ID].Records {
+				for _, path := range link.Fields {
+					fact := sceneFact(path, peer.Values[path], peer.Evidence[path])
+					fact.Path = "$link." + link.ID + "." + path
+					fact.Label = link.Label + " · " + peer.ID + " · " + fact.Label
+					report.Facts = append(report.Facts, fact)
+				}
+			}
+		}
+	}
+	for _, check := range detail.CheckResults {
+		report.Findings = append(report.Findings, check.Label+"："+check.Summary)
+	}
+	return report
 }
 
 type SceneFact struct {
@@ -84,7 +107,11 @@ func InspectScene(v sceneview.View, r sceneview.Record) *SceneReport {
 			}
 		}
 	}
-	if rank, ok := visible["lien_rank"].(int); ok && rank > 1 {
+	rank, _ := visible["lien_rank"].(int64)
+	if value, ok := visible["lien_rank"].(int); ok {
+		rank = int64(value)
+	}
+	if rank > 1 {
 		add(fmt.Sprintf("抵押顺位为第 %d 位。请核对在先权利。", rank))
 	}
 	book, bok := visible["book_value_fen"].(int64)
@@ -107,7 +134,14 @@ func fen(n int64) string { return fmt.Sprintf("%d.%02d 元", n/100, n%100) }
 
 func (r *SceneReport) answer(ref Reference) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "%s · 已发布修订 %d\n%s（%s）· 合成样例\n", r.ViewName, ref.Revision, r.RecordLabel, ref.RecordID)
+	source := "合成样例"
+	switch r.SourceKind {
+	case "tenant_instances":
+		source = "租户实例"
+	case "synthetic_seed":
+		source = "合成种子实例"
+	}
+	fmt.Fprintf(&b, "%s · 已发布修订 %d\n%s（%s）· %s\n", r.ViewName, ref.Revision, r.RecordLabel, ref.RecordID, source)
 	if len(r.Findings) > 0 {
 		b.WriteString("\n核对提示\n")
 		for _, s := range r.Findings {
@@ -151,6 +185,8 @@ func sceneFact(path string, raw any, evidence string) SceneFact {
 	case int64:
 		if strings.HasSuffix(f.Path, "_fen") {
 			value = fen(n)
+		} else if strings.HasSuffix(f.Path, "_bps") {
+			value = fmt.Sprintf("%d.%02d%%", n/100, n%100)
 		}
 	case int:
 		if strings.HasSuffix(f.Path, "_bps") {
