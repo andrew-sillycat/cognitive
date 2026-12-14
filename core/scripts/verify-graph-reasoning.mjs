@@ -204,6 +204,80 @@ try {
   await checkNoOverflow('desktop-1366-initial')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-subgraph.png'), animations: 'disabled' })
 
+  // 1b. Viewport-Locked Height, Left CTA Visibility, Draggable Split Resizer, Canvas Pan, & Instant Expand Redraw
+  await page.getByRole('tab', { name: '推演算法', exact: true }).click()
+  const expandBtn = page.getByRole('button', { name: '▷ 执行邻域构图', exact: true })
+  await expandBtn.waitFor()
+  const desktopFit = await page.evaluate(() => {
+    const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('执行邻域构图'))
+    const svg = document.querySelector('svg.gr-svg')
+    const btnRect = btn?.getBoundingClientRect()
+    const svgRect = svg?.getBoundingClientRect()
+    return {
+      docScrollH: document.documentElement.scrollHeight,
+      winH: window.innerHeight,
+      btnBottom: btnRect ? Math.round(btnRect.bottom) : -1,
+      svgTop: svgRect ? Math.round(svgRect.top) : -1,
+      svgH: svgRect ? Math.round(svgRect.height) : -1
+    }
+  })
+  assert.ok(
+    desktopFit.docScrollH <= desktopFit.winH + 2 &&
+      desktopFit.btnBottom > 0 &&
+      desktopFit.btnBottom <= desktopFit.winH &&
+      desktopFit.svgH >= 160,
+    `Expected viewport-locked desktop layout with left CTA & SVG canvas simultaneously visible: ${JSON.stringify(desktopFit)}`
+  )
+
+  // Instant redraw on ▷ 执行邻域构图 when changing seed & hops + Undo restore
+  await page.locator('#gr-expand-seed').selectOption('FIN-A')
+  await page.getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '1 跳', exact: true }).click()
+  await expandBtn.click()
+  await page.getByText(/邻域构图已重绘（起点 FIN-A · 1 跳/).waitFor()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 4, 'FIN-A 1-hop redraw should yield 4 nodes')
+  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-expand-redraw.png'), animations: 'disabled' })
+  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 6, 'Undo should restore 6-node subgraph')
+
+  // Draggable horizontal splitter resize & SVG canvas drag-to-pan
+  const beforeResultsH = await page.locator('#gr-results-panel').evaluate(el => Math.round(el.getBoundingClientRect().height))
+  const splitterBox = await page.getByRole('separator', { name: '上下拖拽调整底部明细面板高度' }).boundingBox()
+  assert.ok(splitterBox, 'Expected draggable horizontal split resizer')
+  await page.mouse.move(splitterBox.x + splitterBox.width / 2, splitterBox.y + splitterBox.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(splitterBox.x + splitterBox.width / 2, splitterBox.y - 60, { steps: 5 })
+  await page.mouse.up()
+  const afterResultsH = await page.locator('#gr-results-panel').evaluate(el => Math.round(el.getBoundingClientRect().height))
+  assert.ok(afterResultsH >= beforeResultsH + 45, `Expected draggable splitter to increase bottom panel height (${beforeResultsH} -> ${afterResultsH})`)
+  await page.getByRole('separator', { name: '上下拖拽调整底部明细面板高度' }).dblclick()
+
+  const beforeViewBox = await page.locator('svg.gr-svg').getAttribute('viewBox')
+  const svgBox = await page.locator('.gr-svg-scroll').boundingBox()
+  assert.ok(svgBox, 'Expected draggable svg viewport')
+  await page.mouse.move(svgBox.x + 24, svgBox.y + 24)
+  await page.mouse.down()
+  await page.mouse.move(svgBox.x + 114, svgBox.y + 74, { steps: 5 })
+  await page.mouse.up()
+  const afterViewBox = await page.locator('svg.gr-svg').getAttribute('viewBox')
+  assert.notEqual(afterViewBox, beforeViewBox, 'Expected dragging SVG canvas background to pan viewBox')
+
+  // Drag individual node card on SVG canvas + reset via ⊡ 复位
+  const orgNode = page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' })
+  const beforeTransform = await orgNode.getAttribute('transform')
+  const nodeBox = await orgNode.boundingBox()
+  assert.ok(nodeBox, 'Expected ORG-A node card bounding box')
+  await page.mouse.move(nodeBox.x + 40, nodeBox.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(nodeBox.x + 110, nodeBox.y - 25, { steps: 6 })
+  await page.mouse.up()
+  const afterTransform = await orgNode.getAttribute('transform')
+  assert.notEqual(afterTransform, beforeTransform, 'Expected dragging node card to update SVG transform position')
+
+  await page.getByRole('button', { name: '复位画布视图', exact: true }).click()
+  assert.equal(await page.locator('svg.gr-svg').getAttribute('viewBox'), beforeViewBox)
+  assert.equal(await orgNode.getAttribute('transform'), beforeTransform)
+  await page.getByRole('tab', { name: /子图库/ }).click()
+
   // 2. Vertex Incremental Canvas Operations: Search Around (+ merge unmerged relation), Histogram Filter out, Undo / Redo
   await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()
   const searchAroundSection = page.locator('section[aria-label="可增量展开的邻接关系"]')

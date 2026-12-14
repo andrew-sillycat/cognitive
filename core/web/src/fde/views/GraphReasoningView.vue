@@ -605,8 +605,16 @@
               </div>
 
               <div class="gr-control-group">
-                <span class="gr-label">展开后画布合成策略</span>
+                <span class="gr-label">构图执行方式</span>
                 <div class="gr-seg-track two" role="group" aria-label="画布合成策略">
+                  <button
+                    type="button"
+                    :aria-pressed="!expandMergeIntoCanvas"
+                    :class="{ active: !expandMergeIntoCanvas }"
+                    @click="expandMergeIntoCanvas = false"
+                  >
+                    按条件重绘
+                  </button>
                   <button
                     type="button"
                     :aria-pressed="expandMergeIntoCanvas"
@@ -614,14 +622,6 @@
                     @click="expandMergeIntoCanvas = true"
                   >
                     增量并入子图
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="!expandMergeIntoCanvas"
-                    :class="{ active: !expandMergeIntoCanvas }"
-                    @click="expandMergeIntoCanvas = false"
-                  >
-                    替换当前画布
                   </button>
                 </div>
               </div>
@@ -649,8 +649,18 @@
               </div>
 
               <div v-if="expandSourceKind === 'seeds'" class="gr-control-group">
-                <label class="gr-label" for="gr-expand-seed">选择起始对象</label>
-                <select id="gr-expand-seed" v-model="primarySeedId" @change="ensurePrimaryInSeeds">
+                <div class="gr-label-line">
+                  <label class="gr-label" for="gr-expand-seed">选择起始对象</label>
+                  <button
+                    v-if="primarySeedId && !expandSeedIds.includes(primarySeedId)"
+                    type="button"
+                    class="gr-text-btn"
+                    @click="addPrimaryToSeeds"
+                  >
+                    ＋ 并列起点
+                  </button>
+                </div>
+                <select id="gr-expand-seed" v-model="primarySeedId" @change="onChangePrimarySeed">
                   <option v-for="n in selectableNodes" :key="n.id" :value="n.id">
                     {{ n.id }} · {{ n.label }}
                   </option>
@@ -1034,10 +1044,10 @@
               v-if="activeMode === 'expand'"
               type="button"
               class="gr-primary-btn"
-              :disabled="runningQuery || (expandSourceKind === 'set' && !selectedSetAsset)"
+              :disabled="runningQuery || !selectedRelations.length || (expandSourceKind === 'set' && !selectedSetAsset)"
               @click="executeExpand"
             >
-              {{ runningQuery ? '正在展开图谱…' : '▷ 执行邻域构图' }}
+              {{ runningQuery ? '正在展开图谱…' : !selectedRelations.length ? '请先勾选关系类型' : '▷ 执行邻域构图' }}
             </button>
             <button
               v-else-if="activeMode === 'paths'"
@@ -1163,8 +1173,13 @@
 
               <div v-if="stageView === 'canvas'" class="gr-zoom-pill">
                 <button type="button" aria-label="缩小画布" @click="adjustZoom(-0.15)">−</button>
-                <button type="button" aria-label="重置画布缩放" @click="zoom = 1">{{ Math.round(zoom * 100) }}%</button>
+                <button type="button" aria-label="重置画布缩放与平移" @click="resetCanvasViewport">
+                  {{ Math.round(zoom * 100) }}%
+                </button>
                 <button type="button" aria-label="放大画布" @click="adjustZoom(0.15)">＋</button>
+                <button type="button" title="居中复位画布与节点排布" aria-label="复位画布视图" @click="resetCanvasAndLayout">
+                  ⊡ 复位
+                </button>
               </div>
             </div>
           </div>
@@ -1173,20 +1188,28 @@
             <span v-for="(w, idx) in activeWarnings" :key="idx">⚠ {{ w }}</span>
           </div>
 
-          <!-- SVG Directed Graph Viewport (role="group" preserves screen-reader access to focusable nodes) -->
-          <div v-if="stageView === 'canvas'" class="gr-svg-scroll" aria-label="有向关系推演图谱">
+          <!-- Interactive Draggable SVG Directed Graph Viewport (pan background + wheel zoom + drag nodes) -->
+          <div
+            v-if="stageView === 'canvas'"
+            class="gr-svg-scroll"
+            :class="{ panning: isPanningCanvas, 'node-dragging': Boolean(draggingNodeId) }"
+            aria-label="有向关系推演图谱"
+            @pointerdown="onCanvasPointerDown"
+            @pointermove="onCanvasPointerMove"
+            @pointerup="onCanvasPointerUp"
+            @pointercancel="onCanvasPointerUp"
+            @wheel.prevent="onCanvasWheel"
+          >
             <div v-if="!displayGraph.nodes.length" class="gr-empty-canvas">
               <p>当前子图画布为空，请点击上方「＋ 追加对象/对象集」或从左侧子图库打开一份研判底稿。</p>
             </div>
 
             <svg
               v-else
+              ref="svgRef"
               class="gr-svg"
-              :viewBox="`0 0 ${layoutGraph.width} ${layoutGraph.height}`"
-              :style="{
-                width: `${Math.round(layoutGraph.width * zoom)}px`,
-                minHeight: `${Math.min(440, layoutGraph.height)}px`
-              }"
+              preserveAspectRatio="xMidYMid meet"
+              :viewBox="svgViewBox"
               role="group"
               aria-label="实例与关系推演拓扑图"
             >
@@ -1251,13 +1274,15 @@
                   class="gr-node-card"
                   :class="{
                     selected: selectedNodeId === node.id,
-                    dimmed: node.dimmed
+                    dimmed: node.dimmed,
+                    dragging: draggingNodeId === node.id
                   }"
                   :transform="`translate(${node.x - NODE_W / 2}, ${node.y - NODE_H / 2})`"
                   tabindex="0"
                   role="button"
-                  :aria-label="`选择节点 ${node.id} ${node.label}`"
-                  @click="selectNode(node.id)"
+                  :aria-label="`选择或拖拽节点 ${node.id} ${node.label}`"
+                  @pointerdown.stop="onNodePointerDown($event, node)"
+                  @click="onNodeClick(node.id)"
                   @keydown.enter.prevent="selectNode(node.id)"
                   @keydown.space.prevent="selectNode(node.id)"
                 >
@@ -1388,12 +1413,42 @@
                 实控 / 授信关联
               </span>
             </div>
-            <span class="gr-legend-tip">选中节点可检视实时属性、编辑批注或并入邻接边</span>
+            <span class="gr-legend-tip">空白处拖拽平移 · 滚轮缩放 · 节点按住可自由拖拽</span>
           </footer>
         </div>
 
-        <!-- Bottom Half: Saved Subgraph Scenarios Strip + Mode Evidence Panel -->
-        <section id="gr-results-panel" class="gr-results" role="tabpanel" :aria-label="currentModeTitle + '推演结果'">
+        <!-- Draggable Horizontal Splitter Between Graph Preview Canvas & Fixed-Height Bottom Table -->
+        <div
+          class="gr-split-resizer"
+          :class="{ resizing: isResizingSplit }"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="上下拖拽调整底部明细面板高度"
+          title="上下拖拽调整图谱预览与底部明细高度（双击复位）"
+          @pointerdown="onSplitterPointerDown"
+          @dblclick="resetSplitterHeight"
+        >
+          <span class="gr-split-grip" aria-hidden="true" />
+          <span class="gr-split-hint">拖拽调整高度</span>
+          <button
+            type="button"
+            class="gr-split-collapse-btn"
+            @pointerdown.stop
+            @click.stop="resultsCollapsed = !resultsCollapsed"
+          >
+            {{ resultsCollapsed ? '▲ 展开明细' : '▼ 收起明细' }}
+          </button>
+        </div>
+
+        <!-- Bottom Half: Fixed-Height Scrollable Saved Scenarios Strip + Mode Evidence Panel -->
+        <section
+          id="gr-results-panel"
+          class="gr-results"
+          :class="{ collapsed: resultsCollapsed }"
+          :style="{ '--gr-results-h': resultsCollapsed ? '38px' : `${resultsPanelHeight}px` }"
+          role="tabpanel"
+          :aria-label="currentModeTitle + '推演结果'"
+        >
           <!-- Saved Subgraph Scenarios Pill Bar (Stitch V2) -->
           <div v-if="canvasScenarios.length || activeMode === 'simulate'" class="gr-scenarios-strip" aria-label="子图挂载的压力测试情景">
             <span class="gr-scenarios-label">子图沙箱情景：</span>
@@ -2047,6 +2102,7 @@ import {
   type GraphEdge,
   type GraphInstance,
   type GraphNode,
+  type GraphNodePosition,
   type GraphOverview,
   type GraphPathResult,
   type GraphPenetrationHolder,
@@ -2135,6 +2191,33 @@ const leftTab = ref<'library' | 'histogram' | 'compute'>('library')
 const activeMode = ref<GraphReasoningMode>('expand')
 const stageView = ref<'canvas' | 'table'>('canvas')
 const zoom = ref(1)
+const panX = ref(0)
+const panY = ref(0)
+const svgRef = ref<SVGSVGElement | null>(null)
+
+// Fixed-height bottom preview/evidence panel + draggable split resizer
+const DEFAULT_RESULTS_HEIGHT = 224
+const resultsPanelHeight = ref(DEFAULT_RESULTS_HEIGHT)
+const resultsCollapsed = ref(false)
+const isResizingSplit = ref(false)
+
+// Interactive canvas pan & node drag state
+const isPanningCanvas = ref(false)
+const draggingNodeId = ref<string | null>(null)
+let suppressNextNodeClick = false
+let canvasDragState:
+  | { kind: 'pan'; pointerId: number; startClientX: number; startClientY: number; startPanX: number; startPanY: number }
+  | {
+      kind: 'node'
+      pointerId: number
+      nodeId: string
+      startClientX: number
+      startClientY: number
+      origX: number
+      origY: number
+      moved: boolean
+    }
+  | null = null
 
 // Active Persisted Subgraph Document State
 const currentInstance = shallowRef<GraphInstance | null>(null)
@@ -2147,11 +2230,13 @@ interface CanvasSnapshot {
   graph: GraphData
   annotations: GraphAnnotation[]
   scenarios: GraphSavedScenario[]
+  positions: Record<string, GraphNodePosition>
 }
 
 const canvasGraph = shallowRef<GraphData>({ nodes: [], edges: [], truncated: false })
 const canvasAnnotations = ref<GraphAnnotation[]>([])
 const canvasScenarios = ref<GraphSavedScenario[]>([])
+const canvasPositions = ref<Record<string, GraphNodePosition>>({})
 const baselineSignature = ref('')
 
 const undoStack = ref<CanvasSnapshot[]>([])
@@ -2184,8 +2269,8 @@ const appendSetKey = ref('')
 // Histogram Selection
 const selectedHistogramBuckets = ref<string[]>([])
 
-// Expand controls
-const expandMergeIntoCanvas = ref(true)
+// Expand controls (default to false = 按条件重绘 so changing seed/hops/relations immediately redraws the graph!)
+const expandMergeIntoCanvas = ref(false)
 const expandSourceKind = ref<'seeds' | 'set'>('seeds')
 const primarySeedId = ref('')
 const expandSeedIds = ref<string[]>([])
@@ -2283,21 +2368,42 @@ const templateGraphs = computed<GraphInstance[]>(() =>
 )
 const relationCatalog = computed(() => overview.value?.relationTypes ?? [])
 
+function filteredPositionsForNodes(
+  nodes: GraphNode[],
+  posMap: Record<string, GraphNodePosition>
+): Record<string, GraphNodePosition> {
+  const valid = new Set(nodes.map(n => n.id))
+  const out: Record<string, GraphNodePosition> = {}
+  for (const id of Array.from(valid).sort()) {
+    const pt = posMap[id]
+    if (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y)) {
+      out[id] = { x: Math.round(pt.x), y: Math.round(pt.y) }
+    }
+  }
+  return out
+}
+
 function computeCanvasSignature(
   g: GraphData,
   notes: GraphAnnotation[],
-  scens: GraphSavedScenario[]
+  scens: GraphSavedScenario[],
+  posMap: Record<string, GraphNodePosition> = {}
 ): string {
   const nids = g.nodes.map(n => n.id).slice().sort()
   const eids = g.edges.map(e => e.id).slice().sort()
-  return JSON.stringify({ nids, eids, notes, scens })
+  const pos = filteredPositionsForNodes(g.nodes, posMap)
+  return JSON.stringify({ nids, eids, notes, scens, pos })
 }
 
 const isCanvasDirty = computed(() => {
   if (!baselineSignature.value) return false
   return (
-    computeCanvasSignature(canvasGraph.value, canvasAnnotations.value, canvasScenarios.value) !==
-    baselineSignature.value
+    computeCanvasSignature(
+      canvasGraph.value,
+      canvasAnnotations.value,
+      canvasScenarios.value,
+      canvasPositions.value
+    ) !== baselineSignature.value
   )
 })
 
@@ -2876,6 +2982,16 @@ const layoutGraph = computed<{
     })
   }
 
+  // Apply user-dragged node positions in canvas exploration mode
+  if (activeMode.value === 'expand') {
+    for (const n of rawNodes) {
+      const custom = canvasPositions.value[n.id]
+      if (custom) {
+        coords.set(n.id, { x: custom.x, y: custom.y })
+      }
+    }
+  }
+
   const noteMap = new Map(
     canvasAnnotations.value
       .filter(a => a.targetKind === 'node')
@@ -2993,6 +3109,14 @@ const layoutGraph = computed<{
   }
 })
 
+const svgViewBox = computed(() => {
+  const vw = Math.max(240, Math.round(layoutGraph.value.width / zoom.value))
+  const vh = Math.max(160, Math.round(layoutGraph.value.height / zoom.value))
+  const minX = Math.round((layoutGraph.value.width - vw) / 2 - panX.value)
+  const minY = Math.round((layoutGraph.value.height - vh) / 2 - panY.value)
+  return `${minX} ${minY} ${vw} ${vh}`
+})
+
 // Pure Helpers
 function cloneSnapshot(): CanvasSnapshot {
   return {
@@ -3002,7 +3126,8 @@ function cloneSnapshot(): CanvasSnapshot {
       truncated: canvasGraph.value.truncated
     },
     annotations: canvasAnnotations.value.map(a => ({ ...a })),
-    scenarios: canvasScenarios.value.map(s => ({ ...s }))
+    scenarios: canvasScenarios.value.map(s => ({ ...s })),
+    positions: filteredPositionsForNodes(canvasGraph.value.nodes, canvasPositions.value)
   }
 }
 
@@ -3019,6 +3144,7 @@ function undoCanvas() {
   canvasGraph.value = prev.graph
   canvasAnnotations.value = prev.annotations
   canvasScenarios.value = prev.scenarios
+  canvasPositions.value = { ...prev.positions }
   syncAnnotationDraft()
 }
 
@@ -3030,10 +3156,11 @@ function redoCanvas() {
   canvasGraph.value = next.graph
   canvasAnnotations.value = next.annotations
   canvasScenarios.value = next.scenarios
+  canvasPositions.value = { ...next.positions }
   syncAnnotationDraft()
 }
 
-function mergeIntoCanvas(incoming: GraphData) {
+function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges: number } {
   const MAX_CANVAS_NODES = 300
   const nodeMap = new Map(canvasGraph.value.nodes.map(n => [n.id, n]))
   const prevNodeCount = nodeMap.size
@@ -3052,17 +3179,13 @@ function mergeIntoCanvas(incoming: GraphData) {
       edgeMap.set(e.id, e)
     }
   }
-  // Also auto-connect any approved edges from overview.initialGraph between existing & newly added nodes
-  for (const e of overview.value?.initialGraph?.edges ?? []) {
-    if (nodeMap.has(e.from) && nodeMap.has(e.to) && !edgeMap.has(e.id)) {
-      edgeMap.set(e.id, e)
-    }
-  }
-  if (nodeMap.size === prevNodeCount && edgeMap.size === prevEdgeCount) {
+  const addedNodes = nodeMap.size - prevNodeCount
+  const addedEdges = edgeMap.size - prevEdgeCount
+  if (addedNodes === 0 && addedEdges === 0) {
     if (capped) {
       statusNotice.value = `单张研判子图上限为 ${MAX_CANVAS_NODES} 个节点，请先通过直方图过滤或移出无关节点`
     }
-    return
+    return { addedNodes: 0, addedEdges: 0 }
   }
   recordUndoPoint()
   canvasGraph.value = {
@@ -3073,15 +3196,20 @@ function mergeIntoCanvas(incoming: GraphData) {
   if (capped) {
     statusNotice.value = `子图节点已达 ${MAX_CANVAS_NODES} 上限，超出部分未并入`
   }
+  return { addedNodes, addedEdges }
 }
 
 function replaceCanvas(
   graph: GraphData,
   notes: GraphAnnotation[] = [],
   scens: GraphSavedScenario[] = [],
-  resetBaseline = false
+  resetBaseline = false,
+  positions: Record<string, GraphNodePosition> = {},
+  keepUndoHistory = false
 ) {
   selectedHistogramBuckets.value = []
+  panX.value = 0
+  panY.value = 0
   canvasGraph.value = {
     nodes: graph.nodes.slice(),
     edges: graph.edges.slice(),
@@ -3089,13 +3217,17 @@ function replaceCanvas(
   }
   canvasAnnotations.value = notes.map(n => ({ ...n }))
   canvasScenarios.value = scens.map(s => ({ ...s }))
-  undoStack.value = []
-  redoStack.value = []
+  canvasPositions.value = filteredPositionsForNodes(graph.nodes, positions)
+  if (!keepUndoHistory) {
+    undoStack.value = []
+    redoStack.value = []
+  }
   if (resetBaseline) {
     baselineSignature.value = computeCanvasSignature(
       canvasGraph.value,
       canvasAnnotations.value,
-      canvasScenarios.value
+      canvasScenarios.value,
+      canvasPositions.value
     )
   }
   if (graph.nodes.length && !graph.nodes.some(n => n.id === selectedNodeId.value)) {
@@ -3194,7 +3326,13 @@ async function openSubgraphInstance(id: string, revision?: number, skipDirtyConf
     staleEdgeIds.value = res.staleEdgeIds ?? []
     clearModeResponses()
     activeMode.value = 'expand'
-    replaceCanvas(res.hydrated, res.instance.annotations ?? [], res.instance.scenarios ?? [], true)
+    replaceCanvas(
+      res.hydrated,
+      res.instance.annotations ?? [],
+      res.instance.scenarios ?? [],
+      true,
+      res.instance.positions ?? {}
+    )
   } catch (err) {
     if (hydrateAbort.signal.aborted || seq !== hydrateSeq) return
     reportError('加载子图实例失败', err)
@@ -3321,6 +3459,7 @@ async function quickSaveCurrentVersion() {
       shared: currentInstance.value.shared,
       nodeIds: canvasGraph.value.nodes.map(n => n.id),
       edgeIds: canvasGraph.value.edges.map(e => e.id),
+      positions: filteredPositionsForNodes(canvasGraph.value.nodes, canvasPositions.value),
       annotations: canvasAnnotations.value,
       scenarios: canvasScenarios.value
     })
@@ -3364,6 +3503,7 @@ async function submitGraphSave() {
             shared: graphFormShared.value,
             nodeIds: canvasGraph.value.nodes.map(n => n.id),
             edgeIds: canvasGraph.value.edges.map(e => e.id),
+            positions: filteredPositionsForNodes(canvasGraph.value.nodes, canvasPositions.value),
             annotations: canvasAnnotations.value,
             scenarios: canvasScenarios.value
           }
@@ -3922,7 +4062,143 @@ function matchingPublishedScenes(entityType: string): SceneView[] {
 }
 
 function adjustZoom(delta: number) {
-  zoom.value = Math.min(1.6, Math.max(0.6, Math.round((zoom.value + delta) * 100) / 100))
+  zoom.value = Math.min(2.0, Math.max(0.55, Math.round((zoom.value + delta) * 100) / 100))
+}
+
+function resetCanvasViewport() {
+  zoom.value = 1
+  panX.value = 0
+  panY.value = 0
+}
+
+function resetCanvasAndLayout() {
+  resetCanvasViewport()
+  if (Object.keys(canvasPositions.value).length > 0) {
+    recordUndoPoint()
+    canvasPositions.value = {}
+  }
+}
+
+function svgScreenScale(): number {
+  const ctm = svgRef.value?.getScreenCTM()
+  return ctm && ctm.a > 0 ? ctm.a : zoom.value
+}
+
+function onCanvasWheel(e: WheelEvent) {
+  adjustZoom(e.deltaY < 0 ? 0.12 : -0.12)
+}
+
+function onCanvasPointerDown(e: PointerEvent) {
+  if (e.button !== 0 || !displayGraph.value.nodes.length) return
+  const el = e.currentTarget as HTMLElement
+  el.setPointerCapture?.(e.pointerId)
+  isPanningCanvas.value = true
+  canvasDragState = {
+    kind: 'pan',
+    pointerId: e.pointerId,
+    startClientX: e.clientX,
+    startClientY: e.clientY,
+    startPanX: panX.value,
+    startPanY: panY.value
+  }
+}
+
+function onNodePointerDown(e: PointerEvent, node: PositionedNode) {
+  if (e.button !== 0 || activeMode.value !== 'expand') return
+  canvasDragState = {
+    kind: 'node',
+    pointerId: e.pointerId,
+    nodeId: node.id,
+    startClientX: e.clientX,
+    startClientY: e.clientY,
+    origX: node.x,
+    origY: node.y,
+    moved: false
+  }
+}
+
+function onCanvasPointerMove(e: PointerEvent) {
+  if (!canvasDragState || canvasDragState.pointerId !== e.pointerId) return
+  const dxScreen = e.clientX - canvasDragState.startClientX
+  const dyScreen = e.clientY - canvasDragState.startClientY
+  const scale = svgScreenScale()
+
+  if (canvasDragState.kind === 'pan') {
+    panX.value = Math.round(canvasDragState.startPanX + dxScreen / scale)
+    panY.value = Math.round(canvasDragState.startPanY + dyScreen / scale)
+    return
+  }
+
+  if (!canvasDragState.moved && Math.hypot(dxScreen, dyScreen) > 4) {
+    canvasDragState.moved = true
+    draggingNodeId.value = canvasDragState.nodeId
+    const host = e.currentTarget as HTMLElement
+    host.setPointerCapture?.(e.pointerId)
+    recordUndoPoint()
+  }
+  if (canvasDragState.moved) {
+    canvasPositions.value = {
+      ...canvasPositions.value,
+      [canvasDragState.nodeId]: {
+        x: Math.round(canvasDragState.origX + dxScreen / scale),
+        y: Math.round(canvasDragState.origY + dyScreen / scale)
+      }
+    }
+  }
+}
+
+function onCanvasPointerUp(e: PointerEvent) {
+  if (!canvasDragState || canvasDragState.pointerId !== e.pointerId) return
+  const el = e.currentTarget as HTMLElement
+  el.releasePointerCapture?.(e.pointerId)
+  if (canvasDragState.kind === 'node' && canvasDragState.moved) {
+    suppressNextNodeClick = true
+    setTimeout(() => {
+      suppressNextNodeClick = false
+    }, 0)
+  }
+  isPanningCanvas.value = false
+  draggingNodeId.value = null
+  canvasDragState = null
+}
+
+function onNodeClick(id: string) {
+  if (suppressNextNodeClick) {
+    suppressNextNodeClick = false
+    return
+  }
+  selectNode(id)
+}
+
+function onSplitterPointerDown(e: PointerEvent) {
+  if (e.button !== 0) return
+  const handle = e.currentTarget as HTMLElement
+  handle.setPointerCapture?.(e.pointerId)
+  const startY = e.clientY
+  const startH = resultsCollapsed.value ? DEFAULT_RESULTS_HEIGHT : resultsPanelHeight.value
+  resultsCollapsed.value = false
+  isResizingSplit.value = true
+
+  const onMove = (ev: PointerEvent) => {
+    const delta = startY - ev.clientY
+    const maxH = Math.max(260, Math.round(window.innerHeight * 0.62))
+    resultsPanelHeight.value = Math.min(maxH, Math.max(116, Math.round(startH + delta)))
+  }
+  const onUp = (ev: PointerEvent) => {
+    handle.releasePointerCapture?.(ev.pointerId)
+    isResizingSplit.value = false
+    window.removeEventListener('pointermove', onMove)
+    window.removeEventListener('pointerup', onUp)
+    window.removeEventListener('pointercancel', onUp)
+  }
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', onUp)
+}
+
+function resetSplitterHeight() {
+  resultsCollapsed.value = false
+  resultsPanelHeight.value = DEFAULT_RESULTS_HEIGHT
 }
 
 function selectNode(id: string) {
@@ -3955,9 +4231,15 @@ function onModeTabKeydown(e: KeyboardEvent) {
   document.getElementById(`gr-mode-tab-${target.key}`)?.focus()
 }
 
-function ensurePrimaryInSeeds() {
-  if (primarySeedId.value && !expandSeedIds.value.includes(primarySeedId.value)) {
+function onChangePrimarySeed() {
+  if (primarySeedId.value) {
     expandSeedIds.value = [primarySeedId.value]
+  }
+}
+
+function addPrimaryToSeeds() {
+  if (primarySeedId.value && !expandSeedIds.value.includes(primarySeedId.value)) {
+    expandSeedIds.value = [...expandSeedIds.value, primarySeedId.value]
   }
 }
 
@@ -4108,7 +4390,8 @@ async function loadOverview() {
         hydrated.hydrated,
         hydrated.instance.annotations ?? [],
         hydrated.instance.scenarios ?? [],
-        true
+        true,
+        hydrated.instance.positions ?? {}
       )
     } else {
       currentInstance.value = null
@@ -4160,9 +4443,30 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     }
     if (req.mode === 'expand') {
       if (expandMergeIntoCanvas.value) {
-        mergeIntoCanvas(resp.graph)
+        const { addedNodes, addedEdges } = mergeIntoCanvas(resp.graph)
+        if (addedNodes === 0 && addedEdges === 0) {
+          statusNotice.value = `增量查询完成：命中的 ${resp.graph.nodes.length} 节点 / ${resp.graph.edges.length} 边均已在当前子图中（如需按新条件收缩画布请选「按条件重绘」）`
+        } else {
+          statusNotice.value = `增量并入完成：新增 ${addedNodes} 节点、${addedEdges} 条有向边（当前共 ${canvasGraph.value.nodes.length} 节点 / ${canvasGraph.value.edges.length} 边）`
+        }
       } else {
-        replaceCanvas(resp.graph, canvasAnnotations.value, canvasScenarios.value, false)
+        recordUndoPoint()
+        replaceCanvas(
+          resp.graph,
+          canvasAnnotations.value,
+          canvasScenarios.value,
+          false,
+          {},
+          true
+        )
+        const seedDesc = req.objectSet
+          ? `对象集`
+          : `起点 ${(req.seedIds ?? []).join(', ') || primarySeedId.value}`
+        statusNotice.value = `邻域构图已重绘（${seedDesc} · ${req.maxHops ?? maxHops.value} 跳 · ${selectedRelations.value.length} 类关系）：实时生成 ${resp.graph.nodes.length} 个节点、${resp.graph.edges.length} 条有向边`
+      }
+      if (req.seedIds?.[0] && resp.graph.nodes.some(n => n.id === req.seedIds![0])) {
+        selectedNodeId.value = req.seedIds[0]
+        syncAnnotationDraft()
       }
     }
     selectedPathIndex.value = 0
@@ -4536,7 +4840,9 @@ onBeforeUnmount(() => {
   --gr-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   container-type: inline-size;
-  min-height: var(--app-content-height, calc(100dvh - 54px));
+  height: var(--app-content-height, calc(100dvh - 54px));
+  max-height: var(--app-content-height, calc(100dvh - 54px));
+  overflow: hidden;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -4965,21 +5271,25 @@ onBeforeUnmount(() => {
   }
 }
 
-/* 2. Full-Bleed 3-Column Workbench */
+/* 2. Full-Bleed 3-Column Viewport-Locked Workbench */
 .gr-workbench {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 296px;
-  min-height: calc(100dvh - 108px);
+  grid-template-columns: 276px minmax(0, 1fr) 292px;
   min-width: 0;
 }
 
-/* LEFT RAIL */
+/* LEFT RAIL (scrollable body + pinned bottom CTA button) */
 .gr-left-rail {
   background: var(--gr-surface);
   border-right: 1px solid var(--gr-border);
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
   min-width: 0;
 }
 
@@ -5009,12 +5319,17 @@ onBeforeUnmount(() => {
 }
 
 .gr-rail-scroll {
-  flex: 1;
-  padding: 13px;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 12px;
   overflow-y: auto;
+
+  > * {
+    flex-shrink: 0;
+  }
 }
 
 .gr-lib-section {
@@ -5543,24 +5858,27 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
 }
 
-/* CENTER STAGE */
+/* CENTER STAGE (Upper Fixed-Flex Graph Canvas + Draggable Split Handle + Fixed-Height Scrollable Table) */
 .gr-center-stage {
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
   min-width: 0;
   background: var(--gr-bg);
 }
 
 .gr-canvas-area {
   position: relative;
-  flex: 1 1 420px;
-  min-height: 370px;
+  flex: 1 1 0;
+  min-height: 170px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background-color: var(--gr-bg);
   background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
   background-size: 16px 16px;
-  border-bottom: 1px solid var(--gr-border);
 }
 
 .gr-canvas-toolbar {
@@ -5756,16 +6074,29 @@ onBeforeUnmount(() => {
 }
 
 .gr-svg-scroll {
-  flex: 1;
-  overflow: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+
+  &.panning {
+    cursor: grabbing;
+  }
+
+  &.node-dragging {
+    cursor: move;
+  }
 }
 
 .gr-svg {
   display: block;
-  margin: 0 auto;
-  max-width: none;
+  width: 100%;
+  height: 100%;
 }
 
 .gr-edge-group.dimmed,
@@ -5785,7 +6116,11 @@ onBeforeUnmount(() => {
 }
 
 .gr-node-card {
-  cursor: pointer;
+  cursor: grab;
+
+  &.dragging {
+    cursor: grabbing;
+  }
 
   &:focus-visible {
     outline: none;
@@ -5893,11 +6228,81 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
 }
 
-/* Bottom Saved Scenarios & Evidence Panel */
+/* Draggable Horizontal Split Resizer */
+.gr-split-resizer {
+  flex: none;
+  height: 18px;
+  padding: 0 12px;
+  background: var(--gr-surface-low);
+  border-top: 1px solid var(--gr-border);
+  border-bottom: 1px solid var(--gr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: row-resize;
+  user-select: none;
+  touch-action: none;
+  position: relative;
+
+  &:hover,
+  &.resizing {
+    background: #e8f0fe;
+    border-color: #93c5fd;
+
+    .gr-split-grip {
+      background: var(--gr-primary);
+    }
+  }
+}
+
+.gr-split-grip {
+  width: 36px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #94a3b8;
+  transition: background 0.15s ease;
+}
+
+.gr-split-hint {
+  font-size: 10.5px;
+  color: var(--gr-faint);
+  pointer-events: none;
+}
+
+.gr-split-collapse-btn {
+  position: absolute;
+  right: 10px;
+  height: 16px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gr-muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--gr-primary-deep);
+    background: rgba(37, 99, 235, 0.08);
+  }
+}
+
+/* Bottom Fixed-Height Scrollable Saved Scenarios & Evidence Panel */
 .gr-results {
+  flex: none;
+  height: var(--gr-results-h, 224px);
+  min-height: 38px;
+  overflow: hidden;
   background: var(--gr-surface);
   display: flex;
   flex-direction: column;
+
+  &.collapsed .gr-results-body {
+    display: none;
+  }
 }
 
 .gr-scenarios-strip {
@@ -6022,10 +6427,17 @@ onBeforeUnmount(() => {
 }
 
 .gr-results-body {
-  padding: 12px 14px 16px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 14px 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  > * {
+    flex-shrink: 0;
+  }
 }
 
 .gr-results-head {
@@ -6323,12 +6735,15 @@ onBeforeUnmount(() => {
   }
 }
 
-/* RIGHT RAIL */
+/* RIGHT RAIL (independent internal scroll) */
 .gr-right-rail {
   background: var(--gr-surface);
   border-left: 1px solid var(--gr-border);
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
   min-width: 0;
 }
 
@@ -6636,24 +7051,51 @@ onBeforeUnmount(() => {
 /* Container Queries */
 @container (max-width: 1180px) {
   .gr-workbench {
-    grid-template-columns: 264px minmax(0, 1fr);
-  }
-
-  .gr-right-rail {
-    grid-column: 1 / -1;
-    border-left: 0;
-    border-top: 1px solid var(--gr-border);
+    grid-template-columns: 238px minmax(0, 1fr) 248px;
   }
 }
 
-@container (max-width: 820px) {
+@container (max-width: 860px) {
+  .gr-page {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
   .gr-workbench {
+    overflow: visible;
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-left-rail,
+  .gr-center-stage,
+  .gr-right-rail {
+    height: auto;
+    overflow: visible;
   }
 
   .gr-left-rail {
     border-right: 0;
     border-bottom: 1px solid var(--gr-border);
+  }
+
+  .gr-canvas-area {
+    min-height: 320px;
+  }
+
+  .gr-split-resizer {
+    display: none;
+  }
+
+  .gr-results {
+    height: auto;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .gr-right-rail {
+    border-left: 0;
+    border-top: 1px solid var(--gr-border);
   }
 }
 
