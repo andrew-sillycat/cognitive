@@ -33,6 +33,7 @@ import (
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/governance"
+	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
@@ -70,6 +71,7 @@ type Deps struct {
 	OntologyDesign     *ontologydesign.Service
 	SceneViews         *sceneview.Service
 	ObjectSets         *objectset.Service
+	GraphReasoning     *graphreasoning.Service
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
 	DataSource         *foundrydatasupply.DataSourceService
 	InstanceGraph      *instances.InstanceGraphService
@@ -208,6 +210,11 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
 	s.registerOntologyDesign(mux)
 	s.registerSceneViews(mux)
+	mux.HandleFunc("GET /api/cognitive/graph-reasoning/overview", s.handleGraphReasoning)
+	mux.HandleFunc("POST /api/cognitive/graph-reasoning/query", s.handleGraphReasoning)
+	mux.HandleFunc("GET /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
+	mux.HandleFunc("POST /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
+	mux.HandleFunc("GET /api/cognitive/graph-reasoning/nodes", s.handleGraphNodeSearch)
 	mux.HandleFunc("GET /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("POST /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)

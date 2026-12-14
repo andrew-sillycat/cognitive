@@ -55,6 +55,7 @@ import (
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/governance"
+	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/harvestschedule"
 	instances "dintal.io/harvest/foundry/instances"
@@ -799,6 +800,7 @@ func main() {
 		OntologyDesign:     ontologyDesign,
 		SceneViews:         sceneViews,
 		ObjectSets:         objectSets,
+		GraphReasoning:     graphreasoning.New(db, snap, objectSets),
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
 		Ingest:             ingestService,

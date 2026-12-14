@@ -54,7 +54,7 @@ try {
   }
   const copilot = page.locator('#global-copilot')
   const context = 'scope=project&workspace_id=nav-check&group=example&ux_mode=change'
-  const apps = ['本体管理', '对象浏览', '场景视图', '术语词典', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
+  const apps = ['本体管理', '对象浏览', '图谱推演', '场景视图', '术语词典', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
   const shot = async name => {
     if (name.endsWith('-copilot')) await copilot.locator('.availability').waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow')
@@ -325,7 +325,9 @@ try {
   await switchApp('本体管理', '对象浏览')
   await checkTarget('事实图谱', /instance-graph/)
   await checkTarget('语义溯源', /lineage/)
-  await switchApp('对象浏览', '场景视图')
+  await switchApp('对象浏览', '图谱推演')
+  await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
+  await switchApp('图谱推演', '场景视图')
   await page.getByRole('heading', { name: '场景视图', exact: true }).waitFor()
   await switchApp('场景视图', 'AI 编排')
   await page.getByRole('heading', { name: 'AI 编排', exact: true }).waitFor()

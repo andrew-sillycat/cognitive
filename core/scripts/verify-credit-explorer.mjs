@@ -128,7 +128,8 @@ try {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 })
     await page.goto(base.href + '#/cognitive/object-explorer?type=Organization')
-    await page.getByText('隔离合成授信样例 · 非生产').waitFor()
+    await page.locator('tr[data-instance="ORG-A"]').waitFor()
+    assert.equal(await page.getByText('隔离合成授信样例 · 非生产').count(), 0)
     await page.getByLabel('搜索当前类型实例').fill('青川制造')
     await page.locator('tr[data-instance="ORG-A"]').click()
     await title('青川制造')

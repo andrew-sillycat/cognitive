@@ -8,8 +8,10 @@ import (
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/infrastructure"
 	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/sceneview"
@@ -850,6 +852,43 @@ func seedSceneViews(ctx context.Context, service *sceneview.Service) {
 	}
 }
 
+func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant string) {
+	scope := objectset.Scope{Tenant: tenant, Org: "demo", User: "system", DataTenant: tenant}
+	_, err := svc.SaveGraph(ctx, scope, graphreasoning.GraphInstance{
+		ID:          "GRAPH_QINGCHUAN_RING_DD",
+		Name:        "青川集团担保圈与实控核查底稿",
+		Description: "围绕青川制造核心集团的三角连环互保、林甲多层股权穿透及厂房押品折价压力底稿",
+		Kind:        "instance",
+		Shared:      true,
+		NodeIDs:     []string{"PER-A", "ORG-A", "ORG-B", "ORG-C", "FIN-A", "ASSET-A"},
+		Annotations: []graphreasoning.GraphAnnotation{
+			{TargetID: "ORG-C", TargetKind: "node", Label: "连环互保传导节点，待核实对外或有负债", Tone: "warn"},
+			{TargetID: "FIN-A", TargetKind: "node", Label: "本笔敞口 4,500 万，重点监控押品折价红线", Tone: "danger"},
+		},
+		Scenarios: []graphreasoning.SavedScenario{
+			{ID: "SCEN_PLANT_HAIRCUT_25", Name: "一号厂房估值折价 -25%", ShockKind: "collateral", EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2500, MaxHops: 3},
+			{ID: "SCEN_GROUP_CONTAGION", Name: "青川集团违约沿担保环传染", ShockKind: "contagion", EntityID: "ORG-B", MaxHops: 3},
+		},
+	}, false)
+	check(err)
+
+	_, err = svc.SaveGraph(ctx, scope, graphreasoning.GraphInstance{
+		ID:          "TPL_CORP_CREDIT_3HOP",
+		Name:        "授信客户 3 跳担保与实控标准模板",
+		Description: "输入任意企业主体，自动展开 3 跳股权实控、对外担保与授信押品拓扑",
+		Kind:        "template",
+		Shared:      true,
+		NodeIDs:     []string{"ORG-A"},
+		Template: &graphreasoning.TemplateSpec{
+			RootEntityType: "Organization",
+			MaxHops:        3,
+			Relations:      []string{"actual_control", "equity_ownership", "external_guarantee", "credit_obligation", "facility_mitigation"},
+			Direction:      "both",
+		},
+	}, false)
+	check(err)
+}
+
 func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
@@ -897,7 +936,22 @@ func main() {
 		check(store.Put(ctx, &registry.Entity{ID: id, EntityType: t, TenantID: tenant, SourceID: "objects.csv", IdentityFields: map[string]any{keys[0]: id}, Props: props, LifecycleState: registry.LifecycleActive}))
 	}
 	edges := rows("relations.csv", "relation,source,target,decision")
-	edges = append(edges, []string{"facility_mitigation", "ORG-B", "FIN-A", "synthetic-approved"})
+	edges = append(edges,
+		[]string{"facility_mitigation", "ORG-B", "FIN-A", "synthetic-approved"},
+		[]string{"external_guarantee", "ORG-A", "ORG-C", "synthetic-approved"},
+		[]string{"external_guarantee", "ORG-C", "ORG-B", "synthetic-approved"},
+		[]string{"equity_ownership", "PER-A", "ORG-B", "synthetic-approved"},
+		[]string{"equity_ownership", "PER-A", "ORG-A", "synthetic-approved"},
+	)
+	edgeProps := map[[3]string]map[string]any{
+		{"equity_ownership", "PER-A", "ORG-B"}:   {"share_bps": int64(8000), "paid_in_fen": int64(2560000000)},
+		{"equity_ownership", "ORG-B", "ORG-A"}:   {"share_bps": int64(6000), "paid_in_fen": int64(5100000000)},
+		{"equity_ownership", "PER-A", "ORG-A"}:   {"share_bps": int64(2500), "paid_in_fen": int64(2125000000)},
+		{"actual_control", "PER-A", "ORG-A"}:     {"control_kind": "equity_and_voting", "beneficial_bps": int64(7300)},
+		{"external_guarantee", "ORG-B", "ORG-A"}: {"nature": "joint_liability", "amount_fen": int64(3000000000)},
+		{"external_guarantee", "ORG-A", "ORG-C"}: {"nature": "joint_liability", "amount_fen": int64(1800000000)},
+		{"external_guarantee", "ORG-C", "ORG-B"}: {"nature": "joint_liability", "amount_fen": int64(2200000000)},
+	}
 	matched := 0
 	for _, r := range m.Relations {
 		ds, err := domain.NewDataset("demo_"+r.Type, "ds_local_upload", "合成·"+r.Alias, domain.KindFile)
@@ -939,7 +993,10 @@ func main() {
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))
 	for i, row := range edges {
 		ref := fmt.Sprintf("relations.csv:%d", i+2)
-		check(store.PutRelation(ctx, &registry.RelationInstance{ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive}))
+		check(store.PutRelation(ctx, &registry.RelationInstance{
+			ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2],
+			Props: edgeProps[[3]string(row)], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive,
+		}))
 	}
 	seedRuleLogicAssets(ctx, logicStore, enterpriseNamespace())
 	seedRuleLogicAssets(ctx, logicStore, creditScope.Namespace())
@@ -948,6 +1005,9 @@ func main() {
 	views, err := sceneview.New(ctx, db, "sqlite", snapshot.NewLive(model))
 	check(err)
 	seedSceneViews(ctx, views.WithAssets(fnSvc, logicStore))
+	setSvc, err := objectset.New(ctx, db, snapshot.NewLive(model))
+	check(err)
+	seedGraphInstances(ctx, graphreasoning.New(db, snapshot.NewLive(model), setSvc), tenant)
 	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore, vtSvc)
 	check(err)
 	_, err = apps.UpsertSeededApp(ctx, enterpriseNamespace(), osdk.Application{

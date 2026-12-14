@@ -15,8 +15,7 @@
               <span v-if="selectedInstanceId">/</span>
               <strong v-if="selectedInstanceId">{{ selectedInstance?.label || selectedInstanceId }}</strong>
             </template>
-            <span v-if="creditDemo" class="ox-sample-badge">隔离合成授信样例 · 非生产</span>
-            <span v-else-if="fixtureMode" class="ox-sample-badge">样例数据</span>
+            <span v-if="fixtureMode" class="ox-sample-badge">样例数据</span>
           </nav>
         </div>
       </div>
@@ -35,7 +34,7 @@
 
     <KeepAlive :key="context">
       <ExplorerHome v-if="home" :library-key="libraryKey" :nodes="instanceNodes" :types="typeItems"
-      :sample="creditDemo ? '隔离合成授信样例 · 非生产' : fixtureMode ? '样例数据' : ''"
+      :sample="fixtureMode ? '样例数据' : ''"
       :truncated="graphResult.data?.truncated" @open="openInstance" @refresh="loadExplorer" />
     </KeepAlive>
     <div v-if="invalidLink" class="ox-empty" role="alert">对象链接无效，请从全部对象重新选择。</div>

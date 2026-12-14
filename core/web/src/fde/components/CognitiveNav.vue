@@ -60,9 +60,13 @@ const items = [
     related: ontologyRoutes
   },
   {
-    name: 'CognitiveObjectExplorer', label: '对象浏览', description: '查看对象实例、事实图谱与语义溯源',
+    name: 'CognitiveObjectExplorer', label: '对象浏览', description: '查看对象实例、对象集、事实图谱与语义溯源',
     icon: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
-    related: ['CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveExperienceCenter']
+    related: ['CognitiveObjectSets', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveExperienceCenter']
+  },
+  {
+    name: 'CognitiveGraphReasoning', label: '图谱推演', description: '多跳寻径、互保闭环检测、股权穿透与风险冲击沙箱',
+    icon: 'M6 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 7h8M6 9v6m12-6v6M8 17h8'
   },
   {
     name: 'CognitiveSceneViews', label: '场景视图', description: '配置、发布和使用多视角场景办案工作台',

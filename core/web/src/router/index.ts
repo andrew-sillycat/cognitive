@@ -39,6 +39,11 @@ const routes: RouteRecordRaw[] = [
       },
       ...retiredWorkPaths.map(path => ({ path, redirect: ontologyHome })),
       {
+        path: 'graph',
+        name: 'CognitiveGraphReasoning',
+        component: () => import('@/fde/views/GraphReasoningView.vue')
+      },
+      {
         path: 'scene-views',
         name: 'CognitiveSceneViews',
         component: () => import('@/fde/views/SceneViewsView.vue')

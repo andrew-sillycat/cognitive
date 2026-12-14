@@ -1,0 +1,156 @@
+package transport
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"io"
+	"mime"
+	"net/http"
+	"strconv"
+	"strings"
+
+	"dintal.io/harvest/foundry/graphreasoning"
+	"dintal.io/ontology/query"
+)
+
+func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error) {
+	fail := func(code int, message string) {
+		writeJSONStatus(w, code, map[string]string{"message": message})
+	}
+	switch {
+	case err == nil:
+		writeJSON(w, out)
+	case errors.Is(err, context.Canceled) || (r != nil && errors.Is(r.Context().Err(), context.Canceled)):
+		writeJSONStatus(w, 499, map[string]string{"message": "请求已取消"})
+	case errors.Is(err, sql.ErrNoRows):
+		fail(404, "对象、对象集或子图不存在或无权访问")
+	case errors.Is(err, graphreasoning.ErrConflict):
+		fail(409, err.Error())
+	case errors.Is(err, query.ErrInvalid), errors.Is(err, query.ErrGroups):
+		fail(400, "图谱推演参数无效")
+	case errors.Is(err, context.DeadlineExceeded) || (r != nil && errors.Is(r.Context().Err(), context.DeadlineExceeded)):
+		fail(504, "推演超时，请缩小范围")
+	default:
+		fail(500, "图谱推演失败")
+	}
+}
+
+func decodeStrictJSON(w http.ResponseWriter, r *http.Request, target any) bool {
+	if media, _, parseErr := mime.ParseMediaType(r.Header.Get("Content-Type")); parseErr != nil || media != "application/json" {
+		writeJSONStatus(w, 415, map[string]string{"message": "请使用 JSON"})
+		return false
+	}
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128<<10))
+	decoder.DisallowUnknownFields()
+	if decoder.Decode(target) != nil || decoder.Decode(new(any)) != io.EOF {
+		writeJSONStatus(w, 400, map[string]string{"message": "无效的图谱推演请求"})
+		return false
+	}
+	return true
+}
+
+func (s *server) handleGraphReasoning(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	svc := s.deps.GraphReasoning
+	if svc == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		return
+	}
+	scope := objectScope(reader)
+	if r.Method == http.MethodPost {
+		var req graphreasoning.QueryRequest
+		if !decodeStrictJSON(w, r, &req) {
+			return
+		}
+		out, err := svc.Query(r.Context(), scope, req)
+		writeGraphResult(w, r, out, err)
+		return
+	}
+	out, err := svc.Overview(r.Context(), scope, hasFactoryPermission(r, "factory:write"))
+	writeGraphResult(w, r, out, err)
+}
+
+func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	svc := s.deps.GraphReasoning
+	if svc == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		return
+	}
+	scope := objectScope(reader)
+	if r.Method == http.MethodGet {
+		id := strings.TrimSpace(r.URL.Query().Get("id"))
+		if id == "" {
+			list, err := svc.ListGraphs(r.Context(), scope, "")
+			writeGraphResult(w, r, map[string]any{
+				"graphs":         list,
+				"canWriteGraphs": hasFactoryPermission(r, "factory:write"),
+			}, err)
+			return
+		}
+		rev := 0
+		if rawRev := strings.TrimSpace(r.URL.Query().Get("revision")); rawRev != "" {
+			parsed, parseErr := strconv.Atoi(rawRev)
+			if parseErr != nil || parsed < 1 {
+				writeGraphResult(w, r, nil, query.ErrInvalid)
+				return
+			}
+			rev = parsed
+		}
+		rootID := strings.TrimSpace(r.URL.Query().Get("rootId"))
+		out, err := svc.HydrateGraph(r.Context(), scope, id, rev, rootID)
+		writeGraphResult(w, r, out, err)
+		return
+	}
+
+	if !hasFactoryPermission(r, "factory:write") {
+		writeJSONStatus(w, 403, map[string]string{"message": "无权修改子图实例"})
+		return
+	}
+	var req graphreasoning.GraphMutationRequest
+	if !decodeStrictJSON(w, r, &req) {
+		return
+	}
+	if req.Action != "save" && req.Action != "archive" {
+		writeGraphResult(w, r, nil, query.ErrInvalid)
+		return
+	}
+	// Disallow client-supplied IDs when creating a new subgraph over HTTP to prevent private-ID probing/squatting.
+	if req.Action == "save" && req.Graph.Revision == 0 && strings.TrimSpace(req.Graph.ID) != "" {
+		writeGraphResult(w, r, nil, query.ErrInvalid)
+		return
+	}
+	out, err := svc.SaveGraph(r.Context(), scope, req.Graph, req.Action == "archive")
+	writeGraphResult(w, r, out, err)
+}
+
+func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	svc := s.deps.GraphReasoning
+	if svc == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		return
+	}
+	scope := objectScope(reader)
+	nodes, err := svc.SearchNodes(
+		r.Context(),
+		scope,
+		r.URL.Query().Get("q"),
+		r.URL.Query().Get("entityType"),
+	)
+	writeGraphResult(w, r, map[string]any{"nodes": nodes}, err)
+}

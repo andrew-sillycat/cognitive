@@ -3,7 +3,7 @@
     <CognitivePageHeader
       class="ig-page-header"
       :title="t('cognitive.nav.shell.factGraph')"
-      :subtitle="creditDemo ? '隔离合成授信样例 · 非生产' : '对象身份、稳定关系与可解释摘要的遍历视图'" />
+      subtitle="对象身份、稳定关系与可解释摘要的遍历视图" />
     <div class="ig-header">
       <div class="ig-filters">
         <input v-model="filterQ" class="ig-input" placeholder="图内搜索" @input="applyFilters">
@@ -99,7 +99,6 @@ import { ServiceStateEnum } from '../types'
 import type { BusinessMapRelationContract, InstanceGraphDomain, InstanceGraphLink, InstanceGraphNode, InstanceGraphRelationFilter } from '../types'
 
 const route = useRoute()
-const creditDemo = import.meta.env.DEV && import.meta.env.VITE_CREDIT_DEMO === '1'
 const router = useRouter()
 const svgRef = ref<SVGSVGElement | null>(null)
 const graphBoxRef = ref<HTMLElement | null>(null)

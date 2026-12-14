@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   setsRequest,
   type Asset,
@@ -10,6 +12,8 @@ import {
   type Filter,
 } from '../api/objectSets'
 import { sceneCatalog, type SceneCatalog } from '../api/sceneViews.api'
+const route = useRoute()
+const router = useRouter()
 const lib = ref<Library>({ assets: [], catalog: {}, sample: false, canWrite: false })
 const scenes = ref<SceneCatalog>(),
   history = ref<Asset[]>([]),
@@ -59,7 +63,7 @@ const choices = computed(() =>
   lib.value.assets.filter((a) => a.output === output.value && a.id !== current.value?.id),
 )
 const changed = computed(() => JSON.stringify(current.value?.definition) !== JSON.stringify(draft.value))
-const pinned = computed(() => ({ setId: current.value?.id, setRevision: current.value?.revision }))
+const pinned = computed(() => ({ ...workspaceQuery(route.query), setId: current.value?.id, setRevision: current.value?.revision }))
 const canUpdate = computed(() => current.value?.mine && current.value.revision === history.value[0]?.revision)
 const filters = (i: number) => (i ? draft.value.traversals![i - 1]! : draft.value)
 const colors: Record<string, string> = {
@@ -208,6 +212,9 @@ async function open(id: string) {
     if (!l.assets[0]) throw Error('对象集已移除或不可访问')
     history.value = l.assets
     load(l.assets[0])
+    if (route.query.id !== id) {
+      void router.replace({ query: { ...workspaceQuery(route.query), id } })
+    }
   } catch (e) {
     fresh('')
     error.value = String(e)
@@ -248,7 +255,16 @@ async function save(mode: 'new' | 'update' | 'static' | 'archive') {
 onMounted(async () => {
   try {
     lib.value = await setsRequest<Library>(undefined, '', controller.signal)
-    fresh(types.value.includes('Organization') ? 'Organization' : types.value[0] || '')
+    const initialId = typeof route.query.id === 'string' && route.query.id.trim()
+      ? route.query.id.trim()
+      : typeof route.query.setId === 'string' && route.query.setId.trim()
+        ? route.query.setId.trim()
+        : ''
+    if (initialId) {
+      await open(initialId)
+    } else {
+      fresh(types.value.includes('Organization') ? 'Organization' : types.value[0] || '')
+    }
     scenes.value = await sceneCatalog(controller.signal).catch(() => undefined)
   } catch (e) {
     error.value = String(e)
@@ -288,8 +304,7 @@ onBeforeUnmount(() => {
     <main>
       <header>
         <h2>{{ current?.name || '新建对象集' }}</h2>
-        <span v-if="lib.sample" class="sample">隔离合成授信样例 · 非生产</span
-        ><select
+        <select
           v-if="current"
           aria-label="版本记录"
           :disabled="saving"
@@ -482,6 +497,7 @@ onBeforeUnmount(() => {
         <section v-if="current && !changed">
           <div class="row">
             <strong>使用 v{{ current.revision }}</strong
+            ><router-link :to="{ name: 'CognitiveGraphReasoning', query: pinned }">在图谱推演分析</router-link
             ><router-link :to="{ name: 'CognitiveBusinessMap', query: pinned }">在业务版图查看</router-link
             ><router-link
               v-for="v in scenes?.views.filter(
