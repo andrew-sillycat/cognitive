@@ -1,0 +1,325 @@
+package query
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"maps"
+	"regexp"
+	"slices"
+	"strings"
+	"time"
+
+	"dintal.io/ontology/store/sqlutil"
+)
+
+var ErrInvalid = errors.New("对象集类型、字段、关系或参数无效")
+var ErrGroups = errors.New("分组超过 200 个，请缩小范围")
+
+// Catalog is the allowable subset of the current ontology, resolved by the caller.
+type Type struct {
+	Label  string            `json:"label"`
+	Fields map[string]string `json:"fields"`
+	Links  []Traversal       `json:"links"`
+}
+type Catalog map[string]Type
+type Executor struct {
+	DB      *sqlutil.DB
+	Tenant  string
+	Catalog Catalog
+}
+type compiler struct {
+	*Executor
+	args        []any
+	parts, plan []string
+}
+
+func (c *compiler) add(s string, args ...any) string {
+	name := fmt.Sprintf("s%d", len(c.parts))
+	c.parts = append(c.parts, name+" AS ("+s+")")
+	c.args = append(c.args, args...)
+	return name
+}
+
+// Only validated scalar keys may appear in a JSON expression. All values are bound.
+var FieldKey = regexp.MustCompile(`^[\pL_][\pL\pN_-]{0,127}$`)
+
+func (c *compiler) field(typ, key string) (string, error) {
+	kind := c.Catalog[typ].Fields[key]
+	if kind == "" || !FieldKey.MatchString(key) {
+		return "", ErrInvalid
+	}
+	if c.DB.Dialect() == sqlutil.DialectPostgres {
+		x := "(props->>'" + key + "')"
+		if kind == "number" {
+			x = "CAST(" + x + " AS NUMERIC)"
+		}
+		if kind == "boolean" {
+			x = "CAST(" + x + " AS BOOLEAN)"
+		}
+		return "(CASE WHEN jsonb_typeof(props->'" + key + "')='" + kind + "' THEN " + x + " END)", nil
+	}
+	types := map[string]string{"number": "'integer','real'", "string": "'text'", "boolean": "'true','false'"}
+	path := `'$."` + key + `"'`
+	return "(CASE WHEN json_type(props," + path + ") IN (" + types[kind] + ") THEN json_extract(props," + path + ") END)", nil
+}
+func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
+	if len(filters) > 16 {
+		return "", nil, ErrInvalid
+	}
+	var args []any
+	var sql string
+	for _, f := range filters {
+		x, err := c.field(typ, f.Property)
+		if err != nil {
+			return "", nil, err
+		}
+		kind := c.Catalog[typ].Fields[f.Property]
+		op := map[string]string{"eq": "=", "neq": "<>", "gt": ">", "lt": "<", "gte": ">=", "lte": "<="}[f.Operator]
+		vals := []any{f.Value}
+		switch f.Operator {
+		case "in", "between":
+			vals, _ = f.Value.([]any)
+			if len(vals) < 1 || len(vals) > 100 {
+				return "", nil, ErrInvalid
+			}
+			if f.Operator == "between" {
+				if len(vals) != 2 {
+					return "", nil, ErrInvalid
+				}
+				sql += " AND " + x + " BETWEEN ? AND ?"
+			} else {
+				sql += " AND " + x + " IN (?" + strings.Repeat(",?", len(vals)-1) + ")"
+			}
+		case "contains":
+			if kind != "string" {
+				return "", nil, ErrInvalid
+			}
+			if c.DB.Dialect() == sqlutil.DialectPostgres {
+				sql += " AND strpos(" + x + ",?)>0"
+			} else {
+				sql += " AND instr(" + x + ",?)>0"
+			}
+		default:
+			if op == "" {
+				return "", nil, ErrInvalid
+			}
+			sql += " AND " + x + op + "?"
+		}
+		for _, v := range vals {
+			var got string
+			switch v.(type) {
+			case string:
+				got = "string"
+			case bool:
+				got = "boolean"
+			case float64, int, int64, json.Number:
+				got = "number"
+			}
+			if got != kind {
+				return "", nil, ErrInvalid
+			}
+		}
+		args = append(args, vals...)
+	}
+	return sql, args, nil
+}
+func (c *compiler) members(s *ObjectSet, depth int) (string, string, error) {
+	if s == nil || depth > 4 || len(s.Traversals) > 4 || len(s.IDs) > 500 || len(c.parts) > 16 {
+		return "", "", ErrInvalid
+	}
+	typ := s.EntityType
+	if _, ok := c.Catalog[typ]; !ok || typ == "" {
+		return "", "", ErrInvalid
+	}
+	where, vals, err := c.where(typ, s.Filters)
+	if err != nil {
+		return "", "", err
+	}
+	args := append([]any{c.Tenant, typ}, vals...)
+	if s.IDs != nil {
+		if len(s.IDs) == 0 {
+			where += " AND 1=0"
+		} else {
+			where += " AND id IN (?" + strings.Repeat(",?", len(s.IDs)-1) + ")"
+			for _, id := range s.IDs {
+				if id == "" || len(id) > 128 {
+					return "", "", ErrInvalid
+				}
+				args = append(args, id)
+			}
+		}
+	}
+	const base = `SELECT id FROM entity WHERE tenant_id=? AND entity_type=? AND lifecycle_state='active'`
+	name := c.add(base+where, args...)
+	c.plan = append(c.plan, fmt.Sprintf("%s · %d 项筛选", typ, len(s.Filters)))
+	for _, hop := range s.Traversals {
+		if hop.Depth < 0 || hop.Depth > 1 || !slices.ContainsFunc(c.Catalog[typ].Links, func(t Traversal) bool {
+			return t.RelationType == hop.RelationType && t.Direction == hop.Direction && t.TargetType == hop.TargetType
+		}) {
+			return "", "", ErrInvalid
+		}
+		from, to := "from_entity_id", "to_entity_id"
+		if hop.Direction == "incoming" {
+			from, to = to, from
+		}
+		typ = hop.TargetType
+		if _, ok := c.Catalog[typ]; !ok {
+			return "", "", ErrInvalid
+		}
+		where, vals, err = c.where(typ, hop.Filters)
+		if err != nil {
+			return "", "", err
+		}
+		name = c.add(base+` AND id IN (SELECT `+to+` FROM entity_relation WHERE tenant_id=? AND relation_type=? AND lifecycle_state='active' AND review_state='approved' AND `+from+` IN (SELECT id FROM `+name+`))`+where, append([]any{c.Tenant, typ, c.Tenant, hop.RelationType}, vals...)...)
+		c.plan = append(c.plan, hop.Direction+" · "+hop.RelationType+" → "+typ)
+	}
+	if s.Other != nil || s.Operation != "" {
+		op := map[string]string{"union": "UNION", "intersection": "INTERSECT", "difference": "EXCEPT"}[s.Operation]
+		o := s.Other
+		if op == "" || o == nil || o.Offset != 0 || o.Limit != 0 || len(o.Sort)+len(o.Projection) > 0 || o.Metric != "" || o.GroupBy != "" {
+			return "", "", ErrInvalid
+		}
+		other, t, e := c.members(o, depth+1)
+		if e != nil || t != typ {
+			return "", "", ErrInvalid
+		}
+		name = c.add("SELECT id FROM " + name + " " + op + " SELECT id FROM " + other)
+		c.plan = append(c.plan, op)
+	}
+	return name, typ, nil
+}
+
+// A single statement keeps the page, total and aggregates on the same snapshot.
+func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
+	if e.DB == nil || strings.TrimSpace(e.Tenant) == "" || s == nil || s.Offset < 0 || s.Limit < 0 || s.Limit > 100 || len(s.Sort) > 4 {
+		return nil, ErrInvalid
+	}
+	c := compiler{Executor: &e}
+	name, typ, err := c.members(s, 0)
+	if err != nil {
+		return nil, err
+	}
+	fields := s.Projection
+	if len(fields) == 0 {
+		fields = slices.Sorted(maps.Keys(e.Catalog[typ].Fields))
+	}
+	for _, k := range fields {
+		if _, err = c.field(typ, k); err != nil {
+			return nil, err
+		}
+	}
+	order := ""
+	for _, sort := range s.Sort {
+		x, err := c.field(typ, sort.Property)
+		if err != nil || sort.Direction != "asc" && sort.Direction != "desc" {
+			return nil, ErrInvalid
+		}
+		order += x + " " + sort.Direction + " NULLS LAST,"
+	}
+	order += "id"
+	limit := s.Limit
+	if limit == 0 {
+		limit = 20
+	}
+	src := c.add("SELECT id,props FROM entity WHERE id IN (SELECT id FROM "+name+") AND tenant_id=? AND entity_type=? AND lifecycle_state='active'", e.Tenant, typ)
+	window := c.add("SELECT id,props FROM "+src+" ORDER BY "+order+" LIMIT ? OFFSET ?", limit, s.Offset)
+	page := c.add("SELECT id,CAST(props AS TEXT) AS body,ROW_NUMBER() OVER (ORDER BY " + order + ") AS pos FROM " + window)
+	q := "SELECT 0 AS kind,0 AS seq,NULL AS ident,NULL AS body,count(*) AS n,CAST(NULL AS DOUBLE PRECISION) AS amount,CAST(NULL AS DOUBLE PRECISION) AS mean FROM " + src + " UNION ALL SELECT 1,pos,id,body,0,NULL,NULL FROM " + page
+	if s.GroupBy != "" || s.Metric != "" {
+		key, metric, group := "NULL", "NULL", ""
+		if s.GroupBy != "" {
+			key, err = c.field(typ, s.GroupBy)
+			if err != nil {
+				return nil, err
+			}
+			group = " GROUP BY 1"
+		}
+		if s.Metric != "" {
+			metric, err = c.field(typ, s.Metric)
+			if err != nil || e.Catalog[typ].Fields[s.Metric] != "number" {
+				return nil, ErrInvalid
+			}
+		}
+		stats := c.add("SELECT " + key + " AS bucket,count(*) AS n,sum(CAST(" + metric + " AS DOUBLE PRECISION)) AS amount,avg(CAST(" + metric + " AS DOUBLE PRECISION)) AS mean FROM " + src + group + " LIMIT 201")
+		q += " UNION ALL SELECT 2,0,CAST(bucket AS TEXT),NULL,n,amount,mean FROM " + stats
+		c.plan = append(c.plan, "聚合 · 全部命中成员")
+	}
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	rows, err := e.DB.QueryContext(ctx, "WITH "+strings.Join(c.parts, ",")+" "+q+" ORDER BY 1,2,3", c.args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := &Result{EntityType: typ, Entities: []map[string]any{}, Plan: append(c.plan, fmt.Sprintf("排序分页 · %d + %d", s.Offset, limit))}
+	for rows.Next() {
+		var kind, seq, n int
+		var id, body *string
+		var g Group
+		if err := rows.Scan(&kind, &seq, &id, &body, &n, &g.Sum, &g.Avg); err != nil {
+			return nil, err
+		}
+		switch kind {
+		case 0:
+			out.Total = n
+		case 1:
+			var props map[string]any
+			if err = json.Unmarshal([]byte(*body), &props); err != nil {
+				return nil, err
+			}
+			values := map[string]any{}
+			for _, k := range fields {
+				if v, ok := props[k]; ok {
+					switch v.(type) {
+					case string, float64, bool, nil:
+						values[k] = v
+					}
+				}
+			}
+			out.Entities = append(out.Entities, map[string]any{"primaryKey": *id, "properties": values})
+		case 2:
+			if len(out.Groups) >= 200 {
+				return nil, ErrGroups
+			}
+			if id != nil {
+				g.Key = *id
+				if e.Catalog[typ].Fields[s.GroupBy] == "boolean" {
+					g.Key = *id == "1" || *id == "true"
+				}
+			}
+			g.Count = n
+			out.Groups = append(out.Groups, g)
+		}
+	}
+	return out, rows.Err()
+}
+func (e Executor) Count(ctx context.Context, s *ObjectSet) (int, error) {
+	if e.DB == nil || strings.TrimSpace(e.Tenant) == "" {
+		return 0, ErrInvalid
+	}
+	c := compiler{Executor: &e}
+	name, _, err := c.members(s, 0)
+	if err != nil {
+		return 0, err
+	}
+	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+	defer cancel()
+	var n int
+	err = e.DB.QueryRowContext(ctx, "WITH "+strings.Join(c.parts, ",")+" SELECT COUNT(*) FROM "+name, c.args...).Scan(&n)
+	return n, err
+}
+
+// Membership is embedded in another tenant-scoped read, preserving the consumer's own projection.
+func (e Executor) Membership(set *ObjectSet, tenant, typ string) (string, []any, error) {
+	if e.DB == nil || tenant == "" || tenant != e.Tenant {
+		return "", nil, ErrInvalid
+	}
+	c := compiler{Executor: &e}
+	name, t, err := c.members(set, 0)
+	if err != nil || typ != t {
+		return "", nil, ErrInvalid
+	}
+	return "WITH " + strings.Join(c.parts, ",") + " SELECT id FROM " + name, c.args, nil
+}

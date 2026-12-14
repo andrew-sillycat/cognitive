@@ -38,6 +38,7 @@ import (
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
+	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
@@ -68,6 +69,7 @@ type Deps struct {
 	BusinessMap        *businessmap.BusinessMapService
 	OntologyDesign     *ontologydesign.Service
 	SceneViews         *sceneview.Service
+	ObjectSets         *objectset.Service
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
 	DataSource         *foundrydatasupply.DataSourceService
 	InstanceGraph      *instances.InstanceGraphService
@@ -206,6 +208,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
 	s.registerOntologyDesign(mux)
 	s.registerSceneViews(mux)
+	mux.HandleFunc("GET /api/cognitive/object-sets", s.handleObjectSets)
+	mux.HandleFunc("POST /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
 	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
 	mux.HandleFunc("/api/cognitive/projections/metadata-governance", s.handleProjectionMetadataGovernance)

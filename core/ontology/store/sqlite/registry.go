@@ -65,6 +65,11 @@ func (s *RegistryStore) Query(ctx context.Context, filter registry.EntityFilter)
 		q += " AND lifecycle_state=?"
 		args = append(args, string(*filter.LifecycleState))
 	}
+	if filter.AfterID != nil {
+		q += " AND id>?"
+		args = append(args, *filter.AfterID)
+	}
+	q += " ORDER BY id"
 	if filter.Limit > 0 {
 		q += fmt.Sprintf(" LIMIT %d", filter.Limit)
 	}
@@ -81,7 +86,7 @@ func (s *RegistryStore) Query(ctx context.Context, filter registry.EntityFilter)
 		}
 		result = append(result, e)
 	}
-	return result, nil
+	return result, rows.Err()
 }
 
 func (s *RegistryStore) Delete(ctx context.Context, id string) error {

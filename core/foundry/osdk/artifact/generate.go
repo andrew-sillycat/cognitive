@@ -112,7 +112,30 @@ export type Row<K extends keyof Objects> = {objectType: K; primaryKey: string; p
 export type PageOptions = {pageSize?: number; pageToken?: string}
 export type Page<K extends keyof Objects> = {data: Row<K>[]; nextPageToken?: string}
 export type ActionResult = {status?: string; valid?: boolean; violations?: string[]; requiresApproval?: boolean; proposalId?: string; idempotencyKey?: string; plannedEdits?: unknown[]}
+export type SetFilter = {property: string; operator: 'eq'|'neq'|'gt'|'gte'|'lt'|'lte'|'between'|'in'|'contains'; value: string|number|boolean|(string|number|boolean)[]}
+export interface ObjectSet {
+  entityType: keyof Objects
+  ids?: string[]
+  filters?: SetFilter[]
+  traversals?: {relationType: string; direction: 'incoming'|'outgoing'; targetType: keyof Objects; filters?: SetFilter[]}[]
+  operation?: 'union'|'intersection'|'difference'
+  other?: ObjectSet
+  sort?: {property: string; direction: 'asc'|'desc'}[]
+  projection?: string[]
+  groupBy?: string
+  metric?: string
+  limit?: number
+  offset?: number
+}
+export interface SetResult {
+  entityType: keyof Objects
+  entities: {primaryKey: string; properties: Record<string, unknown>}[]
+  total: number
+  groups?: {key: string|boolean|null; count: number; sum: number|null; avg: number|null}[]
+  plan: string[]
+}
 export interface Client {
+  queryObjectSet(objectSet: ObjectSet): Promise<SetResult>
   metadata(): Promise<unknown>
   fetchOne<K extends keyof Objects>(type: K, primaryKey: string): Promise<Row<K>>
   fetchPage<K extends keyof Objects>(type: K, options?: PageOptions): Promise<Page<K>>
@@ -144,6 +167,7 @@ export interface Client {
   }
   return {
     metadata: () => call('/metadata'),
+    queryObjectSet: objectSet => call('/objectSets/query', {objectSet}),
     fetchOne: (type, id) => call('/objects/' + enc(type) + '/' + enc(id)),
     fetchPage: (type, opts) => call('/objects/' + enc(type) + page(opts)),
     traverseLink: (type, id, link, opts) => call('/objects/' + enc(type) + '/' + enc(id) + '/links/' + enc(link) + page(opts)),
@@ -196,6 +220,10 @@ func Docs(resolved *osdk.ResolvedApplication) Documentation {
 	}
 	for _, obj := range cat.Objects {
 		add(obj.Key, "object", obj.Name, "/objects/"+obj.Key, fmt.Sprintf("fetchPage(%q)", obj.Key), "", "使用 nextPageToken 读取下一页")
+	}
+	if len(cat.Objects) > 0 {
+		key := cat.Objects[0].Key
+		add("queryObjectSet", "objectSet", "对象集查询", "/objectSets/query", fmt.Sprintf("queryObjectSet({entityType: %q, limit: 20})", key), fmt.Sprintf(`{"objectSet":{"entityType":%q,"limit":20}}`, key), "需要 objects:read。按 offset 和 limit 分页，统计覆盖全部命中对象。")
 	}
 	for _, link := range cat.Links {
 		for _, name := range []string{link.Forward, link.Reverse} {

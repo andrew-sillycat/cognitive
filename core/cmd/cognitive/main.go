@@ -62,6 +62,7 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
 	foundryoag "dintal.io/harvest/foundry/oag"
+	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/pipeline"
@@ -695,6 +696,10 @@ func main() {
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize ontology design: %v", err)
 	}
+	objectSets, err := objectset.New(ctx, db, snap)
+	if err != nil {
+		log.Fatalf("object sets: %v", err)
+	}
 	sceneViews, err := sceneview.New(ctx, db, storage.kind(), snap)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize scene views: %v", err)
@@ -793,6 +798,7 @@ func main() {
 		BusinessMap:        businessMap,
 		OntologyDesign:     ontologyDesign,
 		SceneViews:         sceneViews,
+		ObjectSets:         objectSets,
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
 		Ingest:             ingestService,

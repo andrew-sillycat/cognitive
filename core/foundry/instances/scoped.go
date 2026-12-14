@@ -7,6 +7,7 @@ import (
 	"errors"
 	"strings"
 
+	sets "dintal.io/ontology/query"
 	"dintal.io/ontology/store/sqlutil"
 )
 
@@ -20,6 +21,8 @@ type ScopedObject struct {
 	Properties map[string]any `json:"properties"`
 }
 type Selection struct {
+	Set       *sets.ObjectSet
+	Executor  sets.Executor
 	Tenant    string
 	Types     []string
 	ID        string
@@ -39,6 +42,17 @@ func (reader *ScopedReader) Select(ctx context.Context, sel Selection) ([]Scoped
 	args := []any{sel.Tenant, sel.After}
 	for _, kind := range sel.Types {
 		args = append(args, kind)
+	}
+	if sel.Set != nil {
+		if len(sel.Types) != 1 {
+			return nil, sets.ErrInvalid
+		}
+		sub, values, err := sel.Executor.Membership(sel.Set, sel.Tenant, sel.Types[0])
+		if err != nil {
+			return nil, err
+		}
+		query += " AND obj.id IN (" + sub + ")"
+		args = append(args, values...)
 	}
 	if sel.ID != "" {
 		query += ` AND obj.id=?`

@@ -1038,6 +1038,7 @@ const navTabs = computed(() => [
 const docCategories = [
   { id: 'all', label: '全部' },
   { id: 'object', label: '对象 Object' },
+  { id: 'objectSet', label: '对象集 Object Set' },
   { id: 'link', label: '关系 Link' },
   { id: 'interface', label: '接口 Interface' },
   { id: 'function', label: '函数 Function' },

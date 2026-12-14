@@ -13,6 +13,7 @@ import (
 	"dintal.io/harvest/aip/osdk"
 	scope "dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/osdk/artifact"
+	"dintal.io/ontology/query"
 )
 
 func osdkResponse(writer http.ResponseWriter, status int, value any, err error) {
@@ -164,6 +165,7 @@ func (server *server) controlOSDK(writer http.ResponseWriter, req *http.Request,
 func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 	mux := http.NewServeMux()
 	routes := map[string]string{
+		"POST /objectSets/query":                                  "object_set",
 		"GET /metadata":                                           "metadata",
 		"GET /objects/{objectType}":                               "list_objects",
 		"GET /objects/{objectType}/{primaryKey}":                  "get_object",
@@ -189,11 +191,12 @@ func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 			input := osdk.Request{Kind: kind, Object: req.PathValue("objectType"), ID: req.PathValue("primaryKey"), Link: req.PathValue("linkName"), API: req.PathValue("apiName"), Rule: req.PathValue("ruleId"), Action: req.PathValue("actionId"), Key: req.PathValue("idempotencyKey")}
 			if method == "POST" {
 				var body struct {
-					Parameters map[string]any `json:"parameters"`
-					Inputs     map[string]any `json:"inputs"`
-					Mode       string         `json:"mode"`
-					ID         string         `json:"primaryKey"`
-					TargetID   string         `json:"targetId"`
+					ObjectSet  *query.ObjectSet `json:"objectSet"`
+					Parameters map[string]any   `json:"parameters"`
+					Inputs     map[string]any   `json:"inputs"`
+					Mode       string           `json:"mode"`
+					ID         string           `json:"primaryKey"`
+					TargetID   string           `json:"targetId"`
 					Target     struct {
 						ID   string `json:"primaryKey"`
 						Type string `json:"objectType"`
@@ -202,6 +205,7 @@ func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 				if !osdkBody(writer, req, &body) {
 					return
 				}
+				input.ObjectSet = body.ObjectSet
 				input.Params = body.Parameters
 				input.Inputs = body.Inputs
 				input.Mode = body.Mode

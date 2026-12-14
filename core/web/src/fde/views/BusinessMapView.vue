@@ -32,8 +32,9 @@
           <template v-else>
             <div class="fg-graph-head">
               <div>
-                <h2>业务对象实例图谱</h2>
-                <p>实例级视图：已建对象实例按业务关系连成网。蓝实线=关系，橙虚线=数据源供给，红虚线=待补缺口。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
+                <h2>{{ setSummary ? '对象集成员图' : '业务对象实例图谱' }}</h2>
+                <p v-if="setSummary">{{ setSummary }} · 连线表示集合成员归属</p>
+                <p v-else>实例级视图：已建对象实例按业务关系连成网。蓝实线=关系，橙虚线=数据源供给，红虚线=待补缺口。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
               </div>
             </div>
             <div ref="bizBoardRef" class="fg-board">
@@ -453,6 +454,7 @@ import { usePagination } from '@dintal/common'
 import { useEventListener } from '@vueuse/core'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
+import { setsRequest, type Result as ObjectSetResult } from '../api/objectSets'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
@@ -580,9 +582,42 @@ function mapInstanceGraphToForce(data: InstanceGraphContract) {
   return { nodes, links }
 }
 
+const setSummary = ref('')
+let graphRequest = 0
+watch(() => [route.query.setId, route.query.setRevision], () => void loadBizGraph())
 async function loadBizGraph() {
+  const request = ++graphRequest
+  selectedNodeCard.value = null
+  setSummary.value = ''
+  bizNodes.value = []
+  bizLinks.value = []
   bizGraphResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
+  if (route.query.setId !== undefined || route.query.setRevision !== undefined) {
+    const asset = { id: String(route.query.setId || ''), revision: Number(route.query.setRevision) }
+    try {
+      const set = await setsRequest<ObjectSetResult>({ action: 'execute', asset, limit: 100 })
+      if (request !== graphRequest) return
+      setSummary.value = `v${asset.revision} · ${set.entityType} · 显示 ${set.entities.length} / ${set.total} 个成员`
+      const root = `set:${asset.id}`
+      const data: InstanceGraphContract = {
+        domains: [], nodes: [{ id: root, label: set.entityType, type: 'onto', api_name: set.entityType, color: '#2156c2' }], links: []
+      }
+      for (const row of set.entities) {
+        const id = `member:${row.primaryKey}`
+        data.nodes.push({ id, label: String(row.properties.legal_name || row.properties.name || row.primaryKey), type: 'inst', instance_id: row.primaryKey, entity_type_key: set.entityType, color: '#0d9488' })
+        data.links.push({ source: root, target: id, kind: 'type_instance', label: '成员' })
+      }
+      const mapped = mapInstanceGraphToForce(data)
+      bizNodes.value = mapped.nodes
+      bizLinks.value = mapped.links
+      bizGraphResult.value = { state: ServiceStateEnum.Ready, data, message: '' }
+    } catch (error) {
+      if (request === graphRequest) bizGraphResult.value = { state: ServiceStateEnum.Error, data: null, message: String(error) }
+    }
+    return
+  }
   const res = await getInstanceGraph({ depth: 2 })
+  if (request !== graphRequest) return
   bizGraphResult.value = res
   if (res.state === ServiceStateEnum.Ready && res.data) {
     const mapped = mapInstanceGraphToForce(res.data)
@@ -591,6 +626,7 @@ async function loadBizGraph() {
     // instance-graph 可能不返回 links，用 relations 接口补齐
     if (mapped.links.length === 0) {
       const relRes = await getBusinessMapRelations({ offset: 0, limit: 200 })
+      if (request !== graphRequest) return
       if (relRes.state === ServiceStateEnum.Ready && relRes.data) {
         const nodeIds = new Set(mapped.nodes.map(n => n.id))
         const labelToId = new Map(res.data.nodes.map(n => [n.label, n.id]))

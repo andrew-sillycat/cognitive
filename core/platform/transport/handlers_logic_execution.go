@@ -3,7 +3,12 @@ package transport
 import (
 	"database/sql"
 	"net/http"
+	"slices"
+	"strconv"
 	"strings"
+
+	"dintal.io/harvest/aip/logicruntime"
+	"dintal.io/harvest/foundry/logicassets"
 )
 
 func (s *server) handleLogicAssetCapabilities(w http.ResponseWriter, r *http.Request) {
@@ -109,7 +114,12 @@ func (s *server) handleLogicAssetExecution(w http.ResponseWriter, r *http.Reques
 			http.Error(w, "invalid execution JSON", 400)
 			return
 		}
-		run, err := s.deps.LogicRuntime.Run(r.Context(), space, id, groupActor(r).ID, req.Inputs)
+		ctx := r.Context()
+		if s.deps.ObjectSets != nil {
+			sc := s.readerScope(w, r)
+			ctx = logicruntime.WithObjectSets(ctx, s.deps.ObjectSets, objectScope(sc))
+		}
+		run, err := s.deps.LogicRuntime.Run(ctx, space, id, groupActor(r).ID, req.Inputs)
 		if err != nil {
 			logicAssetError(w, err)
 			return
@@ -117,9 +127,30 @@ func (s *server) handleLogicAssetExecution(w http.ResponseWriter, r *http.Reques
 		writeJSON(w, run)
 		return
 	}
+	// A run can reveal the size of a private set. Recheck pinned revisions on replay.
+	allowed := map[logicassets.Dependency]bool{}
+	canView := func(run logicassets.Run) bool {
+		for _, dep := range run.Dependencies {
+			if dep.Kind != "object_set" {
+				continue
+			}
+			if s.deps.ObjectSets == nil {
+				return false
+			}
+			if _, ok := allowed[dep]; !ok {
+				rev, _ := strconv.Atoi(dep.Version)
+				_, err := s.deps.ObjectSets.Resolve(r.Context(), objectScope(s.readerScope(w, r)), dep.ID, rev)
+				allowed[dep] = err == nil
+			}
+			if !allowed[dep] {
+				return false
+			}
+		}
+		return true
+	}
 	if runID := r.URL.Query().Get("run_id"); runID != "" {
 		run, err := s.deps.LogicAssets.GetRun(r.Context(), space, runID)
-		if err == nil && run.LogicID != id {
+		if err == nil && (run.LogicID != id || !canView(*run)) {
 			err = sql.ErrNoRows
 		}
 		if err != nil {
@@ -134,5 +165,5 @@ func (s *server) handleLogicAssetExecution(w http.ResponseWriter, r *http.Reques
 		logicAssetError(w, err)
 		return
 	}
-	writeJSON(w, map[string]any{"items": runs})
+	writeJSON(w, map[string]any{"items": slices.DeleteFunc(runs, func(run logicassets.Run) bool { return !canView(run) })})
 }

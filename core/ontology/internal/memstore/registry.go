@@ -3,6 +3,7 @@ package memstore
 import (
 	"context"
 	"fmt"
+	"sort"
 	"sync"
 
 	"dintal.io/ontology/registry"
@@ -65,7 +66,14 @@ func (s *RegistryStore) Query(_ context.Context, filter registry.EntityFilter) (
 		if filter.LifecycleState != nil && e.LifecycleState != *filter.LifecycleState {
 			continue
 		}
+		if filter.AfterID != nil && e.ID <= *filter.AfterID {
+			continue
+		}
 		result = append(result, e)
+	}
+	sort.Slice(result, func(i, j int) bool { return result[i].ID < result[j].ID })
+	if filter.Limit > 0 && len(result) > filter.Limit {
+		result = result[:filter.Limit]
 	}
 	return result, nil
 }

@@ -23,6 +23,12 @@ type ImpactResult struct {
 // Impact reports references from drafts and historical snapshots, including
 // configurations that cannot currently activate. It does not imply live usage.
 func (r *Runtime) Impact(ctx context.Context, space, id, version string) (*ImpactResult, error) {
+	return r.impact(ctx, space, "logic", id, version)
+}
+func (r *Runtime) ObjectSetImpact(ctx context.Context, space, id string) (*ImpactResult, error) {
+	return r.impact(ctx, space, "object_set", id, "")
+}
+func (r *Runtime) impact(ctx context.Context, space, kind, id, version string) (*ImpactResult, error) {
 	result := &ImpactResult{Items: []ImpactItem{}, Warnings: []string{}}
 	drafts, err := r.Store.ListDrafts(ctx, space)
 	if err != nil {
@@ -48,6 +54,9 @@ func (r *Runtime) Impact(ctx context.Context, space, id, version string) (*Impac
 		var walk func([]block)
 		walk = func(blocks []block) {
 			for _, b := range blocks {
+				if b.Kind == "object_set_count" {
+					refs = append(refs, logicassets.Dependency{Kind: "object_set", ID: b.SetID, Version: fmt.Sprint(b.SetRevision)})
+				}
 				if b.Kind == "logic" {
 					refs = append(refs, logicassets.Dependency{Kind: "logic", ID: b.LogicRef, Version: b.Version})
 				}
@@ -75,7 +84,7 @@ func (r *Runtime) Impact(ctx context.Context, space, id, version string) (*Impac
 			appendCandidate(v.Definition, v.Version)
 		}
 	}
-	queue := [][]logicassets.Dependency{{{Kind: "logic", ID: id, Version: version}}}
+	queue := [][]logicassets.Dependency{{{Kind: kind, ID: id, Version: version}}}
 	seen := map[string]bool{}
 	for len(queue) > 0 {
 		path := queue[0]
@@ -83,11 +92,11 @@ func (r *Runtime) Impact(ctx context.Context, space, id, version string) (*Impac
 		target := path[len(path)-1]
 		for _, c := range candidates {
 			key := c.definition.ID + "@" + c.version
-			if seen[key] || c.definition.ID == id && (version == "" || c.version == version) {
+			if seen[key] || kind == "logic" && c.definition.ID == id && (version == "" || c.version == version) {
 				continue
 			}
 			for _, dep := range c.references {
-				if dep.ID != target.ID || target.Version != "" && dep.Version != target.Version {
+				if dep.Kind != target.Kind || dep.ID != target.ID || target.Version != "" && dep.Version != target.Version {
 					continue
 				}
 				seen[key] = true

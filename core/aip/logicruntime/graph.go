@@ -19,6 +19,8 @@ type blockGraph struct {
 	} `json:"output"`
 }
 type block struct {
+	SetID         string            `json:"setId"`
+	SetRevision   int               `json:"setRevision"`
 	ID            string            `json:"id"`
 	Kind          string            `json:"kind"`
 	OutputName    string            `json:"outputName"`
@@ -152,6 +154,12 @@ func (r *Runtime) prepare(ctx context.Context, space string, v *logicassets.Vers
 				return invalid("output shadows variable: %s", b.OutputName)
 			}
 			switch b.Kind {
+			case "object_set_count":
+				if b.SetID == "" || b.SetRevision < 1 || primitive(b.OutputType) != "number" {
+					return invalid("object set count requires a pinned set and Number output")
+				}
+				version := fmt.Sprint(b.SetRevision)
+				deps["object_set:"+b.SetID+"@"+version] = logicassets.Dependency{Kind: "object_set", ID: b.SetID, Version: version}
 			case "expression":
 				if err := checkExpression(b.Expression, scope); err != nil {
 					return err
@@ -314,6 +322,8 @@ func executeGraph(ctx context.Context, p *plan, facts map[string]any, trace *[]l
 			var value any
 			var err error
 			switch b.Kind {
+			case "object_set_count":
+				value, err = countMembers(ctx, b.SetID, b.SetRevision)
 			case "expression":
 				value, err = logic.EvalExpression(b.Expression, scope)
 			case "logic":

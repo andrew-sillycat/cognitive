@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/instances"
+	sets "dintal.io/ontology/query"
 	"dintal.io/ontology/schema"
 )
 
@@ -116,6 +117,8 @@ func (pub *Published) source(ctx context.Context) (string, string, error) {
 }
 
 type Query struct {
+	Set       *sets.ObjectSet
+	Executor  sets.Executor
 	Keyword   string
 	Controls  map[string]string
 	Limit     int
@@ -163,7 +166,7 @@ func (pub *Published) Records(ctx context.Context, query Query) (Projection, err
 		}
 	}
 	token := func(offset int) string {
-		signature := pub.service.sign("page", pub.scope.Tenant, pub.scope.Org, tenant, pub.Base, view.ID, view.Revision, query.Keyword, query.Controls, query.Limit, offset)
+		signature := pub.service.sign("page", pub.scope.Tenant, pub.scope.Org, tenant, pub.Base, view.ID, view.Revision, query.Keyword, query.Controls, query.Set, query.Limit, offset)
 		return strconv.Itoa(offset) + "." + signature
 	}
 	offset := 0
@@ -181,6 +184,9 @@ func (pub *Published) Records(ctx context.Context, query Query) (Projection, err
 			out.Records = append(out.Records, visible)
 		}
 	}
+	if query.Set != nil && (out.Sample || pub.service.reader == nil || tenant != query.Executor.Tenant) {
+		return out, ErrQuery
+	}
 	if out.Sample {
 		for _, record := range sampleRecords(view.Entity) {
 			add(record)
@@ -188,7 +194,7 @@ func (pub *Published) Records(ctx context.Context, query Query) (Projection, err
 	} else if reader := pub.service.reader; reader != nil {
 		const maxScannedInstances = 10000
 		scanned := 0
-		selection := instances.Selection{Tenant: tenant, Types: []string{view.Entity}, Limit: 100}
+		selection := instances.Selection{Set: query.Set, Executor: query.Executor, Tenant: tenant, Types: []string{view.Entity}, Limit: 100}
 		for {
 			objects, err := reader.Select(ctx, selection)
 			if err != nil {

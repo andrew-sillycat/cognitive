@@ -118,6 +118,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/BusinessMapView.vue')
       },
       {
+        path: 'object-sets',
+        name: 'CognitiveObjectSets',
+        component: () => import('@/fde/views/ObjectSetsView.vue')
+      },
+      {
         path: 'object-explorer',
         name: 'CognitiveObjectExplorer',
         component: () => import('@/fde/views/ObjectExplorerView.vue')

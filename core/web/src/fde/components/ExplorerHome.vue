@@ -34,6 +34,7 @@
         ><span class="sub">{{ rows.length }} 条记录</span> <span v-if="sample" class="sample">{{ sample }}</span
         ><span v-if="truncated">仅显示部分数据</span>
         <div class="tools">
+          <router-link :to="{name: 'CognitiveObjectSets'}">对象集工作台</router-link>
           <router-link :to="{ query: { ...context, catalog: '1' } }">类型目录</router-link>
           <router-link :to="{ name: 'CognitiveInstanceGraph', query: workspaceQuery(route.query) }"
             >事实图谱</router-link

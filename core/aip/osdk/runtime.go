@@ -19,6 +19,7 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	scope "dintal.io/harvest/foundry/osdk"
 	"dintal.io/ontology/operational"
+	"dintal.io/ontology/query"
 )
 
 type Runtime struct {
@@ -61,20 +62,21 @@ func (runtime *Runtime) Open(ctx context.Context, cred scope.Credential, preview
 }
 
 type Request struct {
-	Kind   string         `json:"kind"`
-	Object string         `json:"objectType"`
-	ID     string         `json:"primaryKey"`
-	Target string         `json:"targetId"`
-	Link   string         `json:"linkName"`
-	Size   *int           `json:"pageSize"`
-	Token  string         `json:"pageToken"`
-	API    string         `json:"apiName"`
-	Rule   string         `json:"ruleId"`
-	Action string         `json:"actionId"`
-	Params map[string]any `json:"parameters"`
-	Inputs map[string]any `json:"inputs"`
-	Mode   string         `json:"mode"`
-	Key    string         `json:"-"`
+	ObjectSet *query.ObjectSet `json:"objectSet,omitempty"`
+	Kind      string           `json:"kind"`
+	Object    string           `json:"objectType"`
+	ID        string           `json:"primaryKey"`
+	Target    string           `json:"targetId"`
+	Link      string           `json:"linkName"`
+	Size      *int             `json:"pageSize"`
+	Token     string           `json:"pageToken"`
+	API       string           `json:"apiName"`
+	Rule      string           `json:"ruleId"`
+	Action    string           `json:"actionId"`
+	Params    map[string]any   `json:"parameters"`
+	Inputs    map[string]any   `json:"inputs"`
+	Mode      string           `json:"mode"`
+	Key       string           `json:"-"`
 }
 type Page struct {
 	Data []instances.ScopedObject `json:"data"`
@@ -149,6 +151,16 @@ func (session *Session) Call(ctx context.Context, req Request) (any, error) {
 		req.Key = ""
 	}
 	switch req.Kind {
+	case "object_set":
+		if !session.Cred.Has("objects:read") || req.ObjectSet == nil {
+			return nil, scope.Denied
+		}
+		reader := session.Store.ObjectSetReader(session.Cred.Tenant, session.ResolvedApplication)
+		result, err := reader.Execute(ctx, req.ObjectSet)
+		if errors.Is(err, query.ErrInvalid) || errors.Is(err, query.ErrGroups) {
+			return nil, scope.Invalid(err.Error())
+		}
+		return result, err
 	case "get_object", "list_objects", "traverse_link":
 		if !session.Cred.Has("objects:read") || !slices.Contains(session.App.Objects, req.Object) {
 			return nil, scope.Denied

@@ -14,6 +14,8 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/valuetypes"
+	"dintal.io/ontology/oag"
+	"dintal.io/ontology/query"
 	"dintal.io/ontology/schema"
 )
 
@@ -497,4 +499,27 @@ func resolveAction(model *schema.OntologyModel, def schema.ActionDef, links []Li
 		}
 	}
 	return action, issues
+}
+
+// Restrict predicates and intermediate hops as well as the returned columns.
+func (s *Store) ObjectSetReader(tenant string, app *ResolvedApplication) query.Executor {
+	reader := oag.ObjectSets(s.db, tenant, s.Model.CurrentModel())
+	allowed := query.Catalog{}
+	for _, obj := range app.Catalog.Objects {
+		t, ok := reader.Catalog[obj.Key]
+		if !ok || !slices.Contains(app.App.Objects, obj.Key) {
+			continue
+		}
+		for key := range t.Fields {
+			if !slices.ContainsFunc(obj.Properties, func(p Property) bool { return p.Key == key }) {
+				delete(t.Fields, key)
+			}
+		}
+		t.Links = slices.DeleteFunc(t.Links, func(h query.Traversal) bool {
+			return !slices.ContainsFunc(app.Catalog.Links, func(l Link) bool { return l.Key == h.RelationType })
+		})
+		allowed[obj.Key] = t
+	}
+	reader.Catalog = allowed
+	return reader
 }

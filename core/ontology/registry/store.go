@@ -4,6 +4,7 @@ import "context"
 
 // EntityFilter 实体查询过滤条件
 type EntityFilter struct {
+	AfterID        *string // Exclusive cursor in ascending ID order.
 	EntityType     string
 	TenantID       string
 	LifecycleState *LifecycleState

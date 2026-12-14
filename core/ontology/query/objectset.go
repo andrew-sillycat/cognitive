@@ -2,46 +2,51 @@ package query
 
 import "context"
 
-// ObjectSet 可组合查询语义
+// ObjectSet describes membership. A nil IDs slice is dynamic, [] is an empty static set.
 type ObjectSet struct {
-	EntityType string
-	Filters    []Filter
-	Traversals []Traversal
-	Sort       []SortField
-	Limit      int
-	Offset     int
-	Projection []string
+	EntityType string      `json:"entityType"`
+	IDs        []string    `json:"ids"`
+	Filters    []Filter    `json:"filters,omitempty"`
+	Traversals []Traversal `json:"traversals,omitempty"`
+	Operation  string      `json:"operation,omitempty"`
+	Other      *ObjectSet  `json:"other,omitempty"`
+	Sort       []SortField `json:"sort,omitempty"`
+	Limit      int         `json:"limit,omitempty"`
+	Offset     int         `json:"offset,omitempty"`
+	Projection []string    `json:"projection,omitempty"`
+	GroupBy    string      `json:"groupBy,omitempty"`
+	Metric     string      `json:"metric,omitempty"`
 }
-
-// Filter 过滤条件
 type Filter struct {
-	Property string
-	Operator string // eq, neq, gt, lt, gte, lte, in, between, contains
-	Value    any
+	Property string `json:"property"`
+	Operator string `json:"operator"`
+	Value    any    `json:"value"`
 }
-
-// Traversal 关系遍历
 type Traversal struct {
-	RelationType string
-	Direction    string // outgoing | incoming
-	TargetType   string
-	Depth        int
+	RelationType string   `json:"relationType"`
+	Direction    string   `json:"direction"`
+	TargetType   string   `json:"targetType"`
+	Depth        int      `json:"depth,omitempty"`
+	Filters      []Filter `json:"filters,omitempty"`
 }
-
-// SortField 排序字段
 type SortField struct {
-	Property  string
-	Direction string // asc | desc
+	Property  string `json:"property"`
+	Direction string `json:"direction"`
 }
-
-// Result 查询结果
+type Group struct {
+	Key   any      `json:"key"`
+	Count int      `json:"count"`
+	Sum   *float64 `json:"sum"`
+	Avg   *float64 `json:"avg"`
+}
 type Result struct {
-	Entities []map[string]any
-	Total    int
+	Entities   []map[string]any `json:"entities"`
+	Total      int              `json:"total"`
+	EntityType string           `json:"entityType"`
+	Groups     []Group          `json:"groups,omitempty"`
+	Plan       []string         `json:"plan"`
 }
-
-// Querier 查询接口
 type Querier interface {
-	Execute(ctx context.Context, set *ObjectSet) (*Result, error)
-	Count(ctx context.Context, set *ObjectSet) (int, error)
+	Execute(context.Context, *ObjectSet) (*Result, error)
+	Count(context.Context, *ObjectSet) (int, error)
 }

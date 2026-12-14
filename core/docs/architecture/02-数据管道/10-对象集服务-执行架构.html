@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cognitive · 对象集服务执行架构</title><style>
+:root{--ink:var(--foreground,#172235);--sub:var(--muted-foreground,#516075);--line:var(--border,#bbc5d2);--blue:var(--primary,#2156c2);--paper:var(--card,#f5f7fa)}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--font-sans,system-ui)}main{max-width:740px;margin:auto}svg{display:block;width:100%;font-family:inherit}text{fill:var(--ink);font-size:18px;font-weight:650;text-anchor:middle}.note{fill:var(--sub);font-size:14px;font-weight:400}.focus{fill:var(--blue)}rect{fill:var(--paper);stroke:var(--line)}.new{stroke:var(--blue);stroke-width:2;fill:color-mix(in srgb,var(--blue) 8%,var(--paper))}.down,.up{stroke-width:1.7;fill:none}.down{stroke:var(--blue);marker-end:url(#a)}.up{stroke:var(--sub);marker-end:url(#b)}details{padding:10px 0;border-top:1px solid var(--line)}summary{font-weight:600;cursor:pointer}p{margin:5px 0;color:var(--sub);font-size:14px}.scroll{overflow-x:auto}@media(max-width:520px){svg{min-width:575px}}
+</style></head><body><main><div class="scroll">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 484" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">对象集服务在 Cognitive 进程中的位置</title><desc id="diagram-desc">左侧向下是调用，右侧向上是返回。OAG 负责范围与输出，OSS 负责计算成员和统计，注册库按 ID 分批返回。</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="var(--blue)"/></marker><marker id="b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="var(--sub)"/></marker></defs>
+<path class="down" d="M250 68 V119"/><path class="up" d="M450 119 V68"/>
+<path class="down" d="M250 193 V244"/><path class="up" d="M450 244 V193"/>
+<path class="down" d="M250 342 V393"/><path class="up" d="M450 393 V342"/>
+<rect x="80" y="6" width="540" height="62" rx="9"/><text x="350" y="32">对象集工作台 · 场景 · 业务版图 · Logic · OSDK</text><text class="note" x="350" y="54">提交查询定义，或指定已保存的集合与版本</text>
+<text class="note focus" x="167" y="99">身份与查询</text><text class="note" x="540" y="99">成员、数量或统计</text>
+<rect x="80" y="119" width="540" height="74" rx="9"/><text x="350" y="149">对象集版本服务与 OAG 读取范围</text><text class="note" x="350" y="174">读取授权版本，按当前身份、模型和应用范围限定类型与字段</text>
+<text class="note focus" x="167" y="224">下发执行范围</text><text class="note" x="540" y="224">成员页与全量统计</text>
+<rect class="new" x="80" y="244" width="540" height="98" rx="9"/><text class="focus" x="350" y="275">OSS · 对象集查询执行器</text><text x="350" y="302" class="note">过滤、关系跳转、集合运算、分组统计、排序与分页</text><text x="350" y="324" class="note focus">ontology/query · Execute / Count / Membership</text>
+<text class="note focus" x="167" y="373">参数化 SQL</text><text class="note" x="540" y="373">同一语句的结果</text>
+<rect x="80" y="393" width="540" height="76" rx="9"/><text x="350" y="424">SQLite / PostgreSQL · 对象注册库</text><text x="350" y="450" class="note">仅限当前租户的活跃对象，关系必须活跃且已核准</text>
+</svg></div>
+<details open><summary>从企业查实控人</summary><p>选择企业 ORG-A，沿实际控制关系反向查询自然人，命中 PER-A。保存新版本后，引用旧版的应用仍按旧条件求值。保存定义不会冻结底层事实。</p></details>
+<details><summary>各应用读取什么？</summary><p>场景队列叠加对象集成员条件，沿用视图自己的字段和排序。版图展示前 100 个成员的归属。Logic 按版本获取命中数。OSDK 使用应用授权范围内的查询定义。</p></details>
+<details><summary>原有搜索如何处理超限？</summary><p>普通 object_search 仍走 query.Search，按 ID 每批读取 100 个候选，检查上限为 10,000。超限时返回部分结果警告或拒绝。对象集 SQL 查询直接在数据库计算，独立查询超时为 8 秒。</p></details></main></body></html>

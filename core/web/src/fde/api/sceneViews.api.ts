@@ -297,6 +297,8 @@ export async function sceneCatalog(
 }
 
 export interface SceneRecordsQuery {
+  setId?: string
+  setRevision?: number
   q?: string
   limit?: number
   pageToken?: string
@@ -311,6 +313,10 @@ export async function sceneRecords(
 ): Promise<SceneRecordsPage> {
   const rev = view.published_revision || view.revision || 0
   const query = new URLSearchParams({ base, revision: String(rev) })
+  if (options?.setId !== undefined) {
+    query.set('setId', options.setId)
+    query.set('setRevision', String(options.setRevision))
+  }
   if (options?.q?.trim()) query.set('q', options.q.trim())
   if (options?.limit) query.set('limit', String(options.limit))
   if (options?.pageToken) query.set('pageToken', options.pageToken)

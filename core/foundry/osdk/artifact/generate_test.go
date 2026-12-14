@@ -26,11 +26,11 @@ func TestArtifacts(t *testing.T) {
 			t.Error(op.ID)
 		}
 	}
-	if len(categories) != 6 {
+	if len(categories) != 7 || !strings.Contains(sdk.IndexTS, "queryObjectSet: objectSet") {
 		t.Fatal(categories)
 	}
 	raw, _ := json.Marshal(OpenAPI(resolved))
-	for _, term := range []string{"bearerAuth", "/objects/Asset/{primaryKey}/links/ownedBy", "/queries/calc/execute", "/rules/RULE/evaluate", "/actions/check/apply"} {
+	for _, term := range []string{"bearerAuth", "/objectSets/query", "/objects/Asset/{primaryKey}/links/ownedBy", "/queries/calc/execute", "/rules/RULE/evaluate", "/actions/check/apply"} {
 		if !strings.Contains(string(raw), term) {
 			t.Error(term)
 		}

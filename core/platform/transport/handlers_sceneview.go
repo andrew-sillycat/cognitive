@@ -34,7 +34,7 @@ func (s *server) registerSceneViews(mux *http.ServeMux) {
 	}
 }
 
-func (s *server) sceneViewScope(w http.ResponseWriter, r *http.Request) (sceneview.Scope, bool) {
+func (s *server) readerScope(w http.ResponseWriter, r *http.Request) sceneview.Scope {
 	ctx := r.Context()
 	scope := sceneview.Scope{Tenant: strings.TrimSpace(TenantID(ctx)), Org: strings.TrimSpace(OrgID(ctx))}
 	user := strings.TrimSpace(UserID(ctx))
@@ -44,15 +44,20 @@ func (s *server) sceneViewScope(w http.ResponseWriter, r *http.Request) (scenevi
 			scope.DemoTenant = s.deps.OSDKDemoTenant
 		}
 	}
-	if scope.Tenant == "" || scope.Org == "" || user == "" {
-		writeJSONStatus(w, 401, map[string]string{"message": "请登录后访问组织场景视图。"})
+	scope.User = user
+	return scope
+}
+func (s *server) sceneViewScope(w http.ResponseWriter, r *http.Request) (sceneview.Scope, bool) {
+	scope := s.readerScope(w, r)
+	if scope.Tenant == "" || scope.Org == "" || scope.User == "" {
+		writeJSONStatus(w, 401, map[string]string{"message": "请登录后访问组织数据。"})
 		return sceneview.Scope{}, false
 	}
 	if !hasFactoryPermission(r, "factory:read") {
-		writeJSONStatus(w, 403, map[string]string{"message": "当前账号无权读取场景视图。"})
+		writeJSONStatus(w, 403, map[string]string{"message": "当前账号无权读取组织数据。"})
 		return sceneview.Scope{}, false
 	}
-	scope.User, scope.Evaluator = user, sceneEvaluator{s}
+	scope.Evaluator = sceneEvaluator{s}
 	return scope, true
 }
 
@@ -175,6 +180,21 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 		response = pub
 	case sceneRecords:
 		filter := sceneview.Query{Keyword: query.Get("q"), PageToken: query.Get("pageToken"), Controls: map[string]string{}}
+		if query.Has("setId") || query.Has("setRevision") {
+			rev, e := strconv.Atoi(query.Get("setRevision"))
+			if e != nil || s.deps.ObjectSets == nil {
+				sceneError(w, sceneview.ErrQuery)
+				return
+			}
+			sc := objectScope(scope)
+			a, e := s.deps.ObjectSets.Resolve(ctx, sc, query.Get("setId"), rev)
+			if e != nil || a.Output != pub.View.Entity {
+				sceneError(w, sceneview.ErrQuery)
+				return
+			}
+			filter.Set = &a.Definition
+			filter.Executor = s.deps.ObjectSets.Reader(sc)
+		}
 		if query.Has("limit") {
 			filter.Limit, err = strconv.Atoi(query.Get("limit"))
 			if err != nil || filter.Limit < 1 || filter.Limit > 100 {

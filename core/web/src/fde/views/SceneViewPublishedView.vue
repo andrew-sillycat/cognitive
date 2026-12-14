@@ -14,6 +14,7 @@
       </div>
 
       <div class="pub-actions">
+        <router-link v-if="route.query.setId" :to="{name:'CognitiveObjectSets'}">对象集筛选 · v{{ route.query.setRevision }}</router-link>
         <button type="button" :disabled="loading" @click="reloadAll">刷新</button>
         <button
           v-if="selectedDetail?.record"
@@ -420,6 +421,8 @@ async function loadQueuePage(preserveSelection = true) {
       id: publishedView.value.id,
       published_revision: publishedView.value.published_revision || revisionParam.value
     }, {
+      setId: route.query.setId === undefined && route.query.setRevision === undefined ? undefined : String(route.query.setId || ''),
+      setRevision: Number(route.query.setRevision),
       q: appliedSearch.value || undefined,
       limit: pageSize.value,
       pageToken,
@@ -637,7 +640,7 @@ function onViewInvalidated() {
   fatalError.value = '当前视图或记录引用已失效，请从场景视图目录重新打开最新版本。'
 }
 
-watch([() => route.params.viewId, () => route.query.base, () => route.query.revision], () => {
+watch([() => route.params.viewId, () => route.query.base, () => route.query.revision, () => route.query.setId, () => route.query.setRevision], () => {
   searchInput.value = ''
   appliedSearch.value = ''
   for (const key of Object.keys(activeControls)) delete activeControls[key]

@@ -180,6 +180,8 @@ func TestOSDKCredit(t *testing.T) {
 	for _, path := range []string{"/queries/unknown/execute", "/rules/unknown/evaluate", "/actions/unknown/apply"} {
 		send("POST", root+path, token, "{}", "", 403, "OSDK_SCOPE_DENIED")
 	}
+	send("POST", root+"/objectSets/query", token, `{"objectSet":{"entityType":"Organization","ids":["ORG-A"],"limit":1}}`, "", 200, "ORG-A")
+	send("POST", root+"/objectSets/query", token, `{"objectSet":{"entityType":"BusinessContract"}}`, "", 400, "OSDK_INVALID_ARGUMENT")
 	send("GET", orgs+"/missing", token, "", "", 404, "OSDK_OBJECT_NOT_FOUND")
 	for _, size := range []string{"0", "-1", "abc", "101", ""} {
 		send("GET", orgs+"?pageSize="+size, token, "", "", 400, "OSDK_INVALID_ARGUMENT")

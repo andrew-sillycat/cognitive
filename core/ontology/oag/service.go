@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"dintal.io/ontology/query"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
@@ -86,6 +87,10 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 	if err != nil {
 		return nil, err
 	}
+	plan, err := s.BuildQueryPlan(ctx, req)
+	if err != nil {
+		return nil, err
+	}
 	var entities []*registry.Entity
 	var warnings []Warning
 	resultSetPartial := false
@@ -108,54 +113,56 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 			entities = append(entities, entity)
 		}
 	} else {
-		candidateLimit := req.Constraints.Limit
-		externalFilters := s.hasExternalFilters(req)
-		if externalFilters {
-			candidateLimit *= 10
-			if candidateLimit < 100 {
-				candidateLimit = 100
-			}
-			if candidateLimit > 1000 {
-				candidateLimit = 1000
-			}
+		match := func(entity *registry.Entity) bool {
+			return s.matchesInlineFilters(entity, req.Query.Filters) && (req.Query.Text == "" || matchesText(entity, req.Query.Text))
 		}
-		for _, entityType := range entityTypes {
-			for _, state := range states {
-				queryLimit := candidateLimit
-				if externalFilters {
-					queryLimit++ // one extra row tells us whether the bounded window truncated
-				}
-				candidates, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: queryLimit})
-				if err != nil {
-					return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
-				}
-				if externalFilters && len(candidates) > candidateLimit {
-					if req.Constraints.PartialResultPolicy == PartialRequireComplete {
-						return nil, &QueryError{Code: ErrLimitExceeded, Message: fmt.Sprintf("external filters require more than %d registry candidates for %s/%s", candidateLimit, entityType, state)}
+		if s.hasExternalFilters(req) {
+			// External predicates are evaluated later, after resolving feature values.
+			candidateLimit := max(100, req.Constraints.Limit*10)
+			for _, entityType := range entityTypes {
+				for _, state := range states {
+					candidates, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: candidateLimit + 1})
+					if err != nil {
+						return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
 					}
-					candidates = candidates[:candidateLimit]
-					resultSetPartial = true
-				}
-				for _, entity := range candidates {
-					if !s.matchesInlineFilters(entity, req.Query.Filters) {
-						continue
+					if len(candidates) > candidateLimit {
+						if req.Constraints.PartialResultPolicy == PartialRequireComplete {
+							return nil, &QueryError{Code: ErrLimitExceeded, Message: fmt.Sprintf("external filters require more than %d registry candidates for %s/%s", candidateLimit, entityType, state)}
+						}
+						candidates = candidates[:candidateLimit]
+						resultSetPartial = true
 					}
-					if req.Query.Text != "" && !matchesText(entity, req.Query.Text) {
-						continue
+					for _, entity := range candidates {
+						if match(entity) {
+							entities = append(entities, entity)
+						}
 					}
-					entities = append(entities, entity)
 				}
 			}
-		}
-		if resultSetPartial {
-			warnings = append(warnings, Warning{Code: "federated_filter_candidate_window", Message: fmt.Sprintf("external filters evaluated over at most %d registry candidates per type/state", candidateLimit)})
+			if resultSetPartial {
+				warnings = append(warnings, Warning{Code: "federated_filter_candidate_window", Message: fmt.Sprintf("external filters evaluated over at most %d registry candidates per type/state", candidateLimit)})
+			}
+		} else {
+			const scanBudget = 10000
+			result, err := query.Search(ctx, s.registry, query.SearchPlan{
+				TenantID: req.Constraints.TenantID, EntityTypes: entityTypes, States: states,
+				Limit: req.Constraints.Limit, ScanBudget: scanBudget, Match: match,
+			})
+			if err != nil {
+				return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
+			}
+			entities = result.Entities
+			if result.Truncated {
+				message := fmt.Sprintf("object search stopped after %d registry candidates", scanBudget)
+				if req.Constraints.PartialResultPolicy == PartialRequireComplete {
+					return nil, &QueryError{Code: ErrLimitExceeded, Message: message}
+				}
+				resultSetPartial = true
+				warnings = append(warnings, Warning{Code: "object_set_scan_budget", Message: message})
+			}
 		}
 	}
 
-	plan, err := s.BuildQueryPlan(ctx, req)
-	if err != nil {
-		return nil, err
-	}
 	objects, federationWarnings, err := s.executeFederatedPlan(ctx, req, plan, entities)
 	if err != nil {
 		return nil, err
