@@ -19,6 +19,148 @@ export interface GraphRelationTypeSummary {
   weightFields: string[]
 }
 
+export interface SkeletonPropertyMeta {
+  key: string
+  label: string
+  type: string
+  required: boolean
+  numeric: boolean
+  identity: boolean
+  enum: string[]
+}
+
+export interface SkeletonFunctionMeta {
+  id: string
+  name: string
+  version: string
+  mode: string
+  inputs: string[]
+  output: string
+  outputType: string
+  formula: string
+}
+
+export interface SkeletonRuleMeta {
+  id: string
+  name: string
+  version: string
+  status: 'active' | 'draft' | string
+  hostObject: string
+  joinedRelations: string[]
+  inputs: string[]
+  severity: string
+  actionRef: string
+  expression: string
+}
+
+export interface SkeletonActionParamMeta {
+  name: string
+  label: string
+  type: string
+  required: boolean
+  source?: string
+}
+
+export interface SkeletonActionMeta {
+  id: string
+  label: string
+  description: string
+  targetEntity: string
+  requiresApproval: boolean
+  preconditions: string[]
+  parameters: SkeletonActionParamMeta[]
+  sceneViewId?: string
+}
+
+export interface SkeletonInterfaceMeta {
+  name: string
+  label: string
+  description: string
+  implementers: string[]
+  sharedProperties: SkeletonPropertyMeta[]
+  count: number
+}
+
+export interface SkeletonEntityType {
+  key: string
+  label: string
+  description: string
+  count: number
+  identityFields: string[]
+  interfaces: string[]
+  properties: SkeletonPropertyMeta[]
+  boundFunctions: string[]
+  boundRules: string[]
+  boundActions: string[]
+  sceneViewId?: string
+}
+
+export interface SkeletonRelationType {
+  key: string
+  label: string
+  description: string
+  sourceTypes: string[]
+  targetTypes: string[]
+  cardinality: string
+  forwardLabel: string
+  reverseLabel: string
+  humanOnly: boolean
+  count: number
+  weightFields: string[]
+  properties: SkeletonPropertyMeta[]
+}
+
+export interface OntologySkeleton {
+  entityTypes: SkeletonEntityType[]
+  interfaces: SkeletonInterfaceMeta[]
+  relations: SkeletonRelationType[]
+  functions: SkeletonFunctionMeta[]
+  rules: SkeletonRuleMeta[]
+  actions: SkeletonActionMeta[]
+}
+
+export interface NodeInterfaceProjection {
+  interface: string
+  label: string
+  values: Record<string, unknown>
+}
+
+export interface NodeFunctionMetric {
+  functionId: string
+  name: string
+  outputKey: string
+  outputType: string
+  state: 'computed' | 'missing_evidence' | string
+  value?: unknown
+  display: string
+  formula: string
+  inputs: Record<string, unknown>
+}
+
+export interface NodeRuleVerdict {
+  ruleId: string
+  name: string
+  version: string
+  state: 'violation' | 'pass' | 'missing_evidence' | 'inactive_draft' | string
+  severity: string
+  summary: string
+  actionRef?: string
+  expression: string
+  inputs: Record<string, unknown>
+}
+
+export interface NodeActionCandidate {
+  actionId: string
+  label: string
+  description: string
+  requiresApproval: boolean
+  ready: boolean
+  triggerRuleId?: string
+  reason: string
+  suggestedParameters?: Record<string, unknown>
+  sceneViewId?: string
+}
+
 export interface GraphNode {
   id: string
   entityType: string
@@ -27,6 +169,13 @@ export interface GraphNode {
   hop?: number
   isSeed?: boolean
   properties: Record<string, unknown>
+  riskStatus?: 'normal' | 'violation' | 'missing_evidence' | string
+  primaryBadge?: string
+  interfaces?: string[]
+  interfaceProjections?: NodeInterfaceProjection[]
+  functionMetrics?: NodeFunctionMetric[]
+  ruleVerdicts?: NodeRuleVerdict[]
+  candidateActions?: NodeActionCandidate[]
 }
 
 export interface GraphEdge {
@@ -36,6 +185,7 @@ export interface GraphEdge {
   from: string
   to: string
   confidence?: number
+  humanOnly?: boolean
   properties: Record<string, unknown>
 }
 
@@ -61,7 +211,7 @@ export interface GraphAnnotation {
 export interface GraphSavedScenario {
   id: string
   name: string
-  shockKind: 'collateral' | 'contagion'
+  shockKind: 'collateral' | 'property' | 'contagion'
   entityId: string
   property?: string
   deltaPctBps?: number
@@ -69,10 +219,14 @@ export interface GraphSavedScenario {
 }
 
 export interface GraphTemplateSpec {
-  rootEntityType: string
+  rootEntityType?: string
+  rootInterface?: string
   maxHops: number
   relations: string[]
   direction: GraphDirection
+  boundFunctionIds?: string[]
+  boundRuleIds?: string[]
+  boundActionIds?: string[]
 }
 
 export interface GraphInstance {
@@ -105,6 +259,7 @@ export interface HydratedGraphResponse {
 
 export interface GraphOverview {
   domain: string
+  domainLabel?: string
   modelVersion: string
   base: string
   sample: boolean
@@ -112,6 +267,7 @@ export interface GraphOverview {
   canWriteGraphs: boolean
   entityTypes: GraphEntityTypeSummary[]
   relationTypes: GraphRelationTypeSummary[]
+  skeleton?: OntologySkeleton
   objectSets: ObjectSetAsset[]
   graphs: GraphInstance[]
   seedNodes: GraphNode[]
@@ -152,6 +308,14 @@ export interface GraphPenetrationHolder {
   indirectBps: number
   totalBps: number
   exceedsControlThreshold: boolean
+  humanControlVerified?: boolean
+  humanControlBasis?: string
+  verificationState?:
+    | 'verified_match'
+    | 'verified_human_only'
+    | 'unverified_candidate'
+    | 'below_threshold'
+    | string
   paths: GraphPenetrationPath[]
 }
 
@@ -169,16 +333,28 @@ export interface GraphShockInput {
   overrideValue?: number
 }
 
+export interface GraphActionSimulationInput {
+  actionId: string
+  targetId: string
+  parameters?: Record<string, unknown>
+}
+
 export interface GraphFacilityImpact {
   facilityId: string
   facilityLabel: string
   exposureAmountFen: number
+  afterExposureFen?: number
   beforeCollateralFen: number
   afterCollateralFen: number
+  effectiveLimitFen?: number
+  beforeShortfallFen?: number
+  afterShortfallFen?: number
   beforeLtvBps: number
   afterLtvBps: number
   beforeState: string
   afterState: string
+  ruleId?: string
+  ruleSeverity?: string
 }
 
 export interface GraphContagionNodeImpact {
@@ -192,15 +368,48 @@ export interface GraphContagionNodeImpact {
   atRiskExposureFen: number
 }
 
+export interface GraphRuleTransition {
+  nodeId: string
+  nodeLabel: string
+  entityType: string
+  ruleId: string
+  ruleName: string
+  severity: string
+  beforeState: string
+  afterState: string
+  changed: boolean
+  resolvedByAction: boolean
+  summary: string
+}
+
+export interface GraphActionProposal {
+  actionId: string
+  label: string
+  description: string
+  targetId: string
+  targetLabel: string
+  targetEntity: string
+  requiresApproval: boolean
+  triggerRuleId?: string
+  suggestedParameters: Record<string, unknown>
+  effectPreview: string
+  simulated: boolean
+  resolvedViolation: boolean
+  sceneViewId?: string
+}
+
 export interface GraphSimulationReport {
   readOnly: boolean
   shockSummary: string
+  actionSummary?: string
   totalAtRiskExposureFen: number
   impactedCount: number
   cycleAmplified: boolean
   facilityImpacts: GraphFacilityImpact[]
   impactedNodes: GraphContagionNodeImpact[]
   impactedByType: Record<string, string[]>
+  ruleTransitions?: GraphRuleTransition[]
+  actionProposals?: GraphActionProposal[]
 }
 
 export interface GraphQueryRequest {
@@ -219,6 +428,8 @@ export interface GraphQueryRequest {
   weightField?: string
   thresholdBps?: number
   shock?: GraphShockInput
+  disabledEdgeIds?: string[]
+  actionSimulation?: GraphActionSimulationInput
 }
 
 export interface GraphQueryResponse {
@@ -321,17 +532,53 @@ export async function graphSave(
 export async function graphSearchNodes(
   q = '',
   entityType = '',
+  interfaceName = '',
   signal?: AbortSignal
 ): Promise<{ nodes: GraphNode[] }> {
   const params = new URLSearchParams()
   if (q.trim()) params.set('q', q.trim())
   if (entityType.trim()) params.set('entityType', entityType.trim())
+  if (interfaceName.trim()) params.set('interface', interfaceName.trim())
   const suffix = params.toString() ? `?${params.toString()}` : ''
   const res = await cognitiveFetch(`/api/cognitive/graph-reasoning/nodes${suffix}`, {
     method: 'GET',
     signal
   })
-  return parseGraphJson<{ nodes: GraphNode[] }>(res, '检索实体节点失败')
+  return parseGraphJson<{ nodes: GraphNode[] }>(res, '检索本体实体失败')
+}
+
+const domainEnumValueLabels: Record<string, string> = {
+  industrial_plant: '工业厂房',
+  commercial_realty: '商业用房',
+  residential: '住宅房产',
+  land_use_right: '国有建设用地使用权',
+  deposit_receipt: '存单质押',
+  receivable_pledge: '应收账款质押',
+  equipment: '机器设备',
+  apply_this_case: '本笔授信申请',
+  our_bank_existing: '本行存续授信',
+  other_bank_existing: '他行存续债务',
+  direct_debt_lease: '直融及融资租赁',
+  state_owned: '国有企业',
+  private: '民营企业',
+  foreign: '外资企业',
+  other: '其他主体',
+  manufacturing: '先进制造业',
+  sci_tech: '科创专精特新',
+  trading: '商贸流通',
+  project_loan: '项目融资',
+  gov_platform: '政信园区平台',
+  sales: '销售合同',
+  procurement: '采购合同',
+  epc_construction: '工程总承包合同',
+  supplement: '补充协议',
+  joint_liability: '连带责任保证',
+  general_guarantee: '一般保证',
+  mortgage: '不动产抵押',
+  pledge: '权利质押',
+  equity_and_voting: '股权与表决权实控',
+  agreement: '一致行动协议实控',
+  board_majority: '董事会多数席位控制'
 }
 
 export function formatBps(bps: number | undefined | null): string {
@@ -353,17 +600,20 @@ export function formatFenToWan(fen: number | undefined | null): string {
   return `${sign}${whole}.${frac} 万元`
 }
 
-export function formatGraphValue(key: string, val: unknown): string {
+export function formatGraphValue(key: string, val: unknown, propType?: string): string {
   if (val === undefined || val === null || val === '') return '—'
   if (typeof val === 'boolean') return val ? '是' : '否'
   if (typeof val === 'number') {
-    if (key.endsWith('_fen') || key.endsWith('Fen')) {
+    if (propType === 'money_fen' || propType === 'MoneyAmountFen' || key.endsWith('_fen') || key.endsWith('Fen')) {
       return formatFenToWan(val)
     }
-    if (key.endsWith('_bps') || key.endsWith('Bps')) {
+    if (propType === 'rate_bps' || propType === 'BasisPointRate' || key.endsWith('_bps') || key.endsWith('Bps')) {
       return `${formatBps(val)} (${val} bps)`
     }
     return val.toLocaleString('zh-CN')
+  }
+  if (typeof val === 'string') {
+    return domainEnumValueLabels[val] || val
   }
   if (typeof val === 'object') {
     try {

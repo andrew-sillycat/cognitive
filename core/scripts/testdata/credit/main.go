@@ -795,9 +795,9 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 		check(saveErr)
 		if saved.Spec.ID == "calc_collateral_ltv_bps" {
 			savedLtv = saved
-			_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), actor, fd, true)
-			check(saveErr)
 		}
+		_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), actor, fd, true)
+		check(saveErr)
 	}
 	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{
 		Definition: *savedLtv,
@@ -874,16 +874,19 @@ func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant
 
 	_, err = svc.SaveGraph(ctx, scope, graphreasoning.GraphInstance{
 		ID:          "TPL_CORP_CREDIT_3HOP",
-		Name:        "授信客户 3 跳担保与实控标准模板",
-		Description: "输入任意企业主体，自动展开 3 跳股权实控、对外担保与授信押品拓扑",
+		Name:        "授信主体 3 跳担保与实控标准模板",
+		Description: "绑定任意授信关联主体（CreditSubject：企业或自然人），按本体关系骨架自动展开 3 跳股权实控、对外担保与授信押品拓扑并求值挂载规则",
 		Kind:        "template",
 		Shared:      true,
-		NodeIDs:     []string{"ORG-A"},
+		NodeIDs:     []string{},
 		Template: &graphreasoning.TemplateSpec{
-			RootEntityType: "Organization",
-			MaxHops:        3,
-			Relations:      []string{"actual_control", "equity_ownership", "external_guarantee", "credit_obligation", "facility_mitigation"},
-			Direction:      "both",
+			RootInterface:    "CreditSubject",
+			MaxHops:          3,
+			Relations:        []string{"actual_control", "equity_ownership", "external_guarantee", "credit_obligation", "facility_mitigation"},
+			Direction:        "both",
+			BoundFunctionIDs: []string{"calc_collateral_ltv_bps", "calc_effective_collateral_limit"},
+			BoundRuleIDs:     []string{"RULE_CORP_LGFV_REDLINE", "RULE_MFG_NET_ASSETS_GATE", "RULE_FACILITY_COLLATERAL_LTV"},
+			BoundActionIDs:   []string{"confirm_collateral_ltv_margin", "freeze_lgfv_redline_facility", "request_lease_waiver_supplement"},
 		},
 	}, false)
 	check(err)

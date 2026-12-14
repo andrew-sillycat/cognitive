@@ -3,6 +3,7 @@ package graphreasoning
 import (
 	"cmp"
 	"context"
+	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -11,6 +12,12 @@ import (
 )
 
 const guarantee = "external_guarantee"
+
+var controlKindLabels = map[string]string{
+	"equity_and_voting": "股权与表决权实控（人工核准）",
+	"agreement":         "一致行动/协议控制（人工核准）",
+	"board_majority":    "董事会多数席位实控（人工核准）",
+}
 
 func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([]string, bool, error) {
 	limit := maxSeeds
@@ -85,7 +92,8 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 	req.Direction = cmp.Or(req.Direction, "both")
 	if req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > 10000 ||
 		(req.Direction != "both" && req.Direction != "inbound" && req.Direction != "outbound") ||
-		(req.Shock != nil && req.Mode != "simulate") || (req.ObjectSet != nil && req.Mode != "simulate" && req.Mode != "expand") {
+		((req.Shock != nil || len(req.DisabledEdgeIDs) > 0 || req.ActionSimulation != nil) && req.Mode != "simulate") ||
+		(req.ObjectSet != nil && req.Mode != "simulate" && req.Mode != "expand") {
 		return nil, query.ErrInvalid
 	}
 	var required []string
@@ -115,6 +123,9 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 		return nil, query.ErrInvalid
 	}
 	loadRequired := slices.Clone(required)
+	if req.ActionSimulation != nil && strings.TrimSpace(req.ActionSimulation.TargetID) != "" {
+		loadRequired = append(loadRequired, strings.TrimSpace(req.ActionSimulation.TargetID))
+	}
 	if len(req.ScopeNodeIDs) > 0 {
 		cleanedScope, err := cleanIDs(req.ScopeNodeIDs, maxSeeds)
 		if err != nil {
@@ -123,11 +134,14 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 		req.ScopeNodeIDs = cleanedScope
 		loadRequired = append(loadRequired, cleanedScope...)
 	}
-	data, err := svc.load(ctx, scope.DataTenant, model, loadRequired, nil)
+	loaded, _, _, err := svc.load(ctx, scope.DataTenant, model, loadRequired, nil)
 	if err != nil {
 		return nil, err
 	}
+	authoritative := loaded
+	data := loaded
 	if len(req.ScopeNodeIDs) > 0 {
+		data = loaded.clone()
 		if err := data.restrictToNodes(req.ScopeNodeIDs); err != nil {
 			return nil, err
 		}
@@ -138,16 +152,22 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 		}
 	}
 	data.truncated = data.truncated || clipped
+	bundle, err := svc.loadOntologyAssets(ctx, scope, model, nil, nil)
+	if err != nil {
+		return nil, err
+	}
 	out := &QueryResponse{Mode: req.Mode, Paths: []PathResult{}, Cycles: []CycleResult{}, Warnings: []string{}}
 	switch req.Mode {
 	case "expand":
 		out.Graph, _ = data.expand(required, req)
+		svc.enrichSubgraph(ctx, scope, model, bundle, authoritative, &out.Graph)
 	case "simulate":
-		if err := data.simulate(required, req, out); err != nil {
+		if err := svc.simulateWithOntology(ctx, scope, model, bundle, data, required, req, out); err != nil {
 			return nil, err
 		}
 	default:
 		data.search(ctx, req, out)
+		svc.enrichSubgraph(ctx, scope, model, bundle, authoritative, &out.Graph)
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -289,6 +309,30 @@ func (data *graph) paths(ctx context.Context, req QueryRequest, out *QueryRespon
 	out.Graph = data.subgraph(nodes, edges)
 }
 
+func (data *graph) humanActualControllers(targetID string) map[string]string {
+	verified := map[string]string{}
+	for _, edge := range data.edges {
+		if edge.RelationType == "actual_control" && edge.To == targetID {
+			basis := ""
+			if kind, ok := edge.Properties["control_kind"].(string); ok && kind != "" {
+				basis = cmp.Or(controlKindLabels[kind], kind)
+			}
+			if rawBasis, ok := edge.Properties["control_basis"].(string); ok && rawBasis != "" {
+				if basis != "" {
+					basis += " · " + rawBasis
+				} else {
+					basis = rawBasis
+				}
+			}
+			if basis == "" {
+				basis = "人工核准实控关系"
+			}
+			verified[edge.From] = basis
+		}
+	}
+	return verified
+}
+
 func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryResponse) {
 	switch req.Mode {
 	case "paths":
@@ -372,12 +416,27 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 		if !walk([]string{req.TargetID}, nil, req.MaxHops) {
 			data.truncated = true
 		}
+		humanVerified := data.humanActualControllers(req.TargetID)
 		for _, id := range slices.Sorted(maps.Keys(holders)) {
 			holder := holders[id]
 			if holder.TotalBps > 10000 {
-				out.Warnings = append(out.Warnings, holder.HolderID+" 的多路径比例之和超过 100%，按原值展示")
+				out.Warnings = append(out.Warnings, fmt.Sprintf("%s 的多路径比例之和超过 100%%，按原值展示", holder.HolderID))
 			}
 			holder.ExceedsControlThreshold = holder.TotalBps >= out.Penetration.ThresholdBps
+			if basis, ok := humanVerified[holder.HolderID]; ok {
+				holder.HumanControlVerified = true
+				holder.HumanControlBasis = basis
+			}
+			switch {
+			case holder.HumanControlVerified && holder.ExceedsControlThreshold:
+				holder.VerificationState = "verified_match"
+			case holder.HumanControlVerified:
+				holder.VerificationState = "verified_human_only"
+			case holder.ExceedsControlThreshold:
+				holder.VerificationState = "unverified_candidate"
+			default:
+				holder.VerificationState = "below_threshold"
+			}
 			out.Penetration.Holders = append(out.Penetration.Holders, *holder)
 		}
 	}

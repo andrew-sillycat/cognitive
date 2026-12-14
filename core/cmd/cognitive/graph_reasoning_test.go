@@ -10,9 +10,13 @@ import (
 	"strings"
 	"testing"
 
+	"dintal.io/harvest/aip/logicruntime"
+	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
@@ -46,9 +50,25 @@ func TestGraphReasoningCredit(t *testing.T) {
 	store := sqlutil.Wrap(db)
 	sets, err := objectset.New(ctx, db, snap)
 	must(err)
+	vtSvc, err := valuetypes.NewService(ctx, db)
+	must(err)
+	fnSvc, err := functions.NewService(ctx, db, vtSvc, snap)
+	must(err)
+	logicStore, err := logicassets.NewStore(ctx, db)
+	must(err)
+	logicRT := &logicruntime.Runtime{Store: logicStore}
 	const tenant = "synthetic-credit"
 	service := graphreasoning.New(db, snap, sets)
-	handler := transport.NewHandler(transport.Deps{GraphReasoning: service, ObjectSets: sets, LocalBrowserDemo: true, OSDKDemoTenant: tenant})
+	handler := transport.NewHandler(transport.Deps{
+		GraphReasoning:   service,
+		ObjectSets:       sets,
+		Functions:        fnSvc,
+		LogicAssets:      logicStore,
+		LogicRuntime:     logicRT,
+		ValueTypes:       vtSvc,
+		LocalBrowserDemo: true,
+		OSDKDemoTenant:   tenant,
+	})
 	alice := authn.Principal{TenantID: tenant, OrgID: "demo", Subject: "alice", Permissions: []string{"factory:read", "factory:write"}}
 	bob := alice
 	bob.Subject, bob.Permissions = "bob", []string{"factory:read"}
@@ -96,6 +116,46 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if first != send(alice, "", "", 200, nil) || changes() != before || strings.Contains(first, ":null") || !overview.CanWriteSets || !overview.CanWriteGraphs || len(overview.Graphs) != 2 || overview.Sample || len(overview.SeedNodes) != 9 || len(overview.InitialGraph.Edges) != 18 || len(overview.RelationTypes) != 12 {
 		t.Fatalf("unexpected overview: %.1200s", first)
 	}
+	if len(overview.Skeleton.EntityTypes) != 5 || len(overview.Skeleton.Interfaces) != 2 || len(overview.Skeleton.Relations) != 12 || len(overview.Skeleton.Functions) != 3 || len(overview.Skeleton.Rules) != 4 || len(overview.Skeleton.Actions) != 3 {
+		t.Fatalf("unexpected ontology skeleton: %+v", overview.Skeleton)
+	}
+	findSeed := func(id string) graphreasoning.Node {
+		for _, n := range overview.SeedNodes {
+			if n.ID == id {
+				return n
+			}
+		}
+		t.Fatalf("missing seed node %s", id)
+		return graphreasoning.Node{}
+	}
+	finA := findSeed("FIN-A")
+	if finA.RiskStatus != "violation" || finA.PrimaryBadge != "阻断: LTV 75%" || !slices.ContainsFunc(finA.RuleVerdicts, func(v graphreasoning.NodeRuleVerdict) bool {
+		return v.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && v.State == "violation" && v.Severity == "BLOCK_APPROVAL"
+	}) || !slices.ContainsFunc(finA.CandidateActions, func(a graphreasoning.NodeActionCandidate) bool {
+		return a.ActionID == "confirm_collateral_ltv_margin" && a.SceneViewID == "credit-facility-review"
+	}) {
+		t.Fatalf("unexpected FIN-A ontology enrichment: %+v", finA)
+	}
+	orgB := findSeed("ORG-B")
+	if orgB.RiskStatus != "violation" || !slices.Contains(orgB.Interfaces, "CreditSubject") || !slices.Contains(orgB.Interfaces, "GuaranteeProvider") || !slices.ContainsFunc(orgB.RuleVerdicts, func(v graphreasoning.NodeRuleVerdict) bool {
+		return v.RuleID == "RULE_CORP_LGFV_REDLINE" && v.State == "violation"
+	}) || !slices.ContainsFunc(orgB.CandidateActions, func(a graphreasoning.NodeActionCandidate) bool {
+		return a.ActionID == "freeze_lgfv_redline_facility"
+	}) {
+		t.Fatalf("unexpected ORG-B ontology enrichment: %+v", orgB)
+	}
+	assetA := findSeed("ASSET-A")
+	if !slices.ContainsFunc(assetA.RuleVerdicts, func(v graphreasoning.NodeRuleVerdict) bool {
+		return v.RuleID == "RULE_LEASE_WAIVER_TRIGGER" && v.State == "inactive_draft"
+	}) {
+		t.Fatalf("expected inactive_draft rule on ASSET-A: %+v", assetA.RuleVerdicts)
+	}
+	assetB := findSeed("ASSET-B")
+	if !slices.ContainsFunc(assetB.RuleVerdicts, func(v graphreasoning.NodeRuleVerdict) bool {
+		return v.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && v.State == "missing_evidence"
+	}) {
+		t.Fatalf("expected missing_evidence on unlinked ASSET-B: %+v", assetB.RuleVerdicts)
+	}
 	var empty, local graphreasoning.Overview
 	if strings.Contains(send(other, "", "", 200, &empty), ":null") || len(empty.SeedNodes) != 0 || len(empty.Graphs) != 0 || len(empty.InitialGraph.Edges) != 0 || empty.Sample {
 		t.Fatal("authenticated tenant used demo data")
@@ -107,6 +167,9 @@ func TestGraphReasoningCredit(t *testing.T) {
 	denied := alice
 	denied.Permissions = nil
 	send(denied, "", "", 403, nil)
+	spoofedDemo := alice
+	spoofedDemo.TenantID = "local-demo:spoofed"
+	send(spoofedDemo, "", "", 401, nil)
 	const media = "application/json"
 	send(alice, `{"mode":"cycles"}`, "text/plain", 415, nil)
 	for _, body := range []string{`{"mode":"cycles","tenant":"other"}`, `{"mode":"cycles"} {}`, `{"mode":"paths","targetId":"ORG-A"}`, `{"mode":"expand","seedIds":["ORG-A"],"maxHops":5}`, `{"mode":"cycles","maxHops":7}`, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-10001}}`} {
@@ -123,7 +186,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 			t.Fatalf("penetration: %+v", result)
 		}
 		holder := result.Penetration.Holders[0]
-		if holder.HolderID != "PER-A" || holder.DirectBps != 2500 || holder.IndirectBps != 4800 || holder.TotalBps != 7300 || !holder.ExceedsControlThreshold || len(holder.Paths) != 2 || !slices.ContainsFunc(holder.Paths, func(path graphreasoning.PenetrationPath) bool { return path.Formula == "80.00% × 60.00% = 48.00%" }) {
+		if holder.HolderID != "PER-A" || holder.DirectBps != 2500 || holder.IndirectBps != 4800 || holder.TotalBps != 7300 || !holder.ExceedsControlThreshold || !holder.HumanControlVerified || holder.VerificationState != "verified_match" || len(holder.Paths) != 2 || !slices.ContainsFunc(holder.Paths, func(path graphreasoning.PenetrationPath) bool { return path.Formula == "80.00% × 60.00% = 48.00%" }) {
 			t.Fatalf("holder: %+v", holder)
 		}
 	}
@@ -140,8 +203,30 @@ func TestGraphReasoningCredit(t *testing.T) {
 		t.Fatalf("simulation: %+v", simulation)
 	}
 	facility := simulation.FacilityImpacts[0]
-	if facility.FacilityID != "FIN-A" || facility.BeforeCollateral != 6000000000 || facility.AfterCollateral != 4500000000 || facility.BeforeLtvBps != 7500 || facility.AfterLtvBps != 10000 || facility.BeforeState != "warn" || facility.AfterState != "breach" {
+	if facility.FacilityID != "FIN-A" || facility.BeforeCollateral != 6000000000 || facility.AfterCollateral != 4500000000 || facility.BeforeLtvBps != 7500 || facility.AfterLtvBps != 10000 || facility.BeforeState != "breach" || facility.AfterState != "breach" || facility.RuleID != "RULE_FACILITY_COLLATERAL_LTV" || facility.EffectiveLimitFen != 3150000000 || facility.AfterShortfallFen != 1350000000 {
 		t.Fatalf("facility: %+v", facility)
+	}
+	if !slices.ContainsFunc(simulation.ActionProposals, func(p graphreasoning.ActionProposal) bool {
+		return p.ActionID == "confirm_collateral_ltv_margin" && p.TargetID == "FIN-A"
+	}) {
+		t.Fatalf("expected confirm_collateral_ltv_margin proposal: %+v", simulation.ActionProposals)
+	}
+	// Simulate executing Ontology Action confirm_collateral_ltv_margin in-memory -> LTV drops to 7000 bps (pass) with zero DB writes!
+	remediated := run(`{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500},"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`).Simulation
+	if remediated == nil || len(remediated.FacilityImpacts) != 1 || remediated.FacilityImpacts[0].AfterLtvBps != 7000 || remediated.FacilityImpacts[0].AfterState != "pass" || remediated.FacilityImpacts[0].AfterShortfallFen != 0 {
+		t.Fatalf("remediated facility: %+v", remediated)
+	}
+	if !slices.ContainsFunc(remediated.RuleTransitions, func(rt graphreasoning.RuleTransition) bool {
+		return rt.NodeID == "FIN-A" && rt.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && rt.BeforeState == "violation" && rt.AfterState == "pass" && rt.ResolvedByAction
+	}) {
+		t.Fatalf("expected rule transition violation -> pass: %+v", remediated.RuleTransitions)
+	}
+	// Generalized Ontology property shock on Organization.net_assets_fen (-70%: 8,500万 -> 2,550万 < 3,000万) flips RULE_MFG_NET_ASSETS_GATE pass -> violation!
+	orgShock := run(`{"mode":"simulate","shock":{"entityId":"ORG-A","property":"net_assets_fen","deltaPctBps":-7000},"maxHops":1}`).Simulation
+	if orgShock == nil || !slices.ContainsFunc(orgShock.RuleTransitions, func(rt graphreasoning.RuleTransition) bool {
+		return rt.NodeID == "ORG-A" && rt.RuleID == "RULE_MFG_NET_ASSETS_GATE" && rt.BeforeState == "pass" && rt.AfterState == "violation"
+	}) {
+		t.Fatalf("expected ORG-A net_assets_fen shock rule transition: %+v", orgShock)
 	}
 	var original int64
 	must(store.QueryRowContext(ctx, `SELECT json_extract(props,'$.appraised_value_fen') FROM entity WHERE tenant_id=? AND id=?`, tenant, "ASSET-A").Scan(&original))
@@ -229,11 +314,15 @@ func TestGraphReasoningCredit(t *testing.T) {
 		t.Fatalf("expected archived ORG-C and moved PER-A in staleNodeIds: %+v", hydratedSeed)
 	}
 
-	// 2. Template instantiation around ORG-B
-	var tplHydrated graphreasoning.HydratedGraphResponse
+	// 2. Polymorphic CreditSubject template instantiation around ORG-B (Organization) & PER-B (NaturalPerson)
+	var tplHydrated, tplPerson graphreasoning.HydratedGraphResponse
 	sendCustom(alice, "GET", "/api/cognitive/graph-reasoning/graphs?id=TPL_CORP_CREDIT_3HOP&rootId=ORG-B", "", 200, &tplHydrated)
 	if len(tplHydrated.Hydrated.Nodes) == 0 {
 		t.Fatalf("expected template instantiation nodes: %+v", tplHydrated)
+	}
+	sendCustom(alice, "GET", "/api/cognitive/graph-reasoning/graphs?id=TPL_CORP_CREDIT_3HOP&rootId=PER-B", "", 200, &tplPerson)
+	if len(tplPerson.Hydrated.Nodes) == 0 {
+		t.Fatalf("expected polymorphic NaturalPerson template instantiation: %+v", tplPerson)
 	}
 	sendCustom(alice, "GET", "/api/cognitive/graph-reasoning/graphs?id=TPL_CORP_CREDIT_3HOP&rootId=FIN-A", "", 400, nil)
 
@@ -290,6 +379,11 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if len(searchOut.Nodes) < 2 {
 		t.Fatalf("expected Organization search hits: %+v", searchOut.Nodes)
 	}
+	sendCustom(alice, "GET", "/api/cognitive/graph-reasoning/nodes?interface=GuaranteeProvider&q=厂房", "", 200, &searchOut)
+	if len(searchOut.Nodes) != 1 || searchOut.Nodes[0].ID != "ASSET-A" {
+		t.Fatalf("expected polymorphic GuaranteeProvider search hit ASSET-A: %+v", searchOut.Nodes)
+	}
+	sendCustom(alice, "GET", "/api/cognitive/graph-reasoning/nodes?interface=UnknownInterface", "", 400, nil)
 	scoped := run(`{"mode":"paths","sourceId":"ORG-A","targetId":"ORG-B","scopeNodeIds":["ORG-A","ORG-B"],"relations":["external_guarantee"]}`)
 	if len(scoped.Paths) == 0 {
 		t.Fatalf("expected scoped path between ORG-A and ORG-B: %+v", scoped)

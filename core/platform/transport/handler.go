@@ -148,6 +148,14 @@ func NewHandler(deps Deps) http.Handler {
 		deps.OntologyDesign.WithValueTypes(deps.ValueTypes)
 	}
 	s := &server{deps: deps}
+	if s.deps.GraphReasoning != nil {
+		if s.deps.Functions != nil || s.deps.LogicAssets != nil {
+			s.deps.GraphReasoning = s.deps.GraphReasoning.WithAssets(s.deps.Functions, s.deps.LogicAssets)
+		}
+		if s.deps.Functions != nil || s.deps.LogicRuntime != nil {
+			s.deps.GraphReasoning = s.deps.GraphReasoning.WithEvaluator(graphEvaluator{s})
+		}
+	}
 	mux := http.NewServeMux()
 	if deps.OSDK != nil {
 		s.registerOSDK(mux)

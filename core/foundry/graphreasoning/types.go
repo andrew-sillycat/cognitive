@@ -1,8 +1,10 @@
 package graphreasoning
 
 import (
+	"context"
 	"errors"
 
+	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/objectset"
 )
 
@@ -10,8 +12,16 @@ var ErrConflict = errors.New("子图实例已变更，请刷新后重试")
 
 type Scope = objectset.Scope
 
+// Evaluator bridges foundry/graphreasoning to AIP Function & Rule Logic runtimes
+// without introducing a foundry -> aip dependency.
+type Evaluator interface {
+	EvaluateFunction(ctx context.Context, namespace string, def functions.Definition, inputs map[string]any) (map[string]any, error)
+	EvaluateRule(ctx context.Context, namespace, ruleID, version, actor string, inputs map[string]any) (bool, error)
+}
+
 type Overview struct {
 	Domain         string             `json:"domain"`
+	DomainLabel    string             `json:"domainLabel"`
 	ModelVersion   string             `json:"modelVersion"`
 	Base           string             `json:"base"`
 	Sample         bool               `json:"sample"`
@@ -19,6 +29,7 @@ type Overview struct {
 	CanWriteGraphs bool               `json:"canWriteGraphs"`
 	EntityTypes    []EntityTypeMeta   `json:"entityTypes"`
 	RelationTypes  []RelationTypeMeta `json:"relationTypes"`
+	Skeleton       OntologySkeleton   `json:"skeleton"`
 	ObjectSets     []objectset.Asset  `json:"objectSets"`
 	Graphs         []GraphInstance    `json:"graphs"`
 	SeedNodes      []Node             `json:"seedNodes"`
@@ -40,12 +51,161 @@ type RelationTypeMeta struct {
 	WeightFields []string `json:"weightFields"`
 }
 
+type SkeletonPropertyMeta struct {
+	Key      string   `json:"key"`
+	Label    string   `json:"label"`
+	Type     string   `json:"type"`
+	Required bool     `json:"required"`
+	Numeric  bool     `json:"numeric"`
+	Identity bool     `json:"identity"`
+	Enum     []string `json:"enum"`
+}
+
+type SkeletonFunctionMeta struct {
+	ID         string   `json:"id"`
+	Name       string   `json:"name"`
+	Version    string   `json:"version"`
+	Mode       string   `json:"mode"`
+	Inputs     []string `json:"inputs"`
+	Output     string   `json:"output"`
+	OutputType string   `json:"outputType"`
+	Formula    string   `json:"formula"`
+}
+
+type SkeletonRuleMeta struct {
+	ID              string   `json:"id"`
+	Name            string   `json:"name"`
+	Version         string   `json:"version"`
+	Status          string   `json:"status"` // "active" | "draft"
+	HostObject      string   `json:"hostObject"`
+	JoinedRelations []string `json:"joinedRelations"`
+	Inputs          []string `json:"inputs"`
+	Severity        string   `json:"severity"`
+	ActionRef       string   `json:"actionRef"`
+	Expression      string   `json:"expression"`
+}
+
+type SkeletonActionParamMeta struct {
+	Name     string `json:"name"`
+	Label    string `json:"label"`
+	Type     string `json:"type"`
+	Required bool   `json:"required"`
+	Source   string `json:"source,omitempty"`
+}
+
+type SkeletonActionMeta struct {
+	ID               string                    `json:"id"`
+	Label            string                    `json:"label"`
+	Description      string                    `json:"description"`
+	TargetEntity     string                    `json:"targetEntity"`
+	RequiresApproval bool                      `json:"requiresApproval"`
+	Preconditions    []string                  `json:"preconditions"`
+	Parameters       []SkeletonActionParamMeta `json:"parameters"`
+	SceneViewID      string                    `json:"sceneViewId,omitempty"`
+}
+
+type SkeletonInterfaceMeta struct {
+	Name             string                 `json:"name"`
+	Label            string                 `json:"label"`
+	Description      string                 `json:"description"`
+	Implementers     []string               `json:"implementers"`
+	SharedProperties []SkeletonPropertyMeta `json:"sharedProperties"`
+	Count            int                    `json:"count"`
+}
+
+type SkeletonEntityType struct {
+	Key            string                 `json:"key"`
+	Label          string                 `json:"label"`
+	Description    string                 `json:"description"`
+	Count          int                    `json:"count"`
+	IdentityFields []string               `json:"identityFields"`
+	Interfaces     []string               `json:"interfaces"`
+	Properties     []SkeletonPropertyMeta `json:"properties"`
+	BoundFunctions []string               `json:"boundFunctions"`
+	BoundRules     []string               `json:"boundRules"`
+	BoundActions   []string               `json:"boundActions"`
+	SceneViewID    string                 `json:"sceneViewId,omitempty"`
+}
+
+type SkeletonRelationType struct {
+	Key          string                 `json:"key"`
+	Label        string                 `json:"label"`
+	Description  string                 `json:"description"`
+	SourceTypes  []string               `json:"sourceTypes"`
+	TargetTypes  []string               `json:"targetTypes"`
+	Cardinality  string                 `json:"cardinality"`
+	ForwardLabel string                 `json:"forwardLabel"`
+	ReverseLabel string                 `json:"reverseLabel"`
+	HumanOnly    bool                   `json:"humanOnly"`
+	Count        int                    `json:"count"`
+	WeightFields []string               `json:"weightFields"`
+	Properties   []SkeletonPropertyMeta `json:"properties"`
+}
+
+type OntologySkeleton struct {
+	EntityTypes []SkeletonEntityType   `json:"entityTypes"`
+	Interfaces  []SkeletonInterfaceMeta `json:"interfaces"`
+	Relations   []SkeletonRelationType `json:"relations"`
+	Functions   []SkeletonFunctionMeta `json:"functions"`
+	Rules       []SkeletonRuleMeta     `json:"rules"`
+	Actions     []SkeletonActionMeta   `json:"actions"`
+}
+
+type NodeInterfaceProjection struct {
+	Interface string         `json:"interface"`
+	Label     string         `json:"label"`
+	Values    map[string]any `json:"values"`
+}
+
+type NodeFunctionMetric struct {
+	FunctionID string         `json:"functionId"`
+	Name       string         `json:"name"`
+	OutputKey  string         `json:"outputKey"`
+	OutputType string         `json:"outputType"`
+	State      string         `json:"state"` // "computed" | "missing_evidence"
+	Value      any            `json:"value,omitempty"`
+	Display    string         `json:"display"`
+	Formula    string         `json:"formula"`
+	Inputs     map[string]any `json:"inputs"`
+}
+
+type NodeRuleVerdict struct {
+	RuleID     string         `json:"ruleId"`
+	Name       string         `json:"name"`
+	Version    string         `json:"version"`
+	State      string         `json:"state"` // "violation" | "pass" | "missing_evidence" | "inactive_draft"
+	Severity   string         `json:"severity"`
+	Summary    string         `json:"summary"`
+	ActionRef  string         `json:"actionRef,omitempty"`
+	Expression string         `json:"expression"`
+	Inputs     map[string]any `json:"inputs"`
+}
+
+type NodeActionCandidate struct {
+	ActionID            string         `json:"actionId"`
+	Label               string         `json:"label"`
+	Description         string         `json:"description"`
+	RequiresApproval    bool           `json:"requiresApproval"`
+	Ready               bool           `json:"ready"`
+	TriggerRuleID       string         `json:"triggerRuleId,omitempty"`
+	Reason              string         `json:"reason"`
+	SuggestedParameters map[string]any `json:"suggestedParameters,omitempty"`
+	SceneViewID         string         `json:"sceneViewId,omitempty"`
+}
+
 type Node struct {
-	ID         string         `json:"id"`
-	EntityType string         `json:"entityType"`
-	TypeLabel  string         `json:"typeLabel"`
-	Label      string         `json:"label"`
-	Properties map[string]any `json:"properties"`
+	ID                   string                    `json:"id"`
+	EntityType           string                    `json:"entityType"`
+	TypeLabel            string                    `json:"typeLabel"`
+	Label                string                    `json:"label"`
+	Properties           map[string]any            `json:"properties"`
+	RiskStatus           string                    `json:"riskStatus"` // "normal" | "violation" | "missing_evidence"
+	PrimaryBadge         string                    `json:"primaryBadge,omitempty"`
+	Interfaces           []string                  `json:"interfaces"`
+	InterfaceProjections []NodeInterfaceProjection `json:"interfaceProjections"`
+	FunctionMetrics      []NodeFunctionMetric      `json:"functionMetrics"`
+	RuleVerdicts         []NodeRuleVerdict         `json:"ruleVerdicts"`
+	CandidateActions     []NodeActionCandidate     `json:"candidateActions"`
 }
 
 type Edge struct {
@@ -55,6 +215,7 @@ type Edge struct {
 	From         string         `json:"from"`
 	To           string         `json:"to"`
 	Confidence   float64        `json:"confidence"`
+	HumanOnly    bool           `json:"humanOnly"`
 	Properties   map[string]any `json:"properties"`
 }
 
@@ -88,10 +249,14 @@ type SavedScenario struct {
 }
 
 type TemplateSpec struct {
-	RootEntityType string   `json:"rootEntityType"`
-	MaxHops        int      `json:"maxHops"`
-	Relations      []string `json:"relations"`
-	Direction      string   `json:"direction"`
+	RootEntityType   string   `json:"rootEntityType,omitempty"`
+	RootInterface    string   `json:"rootInterface,omitempty"`
+	MaxHops          int      `json:"maxHops"`
+	Relations        []string `json:"relations"`
+	Direction        string   `json:"direction"`
+	BoundFunctionIDs []string `json:"boundFunctionIds"`
+	BoundRuleIDs     []string `json:"boundRuleIds"`
+	BoundActionIDs   []string `json:"boundActionIds"`
 }
 
 type GraphInstance struct {
@@ -139,19 +304,27 @@ type ShockSpec struct {
 	OverrideValue *int64 `json:"overrideValue,omitempty"`
 }
 
+type ActionSimulationSpec struct {
+	ActionID   string         `json:"actionId"`
+	TargetID   string         `json:"targetId"`
+	Parameters map[string]any `json:"parameters,omitempty"`
+}
+
 type QueryRequest struct {
-	Mode         string        `json:"mode"`
-	SeedIDs      []string      `json:"seedIds,omitempty"`
-	ScopeNodeIDs []string      `json:"scopeNodeIds,omitempty"`
-	ObjectSet    *ObjectSetRef `json:"objectSet,omitempty"`
-	SourceID     string        `json:"sourceId,omitempty"`
-	TargetID     string        `json:"targetId,omitempty"`
-	Relations    []string      `json:"relations,omitempty"`
-	Direction    string        `json:"direction,omitempty"`
-	MaxHops      int           `json:"maxHops,omitempty"`
-	WeightField  string        `json:"weightField,omitempty"`
-	ThresholdBps int64         `json:"thresholdBps,omitempty"`
-	Shock        *ShockSpec    `json:"shock,omitempty"`
+	Mode             string                `json:"mode"`
+	SeedIDs          []string              `json:"seedIds,omitempty"`
+	ScopeNodeIDs     []string              `json:"scopeNodeIds,omitempty"`
+	ObjectSet        *ObjectSetRef         `json:"objectSet,omitempty"`
+	SourceID         string                `json:"sourceId,omitempty"`
+	TargetID         string                `json:"targetId,omitempty"`
+	Relations        []string              `json:"relations,omitempty"`
+	Direction        string                `json:"direction,omitempty"`
+	MaxHops          int                   `json:"maxHops,omitempty"`
+	WeightField      string                `json:"weightField,omitempty"`
+	ThresholdBps     int64                 `json:"thresholdBps,omitempty"`
+	Shock            *ShockSpec            `json:"shock,omitempty"`
+	DisabledEdgeIDs  []string              `json:"disabledEdgeIds,omitempty"`
+	ActionSimulation *ActionSimulationSpec `json:"actionSimulation,omitempty"`
 }
 
 type QueryResponse struct {
@@ -199,6 +372,9 @@ type PenetrationHolder struct {
 	IndirectBps             int64             `json:"indirectBps"`
 	TotalBps                int64             `json:"totalBps"`
 	ExceedsControlThreshold bool              `json:"exceedsControlThreshold"`
+	HumanControlVerified    bool              `json:"humanControlVerified"`
+	HumanControlBasis       string            `json:"humanControlBasis,omitempty"`
+	VerificationState       string            `json:"verificationState"` // "verified_match" | "verified_human_only" | "unverified_candidate" | "below_threshold"
 	Paths                   []PenetrationPath `json:"paths"`
 }
 
@@ -210,15 +386,21 @@ type PenetrationReport struct {
 }
 
 type FacilityImpact struct {
-	FacilityID        string `json:"facilityId"`
-	FacilityLabel     string `json:"facilityLabel"`
-	ExposureAmountFen int64  `json:"exposureAmountFen"`
-	BeforeCollateral  int64  `json:"beforeCollateralFen"`
-	AfterCollateral   int64  `json:"afterCollateralFen"`
-	BeforeLtvBps      int64  `json:"beforeLtvBps"`
-	AfterLtvBps       int64  `json:"afterLtvBps"`
-	BeforeState       string `json:"beforeState"`
-	AfterState        string `json:"afterState"`
+	FacilityID         string `json:"facilityId"`
+	FacilityLabel      string `json:"facilityLabel"`
+	ExposureAmountFen  int64  `json:"exposureAmountFen"`
+	AfterExposureFen   int64  `json:"afterExposureFen"`
+	BeforeCollateral   int64  `json:"beforeCollateralFen"`
+	AfterCollateral    int64  `json:"afterCollateralFen"`
+	EffectiveLimitFen  int64  `json:"effectiveLimitFen"`
+	BeforeShortfallFen int64  `json:"beforeShortfallFen"`
+	AfterShortfallFen  int64  `json:"afterShortfallFen"`
+	BeforeLtvBps       int64  `json:"beforeLtvBps"`
+	AfterLtvBps        int64  `json:"afterLtvBps"`
+	BeforeState        string `json:"beforeState"`
+	AfterState         string `json:"afterState"`
+	RuleID             string `json:"ruleId,omitempty"`
+	RuleSeverity       string `json:"ruleSeverity,omitempty"`
 }
 
 type ContagionNodeImpact struct {
@@ -232,13 +414,46 @@ type ContagionNodeImpact struct {
 	AtRiskExposureFen int64    `json:"atRiskExposureFen"`
 }
 
+type RuleTransition struct {
+	NodeID           string `json:"nodeId"`
+	NodeLabel        string `json:"nodeLabel"`
+	EntityType       string `json:"entityType"`
+	RuleID           string `json:"ruleId"`
+	RuleName         string `json:"ruleName"`
+	Severity         string `json:"severity"`
+	BeforeState      string `json:"beforeState"`
+	AfterState       string `json:"afterState"`
+	Changed          bool   `json:"changed"`
+	ResolvedByAction bool   `json:"resolvedByAction"`
+	Summary          string `json:"summary"`
+}
+
+type ActionProposal struct {
+	ActionID            string         `json:"actionId"`
+	Label               string         `json:"label"`
+	Description         string         `json:"description"`
+	TargetID            string         `json:"targetId"`
+	TargetLabel         string         `json:"targetLabel"`
+	TargetEntity        string         `json:"targetEntity"`
+	RequiresApproval    bool           `json:"requiresApproval"`
+	TriggerRuleID       string         `json:"triggerRuleId,omitempty"`
+	SuggestedParameters map[string]any `json:"suggestedParameters"`
+	EffectPreview       string         `json:"effectPreview"`
+	Simulated           bool           `json:"simulated"`
+	ResolvedViolation   bool           `json:"resolvedViolation"`
+	SceneViewID         string         `json:"sceneViewId,omitempty"`
+}
+
 type SimulationReport struct {
 	ReadOnly               bool                  `json:"readOnly"`
 	ShockSummary           string                `json:"shockSummary"`
+	ActionSummary          string                `json:"actionSummary,omitempty"`
 	TotalAtRiskExposureFen int64                 `json:"totalAtRiskExposureFen"`
 	ImpactedCount          int                   `json:"impactedCount"`
 	CycleAmplified         bool                  `json:"cycleAmplified"`
 	FacilityImpacts        []FacilityImpact      `json:"facilityImpacts"`
 	ImpactedNodes          []ContagionNodeImpact `json:"impactedNodes"`
 	ImpactedByType         map[string][]string   `json:"impactedByType"`
+	RuleTransitions        []RuleTransition      `json:"ruleTransitions"`
+	ActionProposals        []ActionProposal      `json:"actionProposals"`
 }

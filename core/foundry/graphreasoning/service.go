@@ -12,6 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/query"
@@ -28,9 +30,12 @@ const (
 )
 
 type Service struct {
-	db   *sqlutil.DB
-	snap snapshot.Provider
-	sets *objectset.Service
+	db        *sqlutil.DB
+	snap      snapshot.Provider
+	sets      *objectset.Service
+	functions *functions.Service
+	rules     *logicassets.Store
+	eval      Evaluator
 }
 
 func New(db *sql.DB, snap snapshot.Provider, sets *objectset.Service) *Service {
@@ -46,6 +51,33 @@ type graph struct {
 	nodes     map[string]Node
 	edges     []Edge
 	truncated bool
+}
+
+func (data *graph) clone() *graph {
+	clonedNodes := make(map[string]Node, len(data.nodes))
+	for id, n := range data.nodes {
+		cp := n
+		cp.Properties = maps.Clone(n.Properties)
+		if cp.Properties == nil {
+			cp.Properties = map[string]any{}
+		}
+		initNodeSlices(&cp)
+		clonedNodes[id] = cp
+	}
+	clonedEdges := make([]Edge, len(data.edges))
+	for i, e := range data.edges {
+		cp := e
+		cp.Properties = maps.Clone(e.Properties)
+		if cp.Properties == nil {
+			cp.Properties = map[string]any{}
+		}
+		clonedEdges[i] = cp
+	}
+	return &graph{
+		nodes:     clonedNodes,
+		edges:     clonedEdges,
+		truncated: data.truncated,
+	}
 }
 
 func (data *graph) restrictToNodes(allowedIDs []string) error {
@@ -80,7 +112,7 @@ func (data *graph) restrictToNodes(allowedIDs []string) error {
 func (svc *Service) model(scope Scope) (*schema.OntologyModel, error) {
 	model := svc.snap.CurrentModel()
 	if model == nil || scope.Tenant == "" || scope.Org == "" || scope.User == "" || scope.DataTenant == "" ||
-		(scope.DataTenant != scope.Tenant && !strings.HasPrefix(scope.Tenant, "local-demo:")) {
+		(scope.DataTenant != scope.Tenant && !isLocalDemoScope(scope)) {
 		return nil, query.ErrInvalid
 	}
 	return model, nil
@@ -126,6 +158,7 @@ func scanEdgeRows(rows *sql.Rows, model *schema.OntologyModel) ([]Edge, error) {
 			return nil, err
 		}
 		edge.Label = cmp.Or(labels[edge.RelationType], edge.RelationType)
+		edge.HumanOnly = model != nil && model.IsHumanOnlyRelation(edge.RelationType)
 		var err error
 		edge.Properties, err = scalars(raw)
 		if err != nil {
@@ -179,6 +212,60 @@ func readSubgraphEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model
 	return scanEdgeRows(rows, model)
 }
 
+// readIncidentNeighborhood loads 1-hop incident active edges and their endpoint nodes for
+// authoritative Ontology Function & Rule evaluation without scanning the entire tenant graph.
+func readIncidentNeighborhood(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, baseNodes map[string]Node) (*graph, error) {
+	if len(baseNodes) == 0 {
+		return &graph{nodes: map[string]Node{}, edges: []Edge{}}, nil
+	}
+	ids := slices.Sorted(maps.Keys(baseNodes))
+	inClause := `?` + strings.Repeat(",?", len(ids)-1)
+	queryText := `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
+		FROM entity_relation rel
+		JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
+		JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
+		WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'
+		AND (rel.from_entity_id IN (` + inClause + `) OR rel.to_entity_id IN (` + inClause + `))
+		ORDER BY rel.relation_id LIMIT ?`
+	args := make([]any, 0, 2+2*len(ids))
+	args = append(args, tenant)
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	args = append(args, maxScannedEdges)
+	rows, err := tx.QueryContext(ctx, queryText, args...)
+	if err != nil {
+		return nil, err
+	}
+	edges, err := scanEdgeRows(rows, model)
+	rows.Close()
+	if err != nil {
+		return nil, err
+	}
+	allNodes := maps.Clone(baseNodes)
+	missingIDs := []string{}
+	seenMissing := map[string]bool{}
+	for _, e := range edges {
+		for _, endpoint := range []string{e.From, e.To} {
+			if _, ok := allNodes[endpoint]; !ok && !seenMissing[endpoint] && len(missingIDs) < maxSeeds {
+				seenMissing[endpoint] = true
+				missingIDs = append(missingIDs, endpoint)
+			}
+		}
+	}
+	if len(missingIDs) > 0 {
+		extra, err := readNodes(ctx, tx, tenant, model, missingIDs, false)
+		if err != nil {
+			return nil, err
+		}
+		maps.Copy(allNodes, extra)
+	}
+	return &graph{nodes: allNodes, edges: edges}, nil
+}
+
 func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string]Node) error {
 	for rows.Next() {
 		var node Node
@@ -194,12 +281,13 @@ func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string
 		def := model.EntityTypes[node.EntityType]
 		node.TypeLabel = cmp.Or(def.Alias, node.EntityType)
 		node.Label = node.ID
-		for _, key := range append([]string{"legal_name", "name"}, def.IdentityFields...) {
+		for _, key := range append([]string{"legal_name", "name", "masked_name"}, def.IdentityFields...) {
 			if value, ok := node.Properties[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
 				node.Label = fmt.Sprint(value)
 				break
 			}
 		}
+		initNodeSlices(&node)
 		target[node.ID] = node
 	}
 	return rows.Err()
@@ -270,8 +358,8 @@ func nodeMatchesKeyword(node Node, lowerKeyword string) bool {
 	return false
 }
 
-// SearchNodes searches active tenant entities by keyword (id / label / string properties) and optional entityType.
-func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entityType string) ([]Node, error) {
+// SearchNodes searches active tenant entities by keyword, optional Ontology EntityType, and optional Ontology Interface.
+func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entityType string, interfaceFilter ...string) ([]Node, error) {
 	ctx, cancel := context.WithTimeout(ctx, queryTimeout)
 	defer cancel()
 	model, err := svc.model(scope)
@@ -284,6 +372,27 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 			return nil, query.ErrInvalid
 		}
 	}
+	ifaceName := ""
+	if len(interfaceFilter) > 0 {
+		ifaceName = strings.TrimSpace(interfaceFilter[0])
+	}
+	var allowedTypes []string
+	if ifaceName != "" {
+		if _, ok := model.InterfaceByName(ifaceName); !ok {
+			return nil, query.ErrInvalid
+		}
+		allowedTypes = model.ExpandSubjectTypes(ifaceName)
+		if len(allowedTypes) == 0 {
+			return []Node{}, nil
+		}
+		if entityType != "" && !slices.Contains(allowedTypes, entityType) {
+			return []Node{}, nil
+		}
+	}
+	if entityType != "" {
+		allowedTypes = []string{entityType}
+	}
+
 	tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
 		return nil, err
@@ -292,9 +401,14 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 
 	sqlText := `SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active'`
 	args := []any{scope.DataTenant}
-	if entityType != "" {
+	if len(allowedTypes) == 1 {
 		sqlText += ` AND entity_type=?`
-		args = append(args, entityType)
+		args = append(args, allowedTypes[0])
+	} else if len(allowedTypes) > 1 {
+		sqlText += ` AND entity_type IN (?` + strings.Repeat(",?", len(allowedTypes)-1) + `)`
+		for _, t := range allowedTypes {
+			args = append(args, t)
+		}
 	}
 	keyword = strings.TrimSpace(keyword)
 	lowerKeyword := strings.ToLower(keyword)
@@ -311,36 +425,52 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
 	mapped := map[string]Node{}
-	if err := scanNodeRows(rows, model, mapped); err != nil {
+	err = scanNodeRows(rows, model, mapped)
+	rows.Close()
+	if err != nil {
 		return nil, err
 	}
 	out := make([]Node, 0, min(len(mapped), 50))
+	matchedMap := map[string]Node{}
 	for _, id := range slices.Sorted(maps.Keys(mapped)) {
 		node := mapped[id]
 		if !nodeMatchesKeyword(node, lowerKeyword) {
 			continue
 		}
 		out = append(out, node)
+		matchedMap[id] = node
 		if len(out) >= 50 {
 			break
 		}
 	}
+	if len(out) > 0 {
+		evalGraph, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, matchedMap)
+		if err != nil {
+			return nil, err
+		}
+		_ = tx.Rollback()
+		bundle, err := svc.loadOntologyAssets(ctx, scope, model, nil, nil)
+		if err != nil {
+			return nil, err
+		}
+		out = svc.enrichNodeSlice(ctx, scope, model, bundle, evalGraph, out)
+	}
 	return out, nil
 }
 
-func (svc *Service) loadWithCandidates(ctx context.Context, tenant string, model *schema.OntologyModel, required, candidates []string, preview *Overview) (*graph, error) {
+func (svc *Service) loadWithCandidates(ctx context.Context, tenant string, model *schema.OntologyModel, required, candidates []string, preview *Overview) (*graph, map[string]int, map[string]int, error) {
 	tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 	defer tx.Rollback()
 	edges, err := readEdges(ctx, tx, tenant, model)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 	ids := map[string]bool{}
+	var entityCounts, relCounts map[string]int
 	if preview == nil {
 		for _, id := range required {
 			ids[id] = true
@@ -352,23 +482,51 @@ func (svc *Service) loadWithCandidates(ctx context.Context, tenant string, model
 			ids[edge.From], ids[edge.To] = true, true
 		}
 	} else {
-		if err := preview.catalog(ctx, tx, tenant, model, edges); err != nil {
-			return nil, err
+		entityCounts, relCounts, err = preview.catalog(ctx, tx, tenant, model, edges)
+		if err != nil {
+			return nil, nil, nil, err
 		}
 	}
 	nodes, err := readNodes(ctx, tx, tenant, model, slices.Sorted(maps.Keys(ids)), preview != nil)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
+	}
+	if preview != nil && len(nodes) > 0 {
+		missing := []string{}
+		seen := map[string]bool{}
+		for _, e := range edges {
+			_, hasFrom := nodes[e.From]
+			_, hasTo := nodes[e.To]
+			if hasFrom && !hasTo && !seen[e.To] && len(missing) < maxSeeds {
+				seen[e.To] = true
+				missing = append(missing, e.To)
+			} else if hasTo && !hasFrom && !seen[e.From] && len(missing) < maxSeeds {
+				seen[e.From] = true
+				missing = append(missing, e.From)
+			}
+		}
+		if len(missing) > 0 {
+			extra, extraErr := readNodes(ctx, tx, tenant, model, missing, false)
+			if extraErr != nil {
+				return nil, nil, nil, extraErr
+			}
+			// Keep preview SeedNodes bounded to 50 while attaching extra neighbors for 1-hop Ontology evaluation.
+			previewIDs := slices.Sorted(maps.Keys(nodes))
+			for _, pid := range previewIDs {
+				preview.SeedNodes = append(preview.SeedNodes, nodes[pid])
+			}
+			maps.Copy(nodes, extra)
+		}
 	}
 	for _, id := range required {
 		if _, ok := nodes[id]; !ok {
-			return nil, sql.ErrNoRows
+			return nil, nil, nil, sql.ErrNoRows
 		}
 	}
-	return &graph{nodes: nodes, edges: edges, truncated: len(edges) == maxScannedEdges}, nil
+	return &graph{nodes: nodes, edges: edges, truncated: len(edges) == maxScannedEdges}, entityCounts, relCounts, nil
 }
 
-func (svc *Service) load(ctx context.Context, tenant string, model *schema.OntologyModel, required []string, preview *Overview) (*graph, error) {
+func (svc *Service) load(ctx context.Context, tenant string, model *schema.OntologyModel, required []string, preview *Overview) (*graph, map[string]int, map[string]int, error) {
 	return svc.loadWithCandidates(ctx, tenant, model, required, nil, preview)
 }
 
@@ -381,10 +539,10 @@ func endpoints(single string, many []string) []string {
 	return slices.Compact(values)
 }
 
-func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, edges []Edge) error {
+func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, edges []Edge) (map[string]int, map[string]int, error) {
 	rows, err := tx.QueryContext(ctx, `SELECT entity_type,COUNT(*) FROM entity WHERE tenant_id=? AND lifecycle_state='active' GROUP BY entity_type`, tenant)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
 	defer rows.Close()
 	counts := map[string]int{}
@@ -392,12 +550,12 @@ func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string,
 		var key string
 		var count int
 		if err := rows.Scan(&key, &count); err != nil {
-			return err
+			return nil, nil, err
 		}
 		counts[key] = count
 	}
 	if err := rows.Err(); err != nil {
-		return err
+		return nil, nil, err
 	}
 	for _, key := range slices.Sorted(maps.Keys(model.EntityTypes)) {
 		out.EntityTypes = append(out.EntityTypes, EntityTypeMeta{key, cmp.Or(model.EntityTypes[key].Alias, key), counts[key]})
@@ -407,8 +565,9 @@ func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string,
 		links[edge.RelationType]++
 	}
 	for _, relation := range model.Relations {
+		srcs, dsts := relationEndpoints(model, relation)
 		meta := RelationTypeMeta{Key: relation.Type, Label: cmp.Or(relation.Alias, relation.Type), Count: links[relation.Type],
-			SourceTypes: endpoints(relation.SourceEntity, relation.SourceTypes), TargetTypes: endpoints(relation.TargetEntity, relation.TargetTypes), WeightFields: []string{}}
+			SourceTypes: srcs, TargetTypes: dsts, WeightFields: []string{}}
 		for _, prop := range relation.Properties {
 			if prop.Type == "rate_bps" || strings.HasSuffix(prop.Name, "_bps") {
 				meta.WeightFields = append(meta.WeightFields, prop.Name)
@@ -418,7 +577,7 @@ func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string,
 		out.RelationTypes = append(out.RelationTypes, meta)
 	}
 	slices.SortStableFunc(out.RelationTypes, func(left, right RelationTypeMeta) int { return cmp.Compare(left.Key, right.Key) })
-	return nil
+	return counts, links, nil
 }
 
 func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*Overview, error) {
@@ -438,6 +597,7 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 	}
 	out := &Overview{
 		Domain:         model.Domain,
+		DomainLabel:    cmp.Or(model.DomainLabel(model.Domain), strings.TrimSpace(model.Description), model.Domain),
 		ModelVersion:   model.Version,
 		Base:           model.Version,
 		Sample:         scope.Tenant != scope.DataTenant,
@@ -445,22 +605,43 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 		CanWriteGraphs: canWrite,
 		EntityTypes:    []EntityTypeMeta{},
 		RelationTypes:  []RelationTypeMeta{},
+		Skeleton:       emptySkeleton(),
 		ObjectSets:     assets,
 		Graphs:         graphs,
 		SeedNodes:      []Node{},
 	}
-	data, err := svc.load(ctx, scope.DataTenant, model, nil, out)
+	data, entityCounts, relCounts, err := svc.load(ctx, scope.DataTenant, model, nil, out)
 	if err != nil {
 		return nil, err
 	}
+	bundle, err := svc.loadOntologyAssets(ctx, scope, model, entityCounts, relCounts)
+	if err != nil {
+		return nil, err
+	}
+	out.Skeleton = bundle.Skeleton
+	if len(out.SeedNodes) == 0 {
+		for _, id := range slices.Sorted(maps.Keys(data.nodes)) {
+			out.SeedNodes = append(out.SeedNodes, data.nodes[id])
+			if len(out.SeedNodes) >= 50 {
+				break
+			}
+		}
+	}
+	out.SeedNodes = svc.enrichNodeSlice(ctx, scope, model, bundle, data, out.SeedNodes)
+	enrichedByID := make(map[string]Node, len(out.SeedNodes))
 	selected := map[string]bool{}
-	for _, id := range slices.Sorted(maps.Keys(data.nodes)) {
-		out.SeedNodes = append(out.SeedNodes, data.nodes[id])
+	for _, n := range out.SeedNodes {
+		enrichedByID[n.ID] = n
 		if len(selected) < 40 {
-			selected[id] = true
+			selected[n.ID] = true
 		}
 	}
 	out.InitialGraph = data.subgraph(selected, nil)
+	for i := range out.InitialGraph.Nodes {
+		if enriched, ok := enrichedByID[out.InitialGraph.Nodes[i].ID]; ok {
+			out.InitialGraph.Nodes[i] = enriched
+		}
+	}
 	out.InitialGraph.Truncated = data.truncated || len(out.SeedNodes) > 40
 	return out, nil
 }
@@ -468,7 +649,9 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 func (data *graph) subgraph(nodes, edges map[string]bool) Subgraph {
 	out := Subgraph{Nodes: []Node{}, Edges: []Edge{}, Truncated: data.truncated}
 	for _, id := range slices.Sorted(maps.Keys(nodes)) {
-		out.Nodes = append(out.Nodes, data.nodes[id])
+		node := data.nodes[id]
+		initNodeSlices(&node)
+		out.Nodes = append(out.Nodes, node)
 	}
 	for _, edge := range data.edges {
 		if nodes[edge.From] && nodes[edge.To] && (edges == nil || edges[edge.ID]) {

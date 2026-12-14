@@ -38,6 +38,9 @@ func (s *server) readerScope(w http.ResponseWriter, r *http.Request) sceneview.S
 	ctx := r.Context()
 	scope := sceneview.Scope{Tenant: strings.TrimSpace(TenantID(ctx)), Org: strings.TrimSpace(OrgID(ctx))}
 	user := strings.TrimSpace(UserID(ctx))
+	if strings.HasPrefix(scope.Tenant, "local-demo:") {
+		return sceneview.Scope{}
+	}
 	if _, ok := authn.PrincipalFromContext(ctx); !ok && scope.Tenant == "" && scope.Org == "" && user == "" {
 		if id, ok := s.localDemoID(w, r); ok {
 			scope.Tenant, scope.Org, user = "local-demo:"+id, "demo", "demo:"+id

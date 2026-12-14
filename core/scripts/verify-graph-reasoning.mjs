@@ -170,7 +170,7 @@ try {
     const report = await page.evaluate(() => {
       const docOverflow = document.documentElement.scrollWidth > window.innerWidth
       const offenders = []
-      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-results']) {
+      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-results', '.gr-skeleton-stage']) {
         const el = document.querySelector(sel)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -183,17 +183,46 @@ try {
     assert.ok(!report.docOverflow && report.offenders.length === 0, `Overflow at ${label}: ${JSON.stringify(report)}`)
   }
 
-  // 1. Initial GET-only load, zero sample badge, auto-hydrated seeded subgraph & nav highlight
+  // 1. Initial GET-only load, zero sample badge, auto-hydrated seeded subgraph, live Ontology rule evaluation & nav highlight
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
   await page.getByText('v1 · 已落库').waitFor()
-  await page.getByText('● 实时水合').waitFor()
+  await page.getByText('● 本体实时求值').waitFor()
   await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).waitFor()
+  await page.locator('.gr-svg .gr-node-status-text', { hasText: '阻断: LTV 75%' }).first().waitFor()
+  await page.locator('.gr-svg .gr-node-status-text', { hasText: '红线: 政信隐债' }).waitFor()
   await page.locator('.gr-svg .gr-node-note-text', { hasText: '📌' }).first().waitFor()
   await page.getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).waitFor()
   assert.equal(await page.getByText('隔离合成授信样例 · 非生产').count(), 0, 'Database-backed graph must never show sample/non-prod badge')
+  const pageBodyText = await page.locator('section.gr-page').innerText()
+  for (const banned of ['数据库实时属性', '实时水合', '全库检索', 'paid_in_fen', 'asset_cert_no', 'joint_liability']) {
+    assert.ok(!pageBodyText.includes(banned), `De-database Ontology UI must not render raw DB token "${banned}"`)
+  }
   assert.deepEqual(guardedMutations, [], 'Initial load of /#/cognitive/graph must be strictly GET-only')
   guardGetOnly = false
+
+  // 1a. Dual-Layer T-Box Ontology Reasoning Skeleton View + Right-Hand Ontology Inspector Check
+  await page.locator('.gr-svg .gr-node-card', { hasText: 'FIN-A' }).click()
+  const ruleBlock = page.locator('section[aria-label="本体规则实时判决"]')
+  await ruleBlock.waitFor()
+  assert.ok((await ruleBlock.innerText()).includes('押品评估净值敞口覆盖率 (LTV) 校验'), 'Expected RULE_FACILITY_COLLATERAL_LTV in inspector')
+  const actionBlock = page.locator('section[aria-label="可执行本体行动"]')
+  await actionBlock.waitFor()
+  assert.ok((await actionBlock.innerText()).includes('核定押品增信与保证金补足'), 'Expected confirm_collateral_ltv_margin in inspector')
+
+  await page.getByRole('group', { name: '画布展示形式' }).getByRole('button', { name: '本体推理骨架', exact: true }).click()
+  const skStage = page.locator('.gr-skeleton-stage')
+  await skStage.waitFor()
+  // Instance -> Type sync: clicking FIN-A (CreditFacility) before opening skeleton auto-focuses CreditFacility!
+  const skText = await skStage.innerText()
+  assert.ok(skText.includes('CreditSubject') && skText.includes('GuaranteeProvider') && skText.includes('融资与债务项') && skText.includes('风险敞口/存续余额'), `Unexpected T-Box skeleton content: ${skText}`)
+  // Click Polymorphic Interface CreditSubject -> verify interface detail + interface->instance filter link!
+  await page.getByRole('button', { name: '检视多态本体接口 授信关联主体', exact: true }).click()
+  await page.locator('aside[aria-label="多态接口推理契约"]').waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-skeleton.png'), animations: 'disabled' })
+  await page.getByRole('button', { name: '检索此接口实例 →', exact: true }).click()
+  await page.locator('div[aria-label="向当前子图追加本体实体或对象集"]').waitFor()
+  await page.getByRole('button', { name: '收起', exact: true }).click()
 
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
@@ -316,9 +345,10 @@ try {
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
 
-  // 3. UI Remote Node Search + Node Annotation + Save Subgraph Copy & Version v2 + Historical Revision Guard + Reload
-  await page.getByRole('button', { name: '＋ 追加对象/对象集', exact: true }).click()
-  await page.getByLabel('检索数据库实体').fill('青川')
+  // 3. UI Remote Node Search (by Polymorphic Ontology Interface + Keyword) + Node Annotation + Save Subgraph Copy & Version v2 + Historical Revision Guard + Reload
+  await page.getByRole('button', { name: '＋ 追加实体/对象集', exact: true }).click()
+  await page.getByLabel('按本体类型或接口筛选').selectOption('iface:CreditSubject')
+  await page.getByLabel('检索本体实体').fill('青川')
   await page.getByRole('button', { name: '检索', exact: true }).click()
   await page.getByRole('button', { name: '收起', exact: true }).click()
 
@@ -364,11 +394,11 @@ try {
     await dlg.accept()
   })
 
-  // 4. Parameterized Graph Template Instantiation + Restore Seeded Subgraph
-  const tplCard = page.locator('.gr-tpl-card', { hasText: '授信客户 3 跳担保与实控标准模板' })
+  // 4. Parameterized Polymorphic Ontology Interface Template Instantiation (CreditSubject) + Restore Seeded Subgraph
+  const tplCard = page.locator('.gr-tpl-card', { hasText: '授信主体 3 跳担保与实控标准模板' })
   await tplCard.getByRole('combobox').selectOption('ORG-B')
   await tplCard.getByRole('button', { name: '套用', exact: true }).click()
-  await page.getByText(/已按模板「授信客户 3 跳担保与实控标准模板」围绕 ORG-B/).waitFor()
+  await page.getByText(/已按模板「授信主体 3 跳担保与实控标准模板」围绕 ORG-B/).waitFor()
 
   // Template instantiation marks canvas dirty; switching back triggers dirty confirmation dialog
   await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
@@ -427,7 +457,7 @@ try {
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
   await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
 
-  // Penetration: 73.00% (7300 bps)
+  // Penetration: 73.00% (7300 bps) cross-verified against explicit_human_only actual_control
   await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
   await page.getByRole('tab', { name: '推演算法', exact: true }).click()
   await page.locator('#gr-pen-target').selectOption('ORG-A')
@@ -435,10 +465,10 @@ try {
   const perRow = page.locator('.gr-results tbody tr', { hasText: 'PER-A' })
   await perRow.waitFor()
   const perText = await perRow.textContent()
-  assert.ok(perText.includes('73.00%') && perText.includes('7300 bps') && perText.includes('命中实控人'), `Unexpected penetration row: ${perText}`)
-  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-penetrate.png'), animations: 'disabled' })
+  assert.ok(perText.includes('73.00%') && perText.includes('7300 bps') && perText.includes('穿透达阈值 · 与人工实控一致'), `Unexpected penetration row: ${perText}`)
+  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-penetrate.png'), animations: 'disabled' })
 
-  // Simulation via Saved Subgraph Scenario Pill + Snapshot Badge Consistency Check
+  // Simulation via Saved Subgraph Scenario Pill + Snapshot Badge Consistency + 1-Click Ontology Action Remediation Loop
   await page.getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).click()
   const finImpactRow = page.locator('table[aria-label="授信设施抵质押率重算表"] tbody tr', { hasText: 'FIN-A' })
   await finImpactRow.waitFor()
@@ -449,13 +479,29 @@ try {
   await page.locator('#gr-sim-delta').fill('-50')
   assert.equal(await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -50%' }).count(), 0, 'Un-executed slider change must not alter canvas shock badge')
   await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
-  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-simulate.png'), animations: 'disabled' })
+  await page.locator('#gr-sim-delta').fill('-25')
 
-  // Verify database was NOT mutated by read-only simulation
+  // Execute Ontology Action confirm_collateral_ltv_margin in-memory -> LTV drops 100.00% -> 70.00% (规则通过)!
+  const ltvActionCard = page.locator('.gr-action-prop-card', { hasText: '核定押品增信与保证金补足' })
+  await ltvActionCard.getByRole('button', { name: '⚡ 模拟执行行动验证修复', exact: true }).click()
+  await ltvActionCard.getByText('✓ 模拟已消除阻断').waitFor()
+  const remediatedText = await finImpactRow.textContent()
+  assert.ok(remediatedText.includes('3,150.00 万元') && remediatedText.includes('70.00%') && remediatedText.includes('规则通过'), `Expected simulated action to remediate FIN-A LTV to 70.00% 规则通过: ${remediatedText}`)
+  assert.ok((await ltvActionCard.getByRole('link', { name: '前往办案台发起审批 →' }).getAttribute('href'))?.includes('credit-facility-review'), 'Expected deep link to published credit-facility-review scene view')
+  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-simulate-action.png'), animations: 'disabled' })
+
+  // Revert simulated action -> restores 100.00% breach state cleanly
+  await ltvActionCard.getByRole('button', { name: '↺ 还原行动前冲击态', exact: true }).click()
+  await ltvActionCard.getByRole('button', { name: '⚡ 模拟执行行动验证修复', exact: true }).waitFor()
+  assert.ok((await finImpactRow.textContent()).includes('100.00%'), 'Expected reverting simulated action to restore 100.00% LTV breach')
+
+  // Verify database was NOT mutated by read-only simulation or simulated action
   const afterSimRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/overview`)
   const afterSimOv = await afterSimRes.json()
   const assetAfter = afterSimOv.initialGraph.nodes.find(n => n.id === 'ASSET-A')
+  const finAfter = afterSimOv.initialGraph.nodes.find(n => n.id === 'FIN-A')
   assert.equal(assetAfter?.properties?.appraised_value_fen, 6000000000, 'Read-only simulation must never mutate stored ASSET-A appraised_value_fen')
+  assert.equal(finAfter?.properties?.exposure_amount_fen, 4500000000, 'Simulated action must never mutate stored FIN-A exposure_amount_fen')
 
   // 7. Slide-over SceneViewPanel Drawer + inert background + Escape Key Close + Focus Return
   await finImpactRow.click()

@@ -118,6 +118,9 @@ func principalFromClaims(claims oidcClaims) (Principal, error) {
 	if principal.TenantID == "" {
 		return Principal{}, fmt.Errorf("required tenant_id claim is missing")
 	}
+	if strings.HasPrefix(principal.TenantID, "local-demo:") {
+		return Principal{}, fmt.Errorf("reserved tenant_id claim prefix")
+	}
 	if principal.OrgID == "" {
 		return Principal{}, fmt.Errorf("required org_id claim is missing")
 	}

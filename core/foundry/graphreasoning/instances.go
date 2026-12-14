@@ -46,8 +46,19 @@ func normalizeInstance(item *GraphInstance) {
 	if item.Scenarios == nil {
 		item.Scenarios = []SavedScenario{}
 	}
-	if item.Template != nil && item.Template.Relations == nil {
-		item.Template.Relations = []string{}
+	if item.Template != nil {
+		if item.Template.Relations == nil {
+			item.Template.Relations = []string{}
+		}
+		if item.Template.BoundFunctionIDs == nil {
+			item.Template.BoundFunctionIDs = []string{}
+		}
+		if item.Template.BoundRuleIDs == nil {
+			item.Template.BoundRuleIDs = []string{}
+		}
+		if item.Template.BoundActionIDs == nil {
+			item.Template.BoundActionIDs = []string{}
+		}
 	}
 	if len(item.Positions) == 0 {
 		item.Positions = nil
@@ -115,7 +126,7 @@ func (svc *Service) ListGraphs(ctx context.Context, scope Scope, id string) ([]G
 		return nil, err
 	}
 	// Local browser demo sessions read shared baseline subgraphs from DataTenant as read-only assets.
-	if strings.HasPrefix(scope.Tenant, "local-demo:") && scope.DataTenant != "" && scope.DataTenant != scope.Tenant {
+	if isLocalDemoScope(scope) {
 		seen := map[string]bool{}
 		for _, g := range own {
 			seen[g.ID] = true
@@ -186,8 +197,12 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	}
 
 	rootID = strings.TrimSpace(rootID)
+	bundle, err := svc.loadOntologyAssets(ctx, scope, model, nil, nil)
+	if err != nil {
+		return nil, err
+	}
 	if target.Kind == "template" && rootID != "" {
-		data, err := svc.loadWithCandidates(ctx, scope.DataTenant, model, []string{rootID}, target.NodeIDs, nil)
+		data, _, _, err := svc.loadWithCandidates(ctx, scope.DataTenant, model, []string{rootID}, target.NodeIDs, nil)
 		if err != nil {
 			return nil, err
 		}
@@ -196,8 +211,13 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 			return nil, sql.ErrNoRows
 		}
 		tpl := target.Template
-		if tpl != nil && tpl.RootEntityType != "" && rootNode.EntityType != tpl.RootEntityType {
-			return nil, query.ErrInvalid
+		if tpl != nil {
+			if tpl.RootEntityType != "" && rootNode.EntityType != tpl.RootEntityType {
+				return nil, query.ErrInvalid
+			}
+			if tpl.RootInterface != "" && !slices.Contains(model.ExpandSubjectTypes(tpl.RootInterface), rootNode.EntityType) {
+				return nil, query.ErrInvalid
+			}
 		}
 		hops := 2
 		dir := "both"
@@ -213,6 +233,7 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 			Direction: dir,
 			Relations: rels,
 		})
+		svc.enrichSubgraph(ctx, scope, model, bundle, data, &resp.Hydrated)
 		return resp, nil
 	}
 
@@ -239,6 +260,11 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	if err != nil {
 		return nil, err
 	}
+	evalNeighborhood, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, liveNodes)
+	if err != nil {
+		return nil, err
+	}
+	_ = tx.Rollback()
 	truncated := len(liveEdges) > maxSubgraphEdges
 	if truncated {
 		liveEdges = liveEdges[:maxSubgraphEdges]
@@ -262,6 +288,7 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 		}
 	}
 	resp.Hydrated = data.subgraph(activeNodes, activeEdges)
+	svc.enrichSubgraph(ctx, scope, model, bundle, evalNeighborhood, &resp.Hydrated)
 	return resp, nil
 }
 
@@ -327,7 +354,7 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 		sc.ShockKind = cmp.Or(strings.TrimSpace(sc.ShockKind), "collateral")
 		sc.MaxHops = cmp.Or(sc.MaxHops, 3)
 		if sc.Name == "" || utf8.RuneCountInString(sc.Name) > 64 || sc.EntityID == "" ||
-			(sc.ShockKind != "collateral" && sc.ShockKind != "contagion") ||
+			(sc.ShockKind != "collateral" && sc.ShockKind != "property" && sc.ShockKind != "contagion") ||
 			sc.MaxHops < 1 || sc.MaxHops > 4 || sc.DeltaPctBps < -10000 || sc.DeltaPctBps > maxSafe {
 			return query.ErrInvalid
 		}
@@ -348,12 +375,31 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 			(g.Template.Direction != "both" && g.Template.Direction != "outbound" && g.Template.Direction != "inbound") {
 			return query.ErrInvalid
 		}
+		g.Template.RootEntityType = strings.TrimSpace(g.Template.RootEntityType)
+		g.Template.RootInterface = strings.TrimSpace(g.Template.RootInterface)
+		if g.Template.RootEntityType == "" && g.Template.RootInterface == "" {
+			return query.ErrInvalid
+		}
 		if g.Template.RootEntityType != "" {
 			if _, ok := model.EntityTypes[g.Template.RootEntityType]; !ok {
 				return query.ErrInvalid
 			}
 		}
+		if g.Template.RootInterface != "" {
+			if _, ok := model.InterfaceByName(g.Template.RootInterface); !ok {
+				return query.ErrInvalid
+			}
+		}
 		if g.Template.Relations, err = cleanIDs(g.Template.Relations, 64); err != nil {
+			return err
+		}
+		if g.Template.BoundFunctionIDs, err = cleanIDs(g.Template.BoundFunctionIDs, 64); err != nil {
+			return err
+		}
+		if g.Template.BoundRuleIDs, err = cleanIDs(g.Template.BoundRuleIDs, 64); err != nil {
+			return err
+		}
+		if g.Template.BoundActionIDs, err = cleanIDs(g.Template.BoundActionIDs, 64); err != nil {
 			return err
 		}
 	} else {

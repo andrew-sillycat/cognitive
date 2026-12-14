@@ -1,6 +1,7 @@
 package transport
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -11,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 
+	aipfunction "dintal.io/harvest/aip/function"
+	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/ontology/query"
 )
@@ -151,6 +154,69 @@ func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 		scope,
 		r.URL.Query().Get("q"),
 		r.URL.Query().Get("entityType"),
+		r.URL.Query().Get("interface"),
 	)
 	writeGraphResult(w, r, map[string]any{"nodes": nodes}, err)
+}
+
+type graphEvaluator struct{ server *server }
+
+func (adapter graphEvaluator) EvaluateFunction(ctx context.Context, namespace string, def functions.Definition, inputs map[string]any) (map[string]any, error) {
+	deps := adapter.server.deps
+	if deps.Functions == nil {
+		return nil, query.ErrInvalid
+	}
+	values := make(map[string]any, len(inputs))
+	for k, v := range inputs {
+		switch typed := v.(type) {
+		case int64:
+			v = float64(typed)
+		case int:
+			v = float64(typed)
+		}
+		values[k] = v
+	}
+	run, err := aipfunction.EvaluateDefinition(ctx, deps.Functions, namespace, def, values)
+	if err != nil {
+		if deps.Functions.ValidateValues(ctx, namespace, def.Spec.Inputs, values) == nil {
+			run, err = aipfunction.Evaluate(ctx, def.Spec, values)
+		}
+	}
+	if err != nil || run == nil {
+		return nil, cmp.Or(err, query.ErrInvalid)
+	}
+	return run.Outputs, nil
+}
+
+func (adapter graphEvaluator) EvaluateRule(ctx context.Context, namespace, ruleID, version, actor string, inputs map[string]any) (bool, error) {
+	deps := adapter.server.deps
+	if deps.LogicRuntime == nil {
+		return false, query.ErrInvalid
+	}
+	values := make(map[string]any, len(inputs))
+	for k, v := range inputs {
+		switch typed := v.(type) {
+		case int64:
+			v = float64(typed)
+		case int:
+			v = float64(typed)
+		}
+		values[k] = v
+	}
+	run, err := deps.LogicRuntime.RunPinned(ctx, namespace, ruleID, version, actor, values, false)
+	if err != nil {
+		return false, err
+	}
+	if run == nil || run.Status != "completed" || (version != "" && run.Version != version) {
+		return false, query.ErrInvalid
+	}
+	out := run.Output
+	if obj, ok := out.(map[string]any); ok {
+		out = obj["matched"]
+	}
+	matched, ok := out.(bool)
+	if !ok {
+		return false, query.ErrInvalid
+	}
+	return matched, nil
 }

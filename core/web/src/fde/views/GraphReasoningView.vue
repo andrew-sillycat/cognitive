@@ -130,7 +130,7 @@
         <button
           type="button"
           class="gr-icon-btn"
-          title="重新水合数据库最新事实"
+          title="同步最新本体事实与规则判决"
           aria-label="刷新图谱"
           :disabled="loadingOverview || runningQuery || hydratingGraph"
           @click="refreshCurrentFacts"
@@ -155,16 +155,16 @@
 
     <div v-if="staleNodeIds.length || staleEdgeIds.length" class="gr-strip warn" role="status">
       <div class="gr-strip-body">
-        <strong>实时水合提示：</strong>
+        <strong>本体同步提示：</strong>
         <span>
           <template v-if="staleNodeIds.length">
-            子图存档中有 {{ staleNodeIds.length }} 个节点（<code>{{ staleNodeIds.join(', ') }}</code>）
+            子图存档中有 {{ staleNodeIds.length }} 个实体（<code>{{ staleNodeIds.join(', ') }}</code>）
           </template>
           <template v-if="staleNodeIds.length && staleEdgeIds.length">及 </template>
           <template v-if="staleEdgeIds.length">
             {{ staleEdgeIds.length }} 条关联边
           </template>
-          在主库已归档或无权限，已自动从实时视图过滤。
+          在本体实例库中已归档或无权限，已自动从当前视图过滤。
         </span>
       </div>
       <button type="button" class="gr-text-btn" @click="dismissStaleBanner">知道了</button>
@@ -220,11 +220,18 @@
         </label>
         <template v-if="graphSaveMode === 'template'">
           <label>
-            <span>输入根对象类型</span>
-            <select v-model="templateRootType" aria-label="模板输入根对象类型">
-              <option v-for="et in overview?.entityTypes ?? []" :key="et.key" :value="et.key">
-                {{ et.label }} ({{ et.key }})
-              </option>
+            <span>输入根类型 / 多态接口</span>
+            <select v-model="templateRootSpec" aria-label="模板输入根对象类型">
+              <optgroup v-if="skeletonInterfaces.length" label="多态本体接口 (Interface)">
+                <option v-for="ifc in skeletonInterfaces" :key="`iface:${ifc.name}`" :value="`iface:${ifc.name}`">
+                  ◈ {{ ifc.label }} ({{ ifc.name }})
+                </option>
+              </optgroup>
+              <optgroup label="实体对象类型 (ObjectType)">
+                <option v-for="et in overview?.entityTypes ?? []" :key="`type:${et.key}`" :value="`type:${et.key}`">
+                  {{ et.label }} ({{ et.key }})
+                </option>
+              </optgroup>
             </select>
           </label>
           <label>
@@ -244,10 +251,10 @@
       </div>
       <div class="gr-export-actions">
         <small v-if="graphSaveMode === 'template'">
-          保存为可复用模板：后续选择任意 <code>{{ templateRootType }}</code> 实例即可一键生成该结构子图
+          保存为本体参数化模板：后续绑定任意符合 <code>{{ templateRootDisplayLabel }}</code> 契约的实体即可一键展开并自动求值挂载规则
         </small>
         <small v-else>
-          将持久化当前画布 {{ canvasGraph.nodes.length }} 个节点、{{ canvasGraph.edges.length }} 条边、{{ canvasAnnotations.length }} 条批注与 {{ canvasScenarios.length }} 个沙箱情景（打开时自动水合数据库最新事实）
+          将持久化当前画布 {{ canvasGraph.nodes.length }} 个实体、{{ canvasGraph.edges.length }} 条关系、{{ canvasAnnotations.length }} 条批注与 {{ canvasScenarios.length }} 个假设情景（打开时自动按最新本体事实与规则求值）
         </small>
         <button type="button" class="gr-action-btn compact" @click="graphSaveBarOpen = false">取消</button>
         <button
@@ -262,16 +269,32 @@
     </div>
 
     <!-- Inline Add Entity / Object Set to Current Subgraph Bar -->
-    <div v-if="addNodesBarOpen" class="gr-modal-bar" role="region" aria-label="向当前子图追加对象或对象集">
+    <div v-if="addNodesBarOpen" class="gr-modal-bar" role="region" aria-label="向当前子图追加本体实体或对象集">
       <div class="gr-export-fields">
+        <label>
+          <span>本体类型 / 多态接口</span>
+          <select v-model="nodeSearchTypeSpec" aria-label="按本体类型或接口筛选" @change="runRemoteNodeSearch">
+            <option value="">全部本体类型</option>
+            <optgroup v-if="skeletonInterfaces.length" label="多态本体接口 (Interface)">
+              <option v-for="ifc in skeletonInterfaces" :key="`iface:${ifc.name}`" :value="`iface:${ifc.name}`">
+                ◈ {{ ifc.label }} ({{ ifc.count }})
+              </option>
+            </optgroup>
+            <optgroup label="实体对象类型 (ObjectType)">
+              <option v-for="et in overview?.entityTypes ?? []" :key="`type:${et.key}`" :value="`type:${et.key}`">
+                {{ et.label }} ({{ et.count }})
+              </option>
+            </optgroup>
+          </select>
+        </label>
         <label class="grow">
-          <span>按关键字检索数据库实体</span>
+          <span>按名称或标识检索本体实体</span>
           <div class="gr-inline-search">
             <input
               v-model.trim="nodeSearchKeyword"
               type="search"
-              placeholder="输入编号或名称（如 ORG-C、星桥、林乙）…"
-              aria-label="检索数据库实体"
+              placeholder="输入实体标识或名称（如 ORG-C、星桥、林乙）…"
+              aria-label="检索本体实体"
               @keydown.enter.prevent="runRemoteNodeSearch"
             />
             <button type="button" class="gr-action-btn compact" :disabled="searchingNodes" @click="runRemoteNodeSearch">
@@ -280,11 +303,11 @@
           </div>
         </label>
         <label class="grow">
-          <span>选择实体追加至画布</span>
+          <span>选择本体实体追加至画布</span>
           <div class="gr-inline-search">
             <select v-model="addEntityId" aria-label="选择要追加的实体">
               <option v-for="n in candidateSearchNodes" :key="n.id" :value="n.id">
-                {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
+                {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }}){{ n.primaryBadge ? ` [${n.primaryBadge}]` : '' }}
               </option>
             </select>
             <button
@@ -293,7 +316,7 @@
               :disabled="!addEntityId"
               @click="appendSingleEntityToCanvas"
             >
-              ＋ 追加节点
+              ＋ 追加实体
             </button>
           </div>
         </label>
@@ -362,7 +385,7 @@
 
     <!-- Honest Loading & Overview Failure States -->
     <div v-if="loadingOverview && !overview" class="gr-state-box" role="status">
-      <p>正在连接数据库读取子图目录与本体拓扑…</p>
+      <p>正在装载领域本体推理骨架、挂载规则与子图目录…</p>
     </div>
 
     <div v-else-if="overviewLoadFailed && !overview" class="gr-state-box error" role="alert">
@@ -430,7 +453,7 @@
                   <span class="gr-mini-tag">{{ g.mine ? '我的' : '共享' }}</span>
                 </div>
                 <small>
-                  v{{ g.revision }} · {{ g.nodeCount }}节点 {{ g.edgeCount }}边
+                  v{{ g.revision }} · {{ g.nodeCount }}实体 {{ g.edgeCount }}关系
                   <template v-if="g.scenarios?.length"> · {{ g.scenarios.length }}个情景</template>
                   <template v-if="g.annotations?.length"> · {{ g.annotations.length }}条批注</template>
                 </small>
@@ -479,21 +502,24 @@
                   <code>v{{ tpl.revision }}</code>
                 </div>
                 <small>
-                  输入: {{ entityTypeLabel(tpl.template?.rootEntityType || 'Organization') }} ·
+                  根契约: {{ templateContractLabel(tpl.template) }} ·
                   展开 {{ tpl.template?.maxHops || 2 }} 跳
+                </small>
+                <small v-if="tpl.template?.boundRuleIds?.length || tpl.template?.boundFunctionIds?.length">
+                  挂载 {{ tpl.template?.boundRuleIds?.length || 0 }} 规则 · {{ tpl.template?.boundFunctionIds?.length || 0 }} 函数 · {{ tpl.template?.boundActionIds?.length || 0 }} 行动
                 </small>
                 <div class="gr-tpl-apply">
                   <select
                     :aria-label="`选择套用模板 ${tpl.name} 的根对象`"
-                    :value="templateTargetMap[tpl.id] || defaultRootForType(tpl.template?.rootEntityType)"
+                    :value="templateTargetMap[tpl.id] || defaultRootForTemplate(tpl.template)"
                     @change="templateTargetMap[tpl.id] = ($event.target as HTMLSelectElement).value"
                   >
                     <option
-                      v-for="cand in nodesOfEntityType(tpl.template?.rootEntityType)"
+                      v-for="cand in nodesForTemplate(tpl.template)"
                       :key="cand.id"
                       :value="cand.id"
                     >
-                      {{ cand.id }} · {{ cand.label }}
+                      {{ cand.id }} · {{ cand.label }} ({{ shortTypeLabel(cand.entityType) }})
                     </option>
                   </select>
                   <button
@@ -574,10 +600,10 @@
         <!-- Left Tab 3: Deterministic Graph Reasoning Algorithms -->
         <template v-else>
           <div class="gr-rail-scroll">
-            <!-- Reasoning Scope Selector (Current Subgraph vs Whole Database) -->
+            <!-- Reasoning Scope Selector (Current Subgraph vs Whole Domain Ontology) -->
             <div v-if="activeMode !== 'expand'" class="gr-control-group">
-              <span class="gr-label">推演数据边界</span>
-              <div class="gr-seg-track two" role="group" aria-label="推演数据边界">
+              <span class="gr-label">推演实体边界</span>
+              <div class="gr-seg-track two" role="group" aria-label="推演实体边界">
                 <button
                   type="button"
                   :aria-pressed="queryWithinSubgraph"
@@ -592,7 +618,7 @@
                   :class="{ active: !queryWithinSubgraph }"
                   @click="queryWithinSubgraph = false"
                 >
-                  全库检索
+                  全域本体图谱
                 </button>
               </div>
             </div>
@@ -919,7 +945,7 @@
                     :class="{ active: shockKind === 'collateral' }"
                     @click="shockKind = 'collateral'"
                   >
-                    押品估值折价
+                    属性假设冲击
                   </button>
                   <button
                     type="button"
@@ -946,7 +972,7 @@
                       <strong>押品估值下调 -25.00% 压力测试</strong>
                       <span v-if="activeShockPreset === 'collateral_haircut'" class="gr-sc-check">✓</span>
                     </div>
-                    <small>LTV 重算 · 触发红线预警</small>
+                    <small>触发 LTV 规则阻断与增信补足行动</small>
                   </button>
                   <button
                     type="button"
@@ -966,17 +992,26 @@
 
               <template v-if="shockKind === 'collateral'">
                 <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-entity">受冲击押品资产</label>
-                  <select id="gr-sim-entity" v-model="shockEntityId">
-                    <option v-for="n in collateralNodes" :key="n.id" :value="n.id">
-                      {{ n.id }} · {{ n.label }}
+                  <label class="gr-label" for="gr-sim-entity">受冲击本体实体</label>
+                  <select id="gr-sim-entity" v-model="shockEntityId" @change="syncShockPropertyForEntity">
+                    <option v-for="n in numericShockCandidateNodes" :key="n.id" :value="n.id">
+                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
+                    </option>
+                  </select>
+                </div>
+
+                <div class="gr-control-group">
+                  <label class="gr-label" for="gr-sim-prop">假设调整的本体属性</label>
+                  <select id="gr-sim-prop" v-model="shockPropertyKey">
+                    <option v-for="prop in shockEntityNumericProps" :key="prop.key" :value="prop.key">
+                      {{ prop.label }}
                     </option>
                   </select>
                 </div>
 
                 <div class="gr-control-group">
                   <div class="gr-label-line">
-                    <label class="gr-label" for="gr-sim-delta">估值变动幅度 (%)</label>
+                    <label class="gr-label" for="gr-sim-delta">属性假设变动幅度 (%)</label>
                     <code class="gr-val-pill" :class="{ danger: shockDeltaPct < 0 }">
                       {{ shockDeltaPct > 0 ? `+${shockDeltaPct}%` : `${shockDeltaPct}%` }}
                     </code>
@@ -985,14 +1020,14 @@
                     id="gr-sim-delta"
                     v-model.number="shockDeltaPct"
                     type="range"
-                    min="-60"
+                    min="-80"
                     max="0"
                     step="5"
                     class="gr-range"
                   />
                   <div class="gr-range-ticks">
-                    <span>-60%</span>
-                    <span>-30%</span>
+                    <span>-80%</span>
+                    <span>-40%</span>
                     <span>0%</span>
                   </div>
                 </div>
@@ -1080,14 +1115,14 @@
               v-else
               type="button"
               class="gr-primary-btn"
-              :disabled="runningQuery || (shockKind === 'collateral' ? !shockEntityId : (!shockContagionEntityId && !shockSetAsset))"
-              @click="executeSimulate"
+              :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
+              @click="executeSimulate()"
             >
               {{ runningQuery ? '正在推演冲击波及…' : '▷ 运行只读冲击推演' }}
             </button>
 
             <div class="gr-rail-caption">
-              <span>{{ activeMode === 'simulate' ? '只读内存推演 · 不改动事实库' : '实时读取数据库已核准事实' }}</span>
+              <span>{{ activeMode === 'simulate' ? '只读本体沙箱推演 · 零事实变更' : '基于本体实体、函数与规则确定性求值' }}</span>
             </div>
           </footer>
         </template>
@@ -1100,13 +1135,13 @@
           <div class="gr-canvas-toolbar" aria-label="子图增量编辑与视图工具栏">
             <div class="gr-canvas-edit-group">
               <button type="button" class="gr-tool-pill accent" @click="toggleAddNodesBar">
-                ＋ 追加对象/对象集
+                ＋ 追加实体/对象集
               </button>
               <button
                 type="button"
                 class="gr-tool-pill"
                 :disabled="!selectedNodeId || runningQuery"
-                title="围绕当前选中节点展开 1 跳并增量并入当前子图"
+                title="围绕当前选中实体按本体关系展开 1 跳并增量并入子图"
                 @click="incrementalExpandSelectedNode"
               >
                 ⊕ 增量展开 (+1跳)
@@ -1115,7 +1150,7 @@
                 type="button"
                 class="gr-tool-pill danger-hover"
                 :disabled="!selectedNodeId || canvasGraph.nodes.length <= 1"
-                title="从当前研判子图移除选中节点（不修改底层数据库）"
+                title="从当前研判子图移除选中实体（不修改本体实例事实）"
                 @click="removeSelectedNodeFromSubgraph"
               >
                 ✕ 移出子图
@@ -1140,11 +1175,15 @@
 
             <div class="gr-canvas-view-group">
               <div class="gr-stats-pill">
-                <span>子图 <strong>{{ displayGraph.nodes.length }}</strong> 节点</span>
+                <span>子图 <strong>{{ displayGraph.nodes.length }}</strong> 实体</span>
                 <i>·</i>
-                <span><strong>{{ displayGraph.edges.length }}</strong> 边</span>
+                <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
                 <i>·</i>
-                <span class="hydrate-ok">● 实时水合</span>
+                <span class="hydrate-ok">● 本体实时求值</span>
+                <template v-if="canvasRuleViolationCount > 0 && activeMode === 'expand'">
+                  <i>·</i>
+                  <span class="breach-stat">规则阻断 <strong>{{ canvasRuleViolationCount }}</strong></span>
+                </template>
                 <template v-if="activeMode === 'simulate' && currentModeResponse?.simulation">
                   <i>·</i>
                   <span class="breach-stat">红线突破 <strong>{{ redlineBreachCount }}</strong></span>
@@ -1159,7 +1198,15 @@
                   :class="{ active: stageView === 'canvas' }"
                   @click="stageView = 'canvas'"
                 >
-                  拓扑图
+                  实例推演图
+                </button>
+                <button
+                  type="button"
+                  :aria-pressed="stageView === 'skeleton'"
+                  :class="{ active: stageView === 'skeleton' }"
+                  @click="openSkeletonView"
+                >
+                  本体推理骨架
                 </button>
                 <button
                   type="button"
@@ -1167,7 +1214,7 @@
                   :class="{ active: stageView === 'table' }"
                   @click="stageView = 'table'"
                 >
-                  节点表
+                  实体清单
                 </button>
               </div>
 
@@ -1401,14 +1448,304 @@
             </svg>
           </div>
 
-          <!-- Node Table Alternative View -->
-          <div v-else class="gr-node-table-scroll" aria-label="当前子图节点清单">
+          <!-- T-Box Ontology Reasoning Skeleton View (Palantir Vertex Dual-Layer T-Box ↔ A-Box) -->
+          <div v-else-if="stageView === 'skeleton'" class="gr-skeleton-stage" aria-label="本体类型推理骨架">
+            <div class="gr-skeleton-summary">
+              <div class="gr-sk-domain">
+                <strong>{{ overview.domainLabel || overview.domain }}</strong>
+                <code>v{{ overview.modelVersion }}</code>
+              </div>
+              <div class="gr-sk-counts">
+                <span>对象类型 <b>{{ skeletonEntityTypes.length }}</b></span>
+                <span>多态接口 <b>{{ skeletonInterfaces.length }}</b></span>
+                <span>有向关系 <b>{{ skeletonRelations.length }}</b></span>
+                <span>确定性函数 <b>{{ skeletonFunctions.length }}</b></span>
+                <span>规则逻辑 <b>{{ skeletonRules.length }}</b></span>
+                <span>受控行动 <b>{{ skeletonActions.length }}</b></span>
+              </div>
+            </div>
+
+            <div class="gr-skeleton-body">
+              <svg
+                class="gr-skeleton-svg"
+                viewBox="0 0 1180 410"
+                preserveAspectRatio="xMidYMid meet"
+                role="group"
+                aria-label="本体对象类型、多态接口与挂载规则函数行动拓扑"
+              >
+                <defs>
+                  <marker id="gr-sk-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b" />
+                  </marker>
+                  <marker id="gr-sk-arrow-human" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed" />
+                  </marker>
+                </defs>
+
+                <!-- Interface Implementation Dashed Lines -->
+                <g class="gr-sk-iface-links">
+                  <line
+                    v-for="il in skeletonLayout.ifaceLinks"
+                    :key="il.key"
+                    :x1="il.x1"
+                    :y1="il.y1"
+                    :x2="il.x2"
+                    :y2="il.y2"
+                    stroke="#93c5fd"
+                    stroke-width="1.3"
+                    stroke-dasharray="4,3"
+                  />
+                </g>
+
+                <!-- Type-to-Type Ontology Relation Arcs -->
+                <g class="gr-sk-rel-links">
+                  <g v-for="rl in skeletonLayout.relArcs" :key="rl.key">
+                    <path
+                      :d="rl.d"
+                      fill="none"
+                      :stroke="rl.humanOnly ? '#7c3aed' : '#64748b'"
+                      :stroke-width="rl.highlighted ? 2.1 : 1.35"
+                      :stroke-dasharray="rl.humanOnly ? '5,3' : undefined"
+                      :marker-end="rl.humanOnly ? 'url(#gr-sk-arrow-human)' : 'url(#gr-sk-arrow)'"
+                    />
+                    <g :transform="`translate(${rl.lx}, ${rl.ly})`">
+                      <rect
+                        :x="-rl.w / 2"
+                        y="-9"
+                        :width="rl.w"
+                        height="18"
+                        rx="9"
+                        fill="#ffffff"
+                        :stroke="rl.humanOnly ? '#c4b5fd' : '#cbd5e1'"
+                      />
+                      <text
+                        text-anchor="middle"
+                        dominant-baseline="central"
+                        class="gr-edge-pill-text"
+                        :fill="rl.humanOnly ? '#6d28d9' : '#334155'"
+                      >
+                        {{ rl.label }}
+                      </text>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Polymorphic Interface Nodes (Interactive & Filterable) -->
+                <g
+                  v-for="ifc in skeletonLayout.ifaces"
+                  :key="ifc.meta.name"
+                  class="gr-node-card gr-sk-iface-node"
+                  :class="{ selected: selectedSkeletonInterface?.name === ifc.meta.name }"
+                  :transform="`translate(${ifc.x - 108}, ${ifc.y - 22})`"
+                  tabindex="0"
+                  role="button"
+                  :aria-label="`检视多态本体接口 ${ifc.meta.label}`"
+                  @click="selectSkeletonInterface(ifc.meta.name)"
+                  @keydown.enter.prevent="selectSkeletonInterface(ifc.meta.name)"
+                  @keydown.space.prevent="selectSkeletonInterface(ifc.meta.name)"
+                >
+                  <rect
+                    width="216"
+                    height="44"
+                    rx="22"
+                    fill="#eff6ff"
+                    :stroke="selectedSkeletonInterface?.name === ifc.meta.name ? '#1d4ed8' : '#60a5fa'"
+                    :stroke-width="selectedSkeletonInterface?.name === ifc.meta.name ? 2.2 : 1.4"
+                    stroke-dasharray="4,2"
+                  />
+                  <text x="108" y="16" text-anchor="middle" class="gr-node-id" fill="#1d4ed8">
+                    ◈ 多态接口 · {{ ifc.meta.name }}
+                  </text>
+                  <text x="108" y="32" text-anchor="middle" class="gr-node-status-text" fill="#1e3a8a">
+                    {{ ifc.meta.label }} ({{ ifc.meta.implementers.length }} 类实现 · {{ ifc.meta.count }} 实例)
+                  </text>
+                </g>
+
+                <!-- Object Type Cards with Mounted Function / Rule / Action Chips -->
+                <g
+                  v-for="et in skeletonLayout.entities"
+                  :key="et.meta.key"
+                  class="gr-node-card"
+                  :class="{ selected: !selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key }"
+                  :transform="`translate(${et.x - 84}, ${et.y - 40})`"
+                  tabindex="0"
+                  role="button"
+                  :aria-label="`检视本体对象类型 ${et.meta.label}`"
+                  @click="selectSkeletonEntityType(et.meta.key)"
+                  @keydown.enter.prevent="selectSkeletonEntityType(et.meta.key)"
+                  @keydown.space.prevent="selectSkeletonEntityType(et.meta.key)"
+                >
+                  <rect
+                    width="168"
+                    height="80"
+                    rx="9"
+                    fill="#ffffff"
+                    :stroke="!selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key ? entityColor(et.meta.key) : '#cbd5e1'"
+                    :stroke-width="!selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key ? 2.2 : 1.2"
+                  />
+                  <rect x="0.5" y="4" width="4" height="72" rx="2" :fill="entityColor(et.meta.key)" />
+                  <text x="12" y="19" class="gr-node-id" :fill="entityColor(et.meta.key)">{{ et.meta.key }}</text>
+                  <text x="158" y="19" text-anchor="end" class="gr-node-type" fill="#475569">{{ et.meta.count }} 实例</text>
+                  <text x="12" y="38" class="gr-node-title">{{ et.meta.label }}</text>
+                  <text x="12" y="57" class="gr-node-status-text" fill="#334155">
+                    fx {{ et.meta.boundFunctions.length }} · ⚡ {{ et.meta.boundRules.length }} · ▶ {{ et.meta.boundActions.length }}
+                  </text>
+                  <text x="12" y="71" class="gr-node-status-text" fill="#64748b">
+                    {{ et.meta.properties.length }} 项契约属性
+                  </text>
+                </g>
+              </svg>
+
+              <!-- Selected Polymorphic Interface Contract Detail Card -->
+              <aside v-if="selectedSkeletonInterface" class="gr-skeleton-detail" aria-label="多态接口推理契约">
+                <div class="gr-sk-detail-head">
+                  <div>
+                    <span class="gr-section-kicker">◈ 多态接口 · {{ selectedSkeletonInterface.name }}</span>
+                    <h4>{{ selectedSkeletonInterface.label }}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    class="gr-primary-btn compact"
+                    @click="filterInstancesBySkeletonInterface(selectedSkeletonInterface.name)"
+                  >
+                    检索此接口实例 →
+                  </button>
+                </div>
+                <p class="gr-hint">{{ selectedSkeletonInterface.description }}</p>
+
+                <div class="gr-sk-chip-group">
+                  <span class="gr-label">实现该接口的本体对象类型 ({{ selectedSkeletonInterface.implementers.length }})</span>
+                  <div class="gr-chip-wrap">
+                    <button
+                      v-for="ek in selectedSkeletonInterface.implementers"
+                      :key="ek"
+                      type="button"
+                      class="gr-iface-pill clickable"
+                      @click="selectSkeletonEntityType(ek)"
+                    >
+                      {{ entityTypeLabel(ek) }} ({{ ek }})
+                    </button>
+                  </div>
+                </div>
+
+                <div class="gr-sk-chip-group">
+                  <span class="gr-label">共享契约属性 ({{ selectedSkeletonInterface.sharedProperties.length }})</span>
+                  <div class="gr-sk-asset-list">
+                    <div v-for="sp in selectedSkeletonInterface.sharedProperties" :key="sp.key" class="gr-sk-asset-item">
+                      <div class="gr-sk-asset-top">
+                        <strong>{{ sp.label }}</strong>
+                        <code>{{ sp.type }}</code>
+                      </div>
+                      <code>{{ sp.key }}</code>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Selected Object Type Reasoning Contract Detail Card -->
+              <aside v-else-if="selectedSkeletonEntity" class="gr-skeleton-detail" aria-label="对象类型推理契约">
+                <div class="gr-sk-detail-head">
+                  <div>
+                    <span class="gr-section-kicker">{{ selectedSkeletonEntity.key }}</span>
+                    <h4>{{ selectedSkeletonEntity.label }}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    class="gr-primary-btn compact"
+                    @click="filterInstancesBySkeletonType(selectedSkeletonEntity.key)"
+                  >
+                    检索此类型实例 →
+                  </button>
+                </div>
+                <p class="gr-hint">{{ selectedSkeletonEntity.description }}</p>
+
+                <div v-if="selectedSkeletonEntity.interfaces.length" class="gr-sk-chip-group">
+                  <span class="gr-label">实现多态接口</span>
+                  <div class="gr-chip-wrap">
+                    <button
+                      v-for="iname in selectedSkeletonEntity.interfaces"
+                      :key="iname"
+                      type="button"
+                      class="gr-iface-pill clickable"
+                      @click="selectSkeletonInterface(iname)"
+                    >
+                      ◈ {{ interfaceLabelByName(iname) }}
+                    </button>
+                  </div>
+                </div>
+
+                <div v-if="selectedSkeletonEntity.properties.length" class="gr-sk-chip-group">
+                  <span class="gr-label">契约属性与身份主键 ({{ selectedSkeletonEntity.properties.length }})</span>
+                  <div class="gr-chip-wrap">
+                    <span
+                      v-for="p in selectedSkeletonEntity.properties"
+                      :key="p.key"
+                      class="gr-prop-chip"
+                      :class="{ pk: p.identity }"
+                    >
+                      {{ p.identity ? '🔑 ' : '' }}{{ p.label }}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="gr-sk-chip-group">
+                  <span class="gr-label">挂载规则逻辑 ({{ selectedSkeletonRules.length }})</span>
+                  <p v-if="!selectedSkeletonRules.length" class="gr-hint">该类型无直接挂载规则。</p>
+                  <div v-else class="gr-sk-asset-list">
+                    <div v-for="r in selectedSkeletonRules" :key="r.id" class="gr-sk-asset-item">
+                      <div class="gr-sk-asset-top">
+                        <strong>⚡ {{ r.name }}</strong>
+                        <span class="gr-badge" :class="r.status === 'active' ? 'danger' : 'muted'">
+                          {{ r.status === 'active' ? r.severity : '待激活草稿' }}
+                        </span>
+                      </div>
+                      <code>{{ r.expression }}</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gr-sk-chip-group">
+                  <span class="gr-label">挂载派生函数 ({{ selectedSkeletonFunctions.length }})</span>
+                  <p v-if="!selectedSkeletonFunctions.length" class="gr-hint">该类型无直接派生函数。</p>
+                  <div v-else class="gr-sk-asset-list">
+                    <div v-for="fn in selectedSkeletonFunctions" :key="fn.id" class="gr-sk-asset-item">
+                      <div class="gr-sk-asset-top">
+                        <strong>fx {{ fn.name }}</strong>
+                        <code>{{ fn.mode === 'calculation' ? '确定性计算' : '本体查询' }}</code>
+                      </div>
+                      <code v-if="fn.formula">{{ fn.formula }}</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gr-sk-chip-group">
+                  <span class="gr-label">挂载受控行动 ({{ selectedSkeletonActions.length }})</span>
+                  <p v-if="!selectedSkeletonActions.length" class="gr-hint">该类型无直接受控行动。</p>
+                  <div v-else class="gr-sk-asset-list">
+                    <div v-for="act in selectedSkeletonActions" :key="act.id" class="gr-sk-asset-item">
+                      <div class="gr-sk-asset-top">
+                        <strong>▶ {{ act.label }}</strong>
+                        <span class="gr-badge" :class="act.requiresApproval ? 'warn' : 'safe'">
+                          {{ act.requiresApproval ? '双签审批' : '确定性管线' }}
+                        </span>
+                      </div>
+                      <small>{{ act.description }}</small>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Entity List Alternative View -->
+          <div v-else class="gr-node-table-scroll" aria-label="当前子图实体清单">
             <table class="gr-table">
               <thead>
                 <tr>
-                  <th>对象标识</th>
-                  <th>名称</th>
-                  <th>对象类型</th>
+                  <th>实体标识</th>
+                  <th>实体名称</th>
+                  <th>本体类型 / 接口</th>
+                  <th>规则判决与派生指标</th>
                   <th>研判批注</th>
                   <th class="num">操作</th>
                 </tr>
@@ -1424,7 +1761,20 @@
                 >
                   <td><code class="pk-code">{{ n.id }}</code></td>
                   <td><strong>{{ n.label }}</strong></td>
-                  <td>{{ entityTypeLabel(n.entityType) }}</td>
+                  <td>
+                    <span>{{ entityTypeLabel(n.entityType) }}</span>
+                    <span v-for="ifc in n.interfaces ?? []" :key="ifc" class="gr-iface-pill mini">
+                      ◈ {{ interfaceLabelByName(ifc) }}
+                    </span>
+                  </td>
+                  <td>
+                    <span v-if="n.primaryBadge" class="gr-badge danger">{{ n.primaryBadge }}</span>
+                    <span v-else-if="n.riskStatus === 'missing_evidence'" class="gr-badge warn">缺证停算</span>
+                    <span v-else class="gr-badge safe">核验通过</span>
+                    <small v-if="n.functionMetrics?.[0]?.state === 'computed'" class="gr-inline-metric">
+                      {{ n.functionMetrics[0].display }}
+                    </small>
+                  </td>
                   <td>{{ annotationByNodeId(n.id)?.label || '—' }}</td>
                   <td class="num">
                     <button type="button" class="gr-text-btn" @click.stop="searchAroundNode(n.id)">
@@ -1678,14 +2028,14 @@
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="股权穿透计算结果表">
-                  <thead>
+                    <thead>
                     <tr>
                       <th>上游股东 / 控制人</th>
-                      <th>类型</th>
-                      <th class="num">直接比例</th>
+                      <th>主体类型</th>
+                      <th class="num">直接持股</th>
                       <th class="num">间接穿透</th>
                       <th class="num">合计受益比例</th>
-                      <th>判定</th>
+                      <th>股权穿透与人工实控交叉核验</th>
                       <th>穿透路径拆解</th>
                     </tr>
                   </thead>
@@ -1710,8 +2060,19 @@
                         <small class="bps-sub">{{ h.totalBps }} bps</small>
                       </td>
                       <td>
-                        <span v-if="h.exceedsControlThreshold" class="gr-badge controller">命中实控人</span>
-                        <span v-else class="gr-badge muted">参股 / 关联</span>
+                        <div class="gr-verdict-cell">
+                          <span v-if="h.verificationState === 'verified_match'" class="gr-badge controller">
+                            穿透达阈值 · 与人工实控一致
+                          </span>
+                          <span v-else-if="h.verificationState === 'verified_human_only'" class="gr-badge controller">
+                            人工已核准实控
+                          </span>
+                          <span v-else-if="h.exceedsControlThreshold" class="gr-badge warn">
+                            穿透达阈值 · 待人工认定
+                          </span>
+                          <span v-else class="gr-badge muted">参股 / 受益关联</span>
+                          <small v-if="h.humanControlBasis" class="bps-sub">{{ h.humanControlBasis }}</small>
+                        </div>
                       </td>
                       <td>
                         <ul v-if="h.paths?.length" class="gr-formula-list">
@@ -1728,18 +2089,29 @@
               </div>
             </template>
 
-            <!-- Mode: Simulation / What-If Sandbox -->
+            <!-- Mode: Simulation / What-If & Ontology Action Sandbox -->
             <template v-else-if="activeMode === 'simulate'">
               <header class="gr-results-head">
                 <div>
-                  <h3>授信设施抵质押率 (LTV) 重算与风险传染表</h3>
+                  <h3>本体假设对比、规则跃迁与行动模拟验证</h3>
                   <small v-if="simulationReport">
-                    {{ simulationReport.shockSummary }} · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个对象 ·
+                    {{ simulationReport.shockSummary }}
+                    <template v-if="simulationReport.actionSummary"> · <strong>{{ simulationReport.actionSummary }}</strong></template>
+                    · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个实体 ·
                     受险敞口 <strong>{{ formatFenToWan(simulationReport.totalAtRiskExposureFen) }}</strong>
                   </small>
-                  <small v-else>点击上方已挂载的子图沙箱情景胶囊，或在左栏运行新的只读冲击推演</small>
+                  <small v-else>点击上方已挂载的子图沙箱情景胶囊，或在左栏运行只读本体假设冲击推演</small>
                 </div>
                 <div class="gr-head-actions">
+                  <button
+                    v-if="simulatedActionSpec"
+                    type="button"
+                    class="gr-action-btn compact"
+                    :disabled="runningQuery"
+                    @click="clearSimulatedAction"
+                  >
+                    ↺ 清除行动模拟
+                  </button>
                   <button
                     v-if="overview.canWriteSets && simulationImpacts.length"
                     type="button"
@@ -1751,15 +2123,101 @@
                 </div>
               </header>
 
+              <!-- Ontology Action Simulation & Remediation Loop Cards -->
+              <div v-if="simulationActionProposals.length" class="gr-action-proposals" aria-label="可执行本体行动模拟提案">
+                <div
+                  v-for="prop in simulationActionProposals"
+                  :key="`${prop.actionId}:${prop.targetId}`"
+                  class="gr-action-prop-card"
+                  :class="{ resolved: prop.simulated && prop.resolvedViolation }"
+                >
+                  <div class="gr-action-prop-main">
+                    <div class="gr-title-inline">
+                      <span class="gr-badge" :class="prop.simulated ? 'safe' : prop.requiresApproval ? 'warn' : 'controller'">
+                        {{ prop.simulated && prop.resolvedViolation ? '✓ 模拟已消除阻断' : prop.simulated ? '✓ 已模拟执行' : prop.requiresApproval ? '双签审批行动' : '受控修复行动' }}
+                      </span>
+                      <strong>{{ prop.label }}</strong>
+                      <code class="pk-code">{{ prop.targetId }} · {{ prop.targetLabel }}</code>
+                    </div>
+                    <small>{{ prop.effectPreview }}</small>
+                  </div>
+                  <div class="gr-action-prop-btns">
+                    <button
+                      v-if="!prop.simulated"
+                      type="button"
+                      class="gr-primary-btn compact"
+                      :disabled="runningQuery"
+                      @click="simulateOntologyAction(prop)"
+                    >
+                      ⚡ 模拟执行行动验证修复
+                    </button>
+                    <button
+                      v-else
+                      type="button"
+                      class="gr-action-btn compact"
+                      :disabled="runningQuery"
+                      @click="clearSimulatedAction"
+                    >
+                      ↺ 还原行动前冲击态
+                    </button>
+                    <router-link
+                      v-if="sceneLinkForEntity(prop.targetEntity, prop.targetId)"
+                      class="gr-action-btn compact"
+                      :to="sceneLinkForEntity(prop.targetEntity, prop.targetId)!"
+                    >
+                      前往办案台发起审批 →
+                    </router-link>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Baseline vs Scenario Rule Transitions -->
+              <div v-if="simulationRuleTransitions.length" class="gr-table-box">
+                <table class="gr-table" aria-label="本体规则状态跃迁对比表">
+                  <thead>
+                    <tr>
+                      <th>实体对象</th>
+                      <th>挂载本体规则</th>
+                      <th>严重级</th>
+                      <th>判决跃迁 (基线 → 推演后)</th>
+                      <th>规则归因结论</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="rt in simulationRuleTransitions"
+                      :key="`${rt.nodeId}:${rt.ruleId}`"
+                      :class="{ danger: rt.afterState === 'violation' }"
+                      tabindex="0"
+                      @click="selectNode(rt.nodeId)"
+                      @keydown.enter.prevent="selectNode(rt.nodeId)"
+                    >
+                      <td>
+                        <strong>{{ rt.nodeLabel }}</strong>
+                        <code class="pk-code">{{ rt.nodeId }}</code>
+                      </td>
+                      <td>{{ rt.ruleName }}</td>
+                      <td><code>{{ rt.severity }}</code></td>
+                      <td>
+                        <span class="gr-badge" :class="ruleStateBadgeClass(rt.beforeState)">{{ ruleStateLabel(rt.beforeState) }}</span>
+                        <span> → </span>
+                        <span class="gr-badge" :class="ruleStateBadgeClass(rt.afterState)">{{ ruleStateLabel(rt.afterState) }}</span>
+                      </td>
+                      <td>{{ rt.summary }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
               <div v-if="simulationFacilities.length" class="gr-table-box">
                 <table class="gr-table" aria-label="授信设施抵质押率重算表">
                   <thead>
                     <tr>
-                      <th>授信编号</th>
-                      <th class="num">授信敞口</th>
+                      <th>授信设施</th>
+                      <th class="num">风险敞口 (基线 → 推演后)</th>
                       <th class="num">押品估值 (推演前 → 后)</th>
                       <th class="num">LTV (推演前 → 后)</th>
-                      <th class="num">状态判定</th>
+                      <th class="num">本体规则判决</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1775,7 +2233,12 @@
                         <strong class="facility-code">{{ fac.facilityId }}</strong>
                         <span class="sub-name">{{ fac.facilityLabel }}</span>
                       </td>
-                      <td class="num mono">{{ formatFenToWan(fac.exposureAmountFen) }}</td>
+                      <td class="num mono">
+                        <template v-if="fac.afterExposureFen !== undefined && fac.afterExposureFen !== fac.exposureAmountFen">
+                          {{ formatFenToWan(fac.exposureAmountFen) }} → <strong>{{ formatFenToWan(fac.afterExposureFen) }}</strong>
+                        </template>
+                        <template v-else>{{ formatFenToWan(fac.exposureAmountFen) }}</template>
+                      </td>
                       <td class="num mono">
                         {{ formatFenToWan(fac.beforeCollateralFen) }} →
                         <strong :class="{ 'crimson-num': fac.afterCollateralFen < fac.beforeCollateralFen }">
@@ -1789,10 +2252,10 @@
                         </strong>
                       </td>
                       <td class="num">
-                        <span v-if="fac.afterState === 'breach'" class="gr-badge danger">突破红线</span>
+                        <span v-if="fac.afterState === 'breach'" class="gr-badge danger">突破红线 · 阻断</span>
                         <span v-else-if="fac.afterState === 'warn'" class="gr-badge warn">预警区间</span>
-                        <span v-else-if="fac.afterState === 'unknown'" class="gr-badge muted">缺敞口数据</span>
-                        <span v-else class="gr-badge safe">安全区间</span>
+                        <span v-else-if="fac.afterState === 'unknown'" class="gr-badge muted">缺证停算</span>
+                        <span v-else class="gr-badge safe">规则通过</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1848,14 +2311,14 @@
               </div>
             </template>
 
-            <!-- Mode: Canvas Exploration (Subgraph Edge Evidence Table) -->
+            <!-- Mode: Canvas Exploration (Subgraph Ontology Relation Evidence Table) -->
             <template v-else>
               <header class="gr-results-head">
                 <div>
-                  <h3>当前子图关系边与批注底稿明细</h3>
-                  <small>实时水合数据库已核准关系载荷（持股比例 <code>bps</code>、担保金额 <code>万元</code> 等事实证据）</small>
+                  <h3>当前子图本体关系与批注底稿明细</h3>
+                  <small>已核准本体关系载荷（出资比例、担保责任金额、人工核准实控认定等契约事实）</small>
                 </div>
-                <span class="gr-meta-pill">{{ displayGraph.edges.length }} 条有向边</span>
+                <span class="gr-meta-pill">{{ displayGraph.edges.length }} 条有向关系</span>
               </header>
 
               <p v-if="!displayGraph.edges.length" class="gr-empty-note">当前子图暂无关联关系边。</p>
@@ -1863,10 +2326,10 @@
                 <table class="gr-table" aria-label="子图关系边明细表">
                   <thead>
                     <tr>
-                      <th>起点</th>
-                      <th>关系类型</th>
-                      <th>终点</th>
-                      <th>关系载荷事实</th>
+                      <th>起点实体</th>
+                      <th>本体关系类型</th>
+                      <th>终点实体</th>
+                      <th>关系契约载荷</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1878,7 +2341,7 @@
                       </td>
                       <td>
                         <strong>{{ e.label || relationLabel(e.relationType) }}</strong>
-                        <code class="pk-code">{{ e.relationType }}</code>
+                        <span v-if="e.humanOnly" class="gr-iface-pill mini">人工核准</span>
                       </td>
                       <td>
                         <button type="button" class="gr-node-link" @click="selectNode(e.to)">
@@ -1895,8 +2358,8 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN (296px): Selected Node Fact Inspector, Annotation Editor & Vertex Search Around -->
-      <aside class="gr-right-rail" aria-label="节点事实检视面板">
+      <!-- RIGHT COLUMN (292px): Ontology Entity Inspector (Rules -> Functions & Interfaces -> Actions -> Notes & Properties) -->
+      <aside class="gr-right-rail" aria-label="本体实体推理检视面板">
         <template v-if="selectedNode">
           <div class="gr-inspector-top">
             <div class="gr-inspector-meta">
@@ -1908,12 +2371,24 @@
                 }"
               >
                 <i aria-hidden="true" />
-                {{ shortTypeLabel(selectedNode.entityType) }} · {{ selectedNode.entityType }}
+                {{ entityTypeLabel(selectedNode.entityType) }}
               </span>
-              <span class="gr-live-pill">实时水合</span>
+              <span v-if="selectedNode.riskStatus === 'violation'" class="gr-badge danger">
+                {{ selectedNode.primaryBadge || '规则阻断' }}
+              </span>
+              <span v-else-if="selectedNode.riskStatus === 'missing_evidence'" class="gr-badge warn">
+                缺证停算
+              </span>
+              <span v-else class="gr-live-pill">本体核验就绪</span>
             </div>
 
             <h2 class="gr-inspector-title">{{ selectedNode.id }} · {{ selectedNode.label }}</h2>
+
+            <div v-if="selectedNode.interfaces?.length" class="gr-chip-wrap" aria-label="实体实现的多态本体接口">
+              <span v-for="iname in selectedNode.interfaces" :key="iname" class="gr-iface-pill">
+                ◈ {{ interfaceLabelByName(iname) }}
+              </span>
+            </div>
 
             <div
               class="gr-inspector-btns"
@@ -1955,10 +2430,104 @@
             </div>
           </div>
 
-          <!-- Node Annotation Card (Stitch V2) -->
+          <!-- 1. Ontology Rule Logic Verdicts (Top Priority) -->
+          <section
+            v-if="selectedNode.ruleVerdicts?.length"
+            class="gr-inspector-block"
+            aria-label="本体规则实时判决"
+          >
+            <div class="gr-block-head">
+              <h3>本体规则实时判决</h3>
+              <code>{{ selectedNode.ruleVerdicts.length }} 条规则</code>
+            </div>
+            <div class="gr-onto-cards">
+              <div
+                v-for="rv in selectedNode.ruleVerdicts"
+                :key="rv.ruleId"
+                class="gr-onto-card"
+                :class="`state-${rv.state}`"
+              >
+                <div class="gr-onto-card-top">
+                  <strong>{{ rv.name }}</strong>
+                  <span class="gr-badge" :class="ruleStateBadgeClass(rv.state)">
+                    {{ ruleStateLabel(rv.state, rv.severity) }}
+                  </span>
+                </div>
+                <small>{{ rv.summary }}</small>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Derived Ontology Function Metrics & Interface Projections -->
+          <section
+            v-if="selectedNode.functionMetrics?.length || selectedNode.interfaceProjections?.length"
+            class="gr-inspector-block"
+            aria-label="派生函数指标与接口契约"
+          >
+            <div class="gr-block-head">
+              <h3>派生函数指标与接口契约</h3>
+              <code>fx &amp; Interface</code>
+            </div>
+            <dl class="gr-kv-table">
+              <div v-for="fm in selectedNode.functionMetrics ?? []" :key="fm.functionId" class="gr-kv-row">
+                <dt :title="fm.formula">fx {{ fm.name }}</dt>
+                <dd :class="{ 'crimson-dd': fm.functionId === 'calc_collateral_ltv_bps' && Number(fm.value) > 7000 }">
+                  {{ fm.display }}
+                </dd>
+              </div>
+              <template v-for="ip in selectedNode.interfaceProjections ?? []" :key="ip.interface">
+                <div v-for="(val, key) in ip.values" :key="`${ip.interface}:${String(key)}`" class="gr-kv-row">
+                  <dt>◈ {{ interfacePropLabel(String(key)) }}</dt>
+                  <dd>{{ formatGraphValue(String(key), val) }}</dd>
+                </div>
+              </template>
+            </dl>
+          </section>
+
+          <!-- 3. Executable Ontology Actions -->
+          <section
+            v-if="selectedNode.candidateActions?.length"
+            class="gr-inspector-block"
+            aria-label="可执行本体行动"
+          >
+            <div class="gr-block-head">
+              <h3>可执行本体行动</h3>
+              <code>{{ selectedNode.candidateActions.length }} 项就绪</code>
+            </div>
+            <div class="gr-onto-cards">
+              <div v-for="act in selectedNode.candidateActions" :key="act.actionId" class="gr-onto-card action-ready">
+                <div class="gr-onto-card-top">
+                  <strong>▶ {{ act.label }}</strong>
+                  <span class="gr-badge" :class="act.requiresApproval ? 'warn' : 'safe'">
+                    {{ act.requiresApproval ? '双签审批' : '受控执行' }}
+                  </span>
+                </div>
+                <small>{{ act.reason }}</small>
+                <div class="gr-onto-card-actions">
+                  <button
+                    type="button"
+                    class="gr-primary-btn compact"
+                    :disabled="runningQuery"
+                    @click="launchActionSandboxFromInspector(selectedNode, act)"
+                  >
+                    ⚡ 沙箱模拟验证
+                  </button>
+                  <router-link
+                    v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
+                    class="gr-action-btn compact"
+                    :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
+                  >
+                    办案台发起 →
+                  </router-link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Node Annotation Card -->
           <section class="gr-inspector-block" aria-label="节点研判批注">
             <div class="gr-block-head">
-              <h3>节点研判批注</h3>
+              <h3>实体研判批注</h3>
               <code>{{ annotationByNodeId(selectedNode.id) ? '已标记' : '无批注' }}</code>
             </div>
             <textarea
@@ -1989,21 +2558,21 @@
             </div>
           </section>
 
-          <!-- Vertex Search Around: Unmerged Database Neighbors -->
+          <!-- 5. Vertex Search Around: Unmerged Ontology Neighbors -->
           <section class="gr-inspector-block" aria-label="可增量展开的邻接关系">
             <div class="gr-block-head">
               <h3>可增量展开的邻接关系</h3>
               <code>Search Around</code>
             </div>
-            <p v-if="loadingNeighbors" class="gr-hint">正在探测主库未并入关系…</p>
+            <p v-if="loadingNeighbors" class="gr-hint">正在探测本体未并入关系…</p>
             <p v-else-if="!unmergedRelationGroups.length" class="gr-hint">
-              该节点在主库中的全部已核准直接关系均已并入当前子图（共 {{ selectedNodeEdges.length }} 条）。
+              该实体在领域本体中的全部已核准直接关系均已并入当前子图（共 {{ selectedNodeEdges.length }} 条）。
             </p>
             <div v-else class="gr-unmerged-list">
               <div v-for="grp in unmergedRelationGroups" :key="grp.relationType" class="gr-unmerged-card">
                 <div>
                   <strong>{{ grp.label }} ({{ grp.edges.length }})</strong>
-                  <small>主库未并入 · 含 {{ grp.newPeerIds.join(', ') || '新增关联边' }}</small>
+                  <small>未并入子图 · 含 {{ grp.newPeerIds.join(', ') || '新增关联边' }}</small>
                 </div>
                 <button type="button" class="gr-action-btn compact" @click="mergeRelationGroup(grp.relationType)">
                   ＋ 并入
@@ -2012,16 +2581,16 @@
             </div>
           </section>
 
-          <!-- Real-Time Database Property Facts -->
-          <section class="gr-inspector-block" aria-label="数据库实时属性事实">
+          <!-- 6. Ontology Entity Properties -->
+          <section class="gr-inspector-block" aria-label="本体实体属性契约">
             <div class="gr-block-head">
-              <h3>数据库实时属性事实</h3>
+              <h3>本体实体属性契约</h3>
               <code>{{ sortedNodeProperties(selectedNode).length }} 项</code>
             </div>
             <dl class="gr-kv-table">
               <div v-for="[k, v] in sortedNodeProperties(selectedNode)" :key="k" class="gr-kv-row">
-                <dt :title="k">{{ humanizePropKey(k) }}</dt>
-                <dd>{{ formatGraphValue(k, v) }}</dd>
+                <dt>{{ entityPropertyLabel(selectedNode.entityType, k) }}</dt>
+                <dd>{{ formatEntityPropertyValue(selectedNode.entityType, k, v) }}</dd>
               </div>
             </dl>
           </section>
@@ -2134,6 +2703,8 @@ import {
   graphQuery,
   graphSave,
   graphSearchNodes,
+  type GraphActionProposal,
+  type GraphActionSimulationInput,
   type GraphAnnotation,
   type GraphCycleResult,
   type GraphData,
@@ -2148,7 +2719,17 @@ import {
   type GraphPenetrationPath,
   type GraphQueryResponse,
   type GraphReasoningMode,
-  type GraphSavedScenario
+  type GraphRuleTransition,
+  type GraphSavedScenario,
+  type GraphTemplateSpec,
+  type NodeActionCandidate,
+  type SkeletonActionMeta,
+  type SkeletonEntityType,
+  type SkeletonFunctionMeta,
+  type SkeletonInterfaceMeta,
+  type SkeletonPropertyMeta,
+  type SkeletonRelationType,
+  type SkeletonRuleMeta
 } from '../api/graphReasoning.api'
 
 const NODE_W = 172
@@ -2210,7 +2791,19 @@ const propLabels: Record<string, string> = {
   is_lgfv: '城投平台属性',
   ownership_nature: '所有制性质',
   track: '行业赛道',
-  credit_overdue_cnt: '历史逾期次数'
+  credit_overdue_cnt: '近24个月征信逾期次数',
+  asset_cert_no: '权属证书/中登编号',
+  facility_id: '融资契约唯一标识',
+  contract_no: '合同编号',
+  id_hash: '证件脱敏摘要'
+}
+
+const interfacePropLabels: Record<string, string> = {
+  subject_identity_code: '主体唯一登记编码',
+  subject_display_name: '主体登记名称',
+  verifiable_net_worth_fen: '可核验净资产',
+  provider_cert_no: '权属/主体登记编号',
+  guarantee_capacity_fen: '可折算担保净值'
 }
 
 // Core Data & Stateful Subgraph Canvas
@@ -2228,7 +2821,9 @@ const statusNotice = ref('')
 
 const leftTab = ref<'library' | 'histogram' | 'compute'>('library')
 const activeMode = ref<GraphReasoningMode>('expand')
-const stageView = ref<'canvas' | 'table'>('canvas')
+const stageView = ref<'canvas' | 'skeleton' | 'table'>('canvas')
+const selectedSkeletonTypeKey = ref('Organization')
+const selectedSkeletonInterfaceName = ref('')
 const zoom = ref(1)
 const panX = ref(0)
 const panY = ref(0)
@@ -2293,12 +2888,13 @@ const graphSaveMode = ref<'branch' | 'template'>('branch')
 const graphFormName = ref('')
 const graphFormDesc = ref('')
 const graphFormShared = ref(false)
-const templateRootType = ref('Organization')
+const templateRootSpec = ref('iface:CreditSubject')
 const templateMaxHops = ref(3)
 const templateTargetMap = reactive<Record<string, string>>({})
 
 // Add Entity / Object Set Incremental Bar
 const addNodesBarOpen = ref(false)
+const nodeSearchTypeSpec = ref('')
 const nodeSearchKeyword = ref('')
 const searchingNodes = ref(false)
 const remoteSearchedNodes = shallowRef<GraphNode[]>([])
@@ -2340,10 +2936,19 @@ const penetrateMaxHops = ref(4)
 const activeShockPreset = ref<'collateral_haircut' | 'guarantor_distress'>('collateral_haircut')
 const shockKind = ref<'collateral' | 'contagion'>('collateral')
 const shockEntityId = ref('')
+const shockPropertyKey = ref('appraised_value_fen')
 const shockContagionEntityId = ref('')
 const shockSetKey = ref('')
 const shockDeltaPct = ref(-25)
 const shockMaxHops = ref(3)
+const simulatedActionSpec = shallowRef<GraphActionSimulationInput | null>(null)
+const lastExecutedSimSnapshot = shallowRef<{
+  shockKind: 'property' | 'contagion'
+  entityId: string
+  property?: string
+  deltaPctBps?: number
+  maxHops: number
+} | null>(null)
 
 // Node Selection, Annotation Editor, & Search Around Neighbor Probe
 const selectedNodeId = ref('')
@@ -2406,6 +3011,153 @@ const templateGraphs = computed<GraphInstance[]>(() =>
   savedGraphs.value.filter(g => g.kind === 'template')
 )
 const relationCatalog = computed(() => overview.value?.relationTypes ?? [])
+const skeletonEntityTypes = computed<SkeletonEntityType[]>(() => overview.value?.skeleton?.entityTypes ?? [])
+const skeletonInterfaces = computed<SkeletonInterfaceMeta[]>(() => overview.value?.skeleton?.interfaces ?? [])
+const skeletonRelations = computed<SkeletonRelationType[]>(() => overview.value?.skeleton?.relations ?? [])
+const skeletonFunctions = computed<SkeletonFunctionMeta[]>(() => overview.value?.skeleton?.functions ?? [])
+const skeletonRules = computed<SkeletonRuleMeta[]>(() => overview.value?.skeleton?.rules ?? [])
+const skeletonActions = computed<SkeletonActionMeta[]>(() => overview.value?.skeleton?.actions ?? [])
+
+const selectedSkeletonInterface = computed<SkeletonInterfaceMeta | undefined>(() =>
+  selectedSkeletonInterfaceName.value
+    ? skeletonInterfaces.value.find(i => i.name === selectedSkeletonInterfaceName.value)
+    : undefined
+)
+const selectedSkeletonEntity = computed<SkeletonEntityType | undefined>(
+  () =>
+    skeletonEntityTypes.value.find(e => e.key === selectedSkeletonTypeKey.value) ??
+    skeletonEntityTypes.value[0]
+)
+const selectedSkeletonRules = computed<SkeletonRuleMeta[]>(() => {
+  const ids = new Set(selectedSkeletonEntity.value?.boundRules ?? [])
+  return skeletonRules.value.filter(r => ids.has(r.id))
+})
+const selectedSkeletonFunctions = computed<SkeletonFunctionMeta[]>(() => {
+  const ids = new Set(selectedSkeletonEntity.value?.boundFunctions ?? [])
+  return skeletonFunctions.value.filter(f => ids.has(f.id))
+})
+const selectedSkeletonActions = computed<SkeletonActionMeta[]>(() => {
+  const ids = new Set(selectedSkeletonEntity.value?.boundActions ?? [])
+  return skeletonActions.value.filter(a => ids.has(a.id))
+})
+
+const skeletonLayout = computed(() => {
+  const ifaces = skeletonInterfaces.value.map((meta, idx) => ({
+    meta,
+    x: skeletonInterfaces.value.length === 1 ? 590 : 320 + idx * 520,
+    y: 48
+  }))
+  const preferredOrder = ['NaturalPerson', 'Organization', 'CreditFacility', 'CollateralAsset', 'BusinessContract']
+  const sortedTypes = skeletonEntityTypes.value.slice().sort((a, b) => {
+    const ia = preferredOrder.indexOf(a.key)
+    const ib = preferredOrder.indexOf(b.key)
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.key.localeCompare(b.key)
+  })
+  const fixedPos: Record<string, { x: number; y: number }> = {
+    NaturalPerson: { x: 135, y: 205 },
+    Organization: { x: 435, y: 205 },
+    CreditFacility: { x: 755, y: 175 },
+    BusinessContract: { x: 755, y: 335 },
+    CollateralAsset: { x: 1055, y: 205 }
+  }
+  const entities = sortedTypes.map((meta, idx) => ({
+    meta,
+    x: fixedPos[meta.key]?.x ?? 140 + idx * 235,
+    y: fixedPos[meta.key]?.y ?? 205
+  }))
+  const entityCoords = new Map(entities.map(e => [e.meta.key, { x: e.x, y: e.y }]))
+  const ifaceLinks: { key: string; x1: number; y1: number; x2: number; y2: number }[] = []
+  for (const ifc of ifaces) {
+    for (const impl of ifc.meta.implementers) {
+      const pt = entityCoords.get(impl)
+      if (pt) {
+        ifaceLinks.push({
+          key: `${ifc.meta.name}->${impl}`,
+          x1: ifc.x,
+          y1: ifc.y + 22,
+          x2: pt.x,
+          y2: pt.y - 40
+        })
+      }
+    }
+  }
+  const pairSeen = new Map<string, { rels: SkeletonRelationType[]; src: string; dst: string }>()
+  for (const rel of skeletonRelations.value) {
+    for (const s of rel.sourceTypes) {
+      for (const t of rel.targetTypes) {
+        if (!entityCoords.has(s) || !entityCoords.has(t)) continue
+        const key = `${s}->${t}`
+        const entry = pairSeen.get(key) ?? { rels: [], src: s, dst: t }
+        entry.rels.push(rel)
+        pairSeen.set(key, entry)
+      }
+    }
+  }
+  const relArcs: {
+    key: string
+    d: string
+    lx: number
+    ly: number
+    w: number
+    label: string
+    humanOnly: boolean
+    highlighted: boolean
+  }[] = []
+  for (const [key, grp] of pairSeen.entries()) {
+    const p1 = entityCoords.get(grp.src)!
+    const p2 = entityCoords.get(grp.dst)!
+    const primary = grp.rels.find(r => r.humanOnly) ?? grp.rels[0]!
+    const label =
+      grp.rels.length > 1
+        ? `${primary.label} 等${grp.rels.length}类`
+        : primary.humanOnly
+          ? `${primary.label}·人工`
+          : primary.label
+    const highlighted =
+      selectedSkeletonEntity.value?.key === grp.src || selectedSkeletonEntity.value?.key === grp.dst
+    if (grp.src === grp.dst) {
+      const d = `M ${p1.x - 28} ${p1.y + 40} C ${p1.x - 56} ${p1.y + 98}, ${p1.x + 56} ${p1.y + 98}, ${p1.x + 28} ${p1.y + 40}`
+      relArcs.push({
+        key,
+        d,
+        lx: p1.x,
+        ly: p1.y + 84,
+        w: estimateTextWidth(label) + 14,
+        label,
+        humanOnly: grp.rels.some(r => r.humanOnly),
+        highlighted
+      })
+      continue
+    }
+    const reverseExists = pairSeen.has(`${grp.dst}->${grp.src}`)
+    const curve = reverseExists ? (grp.src < grp.dst ? -36 : 36) : Math.abs(p2.x - p1.x) > 450 ? -64 : 0
+    const mx = Math.round((p1.x + p2.x) / 2)
+    const my = Math.round((p1.y + p2.y) / 2 + curve)
+    const sPt = clipBoxBorder(p1.x, p1.y, mx, my, 86, 42)
+    const ePt = clipBoxBorder(p2.x, p2.y, mx, my, 88, 44)
+    const d = curve === 0 ? `M ${sPt.x} ${sPt.y} L ${ePt.x} ${ePt.y}` : `M ${sPt.x} ${sPt.y} Q ${mx} ${my} ${ePt.x} ${ePt.y}`
+    relArcs.push({
+      key,
+      d,
+      lx: curve === 0 ? mx : Math.round(0.25 * sPt.x + 0.5 * mx + 0.25 * ePt.x),
+      ly: curve === 0 ? my : Math.round(0.25 * sPt.y + 0.5 * my + 0.25 * ePt.y),
+      w: estimateTextWidth(label) + 14,
+      label,
+      humanOnly: grp.rels.some(r => r.humanOnly),
+      highlighted
+    })
+  }
+  return { ifaces, entities, ifaceLinks, relArcs }
+})
+
+const templateRootDisplayLabel = computed(() => {
+  if (templateRootSpec.value.startsWith('iface:')) {
+    const iname = templateRootSpec.value.slice(6)
+    return `接口 ${interfaceLabelByName(iname)} (${iname})`
+  }
+  const et = templateRootSpec.value.replace(/^type:/, '')
+  return `${entityTypeLabel(et)} (${et})`
+})
 
 function filteredPositionsForNodes(
   nodes: GraphNode[],
@@ -2451,12 +3203,15 @@ const currentModeResponse = computed<GraphQueryResponse | undefined>(
 )
 
 // In canvas exploration mode ('expand'), always display the stateful subgraph canvas.
-// In analytical modes ('paths'/'cycles'/'penetrate'/'simulate'), overlay/display the query subgraph if present, or stateful canvas.
+// In analytical modes ('paths'/'cycles'/'penetrate'/'simulate'), overlay simulated/enriched node verdicts when within subgraph so canvas & inspector stay 100% consistent!
 const displayGraph = computed<GraphData>(() => {
   if (activeMode.value !== 'expand' && currentModeResponse.value?.graph?.nodes?.length) {
-    // Union stateful canvas with highlighted query graph if within subgraph, or show query graph
     if (queryWithinSubgraph.value) {
-      return canvasGraph.value
+      const updatedMap = new Map(currentModeResponse.value.graph.nodes.map(n => [n.id, n]))
+      return {
+        ...canvasGraph.value,
+        nodes: canvasGraph.value.nodes.map(n => updatedMap.get(n.id) ?? n)
+      }
     }
     return currentModeResponse.value.graph
   }
@@ -2522,6 +3277,37 @@ const collateralNodes = computed(() =>
   activeScopeCandidateNodes.value.filter(n => n.entityType === 'CollateralAsset')
 )
 
+function numericPropsForEntityType(entityType: string): SkeletonPropertyMeta[] {
+  const sk = skeletonEntityTypes.value.find(e => e.key === entityType)
+  if (sk) {
+    return sk.properties.filter(p => p.numeric && !p.identity)
+  }
+  if (entityType === 'CollateralAsset') {
+    return [
+      { key: 'appraised_value_fen', label: '评估净值', type: 'money_fen', required: true, numeric: true, identity: false, enum: [] },
+      { key: 'discount_cap_bps', label: '最高抵质押率', type: 'rate_bps', required: true, numeric: true, identity: false, enum: [] }
+    ]
+  }
+  return []
+}
+
+const numericShockCandidateNodes = computed<GraphNode[]>(() => {
+  const rank = (t: string) =>
+    t === 'CollateralAsset' ? 0 : t === 'CreditFacility' ? 1 : t === 'Organization' ? 2 : 3
+  return activeScopeCandidateNodes.value
+    .filter(n => numericPropsForEntityType(n.entityType).some(p => typeof n.properties?.[p.key] === 'number'))
+    .slice()
+    .sort((a, b) => rank(a.entityType) - rank(b.entityType) || a.id.localeCompare(b.id))
+})
+
+const shockEntityNumericProps = computed<SkeletonPropertyMeta[]>(() => {
+  const target = numericShockCandidateNodes.value.find(n => n.id === shockEntityId.value)
+  if (!target) return []
+  return numericPropsForEntityType(target.entityType).filter(
+    p => typeof target.properties?.[p.key] === 'number'
+  )
+})
+
 const isPenetrateThresholdValid = computed(
   () =>
     Number.isFinite(penetrateThresholdPct.value) &&
@@ -2569,9 +3355,19 @@ const penetrationHolders = computed<GraphPenetrationHolder[]>(
 const simulationReport = computed(() => modeResponses.simulate?.simulation)
 const simulationFacilities = computed(() => simulationReport.value?.facilityImpacts ?? [])
 const simulationImpacts = computed(() => simulationReport.value?.impactedNodes ?? [])
+const simulationRuleTransitions = computed<GraphRuleTransition[]>(
+  () => simulationReport.value?.ruleTransitions ?? []
+)
+const simulationActionProposals = computed<GraphActionProposal[]>(
+  () => simulationReport.value?.actionProposals ?? []
+)
+const canvasRuleViolationCount = computed(
+  () => displayGraph.value.nodes.filter(n => n.riskStatus === 'violation').length
+)
 const redlineBreachCount = computed(
   () =>
     simulationFacilities.value.filter(f => f.afterState === 'breach').length ||
+    simulationRuleTransitions.value.filter(r => r.afterState === 'violation').length ||
     simulationImpacts.value.filter(n => n.severity === 'critical').length
 )
 
@@ -2632,6 +3428,36 @@ const histogramGroups = computed<{ key: string; label: string; buckets: Histogra
   const nodes = canvasGraph.value.nodes
   const edges = canvasGraph.value.edges
   const total = Math.max(1, nodes.length)
+
+  // 0. Ontology Rule Verdict Buckets
+  const violationIds = nodes.filter(n => n.riskStatus === 'violation').map(n => n.id)
+  const missingIds = nodes.filter(n => n.riskStatus === 'missing_evidence').map(n => n.id)
+  const passIds = nodes
+    .filter(n => n.riskStatus !== 'violation' && n.riskStatus !== 'missing_evidence' && (n.ruleVerdicts?.length ?? 0) > 0)
+    .map(n => n.id)
+  const ruleBuckets: HistogramBucket[] = [
+    {
+      id: 'rule:violation',
+      label: '命中本体规则阻断/红线',
+      color: '#ba1a1a',
+      nodeIds: violationIds,
+      pct: Math.round((violationIds.length / total) * 100)
+    },
+    {
+      id: 'rule:missing',
+      label: '缺证停算待补件',
+      color: '#d97706',
+      nodeIds: missingIds,
+      pct: Math.round((missingIds.length / total) * 100)
+    },
+    {
+      id: 'rule:pass',
+      label: '本体规则核验通过',
+      color: '#059669',
+      nodeIds: passIds,
+      pct: Math.round((passIds.length / total) * 100)
+    }
+  ].filter(b => b.nodeIds.length > 0)
 
   // 1. Entity Type Buckets
   const byType = new Map<string, string[]>()
@@ -2731,6 +3557,7 @@ const histogramGroups = computed<{ key: string; label: string; buckets: Histogra
   ].filter(b => b.nodeIds.length > 0)
 
   return [
+    { key: 'rules', label: '本体规则实时判决', buckets: ruleBuckets },
     { key: 'types', label: `对象类型 (${nodes.length})`, buckets: typeBuckets },
     { key: 'roles', label: '关系与研判特征', buckets: roleBuckets },
     { key: 'scale', label: '资产 / 敞口规模', buckets: scaleBuckets }
@@ -2850,7 +3677,16 @@ const layoutGraph = computed<{
   const nodeBadges = new Map<string, { text: string; tone: PositionedNode['statusTone'] }>()
   let activeTone: 'default' | 'path' | 'cycle' | 'danger' = 'default'
 
-  if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
+  if (activeMode.value === 'expand') {
+    for (const n of rawNodes) {
+      if (n.primaryBadge) {
+        nodeBadges.set(n.id, {
+          text: n.primaryBadge,
+          tone: n.primaryBadge.startsWith('复核') ? 'cycle' : 'danger'
+        })
+      }
+    }
+  } else if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
     const p = pathResults.value[selectedPathIndex.value]!
     activeTone = 'path'
     p.nodeIds.forEach((id, idx) => {
@@ -2892,10 +3728,15 @@ const layoutGraph = computed<{
     nodeBadges.set(targetId, { text: '穿透目标', tone: 'path' })
     for (const h of penetrationHolders.value) {
       highlightNodes.add(h.holderId)
-      if (h.exceedsControlThreshold) {
+      if (h.humanControlVerified && h.exceedsControlThreshold) {
         nodeBadges.set(h.holderId, {
-          text: `实控 ${formatBps(h.totalBps)}`,
+          text: `穿透+实控 ${formatBps(h.totalBps)}`,
           tone: 'controller'
+        })
+      } else if (h.exceedsControlThreshold) {
+        nodeBadges.set(h.holderId, {
+          text: `穿透 ${formatBps(h.totalBps)}`,
+          tone: 'cycle'
         })
       } else {
         nodeBadges.set(h.holderId, { text: formatBps(h.totalBps), tone: 'path' })
@@ -2917,6 +3758,11 @@ const layoutGraph = computed<{
       const fac = facMap.get(imp.nodeId)
       if (imp.severity === 'source' || imp.hop === 0) {
         nodeBadges.set(imp.nodeId, { text: `冲击源${executedShockBadgeSuffix.value}`, tone: 'shock' })
+      } else if (fac?.afterState === 'pass' && simulatedActionSpec.value) {
+        nodeBadges.set(imp.nodeId, {
+          text: `修复通过 ${formatBps(fac.afterLtvBps)}`,
+          tone: 'path'
+        })
       } else if (imp.severity === 'critical' || fac?.afterState === 'breach') {
         nodeBadges.set(imp.nodeId, {
           text: fac ? `红线 ${formatBps(fac.afterLtvBps)}` : '突破红线',
@@ -2973,7 +3819,16 @@ const layoutGraph = computed<{
     canvasH = Math.max(cy + radius + 94, 100 + Math.min(others.length, 5) * 98)
   } else {
     const colOf = (n: GraphNode): number => {
-      if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
+      if (activeMode.value === 'expand') {
+    for (const n of rawNodes) {
+      if (n.primaryBadge) {
+        nodeBadges.set(n.id, {
+          text: n.primaryBadge,
+          tone: n.primaryBadge.startsWith('复核') ? 'cycle' : 'danger'
+        })
+      }
+    }
+  } else if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
         const idx = pathResults.value[selectedPathIndex.value]!.nodeIds.indexOf(n.id)
         if (idx >= 0) return idx
       }
@@ -3453,18 +4308,80 @@ function dropSingleRootNode(node: GraphNode) {
   activeMode.value = 'expand'
 }
 
-function nodesOfEntityType(entityType?: string): GraphNode[] {
-  if (!entityType) return selectableNodes.value
-  const list = selectableNodes.value.filter(n => n.entityType === entityType)
-  return list.length ? list : selectableNodes.value
+function interfaceLabelByName(name: string): string {
+  return skeletonInterfaces.value.find(i => i.name === name)?.label || name
 }
 
-function defaultRootForType(entityType?: string): string {
-  return nodesOfEntityType(entityType)[0]?.id || ''
+function interfacePropLabel(key: string): string {
+  return interfacePropLabels[key] || key
+}
+
+function templateContractLabel(tpl?: GraphTemplateSpec): string {
+  if (!tpl) return '授信关联主体'
+  if (tpl.rootInterface) {
+    return `◈ ${interfaceLabelByName(tpl.rootInterface)}`
+  }
+  return entityTypeLabel(tpl.rootEntityType || 'Organization')
+}
+
+function nodesForTemplate(tpl?: GraphTemplateSpec): GraphNode[] {
+  if (!tpl) return selectableNodes.value
+  if (tpl.rootInterface) {
+    const ifc = skeletonInterfaces.value.find(i => i.name === tpl.rootInterface)
+    const allowed = new Set(ifc?.implementers ?? [])
+    const matches = selectableNodes.value.filter(
+      n => allowed.has(n.entityType) || n.interfaces?.includes(tpl.rootInterface!)
+    )
+    return matches.length ? matches : selectableNodes.value
+  }
+  if (tpl.rootEntityType) {
+    const list = selectableNodes.value.filter(n => n.entityType === tpl.rootEntityType)
+    return list.length ? list : selectableNodes.value
+  }
+  return selectableNodes.value
+}
+
+function defaultRootForTemplate(tpl?: GraphTemplateSpec): string {
+  return nodesForTemplate(tpl)[0]?.id || ''
+}
+
+function openSkeletonView() {
+  if (selectedNode.value?.entityType) {
+    selectedSkeletonTypeKey.value = selectedNode.value.entityType
+    selectedSkeletonInterfaceName.value = ''
+  }
+  stageView.value = 'skeleton'
+}
+
+function selectSkeletonEntityType(key: string) {
+  selectedSkeletonInterfaceName.value = ''
+  selectedSkeletonTypeKey.value = key
+}
+
+function selectSkeletonInterface(name: string) {
+  selectedSkeletonInterfaceName.value = name
+}
+
+function filterInstancesBySkeletonType(entityType: string) {
+  stageView.value = 'canvas'
+  addNodesBarOpen.value = true
+  graphSaveBarOpen.value = false
+  exportBarOpen.value = false
+  nodeSearchTypeSpec.value = `type:${entityType}`
+  void runRemoteNodeSearch()
+}
+
+function filterInstancesBySkeletonInterface(ifaceName: string) {
+  stageView.value = 'canvas'
+  addNodesBarOpen.value = true
+  graphSaveBarOpen.value = false
+  exportBarOpen.value = false
+  nodeSearchTypeSpec.value = `iface:${ifaceName}`
+  void runRemoteNodeSearch()
 }
 
 async function applyGraphTemplate(tpl: GraphInstance) {
-  const rootId = templateTargetMap[tpl.id] || defaultRootForType(tpl.template?.rootEntityType)
+  const rootId = templateTargetMap[tpl.id] || defaultRootForTemplate(tpl.template)
   if (!rootId) return
   if (!confirmDiscardDirty('套用子图模板')) return
   cancelInFlightCanvasRequests()
@@ -3484,9 +4401,10 @@ async function applyGraphTemplate(tpl: GraphInstance) {
     draftGraphTitle.value = `${nodeLabelById(rootId)} · ${tpl.name}`
     clearModeResponses()
     activeMode.value = 'expand'
+    stageView.value = 'canvas'
     replaceCanvas(res.hydrated, [], [], false)
     baselineSignature.value = 'template-unsaved'
-    statusNotice.value = `已按模板「${tpl.name}」围绕 ${rootId} 实例化生成 ${res.hydrated.nodes.length} 节点子图，可继续裁剪并保存子图`
+    statusNotice.value = `已按模板「${tpl.name}」围绕 ${rootId} 实例化生成 ${res.hydrated.nodes.length} 个实体子图，并完成挂载规则求值`
   } catch (err) {
     if (hydrateAbort.signal.aborted || seq !== hydrateSeq) return
     reportError('套用子图模板失败', err)
@@ -3502,8 +4420,8 @@ function openGraphSaveModal(mode: 'branch' | 'template') {
   exportBarOpen.value = false
   graphFormShared.value = false
   if (mode === 'template') {
-    graphFormName.value = `${entityTypeLabel(templateRootType.value)} ${templateMaxHops.value} 跳研判模板`
-    graphFormDesc.value = '参数化多跳关联排查标准子图模板'
+    graphFormName.value = `${templateRootDisplayLabel.value.split(' ')[0]} ${templateMaxHops.value} 跳研判模板`
+    graphFormDesc.value = '基于本体类型/多态接口与关系骨架的参数化多跳排查模板'
   } else {
     graphFormName.value = currentInstance.value
       ? `${currentInstance.value.name} · 副本`
@@ -3555,16 +4473,23 @@ async function submitGraphSave() {
             description: graphFormDesc.value,
             kind: 'template' as const,
             shared: graphFormShared.value,
-            nodeIds: canvasGraph.value.nodes.slice(0, 1).map(n => n.id),
+            nodeIds: [],
             edgeIds: [],
             annotations: [],
             scenarios: [],
-            template: {
-              rootEntityType: templateRootType.value,
-              maxHops: templateMaxHops.value,
-              relations: selectedRelations.value,
-              direction: 'both' as GraphDirection
-            }
+            template: templateRootSpec.value.startsWith('iface:')
+              ? {
+                  rootInterface: templateRootSpec.value.slice(6),
+                  maxHops: templateMaxHops.value,
+                  relations: selectedRelations.value,
+                  direction: 'both' as GraphDirection
+                }
+              : {
+                  rootEntityType: templateRootSpec.value.replace(/^type:/, ''),
+                  maxHops: templateMaxHops.value,
+                  relations: selectedRelations.value,
+                  direction: 'both' as GraphDirection
+                }
           }
         : {
             name: graphFormName.value,
@@ -3656,13 +4581,16 @@ async function runRemoteNodeSearch() {
   searchAbort = new AbortController()
   searchingNodes.value = true
   try {
-    const res = await graphSearchNodes(nodeSearchKeyword.value, '', searchAbort.signal)
+    const spec = nodeSearchTypeSpec.value
+    const entityType = spec.startsWith('type:') ? spec.slice(5) : ''
+    const ifaceName = spec.startsWith('iface:') ? spec.slice(6) : ''
+    const res = await graphSearchNodes(nodeSearchKeyword.value, entityType, ifaceName, searchAbort.signal)
     if (seq !== searchSeq) return
     remoteSearchedNodes.value = res.nodes
     if (res.nodes[0]) addEntityId.value = res.nodes[0].id
   } catch (err) {
     if (searchAbort.signal.aborted || seq !== searchSeq) return
-    reportError('检索实体失败', err)
+    reportError('检索本体实体失败', err)
   } finally {
     if (seq === searchSeq) searchingNodes.value = false
   }
@@ -3805,15 +4733,25 @@ function applyHistogramFilter(mode: 'keep' | 'remove') {
   }
 }
 
+function syncShockPropertyForEntity() {
+  const props = shockEntityNumericProps.value
+  if (!props.length) return
+  if (!props.some(p => p.key === shockPropertyKey.value)) {
+    shockPropertyKey.value = props[0]!.key
+  }
+}
+
 // Saved Subgraph Scenarios
 function runSavedScenario(sc: GraphSavedScenario) {
   activeSavedScenarioId.value = sc.id
   activeMode.value = 'simulate'
   leftTab.value = 'compute'
+  simulatedActionSpec.value = null
   shockMaxHops.value = sc.maxHops || 3
-  if (sc.shockKind === 'collateral') {
+  if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
     shockKind.value = 'collateral'
     shockEntityId.value = sc.entityId
+    shockPropertyKey.value = sc.property || 'appraised_value_fen'
     shockDeltaPct.value = Math.round((sc.deltaPctBps ?? -2500) / 100)
   } else {
     shockKind.value = 'contagion'
@@ -3827,25 +4765,31 @@ function pinCurrentSimulationAsScenario() {
   if (!simulationReport.value) return
   recordUndoPoint()
   const id = `SCEN_${Date.now()}`
-  const isCol = shockKind.value === 'collateral'
-  const entityId = isCol ? shockEntityId.value : shockContagionEntityId.value
-  const label = isCol
-    ? `${nodeLabelById(entityId)}折价 ${shockDeltaPct.value}%`
+  const snap = lastExecutedSimSnapshot.value
+  const isProp = snap ? snap.shockKind === 'property' : shockKind.value === 'collateral'
+  const entityId = snap ? snap.entityId : isProp ? shockEntityId.value : shockContagionEntityId.value
+  const propKey = snap?.property || shockPropertyKey.value
+  const deltaBps = snap?.deltaPctBps ?? Math.round(shockDeltaPct.value * 100)
+  const pct = Math.round(deltaBps / 100)
+  const hops = snap?.maxHops ?? shockMaxHops.value
+  const propLabel = isProp ? entityPropertyLabel(nodeTypeById(entityId), propKey) : ''
+  const label = isProp
+    ? `${nodeLabelById(entityId)}${propLabel} ${pct}%`
     : `${nodeLabelById(entityId)}违约传染`
   canvasScenarios.value = [
     ...canvasScenarios.value,
     {
       id,
       name: label.slice(0, 60),
-      shockKind: shockKind.value,
+      shockKind: isProp ? 'property' : 'contagion',
       entityId,
-      property: isCol ? 'appraised_value_fen' : undefined,
-      deltaPctBps: isCol ? Math.round(shockDeltaPct.value * 100) : undefined,
-      maxHops: shockMaxHops.value
+      property: isProp ? propKey : undefined,
+      deltaPctBps: isProp ? deltaBps : undefined,
+      maxHops: hops
     }
   ]
   activeSavedScenarioId.value = id
-  statusNotice.value = `已将情景「${label}」挂载至当前子图，点击顶部「保存版本 / 保存子图」即可持久化入库`
+  statusNotice.value = `已将假设情景「${label}」挂载至当前子图，点击顶部「保存版本 / 保存子图」即可持久化`
 }
 
 function removeSavedScenario(id: string) {
@@ -3981,33 +4925,21 @@ function compactEdgeMetric(e: GraphEdge): string {
   return ''
 }
 
+function relationPropertyMeta(relType: string, key: string): SkeletonPropertyMeta | undefined {
+  return skeletonRelations.value.find(r => r.key === relType)?.properties.find(p => p.key === key)
+}
+
 function summarizeEdgePayload(e: GraphEdge): string {
   const parts: string[] = []
-  const bps =
-    numProp(e.properties, 'share_bps') ??
-    numProp(e.properties, 'equity_bps') ??
-    numProp(e.properties, 'beneficial_bps')
-  if (bps !== undefined) parts.push(`比例 ${formatBps(bps)} (${bps} bps)`)
-
-  const fen =
-    numProp(e.properties, 'guarantee_amount_fen') ??
-    numProp(e.properties, 'amount_fen')
-  if (fen !== undefined) parts.push(`金额 ${formatFenToWan(fen)}`)
-
   if (e.properties) {
     for (const [k, v] of Object.entries(e.properties)) {
-      if (
-        ['share_bps', 'equity_bps', 'beneficial_bps', 'guarantee_amount_fen', 'amount_fen'].includes(k) ||
-        v === null ||
-        v === undefined ||
-        v === ''
-      ) {
-        continue
-      }
-      parts.push(`${k}: ${formatGraphValue(k, v)}`)
+      if (v === null || v === undefined || v === '') continue
+      const meta = relationPropertyMeta(e.relationType, k)
+      const label = meta?.label || propLabels[k] || k
+      parts.push(`${label} ${formatGraphValue(k, v, meta?.type)}`)
     }
   }
-  return parts.length ? parts.join(' · ') : '—'
+  return parts.length ? parts.join(' · ') : '已核准关联契约'
 }
 
 function numProp(props: Record<string, unknown> | undefined, key: string): number | undefined {
@@ -4112,13 +5044,67 @@ function formatPenetrationFormula(p: GraphPenetrationPath): string {
   return formatBps(p.effectiveBps)
 }
 
-function humanizePropKey(key: string): string {
-  return propLabels[key] || key
+function entityPropertyMeta(entityType: string, key: string): SkeletonPropertyMeta | undefined {
+  return skeletonEntityTypes.value.find(e => e.key === entityType)?.properties.find(p => p.key === key)
+}
+
+function entityPropertyLabel(entityType: string, key: string): string {
+  return entityPropertyMeta(entityType, key)?.label || propLabels[key] || key
+}
+
+function formatEntityPropertyValue(entityType: string, key: string, val: unknown): string {
+  const meta = entityPropertyMeta(entityType, key)
+  return formatGraphValue(key, val, meta?.type)
+}
+
+function ruleStateLabel(state: string, severity?: string): string {
+  switch (state) {
+    case 'violation':
+      if (severity === 'HIGH_REDLINE') return '红线拦截'
+      if (severity === 'BLOCK_APPROVAL') return '阻断审批'
+      return '规则阻断'
+    case 'pass':
+      return '核验通过'
+    case 'missing_evidence':
+      return '缺证停算'
+    case 'inactive_draft':
+      return '待激活草稿'
+    default:
+      return state
+  }
+}
+
+function ruleStateBadgeClass(state: string): string {
+  switch (state) {
+    case 'violation':
+      return 'danger'
+    case 'pass':
+      return 'safe'
+    case 'missing_evidence':
+      return 'warn'
+    default:
+      return 'muted'
+  }
+}
+
+function sceneLinkForEntity(entityType: string, recordId: string) {
+  const match = matchingPublishedScenes(entityType)[0]
+  if (!match) return undefined
+  return {
+    name: 'CognitiveSceneViewPublished',
+    params: { viewId: match.id },
+    query: {
+      ...workspaceQuery(route.query),
+      base: scenes.value?.base || overview.value?.base,
+      revision: match.published_revision,
+      record: recordId
+    }
+  }
 }
 
 function sortedNodeProperties(node: GraphNode): [string, unknown][] {
   return Object.entries(node.properties || {})
-    .filter(([, v]) => v !== null && v !== undefined && v !== '')
+    .filter(([k, v]) => k !== 'provenance' && k !== 'evidence' && v !== null && v !== undefined && v !== '' && typeof v !== 'object')
     .sort(([a], [b]) => a.localeCompare(b))
 }
 
@@ -4353,11 +5339,14 @@ function applyCyclePreset(kind: 'guarantee' | 'control') {
 function applyShockPreset(preset: 'collateral_haircut' | 'guarantor_distress') {
   activeShockPreset.value = preset
   activeSavedScenarioId.value = ''
+  simulatedActionSpec.value = null
   if (preset === 'collateral_haircut') {
-    const asset = collateralNodes.value[0]
+    const asset = collateralNodes.value[0] || numericShockCandidateNodes.value[0]
     if (asset) {
       shockKind.value = 'collateral'
       shockEntityId.value = asset.id
+      shockPropertyKey.value = 'appraised_value_fen'
+      syncShockPropertyForEntity()
       shockDeltaPct.value = -25
       shockMaxHops.value = 3
       void executeSimulate()
@@ -4384,8 +5373,15 @@ function hydrateDefaults(data: GraphOverview) {
   } else if (allRels.length) {
     cycleRelations.value = allRels.slice()
   }
-  if (data.entityTypes?.[0] && !data.entityTypes.some(e => e.key === templateRootType.value)) {
-    templateRootType.value = data.entityTypes[0].key
+  if (data.skeleton?.interfaces?.[0]) {
+    templateRootSpec.value = `iface:${data.skeleton.interfaces[0].name}`
+  } else if (data.entityTypes?.[0]) {
+    templateRootSpec.value = `type:${data.entityTypes[0].key}`
+  }
+  if (data.skeleton?.entityTypes?.[0]) {
+    selectedSkeletonTypeKey.value =
+      data.skeleton.entityTypes.find(e => e.key === 'Organization')?.key ||
+      data.skeleton.entityTypes[0].key
   }
 
   const nodes = data.initialGraph?.nodes?.length ? data.initialGraph.nodes : data.seedNodes ?? []
@@ -4401,7 +5397,10 @@ function hydrateDefaults(data: GraphOverview) {
   if (!pathSourceId.value) pathSourceId.value = persons[0]?.id || orgs[1]?.id || nodes[0]?.id || ''
   if (!pathTargetId.value) pathTargetId.value = facilities[0]?.id || orgs[0]?.id || nodes[1]?.id || ''
   if (!penetrateTargetId.value) penetrateTargetId.value = orgs[0]?.id || ''
-  if (!shockEntityId.value) shockEntityId.value = collaterals[0]?.id || ''
+  if (!shockEntityId.value) {
+    shockEntityId.value = collaterals[0]?.id || ''
+    syncShockPropertyForEntity()
+  }
   if (!shockContagionEntityId.value) shockContagionEntityId.value = orgs[1]?.id || orgs[0]?.id || nodes[0]?.id || ''
   if (!addEntityId.value) addEntityId.value = nodes[0]?.id || ''
 
@@ -4483,11 +5482,11 @@ async function loadOverview() {
 }
 
 async function refreshCurrentFacts() {
-  if (!confirmDiscardDirty('重新水合最新事实')) return
+  if (!confirmDiscardDirty('重新同步本体事实')) return
   if (currentInstance.value) {
     await refreshGraphsList()
     await openSubgraphInstance(currentInstance.value.id, currentInstance.value.revision, true)
-    statusNotice.value = '已从数据库重新水合当前子图最新属性与核准关系'
+    statusNotice.value = '已同步当前子图最新本体实体属性、核准关系与规则判决'
     return
   }
   await loadOverview()
@@ -4510,6 +5509,20 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     modeResponses[req.mode] = resp
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
+      simulatedActionSpec.value = payload.actionSimulation ?? null
+      lastExecutedSimSnapshot.value = payload.shock
+        ? {
+            shockKind: 'property',
+            entityId: payload.shock.entityId,
+            property: payload.shock.property,
+            deltaPctBps: payload.shock.deltaPctBps,
+            maxHops: payload.maxHops ?? shockMaxHops.value
+          }
+        : {
+            shockKind: 'contagion',
+            entityId: payload.seedIds?.[0] ?? shockContagionEntityId.value,
+            maxHops: payload.maxHops ?? shockMaxHops.value
+          }
     }
     if (req.mode === 'expand') {
       if (expandMergeIntoCanvas.value) {
@@ -4622,7 +5635,36 @@ function executePenetrate() {
   })
 }
 
-function executeSimulate() {
+function simulateOntologyAction(prop: GraphActionProposal) {
+  executeSimulate({
+    actionId: prop.actionId,
+    targetId: prop.targetId,
+    parameters: prop.suggestedParameters
+  })
+}
+
+function clearSimulatedAction() {
+  executeSimulate(null)
+}
+
+function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandidate) {
+  activeMode.value = 'simulate'
+  stageView.value = 'canvas'
+  leftTab.value = 'compute'
+  if (shockKind.value === 'collateral' && !shockEntityId.value) {
+    shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
+    syncShockPropertyForEntity()
+  }
+  executeSimulate({
+    actionId: act.actionId,
+    targetId: node.id,
+    parameters: act.suggestedParameters
+  })
+}
+
+function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
+  const activeAction =
+    actionOverride === undefined ? undefined : actionOverride === null ? undefined : actionOverride
   if (shockKind.value === 'collateral') {
     const suffix = ` ${shockDeltaPct.value}%`
     void runQuery(
@@ -4631,9 +5673,10 @@ function executeSimulate() {
         maxHops: shockMaxHops.value,
         shock: {
           entityId: shockEntityId.value,
-          property: 'appraised_value_fen',
+          property: shockPropertyKey.value || 'appraised_value_fen',
           deltaPctBps: Math.round(shockDeltaPct.value * 100)
-        }
+        },
+        actionSimulation: activeAction
       },
       suffix
     )
@@ -4647,7 +5690,8 @@ function executeSimulate() {
         objectSet: {
           id: shockSetAsset.value.id,
           revision: shockSetAsset.value.revision
-        }
+        },
+        actionSimulation: activeAction
       },
       ''
     )
@@ -4657,7 +5701,8 @@ function executeSimulate() {
     {
       mode: 'simulate',
       maxHops: shockMaxHops.value,
-      seedIds: [shockContagionEntityId.value]
+      seedIds: [shockContagionEntityId.value],
+      actionSimulation: activeAction
     },
     ''
   )
@@ -4757,10 +5802,10 @@ async function openSceneDrawerForNode(node: GraphNode) {
     }
     const fields: SceneField[] = sortedNodeProperties(node).map(([k, v]) => ({
       path: k,
-      label: humanizePropKey(k),
-      type: k.endsWith('_fen') ? 'money_fen' : k.endsWith('_bps') ? 'rate_bps' : typeof v === 'number' ? 'number' : 'string',
+      label: entityPropertyLabel(node.entityType, k),
+      type: entityPropertyMeta(node.entityType, k)?.type || (k.endsWith('_fen') ? 'money_fen' : k.endsWith('_bps') ? 'rate_bps' : typeof v === 'number' ? 'number' : 'string'),
       required: false,
-      group: '实例属性事实'
+      group: '本体实体属性契约'
     }))
     const fieldPaths = fields.map(f => f.path)
     const syntheticView: SceneView = {
@@ -4848,9 +5893,12 @@ watch(
     } else if (!has(penetrateTargetId.value)) {
       penetrateTargetId.value = candidates[0]!.id
     }
-    const collats = candidates.filter(n => n.entityType === 'CollateralAsset')
-    if (collats.length && !collats.some(n => n.id === shockEntityId.value)) {
-      shockEntityId.value = collats[0]!.id
+    const numericCands = candidates.filter(n =>
+      numericPropsForEntityType(n.entityType).some(p => typeof n.properties?.[p.key] === 'number')
+    )
+    if (numericCands.length && !numericCands.some(n => n.id === shockEntityId.value)) {
+      shockEntityId.value = numericCands[0]!.id
+      syncShockPropertyForEntity()
     }
     if (!has(shockContagionEntityId.value)) {
       shockContagionEntityId.value = candidates[0]!.id
@@ -7323,5 +8371,324 @@ onBeforeUnmount(() => {
   flex: 1;
   overflow-y: auto;
   padding: 14px 18px 24px;
+}
+
+/* V3 Ontology Dual-Layer T-Box Skeleton, Rule Verdicts, Interface Chips & Action Sandbox */
+.gr-skeleton-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--gr-surface);
+}
+
+.gr-skeleton-summary {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--gr-border);
+  background: var(--gr-surface-low);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  .gr-sk-domain {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    strong {
+      font-size: 12.5px;
+    }
+
+    code {
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--gr-primary-tint);
+      color: var(--gr-primary-deep);
+      font-family: var(--gr-mono);
+      font-size: 11px;
+    }
+  }
+
+  .gr-sk-counts {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--gr-muted);
+
+    b {
+      color: var(--gr-ink);
+      font-family: var(--gr-mono);
+    }
+  }
+}
+
+.gr-skeleton-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.85fr);
+  overflow: hidden;
+}
+
+.gr-skeleton-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  background: radial-gradient(circle, #dbe3ef 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.gr-skeleton-detail {
+  border-left: 1px solid var(--gr-border);
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--gr-surface);
+}
+
+.gr-sk-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+
+  h4 {
+    margin: 2px 0 0;
+    font-size: 14px;
+  }
+}
+
+.gr-sk-chip-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gr-sk-asset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-sk-asset-item {
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--gr-border);
+  background: var(--gr-surface-low);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  code {
+    font-family: var(--gr-mono);
+    font-size: 10.5px;
+    color: var(--gr-muted);
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    font-size: 11px;
+    color: var(--gr-muted);
+    line-height: 1.45;
+  }
+}
+
+.gr-sk-asset-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+
+  strong {
+    font-size: 11.5px;
+  }
+}
+
+.gr-chip-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.gr-iface-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.clickable {
+    cursor: pointer;
+
+    &:hover {
+      background: #dbeafe;
+    }
+  }
+
+  &.mini {
+    margin-left: 5px;
+    padding: 1px 6px;
+    font-size: 10px;
+  }
+}
+
+.gr-prop-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--gr-surface-low);
+  border: 1px solid var(--gr-border);
+  color: var(--gr-ink);
+  font-size: 11px;
+
+  &.pk {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+    font-weight: 600;
+  }
+}
+
+.gr-inline-metric {
+  margin-left: 6px;
+  font-family: var(--gr-mono);
+  font-size: 11px;
+  color: var(--gr-muted);
+}
+
+.gr-onto-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gr-onto-card {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--gr-border);
+  background: var(--gr-surface-low);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &.state-violation {
+    border-color: #fca5a5;
+    background: #fef2f2;
+  }
+
+  &.state-missing_evidence {
+    border-color: #fcd34d;
+    background: #fffbeb;
+  }
+
+  &.action-ready {
+    border-color: #bfdbfe;
+    background: #f5f8ff;
+  }
+
+  small {
+    font-size: 11.5px;
+    color: var(--gr-muted);
+    line-height: 1.45;
+  }
+}
+
+.gr-onto-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+
+  strong {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+.gr-onto-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.crimson-dd {
+  color: var(--gr-danger) !important;
+}
+
+.gr-verdict-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.gr-action-proposals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gr-action-prop-card {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  &.resolved {
+    border-color: #6ee7b7;
+    background: #ecfdf5;
+  }
+}
+
+.gr-action-prop-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  small {
+    font-family: var(--gr-mono);
+    font-size: 11.5px;
+    color: var(--gr-muted);
+  }
+}
+
+.gr-action-prop-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+@container (max-width: 860px) {
+  .gr-skeleton-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gr-skeleton-detail {
+    border-left: 0;
+    border-top: 1px solid var(--gr-border);
+  }
 }
 </style>
