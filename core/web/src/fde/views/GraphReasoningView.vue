@@ -41,11 +41,11 @@
               v{{ currentInstance.revision }} · 历史快照 (最新 v{{ latestInstanceRevision }})
             </template>
             <template v-else>
-              v{{ currentInstance.revision }} · {{ isCanvasDirty ? '已修改' : '已落库' }}
+              v{{ currentInstance.revision }} · {{ isCanvasDirty ? '已修改' : '已保存' }}
             </template>
           </span>
           <span v-else class="gr-rev-pill" :class="{ dirty: isCanvasDirty }">
-            未落库草稿
+            未保存
           </span>
 
           <span v-if="currentInstance" class="gr-share-pill">
@@ -85,30 +85,6 @@
             ＋ 新建子图
           </button>
         </div>
-      </div>
-
-      <!-- 5-Item Segmented Mode Switcher -->
-      <div
-        class="gr-mode-switcher"
-        role="tablist"
-        aria-label="图谱推演模式"
-        @keydown="onModeTabKeydown"
-      >
-        <button
-          v-for="tab in modeTabs"
-          :id="`gr-mode-tab-${tab.key}`"
-          :key="tab.key"
-          type="button"
-          role="tab"
-          class="gr-mode-btn"
-          :class="{ active: activeMode === tab.key }"
-          :aria-selected="activeMode === tab.key"
-          aria-controls="gr-results-panel"
-          :tabindex="activeMode === tab.key ? 0 : -1"
-          @click="switchMode(tab.key)"
-        >
-          {{ tab.shortLabel }}
-        </button>
       </div>
 
       <div class="gr-top-actions">
@@ -268,80 +244,18 @@
       </div>
     </div>
 
-    <!-- Inline Add Entity / Object Set to Current Subgraph Bar -->
-    <div v-if="addNodesBarOpen" class="gr-modal-bar" role="region" aria-label="向当前子图追加本体实体或对象集">
-      <div class="gr-export-fields">
-        <label>
-          <span>本体类型 / 多态接口</span>
-          <select v-model="nodeSearchTypeSpec" aria-label="按本体类型或接口筛选" @change="runRemoteNodeSearch">
-            <option value="">全部本体类型</option>
-            <optgroup v-if="skeletonInterfaces.length" label="多态本体接口 (Interface)">
-              <option v-for="ifc in skeletonInterfaces" :key="`iface:${ifc.name}`" :value="`iface:${ifc.name}`">
-                ◈ {{ ifc.label }} ({{ ifc.count }})
-              </option>
-            </optgroup>
-            <optgroup label="实体对象类型 (ObjectType)">
-              <option v-for="et in overview?.entityTypes ?? []" :key="`type:${et.key}`" :value="`type:${et.key}`">
-                {{ et.label }} ({{ et.count }})
-              </option>
-            </optgroup>
-          </select>
-        </label>
-        <label class="grow">
-          <span>按名称或标识检索本体实体</span>
-          <div class="gr-inline-search">
-            <input
-              v-model.trim="nodeSearchKeyword"
-              type="search"
-              placeholder="输入实体标识或名称（如 ORG-C、星桥、林乙）…"
-              aria-label="检索本体实体"
-              @keydown.enter.prevent="runRemoteNodeSearch"
-            />
-            <button type="button" class="gr-action-btn compact" :disabled="searchingNodes" @click="runRemoteNodeSearch">
-              {{ searchingNodes ? '检索中…' : '检索' }}
-            </button>
-          </div>
-        </label>
-        <label class="grow">
-          <span>选择本体实体追加至画布</span>
-          <div class="gr-inline-search">
-            <select v-model="addEntityId" aria-label="选择要追加的实体">
-              <option v-for="n in candidateSearchNodes" :key="n.id" :value="n.id">
-                {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }}){{ n.primaryBadge ? ` [${n.primaryBadge}]` : '' }}
-              </option>
-            </select>
-            <button
-              type="button"
-              class="gr-primary-btn compact"
-              :disabled="!addEntityId"
-              @click="appendSingleEntityToCanvas"
-            >
-              ＋ 追加实体
-            </button>
-          </div>
-        </label>
-        <label v-if="availableSets.length" class="grow">
-          <span>或整批并入已保存对象集</span>
-          <div class="gr-inline-search">
-            <select v-model="appendSetKey" aria-label="选择要并入的对象集">
-              <option value="">选择对象集…</option>
-              <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
-                {{ a.name }} · v{{ a.revision }}
-              </option>
-            </select>
-            <button
-              type="button"
-              class="gr-primary-btn compact"
-              :disabled="!appendSetKey || runningQuery"
-              @click="appendObjectSetToCanvas"
-            >
-              ＋ 并入对象集
-            </button>
-          </div>
-        </label>
-        <button type="button" class="gr-action-btn compact" @click="addNodesBarOpen = false">收起</button>
-      </div>
-    </div>
+    <GraphObjectPicker
+      v-if="overview && pickerType !== null"
+      :overview="overview"
+      :nodes="canvasGraph.nodes"
+      :initial-type="pickerType"
+      :color="entityColor"
+      :tint="entityTintBg"
+      :type-label="entityTypeLabel"
+      @close="pickerType = null"
+      @add="addObjects"
+      @import-set="appendObjectSetToCanvas"
+    />
 
     <!-- Inline Save-as-Object-Set Bar -->
     <div v-if="exportBarOpen" class="gr-modal-bar" role="region" aria-label="另存为对象集">
@@ -395,8 +309,8 @@
     </div>
 
     <!-- 2. Main 3-Column Full-Bleed Workbench Body -->
-    <div v-else-if="overview" class="gr-workbench">
-      <!-- LEFT COLUMN (280px): 3-Tab Rail (子图库 | 直方图过滤 | 推演算法) -->
+    <div v-else-if="overview" class="gr-workbench" :class="{ vacant: !selectedNode }">
+      <!-- LEFT COLUMN (280px): 3-Tab Rail (子图库 | 筛选 | 分析) -->
       <aside class="gr-left-rail" aria-label="子图管理与推演控制栏">
         <div class="gr-rail-tabs" role="tablist" aria-label="左栏工具面板">
           <button
@@ -415,7 +329,7 @@
             :class="{ active: leftTab === 'histogram' }"
             @click="leftTab = 'histogram'"
           >
-            直方图过滤
+            筛选
           </button>
           <button
             type="button"
@@ -424,7 +338,7 @@
             :class="{ active: leftTab === 'compute' }"
             @click="leftTab = 'compute'"
           >
-            推演算法
+            分析
           </button>
         </div>
 
@@ -437,7 +351,7 @@
             </div>
 
             <p v-if="!instanceGraphs.length" class="gr-hint">
-              当前暂无已落库子图实例，可在画布裁剪后点击顶部「保存子图」持久化。
+              暂无子图。添加对象后即可保存。
             </p>
             <div v-else class="gr-lib-cards">
               <button
@@ -488,7 +402,7 @@
 
           <div class="gr-lib-section">
             <div class="gr-label-line">
-              <span class="gr-section-kicker">参数化子图模板 (Templates)</span>
+              <span class="gr-section-kicker">子图模板</span>
               <code class="gr-val-pill">{{ templateGraphs.length }}</code>
             </div>
 
@@ -502,7 +416,7 @@
                   <code>v{{ tpl.revision }}</code>
                 </div>
                 <small>
-                  根契约: {{ templateContractLabel(tpl.template) }} ·
+                  起点 · {{ templateContractLabel(tpl.template) }} ·
                   展开 {{ tpl.template?.maxHops || 2 }} 跳
                 </small>
                 <small v-if="tpl.template?.boundRuleIds?.length || tpl.template?.boundFunctionIds?.length">
@@ -540,11 +454,10 @@
         <template v-else-if="leftTab === 'histogram'">
           <div class="gr-rail-scroll">
             <div class="gr-rail-head">
-              <h2>当前子图属性直方图</h2>
-              <code>HISTOGRAM</code>
+              <h2>筛选画布对象</h2>
             </div>
             <p class="gr-hint">
-              勾选一个或多个分布桶，对当前画布节点执行「仅保留 (Filter to)」或「剔除 (Filter out)」，支持撤销。
+              {{ canvasGraph.nodes.length ? '匹配任一条件的对象都会选中，操作可撤销。' : '先在画布中添加对象。' }}
             </p>
 
             <div v-for="group in histogramGroups" :key="group.key" class="gr-hist-group">
@@ -582,7 +495,7 @@
                   :disabled="!histogramMatchedNodeIds.size"
                   @click="applyHistogramFilter('keep')"
                 >
-                  仅保留 Filter to
+                  仅保留
                 </button>
                 <button
                   type="button"
@@ -590,7 +503,7 @@
                   :disabled="!histogramMatchedNodeIds.size"
                   @click="applyHistogramFilter('remove')"
                 >
-                  从子图剔除 Filter out
+                  移出画布
                 </button>
               </div>
             </div>
@@ -600,6 +513,29 @@
         <!-- Left Tab 3: Deterministic Graph Reasoning Algorithms -->
         <template v-else>
           <div class="gr-rail-scroll">
+            <!-- 5-Item Segmented Mode Switcher -->
+            <div
+              class="gr-mode-switcher"
+              role="tablist"
+              aria-label="图谱推演模式"
+              @keydown="onModeTabKeydown"
+            >
+              <button
+                v-for="tab in modeTabs"
+                :id="`gr-mode-tab-${tab.key}`"
+                :key="tab.key"
+                type="button"
+                role="tab"
+                class="gr-mode-btn"
+                :class="{ active: activeMode === tab.key }"
+                :aria-selected="activeMode === tab.key"
+                aria-controls="gr-results-panel"
+                :tabindex="activeMode === tab.key ? 0 : -1"
+                @click="switchMode(tab.key)"
+              >
+                {{ tab.shortLabel }}
+              </button>
+            </div>
             <!-- Reasoning Scope Selector (Current Subgraph vs Whole Domain Ontology) -->
             <div v-if="activeMode !== 'expand'" class="gr-control-group">
               <span class="gr-label">推演实体边界</span>
@@ -1134,28 +1070,13 @@
           <!-- Vertex-Style Incremental Canvas Action & Status Toolbar -->
           <div class="gr-canvas-toolbar" aria-label="子图增量编辑与视图工具栏">
             <div class="gr-canvas-edit-group">
-              <button type="button" class="gr-tool-pill accent" @click="toggleAddNodesBar">
-                ＋ 追加实体/对象集
+              <button type="button" v-if="displayGraph.nodes.length || stageView !== 'canvas'" class="gr-primary-btn compact" :disabled="runningQuery" @click="openPicker()">
+                ＋ 添加对象
               </button>
-              <button
-                type="button"
-                class="gr-tool-pill"
-                :disabled="!selectedNodeId || runningQuery"
-                title="围绕当前选中实体按本体关系展开 1 跳并增量并入子图"
-                @click="incrementalExpandSelectedNode"
-              >
-                ⊕ 增量展开 (+1跳)
-              </button>
-              <button
-                type="button"
-                class="gr-tool-pill danger-hover"
-                :disabled="!selectedNodeId || canvasGraph.nodes.length <= 1"
-                title="从当前研判子图移除选中实体（不修改本体实例事实）"
-                @click="removeSelectedNodeFromSubgraph"
-              >
-                ✕ 移出子图
-              </button>
-              <div class="gr-undo-group" role="group" aria-label="撤销与重做">
+              <button v-if="selectedNode" type="button" class="gr-tool-pill" :disabled="runningQuery"
+                @click="showAround($event, selectedNode.id)">探索关联 ▾</button>
+              <button v-if="activeMode !== 'expand'" class="gr-tool-pill" @click="switchMode('expand')">返回画布</button>
+              <div v-if="undoStack.length || redoStack.length" class="gr-undo-group" role="group" aria-label="撤销与重做">
                 <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" @click="undoCanvas">
                   ↶ 撤销
                 </button>
@@ -1174,12 +1095,11 @@
             </div>
 
             <div class="gr-canvas-view-group">
-              <div class="gr-stats-pill">
+              <div v-if="displayGraph.nodes.length" class="gr-stats-pill">
                 <span>子图 <strong>{{ displayGraph.nodes.length }}</strong> 实体</span>
                 <i>·</i>
                 <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
-                <i>·</i>
-                <span class="hydrate-ok">● 本体实时求值</span>
+
                 <template v-if="canvasRuleViolationCount > 0 && activeMode === 'expand'">
                   <i>·</i>
                   <span class="breach-stat">规则阻断 <strong>{{ canvasRuleViolationCount }}</strong></span>
@@ -1218,7 +1138,7 @@
                 </button>
               </div>
 
-              <div v-if="stageView === 'canvas'" class="gr-zoom-pill">
+              <div v-if="stageView === 'canvas' && displayGraph.nodes.length" class="gr-zoom-pill">
                 <button type="button" aria-label="缩小画布" @click="adjustZoom(-0.15)">−</button>
                 <button type="button" aria-label="重置画布缩放与平移" @click="resetCanvasViewport">
                   {{ Math.round(zoom * 100) }}%
@@ -1249,42 +1169,21 @@
           >
             <div v-if="!displayGraph.nodes.length" class="gr-empty-canvas" @pointerdown.stop>
               <div class="gr-empty-card">
-                <h3>空白研判子图已就绪</h3>
-                <p>
-                  当前画布为 <strong>0 节点 · 0 边</strong>。你可以先放入单个起始主体按关系逐跳探测（Search Around），或按左栏条件一键展开多跳邻域。
-                </p>
+                <h3>开始图谱探索</h3>
+                <p>添加对象或对象集，再从节点展开关联。</p>
                 <div class="gr-empty-actions">
-                  <button type="button" class="gr-primary-btn compact" @click="openAddNodesFromEmpty">
-                    ＋ 检索添加起始对象
-                  </button>
-                  <button
-                    v-if="primarySeedId"
-                    type="button"
-                    class="gr-action-btn compact"
-                    :disabled="runningQuery || !selectedRelations.length"
-                    @click="executeExpand"
-                  >
-                    ▷ 从 {{ primarySeedId }} 展开 {{ maxHops }} 跳
-                  </button>
-                  <button
-                    v-if="templateGraphs.length"
-                    type="button"
-                    class="gr-action-btn compact"
-                    @click="leftTab = 'library'"
-                  >
-                    ❖ 套用子图模板
-                  </button>
+                  <button type="button" class="gr-primary-btn" :disabled="runningQuery" @click="openPicker()">＋ 添加对象</button>
                 </div>
                 <div v-if="quickRootCandidates.length" class="gr-empty-seeds">
-                  <span>快速放入单个根实体：</span>
+                  <span>快速开始</span>
                   <button
                     v-for="cand in quickRootCandidates"
                     :key="cand.id"
                     type="button"
                     class="gr-seed-quick-chip"
-                    @click="dropSingleRootNode(cand)"
+                    :disabled="runningQuery" @click="addObjects([cand])"
                   >
-                    ＋ {{ cand.id }} · {{ cand.label }}
+                    <i :style="{ background: entityColor(cand.entityType) }" /> {{ cand.label }}
                   </button>
                 </div>
               </div>
@@ -1369,6 +1268,7 @@
                   :aria-label="`选择或拖拽节点 ${node.id} ${node.label}`"
                   @pointerdown.stop="onNodePointerDown($event, node)"
                   @click="onNodeClick(node.id)"
+                  @contextmenu.prevent.stop="showAround($event, node.id)"
                   @keydown.enter.prevent="selectNode(node.id)"
                   @keydown.space.prevent="selectNode(node.id)"
                 >
@@ -1787,7 +1687,7 @@
           </div>
 
           <!-- Bottom Floating Compact Legend Bar -->
-          <footer v-if="stageView === 'canvas'" class="gr-legend-bar" aria-label="图例">
+          <footer v-if="stageView === 'canvas' && displayGraph.nodes.length" class="gr-legend-bar" aria-label="图例">
             <div class="gr-legend-items">
               <span v-for="et in legendEntityTypes" :key="et.key" class="gr-legend-item">
                 <i class="dot" :style="{ background: entityColor(et.key) }" />
@@ -1808,6 +1708,7 @@
 
         <!-- Draggable Horizontal Splitter Between Graph Preview Canvas & Fixed-Height Bottom Table -->
         <div
+          v-show="displayGraph.nodes.length || activeMode !== 'expand'"
           class="gr-split-resizer"
           :class="{ resizing: isResizingSplit }"
           role="separator"
@@ -1831,6 +1732,7 @@
 
         <!-- Bottom Half: Fixed-Height Scrollable Saved Scenarios Strip + Mode Evidence Panel -->
         <section
+          v-show="displayGraph.nodes.length || activeMode !== 'expand'"
           id="gr-results-panel"
           class="gr-results"
           :class="{ collapsed: resultsCollapsed }"
@@ -2359,8 +2261,7 @@
       </div>
 
       <!-- RIGHT COLUMN (292px): Ontology Entity Inspector (Rules -> Functions & Interfaces -> Actions -> Notes & Properties) -->
-      <aside class="gr-right-rail" aria-label="本体实体推理检视面板">
-        <template v-if="selectedNode">
+      <aside v-if="selectedNode" class="gr-right-rail" aria-label="本体实体推理检视面板" :key="selectedNode.id">
           <div class="gr-inspector-top">
             <div class="gr-inspector-meta">
               <span
@@ -2400,7 +2301,7 @@
                 :disabled="runningQuery"
                 @click="incrementalExpandSelectedNode"
               >
-                ⊕ 增量并入邻域
+                展开一跳
               </button>
               <button
                 ref="drawerTriggerBtn"
@@ -2561,12 +2462,11 @@
           <!-- 5. Vertex Search Around: Unmerged Ontology Neighbors -->
           <section class="gr-inspector-block" aria-label="可增量展开的邻接关系">
             <div class="gr-block-head">
-              <h3>可增量展开的邻接关系</h3>
-              <code>Search Around</code>
+              <h3>探索关联</h3>
             </div>
             <p v-if="loadingNeighbors" class="gr-hint">正在探测本体未并入关系…</p>
             <p v-else-if="!unmergedRelationGroups.length" class="gr-hint">
-              该实体在领域本体中的全部已核准直接关系均已并入当前子图（共 {{ selectedNodeEdges.length }} 条）。
+              {{ neighborFailed ? '关联查询失败，请重试。' : '暂无更多可见关联。' }}
             </p>
             <div v-else class="gr-unmerged-list">
               <div v-for="grp in unmergedRelationGroups" :key="grp.relationType" class="gr-unmerged-card">
@@ -2625,13 +2525,23 @@
               </div>
             </div>
           </section>
-        </template>
-
-        <div v-else class="gr-inspector-empty">
-          <h3>选择节点检视事实</h3>
-          <p>选择画布或表格中的任意对象节点，即可查阅其实时属性事实、添加研判批注，或按关系增量并入邻接对象。</p>
-        </div>
       </aside>
+    </div>
+
+    <div ref="aroundMenu" popover="manual" @focusout="closeAroundOnBlur" class="gr-around" aria-label="探索关联">
+      <template v-if="selectedNode">
+        <strong>{{ selectedNode.label }}</strong>
+        <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); incrementalExpandSelectedNode()">展开全部直接关联</button>
+        <small v-if="loadingNeighbors">正在查询关联…</small>
+        <small v-else-if="neighborFailed">查询失败，可重试展开。</small>
+        <small v-else-if="!unmergedRelationGroups.length">暂无更多可见关联</small>
+        <button v-for="group in unmergedRelationGroups" v-else :key="group.relationType"
+          :disabled="runningQuery" @click="aroundMenu?.hidePopover(); mergeRelationGroup(group.relationType)">
+          {{ group.label }} <span>{{ group.edges.length }} 条</span>
+        </button>
+        <button v-if="canvasGraph.nodes.length > 1 && canvasGraph.nodes.some(n => n.id === selectedNodeId)"
+          @click="aroundMenu?.hidePopover(); removeSelectedNodeFromSubgraph()">移出子图</button>
+      </template>
     </div>
 
     <!-- Reusable SceneViewPanel Slide-Over Drawer (Teleported to body + Escape & Focus Management) -->
@@ -2679,6 +2589,7 @@
 import { useEventListener } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import GraphObjectPicker from '../components/GraphObjectPicker.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { setsRequest, type Asset as ObjectSetAsset } from '../api/objectSets'
@@ -2702,7 +2613,6 @@ import {
   graphOverview,
   graphQuery,
   graphSave,
-  graphSearchNodes,
   type GraphActionProposal,
   type GraphActionSimulationInput,
   type GraphAnnotation,
@@ -2892,14 +2802,9 @@ const templateRootSpec = ref('iface:CreditSubject')
 const templateMaxHops = ref(3)
 const templateTargetMap = reactive<Record<string, string>>({})
 
-// Add Entity / Object Set Incremental Bar
-const addNodesBarOpen = ref(false)
-const nodeSearchTypeSpec = ref('')
-const nodeSearchKeyword = ref('')
-const searchingNodes = ref(false)
-const remoteSearchedNodes = shallowRef<GraphNode[]>([])
-const addEntityId = ref('')
-const appendSetKey = ref('')
+const pickerType = ref<string | null>(null)
+const aroundMenu = ref<HTMLElement>()
+const neighborFailed = ref(false)
 
 // Histogram Selection
 const selectedHistogramBuckets = ref<string[]>([])
@@ -2992,8 +2897,6 @@ let probeSeq = 0
 let probeAbort: AbortController | null = null
 let drawerSeq = 0
 let drawerAbort: AbortController | null = null
-let searchSeq = 0
-let searchAbort: AbortController | null = null
 
 const latestInstanceRevision = computed<number>(
   () => instanceHistory.value[0]?.revision ?? currentInstance.value?.revision ?? 0
@@ -3243,15 +3146,7 @@ const selectableNodes = computed<GraphNode[]>(() => {
   for (const n of overview.value?.initialGraph?.nodes ?? []) {
     if (!map.has(n.id)) map.set(n.id, n)
   }
-  for (const n of remoteSearchedNodes.value) {
-    if (!map.has(n.id)) map.set(n.id, n)
-  }
   return Array.from(map.values())
-})
-
-const candidateSearchNodes = computed<GraphNode[]>(() => {
-  if (remoteSearchedNodes.value.length) return remoteSearchedNodes.value
-  return selectableNodes.value
 })
 
 const quickRootCandidates = computed<GraphNode[]>(() => {
@@ -3468,45 +3363,31 @@ const histogramGroups = computed<{ key: string; label: string; buckets: Histogra
   }
   const typeBuckets: HistogramBucket[] = Array.from(byType.entries()).map(([et, ids]) => ({
     id: `type:${et}`,
-    label: `${shortTypeLabel(et)} (${et})`,
+    label: entityTypeLabel(et),
     color: entityColor(et),
     nodeIds: ids,
     pct: Math.round((ids.length / total) * 100)
   }))
 
-  // 2. Role & Risk Signal Buckets
-  const guaranteeIds = new Set<string>()
-  const equityIds = new Set<string>()
-  for (const e of edges) {
-    if (e.relationType === 'external_guarantee') {
-      guaranteeIds.add(e.from)
-      guaranteeIds.add(e.to)
-    }
-    if (e.relationType === 'equity_ownership' || e.relationType === 'actual_control') {
-      equityIds.add(e.from)
-      equityIds.add(e.to)
-    }
+  const byRelation = new Map<string, Set<string>>()
+  for (const edge of edges) {
+    const ids = byRelation.get(edge.relationType) ?? new Set<string>()
+    ids.add(edge.from).add(edge.to)
+    byRelation.set(edge.relationType, ids)
   }
+  const relationBuckets = Array.from(byRelation, ([key, ids]) => ({
+    id: `relation:${key}`,
+    label: relationLabel(key),
+    color: '#2563eb',
+    nodeIds: [...ids],
+    pct: Math.round(ids.size / total * 100)
+  }))
   const annotatedIds = canvasAnnotations.value
     .filter(a => a.targetKind === 'node')
     .map(a => a.targetId)
     .filter(id => nodes.some(n => n.id === id))
 
   const roleBuckets: HistogramBucket[] = [
-    {
-      id: 'role:guarantee',
-      label: '对外担保链参与主体',
-      color: '#ba1a1a',
-      nodeIds: Array.from(guaranteeIds),
-      pct: Math.round((guaranteeIds.size / total) * 100)
-    },
-    {
-      id: 'role:ownership',
-      label: '股权与实控链节点',
-      color: '#2563eb',
-      nodeIds: Array.from(equityIds),
-      pct: Math.round((equityIds.size / total) * 100)
-    },
     {
       id: 'role:annotated',
       label: '带人工研判批注',
@@ -3559,7 +3440,8 @@ const histogramGroups = computed<{ key: string; label: string; buckets: Histogra
   return [
     { key: 'rules', label: '本体规则实时判决', buckets: ruleBuckets },
     { key: 'types', label: `对象类型 (${nodes.length})`, buckets: typeBuckets },
-    { key: 'roles', label: '关系与研判特征', buckets: roleBuckets },
+    { key: 'relations', label: '关系两端的对象', buckets: relationBuckets },
+    { key: 'roles', label: '批注', buckets: roleBuckets },
     { key: 'scale', label: '资产 / 敞口规模', buckets: scaleBuckets }
   ].filter(g => g.buckets.length > 0)
 })
@@ -4048,7 +3930,7 @@ function undoCanvas() {
   canvasAnnotations.value = prev.annotations
   canvasScenarios.value = prev.scenarios
   canvasPositions.value = { ...prev.positions }
-  syncAnnotationDraft()
+  restoreSelection()
 }
 
 function redoCanvas() {
@@ -4060,7 +3942,13 @@ function redoCanvas() {
   canvasAnnotations.value = next.annotations
   canvasScenarios.value = next.scenarios
   canvasPositions.value = { ...next.positions }
-  syncAnnotationDraft()
+  restoreSelection()
+}
+
+function restoreSelection() {
+  selectedHistogramBuckets.value = []
+  if (canvasGraph.value.nodes.some(n => n.id === selectedNodeId.value)) syncAnnotationDraft()
+  else selectNode(canvasGraph.value.nodes[0]?.id || '')
 }
 
 function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges: number } {
@@ -4086,7 +3974,7 @@ function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges:
   const addedEdges = edgeMap.size - prevEdgeCount
   if (addedNodes === 0 && addedEdges === 0) {
     if (capped) {
-      statusNotice.value = `单张研判子图上限为 ${MAX_CANVAS_NODES} 个节点，请先通过直方图过滤或移出无关节点`
+      statusNotice.value = `单张研判子图上限为 ${MAX_CANVAS_NODES} 个节点，请先通过筛选或移出无关节点`
     }
     return { addedNodes: 0, addedEdges: 0 }
   }
@@ -4288,24 +4176,43 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   draftGraphTitle.value = '新建研判子图'
   clearModeResponses()
   activeMode.value = 'expand'
-  leftTab.value = 'compute'
+  leftTab.value = 'library'
+  stageView.value = 'canvas'
   expandMergeIntoCanvas.value = false
   replaceCanvas({ nodes: [], edges: [], truncated: false }, [], [], true)
 }
 
-function openAddNodesFromEmpty() {
-  addNodesBarOpen.value = true
+function openPicker(spec = '') {
   graphSaveBarOpen.value = false
   exportBarOpen.value = false
-  if (!addEntityId.value) {
-    addEntityId.value = candidateSearchNodes.value[0]?.id || ''
-  }
+  pickerType.value = spec
 }
 
-function dropSingleRootNode(node: GraphNode) {
-  mergeIntoCanvas({ nodes: [node], edges: [], truncated: false })
-  selectNode(node.id)
+function addObjects(nodes: GraphNode[]) {
+  const { addedNodes } = mergeIntoCanvas({ nodes, edges: [], truncated: false })
+  if (!addedNodes) return
+  stageView.value = 'canvas'
   activeMode.value = 'expand'
+  resetCanvasViewport()
+  selectNode(nodes[0]!.id)
+}
+
+function closeAroundOnBlur(event: FocusEvent) {
+  if (!aroundMenu.value?.contains(event.relatedTarget as Node | null)) aroundMenu.value?.hidePopover()
+}
+
+function showAround(event: MouseEvent, id: string) {
+  if (id !== selectedNodeId.value) selectNode(id)
+  else if (neighborFailed.value || overview.value?.initialGraph?.truncated) void probeSelectedNodeNeighbors(id)
+  const menu = aroundMenu.value
+  if (!menu) return
+  const rect = (event.currentTarget as Element).getBoundingClientRect()
+  const x = event.type === 'contextmenu' ? event.clientX : rect.left
+  const y = event.type === 'contextmenu' ? event.clientY : rect.bottom + 4
+  menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - 264))}px`
+  menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - 320))}px`
+  if (!menu.matches(':popover-open')) menu.showPopover()
+  void nextTick(() => menu.querySelector('button')?.focus())
 }
 
 function interfaceLabelByName(name: string): string {
@@ -4364,20 +4271,12 @@ function selectSkeletonInterface(name: string) {
 
 function filterInstancesBySkeletonType(entityType: string) {
   stageView.value = 'canvas'
-  addNodesBarOpen.value = true
-  graphSaveBarOpen.value = false
-  exportBarOpen.value = false
-  nodeSearchTypeSpec.value = `type:${entityType}`
-  void runRemoteNodeSearch()
+  openPicker(`type:${entityType}`)
 }
 
 function filterInstancesBySkeletonInterface(ifaceName: string) {
   stageView.value = 'canvas'
-  addNodesBarOpen.value = true
-  graphSaveBarOpen.value = false
-  exportBarOpen.value = false
-  nodeSearchTypeSpec.value = `iface:${ifaceName}`
-  void runRemoteNodeSearch()
+  openPicker(`iface:${ifaceName}`)
 }
 
 async function applyGraphTemplate(tpl: GraphInstance) {
@@ -4416,7 +4315,7 @@ async function applyGraphTemplate(tpl: GraphInstance) {
 function openGraphSaveModal(mode: 'branch' | 'template') {
   graphSaveMode.value = mode
   graphSaveBarOpen.value = true
-  addNodesBarOpen.value = false
+  pickerType.value = null
   exportBarOpen.value = false
   graphFormShared.value = false
   if (mode === 'template') {
@@ -4564,49 +4463,7 @@ async function refreshGraphsList() {
 }
 
 // Incremental Canvas Operations (Add / Search Around / Prune / Histogram Filter)
-function toggleAddNodesBar() {
-  addNodesBarOpen.value = !addNodesBarOpen.value
-  if (addNodesBarOpen.value) {
-    graphSaveBarOpen.value = false
-    exportBarOpen.value = false
-    if (!addEntityId.value) {
-      addEntityId.value = candidateSearchNodes.value[0]?.id || ''
-    }
-  }
-}
-
-async function runRemoteNodeSearch() {
-  const seq = ++searchSeq
-  searchAbort?.abort()
-  searchAbort = new AbortController()
-  searchingNodes.value = true
-  try {
-    const spec = nodeSearchTypeSpec.value
-    const entityType = spec.startsWith('type:') ? spec.slice(5) : ''
-    const ifaceName = spec.startsWith('iface:') ? spec.slice(6) : ''
-    const res = await graphSearchNodes(nodeSearchKeyword.value, entityType, ifaceName, searchAbort.signal)
-    if (seq !== searchSeq) return
-    remoteSearchedNodes.value = res.nodes
-    if (res.nodes[0]) addEntityId.value = res.nodes[0].id
-  } catch (err) {
-    if (searchAbort.signal.aborted || seq !== searchSeq) return
-    reportError('检索本体实体失败', err)
-  } finally {
-    if (seq === searchSeq) searchingNodes.value = false
-  }
-}
-
-function appendSingleEntityToCanvas() {
-  const node = candidateSearchNodes.value.find(n => n.id === addEntityId.value)
-  if (!node) return
-  mergeIntoCanvas({ nodes: [node], edges: [], truncated: false })
-  selectedNodeId.value = node.id
-  activeMode.value = 'expand'
-}
-
-async function appendObjectSetToCanvas() {
-  const asset = availableSets.value.find(a => `${a.id}@${a.revision}` === appendSetKey.value)
-  if (!asset) return
+async function appendObjectSetToCanvas(asset: ObjectSetAsset) {
   const seq = ++querySeq
   queryAbort?.abort()
   queryAbort = new AbortController()
@@ -4624,8 +4481,10 @@ async function appendObjectSetToCanvas() {
     if (seq !== querySeq) return
     mergeIntoCanvas(resp.graph)
     activeMode.value = 'expand'
-    addNodesBarOpen.value = false
-    statusNotice.value = `已将对象集「${asset.name}」及其 1 跳关联增量并入当前子图`
+    stageView.value = 'canvas'
+    resetCanvasViewport()
+    if (!selectedNode.value && canvasGraph.value.nodes.length) selectNode(canvasGraph.value.nodes[0]!.id)
+    if (!canvasGraph.value.truncated) statusNotice.value = `已加入「${asset.name}」及其直接关联`
   } catch (err) {
     if (queryAbort.signal.aborted || seq !== querySeq) return
     reportError('并入对象集失败', err)
@@ -4654,7 +4513,7 @@ async function incrementalExpandSelectedNode() {
     if (seq !== querySeq) return
     mergeIntoCanvas(resp.graph)
     activeMode.value = 'expand'
-    void probeSelectedNodeNeighbors(targetId)
+    if (selectedNodeId.value === targetId) void probeSelectedNodeNeighbors(targetId)
   } catch (err) {
     if (queryAbort.signal.aborted || seq !== querySeq) return
     reportError('增量展开失败', err)
@@ -4691,7 +4550,7 @@ function removeSelectedNodeFromSubgraph() {
     edges: remainingEdges,
     truncated: canvasGraph.value.truncated
   }
-  selectedNodeId.value = remainingNodes[0]?.id || ''
+  restoreSelection()
 }
 
 function mergeQueryGraphIntoCanvas() {
@@ -4729,7 +4588,7 @@ function applyHistogramFilter(mode: 'keep' | 'remove') {
   selectedHistogramBuckets.value = []
   activeMode.value = 'expand'
   if (!keepSet.has(selectedNodeId.value)) {
-    selectedNodeId.value = nextNodes[0]!.id
+    selectNode(nextNodes[0]!.id)
   }
 }
 
@@ -4812,10 +4671,12 @@ function deriveLocalNeighborGraph(nodeId: string): GraphData | null {
 }
 
 async function probeSelectedNodeNeighbors(nodeId: string, allowPost = true) {
+  neighborFailed.value = false
   probedNeighborGraph.value = deriveLocalNeighborGraph(nodeId)
-  if (!allowPost || !overview.value?.initialGraph?.truncated) return
   const seq = ++probeSeq
   probeAbort?.abort()
+  loadingNeighbors.value = false
+  if (!nodeId || !allowPost || !overview.value?.initialGraph?.truncated) return
   probeAbort = new AbortController()
   loadingNeighbors.value = true
   try {
@@ -4826,7 +4687,7 @@ async function probeSelectedNodeNeighbors(nodeId: string, allowPost = true) {
     if (seq !== probeSeq) return
     probedNeighborGraph.value = resp.graph
   } catch {
-    // Keep local neighbor projection if probe fails
+    if (seq === probeSeq) neighborFailed.value = true
   } finally {
     if (seq === probeSeq) loadingNeighbors.value = false
   }
@@ -5258,6 +5119,7 @@ function resetSplitterHeight() {
 }
 
 function selectNode(id: string) {
+  if (id !== selectedNodeId.value) aroundMenu.value?.hidePopover()
   selectedNodeId.value = id
   syncAnnotationDraft()
   void probeSelectedNodeNeighbors(id, true)
@@ -5402,7 +5264,6 @@ function hydrateDefaults(data: GraphOverview) {
     syncShockPropertyForEntity()
   }
   if (!shockContagionEntityId.value) shockContagionEntityId.value = orgs[1]?.id || orgs[0]?.id || nodes[0]?.id || ''
-  if (!addEntityId.value) addEntityId.value = nodes[0]?.id || ''
 
   applyRouteQuerySelection()
 }
@@ -5548,15 +5409,13 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
         statusNotice.value = `邻域构图已重绘（${seedDesc} · ${req.maxHops ?? maxHops.value} 跳 · ${selectedRelations.value.length} 类关系）：实时生成 ${resp.graph.nodes.length} 个节点、${resp.graph.edges.length} 条有向边`
       }
       if (req.seedIds?.[0] && resp.graph.nodes.some(n => n.id === req.seedIds![0])) {
-        selectedNodeId.value = req.seedIds[0]
-        syncAnnotationDraft()
+        selectNode(req.seedIds[0])
       }
     }
     selectedPathIndex.value = 0
     selectedCycleIndex.value = 0
     if (resp.graph?.nodes?.length && !resp.graph.nodes.some(n => n.id === selectedNodeId.value)) {
-      selectedNodeId.value = resp.graph.nodes[0]!.id
-      syncAnnotationDraft()
+      selectNode(resp.graph.nodes[0]!.id)
     }
   } catch (err) {
     if (queryAbort.signal.aborted || seq !== querySeq) return
@@ -5713,7 +5572,7 @@ function openExportBar(scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation
   exportScope.value = scope
   exportBarOpen.value = true
   graphSaveBarOpen.value = false
-  addNodesBarOpen.value = false
+  pickerType.value = null
   const firstOpt = exportTypeOptions.value[0]
   exportEntityType.value = firstOpt?.entityType || ''
   if (scope === 'cycle') {
@@ -5862,14 +5721,23 @@ function closeDrawer() {
   void nextTick(() => drawerTriggerBtn.value?.focus())
 }
 
+useEventListener(window, 'pointerdown', e => {
+  if (aroundMenu.value?.matches(':popover-open') && !e.composedPath().includes(aroundMenu.value)) {
+    aroundMenu.value.hidePopover()
+  }
+})
+
 useEventListener(window, 'keydown', (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && aroundMenu.value?.matches(':popover-open')) {
+    aroundMenu.value.hidePopover()
+    return
+  }
   if (e.key === 'Escape') {
     if (drawerState.value) {
       e.stopPropagation()
       closeDrawer()
-    } else if (graphSaveBarOpen.value || addNodesBarOpen.value || exportBarOpen.value) {
+    } else if (graphSaveBarOpen.value || exportBarOpen.value) {
       graphSaveBarOpen.value = false
-      addNodesBarOpen.value = false
       exportBarOpen.value = false
     }
   }
@@ -5928,13 +5796,11 @@ onBeforeUnmount(() => {
   querySeq++
   probeSeq++
   drawerSeq++
-  searchSeq++
   overviewAbort?.abort()
   hydrateAbort?.abort()
   queryAbort?.abort()
   probeAbort?.abort()
   drawerAbort?.abort()
-  searchAbort?.abort()
 })
 </script>
 
@@ -6112,7 +5978,9 @@ onBeforeUnmount(() => {
 
 /* Segmented Mode Switcher */
 .gr-mode-switcher {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
   align-items: center;
   gap: 2px;
   padding: 2px;
@@ -6123,6 +5991,7 @@ onBeforeUnmount(() => {
 }
 
 .gr-mode-btn {
+  flex: 1 1 auto;
   padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid transparent;
@@ -6340,16 +6209,33 @@ onBeforeUnmount(() => {
   }
 }
 
-.gr-inline-search {
-  display: flex;
-  gap: 6px;
-
-  input,
-  select {
-    flex: 1;
-    min-width: 0;
+.gr-around {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(256px, 94vw);
+  max-height: min(304px, 90dvh);
+  box-sizing: border-box;
+  border: 1px solid var(--gr-border);
+  border-radius: 10px;
+  padding: 6px;
+  color: var(--gr-ink);
+  box-shadow: 0 8px 30px #15234924;
+  strong, small { display: block; padding: 8px; overflow-wrap: anywhere; }
+  strong { border-bottom: 1px solid var(--gr-border); }
+  small, span { color: var(--gr-faint); }
+  button {
+    width: 100%; display: flex; justify-content: space-between; cursor: pointer;
+    padding: 9px; border: 0; background: transparent; font: inherit; border-radius: 5px;
+    &:hover { background: var(--gr-surface-low); color: var(--gr-primary); }
   }
 }
+
+@container (min-width: 861px) {
+  .gr-workbench.vacant .gr-center-stage { grid-column: 2 / -1; }
+}
+
+.gr-seed-quick-chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 
 .gr-export-actions {
   display: flex;
@@ -7109,11 +6995,6 @@ onBeforeUnmount(() => {
     color: #cbd5e1;
   }
 
-  .hydrate-ok {
-    color: var(--gr-emerald);
-    font-weight: 600;
-  }
-
   .breach-stat {
     color: var(--gr-danger);
     font-weight: 650;
@@ -7624,11 +7505,11 @@ onBeforeUnmount(() => {
 }
 
 .gr-empty-card {
-  max-width: 520px;
-  padding: 22px 24px;
+  max-width: 420px;
+  padding: 28px 20px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.96);
-  border: 1px dashed var(--gr-border-strong);
+  border: 1px solid var(--gr-border);
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
   text-align: center;
   display: flex;
@@ -7637,7 +7518,7 @@ onBeforeUnmount(() => {
 
   h3 {
     margin: 0;
-    font-size: 15px;
+    font-size: 19px;
     font-weight: 700;
     color: var(--gr-ink);
   }
@@ -8209,22 +8090,6 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
 }
 
-.gr-inspector-empty {
-  padding: 22px 14px;
-  color: var(--gr-faint);
-
-  h3 {
-    margin: 0 0 6px;
-    font-size: 13.5px;
-    color: var(--gr-ink);
-  }
-
-  p {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.55;
-  }
-}
 
 /* Dark Theme Adaptation */
 :global(html[data-theme='dark']) .gr-page {
@@ -8246,14 +8111,9 @@ onBeforeUnmount(() => {
 }
 
 @container (max-width: 860px) {
-  .gr-page {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
-
   .gr-workbench {
-    overflow: visible;
+    overflow-y: auto;
+    grid-auto-rows: max-content;
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -8269,8 +8129,13 @@ onBeforeUnmount(() => {
     border-bottom: 1px solid var(--gr-border);
   }
 
+  .gr-rail-scroll {
+    flex: none;
+    max-height: 28dvh;
+  }
+
   .gr-canvas-area {
-    min-height: 320px;
+    min-height: 470px;
   }
 
   .gr-split-resizer {
@@ -8290,7 +8155,7 @@ onBeforeUnmount(() => {
 }
 
 @container (max-width: 560px) {
-  .gr-divider {
+  .gr-legend-tip, .gr-divider {
     display: none;
   }
 

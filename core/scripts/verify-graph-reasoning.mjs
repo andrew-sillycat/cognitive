@@ -186,8 +186,8 @@ try {
   // 1. Initial GET-only load, zero sample badge, auto-hydrated seeded subgraph, live Ontology rule evaluation & nav highlight
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
-  await page.getByText('v1 · 已落库').waitFor()
-  await page.getByText('● 本体实时求值').waitFor()
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-stats-pill .breach-stat').waitFor()
   await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).waitFor()
   await page.locator('.gr-svg .gr-node-status-text', { hasText: '阻断: LTV 75%' }).first().waitFor()
   await page.locator('.gr-svg .gr-node-status-text', { hasText: '红线: 政信隐债' }).waitFor()
@@ -221,8 +221,8 @@ try {
   await page.locator('aside[aria-label="多态接口推理契约"]').waitFor()
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-skeleton.png'), animations: 'disabled' })
   await page.getByRole('button', { name: '检索此接口实例 →', exact: true }).click()
-  await page.locator('div[aria-label="向当前子图追加本体实体或对象集"]').waitFor()
-  await page.getByRole('button', { name: '收起', exact: true }).click()
+  await page.locator('dialog[aria-label="添加到图谱"]').waitFor()
+  await page.keyboard.press('Escape')
 
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
@@ -234,7 +234,7 @@ try {
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-subgraph.png'), animations: 'disabled' })
 
   // 1b. Viewport-Locked Height, Left CTA Visibility, Draggable Split Resizer, Canvas Pan, & Instant Expand Redraw
-  await page.getByRole('tab', { name: '推演算法', exact: true }).click()
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
   const expandBtn = page.getByRole('button', { name: '▷ 执行邻域构图', exact: true })
   await expandBtn.waitFor()
   const desktopFit = await page.evaluate(() => {
@@ -308,9 +308,30 @@ try {
 
   // New Blank Subgraph starts truly empty (0 nodes, 0 edges) and supports 1-node root start
   await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
-  await page.getByRole('heading', { name: '空白研判子图已就绪', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '开始图谱探索', exact: true }).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 0, 'New blank subgraph must start with 0 nodes')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-empty-new.png'), animations: 'disabled' })
+  const picker = page.getByRole('dialog', { name: '添加到图谱' })
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  const search = picker.getByLabel('检索本体实体')
+  assert.ok(await search.evaluate(el => el === document.activeElement))
+  await search.fill('ORG-A')
+  await picker.getByRole('checkbox', { name: /ORG-A/ }).check()
+  await search.fill('missing-cg-id-12345')
+  await picker.getByText(/没有匹配的对象/).waitFor()
+  assert.equal(await picker.getByRole('checkbox').count(), 0)
+  await search.fill('PER-A')
+  await picker.getByRole('checkbox', { name: /PER-A/ }).check()
+  await page.screenshot({ path: join(screenshotDir, 'graph-picker.png') })
+  await picker.getByRole('button', { name: '添加到图谱（2）' }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 2)
+  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click({ button: 'right' })
+  await page.locator('.gr-around button span').first().waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'graph-around.png') })
+  await page.locator('.gr-around button span').first().click()
+  assert.ok(await page.locator('.gr-svg .gr-edge-group').count() > 0)
+  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-seed-quick-chip').first().click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1, 'Quick root chip should drop exactly 1 node onto blank canvas')
 
@@ -322,7 +343,7 @@ try {
   page.on('dialog', onTempDialog)
   await page.getByRole('tab', { name: /子图库/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
-  await page.getByText('v1 · 已落库').waitFor()
+  await page.getByText('v1 · 已保存').waitFor()
   acceptTempDiscard = false
   page.off('dialog', onTempDialog)
 
@@ -334,9 +355,16 @@ try {
   assert.ok(await page.locator('.gr-svg .gr-node-card').count() >= 7, 'Expected >=7 nodes after Search Around incremental merge')
 
   // Histogram Filter out + Undo / Redo
-  await page.getByRole('tab', { name: '直方图过滤', exact: true }).click()
+  await page.getByRole('tab', { name: '筛选', exact: true }).click()
+  const relationFilter = page.locator('.gr-hist-group', { hasText: '关系两端的对象' })
+  const relation = relationFilter.locator('.gr-hist-row').first()
+  const endpointCount = Number(await relation.locator('.gr-hist-count').innerText())
+  await relation.click()
+  await page.getByRole('button', { name: '仅保留', exact: true }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), endpointCount)
+  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-hist-row', { hasText: '自然人' }).click()
-  await page.getByRole('button', { name: '从子图剔除 Filter out', exact: true }).click()
+  await page.getByRole('button', { name: '移出画布', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).count(), 0, 'PER-A should be filtered out')
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
@@ -346,11 +374,11 @@ try {
   await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
 
   // 3. UI Remote Node Search (by Polymorphic Ontology Interface + Keyword) + Node Annotation + Save Subgraph Copy & Version v2 + Historical Revision Guard + Reload
-  await page.getByRole('button', { name: '＋ 追加实体/对象集', exact: true }).click()
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
   await page.getByLabel('按本体类型或接口筛选').selectOption('iface:CreditSubject')
   await page.getByLabel('检索本体实体').fill('青川')
-  await page.getByRole('button', { name: '检索', exact: true }).click()
-  await page.getByRole('button', { name: '收起', exact: true }).click()
+  await page.locator('dialog label.existing', { hasText: 'ORG-A' }).waitFor()
+  await page.keyboard.press('Escape')
 
   await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()
   await page.getByLabel('节点研判批注内容').fill('核心授信申请人，关注互保环传导')
@@ -402,17 +430,18 @@ try {
 
   // Template instantiation marks canvas dirty; switching back triggers dirty confirmation dialog
   await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
-  await page.getByText('v1 · 已落库').waitFor()
+  await page.getByText('v1 · 已保存').waitFor()
   assert.ok(observedDialogs.some(m => m.includes('未保存')), `Expected unsaved changes confirmation dialog, got ${JSON.stringify(observedDialogs)}`)
 
   // 5. Keyboard Mode Switcher (ArrowRight) + All Deterministic Modes + Per-Mode Response Preservation
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
   const exploreTab = page.getByRole('tab', { name: '画布探索', exact: true })
   await exploreTab.focus()
   await page.keyboard.press('ArrowRight')
   const pathsTab = page.getByRole('tab', { name: '多跳寻径', exact: true })
   assert.equal(await pathsTab.getAttribute('aria-selected'), 'true', 'ArrowRight on mode tablist must activate 多跳寻径')
 
-  await page.getByRole('tab', { name: '推演算法', exact: true }).click()
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
   await page.locator('#gr-path-source').selectOption('PER-A')
   await page.locator('#gr-path-target').selectOption('FIN-A')
   await page.getByRole('button', { name: /查找多跳路径/ }).click()
@@ -458,8 +487,8 @@ try {
   await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
 
   // Penetration: 73.00% (7300 bps) cross-verified against explicit_human_only actual_control
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
   await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.getByRole('tab', { name: '推演算法', exact: true }).click()
   await page.locator('#gr-pen-target').selectOption('ORG-A')
   await page.getByRole('button', { name: /计算精确 bps 穿透/ }).click()
   const perRow = page.locator('.gr-results tbody tr', { hasText: 'PER-A' })
@@ -542,6 +571,13 @@ try {
   await checkNoOverflow('390-mobile')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-390.png'), animations: 'disabled' })
 
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.getByRole('button', { name: '对象集', exact: true }).click()
+  await picker.getByRole('radio', { name: /互保闭环风险主体集/ }).check()
+  const box = await picker.boundingBox()
+  assert.ok(box && box.x >= 0 && box.x + box.width <= 390 && Math.abs(box.x + box.width / 2 - 195) < 2)
+  await picker.getByRole('button', { name: '加入对象集及关联' }).click()
+  await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
   console.log('Graph Reasoning V2 (图谱推演 · 子图实例管理工作台) E2E passed across stateful subgraphs, templates, histogram, Search Around, 5 modes, OSS Object Sets, and 4 viewports.')
   console.log('Screenshots saved to:', screenshotDir)

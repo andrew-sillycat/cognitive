@@ -64,6 +64,8 @@ node_modules/
 /_backup/
 /_shots/
 /.claude/
+/.build/
+/.dstack/
 *.tsbuildinfo
 
 # 模型包暂仅保留本地，不上传

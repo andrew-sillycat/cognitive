@@ -1,5 +1,7 @@
 # UX 规范与交互参考目录
 
+2026-12-14 · [图谱、地域、时间变化与多模态证据](spec/2026-12-14-graph-map-analysis.md)。讨论存档，Graph 尚在联调，Map 暂缓开发。
+
 2026-12-13 · [首批八个模块如何借鉴 Palantir](spec/2026-12-13-palantir-module-review.md) · [本体管理功能栏](../../web/src/fde/components/OntologyNav.vue)。每张新工单先列对应截图、当前入口、保留和暂缓的能力，再写一条失败路径。
 
 2026-12-13 · [复合值第二轮交互评审与截图](spec/2026-12-13-struct-review.md) · [打开本机 Vue 评审页](http://127.0.0.1:5317/#/cognitive/ontology/design?review=money)。来源映射使用隔离样例服务，整列解析、租约分组、多源判断和实体版本冲突可在浏览器中演示。
