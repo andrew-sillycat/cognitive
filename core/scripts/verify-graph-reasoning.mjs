@@ -276,7 +276,26 @@ try {
   await page.getByRole('button', { name: '复位画布视图', exact: true }).click()
   assert.equal(await page.locator('svg.gr-svg').getAttribute('viewBox'), beforeViewBox)
   assert.equal(await orgNode.getAttribute('transform'), beforeTransform)
+
+  // New Blank Subgraph starts truly empty (0 nodes, 0 edges) and supports 1-node root start
+  await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
+  await page.getByRole('heading', { name: '空白研判子图已就绪', exact: true }).waitFor()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 0, 'New blank subgraph must start with 0 nodes')
+  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-empty-new.png'), animations: 'disabled' })
+  await page.locator('.gr-seed-quick-chip').first().click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1, 'Quick root chip should drop exactly 1 node onto blank canvas')
+
+  // Return to seeded 6-node subgraph
+  let acceptTempDiscard = true
+  const onTempDialog = async dlg => {
+    if (acceptTempDiscard) await dlg.accept()
+  }
+  page.on('dialog', onTempDialog)
   await page.getByRole('tab', { name: /子图库/ }).click()
+  await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
+  await page.getByText('v1 · 已落库').waitFor()
+  acceptTempDiscard = false
+  page.off('dialog', onTempDialog)
 
   // 2. Vertex Incremental Canvas Operations: Search Around (+ merge unmerged relation), Histogram Filter out, Undo / Redo
   await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()

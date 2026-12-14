@@ -1200,8 +1200,47 @@
             @pointercancel="onCanvasPointerUp"
             @wheel.prevent="onCanvasWheel"
           >
-            <div v-if="!displayGraph.nodes.length" class="gr-empty-canvas">
-              <p>当前子图画布为空，请点击上方「＋ 追加对象/对象集」或从左侧子图库打开一份研判底稿。</p>
+            <div v-if="!displayGraph.nodes.length" class="gr-empty-canvas" @pointerdown.stop>
+              <div class="gr-empty-card">
+                <h3>空白研判子图已就绪</h3>
+                <p>
+                  当前画布为 <strong>0 节点 · 0 边</strong>。你可以先放入单个起始主体按关系逐跳探测（Search Around），或按左栏条件一键展开多跳邻域。
+                </p>
+                <div class="gr-empty-actions">
+                  <button type="button" class="gr-primary-btn compact" @click="openAddNodesFromEmpty">
+                    ＋ 检索添加起始对象
+                  </button>
+                  <button
+                    v-if="primarySeedId"
+                    type="button"
+                    class="gr-action-btn compact"
+                    :disabled="runningQuery || !selectedRelations.length"
+                    @click="executeExpand"
+                  >
+                    ▷ 从 {{ primarySeedId }} 展开 {{ maxHops }} 跳
+                  </button>
+                  <button
+                    v-if="templateGraphs.length"
+                    type="button"
+                    class="gr-action-btn compact"
+                    @click="leftTab = 'library'"
+                  >
+                    ❖ 套用子图模板
+                  </button>
+                </div>
+                <div v-if="quickRootCandidates.length" class="gr-empty-seeds">
+                  <span>快速放入单个根实体：</span>
+                  <button
+                    v-for="cand in quickRootCandidates"
+                    :key="cand.id"
+                    type="button"
+                    class="gr-seed-quick-chip"
+                    @click="dropSingleRootNode(cand)"
+                  >
+                    ＋ {{ cand.id }} · {{ cand.label }}
+                  </button>
+                </div>
+              </div>
             </div>
 
             <svg
@@ -2460,6 +2499,15 @@ const candidateSearchNodes = computed<GraphNode[]>(() => {
   return selectableNodes.value
 })
 
+const quickRootCandidates = computed<GraphNode[]>(() => {
+  const rank = (t: string) =>
+    t === 'Organization' ? 0 : t === 'NaturalPerson' ? 1 : t === 'CreditFacility' ? 2 : 3
+  return selectableNodes.value
+    .slice()
+    .sort((a, b) => rank(a.entityType) - rank(b.entityType) || a.id.localeCompare(b.id))
+    .slice(0, 4)
+})
+
 const activeScopeCandidateNodes = computed<GraphNode[]>(() =>
   queryWithinSubgraph.value && canvasGraph.value.nodes.length
     ? canvasGraph.value.nodes
@@ -3230,8 +3278,12 @@ function replaceCanvas(
       canvasPositions.value
     )
   }
-  if (graph.nodes.length && !graph.nodes.some(n => n.id === selectedNodeId.value)) {
+  if (!graph.nodes.length) {
+    selectedNodeId.value = ''
+    probedNeighborGraph.value = null
+  } else if (!graph.nodes.some(n => n.id === selectedNodeId.value)) {
     selectedNodeId.value = graph.nodes[0]!.id
+    probedNeighborGraph.value = deriveLocalNeighborGraph(selectedNodeId.value)
   }
   syncAnnotationDraft()
 }
@@ -3372,6 +3424,8 @@ function onSelectRevision(e: Event) {
 function createNewBlankSubgraph(skipDirtyConfirm = false) {
   if (!skipDirtyConfirm && !confirmDiscardDirty('新建子图')) return
   cancelInFlightCanvasRequests()
+  clearStatusNotice()
+  errorMsg.value = ''
   currentInstance.value = null
   instanceHistory.value = []
   staleNodeIds.value = []
@@ -3379,8 +3433,24 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   draftGraphTitle.value = '新建研判子图'
   clearModeResponses()
   activeMode.value = 'expand'
-  const seed = overview.value?.initialGraph ?? { nodes: [], edges: [], truncated: false }
-  replaceCanvas(seed, [], [], true)
+  leftTab.value = 'compute'
+  expandMergeIntoCanvas.value = false
+  replaceCanvas({ nodes: [], edges: [], truncated: false }, [], [], true)
+}
+
+function openAddNodesFromEmpty() {
+  addNodesBarOpen.value = true
+  graphSaveBarOpen.value = false
+  exportBarOpen.value = false
+  if (!addEntityId.value) {
+    addEntityId.value = candidateSearchNodes.value[0]?.id || ''
+  }
+}
+
+function dropSingleRootNode(node: GraphNode) {
+  mergeIntoCanvas({ nodes: [node], edges: [], truncated: false })
+  selectNode(node.id)
+  activeMode.value = 'expand'
 }
 
 function nodesOfEntityType(entityType?: string): GraphNode[] {
@@ -6487,8 +6557,7 @@ onBeforeUnmount(() => {
   }
 }
 
-.gr-empty-note,
-.gr-empty-canvas {
+.gr-empty-note {
   margin: 0;
   padding: 16px;
   border-radius: 7px;
@@ -6496,6 +6565,79 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
   font-size: 12px;
   text-align: center;
+}
+
+.gr-empty-canvas {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.gr-empty-card {
+  max-width: 520px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px dashed var(--gr-border-strong);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gr-ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--gr-muted);
+  }
+}
+
+.gr-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gr-empty-seeds {
+  padding-top: 10px;
+  border-top: 1px solid var(--gr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--gr-faint);
+}
+
+.gr-seed-quick-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface-low);
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--gr-primary);
+    background: #eff6ff;
+    color: var(--gr-primary-deep);
+  }
 }
 
 .gr-card-list {
