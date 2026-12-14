@@ -96,7 +96,16 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 				fail(503, "view_unavailable", "场景视图未启用。")
 				return
 			}
-			view, record, resolveErr := s.deps.SceneViews.Resolve(ctx, sceneview.Scope{Tenant: tenant, Org: org}, ref.Base, ref.ID, ref.Revision, ref.RecordID)
+			scope := sceneview.Scope{Tenant: tenant, Org: org, User: user, Evaluator: sceneEvaluator{s}}
+			if realm == "demo" {
+				scope.DemoTenant = s.deps.OSDKDemoTenant
+			}
+			pub, resolveErr := s.deps.SceneViews.Published(ctx, scope, ref.Base, ref.ID, ref.Revision)
+			var view sceneview.View
+			var detail sceneview.Detail
+			if resolveErr == nil {
+				view, detail, resolveErr = pub.Detail(ctx, ref.RecordID, ref.Perspective)
+			}
 			switch {
 			case errors.Is(resolveErr, sceneview.ErrConflict):
 				fail(409, "view_changed", "视图已更新，请刷新场景后重新核对。")
@@ -111,10 +120,14 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 				fail(500, "view_unavailable", "暂时无法读取场景视图。")
 				return
 			}
-			if !req.UseSceneModel {
+			if req.UseSceneModel && detail.SourceKind != "sample" && detail.SourceKind != "synthetic_seed" {
+				fail(422, "scene_model_disabled", "真实租户实例默认关闭外部模型解读，请使用本地核对。")
+				return
+			}
+			if !req.UseSceneModel && ref.Perspective == "" {
 				view = copilot.FocusScene(view, req.Message)
 			}
-			req.Scene = copilot.InspectScene(view, record)
+			req.Scene = copilot.InspectDetail(view, detail)
 		}
 		convo, err = service.Send(ctx, owner, req)
 	default:

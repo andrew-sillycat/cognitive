@@ -46,7 +46,7 @@ func availableFieldSet(m *schema.OntologyModel) map[string]map[string]bool {
 	return out
 }
 
-func brokenViewFields(v View, available map[string]map[string]bool) []string {
+func brokenViewFields(v View, available map[string]map[string]bool, candidate *schema.OntologyModel) []string {
 	entityFields, ok := available[v.Entity]
 	checked := []string{}
 	seen := map[string]bool{}
@@ -62,8 +62,37 @@ func brokenViewFields(v View, available map[string]map[string]bool) []string {
 		}
 	}
 	collect(v.Fields)
+	entity := Entity{Key: v.Entity}
+	entity.options(candidate)
+	inspect := func(view View) {
+		broken := func(path string) {
+			if !slices.Contains(checked, path) {
+				checked = append(checked, path)
+			}
+		}
+		if view.Source == "sample" && !isSampleModel(candidate) {
+			broken("source:sample")
+		}
+		for _, link := range view.links() {
+			if !entity.supports(link) {
+				broken("relation:" + link.Relation)
+			}
+			for _, path := range link.Fields {
+				if !available[link.TargetEntity][path] {
+					broken("$link." + link.ID + "." + path)
+				}
+			}
+		}
+		for _, id := range view.Actions {
+			if _, err := entity.actionDefinition(candidate, view, id); err != nil {
+				broken("action:" + id)
+			}
+		}
+	}
+	inspect(v)
 	if v.PublishedRevision > 0 {
 		collect(v.PublishedFields)
+		inspect(v.published())
 	}
 	return checked
 }
@@ -90,7 +119,7 @@ func (s *Service) InspectModel(ctx context.Context, scope Scope, active, candida
 			Entity:       v.Entity,
 			Published:    v.PublishedRevision > 0,
 			Fields:       fields,
-			BrokenFields: brokenViewFields(v, available),
+			BrokenFields: brokenViewFields(v, available, candidate),
 		})
 	}
 	return out, nil
@@ -133,7 +162,7 @@ func (s *Service) CarryForward(ctx context.Context, scope Scope, active, candida
 			}
 			continue
 		}
-		if len(brokenViewFields(v, available)) > 0 {
+		if len(brokenViewFields(v, available, candidate)) > 0 {
 			continue
 		}
 		raw, err := json.Marshal(v)
@@ -153,7 +182,7 @@ func (s *Service) CarryForward(ctx context.Context, scope Scope, active, candida
 	// Also count compatible built-in sample views that automatically remain available.
 	if isSampleModel(candidate) {
 		for _, v := range cat.Views {
-			if !stored[v.ID] && len(brokenViewFields(v, available)) == 0 {
+			if !stored[v.ID] && len(brokenViewFields(v, available, candidate)) == 0 {
 				migrated++
 			}
 		}

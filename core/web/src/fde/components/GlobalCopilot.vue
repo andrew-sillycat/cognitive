@@ -39,16 +39,35 @@
       <article v-for="turn in conversation?.turns" :key="turn.id">
         <p class="question">{{ turn.message }}</p>
         <section v-if="turn.scene && turn.context" class="report">
-          <small>{{ turn.scene.record_label }} · {{ describe(turn.context) }} · 合成示例</small>
-          <h3>{{ turn.scene.view_name }}</h3>
+          <small>
+            {{ turn.scene.record_label }} ·
+            <router-link
+              v-if="turn.context.kind === 'scene_view' && turn.context.base && turn.context.revision"
+              class="scene-ref-link"
+              :to="{
+                name: 'CognitiveSceneViewPublished',
+                params: { viewId: turn.context.id },
+                query: {
+                  ...workspaceQuery(route.query),
+                  base: turn.context.base,
+                  revision: String(turn.context.revision),
+                  ...(turn.context.record_id ? { record: turn.context.record_id } : {}),
+                  ...(turn.context.perspective ? { perspective: turn.context.perspective } : {})
+                }
+              }"
+            >{{ describe(turn.context) }} ↗</router-link>
+            <template v-else>{{ describe(turn.context) }}</template>
+            · {{ sceneSourceText(turn.scene.source_kind) }}
+          </small>
+          <h3>{{ turn.scene.view_name }}<small v-if="turn.scene.perspective_name"> · {{ turn.scene.perspective_name }}</small></h3>
           <ul v-if="turn.scene.findings.length">
-            <li v-for="finding in turn.scene.findings" :key="finding">{{ finding }}</li>
+            <li v-for="(finding, fIdx) in turn.scene.findings" :key="`${fIdx}-${finding}`">{{ finding }}</li>
           </ul>
           <p v-else class="note">本地规则未发现需特别提示的事项，仍需人工核对。</p>
           <details v-if="turn.scene.facts.length">
             <summary>核对依据 · {{ turn.scene.facts.length }} 个字段</summary>
             <dl>
-              <div v-for="fact in turn.scene.facts" :key="fact.path">
+              <div v-for="(fact, kIdx) in turn.scene.facts" :key="`${kIdx}-${fact.path}`">
                 <dt :title="fact.path">{{ fact.label || fact.path }}</dt>
                 <dd>{{ fact.display }}<small>{{ fact.evidence || '暂无证据' }}</small></dd>
               </div>
@@ -120,6 +139,7 @@ import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } fr
 import { useRoute } from 'vue-router'
 import { copilotApi, CopilotError, type CopilotContext, type CopilotConversation, type CopilotSummary } from '../api/copilot.api'
 import { draftSelectionKey } from '../composables/draftSelection'
+import { workspaceQuery } from '../composables/workspaceQuery'
 
 const props = defineProps<{ open: boolean; modal: boolean }>()
 const emit = defineEmits<{ close: []; open: [] }>()
@@ -158,9 +178,17 @@ const context = computed<CopilotContext | undefined>(() => {
 })
 
 function describe(item: CopilotContext) {
-  if (item.kind === 'scene_view') return item.record_id + ' · r' + item.revision
+  if (item.kind === 'scene_view') {
+    return item.record_id + ' · r' + item.revision + (item.perspective ? ' · ' + item.perspective : '')
+  }
   const labels = { entity: '实体', relation: '关系', draft_entity: '草稿实体', draft_relation: '草稿关系' }
   return labels[item.kind] + ' ' + item.id
+}
+
+function sceneSourceText(kind?: string) {
+  if (kind === 'tenant_instances') return '租户实例'
+  if (kind === 'synthetic_seed') return '合成种子实例'
+  return '合成示例'
 }
 
 function onKeydown(e: KeyboardEvent) {
@@ -297,14 +325,21 @@ function discardScene() {
   if (!ready.value && props.open) void refresh('')
 }
 
+const sceneRoutes = new Set(['CognitiveSceneViews', 'CognitiveSceneViewPublished'])
+
 // Only identifiers cross the page boundary. The server resolves and checks
 // the published revision and reconstructs the visible fields and evidence.
 async function inspectView(event: Event) {
-  if (route.name !== 'CognitiveSceneViews' || busy.value) return
+  if (!sceneRoutes.has(String(route.name || '')) || busy.value) return
   const detail = (event as CustomEvent).detail
   if (!detail?.viewId || !detail.base || !detail.recordId || !detail.revision) return
   const reference: CopilotContext = {
-    kind: 'scene_view', id: detail.viewId, base: detail.base, revision: detail.revision, record_id: detail.recordId
+    kind: 'scene_view',
+    id: detail.viewId,
+    base: detail.base,
+    revision: detail.revision,
+    record_id: detail.recordId,
+    ...(detail.perspective ? { perspective: String(detail.perspective) } : {})
   }
   scene.value = reference
   const signal = controller.signal

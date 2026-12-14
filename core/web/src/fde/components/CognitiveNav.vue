@@ -65,8 +65,9 @@ const items = [
     related: ['CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveExperienceCenter']
   },
   {
-    name: 'CognitiveSceneViews', label: '场景视图', description: '配置、发布和使用场景视图',
-    icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M10 9v12'
+    name: 'CognitiveSceneViews', label: '场景视图', description: '配置、发布和使用多视角场景办案工作台',
+    icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M10 9v12',
+    related: ['CognitiveSceneViewPublished']
   },
   {
     name: 'CognitiveGlossary', label: '术语词典', description: '查阅和维护术语、同义词及业务词典',

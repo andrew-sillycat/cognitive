@@ -6,6 +6,7 @@ export interface CopilotContext {
   base?: string
   revision?: number
   record_id?: string
+  perspective?: string
 }
 
 export interface CopilotSummary {
@@ -23,6 +24,8 @@ export interface CopilotConversation extends CopilotSummary {
     scene?: {
       view_name: string
       record_label: string
+      source_kind?: 'sample' | 'synthetic_seed' | 'tenant_instances' | string
+      perspective_name?: string
       findings: string[]
       explanation?: string
       facts: { path: string; label: string; display: string; evidence?: string }[]
