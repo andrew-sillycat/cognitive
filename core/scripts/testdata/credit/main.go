@@ -897,7 +897,22 @@ func main() {
 		check(store.Put(ctx, &registry.Entity{ID: id, EntityType: t, TenantID: tenant, SourceID: "objects.csv", IdentityFields: map[string]any{keys[0]: id}, Props: props, LifecycleState: registry.LifecycleActive}))
 	}
 	edges := rows("relations.csv", "relation,source,target,decision")
-	edges = append(edges, []string{"facility_mitigation", "ORG-B", "FIN-A", "synthetic-approved"})
+	edges = append(edges,
+		[]string{"facility_mitigation", "ORG-B", "FIN-A", "synthetic-approved"},
+		[]string{"external_guarantee", "ORG-A", "ORG-C", "synthetic-approved"},
+		[]string{"external_guarantee", "ORG-C", "ORG-B", "synthetic-approved"},
+		[]string{"equity_ownership", "PER-A", "ORG-B", "synthetic-approved"},
+		[]string{"equity_ownership", "PER-A", "ORG-A", "synthetic-approved"},
+	)
+	edgeProps := map[[3]string]map[string]any{
+		{"equity_ownership", "PER-A", "ORG-B"}:   {"share_bps": int64(8000), "paid_in_fen": int64(2560000000)},
+		{"equity_ownership", "ORG-B", "ORG-A"}:   {"share_bps": int64(6000), "paid_in_fen": int64(5100000000)},
+		{"equity_ownership", "PER-A", "ORG-A"}:   {"share_bps": int64(2500), "paid_in_fen": int64(2125000000)},
+		{"actual_control", "PER-A", "ORG-A"}:     {"control_kind": "equity_and_voting", "beneficial_bps": int64(7300)},
+		{"external_guarantee", "ORG-B", "ORG-A"}: {"nature": "joint_liability", "amount_fen": int64(3000000000)},
+		{"external_guarantee", "ORG-A", "ORG-C"}: {"nature": "joint_liability", "amount_fen": int64(1800000000)},
+		{"external_guarantee", "ORG-C", "ORG-B"}: {"nature": "joint_liability", "amount_fen": int64(2200000000)},
+	}
 	matched := 0
 	for _, r := range m.Relations {
 		ds, err := domain.NewDataset("demo_"+r.Type, "ds_local_upload", "合成·"+r.Alias, domain.KindFile)
@@ -939,7 +954,10 @@ func main() {
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))
 	for i, row := range edges {
 		ref := fmt.Sprintf("relations.csv:%d", i+2)
-		check(store.PutRelation(ctx, &registry.RelationInstance{ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive}))
+		check(store.PutRelation(ctx, &registry.RelationInstance{
+			ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2],
+			Props: edgeProps[[3]string(row)], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive,
+		}))
 	}
 	seedRuleLogicAssets(ctx, logicStore, enterpriseNamespace())
 	seedRuleLogicAssets(ctx, logicStore, creditScope.Namespace())
