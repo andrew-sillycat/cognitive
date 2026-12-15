@@ -590,7 +590,7 @@ try {
   await page.getByRole('button', { name: '确认保存对象集', exact: true }).click()
   await page.getByText(/已保存固定成员对象集「互保闭环风险主体集 · v1」/).waitFor()
 
-  // 6. Cross-App Object Set Handoff + CE-5 Global Query "+ 补入画布" Deduplication Check
+  // 6. Cross-App Object Set Handoff + CE-5 Global Query "+ 并入底稿" Deduplication Check
   await page.getByRole('link', { name: /前往对象集工作台查看/ }).click()
   await page.getByRole('heading', { name: '对象集', exact: true }).waitFor()
   await page.getByText('查询结果 · 3 条').waitFor()
@@ -685,10 +685,45 @@ try {
   await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
   await page.getByRole('button', { name: '保存版本', exact: true }).click()
   await saveConfirm.waitFor()
+  assert.ok(
+    await saveConfirm.getByRole('button', { name: '仅保存底稿', exact: true }).isDisabled(),
+    '底稿无改动时仅保存底稿必须禁用，避免反复保存相同内容'
+  )
+  await page.keyboard.press('Escape')
+  await saveConfirm.waitFor({ state: 'hidden' })
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === '保存版本')
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.waitFor()
+  await picker.getByLabel('检索本体实体').fill('ORG-B')
+  await picker.getByRole('checkbox', { name: /ORG-B/ }).check()
+  await picker.getByRole('button', { name: '添加到图谱（1）' }).click()
+  await page.getByRole('button', { name: '保存版本', exact: true }).click()
+  await saveConfirm.waitFor()
+  assert.ok(
+    await saveConfirm.getByRole('button', { name: '仅保存底稿', exact: true }).isEnabled(),
+    '底稿有改动时仅保存底稿应可用'
+  )
   await saveConfirm.getByRole('button', { name: '仅保存底稿', exact: true }).click()
   await page.getByText(/已保存子图「闪光仅存底稿查证底稿」新版本 v2/).waitFor()
-  await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
   assert.equal(await saveConfirm.count(), 0, '仅保存底稿完成后保存前确认提示必须关闭')
+  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
+  await page.locator('#gr-pen-target').selectOption('ORG-A')
+  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
+
+  // E1: 推演中即使有未并入结果，「保存版本」也不可点
+  assert.ok(
+    await page.getByRole('button', { name: '保存版本', exact: true }).isEnabled(),
+    '存在未并入结果且不在推演中时保存版本应可用'
+  )
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor()
+  assert.ok(
+    await page.getByRole('button', { name: '保存版本', exact: true }).isDisabled(),
+    '情景推演中即使有未并入结果，保存版本也必须不可点'
+  )
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor({ state: 'hidden' })
 
   // Re-open seeded 6-node subgraph for Penetration screenshot & Explicit What-If Stress Sandbox verification
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
@@ -765,14 +800,26 @@ try {
   await verifyCycleBtn.click()
   await page.locator('#gr-verify-hint', { hasText: '未发现包含' }).waitFor()
 
-  // 7. Explicit What-If Stress Sandbox Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
+  // 7. Explicit What-If Scenario Simulation Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
   assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Clean saved subgraph should have empty undo stack before sandbox')
   assert.ok(await page.getByRole('button', { name: '重做', exact: true }).isDisabled(), 'Clean saved subgraph should have empty redo stack before sandbox')
-  await page.getByRole('button', { name: /开启冲击沙箱推演/ }).click()
+  await page.getByRole('tab', { name: /底稿/ }).click()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
 
   // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately; entering sandbox must NOT auto-run the simulation, user must click a scenario explicitly
   await page.locator('.gr-canvas-area.is-sandbox').waitFor()
-  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+  await page.locator('.gr-sandbox-banner', { hasText: '情景推演中' }).waitFor()
+  const scenarioRailTab = page.getByRole('tab', { name: '情景参数', exact: true })
+  await scenarioRailTab.waitFor()
+  assert.equal(await scenarioRailTab.getAttribute('aria-selected'), 'true', '进入情景推演后左栏必须自动切换到「情景参数」')
+  assert.ok(
+    (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
+    '进入情景推演后左栏必须自动展开'
+  )
+  assert.ok(
+    (await page.locator('.gr-canvas-toolbar .gr-tool-pill.scenario').getAttribute('aria-pressed')) === 'true',
+    '进入情景推演后工具条情景推演按钮必须处于按下状态'
+  )
   assert.equal(await page.locator('table[aria-label="授信设施抵质押率重算表"]').count(), 0, 'Entering sandbox must not auto-run the simulation')
   const firstScenario = page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ })
   await firstScenario.waitFor()
@@ -798,11 +845,11 @@ try {
   )
 
   // S2b: During simulation the right inspector 探索关联 ▾ must be blocked with a hint, must not open the menu, and must keep the sandbox banner
-  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+  await page.locator('.gr-sandbox-banner', { hasText: '情景推演中' }).waitFor()
   await page.locator('aside.gr-right-rail').getByRole('button', { name: '探索关联 ▾', exact: true }).click()
   await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
   assert.equal(await page.locator('.gr-around').isVisible(), false, '情景推演中探索关联菜单不得打开')
-  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+  await page.locator('.gr-sandbox-banner', { hasText: '情景推演中' }).waitFor()
 
   await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click({ button: 'right' })
   await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
@@ -851,12 +898,18 @@ try {
   assert.equal(finAfter?.properties?.exposure_amount_fen, 4500000000, 'Simulated action must never mutate stored FIN-A exposure_amount_fen')
 
   // CE-2: Exiting Sandbox clears 100% of temporary sandbox borders, banners, delta capsules, scenario strip, and inspector impact box
-  await page.getByRole('button', { name: '× 退出沙箱', exact: true }).click()
+  await page.getByRole('button', { name: '× 退出情景推演', exact: true }).click()
   assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 0, 'Exiting sandbox must remove amber dashed border')
   assert.equal(await page.locator('.gr-sandbox-banner').count(), 0, 'Exiting sandbox must remove sandbox watermark banner')
   assert.equal(await page.locator('.gr-scenarios-strip').count(), 0, 'Exiting sandbox must hide scenarios strip')
   assert.equal(await page.locator('.gr-svg .gr-node-delta-pill').count(), 0, 'Exiting sandbox must clear all node delta capsules')
   assert.equal(await page.locator('section[aria-label="本情景推演影响"]').count(), 0, 'Exiting sandbox must remove sandbox impact box from right inspector')
+  assert.equal(await page.getByRole('tab', { name: '情景参数', exact: true }).count(), 0, '退出情景推演后「情景参数」页签必须消失')
+  assert.equal(
+    await page.getByRole('tab', { name: /底稿/ }).getAttribute('aria-selected'),
+    'true',
+    '退出情景推演后左栏必须恢复到进入前的「底稿」页签'
+  )
 
   // 8. Slide-over SceneViewPanel Evidence Drawer + inert background + Escape Key Close + Focus Return
   const drawerTrigger = page.getByRole('button', { name: '查看原件证据', exact: true })

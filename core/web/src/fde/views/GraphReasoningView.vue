@@ -57,9 +57,10 @@
         <div v-if="overview?.canWriteGraphs" class="gr-doc-actions">
           <button
             v-if="currentInstance?.mine && !isViewingHistoricalRevision"
+            ref="saveVersionBtn"
             type="button"
             class="gr-doc-btn primary"
-            :disabled="savingGraph || !canvasGraph.nodes.length || (!isCanvasDirty && !hasAnyUnmergedVerifyResults)"
+            :disabled="savingGraph || !canvasGraph.nodes.length || (!isCanvasDirty && !(hasAnyUnmergedVerifyResults && !isSandboxMode))"
             @click="quickSaveCurrentVersion"
           >
             {{ savingGraph ? '保存中…' : '保存版本' }}
@@ -88,14 +89,6 @@
       </div>
 
       <div class="gr-top-actions">
-        <button
-          v-if="isSandboxMode"
-          type="button"
-          class="gr-sandbox-exit-btn"
-          @click="exitSandboxMode"
-        >
-          × 退出沙箱还原事实
-        </button>
         <router-link
           class="gr-action-btn"
           :to="{ name: 'CognitiveObjectSets', query: workspaceQuery(route.query) }"
@@ -282,7 +275,7 @@
         >
           并入并保存
         </button>
-        <button type="button" class="gr-action-btn compact" @click="confirmSaveCanvasOnly">
+        <button type="button" class="gr-action-btn compact" :disabled="!isCanvasDirty" @click="confirmSaveCanvasOnly">
           仅保存底稿
         </button>
         <button type="button" class="gr-action-btn compact" @click="cancelSaveConfirm">
@@ -426,6 +419,24 @@
                 <circle cx="18.5" cy="18" r="1.6" />
               </svg>
               <span>图例</span>
+            </button>
+            <button
+              v-if="isSandboxMode"
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn scenario"
+              aria-label="情景参数"
+              :aria-selected="!leftRailCollapsed && leftTab === 'scenario'"
+              :class="{ active: leftTab === 'scenario' }"
+              :ref="el => setRailTabButton('scenario', el)"
+              @click="selectLeftTab('scenario')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+                <circle cx="12" cy="12" r="5" />
+                <path d="M12 9.5v3l2 1.5" />
+              </svg>
+              <span>情景</span>
             </button>
             <button
               type="button"
@@ -724,15 +735,189 @@
                 </span>
                 <span class="gr-legend-row">
                   <i class="marker pending" />
-                  待并入预览（沙箱情景虚线框）
+                  待并入预览（情景推演虚线框）
                 </span>
               </div>
             </div>
           </div>
         </template>
 
+        <!-- Left Tab: Scenario Parameters (What-If Read-Only Simulation) -->
+        <template v-else-if="leftTab === 'scenario'">
+          <div class="gr-rail-scroll">
+            <div class="gr-sandbox-rail-box">
+              <div class="gr-rail-head">
+                <h2>情景参数</h2>
+                <span class="gr-sandbox-tag">只读推演</span>
+              </div>
+
+              <div class="gr-control-group">
+                <span class="gr-label">冲击传导方式</span>
+                <div class="gr-seg-track two" role="group" aria-label="冲击传导方式">
+                  <button
+                    type="button"
+                    :aria-pressed="shockKind === 'collateral'"
+                    :class="{ active: shockKind === 'collateral' }"
+                    @click="shockKind = 'collateral'"
+                  >
+                    属性假设冲击
+                  </button>
+                  <button
+                    type="button"
+                    :aria-pressed="shockKind === 'contagion'"
+                    :class="{ active: shockKind === 'contagion' }"
+                    @click="shockKind = 'contagion'"
+                  >
+                    主体违约传染
+                  </button>
+                </div>
+              </div>
+
+              <div class="gr-control-group">
+                <span class="gr-label">快速情景预设</span>
+                <div class="gr-scenario-stack">
+                  <button
+                    type="button"
+                    class="gr-scenario-card"
+                    :aria-pressed="activeShockPreset === 'collateral_haircut'"
+                    :class="{ active: activeShockPreset === 'collateral_haircut' }"
+                    @click="applyShockPreset('collateral_haircut')"
+                  >
+                    <div class="gr-sc-top">
+                      <strong>押品估值下调 -25.00% 压力测试</strong>
+                      <span v-if="activeShockPreset === 'collateral_haircut'" class="gr-sc-check">✓</span>
+                    </div>
+                    <small>触发 LTV 规则阻断与增信补足行动</small>
+                  </button>
+                  <button
+                    type="button"
+                    class="gr-scenario-card"
+                    :aria-pressed="activeShockPreset === 'guarantor_distress'"
+                    :class="{ active: activeShockPreset === 'guarantor_distress' }"
+                    @click="applyShockPreset('guarantor_distress')"
+                  >
+                    <div class="gr-sc-top">
+                      <strong>担保企业违约沿互保环传染</strong>
+                      <span v-if="activeShockPreset === 'guarantor_distress'" class="gr-sc-check">✓</span>
+                    </div>
+                    <small>多跳担保与授信关联波及</small>
+                  </button>
+                </div>
+              </div>
+
+              <template v-if="shockKind === 'collateral'">
+                <div class="gr-control-group">
+                  <label class="gr-label" for="gr-sim-entity">受冲击本体实体</label>
+                  <select id="gr-sim-entity" v-model="shockEntityId" @change="syncShockPropertyForEntity">
+                    <option v-for="n in numericShockCandidateNodes" :key="n.id" :value="n.id">
+                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
+                    </option>
+                  </select>
+                </div>
+
+                <div class="gr-control-group">
+                  <label class="gr-label" for="gr-sim-prop">假设调整的本体属性</label>
+                  <select id="gr-sim-prop" v-model="shockPropertyKey">
+                    <option v-for="prop in shockEntityNumericProps" :key="prop.key" :value="prop.key">
+                      {{ prop.label }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="gr-control-group">
+                  <div class="gr-label-line">
+                    <label class="gr-label" for="gr-sim-delta">属性假设变动幅度 (%)</label>
+                    <code class="gr-val-pill" :class="{ danger: shockDeltaPct < 0 }">
+                      {{ shockDeltaPct > 0 ? `+${shockDeltaPct}%` : `${shockDeltaPct}%` }}
+                    </code>
+                  </div>
+                  <input
+                    id="gr-sim-delta"
+                    v-model.number="shockDeltaPct"
+                    type="range"
+                    min="-80"
+                    max="0"
+                    step="5"
+                    class="gr-range"
+                  />
+                  <div class="gr-range-ticks">
+                    <span v-if="shockSliderPreviewText" class="gr-shock-preview-line">{{ shockSliderPreviewText }}</span>
+                    <template v-else>
+                      <span>-80%</span>
+                      <span>-40%</span>
+                      <span>0%</span>
+                    </template>
+                  </div>
+                </div>
+              </template>
+
+              <template v-else>
+                <div class="gr-control-group">
+                  <label class="gr-label" for="gr-sim-contagion-source">违约风险源主体</label>
+                  <select id="gr-sim-contagion-source" v-model="shockContagionEntityId">
+                    <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
+                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
+                    </option>
+                  </select>
+                </div>
+                <div v-if="availableSets.length" class="gr-control-group">
+                  <label class="gr-label" for="gr-sim-set">或按对象集批量作为风险源</label>
+                  <select id="gr-sim-set" v-model="shockSetKey">
+                    <option value="">按上方单个风险源</option>
+                    <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
+                      {{ a.name }} · v{{ a.revision }}
+                    </option>
+                  </select>
+                </div>
+              </template>
+
+              <div class="gr-control-group">
+                <div class="gr-label-line">
+                  <span class="gr-label">传导跳数上限</span>
+                  <code class="gr-val-pill">{{ shockMaxHops }} 跳</code>
+                </div>
+                <div class="gr-hop-grid" role="group" aria-label="传导跳数上限">
+                  <button
+                    v-for="h in [1, 2, 3, 4]"
+                    :key="h"
+                    type="button"
+                    :aria-pressed="shockMaxHops === h"
+                    :class="{ active: shockMaxHops === h }"
+                    @click="shockMaxHops = h"
+                  >
+                    {{ h }} 跳
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="gr-rail-footer">
+            <button
+              type="button"
+              class="gr-primary-btn sandbox"
+              :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
+              @click="executeSimulate()"
+            >
+              {{ runningQuery ? '正在推演…' : '▷ 运行情景推演' }}
+            </button>
+            <button
+              v-if="simulationReport && overview.canWriteGraphs"
+              type="button"
+              class="gr-action-btn full-width"
+              @click="pinCurrentSimulationAsScenario"
+            >
+              保存情景至底稿
+            </button>
+
+            <div class="gr-rail-caption">
+              <span>只读推演 · 不改写真实数据</span>
+            </div>
+          </footer>
+        </template>
+
         <!-- Left Tab 3: Two-Stage Progressive Analysis (What-Is Fact Verification vs What-If Stress Sandbox) -->
-        <template v-else>
+        <template v-else-if="leftTab === 'compute'">
           <div class="gr-rail-scroll">
             <div v-if="!isSandboxMode" class="gr-analysis-group">
               <span class="gr-section-kicker">现状关系查证 (What-Is)</span>
@@ -762,27 +947,6 @@
                 基于全域授权客观事实计算；右键画布节点可逐跳展开关联。
               </p>
             </div>
-            <div v-if="!isSandboxMode" class="gr-whatif-entry-group">
-              <span class="gr-section-kicker">反事实压力推演 (What-If)</span>
-              <button
-                type="button"
-                class="gr-whatif-entry-card"
-                @click="enterSandboxMode()"
-              >
-                <div class="gr-whatif-entry-top">
-                  <strong>开启冲击沙箱推演</strong>
-                  <span aria-hidden="true">→</span>
-                </div>
-                <small>模拟押品折价或主体违约传染，不改动真实事实</small>
-                <span v-if="canvasScenarios.length" class="gr-whatif-scen-count">
-                  底稿已存 {{ canvasScenarios.length }} 个压力情景
-                </span>
-              </button>
-            </div>
-            <button v-else type="button" class="gr-back-fact-btn" @click="exitSandboxMode">
-              ← 返回现状查证
-            </button>
-
             <!-- Mode 1: Expand / Search Around -->
             <template v-if="activeMode === 'expand'">
               <div class="gr-rail-head">
@@ -1085,152 +1249,6 @@
               </div>
             </template>
 
-            <!-- Mode 5: Read-Only What-If Shock Sandbox -->
-            <div v-else-if="activeMode === 'simulate'" class="gr-sandbox-rail-box">
-              <div class="gr-rail-head">
-                <h2>沙箱假设参数</h2>
-                <span class="gr-sandbox-tag">只读模拟</span>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">冲击传导方式</span>
-                <div class="gr-seg-track two" role="group" aria-label="冲击推演方式">
-                  <button
-                    type="button"
-                    :aria-pressed="shockKind === 'collateral'"
-                    :class="{ active: shockKind === 'collateral' }"
-                    @click="shockKind = 'collateral'"
-                  >
-                    属性假设冲击
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="shockKind === 'contagion'"
-                    :class="{ active: shockKind === 'contagion' }"
-                    @click="shockKind = 'contagion'"
-                  >
-                    主体违约传染
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">快速压力情景预设</span>
-                <div class="gr-scenario-stack">
-                  <button
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeShockPreset === 'collateral_haircut'"
-                    :class="{ active: activeShockPreset === 'collateral_haircut' }"
-                    @click="applyShockPreset('collateral_haircut')"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>押品估值下调 -25.00% 压力测试</strong>
-                      <span v-if="activeShockPreset === 'collateral_haircut'" class="gr-sc-check">✓</span>
-                    </div>
-                    <small>触发 LTV 规则阻断与增信补足行动</small>
-                  </button>
-                  <button
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeShockPreset === 'guarantor_distress'"
-                    :class="{ active: activeShockPreset === 'guarantor_distress' }"
-                    @click="applyShockPreset('guarantor_distress')"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>担保企业违约沿互保环传染</strong>
-                      <span v-if="activeShockPreset === 'guarantor_distress'" class="gr-sc-check">✓</span>
-                    </div>
-                    <small>多跳担保与授信关联波及</small>
-                  </button>
-                </div>
-              </div>
-
-              <template v-if="shockKind === 'collateral'">
-                <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-entity">受冲击本体实体</label>
-                  <select id="gr-sim-entity" v-model="shockEntityId" @change="syncShockPropertyForEntity">
-                    <option v-for="n in numericShockCandidateNodes" :key="n.id" :value="n.id">
-                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
-                    </option>
-                  </select>
-                </div>
-
-                <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-prop">假设调整的本体属性</label>
-                  <select id="gr-sim-prop" v-model="shockPropertyKey">
-                    <option v-for="prop in shockEntityNumericProps" :key="prop.key" :value="prop.key">
-                      {{ prop.label }}
-                    </option>
-                  </select>
-                </div>
-
-                <div class="gr-control-group">
-                  <div class="gr-label-line">
-                    <label class="gr-label" for="gr-sim-delta">属性假设变动幅度 (%)</label>
-                    <code class="gr-val-pill" :class="{ danger: shockDeltaPct < 0 }">
-                      {{ shockDeltaPct > 0 ? `+${shockDeltaPct}%` : `${shockDeltaPct}%` }}
-                    </code>
-                  </div>
-                  <input
-                    id="gr-sim-delta"
-                    v-model.number="shockDeltaPct"
-                    type="range"
-                    min="-80"
-                    max="0"
-                    step="5"
-                    class="gr-range"
-                  />
-                  <div class="gr-range-ticks">
-                    <span v-if="shockSliderPreviewText" class="gr-shock-preview-line">{{ shockSliderPreviewText }}</span>
-                    <template v-else>
-                      <span>-80%</span>
-                      <span>-40%</span>
-                      <span>0%</span>
-                    </template>
-                  </div>
-                </div>
-              </template>
-
-              <template v-else>
-                <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-contagion-source">违约风险源主体</label>
-                  <select id="gr-sim-contagion-source" v-model="shockContagionEntityId">
-                    <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
-                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
-                    </option>
-                  </select>
-                </div>
-                <div v-if="availableSets.length" class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-set">或按对象集批量作为风险源</label>
-                  <select id="gr-sim-set" v-model="shockSetKey">
-                    <option value="">按上方单个风险源</option>
-                    <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
-                      {{ a.name }} · v{{ a.revision }}
-                    </option>
-                  </select>
-                </div>
-              </template>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">传导跳数上限</span>
-                  <code class="gr-val-pill">{{ shockMaxHops }} 跳</code>
-                </div>
-                <div class="gr-hop-grid" role="group" aria-label="传导跳数上限">
-                  <button
-                    v-for="h in [1, 2, 3, 4]"
-                    :key="h"
-                    type="button"
-                    :aria-pressed="shockMaxHops === h"
-                    :class="{ active: shockMaxHops === h }"
-                    @click="shockMaxHops = h"
-                  >
-                    {{ h }} 跳
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
 
           <footer class="gr-rail-footer">
@@ -1270,24 +1288,6 @@
             >
               {{ runningQuery ? '正在计算穿透…' : '▷ 计算穿透持股比例' }}
             </button>
-            <template v-else>
-              <button
-                type="button"
-                class="gr-primary-btn sandbox"
-                :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
-                @click="executeSimulate()"
-              >
-                {{ runningQuery ? '正在推演冲击波及…' : '▷ 运行只读冲击推演' }}
-              </button>
-              <button
-                v-if="simulationReport && overview.canWriteGraphs"
-                type="button"
-                class="gr-action-btn full-width"
-                @click="pinCurrentSimulationAsScenario"
-              >
-                保存情景至底稿
-              </button>
-            </template>
 
             <div class="gr-rail-caption">
               <span>{{ isSandboxMode ? '只读假设推演 · 零真实事实变更' : '基于全域授权事实与规则确定性核验' }}</span>
@@ -1305,11 +1305,11 @@
             v-if="isSandboxMode"
             class="gr-sandbox-banner"
             role="status"
-            aria-label="沙箱模拟警示条"
+            aria-label="情景推演警示条"
           >
             <div class="gr-sandbox-banner-text">
               <span class="gr-sandbox-dot" aria-hidden="true" />
-              <strong>沙箱模拟中 · {{ activeSandboxBannerText }}</strong>
+              <strong>情景推演中 · {{ activeSandboxBannerText }}</strong>
               <span>（只读假设推演 · 零真实事实变更）</span>
             </div>
             <div class="gr-sandbox-banner-actions">
@@ -1326,7 +1326,7 @@
                 class="gr-sandbox-mini-btn exit"
                 @click="exitSandboxMode"
               >
-                × 退出沙箱
+                × 退出情景推演
               </button>
             </div>
           </div>
@@ -1409,6 +1409,20 @@
                   </svg>
                 </button>
               </div>
+            </div>
+
+            <div class="gr-canvas-scenario-group">
+              <button
+                type="button"
+                class="gr-tool-pill scenario"
+                :aria-pressed="isSandboxMode"
+                :aria-disabled="!canvasGraph.nodes.length ? 'true' : undefined"
+                :title="isSandboxMode ? '退出情景推演' : canvasScenarios.length ? `底稿已存 ${canvasScenarios.length} 个情景` : '情景推演'"
+                @click="onScenarioToolbarClick"
+              >
+                情景推演
+                <b v-if="canvasScenarios.length" class="gr-scenario-count">{{ canvasScenarios.length }}</b>
+              </button>
             </div>
           </div>
 
@@ -2001,8 +2015,8 @@
           :aria-label="resultPanelTitle"
         >
           <!-- Saved Subgraph Scenarios Pill Bar (STRICTLY ONLY in Sandbox What-If Mode) -->
-          <div v-if="isSandboxMode" class="gr-scenarios-strip" aria-label="子图挂载的压力测试情景">
-            <span class="gr-scenarios-label">压力推演情景：</span>
+          <div v-if="isSandboxMode" class="gr-scenarios-strip" aria-label="底稿已存情景">
+            <span class="gr-scenarios-label">已存情景：</span>
             <span
               v-for="(sc, idx) in canvasScenarios"
               :key="sc.id"
@@ -2289,7 +2303,7 @@
                     · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个实体 ·
                     受险敞口 <strong>{{ formatFenToWan(simulationReport.totalAtRiskExposureFen) }}</strong>
                   </small>
-                  <small v-else>点击上方已挂载的子图沙箱情景胶囊，或在左栏运行只读本体假设冲击推演</small>
+                  <small v-else>点击上方已存的底稿情景胶囊，或在左栏「情景参数」中运行情景推演</small>
                 </div>
                 <div class="gr-head-actions">
                   <button
@@ -2452,7 +2466,7 @@
               </div>
 
               <p v-if="!simulationImpacts.length" class="gr-empty-note">
-                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '点击子图情景胶囊或左栏「运行只读冲击推演」生成波及报告。' }}
+                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '点击底稿情景胶囊或左栏「情景参数」中运行情景推演生成波及报告。' }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="风险冲击波及清单">
@@ -2619,7 +2633,7 @@
         >
           <div class="gr-block-head">
             <h3>本情景推演影响（假设对比）</h3>
-            <span class="gr-sandbox-tag">沙箱模拟</span>
+            <span class="gr-sandbox-tag">情景推演</span>
           </div>
           <dl class="gr-kv-table sandbox-kv">
             <div v-for="row in selectedNodeSandboxImpact.rows" :key="row.label" class="gr-kv-row">
@@ -2709,7 +2723,7 @@
                   :disabled="runningQuery"
                   @click="launchActionSandboxFromInspector(selectedNode, selectedNode.candidateActions[0]!)"
                 >
-                  在冲击沙箱模拟增信修复效果 →
+                  在情景推演中模拟增信修复效果 →
                 </button>
               </div>
             </div>
@@ -2982,10 +2996,11 @@ const errorTitle = ref('请求未完成')
 const errorMsg = ref('')
 const statusNotice = ref('')
 
-const leftTab = ref<'library' | 'histogram' | 'templates' | 'legend' | 'compute'>('library')
+const leftTab = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute'>('library')
 const leftRailCollapsed = ref(false)
+const railTabBeforeScenario = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute' | null>(null)
 
-function selectLeftTab(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'compute') {
+function selectLeftTab(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute') {
   leftTab.value = tab
   leftRailCollapsed.value = false
 }
@@ -2995,18 +3010,20 @@ const railPanelTitle = computed(() => {
   if (leftTab.value === 'histogram') return '筛选对象'
   if (leftTab.value === 'templates') return '模板'
   if (leftTab.value === 'legend') return '图例'
+  if (leftTab.value === 'scenario') return '情景参数'
   return '分析'
 })
 
-const railTabButtonEls: Record<'library' | 'histogram' | 'templates' | 'legend' | 'compute', HTMLButtonElement | null> = {
+const railTabButtonEls: Record<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute', HTMLButtonElement | null> = {
   library: null,
   histogram: null,
   templates: null,
   legend: null,
+  scenario: null,
   compute: null,
 }
 
-function setRailTabButton(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'compute', el: Element | ComponentPublicInstance | null) {
+function setRailTabButton(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute', el: Element | ComponentPublicInstance | null) {
   railTabButtonEls[tab] = el instanceof HTMLButtonElement ? el : null
 }
 
@@ -3091,6 +3108,7 @@ const graphFormShared = ref(false)
 const graphSaveMergeResults = ref(true)
 const saveConfirmOpen = ref(false)
 const saveConfirmPrimaryBtn = ref<HTMLButtonElement>()
+const saveVersionBtn = ref<HTMLButtonElement>()
 const templateRootSpec = ref('iface:CreditSubject')
 const templateMaxHops = ref(3)
 const templateTargetMap = reactive<Record<string, string>>({})
@@ -3710,7 +3728,7 @@ const selectedNodeSandboxImpact = computed<{ rows: { label: string; value: strin
   if (imp) {
     const rows: { label: string; value: string; critical?: boolean }[] = [
       {
-        label: '沙箱波及定位',
+        label: '情景波及定位',
         value:
           imp.severity === 'source'
             ? `假设冲击源${executedShockBadgeSuffix.value}`
@@ -4501,7 +4519,7 @@ function clearSandboxState() {
 }
 
 function enterSandboxMode() {
-  selectLeftTab('compute')
+  saveConfirmOpen.value = false
   stageView.value = 'canvas'
   activeMode.value = 'simulate'
   expandParamOpen.value = false
@@ -4512,6 +4530,15 @@ function enterSandboxMode() {
     shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
   }
+}
+
+function onScenarioToolbarClick() {
+  if (!canvasGraph.value.nodes.length) {
+    flashVerifyHint('画布为空，请先添加对象')
+    return
+  }
+  if (isSandboxMode.value) exitSandboxMode()
+  else enterSandboxMode()
 }
 
 function exitSandboxMode() {
@@ -4633,6 +4660,7 @@ async function openSubgraphInstance(
   preserveResults = false
 ) {
   if (!skipDirtyConfirm && !confirmDiscardDirty('切换子图或版本')) return
+  saveConfirmOpen.value = false
   const switchingGraph = currentInstance.value?.id !== id
   cancelInFlightCanvasRequests()
   const seq = ++hydrateSeq
@@ -4708,6 +4736,7 @@ function onSelectRevision(e: Event) {
 
 function createNewBlankSubgraph(skipDirtyConfirm = false) {
   if (!skipDirtyConfirm && !confirmDiscardDirty('新建子图')) return
+  saveConfirmOpen.value = false
   cancelInFlightCanvasRequests()
   clearStatusNotice()
   errorMsg.value = ''
@@ -4854,6 +4883,7 @@ async function applyGraphTemplate(tpl: GraphInstance) {
 }
 
 function openGraphSaveModal(mode: 'branch' | 'template') {
+  saveConfirmOpen.value = false
   graphSaveMode.value = mode
   graphSaveBarOpen.value = true
   pickerType.value = null
@@ -4918,6 +4948,7 @@ async function performQuickSaveCurrentVersion() {
 
 async function confirmMergeAndQuickSave() {
   saveConfirmOpen.value = false
+  if (isSandboxMode.value) return
   mergeAllUnmergedVerifyResults()
   await performQuickSaveCurrentVersion()
 }
@@ -4927,8 +4958,14 @@ async function confirmSaveCanvasOnly() {
   await performQuickSaveCurrentVersion()
 }
 
+function focusSaveVersionButton() {
+  void nextTick(() => saveVersionBtn.value?.focus())
+}
+
 function cancelSaveConfirm() {
+  if (!saveConfirmOpen.value) return
   saveConfirmOpen.value = false
+  focusSaveVersionButton()
 }
 
 async function submitGraphSave() {
@@ -5220,7 +5257,7 @@ function runSavedScenario(sc: GraphSavedScenario) {
   activeMode.value = 'simulate'
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
-  selectLeftTab('compute')
+  selectLeftTab('scenario')
   simulatedActionSpec.value = null
   shockMaxHops.value = sc.maxHops || 3
   if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
@@ -6699,7 +6736,6 @@ function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandid
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
-  selectLeftTab('compute')
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
     shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
@@ -6759,6 +6795,7 @@ function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
 
 // Export result entities to OSS Object Set Service
 function openExportBar(scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation') {
+  saveConfirmOpen.value = false
   exportScope.value = scope
   exportBarOpen.value = true
   graphSaveBarOpen.value = false
@@ -6768,7 +6805,7 @@ function openExportBar(scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation
   if (scope === 'cycle') {
     exportSetName.value = '互保闭环风险主体集'
   } else if (scope === 'simulation') {
-    exportSetName.value = `冲击推演受影响${entityTypeLabel(exportEntityType.value)}集`
+    exportSetName.value = `情景推演受影响${entityTypeLabel(exportEntityType.value)}集`
   } else if (scope === 'penetration') {
     exportSetName.value = `${penetrateTargetId.value}穿透关联股东集`
   } else {
@@ -6926,6 +6963,9 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
     if (drawerState.value) {
       e.stopPropagation()
       closeDrawer()
+    } else if (saveConfirmOpen.value) {
+      e.preventDefault()
+      cancelSaveConfirm()
     } else if (picking.value) {
       cancelPicking()
     } else if (graphSaveBarOpen.value || exportBarOpen.value) {
@@ -6970,6 +7010,25 @@ watch(activeMode, mode => {
   if (picking.value && mode !== picking.value.mode) {
     resetPickingState()
   }
+})
+
+watch(isSandboxMode, active => {
+  if (active) {
+    if (leftTab.value !== 'scenario') railTabBeforeScenario.value = leftTab.value
+    leftTab.value = 'scenario'
+    leftRailCollapsed.value = false
+    saveConfirmOpen.value = false
+  } else {
+    if (leftTab.value === 'scenario') {
+      const previous = railTabBeforeScenario.value
+      leftTab.value = previous && previous !== 'scenario' ? previous : 'library'
+    }
+    railTabBeforeScenario.value = null
+  }
+})
+
+watch(hasAnyUnmergedVerifyResults, has => {
+  if (!has) saveConfirmOpen.value = false
 })
 
 onBeforeRouteLeave(() => {
@@ -7307,26 +7366,6 @@ onBeforeUnmount(() => {
   }
 }
 
-.gr-sandbox-exit-btn {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 6px;
-  border: 1.5px dashed var(--gr-amber);
-  background: var(--gr-amber-tint);
-  color: var(--gr-amber-ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-
-  &:hover {
-    background: #fef3c7;
-  }
-}
-
 .gr-count-chip {
   padding: 1px 6px;
   border-radius: 4px;
@@ -7653,6 +7692,16 @@ onBeforeUnmount(() => {
     color: var(--gr-primary);
     border-left-color: var(--gr-primary);
     background: var(--gr-surface-low);
+  }
+
+  &.scenario {
+    color: var(--gr-amber-ink);
+
+    &.active {
+      color: var(--gr-amber-ink);
+      border-left-color: #d97706;
+      background: #fef3c7;
+    }
   }
 }
 
@@ -8268,90 +8317,6 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid var(--gr-border);
 }
 
-.gr-whatif-entry-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gr-border);
-}
-
-.gr-whatif-entry-card {
-  width: 100%;
-  padding: 10px 11px;
-  border-radius: 8px;
-  border: 1.5px dashed #d97706;
-  background: #fffbeb;
-  color: var(--gr-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-
-  &:hover {
-    background: #fef3c7;
-    border-color: #b45309;
-  }
-
-  small {
-    font-size: 11.5px;
-    line-height: 1.4;
-    color: #92400e;
-  }
-}
-
-.gr-whatif-entry-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-
-  strong {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #92400e;
-  }
-
-  span {
-    font-weight: 700;
-    color: #b45309;
-  }
-}
-
-.gr-whatif-scen-count {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-top: 2px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: #fde68a;
-  color: #78350f;
-  font-family: var(--gr-mono);
-  font-size: 10.5px;
-  font-weight: 650;
-}
-
-.gr-back-fact-btn {
-  align-self: flex-start;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--gr-border-strong);
-  background: var(--gr-surface);
-  color: var(--gr-ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--gr-surface-low);
-  }
-}
-
 .gr-sandbox-rail-box {
   display: flex;
   flex-direction: column;
@@ -8493,12 +8458,17 @@ onBeforeUnmount(() => {
 }
 
 .gr-canvas-edit-group,
-.gr-canvas-view-group {
+.gr-canvas-view-group,
+.gr-canvas-scenario-group {
   display: flex;
   align-items: flex-start;
   gap: 6px;
   flex-wrap: nowrap;
   flex-shrink: 0;
+}
+
+.gr-canvas-scenario-group {
+  margin-left: auto;
 }
 
 .gr-verify-group {
@@ -8822,6 +8792,46 @@ onBeforeUnmount(() => {
     border-color: #fca5a5;
     color: var(--gr-danger);
   }
+
+  &.scenario {
+    border-color: #f59e0b;
+    background: var(--gr-amber-tint);
+    color: var(--gr-amber-ink);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    &:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+
+    &[aria-pressed='true'] {
+      background: #fde68a;
+      border-color: #d97706;
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.gr-scenario-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #d97706;
+  color: #ffffff;
+  font-family: var(--gr-mono);
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .gr-undo-group {
