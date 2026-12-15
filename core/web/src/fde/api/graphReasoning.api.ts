@@ -212,9 +212,14 @@ export interface GraphSavedScenario {
   id: string
   name: string
   shockKind: 'collateral' | 'property' | 'contagion'
-  entityId: string
+  entityId?: string
+  objectSet?: {
+    id: string
+    revision: number
+  }
   property?: string
   deltaPctBps?: number
+  actionSimulation?: GraphActionSimulationInput
   maxHops: number
 }
 
@@ -255,6 +260,7 @@ export interface HydratedGraphResponse {
   hydrated: GraphData
   staleNodeIds: string[]
   staleEdgeIds: string[]
+  staleScenarioIds?: string[]
 }
 
 export interface GraphOverview {
@@ -343,15 +349,22 @@ export interface GraphFacilityImpact {
   facilityId: string
   facilityLabel: string
   exposureAmountFen: number
+  shockedExposureFen?: number
   afterExposureFen?: number
   beforeCollateralFen: number
+  shockedCollateralFen?: number
   afterCollateralFen: number
+  beforeEffectiveLimitFen?: number
+  shockedEffectiveLimitFen?: number
   effectiveLimitFen?: number
   beforeShortfallFen?: number
+  shockedShortfallFen?: number
   afterShortfallFen?: number
   beforeLtvBps: number
+  shockedLtvBps?: number
   afterLtvBps: number
   beforeState: string
+  shockedState?: string
   afterState: string
   ruleId?: string
   ruleSeverity?: string
@@ -376,6 +389,7 @@ export interface GraphRuleTransition {
   ruleName: string
   severity: string
   beforeState: string
+  shockedState?: string
   afterState: string
   changed: boolean
   resolvedByAction: boolean
@@ -398,6 +412,19 @@ export interface GraphActionProposal {
   sceneViewId?: string
 }
 
+export interface GraphSimulationStageSnapshot {
+  stage: 'baseline' | 'shocked' | 'remediated' | string
+  label: string
+  applied: boolean
+  applicableFacilityCount: number
+  atRiskExposureFen: number
+  totalCollateralFen: number
+  totalShortfallFen: number
+  aggregateLtvBps: number
+  facilityBreachCount: number
+  ruleViolationCount: number
+}
+
 export interface GraphSimulationReport {
   readOnly: boolean
   shockSummary: string
@@ -405,6 +432,7 @@ export interface GraphSimulationReport {
   totalAtRiskExposureFen: number
   impactedCount: number
   cycleAmplified: boolean
+  stages?: GraphSimulationStageSnapshot[]
   facilityImpacts: GraphFacilityImpact[]
   impactedNodes: GraphContagionNodeImpact[]
   impactedByType: Record<string, string[]>

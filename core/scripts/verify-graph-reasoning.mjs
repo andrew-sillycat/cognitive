@@ -755,6 +755,60 @@ try {
   await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
   await page.locator('.gr-canvas-area.is-sandbox').waitFor({ state: 'hidden' })
 
+  // S3: Explicit Query Scope Switch (全库 vs 仅画布对象) & Single-Canvas Result Overlay (never replaces existing canvas nodes!)
+  await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.getByLabel('检索本体实体').fill('')
+  await picker.getByRole('checkbox', { name: /ORG-A/ }).check()
+  await picker.getByRole('checkbox', { name: /CON-A/ }).check()
+  await picker.getByRole('button', { name: '添加到图谱（2）' }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 2, 'S3 overlay test must start with ORG-A + CON-A on canvas')
+
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
+  await page.locator('.gr-result-card', { hasText: '闭环 #1 ·' }).waitFor()
+  assert.equal(
+    (await page.locator('[data-testid="verify-scope-badge"]').innerText()).trim(),
+    '范围：全库',
+    'Default verification scope badge must be 范围：全库'
+  )
+  // Unrelated base canvas node CON-A MUST remain on canvas (no canvas replacement!), while ORG-B & ORG-C overlay as preview nodes
+  assert.equal(
+    await page.locator('.gr-svg .gr-node-card[data-node-id="CON-A"]').count(),
+    1,
+    'S3 Single-Canvas Overlay: existing unrelated canvas node CON-A must never be replaced when cycles result arrives'
+  )
+  assert.equal(
+    await page.locator('.gr-svg .gr-node-card.is-preview[data-node-id="ORG-B"]').count(),
+    1,
+    'Out-of-canvas ring member ORG-B must render as dashed preview node (.is-preview)'
+  )
+  assert.equal(
+    await page.locator('.gr-svg .gr-node-card.is-preview[data-node-id="ORG-C"]').count(),
+    1,
+    'Out-of-canvas ring member ORG-C must render as dashed preview node (.is-preview)'
+  )
+  await page.screenshot({ path: join(screenshotDir, 'graph-s3-1366-overlay-preview.png'), animations: 'disabled' })
+
+  // Switch scope to 仅画布对象 -> ORG-B & ORG-C are not in canvas, so 0 cycles within canvas objects and preview overlay clears
+  const scopeGroup = page.locator('.gr-param-bar').getByRole('group', { name: '查询数据范围' })
+  await scopeGroup.getByRole('button', { name: '仅画布对象', exact: true }).click()
+  await page.locator('[data-testid="verify-scope-badge"]', { hasText: '范围：仅画布对象（2）' }).waitFor()
+  assert.equal(await page.locator('.gr-result-card', { hasText: '闭环 #1 ·' }).count(), 0, '2-node canvas without ORG-B/ORG-C must report 0 cycles under 仅画布对象')
+  assert.equal(await page.locator('.gr-svg .gr-node-card.is-preview').count(), 0, 'Preview nodes must clear under 仅画布对象')
+  assert.equal(await page.locator('.gr-svg .gr-node-card[data-node-id="CON-A"]').count(), 1, 'CON-A must remain on canvas under 仅画布对象')
+
+  // Switch back to 全库 -> merge discovered ring members into draft -> re-verify 仅画布对象 now finds the ring!
+  await scopeGroup.getByRole('button', { name: '全库', exact: true }).click()
+  await page.locator('.gr-result-card', { hasText: '闭环 #1 ·' }).waitFor()
+  await page.locator('.gr-param-bar').getByRole('button', { name: /并入底稿/ }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card.is-preview').count(), 0, 'After 并入底稿, preview dashed classes must clear')
+  await scopeGroup.getByRole('button', { name: '仅画布对象', exact: true }).click()
+  await page.locator('[data-testid="verify-scope-badge"]', { hasText: '范围：仅画布对象（4）' }).waitFor()
+  await page.locator('.gr-result-card', { hasText: '闭环 #1 ·' }).waitFor()
+  await scopeGroup.getByRole('button', { name: '全库', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
+
   // Re-open seeded 6-node subgraph for Penetration screenshot & Explicit What-If Stress Sandbox verification
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
   await page.getByText('v1 · 已保存').waitFor()
@@ -845,6 +899,11 @@ try {
   const scenarioRailTab = page.getByRole('tab', { name: '情景参数', exact: true })
   await scenarioRailTab.waitFor()
   assert.equal(await scenarioRailTab.getAttribute('aria-selected'), 'true', '进入情景推演后左栏必须自动切换到「情景参数」')
+  assert.equal(
+    await page.getByRole('heading', { name: '情景参数', exact: true }).count(),
+    1,
+    'S2: 左栏展开「情景参数」时只允许存在唯一一个「情景参数」标题，不得重复'
+  )
   assert.ok(
     (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
     '进入情景推演后左栏必须自动展开'
@@ -861,6 +920,14 @@ try {
   await finImpactRow.waitFor()
   const finImpactText = await finImpactRow.textContent()
   assert.ok(finImpactText.includes('75.00%') && finImpactText.includes('100.00%') && finImpactText.includes('突破红线'), `Unexpected LTV row: ${finImpactText}`)
+
+  // S4: Three-state comparison panel before action (① 75.00% -> ② 100.00% -> ③ 待叠加缓释行动)
+  const threeStagePanel = page.locator('section[aria-label="情景三态对比"]')
+  await threeStagePanel.waitFor()
+  assert.ok((await threeStagePanel.locator('[data-stage="baseline"]').innerText()).includes('LTV 75.00%'), 'Stage 1 baseline must show LTV 75.00%')
+  const shockedBeforeAction = await threeStagePanel.locator('[data-stage="shocked"]').innerText()
+  assert.ok(shockedBeforeAction.includes('LTV 100.00%') && shockedBeforeAction.includes('+25.00%'), `Stage 2 shocked must show LTV 100.00% (+25.00%): ${shockedBeforeAction}`)
+  assert.ok((await threeStagePanel.locator('[data-stage="remediated"]').innerText()).includes('待叠加缓释行动'), 'Stage 3 before action must show 待叠加缓释行动')
 
   // Before -> After delta capsules render on impacted nodes in Sandbox Mode
   await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
@@ -909,6 +976,11 @@ try {
   await ltvActionCard.getByText('✓ 模拟已消除阻断').waitFor()
   const remediatedText = await finImpactRow.textContent()
   assert.ok(remediatedText.includes('3,150.00 万元') && remediatedText.includes('70.00%') && remediatedText.includes('规则通过'), `Expected simulated action to remediate FIN-A LTV to 70.00% 规则通过: ${remediatedText}`)
+  // S4: Three-state comparison panel after action simultaneously preserves ① 75.00%, ② 100.00%, and ③ 70.00% (✓ 恢复合规)
+  assert.ok((await threeStagePanel.locator('[data-stage="baseline"]').innerText()).includes('LTV 75.00%'), 'Stage 1 baseline must remain LTV 75.00% after action')
+  assert.ok((await threeStagePanel.locator('[data-stage="shocked"]').innerText()).includes('LTV 100.00%'), 'Stage 2 shocked must preserve intermediate LTV 100.00% after action')
+  const remStageText = await threeStagePanel.locator('[data-stage="remediated"]').innerText()
+  assert.ok(remStageText.includes('LTV 70.00%') && remStageText.includes('恢复合规') && remStageText.includes('-30.00%'), `Stage 3 remediated must show LTV 70.00% (-30.00% 恢复合规): ${remStageText}`)
   assert.ok((await ltvActionCard.getByRole('link', { name: '前往办案台发起审批 →' }).getAttribute('href'))?.includes('credit-facility-review'), 'Expected deep link to published credit-facility-review scene view')
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-simulate-action.png'), animations: 'disabled' })
 
@@ -966,6 +1038,39 @@ try {
   // Archive user-created subgraph branch with confirmation dialog
   await page.getByRole('tab', { name: /底稿/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川专案核查分支底稿' }).click()
+
+  // S4: Unified one-click persistence of ALL scenarios (including overlaid ActionSimulation) on user-owned draft!
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor()
+  const branchScen1 = page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ })
+  await branchScen1.click()
+  await page.locator('.gr-action-prop-card', { hasText: '核定押品增信与保证金补足' }).getByRole('button', { name: '⚡ 模拟执行行动验证修复', exact: true }).click()
+  await page.locator('section[aria-label="情景三态对比"] [data-stage="remediated"]', { hasText: 'LTV 70.00%' }).waitFor()
+  await page.locator('.gr-scenarios-strip').getByRole('button', { name: '更新当前情景', exact: true }).click()
+  await page.locator('.gr-scenarios-strip').getByRole('button', { name: '一次保存全部情景', exact: true }).click()
+  await page.getByText(/已保存子图「青川专案核查分支底稿」新版本/).waitFor()
+  await page.getByRole('button', { name: '× 退出情景推演', exact: true }).click()
+
+  // Re-enter sandbox from persisted draft and verify Scenario 1 carries 含行动 tag and replays full 3-state 75% -> 100% -> 70%
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  const persistedRemediatedPill = page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：.*含行动/ })
+  await persistedRemediatedPill.waitFor()
+  await persistedRemediatedPill.click()
+  await page.locator('section[aria-label="情景三态对比"] [data-stage="remediated"]', { hasText: 'LTV 70.00%' }).waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'graph-s4-1366-three-stage-light.png'), animations: 'disabled' })
+
+  // Dark Mode visual & computed-style verification (html[data-theme="dark"])
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+  await delay(120)
+  const darkPageBg = await page.locator('section.gr-page').evaluate(el => getComputedStyle(el).backgroundColor)
+  assert.notEqual(darkPageBg, 'rgb(245, 247, 250)', `Expected dark-mode background on .gr-page, got ${darkPageBg}`)
+  await page.screenshot({ path: join(screenshotDir, 'graph-s4-1366-three-stage-dark.png'), animations: 'disabled' })
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
+  await delay(80)
+
+  await page.getByRole('button', { name: '× 退出情景推演', exact: true }).click()
+
+  await page.getByRole('tab', { name: /底稿/ }).click()
   await page.getByRole('button', { name: '归档此子图', exact: true }).click()
   await page.getByText(/已归档子图「青川专案核查分支底稿」/).waitFor()
   assert.ok(observedDialogs.some(m => m.includes('确定归档子图')), `Expected archive confirmation dialog, got ${JSON.stringify(observedDialogs)}`)

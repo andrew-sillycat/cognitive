@@ -190,10 +190,11 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	}
 
 	resp := &HydratedGraphResponse{
-		Instance:     *target,
-		History:      history,
-		StaleNodeIDs: []string{},
-		StaleEdgeIDs: []string{},
+		Instance:         *target,
+		History:          history,
+		StaleNodeIDs:     []string{},
+		StaleEdgeIDs:     []string{},
+		StaleScenarioIDs: []string{},
 	}
 
 	rootID = strings.TrimSpace(rootID)
@@ -264,7 +265,52 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	if err != nil {
 		return nil, err
 	}
+	scenExtraIDs := []string{}
+	for _, sc := range target.Scenarios {
+		if sc.EntityID != "" {
+			if _, ok := liveNodes[sc.EntityID]; !ok {
+				scenExtraIDs = append(scenExtraIDs, sc.EntityID)
+			}
+		}
+		if sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" {
+			if _, ok := liveNodes[sc.ActionSimulation.TargetID]; !ok {
+				scenExtraIDs = append(scenExtraIDs, sc.ActionSimulation.TargetID)
+			}
+		}
+	}
+	scenActiveNodes := map[string]Node{}
+	if len(scenExtraIDs) > 0 {
+		scenExtraIDs, _ = cleanIDs(scenExtraIDs, maxSeeds+40)
+		scenActiveNodes, err = readNodes(ctx, tx, scope.DataTenant, model, scenExtraIDs, false)
+		if err != nil {
+			return nil, err
+		}
+	}
 	_ = tx.Rollback()
+	isActiveNode := func(id string) bool {
+		if _, ok := liveNodes[id]; ok {
+			return true
+		}
+		_, ok := scenActiveNodes[id]
+		return ok
+	}
+	for _, sc := range target.Scenarios {
+		stale := false
+		if sc.EntityID != "" && !isActiveNode(sc.EntityID) {
+			stale = true
+		}
+		if !stale && sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" && !isActiveNode(sc.ActionSimulation.TargetID) {
+			stale = true
+		}
+		if !stale && sc.ObjectSet != nil && svc.sets != nil {
+			if _, resolveErr := svc.sets.Resolve(ctx, scope, sc.ObjectSet.ID, sc.ObjectSet.Revision); resolveErr != nil {
+				stale = true
+			}
+		}
+		if stale && sc.ID != "" && !slices.Contains(resp.StaleScenarioIDs, sc.ID) {
+			resp.StaleScenarioIDs = append(resp.StaleScenarioIDs, sc.ID)
+		}
+	}
 	truncated := len(liveEdges) > maxSubgraphEdges
 	if truncated {
 		liveEdges = liveEdges[:maxSubgraphEdges]
@@ -351,12 +397,56 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 	for _, sc := range g.Scenarios {
 		sc.Name = strings.TrimSpace(sc.Name)
 		sc.EntityID = strings.TrimSpace(sc.EntityID)
+		sc.Property = strings.TrimSpace(sc.Property)
 		sc.ShockKind = cmp.Or(strings.TrimSpace(sc.ShockKind), "collateral")
 		sc.MaxHops = cmp.Or(sc.MaxHops, 3)
-		if sc.Name == "" || utf8.RuneCountInString(sc.Name) > 64 || sc.EntityID == "" ||
+		if sc.ObjectSet != nil && strings.TrimSpace(sc.ObjectSet.ID) == "" && sc.ObjectSet.Revision == 0 {
+			sc.ObjectSet = nil
+		}
+		if sc.ActionSimulation != nil && strings.TrimSpace(sc.ActionSimulation.ActionID) == "" && strings.TrimSpace(sc.ActionSimulation.TargetID) == "" {
+			sc.ActionSimulation = nil
+		}
+		if sc.Name == "" || utf8.RuneCountInString(sc.Name) > 64 ||
 			(sc.ShockKind != "collateral" && sc.ShockKind != "property" && sc.ShockKind != "contagion") ||
 			sc.MaxHops < 1 || sc.MaxHops > 4 || sc.DeltaPctBps < -10000 || sc.DeltaPctBps > maxSafe {
 			return query.ErrInvalid
+		}
+		if sc.ShockKind == "contagion" {
+			hasEntity := sc.EntityID != ""
+			hasSet := sc.ObjectSet != nil
+			if hasEntity == hasSet {
+				return query.ErrInvalid
+			}
+			if hasSet {
+				sc.ObjectSet.ID = strings.TrimSpace(sc.ObjectSet.ID)
+				if sc.ObjectSet.ID == "" || len(sc.ObjectSet.ID) > 128 || sc.ObjectSet.Revision <= 0 {
+					return query.ErrInvalid
+				}
+			}
+			sc.Property = ""
+			sc.DeltaPctBps = 0
+		} else {
+			if sc.EntityID == "" || sc.ObjectSet != nil || len(sc.EntityID) > 128 || utf8.RuneCountInString(sc.Property) > 128 {
+				return query.ErrInvalid
+			}
+		}
+		if sc.EntityID != "" && len(sc.EntityID) > 128 {
+			return query.ErrInvalid
+		}
+		if sc.ActionSimulation != nil {
+			_, actionID, targetID, normalizedParams, actErr := normalizeActionSimulation(model, sc.ActionSimulation)
+			if actErr != nil {
+				return actErr
+			}
+			var paramsOut map[string]any
+			if len(normalizedParams) > 0 {
+				paramsOut = normalizedParams
+			}
+			sc.ActionSimulation = &ActionSimulationSpec{
+				ActionID:   actionID,
+				TargetID:   targetID,
+				Parameters: paramsOut,
+			}
 		}
 		if sc.ID == "" {
 			sc.ID = uuid.NewString()
@@ -464,25 +554,70 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 			return GraphInstance{}, err
 		}
 		// Verify all persisted nodeIds, edgeIds, annotations, positions, and scenario targets belong to scope.DataTenant.
-		extraNodeCheck := make([]string, 0, len(g.NodeIDs)+len(g.Scenarios))
-		extraNodeCheck = append(extraNodeCheck, g.NodeIDs...)
+		scenNodeCheck := make([]string, 0, len(g.Scenarios)*2)
 		for _, sc := range g.Scenarios {
-			extraNodeCheck = append(extraNodeCheck, sc.EntityID)
+			if sc.EntityID != "" {
+				scenNodeCheck = append(scenNodeCheck, sc.EntityID)
+			}
+			if sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" {
+				scenNodeCheck = append(scenNodeCheck, sc.ActionSimulation.TargetID)
+			}
+			if sc.ObjectSet != nil && svc.sets != nil {
+				if _, setErr := svc.sets.Resolve(ctx, scope, sc.ObjectSet.ID, sc.ObjectSet.Revision); setErr != nil {
+					return GraphInstance{}, setErr
+				}
+			}
 		}
-		extraNodeCheck, _ = cleanIDs(extraNodeCheck, maxSeeds+30)
+		scenNodeCheck, _ = cleanIDs(scenNodeCheck, 60)
 
 		nodeSet := map[string]bool{}
 		edgeSet := map[string]bool{}
-		if len(extraNodeCheck) > 0 {
+		if len(g.NodeIDs) > 0 || len(scenNodeCheck) > 0 {
 			tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 			if err != nil {
 				return GraphInstance{}, err
 			}
-			found, readErr := readNodes(ctx, tx, scope.DataTenant, model, extraNodeCheck, false)
+			var found map[string]Node
+			var readErr error
+			if len(g.NodeIDs) > 0 {
+				found, readErr = readNodes(ctx, tx, scope.DataTenant, model, g.NodeIDs, false)
+			} else {
+				found = map[string]Node{}
+			}
 			var subEdges []Edge
 			var edgeErr error
 			if readErr == nil && len(g.NodeIDs) > 0 {
 				subEdges, edgeErr = readSubgraphEdges(ctx, tx, scope.DataTenant, model, g.NodeIDs, maxSubgraphEdges)
+			}
+			scenEntityTypes := map[string]string{}
+			var scenErr error
+			if readErr == nil && edgeErr == nil && len(scenNodeCheck) > 0 {
+				inClause := `?` + strings.Repeat(",?", len(scenNodeCheck)-1)
+				args := make([]any, 0, 1+len(scenNodeCheck))
+				args = append(args, scope.DataTenant)
+				for _, sid := range scenNodeCheck {
+					args = append(args, sid)
+				}
+				rows, qErr := tx.QueryContext(ctx,
+					`SELECT id, entity_type FROM entity WHERE tenant_id=? AND id IN (`+inClause+`)`,
+					args...,
+				)
+				if qErr != nil {
+					scenErr = qErr
+				} else {
+					for rows.Next() {
+						var eid, etype string
+						if scanErr := rows.Scan(&eid, &etype); scanErr != nil {
+							scenErr = scanErr
+							break
+						}
+						scenEntityTypes[eid] = etype
+					}
+					if rowsErr := rows.Err(); scenErr == nil && rowsErr != nil {
+						scenErr = rowsErr
+					}
+					rows.Close()
+				}
 			}
 			_ = tx.Rollback()
 			if readErr != nil {
@@ -491,6 +626,9 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 			if edgeErr != nil {
 				return GraphInstance{}, edgeErr
 			}
+			if scenErr != nil {
+				return GraphInstance{}, scenErr
+			}
 			for _, nid := range g.NodeIDs {
 				if _, ok := found[nid]; !ok {
 					return GraphInstance{}, sql.ErrNoRows
@@ -498,8 +636,20 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 				nodeSet[nid] = true
 			}
 			for _, sc := range g.Scenarios {
-				if _, ok := found[sc.EntityID]; !ok {
-					return GraphInstance{}, sql.ErrNoRows
+				if sc.EntityID != "" {
+					if _, ok := scenEntityTypes[sc.EntityID]; !ok {
+						return GraphInstance{}, sql.ErrNoRows
+					}
+				}
+				if sc.ActionSimulation != nil {
+					etype, ok := scenEntityTypes[sc.ActionSimulation.TargetID]
+					if !ok {
+						return GraphInstance{}, sql.ErrNoRows
+					}
+					act, _, _, _, _ := normalizeActionSimulation(model, sc.ActionSimulation)
+					if !actionTargetsEntityType(model, act, etype) {
+						return GraphInstance{}, query.ErrInvalid
+					}
 				}
 			}
 			for _, e := range subEdges {

@@ -457,7 +457,10 @@
 
         <div v-if="!leftRailCollapsed" class="gr-rail-panel">
           <header class="gr-rail-panel-head">
-            <h2>{{ railPanelTitle }}</h2>
+            <div class="gr-rail-panel-title-wrap">
+              <h2>{{ railPanelTitle }}</h2>
+              <span v-if="leftTab === 'scenario'" class="gr-sandbox-tag">只读推演</span>
+            </div>
             <button
               type="button"
               class="gr-rail-panel-close"
@@ -717,7 +720,7 @@
                 </span>
                 <span class="gr-legend-row">
                   <i class="marker pending" />
-                  待并入预览（情景推演虚线框）
+                  待并入预览（查证 / 推演虚线框）
                 </span>
               </div>
             </div>
@@ -728,11 +731,6 @@
         <template v-else-if="leftTab === 'scenario'">
           <div class="gr-rail-scroll">
             <div class="gr-sandbox-rail-box">
-              <div class="gr-rail-head">
-                <h2>情景参数</h2>
-                <span class="gr-sandbox-tag">只读推演</span>
-              </div>
-
               <div class="gr-control-group">
                 <span class="gr-label">冲击传导方式</span>
                 <div class="gr-seg-track two" role="group" aria-label="冲击传导方式">
@@ -887,9 +885,10 @@
               v-if="simulationReport && overview.canWriteGraphs"
               type="button"
               class="gr-action-btn full-width"
-              @click="pinCurrentSimulationAsScenario"
+              :disabled="savingGraph || runningQuery"
+              @click="saveScenarioAndPersistDraft"
             >
-              保存情景至底稿
+              {{ savingGraph ? '保存中…' : currentInstance?.mine && !isViewingHistoricalRevision ? '保存情景至底稿' : '保存底稿与情景' }}
             </button>
 
             <div class="gr-rail-caption">
@@ -921,9 +920,10 @@
                 v-if="simulationReport && overview.canWriteGraphs"
                 type="button"
                 class="gr-sandbox-mini-btn"
-                @click="pinCurrentSimulationAsScenario"
+                :disabled="savingGraph || runningQuery"
+                @click="saveScenarioAndPersistDraft"
               >
-                保存情景
+                {{ savingGraph ? '保存中…' : '保存情景' }}
               </button>
               <button
                 type="button"
@@ -1181,6 +1181,11 @@
                   <span>{{ rel.label || rel.key }}</span>
                 </label>
               </span>
+              <span class="gr-pb-group" role="group" aria-label="查询数据范围">
+                <span class="gr-pb-label">数据范围</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="!queryWithinSubgraph" :class="{ active: !queryWithinSubgraph }" @click="setQueryScope(false)">全库</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="queryWithinSubgraph" :class="{ active: queryWithinSubgraph }" @click="setQueryScope(true)">仅画布对象</button>
+              </span>
             </div>
 
             <div v-else-if="verifyParamMode === 'penetrate'" class="gr-pb-row">
@@ -1230,6 +1235,11 @@
                 <span class="gr-pb-label">层级</span>
                 <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="penetrateMaxHops === h" :class="{ active: penetrateMaxHops === h }" @click="penetrateMaxHops = h">{{ h }}</button>
               </span>
+              <span class="gr-pb-group" role="group" aria-label="查询数据范围">
+                <span class="gr-pb-label">数据范围</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="!queryWithinSubgraph" :class="{ active: !queryWithinSubgraph }" @click="setQueryScope(false)">全库</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="queryWithinSubgraph" :class="{ active: queryWithinSubgraph }" @click="setQueryScope(true)">仅画布对象</button>
+              </span>
             </div>
 
             <div v-else class="gr-pb-row">
@@ -1251,8 +1261,13 @@
                   <span>{{ rel.label || rel.key }}</span>
                 </label>
               </span>
+              <span class="gr-pb-group" role="group" aria-label="查询数据范围">
+                <span class="gr-pb-label">数据范围</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="!queryWithinSubgraph" :class="{ active: !queryWithinSubgraph }" @click="setQueryScope(false)">全库</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="queryWithinSubgraph" :class="{ active: queryWithinSubgraph }" @click="setQueryScope(true)">仅画布对象</button>
+              </span>
               <span class="gr-pb-group" role="group" aria-label="闭环范围">
-                <span class="gr-pb-label">范围</span>
+                <span class="gr-pb-label">闭环筛选</span>
                 <button type="button" class="gr-pb-chip" :disabled="!cycleAnchorId" :aria-pressed="cycleScope === 'anchor'" :class="{ active: cycleScope === 'anchor' }" @click="cycleScope = 'anchor'; selectedCycleIndex = 0">仅看选中主体相关</button>
                 <button type="button" class="gr-pb-chip" :aria-pressed="cycleScope === 'all'" :class="{ active: cycleScope === 'all' }" @click="cycleScope = 'all'; selectedCycleIndex = 0">全部闭环</button>
               </span>
@@ -1363,14 +1378,14 @@
                   v-for="edge in layoutGraph.edges"
                   :key="edge.id"
                   class="gr-edge-group"
-                  :class="[`tone-${edge.tone}`, { dimmed: edge.dimmed }]"
+                  :class="[`tone-${edge.tone}`, { dimmed: edge.dimmed, 'is-preview': edge.isPreview }]"
                 >
                   <path
                     :d="edge.pathD"
                     fill="none"
                     :stroke="edgeStroke(edge.tone)"
                     :stroke-width="edge.tone === 'default' ? 1.45 : 2.15"
-                    :stroke-dasharray="edge.dashed ? '5,4' : undefined"
+                    :stroke-dasharray="edge.isPreview ? '4,3' : edge.dashed ? '5,4' : undefined"
                     :marker-end="`url(#gr-arrow-${edge.tone})`"
                   />
                   <g v-if="edge.badgeText && !edge.dimmed" :transform="`translate(${edge.labelX}, ${edge.labelY})`">
@@ -1405,7 +1420,8 @@
                   :class="{
                     selected: selectedNodeId === node.id,
                     dimmed: node.dimmed,
-                    dragging: draggingNodeId === node.id
+                    dragging: draggingNodeId === node.id,
+                    'is-preview': node.isPreview
                   }"
                   :transform="`translate(${node.x - NODE_W / 2}, ${node.y - NODE_H / 2})`"
                   tabindex="0"
@@ -1417,7 +1433,7 @@
                   @keydown.enter.prevent="onNodeKeyActivate(node.id)"
                   @keydown.space.prevent="onNodeKeyActivate(node.id)"
                 >
-                  <title>{{ node.id }} · {{ node.label }}</title>
+                  <title>{{ node.id }} · {{ node.label }}{{ node.isPreview ? '（待并入预览）' : '' }}</title>
                   <rect
                     v-if="selectedNodeId === node.id"
                     x="-2.5"
@@ -1435,8 +1451,8 @@
                     rx="5"
                     class="gr-node-rect"
                     :stroke="nodeBorderColor(node)"
-                    :stroke-width="selectedNodeId === node.id ? 1.8 : node.highlighted ? 1.5 : 1"
-                    :stroke-dasharray="isSandboxMode && node.highlighted ? '4,2' : undefined"
+                    :stroke-width="selectedNodeId === node.id ? 1.8 : node.highlighted || node.isPreview ? 1.5 : 1"
+                    :stroke-dasharray="node.isPreview ? '5,3' : isSandboxMode && node.highlighted ? '4,2' : undefined"
                   />
                   <rect
                     x="0.5"
@@ -1497,6 +1513,15 @@
                   </g>
 
                   <g
+                    v-if="node.isPreview"
+                    class="gr-node-preview-tag"
+                    :transform="`translate(${NODE_W - 44}, ${NODE_H - 18})`"
+                  >
+                    <rect width="38" height="14" rx="3" />
+                    <text x="19" y="7.2" text-anchor="middle" dominant-baseline="central">待并入</text>
+                  </g>
+
+                  <g
                     v-if="picking?.mode === 'paths' && pathSourceId === node.id"
                     class="gr-node-pick-origin"
                     :transform="`translate(${NODE_W - 16}, ${NODE_H - 15})`"
@@ -1533,7 +1558,10 @@
                   @click="selectNode(n.id)"
                   @keydown.enter.prevent="selectNode(n.id)"
                 >
-                  <td><strong>{{ n.label }}</strong></td>
+                  <td>
+                    <strong>{{ n.label }}</strong>
+                    <span v-if="!canvasNodeIdSet.has(n.id)" class="gr-badge warn gr-inline-preview-pill">待并入</span>
+                  </td>
                   <td><code class="pk-code">{{ n.id }}</code></td>
                   <td>{{ entityTypeLabel(n.entityType) }}</td>
                   <td class="mono">{{ conciseNodeFactMetric(n) || '—' }}</td>
@@ -1658,6 +1686,8 @@
                 @click="runSavedScenario(sc)"
               >
                 情景 {{ idx + 1 }}：{{ sc.name }}
+                <em v-if="staleScenarioIds.includes(sc.id)" class="gr-scen-subtag stale">失效</em>
+                <em v-else-if="sc.actionSimulation" class="gr-scen-subtag act">含行动</em>
               </button>
               <button
                 v-if="overview.canWriteGraphs"
@@ -1671,12 +1701,31 @@
               </button>
             </span>
             <button
+              v-if="simulationReport && overview.canWriteGraphs && activeSavedScenarioId && activeScenarioNeedsUpdate"
+              type="button"
+              class="gr-scenario-add-btn update"
+              :disabled="savingGraph || runningQuery"
+              @click="updateActiveScenarioInDraft"
+            >
+              更新当前情景
+            </button>
+            <button
               v-if="simulationReport && overview.canWriteGraphs"
               type="button"
               class="gr-scenario-add-btn"
-              @click="pinCurrentSimulationAsScenario"
+              :disabled="savingGraph || runningQuery"
+              @click="stageNewScenarioInDraft"
             >
-              ＋ 新建保存当前情景
+              ＋ 加入情景列表
+            </button>
+            <button
+              v-if="overview.canWriteGraphs && (isCanvasDirty || simulationReport)"
+              type="button"
+              class="gr-primary-btn compact gr-save-all-scenarios-btn"
+              :disabled="savingGraph || runningQuery"
+              @click="saveScenarioAndPersistDraft"
+            >
+              {{ savingGraph ? '保存中…' : '一次保存全部情景' }}
             </button>
           </div>
 
@@ -1705,6 +1754,7 @@
                   <small>点击任一路径可在上方拓扑画布高亮完整传导链条</small>
                 </div>
                 <div class="gr-head-actions">
+                  <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('paths') }}</span>
                   <span class="gr-meta-pill">{{ pathResults.length }} 条路径</span>
                   <button
                     v-if="pathUnmergedCount > 0"
@@ -1756,6 +1806,7 @@
                   <small>自动按环内最小单笔担保额计算风险锁定下界，消除重复旋转环</small>
                 </div>
                 <div class="gr-head-actions">
+                  <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('cycles') }}</span>
                   <span class="gr-meta-pill" :class="{ warn: visibleCycleResults.length > 0 }">
                     {{ visibleCycleResults.length }} 个闭环
                   </span>
@@ -1836,6 +1887,7 @@
                   </small>
                 </div>
                 <div class="gr-head-actions">
+                  <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('penetrate') }}</span>
                   <button
                     v-if="penetrateUnmergedCount > 0"
                     type="button"
@@ -1954,6 +2006,31 @@
                 </div>
               </header>
 
+              <!-- Three-State Comparison Strip: ① 现状基线 → ② 冲击后（无应对） → ③ 叠加行动后 -->
+              <section
+                v-if="simulationReport && simulationThreeStages.length === 3"
+                class="gr-three-stage-panel"
+                aria-label="情景三态对比"
+              >
+                <article
+                  v-for="(stg, sIdx) in simulationThreeStages"
+                  :key="stg.stage"
+                  class="gr-stage-card"
+                  :data-stage="stg.stage"
+                  :class="[`tone-${stg.tone}`, { pending: !stg.applied }]"
+                >
+                  <div class="gr-stage-head">
+                    <span class="gr-stage-step">{{ sIdx + 1 }}. {{ stg.label }}</span>
+                    <span class="gr-badge" :class="stg.badgeClass">{{ stg.badgeText }}</span>
+                  </div>
+                  <div class="gr-stage-kpi">
+                    <strong>{{ stg.primaryMetric }}</strong>
+                    <small v-if="stg.deltaText" :class="stg.deltaTone">{{ stg.deltaText }}</small>
+                  </div>
+                  <p class="gr-stage-sub">{{ stg.secondaryText }}</p>
+                </article>
+              </section>
+
               <!-- Ontology Action Simulation & Remediation Loop Cards -->
               <div v-if="simulationActionProposals.length" class="gr-action-proposals" aria-label="可执行本体行动模拟提案">
                 <div
@@ -2031,6 +2108,10 @@
                       <td><span class="gr-badge muted">{{ severityLabel(rt.severity) }}</span></td>
                       <td>
                         <span class="gr-badge" :class="ruleStateBadgeClass(rt.beforeState)">{{ ruleStateLabel(rt.beforeState) }}</span>
+                        <template v-if="simulatedActionSpec && rt.shockedState && (rt.shockedState !== rt.beforeState || rt.shockedState !== rt.afterState)">
+                          <span> → </span>
+                          <span class="gr-badge" :class="ruleStateBadgeClass(rt.shockedState)">{{ ruleStateLabel(rt.shockedState) }}</span>
+                        </template>
                         <span> → </span>
                         <span class="gr-badge" :class="ruleStateBadgeClass(rt.afterState)">{{ ruleStateLabel(rt.afterState) }}</span>
                       </td>
@@ -2077,10 +2158,19 @@
                         </strong>
                       </td>
                       <td class="num mono">
-                        {{ formatBps(fac.beforeLtvBps) }} →
-                        <strong :class="{ 'crimson-num': fac.afterState === 'breach' }">
-                          {{ formatBps(fac.afterLtvBps) }}
-                        </strong>
+                        <template v-if="simulatedActionSpec && fac.shockedLtvBps !== undefined">
+                          {{ formatBps(fac.beforeLtvBps) }} →
+                          <span :class="{ 'crimson-num': fac.shockedState === 'breach' }">{{ formatBps(fac.shockedLtvBps) }}</span> →
+                          <strong :class="{ 'crimson-num': fac.afterState === 'breach' }">
+                            {{ formatBps(fac.afterLtvBps) }}
+                          </strong>
+                        </template>
+                        <template v-else>
+                          {{ formatBps(fac.beforeLtvBps) }} →
+                          <strong :class="{ 'crimson-num': fac.afterState === 'breach' }">
+                            {{ formatBps(fac.afterLtvBps) }}
+                          </strong>
+                        </template>
                       </td>
                       <td class="num">
                         <span v-if="fac.afterState === 'breach'" class="gr-badge danger">突破红线 · 阻断</span>
@@ -2552,6 +2642,7 @@ import {
   type GraphReasoningMode,
   type GraphRuleTransition,
   type GraphSavedScenario,
+  type GraphSimulationStageSnapshot,
   type GraphTemplateSpec,
   type NodeActionCandidate,
   type NodeRuleVerdict,
@@ -2718,6 +2809,7 @@ const instanceHistory = shallowRef<GraphInstance[]>([])
 const draftGraphTitle = ref('新建研判子图')
 const staleNodeIds = ref<string[]>([])
 const staleEdgeIds = ref<string[]>([])
+const staleScenarioIds = ref<string[]>([])
 
 interface CanvasSnapshot {
   graph: GraphData
@@ -2730,6 +2822,7 @@ const canvasGraph = shallowRef<GraphData>({ nodes: [], edges: [], truncated: fal
 const canvasAnnotations = ref<GraphAnnotation[]>([])
 const canvasScenarios = ref<GraphSavedScenario[]>([])
 const canvasPositions = ref<Record<string, GraphNodePosition>>({})
+const previewPositions = ref<Record<string, GraphNodePosition>>({})
 const baselineSignature = ref('')
 
 const undoStack = ref<CanvasSnapshot[]>([])
@@ -2738,6 +2831,7 @@ const redoStack = ref<CanvasSnapshot[]>([])
 // Per-mode query responses (fixes P2-1: switching modes preserves each mode's last response)
 const modeResponses = reactive<Partial<Record<GraphReasoningMode, GraphQueryResponse>>>({})
 const lastRequestKeys = reactive<Partial<Record<GraphReasoningMode, string>>>({})
+const executedScopeByMode = reactive<Partial<Record<VerifyMode, { withinSubgraph: boolean; count: number }>>>({})
 const executedShockBadgeSuffix = ref('')
 const activeSavedScenarioId = ref('')
 const queryWithinSubgraph = ref(false)
@@ -2845,9 +2939,11 @@ const shockMaxHops = ref(3)
 const simulatedActionSpec = shallowRef<GraphActionSimulationInput | null>(null)
 const lastExecutedSimSnapshot = shallowRef<{
   shockKind: 'property' | 'contagion'
-  entityId: string
+  entityId?: string
+  objectSet?: { id: string; revision: number }
   property?: string
   deltaPctBps?: number
+  actionSimulation?: GraphActionSimulationInput
   maxHops: number
 } | null>(null)
 
@@ -3059,21 +3155,58 @@ const currentModeResponse = computed<GraphQueryResponse | undefined>(
   () => modeResponses[activeMode.value]
 )
 
-// In canvas exploration mode ('expand'), always display the stateful subgraph canvas.
-// In analytical modes ('paths'/'cycles'/'penetrate'/'simulate'), overlay simulated/enriched node verdicts when within subgraph so canvas & inspector stay 100% consistent!
+const canvasNodeIdSet = computed<Set<string>>(() => new Set(canvasGraph.value.nodes.map(n => n.id)))
+const canvasEdgeIdSet = computed<Set<string>>(() => new Set(canvasGraph.value.edges.map(e => e.id)))
+
+const activeOverlayGraph = computed<GraphData | undefined>(() => {
+  if (picking.value || activeMode.value === 'expand') return undefined
+  if (
+    activeMode.value === 'paths' ||
+    activeMode.value === 'cycles' ||
+    activeMode.value === 'penetrate'
+  ) {
+    return mergeableGraphForMode(activeMode.value)
+  }
+  if (activeMode.value === 'simulate') {
+    return modeResponses.simulate?.graph
+  }
+  return undefined
+})
+
+// Single-canvas truth: always keep 100% of canvasGraph nodes & edges on screen, overlaying unmerged discoveries as dashed preview items!
 const displayGraph = computed<GraphData>(() => {
-  if (picking.value) return canvasGraph.value
-  if (activeMode.value !== 'expand' && currentModeResponse.value?.graph?.nodes?.length) {
-    if (queryWithinSubgraph.value) {
-      const updatedMap = new Map(currentModeResponse.value.graph.nodes.map(n => [n.id, n]))
-      return {
-        ...canvasGraph.value,
-        nodes: canvasGraph.value.nodes.map(n => updatedMap.get(n.id) ?? n)
+  const base = canvasGraph.value
+  const overlay = activeOverlayGraph.value
+  if (!overlay) return base
+
+  const overlayNodeMap = new Map(overlay.nodes.map(n => [n.id, n]))
+  const mergedNodes: GraphNode[] = base.nodes.map(n =>
+    activeMode.value === 'simulate' ? (overlayNodeMap.get(n.id) ?? n) : n
+  )
+  const seenNodeIds = new Set(base.nodes.map(n => n.id))
+  if (!queryWithinSubgraph.value) {
+    for (const n of overlay.nodes) {
+      if (!seenNodeIds.has(n.id)) {
+        seenNodeIds.add(n.id)
+        mergedNodes.push(n)
       }
     }
-    return currentModeResponse.value.graph
   }
-  return canvasGraph.value
+
+  const mergedEdges: GraphEdge[] = base.edges.slice()
+  const seenEdgeIds = new Set(base.edges.map(e => e.id))
+  for (const e of overlay.edges) {
+    if (!seenEdgeIds.has(e.id) && seenNodeIds.has(e.from) && seenNodeIds.has(e.to)) {
+      seenEdgeIds.add(e.id)
+      mergedEdges.push(e)
+    }
+  }
+
+  return {
+    nodes: mergedNodes,
+    edges: mergedEdges,
+    truncated: Boolean(base.truncated || overlay.truncated)
+  }
 })
 
 function unmergedCountsForGraph(graph?: GraphData): { nodes: number; edges: number } {
@@ -3267,6 +3400,179 @@ const simulationRuleTransitions = computed<GraphRuleTransition[]>(
 const simulationActionProposals = computed<GraphActionProposal[]>(
   () => simulationReport.value?.actionProposals ?? []
 )
+
+interface ThreeStageCardVM {
+  stage: string
+  label: string
+  applied: boolean
+  tone: 'neutral' | 'danger' | 'warn' | 'safe'
+  badgeClass: string
+  badgeText: string
+  primaryMetric: string
+  deltaText?: string
+  deltaTone?: string
+  secondaryText: string
+}
+
+const simulationThreeStages = computed<ThreeStageCardVM[]>(() => {
+  const rep = simulationReport.value
+  if (!rep) return []
+  const rawStages: GraphSimulationStageSnapshot[] =
+    rep.stages && rep.stages.length === 3
+      ? rep.stages
+      : (() => {
+          const facs = simulationFacilities.value
+          const count = facs.length
+          const sum = (fn: (f: (typeof facs)[number]) => number) =>
+            facs.reduce((acc, f) => acc + (fn(f) || 0), 0)
+          const bExp = sum(f => f.exposureAmountFen)
+          const sExp = sum(f => f.shockedExposureFen ?? f.afterExposureFen ?? f.exposureAmountFen)
+          const aExp = sum(f => f.afterExposureFen ?? f.exposureAmountFen)
+          const bCol = sum(f => f.beforeCollateralFen)
+          const sCol = sum(f => f.shockedCollateralFen ?? f.afterCollateralFen)
+          const aCol = sum(f => f.afterCollateralFen)
+          const ratio = (exp: number, col: number) =>
+            count === 0 ? 0 : exp <= 0 ? 0 : col <= 0 ? 999900 : Math.round((exp * 10000) / col)
+          const applied = Boolean(rep.actionSummary || simulatedActionSpec.value)
+          return [
+            {
+              stage: 'baseline',
+              label: '现状基线',
+              applied: true,
+              applicableFacilityCount: count,
+              atRiskExposureFen: bExp,
+              totalCollateralFen: bCol,
+              totalShortfallFen: sum(f => f.beforeShortfallFen ?? 0),
+              aggregateLtvBps: ratio(bExp, bCol),
+              facilityBreachCount: facs.filter(f => f.beforeState === 'breach').length,
+              ruleViolationCount: simulationRuleTransitions.value.filter(r => r.beforeState === 'violation').length
+            },
+            {
+              stage: 'shocked',
+              label: '冲击后（无应对）',
+              applied: true,
+              applicableFacilityCount: count,
+              atRiskExposureFen: sExp,
+              totalCollateralFen: sCol,
+              totalShortfallFen: sum(f => f.shockedShortfallFen ?? f.afterShortfallFen ?? 0),
+              aggregateLtvBps: ratio(sExp, sCol),
+              facilityBreachCount: facs.filter(f => (f.shockedState ?? f.afterState) === 'breach').length,
+              ruleViolationCount: simulationRuleTransitions.value.filter(
+                r => (r.shockedState ?? r.afterState) === 'violation'
+              ).length
+            },
+            {
+              stage: 'remediated',
+              label: '叠加行动后',
+              applied,
+              applicableFacilityCount: count,
+              atRiskExposureFen: aExp,
+              totalCollateralFen: aCol,
+              totalShortfallFen: sum(f => f.afterShortfallFen ?? 0),
+              aggregateLtvBps: ratio(aExp, aCol),
+              facilityBreachCount: facs.filter(f => f.afterState === 'breach').length,
+              ruleViolationCount: simulationRuleTransitions.value.filter(r => r.afterState === 'violation').length
+            }
+          ]
+        })()
+
+  const [baseStg, shockStg, remStg] = rawStages
+  if (!baseStg || !shockStg || !remStg) return []
+
+  const buildAppliedCard = (
+    stg: GraphSimulationStageSnapshot,
+    prev?: GraphSimulationStageSnapshot
+  ): ThreeStageCardVM => {
+    const hasFac = stg.applicableFacilityCount > 0
+    const breaches = stg.facilityBreachCount + (hasFac ? 0 : stg.ruleViolationCount)
+    const isDanger = hasFac ? stg.facilityBreachCount > 0 : stg.ruleViolationCount > 0
+    const tone: ThreeStageCardVM['tone'] = !hasFac
+      ? stg.ruleViolationCount > 0
+        ? 'danger'
+        : 'neutral'
+      : isDanger
+        ? 'danger'
+        : 'safe'
+    const badgeClass = !hasFac
+      ? stg.ruleViolationCount > 0
+        ? 'danger'
+        : 'muted'
+      : isDanger
+        ? 'danger'
+        : 'safe'
+    const badgeText = !hasFac
+      ? stg.ruleViolationCount > 0
+        ? `规则阻断 ${stg.ruleViolationCount} 项`
+        : '无受波及授信设施'
+      : stg.facilityBreachCount > 0
+        ? `红线阻断 ${stg.facilityBreachCount} 笔`
+        : stg.stage === 'remediated'
+          ? '✓ 恢复合规'
+          : '规则通过'
+
+    const primaryMetric = hasFac ? `LTV ${formatBps(stg.aggregateLtvBps)}` : '—（无受波及授信设施）'
+    let deltaText: string | undefined
+    let deltaTone: string | undefined
+    if (hasFac && prev && prev.applicableFacilityCount > 0) {
+      const diffBps = stg.aggregateLtvBps - prev.aggregateLtvBps
+      if (diffBps !== 0) {
+        const prefix = diffBps > 0 ? '+' : ''
+        deltaText = `${prefix}${formatBps(diffBps)}`
+        deltaTone = diffBps > 0 ? 'delta-up' : 'delta-down'
+      }
+    } else if (!hasFac && prev && stg.ruleViolationCount !== prev.ruleViolationCount) {
+      const diffV = stg.ruleViolationCount - prev.ruleViolationCount
+      deltaText = diffV > 0 ? `阻断 +${diffV}` : `阻断 ${diffV}`
+      deltaTone = diffV > 0 ? 'delta-up' : 'delta-down'
+    }
+
+    const secondaryParts: string[] = []
+    if (hasFac) {
+      secondaryParts.push(`敞口 ${formatFenToWan(stg.atRiskExposureFen)}`)
+      secondaryParts.push(`押品 ${formatFenToWan(stg.totalCollateralFen)}`)
+      if (stg.totalShortfallFen > 0) {
+        secondaryParts.push(`缺口 ${formatFenToWan(stg.totalShortfallFen)}`)
+      } else if (stg.stage === 'remediated' && (prev?.totalShortfallFen ?? 0) > 0) {
+        secondaryParts.push('缺口清零')
+      }
+    } else {
+      secondaryParts.push(`波及主体 ${rep.impactedCount} 个`)
+      secondaryParts.push(`规则阻断 ${breaches} 项`)
+    }
+
+    return {
+      stage: stg.stage,
+      label: stg.label,
+      applied: true,
+      tone,
+      badgeClass,
+      badgeText,
+      primaryMetric,
+      deltaText,
+      deltaTone,
+      secondaryText: secondaryParts.join(' · ')
+    }
+  }
+
+  const card1 = buildAppliedCard(baseStg)
+  const card2 = buildAppliedCard(shockStg, baseStg)
+  const card3: ThreeStageCardVM = remStg.applied
+    ? buildAppliedCard(remStg, shockStg)
+    : {
+        stage: remStg.stage,
+        label: remStg.label,
+        applied: false,
+        tone: 'neutral',
+        badgeClass: 'muted',
+        badgeText: '未叠加行动',
+        primaryMetric: '待叠加缓释行动',
+        secondaryText: simulationActionProposals.value.length
+          ? '点击下方「⚡ 模拟执行行动验证修复」生成三态对比'
+          : '当前冲击下暂无自动缓释行动提案'
+      }
+
+  return [card1, card2, card3]
+})
 const redlineBreachCount = computed(
   () =>
     simulationFacilities.value.filter(f => f.afterState === 'breach').length ||
@@ -3346,10 +3652,18 @@ const selectedNodeSandboxImpact = computed<{ rows: { label: string; value: strin
   const id = selectedNode.value.id
   const fac = simulationFacilities.value.find(f => f.facilityId === id)
   if (fac) {
+    const hasAction = Boolean(simulatedActionSpec.value && fac.shockedLtvBps !== undefined)
+    const collVal =
+      hasAction && fac.shockedCollateralFen !== undefined && fac.shockedCollateralFen !== fac.afterCollateralFen
+        ? `${formatFenToWan(fac.beforeCollateralFen)} → ${formatFenToWan(fac.shockedCollateralFen)} → ${formatFenToWan(fac.afterCollateralFen)}`
+        : `${formatFenToWan(fac.beforeCollateralFen)} → ${formatFenToWan(fac.afterCollateralFen)}`
+    const ltvVal = hasAction
+      ? `${formatBps(fac.beforeLtvBps)} → ${formatBps(fac.shockedLtvBps!)} → ${formatBps(fac.afterLtvBps)}`
+      : `${formatBps(fac.beforeLtvBps)} → ${formatBps(fac.afterLtvBps)}`
     const rows: { label: string; value: string; critical?: boolean }[] = [
       {
         label: '押品估值 (推演前 → 后)',
-        value: `${formatFenToWan(fac.beforeCollateralFen)} → ${formatFenToWan(fac.afterCollateralFen)}`,
+        value: collVal,
         critical: fac.afterCollateralFen < fac.beforeCollateralFen
       }
     ]
@@ -3361,8 +3675,8 @@ const selectedNodeSandboxImpact = computed<{ rows: { label: string; value: strin
     }
     rows.push(
       {
-        label: '模拟抵质押率 (前 → 后)',
-        value: `${formatBps(fac.beforeLtvBps)} → ${formatBps(fac.afterLtvBps)}`,
+        label: hasAction ? '模拟抵质押率 (基线 → 冲击 → 行动后)' : '模拟抵质押率 (前 → 后)',
+        value: ltvVal,
         critical: fac.afterState === 'breach'
       },
       {
@@ -3656,6 +3970,7 @@ interface PositionedNode extends GraphNode {
   riskDotColor?: string
   highlighted: boolean
   dimmed: boolean
+  isPreview: boolean
   badge?: string
   badgeWidth: number
   statusTone?: 'path' | 'cycle' | 'controller' | 'danger' | 'shock'
@@ -3674,6 +3989,7 @@ interface PositionedEdge {
   tone: 'default' | 'path' | 'cycle' | 'danger'
   dashed: boolean
   dimmed: boolean
+  isPreview: boolean
 }
 
 const layoutGraph = computed<{
@@ -3885,13 +4201,13 @@ const layoutGraph = computed<{
     })
   }
 
-  // Apply user-dragged node positions in canvas exploration mode
-  if (activeMode.value === 'expand') {
-    for (const n of rawNodes) {
-      const custom = canvasPositions.value[n.id]
-      if (custom) {
-        coords.set(n.id, { x: custom.x, y: custom.y })
-      }
+  // Preserve user-dragged canvasPositions (and temporary previewPositions) across single-canvas overlays
+  const ringSet = new Set(ringNodeIds)
+  for (const n of rawNodes) {
+    if (ringSet.has(n.id)) continue
+    const custom = canvasPositions.value[n.id] ?? previewPositions.value[n.id]
+    if (custom) {
+      coords.set(n.id, { x: custom.x, y: custom.y })
     }
   }
 
@@ -3900,6 +4216,9 @@ const layoutGraph = computed<{
       .filter(a => a.targetKind === 'node')
       .map(a => [a.targetId, a.label])
   )
+
+  const baseNodesSet = canvasNodeIdSet.value
+  const baseEdgesSet = canvasEdgeIdSet.value
 
   const positionedNodes: PositionedNode[] = rawNodes.map(n => {
     const pt = coords.get(n.id) ?? { x: 140, y: 120 }
@@ -3919,6 +4238,7 @@ const layoutGraph = computed<{
       riskDotColor,
       highlighted: highlightNodes.has(n.id),
       dimmed: hasFocus && !highlightNodes.has(n.id),
+      isPreview: !baseNodesSet.has(n.id),
       badge: badgeText,
       badgeWidth: badgeText ? estimateTextWidth(badgeText) + 14 : 0,
       statusTone: badgeInfo?.tone,
@@ -4008,7 +4328,8 @@ const layoutGraph = computed<{
       badgeWidth: badgeText ? estimateTextWidth(badgeText) + 14 : 0,
       tone,
       dashed: e.relationType === 'external_guarantee',
-      dimmed: hasFocus && !isHighlighted
+      dimmed: hasFocus && !isHighlighted,
+      isPreview: !baseEdgesSet.has(e.id)
     })
   }
 
@@ -4028,6 +4349,20 @@ const svgViewBox = computed(() => {
   return `${minX} ${minY} ${vw} ${vh}`
 })
 
+function cloneScenarioItem(s: GraphSavedScenario): GraphSavedScenario {
+  return {
+    ...s,
+    objectSet: s.objectSet ? { ...s.objectSet } : undefined,
+    actionSimulation: s.actionSimulation
+      ? {
+          actionId: s.actionSimulation.actionId,
+          targetId: s.actionSimulation.targetId,
+          parameters: s.actionSimulation.parameters ? { ...s.actionSimulation.parameters } : undefined
+        }
+      : undefined
+  }
+}
+
 // Pure Helpers
 function cloneSnapshot(): CanvasSnapshot {
   return {
@@ -4037,7 +4372,7 @@ function cloneSnapshot(): CanvasSnapshot {
       truncated: canvasGraph.value.truncated
     },
     annotations: canvasAnnotations.value.map(a => ({ ...a })),
-    scenarios: canvasScenarios.value.map(s => ({ ...s })),
+    scenarios: canvasScenarios.value.map(cloneScenarioItem),
     positions: filteredPositionsForNodes(canvasGraph.value.nodes, canvasPositions.value)
   }
 }
@@ -4109,6 +4444,22 @@ function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges:
     return { addedNodes: 0, addedEdges: 0 }
   }
   recordUndoPoint()
+  const nextPreviewPos = { ...previewPositions.value }
+  const nextCanvasPos = { ...canvasPositions.value }
+  let migratedPos = false
+  for (const n of incoming.nodes) {
+    if (nextPreviewPos[n.id]) {
+      if (!nextCanvasPos[n.id]) {
+        nextCanvasPos[n.id] = nextPreviewPos[n.id]!
+        migratedPos = true
+      }
+      delete nextPreviewPos[n.id]
+    }
+  }
+  previewPositions.value = nextPreviewPos
+  if (migratedPos) {
+    canvasPositions.value = nextCanvasPos
+  }
   canvasGraph.value = {
     nodes: Array.from(nodeMap.values()),
     edges: Array.from(edgeMap.values()),
@@ -4137,8 +4488,9 @@ function replaceCanvas(
     truncated: graph.truncated
   }
   canvasAnnotations.value = notes.map(n => ({ ...n }))
-  canvasScenarios.value = scens.map(s => ({ ...s }))
+  canvasScenarios.value = scens.map(cloneScenarioItem)
   canvasPositions.value = filteredPositionsForNodes(graph.nodes, positions)
+  previewPositions.value = {}
   if (!keepUndoHistory) {
     undoStack.value = []
     redoStack.value = []
@@ -4178,6 +4530,7 @@ function enterSandboxMode() {
   activeMode.value = 'simulate'
   expandParamOpen.value = false
   resultsCollapsed.value = false
+  resultsPanelHeight.value = Math.max(resultsPanelHeight.value, 312)
   inspectorFactsCollapsedInSandbox.value = true
   errorMsg.value = ''
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
@@ -4250,10 +4603,14 @@ function confirmDiscardDirty(actionLabel: string): boolean {
 
 function clearModeResponses() {
   cancelPicking()
+  previewPositions.value = {}
   delete modeResponses.expand
   delete modeResponses.paths
   delete modeResponses.cycles
   delete modeResponses.penetrate
+  delete executedScopeByMode.paths
+  delete executedScopeByMode.cycles
+  delete executedScopeByMode.penetrate
   delete lastRequestKeys.expand
   delete lastRequestKeys.paths
   delete lastRequestKeys.cycles
@@ -4337,6 +4694,7 @@ async function openSubgraphInstance(
     instanceHistory.value = res.history
     staleNodeIds.value = res.staleNodeIds ?? []
     staleEdgeIds.value = res.staleEdgeIds ?? []
+    staleScenarioIds.value = res.staleScenarioIds ?? []
     const keepResults = preserveResults && activeMode.value !== 'simulate'
     if (keepResults) {
       cancelPicking()
@@ -4400,6 +4758,7 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   instanceHistory.value = []
   staleNodeIds.value = []
   staleEdgeIds.value = []
+  staleScenarioIds.value = []
   draftGraphTitle.value = '新建研判子图'
   clearModeResponses()
   clearNodeSelection()
@@ -4552,6 +4911,7 @@ async function applyGraphTemplate(tpl: GraphInstance) {
     instanceHistory.value = []
     staleNodeIds.value = []
     staleEdgeIds.value = []
+    staleScenarioIds.value = []
     draftGraphTitle.value = `${nodeLabelById(rootId)} · ${tpl.name}`
     clearModeResponses()
     clearNodeSelection()
@@ -4624,8 +4984,25 @@ async function performQuickSaveCurrentVersion() {
       scenarios: canvasScenarios.value
     })
     await refreshGraphsList()
+    const keepSim = isSandboxMode.value && Boolean(modeResponses.simulate)
+    const savedSimResp = modeResponses.simulate
+    const savedSimKey = lastRequestKeys.simulate
+    const savedAction = simulatedActionSpec.value
+    const savedSnap = lastExecutedSimSnapshot.value
+    const savedBadge = executedShockBadgeSuffix.value
+    const savedActiveScenId = activeSavedScenarioId.value
     await openSubgraphInstance(saved.id, undefined, true, true)
-    statusNotice.value = `已保存子图「${saved.name}」新版本 v${saved.revision}`
+    if (keepSim && savedSimResp) {
+      activeMode.value = 'simulate'
+      resultsCollapsed.value = false
+      modeResponses.simulate = savedSimResp
+      if (savedSimKey) lastRequestKeys.simulate = savedSimKey
+      simulatedActionSpec.value = savedAction
+      lastExecutedSimSnapshot.value = savedSnap
+      executedShockBadgeSuffix.value = savedBadge
+      activeSavedScenarioId.value = savedActiveScenId
+    }
+    statusNotice.value = `已保存子图「${saved.name}」新版本 v${saved.revision}${saved.scenarios?.length ? `（含 ${saved.scenarios.length} 个情景）` : ''}`
   } catch (err) {
     reportError('保存子图版本失败', err)
   } finally {
@@ -4707,7 +5084,24 @@ async function submitGraphSave() {
     graphSaveBarOpen.value = false
     await refreshGraphsList()
     if (saved.kind === 'instance') {
+      const keepSim = isSandboxMode.value && Boolean(modeResponses.simulate)
+      const savedSimResp = modeResponses.simulate
+      const savedSimKey = lastRequestKeys.simulate
+      const savedAction = simulatedActionSpec.value
+      const savedSnap = lastExecutedSimSnapshot.value
+      const savedBadge = executedShockBadgeSuffix.value
+      const savedActiveScenId = activeSavedScenarioId.value
       await openSubgraphInstance(saved.id, undefined, true, true)
+      if (keepSim && savedSimResp) {
+        activeMode.value = 'simulate'
+        resultsCollapsed.value = false
+        modeResponses.simulate = savedSimResp
+        if (savedSimKey) lastRequestKeys.simulate = savedSimKey
+        simulatedActionSpec.value = savedAction
+        lastExecutedSimSnapshot.value = savedSnap
+        executedShockBadgeSuffix.value = savedBadge
+        activeSavedScenarioId.value = savedActiveScenId
+      }
       statusNotice.value = `已持久化保存子图实例「${saved.name} · v${saved.revision}」`
     } else {
       selectLeftTab('library')
@@ -4938,6 +5332,96 @@ function syncShockPropertyForEntity() {
   }
 }
 
+function normalizeScenarioFingerprint(sc: Omit<GraphSavedScenario, 'id' | 'name'>): string {
+  const kind = sc.shockKind === 'collateral' ? 'property' : sc.shockKind
+  const act = sc.actionSimulation
+    ? {
+        actionId: sc.actionSimulation.actionId,
+        targetId: sc.actionSimulation.targetId,
+        parameters: sc.actionSimulation.parameters
+          ? Object.fromEntries(
+              Object.entries(sc.actionSimulation.parameters).sort(([a], [b]) => a.localeCompare(b))
+            )
+          : undefined
+      }
+    : undefined
+  return JSON.stringify({
+    shockKind: kind,
+    entityId: kind === 'contagion' && sc.objectSet ? undefined : sc.entityId || undefined,
+    objectSet: kind === 'contagion' && sc.objectSet ? { id: sc.objectSet.id, revision: sc.objectSet.revision } : undefined,
+    property: kind === 'property' ? sc.property || 'appraised_value_fen' : undefined,
+    deltaPctBps: kind === 'property' ? sc.deltaPctBps ?? 0 : undefined,
+    actionSimulation: act,
+    maxHops: sc.maxHops || 3
+  })
+}
+
+function buildScenarioFromExecuted(existingId?: string, preserveName?: string): GraphSavedScenario | null {
+  if (!simulationReport.value) return null
+  const snap = lastExecutedSimSnapshot.value
+  const isProp = snap ? snap.shockKind === 'property' : shockKind.value === 'collateral'
+  const setRef = !isProp
+    ? snap?.objectSet ??
+      (shockSetAsset.value && !queryWithinSubgraph.value
+        ? { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision }
+        : undefined)
+    : undefined
+  const entityId = isProp
+    ? snap?.entityId || shockEntityId.value
+    : setRef
+      ? undefined
+      : snap?.entityId || shockContagionEntityId.value
+  if (isProp && !entityId) return null
+  if (!isProp && !entityId && !setRef) return null
+
+  const propKey = snap?.property || shockPropertyKey.value || 'appraised_value_fen'
+  const deltaBps = snap?.deltaPctBps ?? Math.round(shockDeltaPct.value * 100)
+  const pct = Math.round(deltaBps / 100)
+  const hops = snap?.maxHops ?? shockMaxHops.value
+  const actSpec = snap?.actionSimulation ?? simulatedActionSpec.value ?? undefined
+  const actClone: GraphActionSimulationInput | undefined = actSpec
+    ? {
+        actionId: actSpec.actionId,
+        targetId: actSpec.targetId,
+        parameters: actSpec.parameters ? { ...actSpec.parameters } : undefined
+      }
+    : undefined
+
+  let generatedName = preserveName?.trim() || ''
+  if (!generatedName) {
+    const basePart = isProp
+      ? `${nodeLabelById(entityId!)}${entityPropertyLabel(nodeTypeById(entityId!), propKey)} ${pct}%`
+      : setRef
+        ? `${availableSets.value.find(a => a.id === setRef.id)?.name || setRef.id}批量违约传染`
+        : `${nodeLabelById(entityId!)}违约传染`
+    const actMeta = actClone
+      ? overview.value?.skeleton?.actions?.find(a => a.id === actClone.actionId)?.label || '叠加缓释行动'
+      : ''
+    generatedName = actMeta ? `${basePart} + ${actMeta}` : basePart
+  }
+
+  return {
+    id: existingId || `SCEN_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    name: generatedName.slice(0, 60),
+    shockKind: isProp ? 'property' : 'contagion',
+    entityId,
+    objectSet: setRef,
+    property: isProp ? propKey : undefined,
+    deltaPctBps: isProp ? deltaBps : undefined,
+    actionSimulation: actClone,
+    maxHops: hops
+  }
+}
+
+const activeScenarioNeedsUpdate = computed<boolean>(() => {
+  if (!activeSavedScenarioId.value || !simulationReport.value) return false
+  const existing = canvasScenarios.value.find(s => s.id === activeSavedScenarioId.value)
+  if (!existing) return false
+  const current = buildScenarioFromExecuted(existing.id)
+  if (!current) return false
+  return normalizeScenarioFingerprint(existing) !== normalizeScenarioFingerprint(current)
+})
+
 // Saved Subgraph Scenarios
 function runSavedScenario(sc: GraphSavedScenario) {
   activeSavedScenarioId.value = sc.id
@@ -4945,55 +5429,101 @@ function runSavedScenario(sc: GraphSavedScenario) {
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   selectLeftTab('scenario')
-  simulatedActionSpec.value = null
   shockMaxHops.value = sc.maxHops || 3
   if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
     shockKind.value = 'collateral'
-    shockEntityId.value = sc.entityId
+    shockEntityId.value = sc.entityId || ''
     shockPropertyKey.value = sc.property || 'appraised_value_fen'
     shockDeltaPct.value = Math.round((sc.deltaPctBps ?? -2500) / 100)
   } else {
     shockKind.value = 'contagion'
-    shockSetKey.value = ''
-    shockContagionEntityId.value = sc.entityId
+    if (sc.objectSet?.id) {
+      shockSetKey.value = `${sc.objectSet.id}@${sc.objectSet.revision}`
+      shockContagionEntityId.value = ''
+    } else {
+      shockSetKey.value = ''
+      shockContagionEntityId.value = sc.entityId || ''
+    }
   }
-  executeSimulate()
+  const restoredAction: GraphActionSimulationInput | null = sc.actionSimulation
+    ? {
+        actionId: sc.actionSimulation.actionId,
+        targetId: sc.actionSimulation.targetId,
+        parameters: sc.actionSimulation.parameters ? { ...sc.actionSimulation.parameters } : undefined
+      }
+    : null
+  executeSimulate(restoredAction)
 }
 
-function pinCurrentSimulationAsScenario() {
-  if (!simulationReport.value) return
+function stageNewScenarioInDraft(): GraphSavedScenario | null {
+  const built = buildScenarioFromExecuted()
+  if (!built) return null
+  const dup = canvasScenarios.value.find(
+    s => normalizeScenarioFingerprint(s) === normalizeScenarioFingerprint(built)
+  )
+  if (dup) {
+    activeSavedScenarioId.value = dup.id
+    statusNotice.value = `情景「${dup.name}」已在底稿情景列表中`
+    return dup
+  }
   recordUndoPoint()
-  const id = `SCEN_${Date.now()}`
-  const snap = lastExecutedSimSnapshot.value
-  const isProp = snap ? snap.shockKind === 'property' : shockKind.value === 'collateral'
-  const entityId = snap ? snap.entityId : isProp ? shockEntityId.value : shockContagionEntityId.value
-  const propKey = snap?.property || shockPropertyKey.value
-  const deltaBps = snap?.deltaPctBps ?? Math.round(shockDeltaPct.value * 100)
-  const pct = Math.round(deltaBps / 100)
-  const hops = snap?.maxHops ?? shockMaxHops.value
-  const propLabel = isProp ? entityPropertyLabel(nodeTypeById(entityId), propKey) : ''
-  const label = isProp
-    ? `${nodeLabelById(entityId)}${propLabel} ${pct}%`
-    : `${nodeLabelById(entityId)}违约传染`
-  canvasScenarios.value = [
-    ...canvasScenarios.value,
-    {
-      id,
-      name: label.slice(0, 60),
-      shockKind: isProp ? 'property' : 'contagion',
-      entityId,
-      property: isProp ? propKey : undefined,
-      deltaPctBps: isProp ? deltaBps : undefined,
-      maxHops: hops
+  canvasScenarios.value = [...canvasScenarios.value, built]
+  activeSavedScenarioId.value = built.id
+  statusNotice.value = `已加入情景「${built.name}」，点击「一次保存全部情景」或顶部「保存版本」即可一并落库`
+  return built
+}
+
+function updateActiveScenarioInDraft(): GraphSavedScenario | null {
+  if (!activeSavedScenarioId.value) return stageNewScenarioInDraft()
+  const idx = canvasScenarios.value.findIndex(s => s.id === activeSavedScenarioId.value)
+  if (idx < 0) return stageNewScenarioInDraft()
+  const built = buildScenarioFromExecuted(activeSavedScenarioId.value)
+  if (!built) return null
+  recordUndoPoint()
+  const next = canvasScenarios.value.slice()
+  next[idx] = built
+  canvasScenarios.value = next
+  statusNotice.value = `已更新情景「${built.name}」配置`
+  return built
+}
+
+async function saveScenarioAndPersistDraft() {
+  if (simulationReport.value) {
+    if (activeSavedScenarioId.value && activeScenarioNeedsUpdate.value) {
+      updateActiveScenarioInDraft()
+    } else {
+      const candidate = buildScenarioFromExecuted()
+      if (candidate) {
+        const match = canvasScenarios.value.find(
+          s => normalizeScenarioFingerprint(s) === normalizeScenarioFingerprint(candidate)
+        )
+        if (match) {
+          activeSavedScenarioId.value = match.id
+        } else {
+          recordUndoPoint()
+          canvasScenarios.value = [...canvasScenarios.value, candidate]
+          activeSavedScenarioId.value = candidate.id
+        }
+      }
     }
-  ]
-  activeSavedScenarioId.value = id
-  statusNotice.value = `已将假设情景「${label}」挂载至当前子图，点击顶部「保存版本 / 保存子图」即可持久化`
+  }
+  if (currentInstance.value?.mine && !isViewingHistoricalRevision.value) {
+    if (!isCanvasDirty.value) {
+      statusNotice.value = `底稿与全部 ${canvasScenarios.value.length} 个情景已是最新保存状态`
+      return
+    }
+    await performQuickSaveCurrentVersion()
+    return
+  }
+  openGraphSaveModal('branch')
 }
 
 function removeSavedScenario(id: string) {
   recordUndoPoint()
   canvasScenarios.value = canvasScenarios.value.filter(s => s.id !== id)
+  if (activeSavedScenarioId.value === id) {
+    activeSavedScenarioId.value = ''
+  }
 }
 
 // Neighbor Probe (GET-only on initial page entry! Only probes from initialGraph on mount, and probes 1-hop on explicit user node click)
@@ -5421,7 +5951,7 @@ function onCanvasPointerDown(e: PointerEvent) {
 }
 
 function onNodePointerDown(e: PointerEvent, node: PositionedNode) {
-  if (e.button !== 0 || (activeMode.value !== 'expand' && !picking.value)) return
+  if (e.button !== 0) return
   canvasDragState = {
     kind: 'node',
     pointerId: e.pointerId,
@@ -5446,19 +5976,30 @@ function onCanvasPointerMove(e: PointerEvent) {
     return
   }
 
+  const isBaseCanvasNode = canvasNodeIdSet.value.has(canvasDragState.nodeId)
   if (!canvasDragState.moved && Math.hypot(dxScreen, dyScreen) > 4) {
     canvasDragState.moved = true
     draggingNodeId.value = canvasDragState.nodeId
     const host = e.currentTarget as HTMLElement
     host.setPointerCapture?.(e.pointerId)
-    recordUndoPoint()
+    if (isBaseCanvasNode) {
+      recordUndoPoint()
+    }
   }
   if (canvasDragState.moved) {
-    canvasPositions.value = {
-      ...canvasPositions.value,
-      [canvasDragState.nodeId]: {
-        x: Math.round(canvasDragState.origX + dxScreen / scale),
-        y: Math.round(canvasDragState.origY + dyScreen / scale)
+    const nextPt = {
+      x: Math.round(canvasDragState.origX + dxScreen / scale),
+      y: Math.round(canvasDragState.origY + dyScreen / scale)
+    }
+    if (isBaseCanvasNode) {
+      canvasPositions.value = {
+        ...canvasPositions.value,
+        [canvasDragState.nodeId]: nextPt
+      }
+    } else {
+      previewPositions.value = {
+        ...previewPositions.value,
+        [canvasDragState.nodeId]: nextPt
       }
     }
   }
@@ -5685,6 +6226,7 @@ async function loadOverview() {
       instanceHistory.value = hydrated.history
       staleNodeIds.value = hydrated.staleNodeIds ?? []
       staleEdgeIds.value = hydrated.staleEdgeIds ?? []
+      staleScenarioIds.value = hydrated.staleScenarioIds ?? []
       replaceCanvas(
         hydrated.hydrated,
         hydrated.instance.annotations ?? [],
@@ -5697,6 +6239,7 @@ async function loadOverview() {
       instanceHistory.value = []
       staleNodeIds.value = []
       staleEdgeIds.value = []
+      staleScenarioIds.value = []
       replaceCanvas(ov.initialGraph, [], [], true)
     }
     if (selectedNodeId.value) {
@@ -5737,22 +6280,46 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     if (seq !== querySeq) return false
     modeResponses[req.mode] = resp
     lastRequestKeys[req.mode] = requestSignature(payload)
+    if (req.mode === 'paths' || req.mode === 'cycles' || req.mode === 'penetrate') {
+      executedScopeByMode[req.mode] = {
+        withinSubgraph: Boolean(payload.scopeNodeIds?.length),
+        count: payload.scopeNodeIds?.length ?? canvasGraph.value.nodes.length
+      }
+    }
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
       simulatedActionSpec.value = payload.actionSimulation ?? null
+      const actClone = payload.actionSimulation
+        ? {
+            actionId: payload.actionSimulation.actionId,
+            targetId: payload.actionSimulation.targetId,
+            parameters: payload.actionSimulation.parameters
+              ? { ...payload.actionSimulation.parameters }
+              : undefined
+          }
+        : undefined
       lastExecutedSimSnapshot.value = payload.shock
         ? {
             shockKind: 'property',
             entityId: payload.shock.entityId,
             property: payload.shock.property,
             deltaPctBps: payload.shock.deltaPctBps,
+            actionSimulation: actClone,
             maxHops: payload.maxHops ?? shockMaxHops.value
           }
-        : {
-            shockKind: 'contagion',
-            entityId: payload.seedIds?.[0] ?? shockContagionEntityId.value,
-            maxHops: payload.maxHops ?? shockMaxHops.value
-          }
+        : payload.objectSet
+          ? {
+              shockKind: 'contagion',
+              objectSet: { id: payload.objectSet.id, revision: payload.objectSet.revision },
+              actionSimulation: actClone,
+              maxHops: payload.maxHops ?? shockMaxHops.value
+            }
+          : {
+              shockKind: 'contagion',
+              entityId: payload.seedIds?.[0] ?? shockContagionEntityId.value,
+              actionSimulation: actClone,
+              maxHops: payload.maxHops ?? shockMaxHops.value
+            }
     }
     if (req.mode === 'expand') {
       activeMode.value = 'expand'
@@ -6150,6 +6717,68 @@ function reselectPathEndpoints() {
   beginPicking('paths', 'source')
 }
 
+function executedVerifyScopeLabel(mode: VerifyMode): string {
+  const exec = executedScopeByMode[mode]
+  const within = exec ? exec.withinSubgraph : queryWithinSubgraph.value
+  const cnt = exec?.withinSubgraph ? exec.count : canvasGraph.value.nodes.length
+  return within ? `范围：仅画布对象（${cnt}）` : '范围：全库'
+}
+
+function clearVerifyModeResult(mode: VerifyMode) {
+  delete modeResponses[mode]
+  delete lastRequestKeys[mode]
+  delete executedScopeByMode[mode]
+  previewPositions.value = {}
+}
+
+function setQueryScope(withinCanvas: boolean) {
+  if (queryWithinSubgraph.value === withinCanvas) return
+  const prevSource = pathSourceId.value
+  const prevTarget = pathTargetId.value
+  const prevPenTarget = penetrateTargetId.value
+  queryWithinSubgraph.value = withinCanvas
+  const mode = currentVerifyMode.value
+  if (!mode) return
+  if (mode === 'cycles') {
+    if (!picking.value && cycleRelations.value.length > 0) {
+      void executeCyclesRequest()
+    } else {
+      clearVerifyModeResult('cycles')
+    }
+    return
+  }
+  const inCanvas = (id: string) => Boolean(id && canvasNodeIdSet.value.has(id))
+  if (withinCanvas) {
+    if (mode === 'paths') {
+      if (!inCanvas(prevSource)) {
+        clearVerifyModeResult('paths')
+        pathSourceId.value = ''
+        pathTargetId.value = ''
+        beginPicking('paths', 'source', '已切换至「仅画布对象」，请单击画布中的对象作为起点')
+        return
+      }
+      if (!inCanvas(prevTarget) || prevTarget === prevSource) {
+        clearVerifyModeResult('paths')
+        pathSourceId.value = prevSource
+        pathTargetId.value = ''
+        beginPicking('paths', 'target', '已切换至「仅画布对象」，请单击画布中的对象作为终点')
+        return
+      }
+    } else if (mode === 'penetrate') {
+      const node = canvasGraph.value.nodes.find(n => n.id === prevPenTarget)
+      if (!node || node.entityType !== 'Organization') {
+        clearVerifyModeResult('penetrate')
+        penetrateTargetId.value = ''
+        beginPicking('penetrate', 'company', '已切换至「仅画布对象」，请单击画布中的企业作为穿透目标')
+        return
+      }
+    }
+  }
+  if (!picking.value && currentVerifyRequestValid.value) {
+    recomputeCurrent()
+  }
+}
+
 function recomputeCurrent() {
   const mode = currentVerifyMode.value
   if (!mode || picking.value) return
@@ -6183,6 +6812,22 @@ async function runComboSearch(key: ComboKey) {
   const query = state.query.trim()
   const entityType = key === 'penTarget' ? 'Organization' : ''
   comboAbort[key]?.abort()
+  if (queryWithinSubgraph.value) {
+    const qLower = query.toLowerCase()
+    state.results = canvasGraph.value.nodes
+      .filter(n => (!entityType || n.entityType === entityType))
+      .filter(
+        n =>
+          !qLower ||
+          n.id.toLowerCase().includes(qLower) ||
+          n.label.toLowerCase().includes(qLower)
+      )
+      .slice(0, 8)
+    state.activeIndex = state.results.length ? 0 : -1
+    state.open = true
+    state.loading = false
+    return
+  }
   const controller = new AbortController()
   comboAbort[key] = controller
   state.loading = true
@@ -6338,6 +6983,7 @@ function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandid
   activeMode.value = 'simulate'
   expandParamOpen.value = false
   resultsCollapsed.value = false
+  resultsPanelHeight.value = Math.max(resultsPanelHeight.value, 312)
   inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
@@ -7337,6 +7983,13 @@ onBeforeUnmount(() => {
     font-weight: 700;
     color: var(--gr-ink);
   }
+}
+
+.gr-rail-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
 
 .gr-rail-panel-close {
@@ -9044,6 +9697,162 @@ onBeforeUnmount(() => {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+
+  &.update {
+    border-style: solid;
+    border-color: #fcd34d;
+    background: #fffbeb;
+    color: #92400e;
+  }
+}
+
+.gr-scen-subtag {
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.45;
+
+  &.act {
+    background: rgba(16, 185, 129, 0.16);
+    color: #065f46;
+  }
+
+  &.stale {
+    background: rgba(217, 119, 6, 0.18);
+    color: #92400e;
+  }
+
+  .gr-scenario-pill.active & {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+}
+
+.gr-save-all-scenarios-btn {
+  margin-left: auto;
+}
+
+.gr-node-card.is-preview {
+  .gr-node-rect {
+    fill: #f8fbff;
+  }
+}
+
+.gr-node-preview-tag {
+  pointer-events: none;
+
+  rect {
+    fill: #eff6ff;
+    stroke: #93c5fd;
+    stroke-width: 1;
+    stroke-dasharray: 2.5, 1.5;
+  }
+
+  text {
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: #1d4ed8;
+  }
+}
+
+.gr-inline-preview-pill {
+  margin-left: 6px;
+}
+
+.gr-meta-pill.scope-pill {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: var(--gr-primary-deep);
+}
+
+.gr-three-stage-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gr-stage-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--gr-border);
+  background: var(--gr-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &.tone-danger {
+    border-color: #fca5a5;
+    background: #fffafa;
+  }
+
+  &.tone-safe {
+    border-color: #6ee7b7;
+    background: #f3fcf8;
+  }
+
+  &.pending {
+    border-style: dashed;
+    background: var(--gr-surface-low);
+  }
+}
+
+.gr-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gr-stage-step {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gr-muted);
+}
+
+.gr-stage-kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+
+  strong {
+    font-family: var(--gr-mono);
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--gr-ink);
+  }
+
+  small {
+    font-family: var(--gr-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    &.delta-up {
+      color: var(--gr-danger);
+    }
+
+    &.delta-down {
+      color: var(--gr-emerald);
+    }
+  }
+}
+
+.gr-stage-sub {
+  margin: 0;
+  font-family: var(--gr-mono);
+  font-size: 11px;
+  color: var(--gr-faint);
+  line-height: 1.45;
+}
+
+@container (max-width: 760px) {
+  .gr-three-stage-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gr-cycle-alert {
@@ -9991,15 +10800,268 @@ onBeforeUnmount(() => {
 
 
 /* Dark Theme Adaptation */
-:global(html[data-theme='dark']) .gr-page {
-  --gr-bg: #111827;
-  --gr-surface: #1f2937;
-  --gr-surface-low: #161f2e;
-  --gr-border: #374151;
-  --gr-border-strong: #4b5563;
-  --gr-ink: #f9fafb;
-  --gr-muted: #d1d5db;
-  --gr-faint: #9ca3af;
+html[data-theme='dark'] .gr-page {
+  --gr-bg: #0f172a;
+  --gr-surface: #1e293b;
+  --gr-surface-low: #162032;
+  --gr-border: #334155;
+  --gr-border-strong: #475569;
+  --gr-ink: #f8fafc;
+  --gr-muted: #cbd5e1;
+  --gr-faint: #94a3b8;
+  --gr-primary: #3b82f6;
+  --gr-primary-deep: #93c5fd;
+  --gr-primary-tint: rgba(59, 130, 246, 0.18);
+  --gr-danger: #f87171;
+  --gr-danger-tint: rgba(239, 68, 68, 0.2);
+  --gr-amber: #f59e0b;
+  --gr-amber-ink: #fcd34d;
+  --gr-amber-tint: rgba(245, 158, 11, 0.16);
+  --gr-emerald: #34d399;
+  --gr-emerald-tint: rgba(16, 185, 129, 0.18);
+  color-scheme: dark;
+
+  .gr-scenarios-strip {
+    background: #162032;
+  }
+
+  .gr-stage-card.tone-danger {
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(127, 29, 29, 0.22);
+  }
+
+  .gr-stage-card.tone-safe {
+    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(6, 78, 59, 0.22);
+  }
+
+  .gr-badge {
+    &.danger {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fecaca;
+    }
+
+    &.warn {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+
+    &.controller {
+      background: rgba(59, 130, 246, 0.24);
+      color: #bfdbfe;
+    }
+  }
+
+  .gr-action-prop-card {
+    background: rgba(30, 58, 138, 0.26);
+    border-color: rgba(96, 165, 250, 0.4);
+
+    &.resolved {
+      background: rgba(6, 78, 59, 0.26);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+  }
+
+  .gr-node-rect {
+    fill: #1e293b;
+  }
+
+  .gr-node-card.is-preview .gr-node-rect {
+    fill: #172554;
+  }
+
+  .gr-node-preview-tag {
+    rect {
+      fill: rgba(30, 58, 138, 0.72);
+      stroke: #60a5fa;
+    }
+
+    text {
+      fill: #dbeafe;
+    }
+  }
+
+  .gr-meta-pill.scope-pill {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #bfdbfe;
+  }
+
+  .gr-scenario-add-btn {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.45);
+    color: #bfdbfe;
+
+    &.update {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.48);
+      color: #fde68a;
+    }
+  }
+
+  .gr-edge-pill-bg {
+    fill: #1e293b;
+  }
+
+  .gr-empty-card {
+    background: rgba(30, 41, 59, 0.96);
+  }
+
+  .gr-canvas-area {
+    background-color: var(--gr-bg);
+    background-image: radial-gradient(#334155 1px, transparent 1px);
+
+    &.is-sandbox {
+      background-color: #131c2e;
+    }
+  }
+
+  .gr-sandbox-banner {
+    background: rgba(120, 53, 15, 0.28);
+    border-bottom-color: rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+
+    .gr-sandbox-banner-text strong {
+      color: #fef3c7;
+    }
+  }
+
+  .gr-sandbox-mini-btn {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: #fde68a;
+
+    &.exit {
+      background: rgba(120, 53, 15, 0.45);
+      color: #fef3c7;
+    }
+  }
+
+  .gr-sandbox-rail-box {
+    background: rgba(120, 53, 15, 0.14);
+    border-color: rgba(245, 158, 11, 0.48);
+  }
+
+  .gr-sandbox-tag {
+    background: rgba(120, 53, 15, 0.45);
+    border-color: rgba(245, 158, 11, 0.6);
+    color: #fde68a;
+  }
+
+  .gr-rail-icon-btn.scenario.active {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+  }
+
+  .gr-rail-footer {
+    background: var(--gr-surface-low);
+  }
+
+  .gr-scenario-card.active,
+  .gr-lib-card.active,
+  .gr-hist-row.selected,
+  .gr-hop-grid button.active,
+  .gr-view-toggle button.active,
+  .gr-result-card.active {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: var(--gr-primary);
+  }
+
+  .gr-val-pill.danger {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+  }
+
+  .gr-shock-preview-line {
+    color: #fcd34d;
+  }
+
+  .gr-tool-pill,
+  .gr-undo-group,
+  .gr-stats-pill,
+  .gr-legend-bar,
+  .gr-param-bar,
+  .gr-toolbar-count,
+  .gr-pb-chip,
+  .gr-pb-btn,
+  .gr-pb-icon,
+  .gr-pb-listbox {
+    background: rgba(30, 41, 59, 0.94);
+    border-color: var(--gr-border-strong);
+    color: var(--gr-ink);
+  }
+
+  .gr-pb-chip.active {
+    background: var(--gr-primary-tint);
+    border-color: #60a5fa;
+    color: var(--gr-primary-deep);
+  }
+
+  .gr-pb-btn.primary {
+    background: var(--gr-emerald-tint);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--gr-emerald);
+  }
+
+  .gr-tool-pill.scenario {
+    background: rgba(120, 53, 15, 0.35);
+    border-color: rgba(245, 158, 11, 0.65);
+    color: #fcd34d;
+
+    &[aria-pressed='true'] {
+      background: rgba(180, 83, 9, 0.45);
+      border-color: #f59e0b;
+      color: #fef3c7;
+    }
+  }
+
+  .gr-risk-toggle.active {
+    background: rgba(127, 29, 29, 0.32);
+    border-color: rgba(248, 113, 113, 0.45);
+  }
+
+  .gr-edge-pill-text {
+    fill: #e2e8f0;
+  }
+
+  .gr-cycle-alert {
+    background: rgba(127, 29, 29, 0.28);
+    border-bottom-color: rgba(248, 113, 113, 0.4);
+
+    .gr-cycle-alert-text {
+      color: #fecaca;
+    }
+  }
+
+  .gr-strip.ok {
+    background: rgba(6, 78, 59, 0.36);
+    color: #a7f3d0;
+  }
+
+  .gr-strip.info,
+  .gr-modal-bar {
+    background: rgba(30, 58, 138, 0.28);
+    border-bottom-color: rgba(96, 165, 250, 0.36);
+    color: #dbeafe;
+  }
+
+  .gr-strip.warn,
+  .gr-save-confirm,
+  .gr-canvas-warnings {
+    background: rgba(120, 53, 15, 0.3);
+    border-color: rgba(245, 158, 11, 0.42);
+    color: #fde68a;
+  }
+
+  .gr-table tbody tr.selected,
+  .gr-table tbody tr.highlight {
+    background: rgba(59, 130, 246, 0.14);
+  }
+
+  .gr-table tbody tr.danger {
+    background: rgba(127, 29, 29, 0.18);
+  }
 }
 
 /* Container Queries */
@@ -10260,20 +11322,20 @@ onBeforeUnmount(() => {
 
 <style lang="scss">
 html[data-theme='dark'] .cognitive-main .gr-page input:not([type='checkbox']):not([type='radio']):not([type='range']) {
-  border-color: #bbc5d2 !important;
-  background: #ffffff !important;
-  color: #172235 !important;
+  border-color: #475569 !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
 }
 
 html[data-theme='dark'] .cognitive-main .gr-page select {
-  border-color: #bbc5d2 !important;
-  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%235b687b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 7px center !important;
-  color: #172235 !important;
+  border-color: #475569 !important;
+  background: #0f172a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2394a3b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 7px center !important;
+  color: #f8fafc !important;
 }
 
 html[data-theme='dark'] .cognitive-main .gr-page textarea.gr-note-textarea {
-  border-color: #fde047 !important;
-  background: #fefce8 !important;
-  color: #422006 !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  background: rgba(120, 53, 15, 0.25) !important;
+  color: #fef3c7 !important;
 }
 </style>

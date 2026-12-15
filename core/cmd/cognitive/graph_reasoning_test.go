@@ -208,14 +208,34 @@ func TestGraphReasoningCredit(t *testing.T) {
 		t.Fatalf("expected confirm_collateral_ltv_margin proposal: %+v", simulation.ActionProposals)
 	}
 	// Simulate executing Ontology Action confirm_collateral_ltv_margin in-memory -> LTV drops to 7000 bps (pass) with zero DB writes!
-	remediated := run(`{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500},"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`).Simulation
-	if remediated == nil || len(remediated.FacilityImpacts) != 1 || remediated.FacilityImpacts[0].AfterLtvBps != 7000 || remediated.FacilityImpacts[0].AfterState != "pass" || remediated.FacilityImpacts[0].AfterShortfallFen != 0 {
+	var remediatedResp graphreasoning.QueryResponse
+	rawRemediated := send(alice, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500},"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`, "application/json; charset=utf-8", 200, &remediatedResp)
+	if strings.Contains(rawRemediated, ":null") {
+		t.Fatalf("unexpected null in remediated simulation json: %.1200s", rawRemediated)
+	}
+	remediated := remediatedResp.Simulation
+	if remediated == nil || len(remediated.FacilityImpacts) != 1 {
 		t.Fatalf("remediated facility: %+v", remediated)
 	}
+	remFac := remediated.FacilityImpacts[0]
+	if remFac.BeforeLtvBps != 7500 || remFac.ShockedLtvBps != 10000 || remFac.AfterLtvBps != 7000 ||
+		remFac.BeforeState != "breach" || remFac.ShockedState != "breach" || remFac.AfterState != "pass" ||
+		remFac.BeforeCollateral != 6000000000 || remFac.ShockedCollateral != 4500000000 || remFac.AfterCollateral != 4500000000 ||
+		remFac.BeforeShortfallFen != 300000000 || remFac.ShockedShortfallFen != 1350000000 || remFac.AfterShortfallFen != 0 {
+		t.Fatalf("expected 3-state facility metrics (7500->10000->7000): %+v", remFac)
+	}
+	if len(simulation.Stages) != 3 || !simulation.Stages[0].Applied || !simulation.Stages[1].Applied || simulation.Stages[2].Applied {
+		t.Fatalf("expected baseline+shocked applied and remediated unapplied without action: %+v", simulation.Stages)
+	}
+	if len(remediated.Stages) != 3 || !remediated.Stages[2].Applied ||
+		remediated.Stages[0].AggregateLtvBps != 7500 || remediated.Stages[1].AggregateLtvBps != 10000 || remediated.Stages[2].AggregateLtvBps != 7000 ||
+		remediated.Stages[0].FacilityBreachCount != 1 || remediated.Stages[1].FacilityBreachCount != 1 || remediated.Stages[2].FacilityBreachCount != 0 {
+		t.Fatalf("expected 3-stage aggregate snapshots (7500->10000->7000): %+v", remediated.Stages)
+	}
 	if !slices.ContainsFunc(remediated.RuleTransitions, func(rt graphreasoning.RuleTransition) bool {
-		return rt.NodeID == "FIN-A" && rt.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && rt.BeforeState == "violation" && rt.AfterState == "pass" && rt.ResolvedByAction
+		return rt.NodeID == "FIN-A" && rt.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && rt.BeforeState == "violation" && rt.ShockedState == "violation" && rt.AfterState == "pass" && rt.ResolvedByAction
 	}) {
-		t.Fatalf("expected rule transition violation -> pass: %+v", remediated.RuleTransitions)
+		t.Fatalf("expected rule transition violation -> violation -> pass: %+v", remediated.RuleTransitions)
 	}
 	// Generalized Ontology property shock on Organization.net_assets_fen (-70%: 8,500万 -> 2,550万 < 3,000万) flips RULE_MFG_NET_ASSETS_GATE pass -> violation!
 	orgShock := run(`{"mode":"simulate","shock":{"entityId":"ORG-A","property":"net_assets_fen","deltaPctBps":-7000},"maxHops":1}`).Simulation
@@ -332,17 +352,29 @@ func TestGraphReasoningCredit(t *testing.T) {
 	sendCustom(bob, "GET", "/api/cognitive/graph-reasoning/graphs?id="+savedV1.ID, "", 404, nil)
 	sendCustom(other, "GET", "/api/cognitive/graph-reasoning/graphs?id="+savedV1.ID, "", 404, nil)
 
-	// Update to v2 (shared=true) -> bob can now read, stale v1 update returns 409
-	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"id":"`+savedV1.ID+`","revision":1,"name":"青川共享排查底稿","shared":true,"nodeIds":["ORG-A","ORG-B","FIN-A"]}}`, 200, &savedV2)
-	if savedV2.Revision != 2 || savedV2.NodeCount != 3 {
-		t.Fatalf("unexpected v2: %+v", savedV2)
+	// Update to v2 (shared=true) -> bob can now read, stale v1 update returns 409; also test unified scenario persistence with actionSimulation, objectSet, and archived ORG-C tolerance!
+	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"id":"`+savedV1.ID+`","revision":1,"name":"青川共享排查底稿","shared":true,"nodeIds":["ORG-A","ORG-B","FIN-A"],"scenarios":[{"id":"SCEN_ACT_1","name":"厂房折价并核定增信","shockKind":"property","entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500,"maxHops":3,"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}},{"id":"SCEN_SET_1","name":"私有风险源批量传染","shockKind":"contagion","objectSet":{"id":"`+asset.ID+`","revision":1},"maxHops":3},{"id":"SCEN_ARCHIVED_ORGC","name":"历史归档主体情景","shockKind":"contagion","entityId":"ORG-C","maxHops":2}]}}`, 200, &savedV2)
+	if savedV2.Revision != 2 || savedV2.NodeCount != 3 || len(savedV2.Scenarios) != 3 || savedV2.Scenarios[0].ActionSimulation == nil || savedV2.Scenarios[1].ObjectSet == nil {
+		t.Fatalf("unexpected v2 with unified scenarios: %+v", savedV2)
 	}
+	// Invalid scenario inputs: cross-tenant PER-A -> 404, wrong action target entity type -> 400, contagion with both entityId and objectSet -> 400
+	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"name":"跨租户情景","nodeIds":["ORG-A"],"scenarios":[{"name":"越界","shockKind":"contagion","entityId":"PER-A","maxHops":2}]}}`, 404, nil)
+	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"name":"错类型行动","nodeIds":["ORG-A"],"scenarios":[{"name":"错目标","shockKind":"property","entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-1000,"maxHops":2,"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"ORG-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}]}}`, 400, nil)
+	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"name":"双风险源冲突","nodeIds":["ORG-A"],"scenarios":[{"name":"冲突","shockKind":"contagion","entityId":"ORG-B","objectSet":{"id":"`+asset.ID+`","revision":1},"maxHops":2}]}}`, 400, nil)
 	sendCustom(alice, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"id":"`+savedV1.ID+`","revision":1,"name":"旧版本冲突","shared":true,"nodeIds":["ORG-A"]}}`, 409, nil)
 	var bobRead graphreasoning.HydratedGraphResponse
-	sendCustom(bob, "GET", "/api/cognitive/graph-reasoning/graphs?id="+savedV1.ID, "", 200, &bobRead)
-	if bobRead.Instance.Mine || len(bobRead.History) != 1 || bobRead.History[0].Revision != 2 {
-		t.Fatalf("bob should see shared v2 only (not private v1): %+v", bobRead)
+	rawBobRead := sendCustom(bob, "GET", "/api/cognitive/graph-reasoning/graphs?id="+savedV1.ID, "", 200, &bobRead)
+	if strings.Contains(rawBobRead, ":null") || bobRead.Instance.Mine || len(bobRead.History) != 1 || bobRead.History[0].Revision != 2 {
+		t.Fatalf("bob should see shared v2 only (not private v1) without :null: %+v", bobRead)
 	}
+	// bob cannot access alice's private objectSet SCEN_SET_1, nor archived ORG-C SCEN_ARCHIVED_ORGC -> both surface in staleScenarioIds without failing HydrateGraph!
+	if !slices.Contains(bobRead.StaleScenarioIDs, "SCEN_SET_1") || !slices.Contains(bobRead.StaleScenarioIDs, "SCEN_ARCHIVED_ORGC") {
+		t.Fatalf("expected SCEN_SET_1 and SCEN_ARCHIVED_ORGC in bobRead.StaleScenarioIDs: %+v", bobRead.StaleScenarioIDs)
+	}
+	// writable non-owner charlie cannot reference alice's private objectSet when saving charlie's own graph -> 404
+	charliePre := alice
+	charliePre.Subject = "charlie"
+	sendCustom(charliePre, "POST", "/api/cognitive/graph-reasoning/graphs", `{"action":"save","graph":{"name":"盗用私有对象集","nodeIds":["ORG-A"],"scenarios":[{"name":"越权集","shockKind":"contagion","objectSet":{"id":"`+asset.ID+`","revision":1},"maxHops":2}]}}`, 404, nil)
 	// Hidden private v1 must remain 404 even when explicitly requested via ?revision=1
 	sendCustom(bob, "GET", "/api/cognitive/graph-reasoning/graphs?id="+savedV1.ID+"&revision=1", "", 404, nil)
 

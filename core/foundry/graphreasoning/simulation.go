@@ -177,14 +177,14 @@ func applyDisabledEdges(scenario *graph, disabledIDs []string) (string, error) {
 	return fmt.Sprintf("临时解除 %d 条本体关联边", found), nil
 }
 
-func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *ActionSimulationSpec) (*schema.ActionDef, string, error) {
+func normalizeActionSimulation(model *schema.OntologyModel, sim *ActionSimulationSpec) (*schema.ActionDef, string, string, map[string]any, error) {
 	if sim == nil {
-		return nil, "", nil
+		return nil, "", "", nil, nil
 	}
 	actionID := strings.TrimSpace(sim.ActionID)
 	targetID := strings.TrimSpace(sim.TargetID)
-	if model == nil || actionID == "" || targetID == "" {
-		return nil, "", query.ErrInvalid
+	if model == nil || actionID == "" || targetID == "" || len(targetID) > 128 {
+		return nil, "", "", nil, query.ErrInvalid
 	}
 	var act *schema.ActionDef
 	for i := range model.Actions {
@@ -194,15 +194,7 @@ func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *Act
 		}
 	}
 	if act == nil {
-		return nil, "", query.ErrInvalid
-	}
-	targetNode, ok := scenario.nodes[targetID]
-	if !ok {
-		return nil, "", sql.ErrNoRows
-	}
-	allowedTargets := model.ExpandSubjectTypes(act.TargetEntity)
-	if act.TargetEntity != targetNode.EntityType && !slices.Contains(allowedTargets, targetNode.EntityType) {
-		return nil, "", query.ErrInvalid
+		return nil, "", "", nil, query.ErrInvalid
 	}
 	paramDefs := make(map[string]schema.ActionParamDef, len(act.Parameters))
 	for _, p := range act.Parameters {
@@ -212,18 +204,18 @@ func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *Act
 	for k, v := range sim.Parameters {
 		pDef, exists := paramDefs[k]
 		if !exists {
-			return nil, "", query.ErrInvalid
+			return nil, "", "", nil, query.ErrInvalid
 		}
 		if isNumericOntologyType(pDef.Type) {
 			num, ok := toInt64(v)
 			if !ok || num < 0 || num > maxSafe || (pDef.Type == "rate_bps" && num > 10000) {
-				return nil, "", query.ErrInvalid
+				return nil, "", "", nil, query.ErrInvalid
 			}
 			normalizedParams[k] = num
 		} else {
 			str, ok := v.(string)
 			if !ok || utf8.RuneCountInString(str) > 240 || (pDef.Required && strings.TrimSpace(str) == "") {
-				return nil, "", query.ErrInvalid
+				return nil, "", "", nil, query.ErrInvalid
 			}
 			normalizedParams[k] = strings.TrimSpace(str)
 		}
@@ -231,9 +223,37 @@ func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *Act
 	for _, p := range act.Parameters {
 		if p.Required {
 			if _, ok := normalizedParams[p.Name]; !ok {
-				return nil, "", query.ErrInvalid
+				return nil, "", "", nil, query.ErrInvalid
 			}
 		}
+	}
+	return act, actionID, targetID, normalizedParams, nil
+}
+
+func actionTargetsEntityType(model *schema.OntologyModel, act *schema.ActionDef, entityType string) bool {
+	if model == nil || act == nil || entityType == "" {
+		return false
+	}
+	if act.TargetEntity == entityType {
+		return true
+	}
+	return slices.Contains(model.ExpandSubjectTypes(act.TargetEntity), entityType)
+}
+
+func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *ActionSimulationSpec) (*schema.ActionDef, string, error) {
+	if sim == nil {
+		return nil, "", nil
+	}
+	act, _, targetID, normalizedParams, err := normalizeActionSimulation(model, sim)
+	if err != nil {
+		return nil, "", err
+	}
+	targetNode, ok := scenario.nodes[targetID]
+	if !ok {
+		return nil, "", sql.ErrNoRows
+	}
+	if !actionTargetsEntityType(model, act, targetNode.EntityType) {
+		return nil, "", query.ErrInvalid
 	}
 	effectParts := []string{}
 	for _, ef := range act.Effects {
@@ -469,14 +489,17 @@ func (svc *Service) simulateWithOntology(
 	}
 
 	baseMitAdj := baseline.adjacency([]string{"facility_mitigation"}, "both")
+	shockedMitAdj := shocked.adjacency([]string{"facility_mitigation"}, "both")
 	finalMitAdj := finalScenario.adjacency([]string{"facility_mitigation"}, "both")
 	finalAllAdj := finalScenario.adjacency(nil, "both")
+	shockedAllAdj := shocked.adjacency(nil, "both")
 	baseAllAdj := baseline.adjacency(nil, "both")
 
 	report := &SimulationReport{
 		ReadOnly:        true,
 		ShockSummary:    shockSummary,
 		ActionSummary:   actionSummary,
+		Stages:          []SimulationStageSnapshot{},
 		FacilityImpacts: []FacilityImpact{},
 		ImpactedNodes:   []ContagionNodeImpact{},
 		ImpactedByType:  map[string][]string{},
@@ -484,9 +507,16 @@ func (svc *Service) simulateWithOntology(
 		ActionProposals: []ActionProposal{},
 	}
 
+	var applicableFacilityCount int
+	var baseStageExp, shockStageExp, finalStageExp int64
+	var baseStageColl, shockStageColl, finalStageColl int64
+	var baseStageShortfall, shockStageShortfall, finalStageShortfall int64
+	var baseStageBreaches, shockStageBreaches, finalStageBreaches int
+
 	affected := map[string]bool{}
 	for _, entry := range visits {
 		baseNode := baseline.nodes[entry.id]
+		shockNode := shocked.nodes[entry.id]
 		finalNode := finalScenario.nodes[entry.id]
 		affected[baseNode.ID] = true
 
@@ -513,10 +543,11 @@ func (svc *Service) simulateWithOntology(
 
 		if baseNode.EntityType == "CreditFacility" {
 			beforeExp, hasBeforeExp := toInt64(baseNode.Properties["exposure_amount_fen"])
+			shockedExp, hasShockedExp := toInt64(shockNode.Properties["exposure_amount_fen"])
 			afterExp, hasAfterExp := toInt64(finalNode.Properties["exposure_amount_fen"])
-			validExp := hasBeforeExp && beforeExp >= 0 && hasAfterExp && afterExp >= 0
+			validExp := hasBeforeExp && beforeExp >= 0 && hasShockedExp && shockedExp >= 0 && hasAfterExp && afterExp >= 0
 			if !validExp {
-				beforeExp, afterExp = 0, 0
+				beforeExp, shockedExp, afterExp = 0, 0, 0
 				out.Warnings = append(out.Warnings, baseNode.ID+" 缺少有效风险敞口/存续余额，LTV 规则置为缺证停算")
 			}
 			impact.AtRiskExposureFen = afterExp
@@ -527,18 +558,21 @@ func (svc *Service) simulateWithOntology(
 			}
 
 			beforeColl := sumLinkedCollateral(baseline, baseNode.ID, baseMitAdj, &out.Warnings)
+			shockedColl := sumLinkedCollateral(shocked, shockNode.ID, shockedMitAdj, nil)
 			afterColl := sumLinkedCollateral(finalScenario, finalNode.ID, finalMitAdj, nil)
 
 			fac := FacilityImpact{
-				FacilityID:        baseNode.ID,
-				FacilityLabel:     baseNode.Label,
-				ExposureAmountFen: beforeExp,
-				AfterExposureFen:  afterExp,
-				BeforeCollateral:  beforeColl,
-				AfterCollateral:   afterColl,
+				FacilityID:         baseNode.ID,
+				FacilityLabel:      baseNode.Label,
+				ExposureAmountFen:  beforeExp,
+				ShockedExposureFen: shockedExp,
+				AfterExposureFen:   afterExp,
+				BeforeCollateral:   beforeColl,
+				ShockedCollateral:  shockedColl,
+				AfterCollateral:    afterColl,
 			}
 			if !validExp {
-				fac.BeforeState, fac.AfterState = "unknown", "unknown"
+				fac.BeforeState, fac.ShockedState, fac.AfterState = "unknown", "unknown", "unknown"
 			} else {
 				var baseEval Evaluator
 				if svc != nil {
@@ -546,10 +580,20 @@ func (svc *Service) simulateWithOntology(
 				}
 				if bundle != nil {
 					beforeLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, baseline, baseAllAdj[baseNode.ID], baseNode)
+					shockedLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, shocked, shockedAllAdj[shockNode.ID], shockNode)
 					afterLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, finalScenario, finalAllAdj[finalNode.ID], finalNode)
+					fac.BeforeEffectiveLimitFen = beforeLimit
+					fac.ShockedEffectiveLimitFen = shockedLimit
 					fac.EffectiveLimitFen = afterLimit
 					if beforeExp > beforeLimit && beforeLimit > 0 {
 						fac.BeforeShortfallFen = beforeExp - beforeLimit
+					} else if beforeColl == 0 && beforeExp > 0 {
+						fac.BeforeShortfallFen = beforeExp
+					}
+					if shockedExp > shockedLimit && shockedLimit > 0 {
+						fac.ShockedShortfallFen = shockedExp - shockedLimit
+					} else if shockedColl == 0 && shockedExp > 0 {
+						fac.ShockedShortfallFen = shockedExp
 					}
 					if afterExp > afterLimit && afterLimit > 0 {
 						fac.AfterShortfallFen = afterExp - afterLimit
@@ -561,14 +605,39 @@ func (svc *Service) simulateWithOntology(
 				if err != nil {
 					return err
 				}
+				sLtv, sState, sRule, sSev, err := extractLtvFromNode(shockedEnriched[shockNode.ID], shockedExp, shockedColl)
+				if err != nil {
+					return err
+				}
 				aLtv, aState, aRule, aSev, err := extractLtvFromNode(finalEnriched[finalNode.ID], afterExp, afterColl)
 				if err != nil {
 					return err
 				}
 				fac.BeforeLtvBps, fac.BeforeState = bLtv, bState
+				fac.ShockedLtvBps, fac.ShockedState = sLtv, sState
 				fac.AfterLtvBps, fac.AfterState = aLtv, aState
-				fac.RuleID = cmp.Or(aRule, bRule)
-				fac.RuleSeverity = cmp.Or(aSev, bSev)
+				fac.RuleID = cmp.Or(aRule, sRule, bRule)
+				fac.RuleSeverity = cmp.Or(aSev, sSev, bSev)
+
+				applicableFacilityCount++
+				baseStageExp, _ = addSaturated(baseStageExp, beforeExp)
+				shockStageExp, _ = addSaturated(shockStageExp, shockedExp)
+				finalStageExp, _ = addSaturated(finalStageExp, afterExp)
+				baseStageColl, _ = addSaturated(baseStageColl, beforeColl)
+				shockStageColl, _ = addSaturated(shockStageColl, shockedColl)
+				finalStageColl, _ = addSaturated(finalStageColl, afterColl)
+				baseStageShortfall, _ = addSaturated(baseStageShortfall, fac.BeforeShortfallFen)
+				shockStageShortfall, _ = addSaturated(shockStageShortfall, fac.ShockedShortfallFen)
+				finalStageShortfall, _ = addSaturated(finalStageShortfall, fac.AfterShortfallFen)
+				if fac.BeforeState == "breach" {
+					baseStageBreaches++
+				}
+				if fac.ShockedState == "breach" {
+					shockStageBreaches++
+				}
+				if fac.AfterState == "breach" {
+					finalStageBreaches++
+				}
 			}
 			if fac.AfterState == "breach" && impact.Hop > 0 {
 				impact.Severity = "critical"
@@ -576,7 +645,7 @@ func (svc *Service) simulateWithOntology(
 			report.FacilityImpacts = append(report.FacilityImpacts, fac)
 		}
 
-		// Compare Baseline vs Final Scenario Ontology Rule Verdicts on this node.
+		// Compare Baseline -> Shocked -> Final Scenario Ontology Rule Verdicts on this node.
 		baseVerdicts := map[string]NodeRuleVerdict{}
 		for _, v := range baselineEnriched[baseNode.ID].RuleVerdicts {
 			baseVerdicts[v.RuleID] = v
@@ -591,9 +660,11 @@ func (svc *Service) simulateWithOntology(
 			}
 			beforeV := baseVerdicts[afterV.RuleID]
 			shockV := shockVerdicts[afterV.RuleID]
-			resolvedByAction := simulatedAct != nil && shockV.State == "violation" && afterV.State == "pass"
-			changed := beforeV.State != afterV.State || resolvedByAction
-			if !changed && afterV.State != "violation" {
+			beforeState := cmp.Or(beforeV.State, shockV.State, afterV.State)
+			shockedState := cmp.Or(shockV.State, afterV.State)
+			resolvedByAction := simulatedAct != nil && shockedState == "violation" && afterV.State == "pass"
+			changed := beforeState != shockedState || shockedState != afterV.State
+			if !changed && shockedState != "violation" && afterV.State != "violation" {
 				continue
 			}
 			summary := afterV.Summary
@@ -607,7 +678,8 @@ func (svc *Service) simulateWithOntology(
 				RuleID:           afterV.RuleID,
 				RuleName:         afterV.Name,
 				Severity:         afterV.Severity,
-				BeforeState:      cmp.Or(beforeV.State, afterV.State),
+				BeforeState:      beforeState,
+				ShockedState:     shockedState,
 				AfterState:       afterV.State,
 				Changed:          changed,
 				ResolvedByAction: resolvedByAction,
@@ -667,6 +739,9 @@ func (svc *Service) simulateWithOntology(
 	for _, ids := range report.ImpactedByType {
 		slices.Sort(ids)
 	}
+	slices.SortStableFunc(report.RuleTransitions, func(a, b RuleTransition) int {
+		return cmp.Or(cmp.Compare(a.NodeID, b.NodeID), cmp.Compare(a.RuleID, b.RuleID))
+	})
 	slices.SortStableFunc(report.ActionProposals, func(a, b ActionProposal) int {
 		aHasRule := a.TriggerRuleID != ""
 		bHasRule := b.TriggerRuleID != ""
@@ -678,6 +753,65 @@ func (svc *Service) simulateWithOntology(
 		}
 		return 0
 	})
+	countStageViolations := func(enriched map[string]Node) int {
+		count := 0
+		for _, entry := range visits {
+			for _, v := range enriched[entry.id].RuleVerdicts {
+				if v.State == "violation" {
+					count++
+				}
+			}
+		}
+		return count
+	}
+	aggLtv := func(exp, coll int64) int64 {
+		if applicableFacilityCount == 0 {
+			return 0
+		}
+		ratio, _, err := ltv(exp, coll)
+		if err != nil {
+			return maxLtvCapBps
+		}
+		return ratio
+	}
+	report.Stages = []SimulationStageSnapshot{
+		{
+			Stage:                   "baseline",
+			Label:                   "现状基线",
+			Applied:                 true,
+			ApplicableFacilityCount: applicableFacilityCount,
+			AtRiskExposureFen:       baseStageExp,
+			TotalCollateralFen:      baseStageColl,
+			TotalShortfallFen:       baseStageShortfall,
+			AggregateLtvBps:         aggLtv(baseStageExp, baseStageColl),
+			FacilityBreachCount:     baseStageBreaches,
+			RuleViolationCount:      countStageViolations(baselineEnriched),
+		},
+		{
+			Stage:                   "shocked",
+			Label:                   "冲击后（无应对）",
+			Applied:                 true,
+			ApplicableFacilityCount: applicableFacilityCount,
+			AtRiskExposureFen:       shockStageExp,
+			TotalCollateralFen:      shockStageColl,
+			TotalShortfallFen:       shockStageShortfall,
+			AggregateLtvBps:         aggLtv(shockStageExp, shockStageColl),
+			FacilityBreachCount:     shockStageBreaches,
+			RuleViolationCount:      countStageViolations(shockedEnriched),
+		},
+		{
+			Stage:                   "remediated",
+			Label:                   "叠加行动后",
+			Applied:                 req.ActionSimulation != nil,
+			ApplicableFacilityCount: applicableFacilityCount,
+			AtRiskExposureFen:       finalStageExp,
+			TotalCollateralFen:      finalStageColl,
+			TotalShortfallFen:       finalStageShortfall,
+			AggregateLtvBps:         aggLtv(finalStageExp, finalStageColl),
+			FacilityBreachCount:     finalStageBreaches,
+			RuleViolationCount:      countStageViolations(finalEnriched),
+		},
+	}
 	report.ImpactedCount = len(visits)
 	report.CycleAmplified = finalScenario.guaranteeCycle(affected)
 	out.Simulation, out.Graph = report, canvasPreview

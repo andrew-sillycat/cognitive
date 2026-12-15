@@ -239,13 +239,15 @@ type GraphAnnotation struct {
 }
 
 type SavedScenario struct {
-	ID          string `json:"id"`
-	Name        string `json:"name"`
-	ShockKind   string `json:"shockKind"`
-	EntityID    string `json:"entityId"`
-	Property    string `json:"property,omitempty"`
-	DeltaPctBps int64  `json:"deltaPctBps,omitempty"`
-	MaxHops     int    `json:"maxHops"`
+	ID               string                `json:"id"`
+	Name             string                `json:"name"`
+	ShockKind        string                `json:"shockKind"`
+	EntityID         string                `json:"entityId,omitempty"`
+	ObjectSet        *ObjectSetRef         `json:"objectSet,omitempty"`
+	Property         string                `json:"property,omitempty"`
+	DeltaPctBps      int64                 `json:"deltaPctBps,omitempty"`
+	ActionSimulation *ActionSimulationSpec `json:"actionSimulation,omitempty"`
+	MaxHops          int                   `json:"maxHops"`
 }
 
 type TemplateSpec struct {
@@ -280,11 +282,12 @@ type GraphInstance struct {
 }
 
 type HydratedGraphResponse struct {
-	Instance     GraphInstance   `json:"instance"`
-	History      []GraphInstance `json:"history"`
-	Hydrated     Subgraph        `json:"hydrated"`
-	StaleNodeIDs []string        `json:"staleNodeIds"`
-	StaleEdgeIDs []string        `json:"staleEdgeIds"`
+	Instance         GraphInstance   `json:"instance"`
+	History          []GraphInstance `json:"history"`
+	Hydrated         Subgraph        `json:"hydrated"`
+	StaleNodeIDs     []string        `json:"staleNodeIds"`
+	StaleEdgeIDs     []string        `json:"staleEdgeIds"`
+	StaleScenarioIDs []string        `json:"staleScenarioIds"`
 }
 
 type GraphMutationRequest struct {
@@ -386,21 +389,28 @@ type PenetrationReport struct {
 }
 
 type FacilityImpact struct {
-	FacilityID         string `json:"facilityId"`
-	FacilityLabel      string `json:"facilityLabel"`
-	ExposureAmountFen  int64  `json:"exposureAmountFen"`
-	AfterExposureFen   int64  `json:"afterExposureFen"`
-	BeforeCollateral   int64  `json:"beforeCollateralFen"`
-	AfterCollateral    int64  `json:"afterCollateralFen"`
-	EffectiveLimitFen  int64  `json:"effectiveLimitFen"`
-	BeforeShortfallFen int64  `json:"beforeShortfallFen"`
-	AfterShortfallFen  int64  `json:"afterShortfallFen"`
-	BeforeLtvBps       int64  `json:"beforeLtvBps"`
-	AfterLtvBps        int64  `json:"afterLtvBps"`
-	BeforeState        string `json:"beforeState"`
-	AfterState         string `json:"afterState"`
-	RuleID             string `json:"ruleId,omitempty"`
-	RuleSeverity       string `json:"ruleSeverity,omitempty"`
+	FacilityID               string `json:"facilityId"`
+	FacilityLabel            string `json:"facilityLabel"`
+	ExposureAmountFen        int64  `json:"exposureAmountFen"`
+	ShockedExposureFen       int64  `json:"shockedExposureFen"`
+	AfterExposureFen         int64  `json:"afterExposureFen"`
+	BeforeCollateral         int64  `json:"beforeCollateralFen"`
+	ShockedCollateral        int64  `json:"shockedCollateralFen"`
+	AfterCollateral          int64  `json:"afterCollateralFen"`
+	BeforeEffectiveLimitFen  int64  `json:"beforeEffectiveLimitFen"`
+	ShockedEffectiveLimitFen int64  `json:"shockedEffectiveLimitFen"`
+	EffectiveLimitFen        int64  `json:"effectiveLimitFen"`
+	BeforeShortfallFen       int64  `json:"beforeShortfallFen"`
+	ShockedShortfallFen      int64  `json:"shockedShortfallFen"`
+	AfterShortfallFen        int64  `json:"afterShortfallFen"`
+	BeforeLtvBps             int64  `json:"beforeLtvBps"`
+	ShockedLtvBps            int64  `json:"shockedLtvBps"`
+	AfterLtvBps              int64  `json:"afterLtvBps"`
+	BeforeState              string `json:"beforeState"`
+	ShockedState             string `json:"shockedState"`
+	AfterState               string `json:"afterState"`
+	RuleID                   string `json:"ruleId,omitempty"`
+	RuleSeverity             string `json:"ruleSeverity,omitempty"`
 }
 
 type ContagionNodeImpact struct {
@@ -422,6 +432,7 @@ type RuleTransition struct {
 	RuleName         string `json:"ruleName"`
 	Severity         string `json:"severity"`
 	BeforeState      string `json:"beforeState"`
+	ShockedState     string `json:"shockedState"`
 	AfterState       string `json:"afterState"`
 	Changed          bool   `json:"changed"`
 	ResolvedByAction bool   `json:"resolvedByAction"`
@@ -444,16 +455,30 @@ type ActionProposal struct {
 	SceneViewID         string         `json:"sceneViewId,omitempty"`
 }
 
+type SimulationStageSnapshot struct {
+	Stage                   string `json:"stage"`
+	Label                   string `json:"label"`
+	Applied                 bool   `json:"applied"`
+	ApplicableFacilityCount int    `json:"applicableFacilityCount"`
+	AtRiskExposureFen       int64  `json:"atRiskExposureFen"`
+	TotalCollateralFen      int64  `json:"totalCollateralFen"`
+	TotalShortfallFen       int64  `json:"totalShortfallFen"`
+	AggregateLtvBps         int64  `json:"aggregateLtvBps"`
+	FacilityBreachCount     int    `json:"facilityBreachCount"`
+	RuleViolationCount      int    `json:"ruleViolationCount"`
+}
+
 type SimulationReport struct {
-	ReadOnly               bool                  `json:"readOnly"`
-	ShockSummary           string                `json:"shockSummary"`
-	ActionSummary          string                `json:"actionSummary,omitempty"`
-	TotalAtRiskExposureFen int64                 `json:"totalAtRiskExposureFen"`
-	ImpactedCount          int                   `json:"impactedCount"`
-	CycleAmplified         bool                  `json:"cycleAmplified"`
-	FacilityImpacts        []FacilityImpact      `json:"facilityImpacts"`
-	ImpactedNodes          []ContagionNodeImpact `json:"impactedNodes"`
-	ImpactedByType         map[string][]string   `json:"impactedByType"`
-	RuleTransitions        []RuleTransition      `json:"ruleTransitions"`
-	ActionProposals        []ActionProposal      `json:"actionProposals"`
+	ReadOnly               bool                      `json:"readOnly"`
+	ShockSummary           string                    `json:"shockSummary"`
+	ActionSummary          string                    `json:"actionSummary,omitempty"`
+	TotalAtRiskExposureFen int64                     `json:"totalAtRiskExposureFen"`
+	ImpactedCount          int                       `json:"impactedCount"`
+	CycleAmplified         bool                      `json:"cycleAmplified"`
+	Stages                 []SimulationStageSnapshot `json:"stages"`
+	FacilityImpacts        []FacilityImpact          `json:"facilityImpacts"`
+	ImpactedNodes          []ContagionNodeImpact     `json:"impactedNodes"`
+	ImpactedByType         map[string][]string       `json:"impactedByType"`
+	RuleTransitions        []RuleTransition          `json:"ruleTransitions"`
+	ActionProposals        []ActionProposal          `json:"actionProposals"`
 }
