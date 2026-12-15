@@ -438,24 +438,6 @@
               </svg>
               <span>情景</span>
             </button>
-            <button
-              type="button"
-              role="tab"
-              class="gr-rail-icon-btn"
-              aria-label="分析"
-              :aria-selected="!leftRailCollapsed && leftTab === 'compute'"
-              :class="{ active: leftTab === 'compute' }"
-              :ref="el => setRailTabButton('compute', el)"
-              @click="selectLeftTab('compute')"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="6" cy="18" r="2.2" />
-                <circle cx="17" cy="6" r="2.2" />
-                <circle cx="18" cy="17" r="2.2" />
-                <path d="M8 16.4 15 7.6M8.2 18h7.6" />
-              </svg>
-              <span>分析</span>
-            </button>
           </div>
           <button
             type="button"
@@ -916,384 +898,6 @@
           </footer>
         </template>
 
-        <!-- Left Tab 3: Two-Stage Progressive Analysis (What-Is Fact Verification vs What-If Stress Sandbox) -->
-        <template v-else-if="leftTab === 'compute'">
-          <div class="gr-rail-scroll">
-            <div v-if="!isSandboxMode" class="gr-analysis-group">
-              <span class="gr-section-kicker">现状关系查证 (What-Is)</span>
-              <div
-                class="gr-mode-switcher two-by-two"
-                role="tablist"
-                aria-label="关联分析模式"
-                @keydown="onModeTabKeydown"
-              >
-                <button
-                  v-for="tab in whatIsModeTabs"
-                  :id="`gr-mode-tab-${tab.key}`"
-                  :key="tab.key"
-                  type="button"
-                  role="tab"
-                  class="gr-mode-btn"
-                  :class="{ active: activeMode === tab.key }"
-                  :aria-selected="activeMode === tab.key"
-                  aria-controls="gr-results-panel"
-                  :tabindex="activeMode === tab.key ? 0 : -1"
-                  @click="switchMode(tab.key)"
-                >
-                  {{ tab.shortLabel }}
-                </button>
-              </div>
-              <p class="gr-hint">
-                基于全域授权客观事实计算；右键画布节点可逐跳展开关联。
-              </p>
-            </div>
-            <!-- Mode 1: Expand / Search Around -->
-            <template v-if="activeMode === 'expand'">
-              <div class="gr-rail-head">
-                <h2>邻域与对象集构图</h2>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">构图执行方式</span>
-                <div class="gr-seg-track two" role="group" aria-label="画布合成策略">
-                  <button
-                    type="button"
-                    :aria-pressed="!expandMergeIntoCanvas"
-                    :class="{ active: !expandMergeIntoCanvas }"
-                    @click="expandMergeIntoCanvas = false"
-                  >
-                    按条件重绘
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="expandMergeIntoCanvas"
-                    :class="{ active: expandMergeIntoCanvas }"
-                    @click="expandMergeIntoCanvas = true"
-                  >
-                    增量并入子图
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">起点来源</span>
-                <div class="gr-seg-track two" role="group" aria-label="构图起点来源">
-                  <button
-                    type="button"
-                    :aria-pressed="expandSourceKind === 'seeds'"
-                    :class="{ active: expandSourceKind === 'seeds' }"
-                    @click="expandSourceKind = 'seeds'"
-                  >
-                    种子节点
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="expandSourceKind === 'set'"
-                    :class="{ active: expandSourceKind === 'set' }"
-                    @click="expandSourceKind = 'set'"
-                  >
-                    对象集 ({{ availableSets.length }})
-                  </button>
-                </div>
-              </div>
-
-              <div v-if="expandSourceKind === 'seeds'" class="gr-control-group">
-                <div class="gr-label-line">
-                  <label class="gr-label" for="gr-expand-seed">选择起始对象</label>
-                  <button
-                    v-if="primarySeedId && !expandSeedIds.includes(primarySeedId)"
-                    type="button"
-                    class="gr-text-btn"
-                    @click="addPrimaryToSeeds"
-                  >
-                    ＋ 并列起点
-                  </button>
-                </div>
-                <select id="gr-expand-seed" v-model="primarySeedId" @change="onChangePrimarySeed">
-                  <option v-for="n in selectableNodes" :key="n.id" :value="n.id">
-                    {{ n.id }} · {{ n.label }}
-                  </option>
-                </select>
-                <div v-if="expandSeedIds.length" class="gr-seed-chips" aria-label="已选种子节点">
-                  <button
-                    v-for="sid in expandSeedIds"
-                    :key="sid"
-                    type="button"
-                    class="gr-seed-chip"
-                    :title="'移除种子 ' + sid"
-                    @click="toggleExpandSeed(sid)"
-                  >
-                    {{ sid }} ×
-                  </button>
-                </div>
-              </div>
-
-              <div v-else class="gr-control-group">
-                <label class="gr-label" for="gr-expand-set">选择已保存对象集</label>
-                <select id="gr-expand-set" v-model="selectedSetKey">
-                  <option value="">请选择对象集…</option>
-                  <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
-                    {{ a.name }} · v{{ a.revision }} ({{ entityTypeLabel(a.output) }})
-                  </option>
-                </select>
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">展开跳数上限</span>
-                  <code class="gr-val-pill">{{ maxHops }} 跳</code>
-                </div>
-                <div class="gr-hop-grid" role="group" aria-label="展开跳数上限">
-                  <button
-                    v-for="h in [1, 2, 3, 4]"
-                    :key="h"
-                    type="button"
-                    :aria-pressed="maxHops === h"
-                    :class="{ active: maxHops === h }"
-                    @click="maxHops = h"
-                  >
-                    {{ h }} 跳
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">包含关系类型</span>
-                  <button type="button" class="gr-text-btn" @click="toggleAllRelations">
-                    {{ selectedRelations.length === relationCatalog.length ? '清空' : '全选' }}
-                  </button>
-                </div>
-                <div class="gr-rel-box">
-                  <label v-for="rel in relationCatalog" :key="rel.key" class="gr-rel-row">
-                    <input v-model="selectedRelations" type="checkbox" :value="rel.key" />
-                    <span>{{ rel.label || rel.key }}</span>
-                    <code>{{ rel.count }}</code>
-                  </label>
-                </div>
-              </div>
-            </template>
-
-            <!-- Mode 2: Multi-Hop Paths -->
-            <template v-else-if="activeMode === 'paths'">
-              <div class="gr-rail-head">
-                <h2>受约束多跳寻径</h2>
-              </div>
-
-              <div class="gr-control-group">
-                <label class="gr-label" for="gr-path-source">起点对象</label>
-                <select id="gr-path-source" v-model="pathSourceId">
-                  <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
-                    {{ n.id }} · {{ n.label }}
-                  </option>
-                </select>
-              </div>
-
-              <div class="gr-swap-line">
-                <button type="button" class="gr-text-btn" @click="swapPathEndpoints">⇅ 交换起终点</button>
-              </div>
-
-              <div class="gr-control-group">
-                <label class="gr-label" for="gr-path-target">终点对象</label>
-                <select id="gr-path-target" v-model="pathTargetId">
-                  <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
-                    {{ n.id }} · {{ n.label }}
-                  </option>
-                </select>
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">最大寻径跳数</span>
-                  <code class="gr-val-pill">{{ pathMaxHops }} 跳</code>
-                </div>
-                <div class="gr-hop-grid" role="group" aria-label="最大寻径跳数">
-                  <button
-                    v-for="h in [2, 3, 4, 5]"
-                    :key="h"
-                    type="button"
-                    :aria-pressed="pathMaxHops === h"
-                    :class="{ active: pathMaxHops === h }"
-                    @click="pathMaxHops = h"
-                  >
-                    {{ h }} 跳
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">寻径方向</span>
-                <div class="gr-seg-track three" role="group" aria-label="寻径方向">
-                  <button type="button" :aria-pressed="pathDirection === 'both'" :class="{ active: pathDirection === 'both' }" @click="pathDirection = 'both'">双向</button>
-                  <button type="button" :aria-pressed="pathDirection === 'outbound'" :class="{ active: pathDirection === 'outbound' }" @click="pathDirection = 'outbound'">有向 →</button>
-                  <button type="button" :aria-pressed="pathDirection === 'inbound'" :class="{ active: pathDirection === 'inbound' }" @click="pathDirection = 'inbound'">反向 ←</button>
-                </div>
-              </div>
-            </template>
-
-            <!-- Mode 3: Cycle Detection -->
-            <template v-else-if="activeMode === 'cycles'">
-              <div class="gr-rail-head">
-                <h2>互保与闭环检测</h2>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">专项扫描预设</span>
-                <div class="gr-scenario-stack">
-                  <button
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeCyclePreset === 'guarantee'"
-                    :class="{ active: activeCyclePreset === 'guarantee' }"
-                    @click="applyCyclePreset('guarantee')"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>对外担保互保环专项</strong>
-                      <span v-if="activeCyclePreset === 'guarantee'" class="gr-sc-check">✓</span>
-                    </div>
-                    <small>识别多方连环担保风险锁定敞口</small>
-                  </button>
-                  <button
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeCyclePreset === 'control'"
-                    :class="{ active: activeCyclePreset === 'control' }"
-                    @click="applyCyclePreset('control')"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>股权与实控循环交叉</strong>
-                      <span v-if="activeCyclePreset === 'control'" class="gr-sc-check">✓</span>
-                    </div>
-                    <small>识别交叉持股与隐性实控闭环</small>
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">闭环最大节点数</span>
-                  <code class="gr-val-pill">{{ cycleMaxLen }} 节点</code>
-                </div>
-                <div class="gr-hop-grid" role="group" aria-label="闭环最大长度">
-                  <button
-                    v-for="h in [3, 4, 5, 6]"
-                    :key="h"
-                    type="button"
-                    :aria-pressed="cycleMaxLen === h"
-                    :class="{ active: cycleMaxLen === h }"
-                    @click="cycleMaxLen = h"
-                  >
-                    {{ h }} 节点
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">参与成环的关系边</span>
-                <div class="gr-rel-box">
-                  <label v-for="rel in relationCatalog" :key="rel.key" class="gr-rel-row">
-                    <input v-model="cycleRelations" type="checkbox" :value="rel.key" />
-                    <span>{{ rel.label || rel.key }}</span>
-                  </label>
-                </div>
-              </div>
-            </template>
-
-            <!-- Mode 4: Equity Penetration -->
-            <template v-else-if="activeMode === 'penetrate'">
-              <div class="gr-rail-head">
-                <h2>股权与受益人穿透</h2>
-              </div>
-
-              <div class="gr-control-group">
-                <label class="gr-label" for="gr-pen-target">穿透目标企业</label>
-                <select id="gr-pen-target" v-model="penetrateTargetId">
-                  <option v-for="n in organizationNodes" :key="n.id" :value="n.id">
-                    {{ n.id }} · {{ n.label }}
-                  </option>
-                </select>
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <label class="gr-label" for="gr-pen-threshold">实控认定阈值 (%)</label>
-                  <code class="gr-val-pill">{{ penetrateThresholdPct }}%</code>
-                </div>
-                <input
-                  id="gr-pen-threshold"
-                  v-model.number="penetrateThresholdPct"
-                  type="number"
-                  min="1"
-                  max="100"
-                  step="0.5"
-                />
-              </div>
-
-              <div class="gr-control-group">
-                <div class="gr-label-line">
-                  <span class="gr-label">最大穿透层级</span>
-                  <code class="gr-val-pill">{{ penetrateMaxHops }} 层</code>
-                </div>
-                <div class="gr-hop-grid" role="group" aria-label="最大穿透层级">
-                  <button
-                    v-for="h in [2, 3, 4, 5]"
-                    :key="h"
-                    type="button"
-                    :aria-pressed="penetrateMaxHops === h"
-                    :class="{ active: penetrateMaxHops === h }"
-                    @click="penetrateMaxHops = h"
-                  >
-                    {{ h }} 层
-                  </button>
-                </div>
-              </div>
-            </template>
-
-          </div>
-
-          <footer class="gr-rail-footer">
-            <button
-              v-if="activeMode === 'expand'"
-              type="button"
-              class="gr-primary-btn"
-              :disabled="runningQuery || !selectedRelations.length || (expandSourceKind === 'set' && !selectedSetAsset)"
-              @click="executeExpand"
-            >
-              {{ runningQuery ? '正在展开图谱…' : !selectedRelations.length ? '请先勾选关系类型' : '▷ 执行邻域构图' }}
-            </button>
-            <button
-              v-else-if="activeMode === 'paths'"
-              type="button"
-              class="gr-primary-btn"
-              :disabled="runningQuery || Boolean(picking) || !pathSourceId || !pathTargetId || pathSourceId === pathTargetId"
-              @click="executePaths"
-            >
-              {{ runningQuery ? '正在搜索链路…' : '▷ 查找多跳路径' }}
-            </button>
-            <button
-              v-else-if="activeMode === 'cycles'"
-              type="button"
-              class="gr-primary-btn"
-              :disabled="runningQuery || Boolean(picking) || !cycleRelations.length"
-              @click="executeCycles"
-            >
-              {{ runningQuery ? '正在扫描闭环…' : '▷ 扫描闭环与互保环' }}
-            </button>
-            <button
-              v-else-if="activeMode === 'penetrate'"
-              type="button"
-              class="gr-primary-btn"
-              :disabled="runningQuery || Boolean(picking) || !penetrateTargetId || !isPenetrateThresholdValid"
-              @click="executePenetrate"
-            >
-              {{ runningQuery ? '正在计算穿透…' : '▷ 计算穿透持股比例' }}
-            </button>
-
-            <div class="gr-rail-caption">
-              <span>{{ isSandboxMode ? '只读假设推演 · 零真实事实变更' : '基于全域授权事实与规则确定性核验' }}</span>
-            </div>
-          </footer>
-        </template>
         </div>
       </aside>
 
@@ -2011,7 +1615,7 @@
           class="gr-results"
           :class="{ collapsed: resultsCollapsed, 'sandbox-results': isSandboxMode }"
           :style="{ '--gr-results-h': resultsCollapsed ? '0px' : `${resultsPanelHeight}px` }"
-          role="tabpanel"
+          role="region"
           :aria-label="resultPanelTitle"
         >
           <!-- Saved Subgraph Scenarios Pill Bar (STRICTLY ONLY in Sandbox What-If Mode) -->
@@ -2923,13 +2527,6 @@ const NODE_H = 54
 
 const route = useRoute()
 
-const whatIsModeTabs: { key: GraphReasoningMode; shortLabel: string; label: string }[] = [
-  { key: 'expand', shortLabel: '画布探索', label: '画布邻域与对象集构图' },
-  { key: 'paths', shortLabel: '多跳寻径', label: '受约束多跳寻径' },
-  { key: 'penetrate', shortLabel: '股权穿透', label: '股权与控制穿透' },
-  { key: 'cycles', shortLabel: '互保闭环', label: '互保与闭环检测' }
-]
-
 const entityPalette: Record<string, string> = {
   Organization: '#2563eb',
   NaturalPerson: '#db2777',
@@ -2996,34 +2593,41 @@ const errorTitle = ref('请求未完成')
 const errorMsg = ref('')
 const statusNotice = ref('')
 
-const leftTab = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute'>('library')
+const leftTab = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario'>('library')
 const leftRailCollapsed = ref(false)
-const railTabBeforeScenario = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute' | null>(null)
+const railTabBeforeScenario = ref<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | null>(null)
 
-function selectLeftTab(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute') {
+function selectLeftTab(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario') {
   leftTab.value = tab
   leftRailCollapsed.value = false
 }
 
 const railPanelTitle = computed(() => {
-  if (leftTab.value === 'library') return `底稿库（${instanceGraphs.value.length}）`
-  if (leftTab.value === 'histogram') return '筛选对象'
-  if (leftTab.value === 'templates') return '模板'
-  if (leftTab.value === 'legend') return '图例'
-  if (leftTab.value === 'scenario') return '情景参数'
-  return '分析'
+  switch (leftTab.value) {
+    case 'library':
+      return `底稿库（${instanceGraphs.value.length}）`
+    case 'histogram':
+      return '筛选对象'
+    case 'templates':
+      return '模板'
+    case 'legend':
+      return '图例'
+    case 'scenario':
+      return '情景参数'
+    default:
+      return '底稿库'
+  }
 })
 
-const railTabButtonEls: Record<'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute', HTMLButtonElement | null> = {
+const railTabButtonEls: Record<'library' | 'histogram' | 'templates' | 'legend' | 'scenario', HTMLButtonElement | null> = {
   library: null,
   histogram: null,
   templates: null,
   legend: null,
   scenario: null,
-  compute: null,
 }
 
-function setRailTabButton(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario' | 'compute', el: Element | ComponentPublicInstance | null) {
+function setRailTabButton(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'scenario', el: Element | ComponentPublicInstance | null) {
   railTabButtonEls[tab] = el instanceof HTMLButtonElement ? el : null
 }
 
@@ -5870,82 +5474,10 @@ function selectNode(id: string) {
   void probeSelectedNodeNeighbors(id, true)
 }
 
-function switchMode(mode: GraphReasoningMode) {
-  if (mode !== 'simulate') {
-    clearSandboxState()
-  }
-  if (mode !== 'expand') expandParamOpen.value = false
-  activeMode.value = mode
-  resultsCollapsed.value = mode === 'expand'
-  errorMsg.value = ''
-  if (mode !== 'expand') {
-    handoffDismissed.value = true
-    selectLeftTab('compute')
-  }
-}
-
-function onModeTabKeydown(e: KeyboardEvent) {
-  const idx = whatIsModeTabs.findIndex(t => t.key === activeMode.value)
-  if (idx < 0) return
-  let next = idx
-  if (e.key === 'ArrowRight') next = (idx + 1) % whatIsModeTabs.length
-  else if (e.key === 'ArrowLeft') next = (idx - 1 + whatIsModeTabs.length) % whatIsModeTabs.length
-  else if (e.key === 'Home') next = 0
-  else if (e.key === 'End') next = whatIsModeTabs.length - 1
-  else return
-  e.preventDefault()
-  const target = whatIsModeTabs[next]!
-  switchMode(target.key)
-  document.getElementById(`gr-mode-tab-${target.key}`)?.focus()
-}
-
-function onChangePrimarySeed() {
-  if (primarySeedId.value) {
-    expandSeedIds.value = [primarySeedId.value]
-  }
-}
-
-function addPrimaryToSeeds() {
-  if (primarySeedId.value && !expandSeedIds.value.includes(primarySeedId.value)) {
-    expandSeedIds.value = [...expandSeedIds.value, primarySeedId.value]
-  }
-}
-
-function toggleExpandSeed(id: string) {
-  const next = expandSeedIds.value.filter(x => x !== id)
-  expandSeedIds.value = next
-  if (!next.length) {
-    primarySeedId.value = selectableNodes.value[0]?.id || ''
-    if (primarySeedId.value) expandSeedIds.value = [primarySeedId.value]
-  }
-}
-
-function toggleAllRelations() {
-  if (selectedRelations.value.length === relationCatalog.value.length) {
-    selectedRelations.value = []
-  } else {
-    selectedRelations.value = relationCatalog.value.map(r => r.key)
-  }
-}
-
 function swapPathEndpoints() {
   const tmp = pathSourceId.value
   pathSourceId.value = pathTargetId.value
   pathTargetId.value = tmp
-}
-
-function applyCyclePreset(kind: 'guarantee' | 'control') {
-  activeCyclePreset.value = kind
-  const available = new Set(relationCatalog.value.map(r => r.key))
-  if (kind === 'guarantee') {
-    cycleRelations.value = available.has('external_guarantee')
-      ? ['external_guarantee']
-      : Array.from(available)
-  } else {
-    const picks = ['equity_ownership', 'equity_holding', 'actual_control'].filter(k => available.has(k))
-    cycleRelations.value = picks.length ? picks : Array.from(available)
-  }
-  void executeCycles()
 }
 
 function applyShockPreset(preset: 'collateral_haircut' | 'guarantor_distress') {
@@ -6028,7 +5560,7 @@ function applyRouteQuerySelection() {
   if (linkedRouteSet.value) {
     expandSourceKind.value = 'set'
     selectedSetKey.value = `${linkedRouteSet.value.id}@${linkedRouteSet.value.revision}`
-    selectLeftTab('compute')
+    expandParamOpen.value = true
   }
 }
 
@@ -6288,12 +5820,6 @@ function cachedRequestMatches(mode: GraphReasoningMode): boolean {
   const req = buildRequest(mode)
   if (!req || !modeResponses[mode]) return false
   return lastRequestKeys[mode] === requestSignature(buildPayload(req))
-}
-
-function runVerification(mode: GraphReasoningMode) {
-  const req = buildRequest(mode)
-  if (!req) return
-  void runQuery(req)
 }
 
 function snapshotPickingEndpoints() {
@@ -6704,18 +6230,6 @@ function runLinkedObjectSetExpand() {
   expandMergeIntoCanvas.value = false
   executeExpand()
   expandMergeIntoCanvas.value = previousMergeIntoCanvas
-}
-
-function executePaths() {
-  runVerification('paths')
-}
-
-function executeCycles() {
-  void handleCyclesClick()
-}
-
-function executePenetrate() {
-  runVerification('penetrate')
 }
 
 function simulateOntologyAction(prop: GraphActionProposal) {
@@ -7263,55 +6777,6 @@ onBeforeUnmount(() => {
     &:hover:not(:disabled) {
       background: var(--gr-primary-deep);
     }
-  }
-}
-
-/* Segmented Mode Switcher */
-.gr-mode-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  box-sizing: border-box;
-  align-items: center;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--gr-surface-low);
-  border: 1px solid var(--gr-border);
-  max-width: 100%;
-
-  &.two-by-two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.gr-mode-btn {
-  flex: 1 1 auto;
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--gr-muted);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-  white-space: nowrap;
-
-  &:hover {
-    color: var(--gr-ink);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--gr-primary);
-    outline-offset: -1px;
-  }
-
-  &.active {
-    background: var(--gr-surface);
-    border-color: var(--gr-border);
-    color: var(--gr-primary-deep);
-    font-weight: 650;
   }
 }
 
@@ -8195,63 +7660,6 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
 }
 
-.gr-seed-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.gr-seed-chip {
-  padding: 2px 7px;
-  border-radius: 5px;
-  border: 1px solid #93c5fd;
-  background: #eff6ff;
-  color: var(--gr-primary-deep);
-  font-family: var(--gr-mono);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.gr-rel-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-height: 148px;
-  overflow-y: auto;
-  padding: 6px;
-  border-radius: 7px;
-  border: 1px solid var(--gr-border);
-  background: var(--gr-surface-low);
-}
-
-.gr-rel-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  cursor: pointer;
-
-  span {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  code {
-    font-family: var(--gr-mono);
-    font-size: 10.5px;
-    color: var(--gr-faint);
-  }
-}
-
-.gr-swap-line {
-  display: flex;
-  justify-content: flex-end;
-}
-
 .gr-hint {
   margin: 0;
   font-size: 11.5px;
@@ -8307,14 +7715,6 @@ onBeforeUnmount(() => {
       background: #92400e;
     }
   }
-}
-
-.gr-analysis-group {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gr-border);
 }
 
 .gr-sandbox-rail-box {
@@ -10505,19 +9905,6 @@ onBeforeUnmount(() => {
 @container (max-width: 560px) {
   .gr-legend-tip, .gr-divider {
     display: none;
-  }
-
-  .gr-mode-switcher {
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .gr-mode-btn {
-    flex: 1 1 auto;
-    text-align: center;
-    padding: 4px 8px;
   }
 }
 

@@ -3,7 +3,7 @@
 // 2. Progressive 3-section business inspector (clean Chinese banking terms, zero fx/Interface/bps/INT64/分/双签审批 leaks, state reset across nodes, blank-canvas click collapse)
 // 3. Vertex incremental canvas editing: right-click Search Around merge, Histogram Filter, Undo / Redo, draggable splitter, canvas pan & node drag
 // 4. Progressive research annotation editor + Save Subgraph Branch & v2 to SQLite + historical revision guard + GET-only reload persistence + polymorphic interface template (CreditSubject)
-// 5. Left-rail What-Is dichotomy (2x2 global verification modes: 画布探索 / 多跳寻径 / 股权穿透 / 互保闭环) + idempotent "并入底稿" + cross-app OSS Object Set roundtrip
+// 5. Toolbar verification (查找路径 / 股权穿透 / 互保闭环) + parameter bar (工具条查证 + 参数条) + idempotent "并入底稿" + cross-app OSS Object Set roundtrip
 // 6. Explicit What-If Stress Sandbox boundary (amber dashed frame + watermark banner + before->after delta capsules + action remediation loop + undo stack isolation + 100% zero residual bleed on exit)
 // 7. Slide-over SceneViewPanel evidence drawer (inert + Escape focus return) + 4-viewport bounding-box & toolbar non-collision checks (1366, 1366+Copilot, 800, 390)
 import assert from 'node:assert/strict'
@@ -214,6 +214,8 @@ try {
   assert.equal(await page.locator('.gr-scenarios-strip').count(), 0, 'Sandbox scenarios strip must be hidden in Fact Mode')
   assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Right inspector must start collapsed when no node is selected')
   assert.equal(await page.getByText('隔离合成授信样例 · 非生产').count(), 0, 'Database-backed graph must never show sample/non-prod badge')
+  assert.equal(await page.getByRole('tab', { name: '分析', exact: true }).count(), 0, '左栏不得再存在名为「分析」的页签')
+  assert.equal(await page.getByRole('button', { name: '展开一跳', exact: true }).count(), 0, '页面不得再存在旧的「展开一跳」按钮')
 
   // Risk dot toggle works cleanly in Fact Mode
   const riskToggle = page.getByRole('button', { name: '风险角标', exact: true })
@@ -282,41 +284,54 @@ try {
   await nav.waitFor({ state: 'hidden' })
   await checkNoOverflow('desktop-1366-initial')
 
-  // 1b. Viewport-Locked Height, Left CTA Visibility, Draggable Split Resizer, Canvas Pan & Expand Redraw
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  const expandBtn = page.getByRole('button', { name: '▷ 执行邻域构图', exact: true })
-  await expandBtn.waitFor()
-  const desktopFit = await page.evaluate(() => {
-    const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('执行邻域构图'))
-    const svg = document.querySelector('svg.gr-svg')
-    const btnRect = btn?.getBoundingClientRect()
-    const svgRect = svg?.getBoundingClientRect()
-    return {
-      docScrollH: document.documentElement.scrollHeight,
-      winH: window.innerHeight,
-      btnBottom: btnRect ? Math.round(btnRect.bottom) : -1,
-      svgTop: svgRect ? Math.round(svgRect.top) : -1,
-      svgH: svgRect ? Math.round(svgRect.height) : -1
-    }
-  })
-  assert.ok(
-    desktopFit.docScrollH <= desktopFit.winH + 2 &&
-      desktopFit.btnBottom > 0 &&
-      desktopFit.btnBottom <= desktopFit.winH &&
-      desktopFit.svgH >= 160,
-    `Expected viewport-locked desktop layout with left CTA & SVG canvas simultaneously visible: ${JSON.stringify(desktopFit)}`
-  )
+  // 1b. Viewport-Locked Height, Toolbar Verification Visibility, Draggable Split Resizer, Canvas Pan & Expand Redraw
+  const assertViewportFit = async label => {
+    const fit = await page.evaluate(() => {
+      const btn = Array.from(document.querySelectorAll('.gr-verify-group button')).find(b => b.textContent?.trim() === '查找路径')
+      const svg = document.querySelector('svg.gr-svg')
+      const btnRect = btn?.getBoundingClientRect()
+      const svgRect = svg?.getBoundingClientRect()
+      return {
+        docScrollH: document.documentElement.scrollHeight,
+        winH: window.innerHeight,
+        btnTop: btnRect ? Math.round(btnRect.top) : -1,
+        btnBottom: btnRect ? Math.round(btnRect.bottom) : -1,
+        svgTop: svgRect ? Math.round(svgRect.top) : -1,
+        svgH: svgRect ? Math.round(svgRect.height) : -1
+      }
+    })
+    assert.ok(
+      fit.docScrollH <= fit.winH + 2 &&
+        fit.btnTop >= 0 &&
+        fit.btnBottom > 0 &&
+        fit.btnBottom <= fit.winH &&
+        fit.svgH >= 160,
+      `Expected viewport-locked layout with toolbar 查找路径 & SVG canvas simultaneously visible at ${label}: ${JSON.stringify(fit)}`
+    )
+  }
+  await assertViewportFit('1366x860')
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await delay(150)
+  await assertViewportFit('1366x768')
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await delay(150)
 
-  // Instant redraw on ▷ 执行邻域构图 when changing seed & hops + Undo restore
-  await page.locator('#gr-expand-seed').selectOption('FIN-A')
-  await page.locator('.gr-left-rail').getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '1 跳', exact: true }).click()
-  await page.locator('.gr-left-rail').getByRole('button', { name: '按条件重绘', exact: true }).click()
-  await expandBtn.click()
+  // Instant redraw on ▷ 展开 from the toolbar explore menu + parameter bar when changing hops/mode + Undo restore
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).click()
+  await page.locator('.gr-around').getByRole('button', { name: '按关系与跳数展开…', exact: true }).click()
+  const expandParamBar = page.locator('.gr-param-bar')
+  await expandParamBar.getByRole('group', { name: '展开跳数上限' }).waitFor()
+  await expandParamBar.getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '1', exact: true }).click()
+  await expandParamBar.getByRole('button', { name: '按条件重绘', exact: true }).click()
+  await expandParamBar.getByRole('button', { name: '▷ 展开', exact: true }).click()
   await page.getByText(/邻域构图已重绘（起点 FIN-A · 1 跳/).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 4, 'FIN-A 1-hop redraw should yield 4 nodes')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-expand-redraw.png'), animations: 'disabled' })
   await page.getByRole('button', { name: '撤销', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 6, 'Undo should restore 6-node subgraph')
+  await expandParamBar.getByRole('button', { name: '关闭探索参数', exact: true }).click()
+  await expandParamBar.waitFor({ state: 'hidden' })
   await page.getByRole('button', { name: '收起详情面板', exact: true }).click()
 
   // Draggable horizontal splitter resize & collapse back + SVG canvas drag-to-pan
@@ -557,22 +572,20 @@ try {
   const afterTableOpenIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
   assert.deepEqual(afterTableOpenIds, beforeTableOpenIds, 'Opening the 探索关联 menu from a detail row must not change canvas nodes')
 
-  // 5. Left-Rail What-Is 2x2 Switcher (ArrowRight) + Deterministic Modes + Per-Mode Response Preservation
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  const exploreTab = page.getByRole('tab', { name: '画布探索', exact: true })
-  await exploreTab.focus()
-  await page.keyboard.press('ArrowRight')
-  const pathsTab = page.getByRole('tab', { name: '多跳寻径', exact: true })
-  assert.equal(await pathsTab.getAttribute('aria-selected'), 'true', 'ArrowRight on What-Is tablist must activate 多跳寻径')
-
-  await page.locator('#gr-path-source').selectOption('PER-A')
-  await page.locator('#gr-path-target').selectOption('FIN-A')
-  await page.getByRole('button', { name: /查找多跳路径/ }).click()
+  // 5. Toolbar Verification Buttons + Parameter Bar (Deterministic Modes + Per-Mode Response Preservation)
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '查找路径', exact: true }).click()
+  await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
+  assert.equal(
+    await page.locator('.gr-verify-group').getByRole('button', { name: '查找路径', exact: true }).getAttribute('aria-pressed'),
+    'true',
+    '工具条「查找路径」按钮必须处于按下状态'
+  )
 
   // Cycles + Save Ring as OSS Object Set
-  await page.getByRole('tab', { name: '互保闭环', exact: true }).click()
-  await page.getByRole('button', { name: /扫描闭环与互保环/ }).click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
   const ringCard = page.locator('.gr-result-card', { hasText: '闭环 #1 ·' })
   await ringCard.waitFor()
   const ringText = await ringCard.textContent()
@@ -581,10 +594,13 @@ try {
   assert.ok(ringText.includes('7,000.00 万元'), `Expected 7,000.00 万元 cumulative guarantee: ${ringText}`)
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-cycles.png'), animations: 'disabled' })
 
-  // Switching back to 多跳寻径 preserves its executed result
-  await pathsTab.click()
+  // Re-clicking toolbar 查找路径 preserves its executed result without issuing a new query
+  const queryCountBeforeRepath = queryRequestCount
+  await page.locator('.gr-verify-group').getByRole('button', { name: '查找路径', exact: true }).click()
+  await page.getByRole('button', { name: /展开关系明细表/ }).click()
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
-  await page.getByRole('tab', { name: '互保闭环', exact: true }).click()
+  assert.equal(queryRequestCount, queryCountBeforeRepath, '再次点击工具条「查找路径」必须命中上次结果，不得重复发查询')
+  await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
 
   await page.getByRole('button', { name: '另存环内主体为对象集', exact: true }).click()
   await page.getByRole('button', { name: '确认保存对象集', exact: true }).click()
@@ -613,10 +629,8 @@ try {
   await picker.getByRole('button', { name: '添加到图谱（1）' }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1)
 
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '股权穿透', exact: true }).click()
   const perRow = page.locator('.gr-results tbody tr', { hasText: 'PER-A' })
   await perRow.waitFor()
   const perText = await perRow.textContent()
@@ -648,10 +662,8 @@ try {
   await page.getByRole('button', { name: '确认保存子图', exact: true }).click()
   await page.getByText(/已持久化保存子图实例「闪光并入底稿查证底稿 · v1」/).waitFor()
 
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '股权穿透', exact: true }).click()
   await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
 
   const saveConfirm = page.locator('[aria-label="保存前确认"]')
@@ -678,10 +690,8 @@ try {
   await page.getByRole('button', { name: '确认保存子图', exact: true }).click()
   await page.getByText(/已持久化保存子图实例「闪光仅存底稿查证底稿 · v1」/).waitFor()
 
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '股权穿透', exact: true }).click()
   await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
   await page.getByRole('button', { name: '保存版本', exact: true }).click()
   await saveConfirm.waitFor()
@@ -706,9 +716,8 @@ try {
   await saveConfirm.getByRole('button', { name: '仅保存底稿', exact: true }).click()
   await page.getByText(/已保存子图「闪光仅存底稿查证底稿」新版本 v2/).waitFor()
   assert.equal(await saveConfirm.count(), 0, '仅保存底稿完成后保存前确认提示必须关闭')
-  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '股权穿透', exact: true }).click()
   await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
 
   // E1: 推演中即使有未并入结果，「保存版本」也不可点
@@ -730,13 +739,14 @@ try {
   await page.getByText('v1 · 已保存').waitFor()
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
 
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
-  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
-  await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('.gr-verify-group').getByRole('button', { name: '股权穿透', exact: true }).click()
   await perRow.waitFor()
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-penetrate.png'), animations: 'disabled' })
-  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
+  const postPenetrateCanvasBox = await page.locator('.gr-svg-scroll').boundingBox()
+  assert.ok(postPenetrateCanvasBox, 'Expected SVG canvas after returning from penetration')
+  await page.mouse.click(postPenetrateCanvasBox.x + 14, postPenetrateCanvasBox.y + 14)
 
   // 6b. Relationship verification toolbar buttons + parameter bar + picking flows (S2b step 3)
   const verifyGroup = page.locator('.gr-verify-group')
@@ -763,7 +773,7 @@ try {
   assert.equal(queryRequestCount, queryCountBeforeEsc, 'Pressing Esc in picking mode must not trigger a query request')
 
   // 选点中点「返回画布」必须取消选点，随后单击节点是正常选中（右栏出现），而不是继续选点
-  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
   await verifyPathsBtn.click()
   await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
@@ -776,7 +786,6 @@ try {
   assert.ok((await rightRail.innerText()).includes('PER-A'), 'Clicking a node after cancelling picking must select it normally instead of continuing picking')
 
   // Select PER-A → 查找路径 → type FIN in the 终点 combobox → pick FIN-A → result
-  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   await verifyPathsBtn.click()
   await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
@@ -785,7 +794,7 @@ try {
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
 
   // Cycles anchor scope + fallback when anchor no longer matches
-  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
   await verifyCycleBtn.click()
   const anchorScopeBtn = page.locator('.gr-param-bar').getByRole('button', { name: '仅看选中主体相关', exact: true })
@@ -795,7 +804,7 @@ try {
   await anchoredCycleCard.waitFor()
   assert.ok((await anchoredCycleCard.innerText()).includes('ORG-A'), 'Anchored cycle card must include ORG-A')
 
-  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   await verifyCycleBtn.click()
   await page.locator('#gr-verify-hint', { hasText: '未发现包含' }).waitFor()
@@ -993,6 +1002,29 @@ try {
     await assertToolbarSingleRow(`${vp.width}x${vp.height}`)
   }
 
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-svg .gr-node-card').first().waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  const scenarioCountBadge = page.locator('.gr-canvas-toolbar .gr-tool-pill.scenario .gr-scenario-count')
+  await scenarioCountBadge.waitFor()
+  assert.ok(
+    Number((await scenarioCountBadge.innerText()).trim()) >= 1,
+    'Toolbar 情景推演 button must show a saved-scenario count badge for the single-row layout check'
+  )
+  for (const vp of [
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 }
+  ]) {
+    await page.setViewportSize(vp)
+    await delay(150)
+    assert.ok(
+      await scenarioCountBadge.isVisible(),
+      `Saved scenario count badge must stay visible at ${vp.width}x${vp.height}`
+    )
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}-saved-scenarios`)
+  }
+
   await page.setViewportSize({ width: 800, height: 1100 })
   await delay(150)
   await checkNoOverflow('800-tablet')
@@ -1011,7 +1043,7 @@ try {
   await picker.getByRole('button', { name: '加入对象集及关联' }).click()
   await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
-  console.log('Graph Reasoning V2 (渐进减负 + 现状查证/压力沙箱三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
+  console.log('Graph Reasoning V2 (渐进减负 + 现状查证/情景推演三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
   console.log('Screenshots saved to:', screenshotDir)
 } finally {
   await browser?.close().catch(() => {})
