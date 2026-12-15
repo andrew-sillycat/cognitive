@@ -1,0 +1,115 @@
+# FullCircl Documentation
+
+> Documentation for FullCircl
+
+## API Reference: Welcome
+- [Introduction](https://docs.fullcircl.com/reference/introduction.md)
+
+## API Reference: nCino Modules
+- [Origination](https://docs.fullcircl.com/reference/originations.md)
+- [CRM Population](https://docs.fullcircl.com/reference/crm-population-2.md)
+- [Keep up-to-date](https://docs.fullcircl.com/reference/keep-up-to-date-1.md)
+- [Onboarding](https://docs.fullcircl.com/reference/onboarding-2.md)
+
+## API Reference: FullCircl API v4
+- [Getting Started](https://docs.fullcircl.com/reference/getting-started-6.md)
+  - [Authentication](https://docs.fullcircl.com/reference/getting-started-4.md)
+  - [Make your first request](https://docs.fullcircl.com/reference/making-your-first-request.md)
+  - [Usage Guidelines](https://docs.fullcircl.com/reference/usage-guidelines.md)
+  - Glossaries
+    - [Financial Conduct Authority (FCA) Terminology](https://docs.fullcircl.com/reference/financial-conduct-authority-fca-terminology.md): The FCA information we show is sourced from the FCA and displayed as statuses using FCA terminology.
+    - [Financials Terminology](https://docs.fullcircl.com/reference/financials-glossary.md): Describes common terminology found in the financials
+- Search
+  - [Find companies](https://docs.fullcircl.com/reference/searchcompanies.md): Find companies based on search criteria.  **Note:** Certain search criteria can only be accessed when a particular endpoint package is purchased. For example, the creditRisk filter is restricted to…
+  - [Find charities](https://docs.fullcircl.com/reference/searchcharities.md): Find charities based on search criteria.
+  - [Find officers](https://docs.fullcircl.com/reference/searchofficers.md): Find officers based on search criteria.
+  - [Find keywords (to be used on company/officer search filters)](https://docs.fullcircl.com/reference/searchkeywords.md): Find keywords based on search criteria. Full keywords can then be used as a value for company or director search filters
+  - [Find regions (to be used on company/officer search filters)](https://docs.fullcircl.com/reference/searchregions.md): Find regions based on search criteria. Region IDs can then be used as a value for company or director search filters.
+- Essentials
+  - [Company vitals](https://docs.fullcircl.com/reference/companyvitals.md): Get key information for a given company.
+  - [Company registered names](https://docs.fullcircl.com/reference/companyregistered-names.md): Get registered names for a company.
+  - [Company industries](https://docs.fullcircl.com/reference/companyindustry.md): Get industries for a given company.
+  - [Company addresses](https://docs.fullcircl.com/reference/companyaddress.md): Get addresses for a given company.
+  - [Company keywords](https://docs.fullcircl.com/reference/companykeywords.md): Get keywords associated with a given company
+  - [Company telephone numbers](https://docs.fullcircl.com/reference/companyphonenumber.md): Get telephone numbers associated with a given company
+  - [Company websites](https://docs.fullcircl.com/reference/companywebsite.md): Get websites associated with a given company
+  - [Company officers](https://docs.fullcircl.com/reference/companyofficers.md): Get officers and their appointments for a given company.
+  - [Company charitable identities](https://docs.fullcircl.com/reference/companycharitable-identities.md): Get charitable identities associated with a given company
+  - [Company HMRC imports and exports](https://docs.fullcircl.com/reference/companyhmrc.md): Get the list of commodities imported from and exported to non-EU countries by month for a given UK company. Sourced from HMRC Customs Trade Statistics
+  - [Officer vitals](https://docs.fullcircl.com/reference/officervitals.md): Get key information for a given officer. Note that an officer can be either a person or a company acting as a corporate officer.
+  - [Officer appointments](https://docs.fullcircl.com/reference/officerappointments.md): Get all companies and appointments for a given officer.
+  - [Charity vitals](https://docs.fullcircl.com/reference/charityvitals.md): Get key information for a given charity.
+  - [Charity trustees](https://docs.fullcircl.com/reference/charitytrustees.md): Get trustees for a given charity.
+  - [Charity status history](https://docs.fullcircl.com/reference/charitystatus-history.md): Get status history for a given charity.
+  - [Charity areas of activity](https://docs.fullcircl.com/reference/charityareas-of-activity.md): Get geographic areas of activity for a given charity.
+  - [Charity registered names](https://docs.fullcircl.com/reference/charityregistered-names.md): Get registered names for a given charity.
+  - [Charity classifiers](https://docs.fullcircl.com/reference/charityclassifiers.md): Get classifiers for a given charity.
+- Ownership
+  - [Company shareholders](https://docs.fullcircl.com/reference/companyshareholders.md): Get shareholders and their shareholdings for a given company.
+  - [Company group parents](https://docs.fullcircl.com/reference/companygroup-parents.md): Get group parents for a given company.
+  - [Company group subsidiaries](https://docs.fullcircl.com/reference/companygroup-subsidiaries.md): Get group subsidiaries for a given company.
+  - [Company portfolio companies](https://docs.fullcircl.com/reference/companyportfolio-companies.md): Get portfolio companies for a given company. Currently, these correspond to known UK and Irish shareholdings based on the annual returns of other UK and Irish companies, *excluding subsidiaries*…
+  - [Company bank accounts](https://docs.fullcircl.com/reference/companybank-accounts.md): Get bank accounts for a given company.
+  - [Company gazette notices](https://docs.fullcircl.com/reference/companygazette-notices.md): Get gazette notices for a given company.
+  - [Company related companies](https://docs.fullcircl.com/reference/companyrelated-companies.md): Get potentially related UK and Irish companies based on a number of reasons relating to governance and location. This list intentionally excludes companies that are separately identified as…
+  - [Company FCA authorisations](https://docs.fullcircl.com/reference/companyfca-authorisation.md): Get the Financial Conduct Authority authorisations or registrations for a given UK company. Due to the nature of this regulation, country codes other than 'gb' will not be supported.
+  - [Company charges](https://docs.fullcircl.com/reference/companycharges.md): Get charges for a given company.
+  - [Company persons of significant control](https://docs.fullcircl.com/reference/companypsc.md): Get persons of significant control (PoSC) for a given company.
+  - [Related officers](https://docs.fullcircl.com/reference/officerrelated-officers.md): Get all related officers for a given officer
+  - [Charity subsidiaries](https://docs.fullcircl.com/reference/charitysubsidiaries.md): Get subsidiaries for a given charity.
+  - [Company filings](https://docs.fullcircl.com/reference/filingshistory.md): Get filings for a given company.
+  - [Company filings document](https://docs.fullcircl.com/reference/filingsgetdocument.md): Get filings document from a given company.
+- Financials
+  - [Company financials](https://docs.fullcircl.com/reference/companyfinancials.md): Get company financial filings for a given company.  We have extensive data coverage for companies in UK and Republic of Ireland.  Beware that for other countries the data coverage varies and you…
+  - [Charity financials](https://docs.fullcircl.com/reference/charityfinancials.md): Get financials for a given charity.
+- Credit Report
+  - [Creditsafe credit report](https://docs.fullcircl.com/reference/credit-reportcreditsafe.md): Get credit report for a given company.
+    - [Negative Scores](https://docs.fullcircl.com/reference/negative-scores.md)
+  - [Experian credit report](https://docs.fullcircl.com/reference/experianriskcommercialdelphiscore.md): Get credit report for a given company.
+- Monitoring
+  - [Monitoring Events](https://docs.fullcircl.com/reference/monitoring-events.md)
+  - [Event Categories (for Monitoring Events)](https://docs.fullcircl.com/reference/event-categories-for-monitoring-events.md)
+  - [Company updates](https://docs.fullcircl.com/reference/updatescompanies.md): Get company numbers that have attributes that have changed on a given date.
+  - [Company updates list upload](https://docs.fullcircl.com/reference/updateslist.md): Monitor and access real-time updates for selected companies' attribute changes
+- Config
+  - [Current quota configuration](https://docs.fullcircl.com/reference/config-1.md): For the provided API key in `X-AUTH-TOKEN`, this endpoint will return a live summary of the quota usage and allowance for all DueDil products that contain a quota.   If your key does not have access…
+- Ultimate Beneficial Ownership
+  - [UBOs](https://docs.fullcircl.com/reference/uboubos.md): Get ultimate beneficial ownerships
+  - [UBO Anomalies](https://docs.fullcircl.com/reference/uboanomalies.md): Get UBO Anomalies
+- [PEPs, Sanctions and AM](https://docs.fullcircl.com/reference/peps-sanctions-and-am.md): How to use the PEPs, Sanctions and Adverse Media endpoints
+  - [KYC - Create search](https://docs.fullcircl.com/reference/complyadvantagesearchcreate.md): Create a PEPs, Sanctions and AML check on an entity
+    - [Score Matching](https://docs.fullcircl.com/reference/comply-advantage-score-matching.md)
+  - [KYC - List searches](https://docs.fullcircl.com/reference/complyadvantagesearchesfind.md): Summary information for searches you have created.  ### Example requests  All searches: ``` {     "criteria": {} } ```  All filters utilised: ``` {     "criteria": {         "searchTerm": "Robert…
+  - [KYC - Retrieve search](https://docs.fullcircl.com/reference/complyadvantagesearchretrieve.md): Retrieve full search results
+  - [KYC - Delete search](https://docs.fullcircl.com/reference/complyadvantagesearchdelete.md)
+  - [KYC - Monitored search - start/stop monitoring](https://docs.fullcircl.com/reference/complyadvantagesearchupdate.md)
+  - [KYC - Monitored search - retrieve differences](https://docs.fullcircl.com/reference/complyadvantagemonitoredsearchdifferences.md)
+  - [KYC - Monitored search - acknowledge differences](https://docs.fullcircl.com/reference/complyadvantagemonitoredsearchdifferencesacknowledge.md)
+- ProBanker
+  - [Cash Position](https://docs.fullcircl.com/reference/cash-position.md): Get cash position for the specified company.
+  - [Product profile](https://docs.fullcircl.com/reference/product-profile.md): Get product profile for the specified company.
+  - [Credit account information](https://docs.fullcircl.com/reference/credit-account-information.md): Get credit account information for the specified company.
+  - [Active Search History](https://docs.fullcircl.com/reference/active-search-history.md): Get active search history for the specified company.
+  - [ProBanker Monitoring Events](https://docs.fullcircl.com/reference/probanker-monitoring-find-events.md): Monitors data changes, across your ProBanker data set, and notifies if an event occurs.
+  - [ProBanker Event Categories](https://docs.fullcircl.com/reference/probanker-event-categories.md): Get the Event Categories, for use in conjunction with ProBanker Monitoring Events endpoint.
+- High Growth
+  - [High Growth](https://docs.fullcircl.com/reference/get_highgrowth.md): Get high growth funding data for a given company including growth stage, dealroom signal, fundings, team, employee count history and website traffic estimates. Requires ROLE_HIGH_GROWTH permission.…
+
+## API Reference: Legacy Endpoints
+- Legacy Essentials
+  - [Company social media profiles](https://docs.fullcircl.com/reference/companysocial-media-profiles.md): Get social media profiles for a given company.
+  - [Company descriptions](https://docs.fullcircl.com/reference/companydescriptions.md): Get descriptions for a given company.
+  - [Company related names](https://docs.fullcircl.com/reference/companyrelated-names.md): Get related names for a given company.
+- PEPs and Sanctions
+  - [PEPs and Sanctions businesses search](https://docs.fullcircl.com/reference/pep-sanctionsbusiness-search.md): Runs a search for business with PEPs or sanctions. ### Sandbox The sandbox environment returns static historical data for 2 predefined businesses.  All other requests will result in a not found…
+  - [PEPs and Sanctions individuals search](https://docs.fullcircl.com/reference/pep-sanctionsindividuals-search.md): Runs a search for individuals with PEPs or sanctions. ### Sandbox The sandbox environment returns static historical data for 2 predefined individuals. All other requests will result in a not found…
+  - [PEPs and Sanctions business lookup](https://docs.fullcircl.com/reference/pep-sanctionsbusiness-lookup.md): Runs a lookup for business with PEPs or sanctions by lookup ID. ### Sandbox The sandbox environment returns static historical data for a predefined business.  All other requests will result in a not…
+  - [PEPs and Sanctions individuals lookup](https://docs.fullcircl.com/reference/pep-sanctionsindividuals-lookup.md): Runs a lookup for individuals with PEPs or sanctions by lookup ID. ### Sandbox The sandbox environment returns static historical data for a predefined individual.  All other requests will result in a…
+- Compliance
+  - [Company check](https://docs.fullcircl.com/reference/post_duedil-company-check-format.md): Match given inputs against registered companies in the UK and Ireland. A billable company report will be generated using the following rules:   ### Reasons for a FAIL result - Simplified company…
+  - [Identity check](https://docs.fullcircl.com/reference/post_callcredit-identity-check-format.md): Perform an identity check against an individual in the UK, powered by Callcredit data.
+- COVID-19
+  - [COVID-19 business loan eligibility check](https://docs.fullcircl.com/reference/get_duedil-covid-19-company-gb-companyid-loan-eligibility-check-format.md): **The Coronavirus Business Interruption Loan Scheme (CBILS) came to an end on Wednesday, 31st March 2021. This scheme has been succeeded by the Recovery Loan Scheme (RLS) eligibility criteria.**…
+
+## Changelog
+- [Update to UBO endpoints](https://docs.fullcircl.com/changelog/update-to-ubo-endpoints.md)

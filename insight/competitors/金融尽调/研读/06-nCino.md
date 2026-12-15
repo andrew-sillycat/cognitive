@@ -2,6 +2,8 @@
 
 2026-12-13 · E-NC-01 · B · 公开资料，未实测租户
 
+> 本篇只答一个窄问题（年审沿用材料）。公司事实、界面、六视角与可抄的字段设计见[13 nCino 深读](13-nCino深读.md)（A+B+C）。
+
 ## 一手材料
 
 [Emprise Bank 案例](https://www.ncino.com/es-ES/blog/how-emprise-bank-reaching-record-results-ncino)提到商业银行业务从 2020 年开始采用相关方案，2021 年扩展至组合分析、年度复核和授信备忘录等。原文另有零售贷款自动决策数据，不能拿来估算对公授信效率。

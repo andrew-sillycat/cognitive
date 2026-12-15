@@ -1,0 +1,71 @@
+Authentication
+For AI agents: the docs index is at https://developer.ncino.com/e-vault/llms.txt. Append .md to any documentation page URL to get its markdown version.
+Jump to Content
+v1.0
+Guides
+API Reference
+Discussions
+nCino MCP
+E-Vault
+International Mortgage
+AI Platform
+Platform APIs
+Internal
+Consumer Banking
+Business Banking
+Guides
+Log In
+Jump to Content
+Authentication
+Log In
+Welcome
+Getting Started
+Authentication
+The eVault API uses OAuth 2.0 for authentication and authorization.  For more information about the OAuth specification you can search the internet for several beginner guides or visit the Official OAuth 2.0 specification page.
+Authorization Flow
+The eVault API supports the authorization_code grant type.  This allows API users to access the APIs using a key and secret. See
+Obtaining API Credentials
+for more information on how to retrieve an API Key and Secret.
+❗️
+API Secrets SHOULD NOT BE SHARED with anyone outside your organization. including nCino. Consider the API Secret a password which allows programmatic access to the entire organization.
+Authenticating
+In order to interact with endpoints on the eVault API a bearer token must be presented for each call. To retrieve this token, the API Client and Secret need to be used.  Tokens are good for 5 minutes, before they expire after which a new token will need to be provided.
+Tokens are issued by making a POST call to [<
+https://evault.ncino.com/oauth/token
+>](
+https://evault.ncino.com/oauth/token
+)
+The json-encoded body of the payload will include the following attributes:
+Attribute
+Value
+grant_type
+authorization_code
+code
+Auth Code
+Example Request:
+JSON
+{
+"grant_type": "authorization_code",
+"code":"{{authCode}}"
+}
+Example Response:
+JSON
+{
+"access_token": "eyJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoiYWNjZXNzX3Rva2VuIiwiZW1haWwiOiJ0ZXN0QHNpbXBsZW5leHVzLmNvbSIsImlzcyI6IjU0ZWJjZGY5LTliMjAtNDNhNy04NDBhLTNmNzUzZDFhOTRhYyIsInN1YiI6IjU0ZWJjZGY5LTliMjAtNDNhNy04NDBhLTNmNzUzZDFhOTRhYyIsImV4cCI6MTc4NDA1ODE4Niwib3JnX2d1aWQiOiI2OTUxNjVjZi0yYWNmLTQwNzEtYTM5ZC1lMzgwY2I2OWIwZDYifQ.fzeSzZiDTlVldYjhSikKAs6PzZ-AQnpUg6jlCkDt7DY",
+"token_type": "Bearer",
+"expires_in": 3600,
+"refresh_token": "eyJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoicmVmcmVzaF90b2tlbiIsImVtYWlsIjoidGVzdEBzaW1wbGVuZXh1cy5jb20iLCJvcmdfZ3VpZCI6IjY5NTE2NWNmLTJhY2YtNDA3MS1hMzlkLWUzODBjYjY5YjBkNiJ9.HU6-uMhppjgLSuvurzd2HqoXvqwguczMAHIVFFoFNJY"
+}
+All future request must include the value presented in the
+access_token
+attribute as a Bearer Token.
+Troubleshooting
+See
+Common Error Messages
+for assistance with more common errors when accessing the API.
+Updated
+5 months ago
+Did this page help you?
+Yes
+No
+Copy Page

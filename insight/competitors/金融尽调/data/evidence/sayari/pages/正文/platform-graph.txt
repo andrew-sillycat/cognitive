@@ -1,0 +1,163 @@
+-->
+Sayari Graph - Sayari
+Skip to content
+Navigation Menu
+Foundation
+Foundation
+World Model
+Ontology
+Superconductor
+Platform
+Sayari Signal
+API
+Graph
+Solutions
+TPRM
+Financial Crime & AML
+KYC & Beneficial Ownership
+Forced Labor Screening
+Export Controls & Sanctions
+Financial Services
+Energy
+Technology
+Manufacturing
+Electronics
+Aerospace & Defense
+Automotive
+Consumer Goods
+Export Controls
+Trade Enforcement
+Threat Finance
+Counternarcotics
+Critical Infrastructure
+Resources
+All Resources
+Case Studies
+Investigation Briefs
+Digital Events
+Blog
+Glossary
+About
+About Sayari
+Newsroom
+Careers
+Trust & Security
+Contact Us
+Login
+Request a Demo
+Commercial
+TPRM
+Financial Crime & AML
+KYC & Beneficial Ownership
+Forced Labor Screening
+Export Controls & Sanctions
+Industries
+Financial Services
+Energy
+Technology
+Manufacturing
+Electronics
+Aerospace & Defense
+Automotive
+Consumer Goods
+Government
+Export Controls
+Trade Enforcement
+Threat Finance
+Counternarcotics
+Critical Infrastructure
+Commercial World Model
+Signal
+API
+Economic Security
+Graph
+Superconductor
+Sayari Graph
+Graph + Map
+From ownership to origin.
+Every connection, mapped.
+The world’s most comprehensive AI-driven corporate and trade network platform. 550M+ resolved companies. 12B+ primary-source records. 4B+ trade records. Refreshed 2x daily within a 12-24 hour period. The complete picture of who owns what, who controls whom, and where goods actually move: on demand, and fully sourced.
+Request a demo
+graph_investigation.log
+> Ownership Traversal
+entity: “Meridian Holdings Ltd”
+✓ Resolved to canonical entity record
+✓ 7-hop ownership chain traversed
+✓ UBO: Kramer Family Trust (BVI)
+⚠ Secondary owner: OFAC SDN match
+> Network Expansion
+Scanning related entities…
+✓ 47 nodes mapped
+✓ 128 ownership edges resolved
+✓ 4 jurisdictions covered
+✗ Sanctions exposure: 2 entities
+graph.export(format=”pdf”) → report_ready.pdf
+NEW
+Supply Chain Mapping is now a
+premium add-on inside Graph
+. Same capability, formerly available as Map — with no change to pricing, SKUs, or functionality.
+See the add-on
+Investigations
+Network analysis at
+scale.
+Graph handles the full arc of complex investigations; from initial entity lookup to documented, source-linked evidence packages ready for legal review.
+01
+Automated Ownership Traversal
+Automated traversals surface beneficial owners and subsidiaries even when corporate structures span 20+ shell companies across 15 jurisdictions. What your analysts would spend days mapping manually, Graph surfaces in minutes.
+02
+Multi-Layer Network Visualization
+Graph’s network visualization renders ownership, trade, and financial relationships simultaneously – giving your team the full picture, not a row-by-row data export.
+03
+Source-Linked Evidence Packages
+Every connection is source-linked. Your legal and compliance teams can assemble a documented evidence package – with primary source citations – directly from the visualization.
+Supply Chain
+Trade intelligence. Ownership intelligence.
+One platform.
+Graph tells you who owns what. The Supply Chain Mapping add-on (formerly Map) shows you where goods move. Together, they give your supply chain, compliance, and procurement teams a complete view — the corporate ownership structure and the physical movement of goods in one platform.
+Trade Route Visualization
+See the physical movement of goods across shipping lanes and ports, overlaid with sanctions and risk data from Graph.
+Site-Level Mapping
+Map specific factories, warehouses, and ports with ownership and enforcement history attached.
+Geographic Risk Overlay
+Layer forced labor risk zones, sanctions jurisdictions, and FATF high-risk territories onto your actual supplier geography.
+Transshipment Detection
+Identify unusual routing patterns that signal sanctions evasion or export control circumvention.
+The judgment infrastructure for trustworthy AI in economic security & commercial risk.
+SOC 2 Type II
+Subscribe for News & More
+Foundation
+Commercial World Model
+Ontology
+Superconductor
+Platform
+Signal
+Pilot
+Sayari Guide
+Solutions
+TPRM
+Financial Crime & AML
+KYC & Beneficial Ownership
+Forced Labor Screening
+Export Controls & Sanctions
+Financial Services
+Manufacturing
+Aerospace & Defense
+Government
+Resources
+Resources
+Case Studies
+Investigation Briefs
+Digital Events
+Blog
+Glossary
+Company
+About
+Newsroom
+Careers
+Contact Us
+Request a Demo
+Trust & Security
+© 2026 Sayari Labs, Inc. All rights reserved
+Privacy Policy
+Terms of Use
+Cookie Notice

@@ -121,3 +121,10 @@ IMG-23,2026-12-13,10-Sayari操作页面.md,Sayari See the Difference 对照图,�
 IMG-24,2026-12-13,01-Sayari.md,Signal 风险筛查数据,sayari.com 公开产品页,data/evidence/sayari/screenshots/signal.png,0629d4ec521d1f01aafd5fdc94cef7a4abb2a380b082f5a6e3967c669ee72e75
 IMG-25,2026-12-13,01-Sayari.md,Superconductor 评估层,sayari.com 公开产品页,data/evidence/sayari/screenshots/superconductor.png,1cafcc21d78b64271fbd7672256a8c4ea7fa2833c935843327230f045447d617
 IMG-26,2026-12-13,01-Sayari.md,Commercial World Model,sayari.com 公开产品页,data/evidence/sayari/screenshots/world-model.png,1664f6bfb6b436bc7e750e1c12e7e9f2fd57fcbf75cd1e1b5b2f4c9ee0519967
+IMG-27,2026-12-13,13-nCino深读.md,贷款详情页：Loan 阶段条 + Loan Stage History,feaseo 博客收录的 nCino 界面（约 2020 版，第三方转录）,data/evidence/ncino/screenshots/02-loan-detail-cre.png,d3e4ce621eb59d23b160c4b425e5bea7a452c59aea344157264d08e2148ea2c6
+IMG-28,2026-12-13,13-nCino深读.md,关系仪表盘：Risk Status / Covenants 2 of 4 / DSCR 1.23,IBISWorld 官方集成页（现代版 UI，第三方转录）,data/evidence/ncino/screenshots/03-relationship-dashboard.png,626a0fa0d081eda4f5230454188032eb8c181f7e3404517e590e8a8a2ee57727
+IMG-29,2026-12-13,13-nCino深读.md,贷后 Credit Monitoring 内嵌行业情报,IBISWorld 官方集成页,data/evidence/ncino/screenshots/04-credit-monitoring-industry.png,aa0d18b68cbcecb26c58845e92f14ce9cac877705de06a899b09e958c08d5f56
+IMG-30,2026-12-13,13-nCino深读.md,Settings → Integration Self Service 集成开关,Truv 官方集成文档,data/evidence/ncino/screenshots/05-integration-self-service.png,3570c4fc0e4d1e73a70f8cef022a840df6e614a750e4b291fa89beabb9c2469b
+IMG-31,2026-12-13,13-nCino深读.md,借款人端 Assets & Liabilities 连接账户,Argyle 官方集成文档,data/evidence/ncino/screenshots/06-borrower-assets-liabilities.png,f19d7502361b3d968fa4a2a8d11e6e0a36708e6cbd2fc90d7418176a25761f98
+IMG-32,2026-12-13,13-nCino深读.md,eVault API Integrations：Client ID / Secret / 按 Org 的 Auth code,developer.ncino.com e-vault 文档内嵌图,data/evidence/ncino/screenshots/01-evault-api-settings.png,9376a4b17b6357fc817ac76b255843cd0ba6085e7ef3fcae58c16dc8a192105d
+IMG-33,2026-12-13,13-nCino深读.md,定价情景：RAROC 16.89% / Net Interest Income,ncino.com 商业贷产品页营销资产,data/evidence/ncino/screenshots/07-pricing-raroc.png,5eca9fc1f1f3c9d05105d3c0171d12ec6ece67b3abed4cbb00ba144ac267ddee

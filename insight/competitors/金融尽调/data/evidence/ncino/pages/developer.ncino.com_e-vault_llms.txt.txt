@@ -1,0 +1,47 @@
+# E-Vault Documentation
+
+> API for the nCino eVault Platform
+
+## Guides: Welcome
+- [Getting Started](https://developer.ncino.com/e-vault/docs/getting-started.md)
+  - [Obtaining API Credentials](https://developer.ncino.com/e-vault/docs/obtaining-api-credentials.md)
+  - [Authorizing Endpoints](https://developer.ncino.com/e-vault/docs/authorizing-endpoints.md)
+  - [Testing & Development Tools](https://developer.ncino.com/e-vault/docs/testing-development-tools.md)
+  - [Authentication](https://developer.ncino.com/e-vault/docs/authentication.md)
+  - [Common Error  Messages](https://developer.ncino.com/e-vault/docs/common-error-messages.md)
+- [Webhooks](https://developer.ncino.com/e-vault/docs/webhooks.md)
+  - [Webhook Resend](https://developer.ncino.com/e-vault/docs/webhook-resend.md)
+
+## API Reference: nCino eVault
+- Authentication
+  - [Generate or refresh an auth token](https://developer.ncino.com/e-vault/reference/post_oauth-auth-token.md): Exchanges API client credentials for a JWT access token. Authenticate with HTTP Basic using your client_id (username) and client_secret (password). Use grant_type `authorization_code` with the `code`…
+- Connectivity
+  - [Verifies API connectivity](https://developer.ncino.com/e-vault/reference/get_connectivity-check.md): Lightweight connection/health check. Requires a valid <Glossary>bearer token</Glossary> but no specific permission — a 200 response confirms the caller's credentials are valid and can reach the…
+- Enotes
+  - [Create an eNote](https://developer.ncino.com/e-vault/reference/post_environment-enotes.md): Creates a new <Glossary>eNote</Glossary> in eVault from the supplied borrower, property, and loan details along with the eNote document data (the eNote file and its PDF rendering).
+  - [Get an eNote](https://developer.ncino.com/e-vault/reference/getenote.md): Retrieves the full details and current status of an <Glossary>eNote</Glossary> by its guid, including its registration status, named parties, and <Glossary>audit log</Glossary> entries.
+  - [Get an eNote smartdoc](https://developer.ncino.com/e-vault/reference/getenotesmartdoc.md): Retrieves the <Glossary>smartdoc</Glossary> (SMART Doc®) representation of an <Glossary>eNote</Glossary> by its guid.
+  - [Get an eNote pdf](https://developer.ncino.com/e-vault/reference/getenotepdf.md): Retrieves the PDF rendering of an <Glossary>eNote</Glossary> by its guid.
+  - [Get an eNote audit log](https://developer.ncino.com/e-vault/reference/getenoteauditlog.md): Retrieves the <Glossary>audit log</Glossary> for an <Glossary>eNote</Glossary> — the time-ordered record of events (registration, transfers, status changes, and so on) recorded against its…
+  - [Upload a document to an eNote](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-documents-upload.md): Uploads one or more supporting documents (such as an appraisal or title policy) and attaches them to an <Glossary>eNote</Glossary>.
+- Audit Logs
+  - [Get an audit log](https://developer.ncino.com/e-vault/reference/getauditlog.md): Retrieves a single <Glossary>audit log</Glossary> entry by its guid.
+- Transactions
+  - [Get a transaction](https://developer.ncino.com/e-vault/reference/gettransaction.md): Retrieves a previously submitted transaction by its transaction guid, including its current status and details.
+  - [Updates an existing transaction](https://developer.ncino.com/e-vault/reference/post_environment-transactions-transaction-id.md): Confirms or updates a pending transaction — for example accepting or rejecting a pending <Glossary>transfer</Glossary> awaiting confirmation. The confirmation type is specified in the request body.
+  - [Performs an inquiry](https://developer.ncino.com/e-vault/reference/post_environment-inquiry.md): Looks up the current registry state of an <Glossary>eNote</Glossary> by its <Glossary>MIN</Glossary> or eNote guid, returning status or summary information.
+  - [Performs a connectivity test](https://developer.ncino.com/e-vault/reference/post_environment-connectivity.md): Verifies connectivity to <Glossary>MERS eRegistry</Glossary> or <Glossary>MERS eDelivery</Glossary> for the given environment. The target is set by the address type in the request body.
+  - [Performs a Registration](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-register.md): Registers a newly created <Glossary>eNote</Glossary> on <Glossary>MERS eRegistry</Glossary>, establishing the initial <Glossary>controller</Glossary> and the <Glossary>location</Glossary> that…
+  - [Performs a Change Status](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-change-status.md): Changes the lifecycle status of a registered <Glossary>eNote</Glossary>'s <Glossary>electronic record</Glossary> — for example marking it paid off, charged off, <Glossary>converted to…
+  - [Performs a Change Data](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-change-data.md): Updates data or party associations on a registered <Glossary>eNote</Glossary>'s <Glossary>electronic record</Glossary> without a full transfer — for example adding or releasing a <Glossary>secured…
+  - [Performs a Delivery](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-deliver.md): Delivers the <Glossary>eNote</Glossary> to one or more recipient organizations via <Glossary>MERS eDelivery</Glossary>. Each recipient is identified by its <Glossary>MERS Org ID</Glossary> and may…
+  - [Performs a Transfer](https://developer.ncino.com/e-vault/reference/post_environment-enotes-enote-id-transfer.md): Changes the parties on a registered <Glossary>eNote</Glossary> — for example the <Glossary>controller</Glossary>, <Glossary>location</Glossary>, or <Glossary>secured party</Glossary>. The transfer…
+- Webhooks
+  - [Create a webhook configuration](https://developer.ncino.com/e-vault/reference/addwebhookconfiguration.md): Creates a <Glossary>webhook</Glossary> — a URL eVault calls when subscribed <Glossary>webhook event</Glossary>s fire — with its <Glossary>signing key</Glossary> and the set of events it subscribes to.
+  - [Get a webhook configuration](https://developer.ncino.com/e-vault/reference/getwebhookconfiguration.md): Retrieves a <Glossary>webhook</Glossary> configuration, including the <Glossary>webhook event</Glossary>s it subscribes to.
+  - [Edit a webhook configuration](https://developer.ncino.com/e-vault/reference/editwebhookconfiguration.md): Updates an existing <Glossary>webhook</Glossary> configuration's name, URL, <Glossary>signing key</Glossary>, enabled state, or subscribed events.
+  - [Delete a webhook configuration](https://developer.ncino.com/e-vault/reference/deletewebhookconfiguration.md): Deletes a <Glossary>webhook</Glossary> configuration.
+  - [Update a webhook configuration's active status](https://developer.ncino.com/e-vault/reference/updatewebhookconfigurationactivestatus.md): Enables or disables a <Glossary>webhook</Glossary> configuration.
+  - [Test a webhook configuration](https://developer.ncino.com/e-vault/reference/testwebhookconfiguration.md): Sends a test event to a <Glossary>webhook</Glossary>'s configured URL and reports whether delivery succeeded.
+- Webhook Events
+  - [Webhook event notification](https://developer.ncino.com/e-vault/reference/webhookevent.md): When a subscribed event fires, eVault sends a POST to the `url` configured on the <Glossary>webhook</Glossary>. Every event uses the same payload shape; the `event_type` field identifies which event…
