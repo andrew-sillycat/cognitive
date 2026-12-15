@@ -378,6 +378,56 @@ graph_reasoning:
         min_amount: 环内最小锁定敞口
         total_amount: 环内累计担保额
         missing_amount: 闭环中部分关系边未标注金额，最小锁定敞口仅按已标注正金额边统计
+    - id: credit_sandbox
+      label: 情景推演
+      algorithm: simulate
+      description: 对本体属性施加假设冲击或假设风险源违约，沿关联关系传导，对比冲击前后与叠加行动后的规则判决。
+      direction: both
+      relations:
+        - external_guarantee
+        - facility_mitigation
+        - credit_obligation
+        - equity_ownership
+        - consolidation
+      cycle_relation: external_guarantee
+      target_types:
+        - Organization
+      scenarios:
+        - id: collateral_haircut
+          label: 押品估值下调 -25.00% 压力测试
+          description: 触发 LTV 规则阻断与增信补足行动
+          shock:
+            property: appraised_value_fen
+            delta_pct_bps: -2500
+        - id: guarantor_distress
+          label: 担保企业违约沿互保环传染
+          description: 多跳担保与授信关联波及
+      finance:
+        exposure_entity: CreditFacility
+        exposure_property: exposure_amount_fen
+        mitigation_relation: facility_mitigation
+        mitigant_entity: CollateralAsset
+        mitigant_value_property: appraised_value_fen
+        mitigant_cap_property: discount_cap_bps
+        default_cap_bps: 7000
+        warn_bps: 7000
+        breach_bps: 8500
+        ratio_function: calc_collateral_ltv_bps
+        ratio_rule: RULE_FACILITY_COLLATERAL_LTV
+        limit_function: calc_effective_collateral_limit
+      labels:
+        source_shock_summary: "%d 个风险源主体发生违约，沿本体关联关系传播"
+        stage_baseline: 现状基线
+        stage_shocked: 冲击后（无应对）
+        stage_remediated: 叠加行动后
+        cycle_banner: 检测到三角互保闭环，单一节点信用违约将在环内触发连环追偿锁定与风险放大
+        idle_banner: 押品估值折价 / 违约传染假设推演
+        property_shock: 受冲击本体实体
+        property_label: 假设调整的本体属性
+        delta_label: 属性假设变动幅度 (%)
+        source_label: 违约风险源主体
+        set_source_label: 或按对象集批量作为风险源
+        hops_label: 传导跳数上限
 interfaces:
   - alias: 授信关联主体
     implementations:

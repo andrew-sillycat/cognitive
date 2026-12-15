@@ -12,9 +12,11 @@ import (
 const (
 	defaultWeightBasisBps = 10000
 	defaultThresholdBps   = 5000
+	defaultWarnBps        = 7000
+	defaultBreachBps      = 8500
 )
 
-var reasoningAlgorithms = []string{schema.GraphReasoningAlgorithmPenetrate, schema.GraphReasoningAlgorithmCycles}
+var reasoningAlgorithms = []string{schema.GraphReasoningAlgorithmPenetrate, schema.GraphReasoningAlgorithmCycles, schema.GraphReasoningAlgorithmSimulate}
 
 var searchDirections = []string{"both", "inbound", "outbound"}
 
@@ -30,6 +32,9 @@ type searchSpec struct {
 	AmountFields   []string
 	Verification   *schema.GraphReasoningVerification
 	Labels         schema.GraphReasoningLabels
+	CycleRelation  string
+	Scenarios      []schema.GraphReasoningScenario
+	Finance        *schema.GraphReasoningFinance
 }
 
 func legacyPresets() []schema.GraphReasoningPreset {
@@ -76,6 +81,30 @@ func legacyPresets() []schema.GraphReasoningPreset {
 				Measured:    "连环互保环", Unmeasured: "有向风险闭环",
 				MinAmount: "环内最小锁定敞口", TotalAmount: "环内累计担保额",
 				MissingAmount: "闭环中部分关系边未标注金额，最小锁定敞口仅按已标注正金额边统计",
+			},
+		},
+		{
+			ID: "credit_sandbox", Label: "情景推演", Algorithm: schema.GraphReasoningAlgorithmSimulate, Direction: "both",
+			Description:   "对本体属性施加假设冲击或假设风险源违约，沿关联关系传导，对比冲击前后与叠加行动后的规则判决。",
+			Relations:     []string{"external_guarantee", "facility_mitigation", "credit_obligation", "equity_ownership", "consolidation"},
+			CycleRelation: "external_guarantee", TargetTypes: []string{"Organization"},
+			Scenarios: []schema.GraphReasoningScenario{
+				{ID: "collateral_haircut", Label: "押品估值下调 -25.00% 压力测试", Description: "触发 LTV 规则阻断与增信补足行动", Shock: &schema.GraphReasoningShock{Property: "appraised_value_fen", DeltaPctBps: -2500}},
+				{ID: "guarantor_distress", Label: "担保企业违约沿互保环传染", Description: "多跳担保与授信关联波及"},
+			},
+			Finance: &schema.GraphReasoningFinance{
+				ExposureEntity: "CreditFacility", ExposureProperty: "exposure_amount_fen", MitigationRelation: "facility_mitigation",
+				MitigantEntity: "CollateralAsset", MitigantValueProperty: "appraised_value_fen", MitigantCapProperty: "discount_cap_bps",
+				DefaultCapBps: defaultWarnBps, WarnBps: defaultWarnBps, BreachBps: defaultBreachBps,
+				RatioFunction: "calc_collateral_ltv_bps", RatioRule: "RULE_FACILITY_COLLATERAL_LTV", LimitFunction: "calc_effective_collateral_limit",
+			},
+			Labels: &schema.GraphReasoningLabels{
+				SourceShockSummary: "%d 个风险源主体发生违约，沿本体关联关系传播",
+				StageBaseline:      "现状基线", StageShocked: "冲击后（无应对）", StageRemediated: "叠加行动后",
+				CycleBanner:   "检测到三角互保闭环，单一节点信用违约将在环内触发连环追偿锁定与风险放大",
+				IdleBanner:    "押品估值折价 / 违约传染假设推演",
+				PropertyShock: "受冲击本体实体", PropertyLabel: "假设调整的本体属性", DeltaLabel: "属性假设变动幅度 (%)",
+				SourceLabel: "违约风险源主体", SetSourceLabel: "或按对象集批量作为风险源", HopsLabel: "传导跳数上限",
 			},
 		},
 	}
@@ -137,6 +166,12 @@ func newSearchSpec(preset schema.GraphReasoningPreset) *searchSpec {
 		WeightFields: slices.Clone(preset.WeightFields), WeightBasisBps: cmp.Or(preset.WeightBasisBps, defaultWeightBasisBps),
 		ThresholdBps: cmp.Or(preset.ThresholdBps, defaultThresholdBps),
 		AmountFields: slices.Clone(preset.AmountFields), Verification: preset.Verification, Labels: schema.GraphReasoningLabels{},
+		CycleRelation: strings.TrimSpace(preset.CycleRelation), Scenarios: slices.Clone(preset.Scenarios),
+	}
+	if preset.Finance != nil {
+		finance := *preset.Finance
+		finance.WarnBps, finance.BreachBps, finance.DefaultCapBps = cmp.Or(finance.WarnBps, defaultWarnBps), cmp.Or(finance.BreachBps, defaultBreachBps), cmp.Or(finance.DefaultCapBps, defaultWarnBps)
+		spec.Finance = &finance
 	}
 	if spec.Direction == "" {
 		spec.Direction = "outbound"
@@ -164,7 +199,7 @@ func resolveSearchSpec(model *schema.OntologyModel, req *QueryRequest) error {
 			continue
 		}
 		spec := newSearchSpec(preset)
-		if !slices.Contains(searchDirections, spec.Direction) || spec.WeightBasisBps < 1 || spec.ThresholdBps < 0 || spec.ThresholdBps > spec.WeightBasisBps {
+		if !slices.Contains(searchDirections, spec.Direction) || spec.WeightBasisBps < 1 || spec.ThresholdBps < 0 || spec.ThresholdBps > spec.WeightBasisBps || invalidFinance(spec.Finance) {
 			return query.ErrInvalid
 		}
 		req.Spec = spec
@@ -217,4 +252,25 @@ func (spec *searchSpec) resolveRelations(data *graph, requested []string, target
 		}
 	}
 	return selected
+}
+
+func invalidFinance(finance *schema.GraphReasoningFinance) bool {
+	if finance == nil {
+		return false
+	}
+	for _, key := range []string{finance.ExposureEntity, finance.ExposureProperty, finance.MitigationRelation, finance.MitigantEntity, finance.MitigantValueProperty} {
+		if strings.TrimSpace(key) == "" {
+			return true
+		}
+	}
+	return finance.WarnBps < 0 || finance.BreachBps <= finance.WarnBps || finance.BreachBps > defaultWeightBasisBps || finance.DefaultCapBps < 0 || finance.DefaultCapBps > defaultWeightBasisBps
+}
+
+func legacyCreditFinance() *schema.GraphReasoningFinance {
+	for _, preset := range legacyPresets() {
+		if preset.Algorithm == schema.GraphReasoningAlgorithmSimulate {
+			return newSearchSpec(preset).Finance
+		}
+	}
+	return nil
 }

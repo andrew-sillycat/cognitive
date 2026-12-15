@@ -757,37 +757,26 @@
                 <span class="gr-label">快速情景预设</span>
                 <div class="gr-scenario-stack">
                   <button
+                    v-for="scenario in simulatePreset?.scenarios ?? []"
+                    :key="scenario.id"
                     type="button"
                     class="gr-scenario-card"
-                    :aria-pressed="activeShockPreset === 'collateral_haircut'"
-                    :class="{ active: activeShockPreset === 'collateral_haircut' }"
-                    @click="applyShockPreset('collateral_haircut')"
+                    :aria-pressed="activeShockPreset === scenario.id"
+                    :class="{ active: activeShockPreset === scenario.id }"
+                    @click="applyScenario(scenario.id)"
                   >
                     <div class="gr-sc-top">
-                      <strong>押品估值下调 -25.00% 压力测试</strong>
-                      <span v-if="activeShockPreset === 'collateral_haircut'" class="gr-sc-check">✓</span>
+                      <strong>{{ scenario.label }}</strong>
+                      <span v-if="activeShockPreset === scenario.id" class="gr-sc-check">✓</span>
                     </div>
-                    <small>触发 LTV 规则阻断与增信补足行动</small>
-                  </button>
-                  <button
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeShockPreset === 'guarantor_distress'"
-                    :class="{ active: activeShockPreset === 'guarantor_distress' }"
-                    @click="applyShockPreset('guarantor_distress')"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>担保企业违约沿互保环传染</strong>
-                      <span v-if="activeShockPreset === 'guarantor_distress'" class="gr-sc-check">✓</span>
-                    </div>
-                    <small>多跳担保与授信关联波及</small>
+                    <small v-if="scenario.description">{{ scenario.description }}</small>
                   </button>
                 </div>
               </div>
 
               <template v-if="shockKind === 'collateral'">
                 <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-entity">受冲击本体实体</label>
+                  <label class="gr-label" for="gr-sim-entity">{{ reasoningLabel('simulate', 'propertyShock', '受冲击对象') }}</label>
                   <select id="gr-sim-entity" v-model="shockEntityId" @change="syncShockPropertyForEntity">
                     <option v-for="n in numericShockCandidateNodes" :key="n.id" :value="n.id">
                       {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
@@ -796,7 +785,7 @@
                 </div>
 
                 <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-prop">假设调整的本体属性</label>
+                  <label class="gr-label" for="gr-sim-prop">{{ reasoningLabel('simulate', 'propertyLabel', '假设调整的属性') }}</label>
                   <select id="gr-sim-prop" v-model="shockPropertyKey">
                     <option v-for="prop in shockEntityNumericProps" :key="prop.key" :value="prop.key">
                       {{ prop.label }}
@@ -806,7 +795,7 @@
 
                 <div class="gr-control-group">
                   <div class="gr-label-line">
-                    <label class="gr-label" for="gr-sim-delta">属性假设变动幅度 (%)</label>
+                    <label class="gr-label" for="gr-sim-delta">{{ reasoningLabel('simulate', 'deltaLabel', '假设变动幅度 (%)') }}</label>
                     <code class="gr-val-pill" :class="{ danger: shockDeltaPct < 0 }">
                       {{ shockDeltaPct > 0 ? `+${shockDeltaPct}%` : `${shockDeltaPct}%` }}
                     </code>
@@ -833,15 +822,15 @@
 
               <template v-else>
                 <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-contagion-source">违约风险源主体</label>
+                  <label class="gr-label" for="gr-sim-contagion-source">{{ reasoningLabel('simulate', 'sourceLabel', '风险源对象') }}</label>
                   <select id="gr-sim-contagion-source" v-model="shockContagionEntityId">
-                    <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
+                    <option v-for="n in shockSourceNodes" :key="n.id" :value="n.id">
                       {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
                     </option>
                   </select>
                 </div>
                 <div v-if="availableSets.length" class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-set">或按对象集批量作为风险源</label>
+                  <label class="gr-label" for="gr-sim-set">{{ reasoningLabel('simulate', 'setSourceLabel', '或按对象集批量作为风险源') }}</label>
                   <select id="gr-sim-set" v-model="shockSetKey">
                     <option value="">按上方单个风险源</option>
                     <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
@@ -853,10 +842,10 @@
 
               <div class="gr-control-group">
                 <div class="gr-label-line">
-                  <span class="gr-label">传导跳数上限</span>
+                  <span class="gr-label">{{ reasoningLabel('simulate', 'hopsLabel', '传导跳数上限') }}</span>
                   <code class="gr-val-pill">{{ shockMaxHops }} 跳</code>
                 </div>
-                <div class="gr-hop-grid" role="group" aria-label="传导跳数上限">
+                <div class="gr-hop-grid" role="group" :aria-label="reasoningLabel('simulate', 'hopsLabel', '传导跳数上限')">
                   <button
                     v-for="h in [1, 2, 3, 4]"
                     :key="h"
@@ -981,12 +970,12 @@
                 :key="btn.presetId || btn.mode"
                 type="button"
                 class="gr-tool-pill verify"
-                :class="{ active: activeMode === btn.mode }"
-                :aria-pressed="activeMode === btn.mode"
+                :class="{ active: activeMode === btn.mode && verifyButtonActive(btn) }"
+                :aria-pressed="activeMode === btn.mode && verifyButtonActive(btn)"
                 :aria-disabled="verifyUnavailableReason || (btn.mode === 'paths' && pathSelectionBlocked) ? 'true' : undefined"
                 :aria-describedby="verifyHint ? 'gr-verify-hint' : undefined"
                 :disabled="runningQuery"
-                @click="onVerifyClick(btn.mode)"
+                @click="onVerifyClick(btn.mode, btn.presetId)"
               >
                 {{ btn.label }}
               </button>
@@ -1039,16 +1028,16 @@
               </div>
             </div>
 
-            <div class="gr-canvas-scenario-group">
+            <div v-if="simulatePreset" class="gr-canvas-scenario-group">
               <button
                 type="button"
                 class="gr-tool-pill scenario"
                 :aria-pressed="isSandboxMode"
                 :aria-disabled="!canvasGraph.nodes.length ? 'true' : undefined"
-                :title="isSandboxMode ? '退出情景推演' : canvasScenarios.length ? `底稿已存 ${canvasScenarios.length} 个情景` : '情景推演'"
+                :title="isSandboxMode ? `退出${simulatePreset.label}` : canvasScenarios.length ? `底稿已存 ${canvasScenarios.length} 个情景` : simulatePreset.label"
                 @click="onScenarioToolbarClick"
               >
-                情景推演
+                {{ simulatePreset.label }}
                 <b v-if="canvasScenarios.length" class="gr-scenario-count">{{ canvasScenarios.length }}</b>
               </button>
             </div>
@@ -1751,10 +1740,10 @@
           >
             <div class="gr-cycle-alert-text">
               <span class="warn-glyph" aria-hidden="true">⚠</span>
-              <code v-if="simulationReport.impactedByType?.Organization?.length">
-                {{ simulationReport.impactedByType.Organization.join(' ⇄ ') }}
+              <code v-if="cycleAlertNodes.length">
+                {{ cycleAlertNodes.join(' ⇄ ') }}
               </code>
-              <span>检测到三角互保闭环，单一节点信用违约将在环内触发连环追偿锁定与风险放大</span>
+              <span>{{ reasoningLabel('simulate', 'cycleBanner', '受影响对象之间存在闭环，风险将在环内循环放大') }}</span>
             </div>
             <span class="gr-solid-danger-tag">高风险闭环</span>
           </div>
@@ -2560,11 +2549,11 @@
         v-for="btn in verifyButtons"
         :key="btn.presetId || btn.mode"
         type="button"
-        :class="{ active: activeMode === btn.mode }"
-        :aria-pressed="activeMode === btn.mode"
+        :class="{ active: activeMode === btn.mode && verifyButtonActive(btn) }"
+        :aria-pressed="activeMode === btn.mode && verifyButtonActive(btn)"
         :aria-disabled="verifyUnavailableReason ? 'true' : undefined"
         :disabled="runningQuery"
-        @click="onVerifyMenuPick(btn.mode)"
+        @click="onVerifyMenuPick(btn.mode, btn.presetId)"
       >
         {{ btn.label }}
       </button>
@@ -2941,12 +2930,57 @@ const verifyHint = ref('')
 let verifyHintTimer: ReturnType<typeof setTimeout> | null = null
 const cycleScope = ref<'anchor' | 'all'>('all')
 const reasoningPresets = computed<GraphReasoningPreset[]>(() => overview.value?.reasoningPresets ?? [])
+const activePresetId = ref('')
+const presetResultCache = reactive<
+  Record<string, { response: GraphQueryResponse; requestKey: string; scope?: { withinSubgraph: boolean; count: number } }>
+>({})
 function reasoningPresetFor(mode: string) {
-  return reasoningPresets.value.find(preset => preset.algorithm === mode)
+  return (
+    reasoningPresets.value.find(preset => preset.id === activePresetId.value && preset.algorithm === mode) ??
+    reasoningPresets.value.find(preset => preset.algorithm === mode)
+  )
+}
+function verifyButtonActive(btn: { mode: VerifyMode; presetId: string }) {
+  return !btn.presetId || activePresetId.value === btn.presetId
+}
+function forgetPresetResults(mode: VerifyMode) {
+  for (const preset of reasoningPresets.value.filter(item => item.algorithm === mode)) {
+    delete presetResultCache[preset.id]
+  }
+  if (reasoningPresets.value.some(preset => preset.id === activePresetId.value && preset.algorithm === mode)) {
+    activePresetId.value = ''
+  }
+}
+function applyReasoningPreset(mode: VerifyMode, presetId: string) {
+  if (!presetId || activePresetId.value === presetId) return false
+  activePresetId.value = presetId
+  const cached = presetResultCache[presetId]
+  if (cached) {
+    modeResponses[mode] = cached.response
+    lastRequestKeys[mode] = cached.requestKey
+  } else {
+    delete modeResponses[mode]
+    delete lastRequestKeys[mode]
+  }
+  delete executedScopeByMode[mode]
+  if (cached?.scope) executedScopeByMode[mode] = cached.scope
+  previewPositions.value = {}
+  const preset = reasoningPresetFor(mode)
+  if (preset?.algorithm === 'cycles') {
+    if (cycleVariants.value[0]) activeCyclePreset.value = cycleVariants.value[0].id
+    if (cycleDefaultRelations.value.length) cycleRelations.value = cycleDefaultRelations.value.slice()
+  }
+  if (preset?.algorithm === 'penetrate' && preset.thresholdBps) {
+    penetrateThresholdPct.value = preset.thresholdBps / 100
+  }
+  return true
 }
 function reasoningLabel(mode: string, key: keyof GraphReasoningLabels, fallback: string) {
   return reasoningPresetFor(mode)?.labels?.[key] || fallback
 }
+const cycleDefaultRelations = computed(
+  () => cycleVariants.value[0]?.relations ?? reasoningPresetFor('cycles')?.relations ?? []
+)
 const cycleVariants = computed(() =>
   (reasoningPresetFor('cycles')?.variants ?? []).map(variant => ({
     id: variant.id,
@@ -2956,18 +2990,20 @@ const cycleVariants = computed(() =>
 )
 const verifyButtons = computed<{ mode: VerifyMode; label: string; presetId: string }[]>(() => [
   { mode: 'paths' as VerifyMode, label: '查找路径', presetId: '' },
-  ...reasoningPresets.value.map(preset => ({
-    mode: preset.algorithm as VerifyMode,
-    label: preset.label,
-    presetId: preset.id
-  }))
+  ...reasoningPresets.value
+    .filter(preset => preset.algorithm === 'penetrate' || preset.algorithm === 'cycles')
+    .map(preset => ({
+      mode: preset.algorithm as VerifyMode,
+      label: preset.label,
+      presetId: preset.id
+    }))
 ])
 
 // Simulation controls
-const activeShockPreset = ref<'collateral_haircut' | 'guarantor_distress'>('collateral_haircut')
+const activeShockPreset = ref('')
 const shockKind = ref<'collateral' | 'contagion'>('collateral')
 const shockEntityId = ref('')
-const shockPropertyKey = ref('appraised_value_fen')
+const shockPropertyKey = ref('')
 const shockContagionEntityId = ref('')
 const shockSetKey = ref('')
 const shockDeltaPct = ref(-25)
@@ -3313,31 +3349,51 @@ const activeScopeCandidateNodes = computed<GraphNode[]>(() =>
     : selectableNodes.value
 )
 
-const organizationNodes = computed(() =>
-  activeScopeCandidateNodes.value.filter(n => n.entityType === 'Organization')
-)
+const simulatePreset = computed(() => reasoningPresetFor('simulate'))
+function defaultShockProperty() {
+  return simulatePreset.value?.scenarios?.find(scenario => scenario.shock?.property)?.shock?.property ?? ''
+}
+const shockSourceNodes = computed(() => {
+  const targetTypes = simulatePreset.value?.targetTypes ?? []
+  return activeScopeCandidateNodes.value.filter(n => !targetTypes.length || targetTypes.includes(n.entityType))
+})
 
-const collateralNodes = computed(() =>
-  activeScopeCandidateNodes.value.filter(n => n.entityType === 'CollateralAsset')
-)
+const cycleAlertNodes = computed(() => {
+  const targetTypes = simulatePreset.value?.targetTypes ?? []
+  const byType = simulationReport.value?.impactedByType ?? {}
+  return Object.keys(byType)
+    .filter(type => !targetTypes.length || targetTypes.includes(type))
+    .flatMap(type => byType[type] ?? [])
+})
+
+const mitigantNodes = computed(() => {
+  const mitigantEntity = simulatePreset.value?.finance?.mitigantEntity
+  return mitigantEntity
+    ? activeScopeCandidateNodes.value.filter(n => n.entityType === mitigantEntity)
+    : []
+})
 
 function numericPropsForEntityType(entityType: string): SkeletonPropertyMeta[] {
   const sk = skeletonEntityTypes.value.find(e => e.key === entityType)
   if (sk) {
     return sk.properties.filter(p => p.numeric && !p.identity)
   }
-  if (entityType === 'CollateralAsset') {
-    return [
-      { key: 'appraised_value_fen', label: '评估净值', type: 'money_fen', required: true, numeric: true, identity: false, enum: [] },
-      { key: 'discount_cap_bps', label: '最高抵质押率', type: 'rate_bps', required: true, numeric: true, identity: false, enum: [] }
+  const finance = simulatePreset.value?.finance
+  if (finance && entityType === finance.mitigantEntity) {
+    const props = [
+      { key: finance.mitigantValueProperty, label: '缓释价值', type: 'money_fen', required: true, numeric: true, identity: false, enum: [] }
     ]
+    if (finance.mitigantCapProperty) {
+      props.push({ key: finance.mitigantCapProperty, label: '缓释折算上限', type: 'rate_bps', required: false, numeric: true, identity: false, enum: [] })
+    }
+    return props
   }
   return []
 }
 
 const numericShockCandidateNodes = computed<GraphNode[]>(() => {
-  const rank = (t: string) =>
-    t === 'CollateralAsset' ? 0 : t === 'CreditFacility' ? 1 : t === 'Organization' ? 2 : 3
+  const mitigantEntity = simulatePreset.value?.finance?.mitigantEntity
+  const rank = (t: string) => (mitigantEntity && t === mitigantEntity ? 0 : 1)
   return activeScopeCandidateNodes.value
     .filter(n => numericPropsForEntityType(n.entityType).some(p => typeof n.properties?.[p.key] === 'number'))
     .slice()
@@ -3652,7 +3708,7 @@ const activeSandboxBannerText = computed(() => {
   const saved = canvasScenarios.value.find(s => s.id === activeSavedScenarioId.value)
   if (saved) return `情景：${saved.name}`
   if (simulationReport.value?.shockSummary) return cleanBusinessText(simulationReport.value.shockSummary)
-  return '押品估值折价 / 违约传染假设推演'
+  return reasoningLabel('simulate', 'idleBanner', `${simulatePreset.value?.label ?? ''}假设推演`)
 })
 
 const shockSliderPreviewText = computed(() => {
@@ -4654,7 +4710,7 @@ function enterSandboxMode() {
   inspectorFactsCollapsedInSandbox.value = true
   errorMsg.value = ''
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
-    shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
+    shockEntityId.value = mitigantNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
   }
 }
@@ -4727,6 +4783,8 @@ function confirmDiscardDirty(actionLabel: string): boolean {
 function clearModeResponses() {
   cancelPicking()
   previewPositions.value = {}
+  for (const key of Object.keys(presetResultCache)) delete presetResultCache[key]
+  activePresetId.value = ''
   delete modeResponses.expand
   delete modeResponses.paths
   delete modeResponses.cycles
@@ -4938,10 +4996,10 @@ function onVerifyFoldClick(event: MouseEvent) {
   void nextTick(() => menu.querySelector('button')?.focus())
 }
 
-function onVerifyMenuPick(mode: VerifyMode) {
+function onVerifyMenuPick(mode: VerifyMode, presetId = '') {
   verifyFoldMenu.value?.hidePopover()
   verifyFoldOpen.value = false
-  onVerifyClick(mode)
+  onVerifyClick(mode, presetId)
 }
 
 function showAround(event: MouseEvent, id: string, options: { forceSingle?: boolean } = {}) {
@@ -5515,7 +5573,7 @@ function normalizeScenarioFingerprint(sc: Omit<GraphSavedScenario, 'id' | 'name'
     shockKind: kind,
     entityId: kind === 'contagion' && sc.objectSet ? undefined : sc.entityId || undefined,
     objectSet: kind === 'contagion' && sc.objectSet ? { id: sc.objectSet.id, revision: sc.objectSet.revision } : undefined,
-    property: kind === 'property' ? sc.property || 'appraised_value_fen' : undefined,
+    property: kind === 'property' ? sc.property || defaultShockProperty() || undefined : undefined,
     deltaPctBps: kind === 'property' ? sc.deltaPctBps ?? 0 : undefined,
     actionSimulation: act,
     maxHops: sc.maxHops || 3
@@ -5540,7 +5598,7 @@ function buildScenarioFromExecuted(existingId?: string, preserveName?: string): 
   if (isProp && !entityId) return null
   if (!isProp && !entityId && !setRef) return null
 
-  const propKey = snap?.property || shockPropertyKey.value || 'appraised_value_fen'
+  const propKey = snap?.property || shockPropertyKey.value || defaultShockProperty()
   const deltaBps = snap?.deltaPctBps ?? Math.round(shockDeltaPct.value * 100)
   const pct = Math.round(deltaBps / 100)
   const hops = snap?.maxHops ?? shockMaxHops.value
@@ -5599,7 +5657,7 @@ function runSavedScenario(sc: GraphSavedScenario) {
   if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
     shockKind.value = 'collateral'
     shockEntityId.value = sc.entityId || ''
-    shockPropertyKey.value = sc.property || 'appraised_value_fen'
+    shockPropertyKey.value = sc.property || defaultShockProperty()
     shockDeltaPct.value = Math.round((sc.deltaPctBps ?? -2500) / 100)
   } else {
     shockKind.value = 'contagion'
@@ -6349,30 +6407,34 @@ function swapPathEndpoints() {
   pathTargetId.value = tmp
 }
 
-function applyShockPreset(preset: 'collateral_haircut' | 'guarantor_distress') {
-  activeShockPreset.value = preset
+function applyScenario(id: string) {
+  const preset = simulatePreset.value
+  const scenario = preset?.scenarios?.find(item => item.id === id)
+  if (!preset || !scenario) return
+  activeShockPreset.value = scenario.id
   activeSavedScenarioId.value = ''
   simulatedActionSpec.value = null
-  if (preset === 'collateral_haircut') {
-    const asset = collateralNodes.value[0] || numericShockCandidateNodes.value[0]
+  const hops = preset.maxHops || 3
+  if (scenario.shock?.property) {
+    const asset = mitigantNodes.value[0] || numericShockCandidateNodes.value[0]
     if (asset) {
       shockKind.value = 'collateral'
       shockEntityId.value = asset.id
-      shockPropertyKey.value = 'appraised_value_fen'
+      shockPropertyKey.value = scenario.shock.property
       syncShockPropertyForEntity()
-      shockDeltaPct.value = -25
-      shockMaxHops.value = 3
+      if (scenario.shock.deltaPctBps) shockDeltaPct.value = scenario.shock.deltaPctBps / 100
+      shockMaxHops.value = hops
       void executeSimulate()
     }
-  } else {
-    const guarantor = organizationNodes.value[1] || organizationNodes.value[0] || activeScopeCandidateNodes.value[0]
-    if (guarantor) {
-      shockKind.value = 'contagion'
-      shockSetKey.value = ''
-      shockContagionEntityId.value = guarantor.id
-      shockMaxHops.value = 3
-      void executeSimulate()
-    }
+    return
+  }
+  const source = shockSourceNodes.value[1] || shockSourceNodes.value[0] || activeScopeCandidateNodes.value[0]
+  if (source) {
+    shockKind.value = 'contagion'
+    shockSetKey.value = ''
+    shockContagionEntityId.value = source.id
+    shockMaxHops.value = hops
+    void executeSimulate()
   }
 }
 
@@ -6386,7 +6448,7 @@ function hydrateDefaults(data: GraphOverview) {
   }
   const firstCycleVariant = cycleVariants.value[0]
   activeCyclePreset.value = firstCycleVariant?.id ?? ''
-  cycleRelations.value = firstCycleVariant ? firstCycleVariant.relations.slice() : allRels.slice()
+  cycleRelations.value = cycleDefaultRelations.value.length ? cycleDefaultRelations.value.slice() : allRels.slice()
   if (data.skeleton?.interfaces?.[0]) {
     templateRootSpec.value = `iface:${data.skeleton.interfaces[0].name}`
   } else if (data.entityTypes?.[0]) {
@@ -6529,6 +6591,14 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
         count: payload.scopeNodeIds?.length ?? canvasGraph.value.nodes.length
       }
     }
+    if (req.preset) {
+      activePresetId.value = req.preset
+      presetResultCache[req.preset] = {
+        response: resp,
+        requestKey: lastRequestKeys[req.mode]!,
+        scope: executedScopeByMode[req.mode as VerifyMode]
+      }
+    }
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
       simulatedActionSpec.value = payload.actionSimulation ?? null
@@ -6669,10 +6739,11 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
     if (shockKind.value === 'collateral') {
       return {
         mode: 'simulate',
+        preset: simulatePreset.value?.id,
         maxHops: shockMaxHops.value,
         shock: {
           entityId: shockEntityId.value,
-          property: shockPropertyKey.value || 'appraised_value_fen',
+          property: shockPropertyKey.value || defaultShockProperty(),
           deltaPctBps: Math.round(shockDeltaPct.value * 100)
         }
       }
@@ -6680,12 +6751,14 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
     if (shockSetAsset.value && !queryWithinSubgraph.value) {
       return {
         mode: 'simulate',
+        preset: simulatePreset.value?.id,
         maxHops: shockMaxHops.value,
         objectSet: { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision }
       }
     }
     return {
       mode: 'simulate',
+      preset: simulatePreset.value?.id,
       maxHops: shockMaxHops.value,
       seedIds: [shockContagionEntityId.value]
     }
@@ -6959,15 +7032,16 @@ async function handleCyclesClick() {
   await executeCyclesRequest()
 }
 
-function onVerifyClick(mode: VerifyMode) {
+function onVerifyClick(mode: VerifyMode, presetId = '') {
   expandParamOpen.value = false
   const reason = verifyUnavailableReason.value
   if (reason) {
     flashVerifyHint(reason)
     return
   }
+  const switched = applyReasoningPreset(mode, presetId)
   if (picking.value) {
-    if (picking.value.mode === mode) {
+    if (!switched && picking.value.mode === mode) {
       cancelPicking()
       return
     }
@@ -6997,6 +7071,7 @@ function clearVerifyModeResult(mode: VerifyMode) {
   delete modeResponses[mode]
   delete lastRequestKeys[mode]
   delete executedScopeByMode[mode]
+  forgetPresetResults(mode)
   previewPositions.value = {}
 }
 
@@ -7248,7 +7323,7 @@ function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandid
   inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
-    shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
+    shockEntityId.value = mitigantNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
   }
   executeSimulate({
@@ -7266,10 +7341,11 @@ function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
     void runQuery(
       {
         mode: 'simulate',
+        preset: simulatePreset.value?.id,
         maxHops: shockMaxHops.value,
         shock: {
           entityId: shockEntityId.value,
-          property: shockPropertyKey.value || 'appraised_value_fen',
+          property: shockPropertyKey.value || defaultShockProperty(),
           deltaPctBps: Math.round(shockDeltaPct.value * 100)
         },
         actionSimulation: activeAction
@@ -7282,6 +7358,7 @@ function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
     void runQuery(
       {
         mode: 'simulate',
+        preset: simulatePreset.value?.id,
         maxHops: shockMaxHops.value,
         objectSet: {
           id: shockSetAsset.value.id,
@@ -7296,6 +7373,7 @@ function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
   void runQuery(
     {
       mode: 'simulate',
+      preset: simulatePreset.value?.id,
       maxHops: shockMaxHops.value,
       seedIds: [shockContagionEntityId.value],
       actionSimulation: activeAction

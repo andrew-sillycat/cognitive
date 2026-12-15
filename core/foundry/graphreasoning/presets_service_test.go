@@ -2,6 +2,7 @@ package graphreasoning
 
 import (
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"dintal.io/harvest/foundry/objectset"
@@ -16,7 +17,7 @@ func industrialModel(declared bool) *schema.OntologyModel {
 	model := &schema.OntologyModel{
 		Version: "1.0.0", Domain: "industrial_chain", Description: "产业链指标关联",
 		EntityTypes: map[string]schema.EntityTypeDef{
-			"Industry":  {Alias: "行业", IdentityFields: []string{"code"}},
+			"Industry":  {Alias: "行业", IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"output_fen": {Type: "money_fen", Semantic: &schema.SemanticDef{Alias: "行业产值"}}}},
 			"Indicator": {Alias: "指标", IdentityFields: []string{"code"}},
 		},
 		Relations: []schema.RelationDef{
@@ -30,6 +31,9 @@ func industrialModel(declared bool) *schema.OntologyModel {
 				Labels: &schema.GraphReasoningLabels{Title: "产出贡献溯源表", Holder: "上游行业", Direct: "直接贡献", Indirect: "间接贡献", Total: "合计贡献", Paths: "贡献路径"}},
 			{ID: "derived_loops", Label: "指标循环论证", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}, MaxHops: 4,
 				Labels: &schema.GraphReasoningLabels{Title: "指标循环论证检出", Unit: "个循环"}},
+			{ID: "chain_shock", Label: "产业链冲击推演", Algorithm: schema.GraphReasoningAlgorithmSimulate, Relations: []string{"contributes_to"}, CycleRelation: "contributes_to", MaxHops: 2,
+				Scenarios: []schema.GraphReasoningScenario{{ID: "output_drop", Label: "上游产值下调 25%", Shock: &schema.GraphReasoningShock{Property: "output_fen", DeltaPctBps: -2500}}},
+				Labels:    &schema.GraphReasoningLabels{StageBaseline: "冲击前", SourceShockSummary: "%d 个行业产值假设下调，沿产业链传导"}},
 		}}
 	}
 	return model
@@ -53,7 +57,11 @@ func seedIndustrialModel(t *testing.T, model *schema.OntologyModel) *Service {
 		{"IND-A", "Industry", "上游原料"}, {"IND-B", "Industry", "中游加工"}, {"IND-C", "Industry", "下游整机"},
 		{"IDX-GDP", "Indicator", "地区生产总值"}, {"IDX-PPI", "Indicator", "工业出厂价格"}, {"IDX-PMI", "Indicator", "制造业采购经理指数"},
 	} {
-		if err := store.Put(ctx, &registry.Entity{ID: entity.id, EntityType: entity.kind, TenantID: tenant, SourceID: "presets_service_test", IdentityFields: map[string]any{"code": entity.id}, Props: map[string]any{"code": entity.id, "name": entity.name}, LifecycleState: registry.LifecycleActive}); err != nil {
+		props := map[string]any{"code": entity.id, "name": entity.name}
+		if entity.kind == "Industry" {
+			props["output_fen"] = int64(400000000000)
+		}
+		if err := store.Put(ctx, &registry.Entity{ID: entity.id, EntityType: entity.kind, TenantID: tenant, SourceID: "presets_service_test", IdentityFields: map[string]any{"code": entity.id}, Props: props, LifecycleState: registry.LifecycleActive}); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -89,7 +97,7 @@ func TestServiceServesDeclaredPresetsForNonCreditModel(t *testing.T) {
 		t.Fatal(err)
 	}
 	presets := overview.ReasoningPresets
-	if len(presets) != 2 || presets[0].ID != "output_trace" || presets[0].Label != "产出贡献溯源" || presets[0].Labels.Title != "产出贡献溯源表" || presets[1].ID != "derived_loops" {
+	if len(presets) != 3 || presets[0].ID != "output_trace" || presets[0].Label != "产出贡献溯源" || presets[0].Labels.Title != "产出贡献溯源表" || presets[1].ID != "derived_loops" || presets[2].ID != "chain_shock" || len(presets[2].Scenarios) != 1 || presets[2].Finance != nil {
 		t.Fatalf("%+v", presets)
 	}
 	trace, err := svc.Query(ctx, scope, QueryRequest{Mode: schema.GraphReasoningAlgorithmPenetrate, TargetID: "IND-C"})
@@ -106,6 +114,21 @@ func TestServiceServesDeclaredPresetsForNonCreditModel(t *testing.T) {
 	}
 	if len(loops.Cycles) != 1 || len(loops.Cycles[0].NodeIDs) != 4 || len(loops.Graph.Edges) != 3 || trace.Mode != "penetrate" {
 		t.Fatalf("%+v", loops)
+	}
+	shock, err := svc.Query(ctx, scope, QueryRequest{Mode: schema.GraphReasoningAlgorithmSimulate, SeedIDs: []string{"IND-A"}, Shock: &ShockSpec{EntityID: "IND-A", Property: "output_fen", DeltaPctBps: -2500}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	simulation := shock.Simulation
+	if simulation == nil || simulation.ImpactedCount != 3 || len(simulation.FacilityImpacts) != 0 || simulation.CycleAmplified || len(simulation.Stages) != 3 || simulation.Stages[0].Label != "冲击前" || !strings.Contains(simulation.Stages[1].Label, "冲击后") || simulation.ImpactedNodes[0].Severity != "source" || simulation.ImpactedNodes[2].Hop != 2 {
+		t.Fatalf("%+v", simulation)
+	}
+	sourceShock, err := svc.Query(ctx, scope, QueryRequest{Mode: schema.GraphReasoningAlgorithmSimulate, SeedIDs: []string{"IND-C"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if sourceShock.Simulation == nil || sourceShock.Simulation.ShockSummary != "1 个行业产值假设下调，沿产业链传导" {
+		t.Fatalf("%+v", sourceShock.Simulation)
 	}
 }
 

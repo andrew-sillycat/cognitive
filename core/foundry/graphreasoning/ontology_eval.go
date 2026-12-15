@@ -891,15 +891,17 @@ func evalActionPrecondition(expr string, node Node, verdicts map[string]NodeRule
 	return b, ""
 }
 
-func computeFacilityEffectiveLimit(ctx context.Context, eval Evaluator, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, facility Node) int64 {
+func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, facility Node, finance *schema.GraphReasoningFinance) int64 {
 	var limitFn *functions.Definition
-	for i := range bundle.CalcFunctions {
-		if bundle.CalcFunctions[i].Spec.ID == "calc_effective_collateral_limit" {
-			limitFn = &bundle.CalcFunctions[i]
-			break
+	if finance.LimitFunction != "" {
+		for i := range bundle.CalcFunctions {
+			if bundle.CalcFunctions[i].Spec.ID == finance.LimitFunction {
+				limitFn = &bundle.CalcFunctions[i]
+				break
+			}
 		}
 	}
-	steps := filterStepsByRelations(allSteps, []string{"facility_mitigation"})
+	steps := filterStepsByRelations(allSteps, []string{finance.MitigationRelation})
 	seen := map[string]bool{}
 	var totalLimit int64
 	for _, st := range steps {
@@ -907,23 +909,23 @@ func computeFacilityEffectiveLimit(ctx context.Context, eval Evaluator, bundle *
 			continue
 		}
 		asset, ok := fullGraph.nodes[st.next]
-		if !ok || asset.EntityType != "CollateralAsset" {
+		if !ok || asset.EntityType != finance.MitigantEntity {
 			continue
 		}
 		seen[st.next] = true
-		appraised, okA := toInt64(asset.Properties["appraised_value_fen"])
-		capBps, okC := toInt64(asset.Properties["discount_cap_bps"])
+		appraised, okA := toInt64(asset.Properties[finance.MitigantValueProperty])
+		capBps, okC := toInt64(asset.Properties[finance.MitigantCapProperty])
 		if !okA || appraised <= 0 {
 			continue
 		}
 		if !okC || capBps <= 0 {
-			capBps = 7000
+			capBps = finance.DefaultCapBps
 		}
 		var assetLimit int64
 		if eval != nil && limitFn != nil {
 			out, err := eval.EvaluateFunction(ctx, bundle.Namespace, *limitFn, map[string]any{
-				"appraised_value_fen": appraised,
-				"discount_cap_bps":    capBps,
+				finance.MitigantValueProperty: appraised,
+				finance.MitigantCapProperty:   capBps,
 			})
 			if err == nil {
 				if v, ok := toInt64(out[limitFn.Spec.Outputs[0].Name]); ok {
@@ -943,7 +945,7 @@ func buildActionSuggestedParams(ctx context.Context, eval Evaluator, bundle *ont
 	params := map[string]any{}
 	switch act.ID {
 	case "confirm_collateral_ltv_margin":
-		effectiveLimit := computeFacilityEffectiveLimit(ctx, eval, bundle, fullGraph, allSteps, node)
+		effectiveLimit := computeEffectiveMitigationLimit(ctx, eval, bundle, fullGraph, allSteps, node, legacyCreditFinance())
 		nominal, _ := toInt64(node.Properties["nominal_amount_fen"])
 		currentMargin, _ := toInt64(node.Properties["margin_ratio_bps"])
 		adjusted := effectiveLimit

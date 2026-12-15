@@ -12,6 +12,8 @@ import (
 	"dintal.io/ontology/schema"
 )
 
+const guarantee = "external_guarantee"
+
 func TestScalarProperties(t *testing.T) {
 	for _, raw := range []sql.NullString{{}, {Valid: true}, {Valid: true, String: "null"}} {
 		props, err := scalars(raw)
@@ -33,6 +35,17 @@ func testGraph(edges ...Edge) *graph {
 		}
 	}
 	return data
+}
+
+func TestDescribeSummaryBrackets(t *testing.T) {
+	forward := describe([]string{"A", "B"}, []*Edge{{ID: "ab", From: "A", To: "B", Label: "持股"}})
+	if forward.Summary != "A —[持股]→ B" {
+		t.Fatalf("forward summary must keep the closing bracket: %q", forward.Summary)
+	}
+	reverse := describe([]string{"A", "B"}, []*Edge{{ID: "ba", From: "B", To: "A", Label: "持股"}})
+	if reverse.Summary != "A ←[持股]— B" {
+		t.Fatalf("reverse summary drifted: %q", reverse.Summary)
+	}
 }
 
 func TestExpandAndPathLimits(t *testing.T) {
@@ -100,7 +113,7 @@ func TestDirectedCycles(t *testing.T) {
 	if len(result.Cycles) != 1 || !slices.Equal(result.Cycles[0].NodeIDs, []string{"A", "B", "A"}) || result.Cycles[0].TotalAmountFen != 35 || result.Cycles[0].MinAmountFen != 15 {
 		t.Fatalf("%+v", result)
 	}
-	if data.guaranteeCycle(map[string]bool{"B": true, "C": true}) || !data.guaranteeCycle(map[string]bool{"A": true, "B": true}) {
+	if data.cycleWithin(map[string]bool{"B": true, "C": true}, guarantee) || !data.cycleWithin(map[string]bool{"A": true, "B": true}, guarantee) {
 		t.Fatal("cycle outside affected nodes")
 	}
 }
@@ -196,11 +209,11 @@ func TestDeclaredCreditPresetsMatchLegacy(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if model.GraphReasoning == nil || len(model.GraphReasoning.Presets) != 2 {
+	if model.GraphReasoning == nil || len(model.GraphReasoning.Presets) != 3 {
 		t.Fatalf("the credit sample pack must declare its reasoning presets: %+v", model.GraphReasoning)
 	}
 	offered := offeredPresets(model)
-	if len(offered) != 2 {
+	if len(offered) != 3 || offered[2].ID != "credit_sandbox" || offered[2].Finance == nil || len(offered[2].Scenarios) != 2 {
 		t.Fatalf("%+v", offered)
 	}
 	if !reflect.DeepEqual(offered, legacyPresets()) {
@@ -218,7 +231,7 @@ func TestSimulationOverrideAndLTV(t *testing.T) {
 		exposure int64
 		state    string
 	}{{7000, "pass"}, {7001, "warn"}, {8500, "warn"}, {8501, "breach"}} {
-		ratio, state, err := ltv(test.exposure, 10000)
+		ratio, state, err := ltv(test.exposure, 10000, 7000, 8500)
 		if err != nil || state != test.state || ratio != test.exposure {
 			t.Fatalf("%d: %s %v", ratio, state, err)
 		}
@@ -230,7 +243,7 @@ func TestSimulationOverrideAndLTV(t *testing.T) {
 	data.nodes["F"] = Node{ID: "F", EntityType: "CreditFacility", Properties: map[string]any{"exposure_amount_fen": int64(4500000000)}}
 	value := int64(1500000000)
 	out := &QueryResponse{}
-	err := data.simulate([]string{"A"}, QueryRequest{Mode: "simulate", MaxHops: 1, Shock: &ShockSpec{EntityID: "A", Property: "appraised_value_fen", OverrideValue: &value}}, out)
+	err := data.simulate([]string{"A"}, QueryRequest{Mode: "simulate", MaxHops: 1, Shock: &ShockSpec{EntityID: "A", Property: "appraised_value_fen", OverrideValue: &value}, Spec: legacySpec(t, "credit_sandbox")}, out)
 	if err != nil || len(out.Simulation.FacilityImpacts) != 1 || out.Simulation.FacilityImpacts[0].AfterLtvBps != 10000 || data.nodes["A"].Properties["appraised_value_fen"] != int64(3000000000) {
 		t.Fatalf("%+v %v", out.Simulation, err)
 	}

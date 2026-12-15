@@ -289,6 +289,18 @@ export interface GraphReasoningLabels {
   aboveThreshold?: string
   belowThreshold?: string
   noPath?: string
+  sourceShockSummary?: string
+  stageBaseline?: string
+  stageShocked?: string
+  stageRemediated?: string
+  cycleBanner?: string
+  idleBanner?: string
+  propertyShock?: string
+  propertyLabel?: string
+  deltaLabel?: string
+  sourceLabel?: string
+  setSourceLabel?: string
+  hopsLabel?: string
 }
 
 export interface GraphReasoningPreset {
@@ -306,6 +318,27 @@ export interface GraphReasoningPreset {
   weightBasisBps?: number
   thresholdBps?: number
   amountFields?: string[]
+  cycleRelation?: string
+  scenarios?: {
+    id: string
+    label: string
+    description?: string
+    shock?: { property?: string; deltaPctBps?: number }
+  }[]
+  finance?: {
+    exposureEntity: string
+    exposureProperty: string
+    mitigationRelation: string
+    mitigantEntity: string
+    mitigantValueProperty: string
+    mitigantCapProperty?: string
+    defaultCapBps?: number
+    warnBps?: number
+    breachBps?: number
+    ratioFunction?: string
+    ratioRule?: string
+    limitFunction?: string
+  }
   verification?: {
     relation: string
     basisField?: string

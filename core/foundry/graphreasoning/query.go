@@ -12,8 +12,6 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-const guarantee = "external_guarantee"
-
 func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([]string, bool, error) {
 	limit := maxSeeds
 	if req.Mode == "simulate" {

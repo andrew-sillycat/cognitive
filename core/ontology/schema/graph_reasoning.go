@@ -3,6 +3,7 @@ package schema
 const (
 	GraphReasoningAlgorithmPenetrate = "penetrate"
 	GraphReasoningAlgorithmCycles    = "cycles"
+	GraphReasoningAlgorithmSimulate  = "simulate"
 
 	GraphReasoningRelationModeAll       = "all"
 	GraphReasoningRelationModeExclusive = "exclusive"
@@ -30,8 +31,39 @@ type GraphReasoningPreset struct {
 
 	AmountFields []string `yaml:"amount_fields,omitempty" json:"amountFields,omitempty"`
 
+	CycleRelation string                   `yaml:"cycle_relation,omitempty" json:"cycleRelation,omitempty"`
+	Scenarios     []GraphReasoningScenario `yaml:"scenarios,omitempty" json:"scenarios,omitempty"`
+	Finance       *GraphReasoningFinance   `yaml:"finance,omitempty" json:"finance,omitempty"`
+
 	Verification *GraphReasoningVerification `yaml:"verification,omitempty" json:"verification,omitempty"`
 	Labels       *GraphReasoningLabels       `yaml:"labels,omitempty" json:"labels,omitempty"`
+}
+
+type GraphReasoningScenario struct {
+	ID          string               `yaml:"id" json:"id"`
+	Label       string               `yaml:"label" json:"label"`
+	Description string               `yaml:"description,omitempty" json:"description,omitempty"`
+	Shock       *GraphReasoningShock `yaml:"shock,omitempty" json:"shock,omitempty"`
+}
+
+type GraphReasoningShock struct {
+	Property    string `yaml:"property,omitempty" json:"property,omitempty"`
+	DeltaPctBps int64  `yaml:"delta_pct_bps,omitempty" json:"deltaPctBps,omitempty"`
+}
+
+type GraphReasoningFinance struct {
+	ExposureEntity        string `yaml:"exposure_entity" json:"exposureEntity"`
+	ExposureProperty      string `yaml:"exposure_property" json:"exposureProperty"`
+	MitigationRelation    string `yaml:"mitigation_relation" json:"mitigationRelation"`
+	MitigantEntity        string `yaml:"mitigant_entity" json:"mitigantEntity"`
+	MitigantValueProperty string `yaml:"mitigant_value_property" json:"mitigantValueProperty"`
+	MitigantCapProperty   string `yaml:"mitigant_cap_property,omitempty" json:"mitigantCapProperty,omitempty"`
+	DefaultCapBps         int64  `yaml:"default_cap_bps,omitempty" json:"defaultCapBps,omitempty"`
+	WarnBps               int64  `yaml:"warn_bps,omitempty" json:"warnBps,omitempty"`
+	BreachBps             int64  `yaml:"breach_bps,omitempty" json:"breachBps,omitempty"`
+	RatioFunction         string `yaml:"ratio_function,omitempty" json:"ratioFunction,omitempty"`
+	RatioRule             string `yaml:"ratio_rule,omitempty" json:"ratioRule,omitempty"`
+	LimitFunction         string `yaml:"limit_function,omitempty" json:"limitFunction,omitempty"`
 }
 
 type GraphReasoningVariant struct {
@@ -57,22 +89,34 @@ type GraphReasoningLabels struct {
 	EmptyResult string `yaml:"empty_result,omitempty" json:"emptyResult,omitempty"`
 	PickHint    string `yaml:"pick_hint,omitempty" json:"pickHint,omitempty"`
 
-	Measured       string `yaml:"measured,omitempty" json:"measured,omitempty"`
-	Unmeasured     string `yaml:"unmeasured,omitempty" json:"unmeasured,omitempty"`
-	MinAmount      string `yaml:"min_amount,omitempty" json:"minAmount,omitempty"`
-	TotalAmount    string `yaml:"total_amount,omitempty" json:"totalAmount,omitempty"`
-	MissingAmount  string `yaml:"missing_amount,omitempty" json:"missingAmount,omitempty"`
-	MissingWeight  string `yaml:"missing_weight,omitempty" json:"missingWeight,omitempty"`
-	Threshold      string `yaml:"threshold,omitempty" json:"threshold,omitempty"`
-	Holder         string `yaml:"holder,omitempty" json:"holder,omitempty"`
-	Direct         string `yaml:"direct,omitempty" json:"direct,omitempty"`
-	Indirect       string `yaml:"indirect,omitempty" json:"indirect,omitempty"`
-	Total          string `yaml:"total,omitempty" json:"total,omitempty"`
-	Verification   string `yaml:"verification,omitempty" json:"verification,omitempty"`
-	Paths          string `yaml:"paths,omitempty" json:"paths,omitempty"`
-	VerifiedMatch  string `yaml:"verified_match,omitempty" json:"verifiedMatch,omitempty"`
-	VerifiedOnly   string `yaml:"verified_only,omitempty" json:"verifiedOnly,omitempty"`
-	AboveThreshold string `yaml:"above_threshold,omitempty" json:"aboveThreshold,omitempty"`
-	BelowThreshold string `yaml:"below_threshold,omitempty" json:"belowThreshold,omitempty"`
-	NoPath         string `yaml:"no_path,omitempty" json:"noPath,omitempty"`
+	Measured           string `yaml:"measured,omitempty" json:"measured,omitempty"`
+	Unmeasured         string `yaml:"unmeasured,omitempty" json:"unmeasured,omitempty"`
+	MinAmount          string `yaml:"min_amount,omitempty" json:"minAmount,omitempty"`
+	TotalAmount        string `yaml:"total_amount,omitempty" json:"totalAmount,omitempty"`
+	MissingAmount      string `yaml:"missing_amount,omitempty" json:"missingAmount,omitempty"`
+	MissingWeight      string `yaml:"missing_weight,omitempty" json:"missingWeight,omitempty"`
+	Threshold          string `yaml:"threshold,omitempty" json:"threshold,omitempty"`
+	Holder             string `yaml:"holder,omitempty" json:"holder,omitempty"`
+	Direct             string `yaml:"direct,omitempty" json:"direct,omitempty"`
+	Indirect           string `yaml:"indirect,omitempty" json:"indirect,omitempty"`
+	Total              string `yaml:"total,omitempty" json:"total,omitempty"`
+	Verification       string `yaml:"verification,omitempty" json:"verification,omitempty"`
+	Paths              string `yaml:"paths,omitempty" json:"paths,omitempty"`
+	VerifiedMatch      string `yaml:"verified_match,omitempty" json:"verifiedMatch,omitempty"`
+	VerifiedOnly       string `yaml:"verified_only,omitempty" json:"verifiedOnly,omitempty"`
+	AboveThreshold     string `yaml:"above_threshold,omitempty" json:"aboveThreshold,omitempty"`
+	BelowThreshold     string `yaml:"below_threshold,omitempty" json:"belowThreshold,omitempty"`
+	NoPath             string `yaml:"no_path,omitempty" json:"noPath,omitempty"`
+	SourceShockSummary string `yaml:"source_shock_summary,omitempty" json:"sourceShockSummary,omitempty"`
+	StageBaseline      string `yaml:"stage_baseline,omitempty" json:"stageBaseline,omitempty"`
+	StageShocked       string `yaml:"stage_shocked,omitempty" json:"stageShocked,omitempty"`
+	StageRemediated    string `yaml:"stage_remediated,omitempty" json:"stageRemediated,omitempty"`
+	CycleBanner        string `yaml:"cycle_banner,omitempty" json:"cycleBanner,omitempty"`
+	IdleBanner         string `yaml:"idle_banner,omitempty" json:"idleBanner,omitempty"`
+	PropertyShock      string `yaml:"property_shock,omitempty" json:"propertyShock,omitempty"`
+	PropertyLabel      string `yaml:"property_label,omitempty" json:"propertyLabel,omitempty"`
+	DeltaLabel         string `yaml:"delta_label,omitempty" json:"deltaLabel,omitempty"`
+	SourceLabel        string `yaml:"source_label,omitempty" json:"sourceLabel,omitempty"`
+	SetSourceLabel     string `yaml:"set_source_label,omitempty" json:"setSourceLabel,omitempty"`
+	HopsLabel          string `yaml:"hops_label,omitempty" json:"hopsLabel,omitempty"`
 }

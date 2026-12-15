@@ -35,7 +35,7 @@ func scaled(value, multiplier, divisor int64) (int64, error) {
 	return int64(amount), nil
 }
 
-func ltv(exposure, collateral int64) (int64, string, error) {
+func ltv(exposure, collateral, warnBps, breachBps int64) (int64, string, error) {
 	if exposure <= 0 {
 		return 0, "pass", nil
 	}
@@ -47,9 +47,9 @@ func ltv(exposure, collateral int64) (int64, string, error) {
 		return maxLtvCapBps, "breach", nil
 	}
 	switch {
-	case ratio > 8500:
+	case ratio > breachBps:
 		return ratio, "breach", nil
-	case ratio > 7000:
+	case ratio > warnBps:
 		return ratio, "warn", nil
 	default:
 		return ratio, "pass", nil
@@ -66,12 +66,12 @@ func addSaturated(base, delta int64) (int64, bool) {
 	return base + delta, false
 }
 
-func applyShockToGraph(model *schema.OntologyModel, scenario *graph, seeds []string, spec *ShockSpec) (string, error) {
+func applyShockToGraph(model *schema.OntologyModel, scenario *graph, seeds []string, spec *ShockSpec, sourceSummary string) (string, error) {
 	if spec == nil || spec.Property == "default_shock" || strings.TrimSpace(spec.Property) == "" {
 		if spec != nil && (spec.OverrideValue != nil || spec.DeltaPctBps != 0) {
 			return "", query.ErrInvalid
 		}
-		return fmt.Sprintf("%d 个风险源主体发生违约，沿本体关联关系传播", len(seeds)), nil
+		return fmt.Sprintf(cmp.Or(sourceSummary, "%d 个源头对象受到假设冲击，沿关联关系传播"), len(seeds)), nil
 	}
 	propKey := strings.TrimSpace(spec.Property)
 	if spec.DeltaPctBps < -10000 || spec.DeltaPctBps > maxSafe ||
@@ -299,8 +299,8 @@ func applySimulatedAction(model *schema.OntologyModel, scenario *graph, sim *Act
 	return act, summary, nil
 }
 
-func (data *graph) guaranteeCycle(affected map[string]bool) bool {
-	adj := data.adjacency([]string{guarantee}, "outbound")
+func (data *graph) cycleWithin(affected map[string]bool, relation string) bool {
+	adj := data.adjacency([]string{relation}, "outbound")
 	state := map[string]int{}
 	var visitNode func(string) bool
 	visitNode = func(id string) bool {
@@ -319,38 +319,38 @@ func (data *graph) guaranteeCycle(affected map[string]bool) bool {
 	return slices.ContainsFunc(slices.Sorted(maps.Keys(affected)), visitNode)
 }
 
-func sumLinkedCollateral(g *graph, facilityID string, mitigationAdj map[string][]step, warnings *[]string) int64 {
+func sumLinkedMitigantValue(g *graph, exposureID string, mitigationAdj map[string][]step, warnings *[]string, finance *schema.GraphReasoningFinance) int64 {
 	seen := map[string]bool{}
 	var sum int64
-	for _, link := range mitigationAdj[facilityID] {
+	for _, link := range mitigationAdj[exposureID] {
 		asset, ok := g.nodes[link.next]
-		if !ok || asset.EntityType != "CollateralAsset" || seen[link.next] {
+		if !ok || asset.EntityType != finance.MitigantEntity || seen[link.next] {
 			continue
 		}
 		seen[link.next] = true
-		val, _ := toInt64(asset.Properties["appraised_value_fen"])
+		val, _ := toInt64(asset.Properties[finance.MitigantValueProperty])
 		if val < 0 {
 			if warnings != nil {
-				*warnings = append(*warnings, asset.ID+" 评估净值为负数，已按 0 处理")
+				*warnings = append(*warnings, asset.ID+" 缓释价值为负数，已按 0 处理")
 			}
 			val = 0
 		}
 		var sat bool
 		sum, sat = addSaturated(sum, val)
 		if sat && warnings != nil {
-			*warnings = append(*warnings, facilityID+" 关联押品累计估值超过安全整数上限，已按上限饱和计算")
+			*warnings = append(*warnings, exposureID+" 关联缓释价值累计超过安全整数上限，已按上限饱和计算")
 		}
 	}
 	return sum
 }
 
-func extractLtvFromNode(enriched Node, exposure, collateral int64) (int64, string, string, string, error) {
-	ratio, fallbackState, err := ltv(exposure, collateral)
+func extractRatioFromNode(enriched Node, exposure, collateral int64, finance *schema.GraphReasoningFinance) (int64, string, string, string, error) {
+	ratio, fallbackState, err := ltv(exposure, collateral, finance.WarnBps, finance.BreachBps)
 	if err != nil {
 		return 0, "", "", "", err
 	}
 	for _, m := range enriched.FunctionMetrics {
-		if m.FunctionID == "calc_collateral_ltv_bps" && m.State == "computed" {
+		if m.FunctionID == finance.RatioFunction && m.State == "computed" {
 			if fnBps, ok := toInt64(m.Value); ok {
 				ratio = min(fnBps, maxLtvCapBps)
 			}
@@ -358,7 +358,7 @@ func extractLtvFromNode(enriched Node, exposure, collateral int64) (int64, strin
 		}
 	}
 	for _, v := range enriched.RuleVerdicts {
-		if v.RuleID == "RULE_FACILITY_COLLATERAL_LTV" {
+		if v.RuleID == finance.RatioRule {
 			switch v.State {
 			case "violation":
 				return ratio, "breach", v.RuleID, v.Severity, nil
@@ -415,7 +415,13 @@ func (svc *Service) simulateWithOntology(
 	out *QueryResponse,
 ) error {
 	shocked := baseline.clone()
-	shockSummary, err := applyShockToGraph(model, shocked, seeds, req.Shock)
+	var sourceSummary string
+	var finance *schema.GraphReasoningFinance
+	cycleRelation := ""
+	if req.Spec != nil {
+		sourceSummary, finance, cycleRelation = req.Spec.Labels.SourceShockSummary, req.Spec.Finance, req.Spec.CycleRelation
+	}
+	shockSummary, err := applyShockToGraph(model, shocked, seeds, req.Shock, sourceSummary)
 	if err != nil {
 		return err
 	}
@@ -438,8 +444,8 @@ func (svc *Service) simulateWithOntology(
 		}
 	}
 
-	if len(req.Relations) == 0 {
-		req.Relations = []string{guarantee, "facility_mitigation", "credit_obligation", "equity_ownership", "consolidation"}
+	if len(req.Relations) == 0 && req.Spec != nil {
+		req.Relations = req.Spec.Relations
 	}
 	shockedPreview, visits := shocked.expand(seeds, req)
 	extraActionTarget := map[string]bool{}
@@ -488,9 +494,12 @@ func (svc *Service) simulateWithOntology(
 		finalEnriched[n.ID] = n
 	}
 
-	baseMitAdj := baseline.adjacency([]string{"facility_mitigation"}, "both")
-	shockedMitAdj := shocked.adjacency([]string{"facility_mitigation"}, "both")
-	finalMitAdj := finalScenario.adjacency([]string{"facility_mitigation"}, "both")
+	var baseMitAdj, shockedMitAdj, finalMitAdj map[string][]step
+	if finance != nil {
+		baseMitAdj = baseline.adjacency([]string{finance.MitigationRelation}, "both")
+		shockedMitAdj = shocked.adjacency([]string{finance.MitigationRelation}, "both")
+		finalMitAdj = finalScenario.adjacency([]string{finance.MitigationRelation}, "both")
+	}
 	finalAllAdj := finalScenario.adjacency(nil, "both")
 	shockedAllAdj := shocked.adjacency(nil, "both")
 	baseAllAdj := baseline.adjacency(nil, "both")
@@ -541,25 +550,25 @@ func (svc *Service) simulateWithOntology(
 			}
 		}
 
-		if baseNode.EntityType == "CreditFacility" {
-			beforeExp, hasBeforeExp := toInt64(baseNode.Properties["exposure_amount_fen"])
-			shockedExp, hasShockedExp := toInt64(shockNode.Properties["exposure_amount_fen"])
-			afterExp, hasAfterExp := toInt64(finalNode.Properties["exposure_amount_fen"])
+		if finance != nil && baseNode.EntityType == finance.ExposureEntity {
+			beforeExp, hasBeforeExp := toInt64(baseNode.Properties[finance.ExposureProperty])
+			shockedExp, hasShockedExp := toInt64(shockNode.Properties[finance.ExposureProperty])
+			afterExp, hasAfterExp := toInt64(finalNode.Properties[finance.ExposureProperty])
 			validExp := hasBeforeExp && beforeExp >= 0 && hasShockedExp && shockedExp >= 0 && hasAfterExp && afterExp >= 0
 			if !validExp {
 				beforeExp, shockedExp, afterExp = 0, 0, 0
-				out.Warnings = append(out.Warnings, baseNode.ID+" 缺少有效风险敞口/存续余额，LTV 规则置为缺证停算")
+				out.Warnings = append(out.Warnings, baseNode.ID+" 缺少有效的"+finance.ExposureEntity+"."+finance.ExposureProperty+"，敞口/缓释比规则置为缺证停算")
 			}
 			impact.AtRiskExposureFen = afterExp
 			var saturated bool
 			report.TotalAtRiskExposureFen, saturated = addSaturated(report.TotalAtRiskExposureFen, afterExp)
 			if saturated {
-				out.Warnings = append(out.Warnings, "累计受险授信敞口超过安全整数上限，已按上限饱和计算")
+				out.Warnings = append(out.Warnings, "累计敞口超过安全整数上限，已按上限饱和计算")
 			}
 
-			beforeColl := sumLinkedCollateral(baseline, baseNode.ID, baseMitAdj, &out.Warnings)
-			shockedColl := sumLinkedCollateral(shocked, shockNode.ID, shockedMitAdj, nil)
-			afterColl := sumLinkedCollateral(finalScenario, finalNode.ID, finalMitAdj, nil)
+			beforeColl := sumLinkedMitigantValue(baseline, baseNode.ID, baseMitAdj, &out.Warnings, finance)
+			shockedColl := sumLinkedMitigantValue(shocked, shockNode.ID, shockedMitAdj, nil, finance)
+			afterColl := sumLinkedMitigantValue(finalScenario, finalNode.ID, finalMitAdj, nil, finance)
 
 			fac := FacilityImpact{
 				FacilityID:         baseNode.ID,
@@ -579,9 +588,9 @@ func (svc *Service) simulateWithOntology(
 					baseEval = svc.eval
 				}
 				if bundle != nil {
-					beforeLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, baseline, baseAllAdj[baseNode.ID], baseNode)
-					shockedLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, shocked, shockedAllAdj[shockNode.ID], shockNode)
-					afterLimit := computeFacilityEffectiveLimit(ctx, baseEval, bundle, finalScenario, finalAllAdj[finalNode.ID], finalNode)
+					beforeLimit := computeEffectiveMitigationLimit(ctx, baseEval, bundle, baseline, baseAllAdj[baseNode.ID], baseNode, finance)
+					shockedLimit := computeEffectiveMitigationLimit(ctx, baseEval, bundle, shocked, shockedAllAdj[shockNode.ID], shockNode, finance)
+					afterLimit := computeEffectiveMitigationLimit(ctx, baseEval, bundle, finalScenario, finalAllAdj[finalNode.ID], finalNode, finance)
 					fac.BeforeEffectiveLimitFen = beforeLimit
 					fac.ShockedEffectiveLimitFen = shockedLimit
 					fac.EffectiveLimitFen = afterLimit
@@ -601,15 +610,15 @@ func (svc *Service) simulateWithOntology(
 						fac.AfterShortfallFen = afterExp
 					}
 				}
-				bLtv, bState, bRule, bSev, err := extractLtvFromNode(baselineEnriched[baseNode.ID], beforeExp, beforeColl)
+				bLtv, bState, bRule, bSev, err := extractRatioFromNode(baselineEnriched[baseNode.ID], beforeExp, beforeColl, finance)
 				if err != nil {
 					return err
 				}
-				sLtv, sState, sRule, sSev, err := extractLtvFromNode(shockedEnriched[shockNode.ID], shockedExp, shockedColl)
+				sLtv, sState, sRule, sSev, err := extractRatioFromNode(shockedEnriched[shockNode.ID], shockedExp, shockedColl, finance)
 				if err != nil {
 					return err
 				}
-				aLtv, aState, aRule, aSev, err := extractLtvFromNode(finalEnriched[finalNode.ID], afterExp, afterColl)
+				aLtv, aState, aRule, aSev, err := extractRatioFromNode(finalEnriched[finalNode.ID], afterExp, afterColl, finance)
 				if err != nil {
 					return err
 				}
@@ -765,19 +774,27 @@ func (svc *Service) simulateWithOntology(
 		return count
 	}
 	aggLtv := func(exp, coll int64) int64 {
-		if applicableFacilityCount == 0 {
+		if applicableFacilityCount == 0 || finance == nil {
 			return 0
 		}
-		ratio, _, err := ltv(exp, coll)
+		ratio, _, err := ltv(exp, coll, finance.WarnBps, finance.BreachBps)
 		if err != nil {
 			return maxLtvCapBps
 		}
 		return ratio
 	}
+	stageLabels := [3]string{"现状基线", "冲击后（无应对）", "叠加行动后"}
+	if req.Spec != nil {
+		stageLabels = [3]string{
+			cmp.Or(req.Spec.Labels.StageBaseline, stageLabels[0]),
+			cmp.Or(req.Spec.Labels.StageShocked, stageLabels[1]),
+			cmp.Or(req.Spec.Labels.StageRemediated, stageLabels[2]),
+		}
+	}
 	report.Stages = []SimulationStageSnapshot{
 		{
 			Stage:                   "baseline",
-			Label:                   "现状基线",
+			Label:                   stageLabels[0],
 			Applied:                 true,
 			ApplicableFacilityCount: applicableFacilityCount,
 			AtRiskExposureFen:       baseStageExp,
@@ -789,7 +806,7 @@ func (svc *Service) simulateWithOntology(
 		},
 		{
 			Stage:                   "shocked",
-			Label:                   "冲击后（无应对）",
+			Label:                   stageLabels[1],
 			Applied:                 true,
 			ApplicableFacilityCount: applicableFacilityCount,
 			AtRiskExposureFen:       shockStageExp,
@@ -801,7 +818,7 @@ func (svc *Service) simulateWithOntology(
 		},
 		{
 			Stage:                   "remediated",
-			Label:                   "叠加行动后",
+			Label:                   stageLabels[2],
 			Applied:                 req.ActionSimulation != nil,
 			ApplicableFacilityCount: applicableFacilityCount,
 			AtRiskExposureFen:       finalStageExp,
@@ -813,7 +830,9 @@ func (svc *Service) simulateWithOntology(
 		},
 	}
 	report.ImpactedCount = len(visits)
-	report.CycleAmplified = finalScenario.guaranteeCycle(affected)
+	if cycleRelation != "" {
+		report.CycleAmplified = finalScenario.cycleWithin(affected, cycleRelation)
+	}
 	out.Simulation, out.Graph = report, canvasPreview
 	return nil
 }
