@@ -1070,7 +1070,13 @@
               </span>
               <span v-if="expandSourceKind === 'seeds'" class="gr-pb-field">
                 <span class="gr-pb-label">起点</span>
-                <code class="gr-val-pill" aria-label="展开起点">{{ expandParamSeedText }}</code>
+                <span v-if="aroundMenuMulti && expandSeedChipIds.length" class="gr-pb-seed-chips">
+                  <span v-for="id in expandSeedChipIds" :key="id" class="gr-pb-seed-chip">
+                    {{ nodeDisplayLabel(id) }}
+                    <button type="button" class="gr-pb-seed-remove" :aria-label="`移除起点 ${id}`" @click="removeExpandSeed(id)">×</button>
+                  </span>
+                </span>
+                <code v-else class="gr-val-pill" aria-label="展开起点">{{ expandParamSeedText }}</code>
               </span>
               <label v-else class="gr-pb-field">
                 <span class="gr-pb-label">对象集</span>
@@ -2338,7 +2344,7 @@
               class="gr-mini-btn accent-fill"
               aria-haspopup="menu"
               :disabled="runningQuery"
-              @click="showAround($event, selectedNode.id)"
+              @click="showAround($event, selectedNode.id, { forceSingle: true })"
             >
               探索关联 ▾
             </button>
@@ -2532,18 +2538,21 @@
 
     <div ref="aroundMenu" popover="manual" @focusout="closeAroundOnBlur" class="gr-around" aria-label="探索关联">
       <template v-if="selectedNode">
-        <strong>{{ selectedNode.label }}</strong>
-        <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); incrementalExpandSelectedNode()">展开全部直接关联</button>
-        <small v-if="loadingNeighbors">正在查询关联…</small>
-        <small v-else-if="neighborFailed">查询失败，可重试展开。</small>
-        <small v-else-if="!unmergedRelationGroups.length">暂无更多可见关联</small>
-        <button v-for="group in unmergedRelationGroups" v-else :key="group.relationType"
+        <strong v-if="aroundMenuMulti">已选 {{ selectionIds.length }} 个对象</strong>
+        <strong v-else>{{ selectedNode.label }}</strong>
+        <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); incrementalExpandSelectedNode()">
+          {{ aroundMenuMulti ? `展开全部直接关联（${selectionIds.length} 个起点 · 1 跳）` : '展开全部直接关联' }}
+        </button>
+        <small v-if="aroundMenuMulti ? loadingMultiNeighbors : loadingNeighbors">正在查询关联…</small>
+        <small v-else-if="aroundMenuMulti ? multiNeighborFailed : neighborFailed">查询失败，可重试展开。</small>
+        <small v-else-if="!aroundMenuGroupSuppressed && !aroundRelationGroups.length">暂无更多可见关联</small>
+        <button v-for="group in aroundRelationGroups" v-else :key="group.relationType"
           :disabled="runningQuery" @click="aroundMenu?.hidePopover(); mergeRelationGroup(group.relationType)">
-          {{ group.label }} <span>{{ group.edges.length }} 条</span>
+          {{ group.label }} <span>{{ group.count }} 条</span>
         </button>
         <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); openExpandParam()">按关系与跳数展开…</button>
-        <button v-if="canvasGraph.nodes.length > 1 && canvasGraph.nodes.some(n => n.id === selectedNodeId)"
-          @click="aroundMenu?.hidePopover(); removeSelectedNodeFromSubgraph()">移出子图</button>
+        <button v-if="canvasGraph.nodes.length > 1 && (aroundMenuMulti ? selectionIds.length > 0 : canvasGraph.nodes.some(n => n.id === selectedNodeId))"
+          @click="aroundMenu?.hidePopover(); aroundMenuMulti ? removeSelectionFromSubgraph() : removeSelectedNodeFromSubgraph()">移出子图</button>
       </template>
     </div>
 
@@ -2967,6 +2976,13 @@ const showBulkSelectionBar = computed(
 const annotationDraftText = ref('')
 const loadingNeighbors = ref(false)
 const probedNeighborGraph = shallowRef<GraphData | null>(null)
+const aroundMenuMulti = ref(false)
+const multiProbedNeighborGraph = shallowRef<GraphData | null>(null)
+const multiNeighborFailed = ref(false)
+const loadingMultiNeighbors = ref(false)
+const multiProbeKey = ref('')
+let multiProbeSeq = 0
+let multiProbeAbort: AbortController | null = null
 
 // Export to OSS Object Set
 const exportBarOpen = ref(false)
@@ -3084,12 +3100,24 @@ function expandBlockReason(id?: string) {
   return ''
 }
 const expandUnavailableReason = computed(() => expandBlockReason())
+const expandSeedChipIds = computed(() => {
+  const canvasIds = new Set(canvasGraph.value.nodes.map(n => n.id))
+  return expandSeedIds.value.filter(id => canvasIds.has(id))
+})
+const expandRequestSeedIds = computed(() => {
+  const canvasIds = new Set(canvasGraph.value.nodes.map(n => n.id))
+  const seeds = expandSeedIds.value.filter(id => canvasIds.has(id))
+  if (seeds.length) return seeds
+  return primarySeedId.value && canvasIds.has(primarySeedId.value) ? [primarySeedId.value] : []
+})
 const expandParamSeedText = computed(() => {
-  const ids = expandSeedIds.value.length
+  const canvasIds = new Set(canvasGraph.value.nodes.map(n => n.id))
+  const ids = (expandSeedIds.value.length
     ? expandSeedIds.value
     : selectedNodeId.value
       ? [selectedNodeId.value]
       : []
+  ).filter(id => canvasIds.has(id))
   return ids.length ? ids.map(id => nodeDisplayLabel(id)).join('、') : '未选择'
 })
 const pickingHintText = computed(() => {
@@ -3773,6 +3801,60 @@ const unmergedRelationGroups = computed(() => {
   return Array.from(byRel.values())
 })
 
+const aroundMenuSeedIds = computed<string[]>(() =>
+  aroundMenuMulti.value
+    ? selectionIds.value.slice()
+    : selectedNodeId.value
+      ? [selectedNodeId.value]
+      : []
+)
+
+const aroundMenuGroupSuppressed = computed(
+  () => aroundMenuMulti.value && selectionIds.value.length > 50
+)
+
+const multiRelationGroups = computed(() => {
+  if (!multiProbedNeighborGraph.value || !selectionIds.value.length) return []
+  const seedSet = new Set(selectionIds.value)
+  const existingEdgeIds = new Set(canvasGraph.value.edges.map(e => e.id))
+  const byRel = new Map<
+    string,
+    { relationType: string; label: string; edges: GraphEdge[]; peerIds: Set<string> }
+  >()
+  for (const e of multiProbedNeighborGraph.value.edges) {
+    if (!seedSet.has(e.from) && !seedSet.has(e.to)) continue
+    if (existingEdgeIds.has(e.id)) continue
+    const peer = seedSet.has(e.from) ? e.to : e.from
+    const grp = byRel.get(e.relationType) ?? {
+      relationType: e.relationType,
+      label: e.label || relationLabel(e.relationType),
+      edges: [],
+      peerIds: new Set<string>()
+    }
+    grp.edges.push(e)
+    grp.peerIds.add(peer)
+    byRel.set(e.relationType, grp)
+  }
+  return Array.from(byRel.values()).map(grp => ({
+    relationType: grp.relationType,
+    label: grp.label,
+    edges: grp.edges,
+    count: grp.peerIds.size
+  }))
+})
+
+const aroundRelationGroups = computed(() => {
+  if (aroundMenuMulti.value) {
+    return aroundMenuGroupSuppressed.value ? [] : multiRelationGroups.value
+  }
+  return unmergedRelationGroups.value.map(grp => ({
+    relationType: grp.relationType,
+    label: grp.label,
+    edges: grp.edges,
+    count: grp.edges.length
+  }))
+})
+
 // Palantir Vertex Property Histogram Computation over Canvas Nodes
 interface HistogramBucket {
   id: string
@@ -4435,6 +4517,8 @@ function restoreSelection() {
     return
   }
   selectionIds.value = surviving
+  if (surviving.length < 2) aroundMenuMulti.value = false
+  resetMultiNeighborProbe()
   syncAnnotationDraft()
 }
 
@@ -4591,6 +4675,8 @@ function exitToFactCanvas() {
 function clearNodeSelection() {
   aroundMenu.value?.hidePopover()
   selectionIds.value = []
+  aroundMenuMulti.value = false
+  resetMultiNeighborProbe()
   bulkBarDismissed.value = false
   inspectorRuleExpanded.value = false
   inspectorNoteEditing.value = false
@@ -4846,15 +4932,22 @@ function onVerifyMenuPick(mode: VerifyMode) {
   onVerifyClick(mode)
 }
 
-function showAround(event: MouseEvent, id: string) {
+function showAround(event: MouseEvent, id: string, options: { forceSingle?: boolean } = {}) {
   if (picking.value) return
   const reason = expandBlockReason(id)
   if (reason) {
     flashVerifyHint(reason)
     return
   }
-  if (id !== selectedNodeId.value) selectNode(id)
-  else if (neighborFailed.value || overview.value?.initialGraph?.truncated) void probeSelectedNodeNeighbors(id)
+  const multi = !options.forceSingle && selectionIds.value.length >= 2 && selectionIds.value.includes(id)
+  aroundMenuMulti.value = multi
+  if (multi) {
+    ensureMultiNeighborProbe(selectionIds.value.slice())
+  } else if (id !== selectedNodeId.value) {
+    selectNode(id)
+  } else if (neighborFailed.value || overview.value?.initialGraph?.truncated) {
+    void probeSelectedNodeNeighbors(id)
+  }
   const menu = aroundMenu.value
   if (!menu) return
   const rect = (event.currentTarget as Element).getBoundingClientRect()
@@ -4873,16 +4966,24 @@ function onExploreClick(event: MouseEvent) {
 
 function openExpandParam() {
   if (isSandboxMode.value) return
-  if (selectedNodeId.value) {
-    primarySeedId.value = selectedNodeId.value
-    expandSeedIds.value = [selectedNodeId.value]
+  const seeds = aroundMenuSeedIds.value.slice()
+  if (seeds.length) {
+    primarySeedId.value = seeds.at(-1) ?? seeds[0]!
+    expandSeedIds.value = seeds
     expandSourceKind.value = 'seeds'
   }
   expandParamOpen.value = true
 }
 
+function removeExpandSeed(id: string) {
+  expandSeedIds.value = expandSeedIds.value.filter(x => x !== id)
+  if (primarySeedId.value === id) {
+    primarySeedId.value = expandSeedIds.value.at(-1) ?? ''
+  }
+}
+
 function openAroundForNode(event: MouseEvent, nodeId: string) {
-  showAround(event, nodeId)
+  showAround(event, nodeId, { forceSingle: true })
 }
 
 function interfaceLabelByName(name: string): string {
@@ -5214,9 +5315,9 @@ async function appendObjectSetToCanvas(asset: ObjectSetAsset) {
   }
 }
 
-async function incrementalExpandSelectedNode() {
-  if (!selectedNodeId.value) return
-  const targetId = selectedNodeId.value
+async function incrementalExpandSelectedNode(seedIds: string[] = aroundMenuSeedIds.value) {
+  const seeds = seedIds.filter(Boolean)
+  if (!seeds.length) return
   const seq = ++querySeq
   queryAbort?.abort()
   queryAbort = new AbortController()
@@ -5225,7 +5326,7 @@ async function incrementalExpandSelectedNode() {
     const resp = await graphQuery(
       {
         mode: 'expand',
-        seedIds: [targetId],
+        seedIds: seeds,
         maxHops: 1,
         direction: 'both'
       },
@@ -5234,7 +5335,9 @@ async function incrementalExpandSelectedNode() {
     if (seq !== querySeq) return
     mergeIntoCanvas(resp.graph)
     activeMode.value = 'expand'
-    if (selectedNodeId.value === targetId) void probeSelectedNodeNeighbors(targetId)
+    if (seeds.length === 1 && selectedNodeId.value === seeds[0]) {
+      void probeSelectedNodeNeighbors(seeds[0]!)
+    }
   } catch (err) {
     if (queryAbort.signal.aborted || seq !== querySeq) return
     reportError('增量展开失败', err)
@@ -5243,19 +5346,20 @@ async function incrementalExpandSelectedNode() {
   }
 }
 
-function mergeRelationGroup(relType: string) {
-  if (!probedNeighborGraph.value || !selectedNode.value) return
-  const targetEdges = probedNeighborGraph.value.edges.filter(
-    e =>
-      e.relationType === relType &&
-      (e.from === selectedNode.value!.id || e.to === selectedNode.value!.id)
+function mergeRelationGroup(relType: string, seedIds: string[] = aroundMenuSeedIds.value) {
+  const seeds = seedIds.filter(Boolean)
+  const graph = seeds.length > 1 ? multiProbedNeighborGraph.value : probedNeighborGraph.value
+  if (!graph || !seeds.length) return
+  const seedSet = new Set(seeds)
+  const targetEdges = graph.edges.filter(
+    e => e.relationType === relType && (seedSet.has(e.from) || seedSet.has(e.to))
   )
   const peerIds = new Set<string>()
   targetEdges.forEach(e => {
     peerIds.add(e.from)
     peerIds.add(e.to)
   })
-  const targetNodes = probedNeighborGraph.value.nodes.filter(n => peerIds.has(n.id))
+  const targetNodes = graph.nodes.filter(n => peerIds.has(n.id))
   mergeIntoCanvas({ nodes: targetNodes, edges: targetEdges, truncated: false })
   activeMode.value = 'expand'
 }
@@ -5610,6 +5714,51 @@ async function probeSelectedNodeNeighbors(nodeId: string, allowPost = true) {
     if (seq === probeSeq) neighborFailed.value = true
   } finally {
     if (seq === probeSeq) loadingNeighbors.value = false
+  }
+}
+
+function resetMultiNeighborProbe() {
+  multiProbeSeq++
+  multiProbeAbort?.abort()
+  multiProbeAbort = null
+  multiProbeKey.value = ''
+  multiProbedNeighborGraph.value = null
+  multiNeighborFailed.value = false
+  loadingMultiNeighbors.value = false
+}
+
+function ensureMultiNeighborProbe(seedIds: string[]) {
+  if (seedIds.length < 2 || seedIds.length > 50) return
+  const key = seedIds.join('|')
+  if (multiProbeKey.value === key && (multiProbedNeighborGraph.value || loadingMultiNeighbors.value)) {
+    return
+  }
+  void probeMultiSelectedNeighbors(seedIds)
+}
+
+async function probeMultiSelectedNeighbors(seedIds: string[]) {
+  const key = seedIds.join('|')
+  multiProbeKey.value = key
+  multiNeighborFailed.value = false
+  multiProbedNeighborGraph.value = null
+  const seq = ++multiProbeSeq
+  multiProbeAbort?.abort()
+  multiProbeAbort = new AbortController()
+  loadingMultiNeighbors.value = true
+  try {
+    const resp = await graphQuery(
+      { mode: 'expand', seedIds: seedIds.slice(), maxHops: 1, direction: 'both' },
+      multiProbeAbort.signal
+    )
+    if (seq !== multiProbeSeq) return
+    multiProbedNeighborGraph.value = resp.graph
+  } catch {
+    if (seq === multiProbeSeq) {
+      multiNeighborFailed.value = true
+      multiProbedNeighborGraph.value = null
+    }
+  } finally {
+    if (seq === multiProbeSeq) loadingMultiNeighbors.value = false
   }
 }
 
@@ -6143,6 +6292,8 @@ function resetSplitterHeight() {
 function applyNodeSelection(nextIds: string[]) {
   const prevPrimary = selectedNodeId.value
   selectionIds.value = nextIds
+  aroundMenuMulti.value = false
+  resetMultiNeighborProbe()
   const primary = nextIds.at(-1) ?? ''
   if (primary !== prevPrimary) {
     aroundMenu.value?.hidePopover()
@@ -6428,8 +6579,9 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
           : `起点 ${(req.seedIds ?? []).join(', ') || primarySeedId.value}`
         statusNotice.value = `邻域构图已重绘（${seedDesc} · ${req.maxHops ?? maxHops.value} 跳 · ${selectedRelations.value.length} 类关系）：实时生成 ${resp.graph.nodes.length} 个节点、${resp.graph.edges.length} 条有向边`
       }
-      if (req.seedIds?.[0] && resp.graph.nodes.some(n => n.id === req.seedIds![0])) {
-        selectNode(req.seedIds[0])
+      const singleSeed = req.seedIds?.length === 1 ? req.seedIds[0] : undefined
+      if (singleSeed && resp.graph.nodes.some(n => n.id === singleSeed)) {
+        selectNode(singleSeed)
       }
     }
     if (req.mode !== 'expand') {
@@ -6466,11 +6618,7 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
         maxHops: maxHops.value
       }
     }
-    const seeds = expandSeedIds.value.length
-      ? expandSeedIds.value
-      : primarySeedId.value
-        ? [primarySeedId.value]
-        : []
+    const seeds = expandRequestSeedIds.value
     return {
       mode: 'expand',
       seedIds: seeds,
@@ -7031,11 +7179,7 @@ function executeExpand() {
     })
     return
   }
-  const seeds = expandSeedIds.value.length
-    ? expandSeedIds.value
-    : primarySeedId.value
-      ? [primarySeedId.value]
-      : []
+  const seeds = expandRequestSeedIds.value
   void runQuery({
     mode: 'expand',
     seedIds: seeds,
@@ -8922,6 +9066,47 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
   font-size: 11.5px;
   white-space: nowrap;
+}
+
+.gr-pb-seed-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.gr-pb-seed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 7px;
+  border-radius: 5px;
+  background: var(--gr-surface-low);
+  border: 1px solid var(--gr-border);
+  font-family: var(--gr-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gr-ink);
+}
+
+.gr-pb-seed-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gr-faint);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gr-border);
+    color: var(--gr-ink);
+  }
 }
 
 .gr-pb-combo {

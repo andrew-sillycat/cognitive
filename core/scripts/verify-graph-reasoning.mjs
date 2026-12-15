@@ -159,10 +159,18 @@ try {
   const pageErrors = []
   const guardedMutations = []
   let queryRequestCount = 0
+  const queryRequestBodies = []
   let guardGetOnly = true
   page.on('pageerror', err => pageErrors.push(err.message))
   page.on('request', req => {
-    if (req.method() === 'POST' && req.url().includes('/graph-reasoning/query')) queryRequestCount++
+    if (req.method() === 'POST' && req.url().includes('/graph-reasoning/query')) {
+      queryRequestCount++
+      try {
+        queryRequestBodies.push(JSON.parse(req.postData() || '{}'))
+      } catch {
+        queryRequestBodies.push(null)
+      }
+    }
     if (guardGetOnly && req.url().includes('/api/') && req.method() !== 'GET') {
       guardedMutations.push(`${req.method()} ${req.url()}`)
     }
@@ -1391,6 +1399,145 @@ try {
   assert.notEqual(darkBulkBarBg, 'rgb(255, 255, 255)', `暗色主题下浮动操作条背景不得保持白色，实际为 ${darkBulkBarBg}`)
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
   await delay(80)
+
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.goto(`${uiOrigin}/#/cognitive/graph`)
+  await page.reload()
+  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await grNode('ORG-A').waitFor()
+  const exploreToolbarBtn = page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true })
+  const isQueryPost = req => req.method() === 'POST' && req.url().includes('/graph-reasoning/query')
+  const waitNodeGrowthBeyond = async previous => {
+    await page.waitForFunction(
+      count => document.querySelectorAll('.gr-svg .gr-node-card').length > count,
+      previous
+    )
+  }
+  const clearCanvasSelection = async () => {
+    const box = await page.locator('.gr-svg-scroll').boundingBox()
+    assert.ok(box, 'Expected SVG canvas before S2c-2 selection reset')
+    await page.mouse.click(box.x + 14, box.y + 14)
+  }
+
+  await clearCanvasSelection()
+  await grNode('ORG-A').click()
+  await exploreToolbarBtn.click()
+  await page.locator('.gr-around').waitFor()
+  assert.equal(
+    await page.locator('.gr-around strong', { hasText: '已选' }).count(),
+    0,
+    '单选探索关联菜单不得出现「已选 N 个对象」标题'
+  )
+  assert.equal(
+    await page.locator('.gr-around').getByRole('button', { name: '展开全部直接关联', exact: true }).count(),
+    1,
+    '单选探索关联菜单必须保留「展开全部直接关联」'
+  )
+  await page.keyboard.press('Escape')
+  await page.locator('.gr-around').waitFor({ state: 'hidden' })
+
+  await grNode('ORG-B').click({ modifiers: ['Shift'] })
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 2, 'S2c-2 多选用例必须选中两个对象')
+  const probeReqPromise = page.waitForRequest(isQueryPost)
+  const probeRespPromise = page.waitForResponse(r => r.request().method() === 'POST' && r.url().includes('/graph-reasoning/query'))
+  await exploreToolbarBtn.click()
+  const probeBody = (await probeReqPromise).postDataJSON()
+  await probeRespPromise
+  assert.deepEqual(
+    [...(probeBody?.seedIds ?? [])].sort(),
+    ['ORG-A', 'ORG-B'],
+    '多选菜单关系分组统计必须一次查询覆盖全部选中对象'
+  )
+  assert.equal(probeBody?.maxHops, 1, '多选菜单关系分组统计必须使用 1 跳')
+  await page.locator('.gr-around strong', { hasText: '已选 2 个对象' }).waitFor()
+  const expandAllBtn = page.locator('.gr-around').getByRole('button', { name: '展开全部直接关联（2 个起点 · 1 跳）', exact: true })
+  await expandAllBtn.waitFor()
+  const beforeExpandCount = await page.locator('.gr-svg .gr-node-card').count()
+  const bodiesBeforeExpand = queryRequestBodies.length
+  const expandReqPromise = page.waitForRequest(isQueryPost)
+  await expandAllBtn.click()
+  const expandBody = (await expandReqPromise).postDataJSON()
+  await waitNodeGrowthBeyond(beforeExpandCount)
+  assert.deepEqual(
+    [...(expandBody?.seedIds ?? [])].sort(),
+    ['ORG-A', 'ORG-B'],
+    '多选展开全部直接关联必须把全部选中对象作为起点'
+  )
+  assert.equal(queryRequestBodies.length - bodiesBeforeExpand, 1, '多选展开全部直接关联只能发一次查询请求')
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 2, '展开后原来选中的两个对象必须保持选中')
+  assert.ok(await nodeIsSelected('ORG-A'), '展开后 ORG-A 必须仍处于选中状态')
+  assert.ok(await nodeIsSelected('ORG-B'), '展开后 ORG-B 必须仍处于选中状态')
+
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+  await page.waitForFunction(
+    count => document.querySelectorAll('.gr-svg .gr-node-card').length === count,
+    beforeExpandCount
+  )
+  const hydratedRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/graphs?id=GRAPH_QINGCHUAN_RING_DD`)
+  assert.equal(hydratedRes.status, 200, 'S2c-2 用例必须能读取当前子图实例')
+  const hydratedJson = await hydratedRes.json()
+  const oracleRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/query`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mode: 'expand', seedIds: ['ORG-A', 'ORG-B'], maxHops: 1, direction: 'both' })
+  })
+  assert.equal(oracleRes.status, 200, 'S2c-2 用例必须能独立查询多起点邻域')
+  const oracleGraph = await oracleRes.json()
+  const oracleSeedSet = new Set(['ORG-A', 'ORG-B'])
+  const hydratedNodeIds = new Set((hydratedJson.hydrated?.nodes ?? []).map(n => n.id))
+  const hydratedEdgeIds = new Set((hydratedJson.hydrated?.edges ?? []).map(e => e.id))
+  const oracleGroups = new Map()
+  for (const edge of oracleGraph.graph?.edges ?? []) {
+    if (!oracleSeedSet.has(edge.from) && !oracleSeedSet.has(edge.to)) continue
+    if (hydratedEdgeIds.has(edge.id)) continue
+    const peer = oracleSeedSet.has(edge.from) ? edge.to : edge.from
+    const group = oracleGroups.get(edge.relationType) ?? {
+      label: edge.label || edge.relationType,
+      peers: new Set()
+    }
+    group.peers.add(peer)
+    oracleGroups.set(edge.relationType, group)
+  }
+  const focusGroup = Array.from(oracleGroups.values())
+    .map(group => ({ ...group, newPeers: Array.from(group.peers).filter(id => !hydratedNodeIds.has(id)) }))
+    .find(group => group.peers.size > 0 && group.newPeers.length > 0)
+  assert.ok(focusGroup, '多起点邻域必须存在包含新对象的关系分组用于校验')
+  await exploreToolbarBtn.click()
+  await page.locator('.gr-around strong', { hasText: '已选 2 个对象' }).waitFor()
+  const focusGroupBtn = page.locator('.gr-around button').filter({ hasText: focusGroup.label }).first()
+  await focusGroupBtn.waitFor()
+  assert.ok(
+    (await focusGroupBtn.innerText()).includes(`${focusGroup.peers.size} 条`),
+    `关系分组「${focusGroup.label}」数量必须等于两个起点在该关系上去重后的关联数 ${focusGroup.peers.size}`
+  )
+  const beforeGroupMerge = await page.locator('.gr-svg .gr-node-card').count()
+  await focusGroupBtn.click()
+  await waitNodeGrowthBeyond(beforeGroupMerge)
+  for (const id of focusGroup.newPeers) {
+    assert.ok(await grNode(id).count(), `点击关系分组后新关联对象 ${id} 必须并入画布`)
+  }
+
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+  await page.waitForFunction(
+    count => document.querySelectorAll('.gr-svg .gr-node-card').length === count,
+    beforeGroupMerge
+  )
+  await exploreToolbarBtn.click()
+  await page.locator('.gr-around strong', { hasText: '已选 2 个对象' }).waitFor()
+  await page.locator('.gr-around').getByRole('button', { name: '按关系与跳数展开…', exact: true }).click()
+  const multiSeedBar = page.locator('.gr-param-bar')
+  await multiSeedBar.getByRole('group', { name: '展开跳数上限' }).waitFor()
+  assert.equal(await multiSeedBar.locator('.gr-pb-seed-chip').count(), 2, '多选参数条起点必须显示两个标签')
+  await multiSeedBar.getByRole('button', { name: '移除起点 ORG-A', exact: true }).click()
+  assert.equal(await multiSeedBar.locator('.gr-pb-seed-chip').count(), 1, '移除一个起点标签后必须只剩一个')
+  const bodiesBeforeParamExpand = queryRequestBodies.length
+  const paramExpandReqPromise = page.waitForRequest(isQueryPost)
+  await multiSeedBar.getByRole('button', { name: '▷ 展开', exact: true }).click()
+  const paramExpandBody = (await paramExpandReqPromise).postDataJSON()
+  assert.deepEqual(paramExpandBody?.seedIds, ['ORG-B'], '移除 ORG-A 标签后参数条展开只能以剩余起点查询')
+  assert.equal(queryRequestBodies.length - bodiesBeforeParamExpand, 1, '参数条多起点展开只能发一次查询请求')
 
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
   console.log('Graph Reasoning V2 (渐进减负 + 现状查证/情景推演三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
