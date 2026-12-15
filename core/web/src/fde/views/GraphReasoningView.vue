@@ -334,7 +334,7 @@
               role="tab"
               class="gr-rail-icon-btn"
               aria-label="底稿"
-              :aria-selected="leftTab === 'library'"
+              :aria-selected="!leftRailCollapsed && leftTab === 'library'"
               :class="{ active: leftTab === 'library' }"
               :ref="el => setRailTabButton('library', el)"
               @click="selectLeftTab('library')"
@@ -351,7 +351,7 @@
               role="tab"
               class="gr-rail-icon-btn"
               aria-label="筛选"
-              :aria-selected="leftTab === 'histogram'"
+              :aria-selected="!leftRailCollapsed && leftTab === 'histogram'"
               :class="{ active: leftTab === 'histogram' }"
               :ref="el => setRailTabButton('histogram', el)"
               @click="selectLeftTab('histogram')"
@@ -365,8 +365,42 @@
               type="button"
               role="tab"
               class="gr-rail-icon-btn"
+              aria-label="模板"
+              :aria-selected="!leftRailCollapsed && leftTab === 'templates'"
+              :class="{ active: leftTab === 'templates' }"
+              :ref="el => setRailTabButton('templates', el)"
+              @click="selectLeftTab('templates')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M4 9h16M9 9v11" />
+              </svg>
+              <span>模板</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn"
+              aria-label="图例"
+              :aria-selected="!leftRailCollapsed && leftTab === 'legend'"
+              :class="{ active: leftTab === 'legend' }"
+              :ref="el => setRailTabButton('legend', el)"
+              @click="selectLeftTab('legend')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h10M4 12h10M4 18h10" />
+                <circle cx="18.5" cy="6" r="1.6" />
+                <circle cx="18.5" cy="12" r="1.6" />
+                <circle cx="18.5" cy="18" r="1.6" />
+              </svg>
+              <span>图例</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn"
               aria-label="分析"
-              :aria-selected="leftTab === 'compute'"
+              :aria-selected="!leftRailCollapsed && leftTab === 'compute'"
               :class="{ active: leftTab === 'compute' }"
               :ref="el => setRailTabButton('compute', el)"
               @click="selectLeftTab('compute')"
@@ -398,7 +432,7 @@
 
         <div v-if="!leftRailCollapsed" class="gr-rail-panel">
           <header class="gr-rail-panel-head">
-            <h2>{{ leftTab === 'library' ? '底稿库' : leftTab === 'histogram' ? '筛选对象' : '分析' }}</h2>
+            <h2>{{ railPanelTitle }}</h2>
             <button
               type="button"
               class="gr-rail-panel-close"
@@ -522,9 +556,6 @@
         <!-- Left Tab 2: Palantir Vertex Property Histogram Filter -->
         <template v-else-if="leftTab === 'histogram'">
           <div class="gr-rail-scroll">
-            <div class="gr-rail-head">
-              <h2>筛选画布对象</h2>
-            </div>
             <p class="gr-hint">
               {{ canvasGraph.nodes.length ? '匹配任一条件的对象都会选中，操作可撤销。' : '先在画布中添加对象。' }}
             </p>
@@ -577,6 +608,95 @@
               </div>
             </div>
           </footer>
+        </template>
+
+        <template v-else-if="leftTab === 'templates'">
+          <div class="gr-rail-scroll">
+            <p v-if="!templateGraphs.length" class="gr-hint">
+              可将常用多跳排查规则保存为参数化模板，一键套用到任意目标主体。
+            </p>
+            <div v-else class="gr-lib-cards">
+              <div v-for="tpl in templateGraphs" :key="tpl.id" class="gr-tpl-card">
+                <div class="gr-lib-card-top">
+                  <strong>❖ {{ tpl.name }}</strong>
+                  <code>v{{ tpl.revision }}</code>
+                </div>
+                <small>
+                  起点 · {{ templateContractLabel(tpl.template) }} ·
+                  展开 {{ tpl.template?.maxHops || 2 }} 跳 · {{ tpl.edgeCount }} 条关系
+                </small>
+                <div class="gr-tpl-apply">
+                  <select
+                    :aria-label="`选择套用模板 ${tpl.name} 的根对象`"
+                    :value="templateTargetMap[tpl.id] || defaultRootForTemplate(tpl.template)"
+                    @change="templateTargetMap[tpl.id] = ($event.target as HTMLSelectElement).value"
+                  >
+                    <option
+                      v-for="cand in nodesForTemplate(tpl.template)"
+                      :key="cand.id"
+                      :value="cand.id"
+                    >
+                      {{ cand.id }} · {{ cand.label }} ({{ shortTypeLabel(cand.entityType) }})
+                    </option>
+                  </select>
+                  <button
+                    type="button"
+                    class="gr-action-btn compact"
+                    :disabled="hydratingGraph"
+                    @click="applyGraphTemplate(tpl)"
+                  >
+                    套用
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <template v-else-if="leftTab === 'legend'">
+          <div class="gr-rail-scroll">
+            <div class="gr-legend-section">
+              <span class="gr-section-kicker">对象类型与颜色</span>
+              <p v-if="!legendEntityTypes.length" class="gr-hint">画布中暂无对象。</p>
+              <div v-else class="gr-legend-rows">
+                <span v-for="et in legendEntityTypes" :key="et.key" class="gr-legend-row">
+                  <i class="dot" :style="{ background: entityColor(et.key) }" />
+                  {{ et.label }}
+                  <code>{{ et.count }}</code>
+                </span>
+              </div>
+            </div>
+            <div class="gr-legend-section">
+              <span class="gr-section-kicker">关系线型</span>
+              <div class="gr-legend-rows">
+                <span class="gr-legend-row">
+                  <i class="line solid" />
+                  实控 / 授信关联
+                </span>
+                <span class="gr-legend-row">
+                  <i class="line dashed" />
+                  对外担保 / 互保环
+                </span>
+              </div>
+            </div>
+            <div class="gr-legend-section">
+              <span class="gr-section-kicker">节点状态标记</span>
+              <div class="gr-legend-rows">
+                <span class="gr-legend-row">
+                  <i class="marker risk" />
+                  风险点（命中风控规则）
+                </span>
+                <span class="gr-legend-row">
+                  <i class="marker note" />
+                  研判批注
+                </span>
+                <span class="gr-legend-row">
+                  <i class="marker pending" />
+                  待并入预览（沙箱情景虚线框）
+                </span>
+              </div>
+            </div>
+          </div>
         </template>
 
         <!-- Left Tab 3: Two-Stage Progressive Analysis (What-Is Fact Verification vs What-If Stress Sandbox) -->
@@ -2525,21 +2645,31 @@ const errorTitle = ref('请求未完成')
 const errorMsg = ref('')
 const statusNotice = ref('')
 
-const leftTab = ref<'library' | 'histogram' | 'compute'>('library')
+const leftTab = ref<'library' | 'histogram' | 'templates' | 'legend' | 'compute'>('library')
 const leftRailCollapsed = ref(false)
 
-function selectLeftTab(tab: 'library' | 'histogram' | 'compute') {
+function selectLeftTab(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'compute') {
   leftTab.value = tab
   leftRailCollapsed.value = false
 }
 
-const railTabButtonEls: Record<'library' | 'histogram' | 'compute', HTMLButtonElement | null> = {
+const railPanelTitle = computed(() => {
+  if (leftTab.value === 'library') return `底稿库（${instanceGraphs.value.length}）`
+  if (leftTab.value === 'histogram') return '筛选对象'
+  if (leftTab.value === 'templates') return '模板'
+  if (leftTab.value === 'legend') return '图例'
+  return '分析'
+})
+
+const railTabButtonEls: Record<'library' | 'histogram' | 'templates' | 'legend' | 'compute', HTMLButtonElement | null> = {
   library: null,
   histogram: null,
+  templates: null,
+  legend: null,
   compute: null,
 }
 
-function setRailTabButton(tab: 'library' | 'histogram' | 'compute', el: Element | ComponentPublicInstance | null) {
+function setRailTabButton(tab: 'library' | 'histogram' | 'templates' | 'legend' | 'compute', el: Element | ComponentPublicInstance | null) {
   railTabButtonEls[tab] = el instanceof HTMLButtonElement ? el : null
 }
 
@@ -7563,6 +7693,85 @@ onBeforeUnmount(() => {
   color: var(--gr-faint);
 }
 
+.gr-legend-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--gr-border);
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.gr-legend-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-legend-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--gr-ink);
+
+  code {
+    margin-left: auto;
+    font-family: var(--gr-mono);
+    font-size: 11px;
+    color: var(--gr-faint);
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+    flex: none;
+  }
+
+  .line {
+    width: 18px;
+    display: inline-block;
+    flex: none;
+
+    &.dashed {
+      border-top: 2px dashed var(--gr-danger);
+    }
+
+    &.solid {
+      border-top: 2px solid #2563eb;
+    }
+  }
+
+  .marker {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    flex: none;
+    border-radius: 50%;
+
+    &.risk {
+      background: var(--gr-danger);
+    }
+
+    &.note {
+      background: #fcd34d;
+      border-radius: 2px;
+    }
+
+    &.pending {
+      background: transparent;
+      border: 1.5px dashed var(--gr-amber);
+      border-radius: 2px;
+    }
+  }
+}
+
 /* Draggable Horizontal Split Resizer */
 .gr-split-resizer {
   flex: none;
@@ -8720,8 +8929,58 @@ onBeforeUnmount(() => {
   }
 
   .gr-left-rail {
+    flex-direction: column;
     border-right: 0;
     border-bottom: 1px solid var(--gr-border);
+
+    &.is-collapsed {
+      border-bottom: 0;
+    }
+  }
+
+  .gr-rail-icons {
+    flex: 0 0 auto;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px;
+    border-right: 0;
+  }
+
+  .gr-left-rail:not(.is-collapsed) .gr-rail-icons {
+    border-bottom: 1px solid var(--gr-border);
+  }
+
+  .gr-rail-tablist {
+    flex-direction: row;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .gr-rail-icon-btn {
+    flex: 0 0 auto;
+    width: auto;
+    height: 50px;
+    flex-direction: row;
+    gap: 5px;
+    padding: 0 10px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+
+    &.active {
+      border-left-color: transparent;
+      border-bottom-color: var(--gr-primary);
+    }
+  }
+
+  .gr-rail-collapse {
+    flex: 0 0 auto;
+    width: auto;
+    height: 50px;
+    margin-top: 0;
+    margin-left: auto;
+    padding: 0 10px;
   }
 
   .gr-rail-panel {
