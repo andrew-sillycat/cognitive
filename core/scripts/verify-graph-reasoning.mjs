@@ -197,7 +197,7 @@ try {
 
   // 1. Initial GET-only load & Fact Mode Visual Purity (CE-4, CE-6)
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
-  await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
   await page.getByText('v1 · 已保存').waitFor()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').waitFor()
   await page.locator('.gr-svg .gr-node-risk-dot').first().waitFor()
@@ -275,7 +275,7 @@ try {
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
   await nav.waitFor()
-  assert.equal(await nav.getByRole('link', { name: '图谱推演', exact: true }).getAttribute('aria-current'), 'page')
+  assert.equal(await nav.getByRole('link', { name: '关联分析', exact: true }).getAttribute('aria-current'), 'page')
   await page.keyboard.press('Escape')
   await nav.waitFor({ state: 'hidden' })
   await checkNoOverflow('desktop-1366-initial')
@@ -460,7 +460,7 @@ try {
   guardedMutations.length = 0
   guardGetOnly = true
   await page.reload()
-  await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
   assert.deepEqual(guardedMutations, [], 'Reloading /#/cognitive/graph must be strictly GET-only')
   guardGetOnly = false
 
@@ -528,7 +528,7 @@ try {
 
   guardedMutations.length = 0
   guardGetOnly = true
-  await page.getByRole('link', { name: '在图谱推演分析', exact: true }).click()
+  await page.getByRole('link', { name: '在关联分析中打开', exact: true }).click()
   await page.getByText(/已从对象集工作台带入：互保闭环风险主体集 · v1/).waitFor()
   assert.deepEqual(guardedMutations, [], 'Navigating from Object Sets to Graph Reasoning must remain GET-only until user runs expand')
   guardGetOnly = false
