@@ -325,37 +325,91 @@
 
     <!-- 2. Main 3-Column Full-Bleed Workbench Body -->
     <div v-else-if="overview" class="gr-workbench" :class="{ vacant: !selectedNode }">
-      <!-- LEFT COLUMN (280px): 3-Tab Rail (子图库 | 筛选 | 分析) -->
-      <aside class="gr-left-rail" aria-label="子图管理与推演控制栏">
-        <div class="gr-rail-tabs" role="tablist" aria-label="左栏工具面板">
+      <!-- LEFT COLUMN: icon rail + collapsible context panel (底稿 | 筛选 | 分析) -->
+      <aside class="gr-left-rail" :class="{ 'is-collapsed': leftRailCollapsed }" aria-label="子图管理与推演控制栏">
+        <div class="gr-rail-icons">
+          <div class="gr-rail-tablist" role="tablist" aria-label="左栏工具面板">
+            <button
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn"
+              aria-label="底稿"
+              :aria-selected="leftTab === 'library'"
+              :class="{ active: leftTab === 'library' }"
+              :ref="el => setRailTabButton('library', el)"
+              @click="selectLeftTab('library')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h7l4 4v14H7z" />
+                <path d="M14 3v4h4" />
+                <path d="M10 12h6M10 16h6" />
+              </svg>
+              <span>底稿</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn"
+              aria-label="筛选"
+              :aria-selected="leftTab === 'histogram'"
+              :class="{ active: leftTab === 'histogram' }"
+              :ref="el => setRailTabButton('histogram', el)"
+              @click="selectLeftTab('histogram')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 5h16l-6 7v6l-4 2v-8z" />
+              </svg>
+              <span>筛选</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="gr-rail-icon-btn"
+              aria-label="分析"
+              :aria-selected="leftTab === 'compute'"
+              :class="{ active: leftTab === 'compute' }"
+              :ref="el => setRailTabButton('compute', el)"
+              @click="selectLeftTab('compute')"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="18" r="2.2" />
+                <circle cx="17" cy="6" r="2.2" />
+                <circle cx="18" cy="17" r="2.2" />
+                <path d="M8 16.4 15 7.6M8.2 18h7.6" />
+              </svg>
+              <span>分析</span>
+            </button>
+          </div>
           <button
             type="button"
-            role="tab"
-            :aria-selected="leftTab === 'library'"
-            :class="{ active: leftTab === 'library' }"
-            @click="leftTab = 'library'"
+            class="gr-rail-collapse"
+            :aria-label="leftRailCollapsed ? '展开面板' : '收起面板'"
+            :aria-expanded="!leftRailCollapsed"
+            @click="leftRailCollapsed = !leftRailCollapsed"
           >
-            子图库 ({{ savedGraphs.length }})
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="leftTab === 'histogram'"
-            :class="{ active: leftTab === 'histogram' }"
-            @click="leftTab = 'histogram'"
-          >
-            筛选
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="leftTab === 'compute'"
-            :class="{ active: leftTab === 'compute' }"
-            @click="leftTab = 'compute'"
-          >
-            分析
+            <svg v-if="!leftRailCollapsed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 6l-5 6 5 6M19 6l-5 6 5 6" />
+            </svg>
+            <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 6l5 6-5 6M5 6l5 6-5 6" />
+            </svg>
           </button>
         </div>
+
+        <div v-if="!leftRailCollapsed" class="gr-rail-panel">
+          <header class="gr-rail-panel-head">
+            <h2>{{ leftTab === 'library' ? '底稿库' : leftTab === 'histogram' ? '筛选对象' : '分析' }}</h2>
+            <button
+              type="button"
+              class="gr-rail-panel-close"
+              aria-label="关闭面板"
+              @click="closeRailPanel"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </header>
 
         <!-- Left Tab 1: Saved Subgraph Instances & Parameterized Templates -->
         <div v-if="leftTab === 'library'" class="gr-rail-scroll">
@@ -1088,6 +1142,7 @@
             </div>
           </footer>
         </template>
+        </div>
       </aside>
 
       <!-- CENTER COLUMN: Vertex Incremental Canvas Toolbar + Directed SVG + Saved Scenarios & Evidence -->
@@ -2338,6 +2393,7 @@
 
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
+import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import GraphObjectPicker from '../components/GraphObjectPicker.vue'
@@ -2470,6 +2526,29 @@ const errorMsg = ref('')
 const statusNotice = ref('')
 
 const leftTab = ref<'library' | 'histogram' | 'compute'>('library')
+const leftRailCollapsed = ref(false)
+
+function selectLeftTab(tab: 'library' | 'histogram' | 'compute') {
+  leftTab.value = tab
+  leftRailCollapsed.value = false
+}
+
+const railTabButtonEls: Record<'library' | 'histogram' | 'compute', HTMLButtonElement | null> = {
+  library: null,
+  histogram: null,
+  compute: null,
+}
+
+function setRailTabButton(tab: 'library' | 'histogram' | 'compute', el: Element | ComponentPublicInstance | null) {
+  railTabButtonEls[tab] = el instanceof HTMLButtonElement ? el : null
+}
+
+async function closeRailPanel() {
+  leftRailCollapsed.value = true
+  await nextTick()
+  railTabButtonEls[leftTab.value]?.focus()
+}
+
 const activeMode = ref<GraphReasoningMode>('expand')
 const stageView = ref<'canvas' | 'table'>('canvas')
 const showRiskMarkers = ref(true)
@@ -3792,7 +3871,7 @@ function clearSandboxState() {
 }
 
 function enterSandboxMode() {
-  leftTab.value = 'compute'
+  selectLeftTab('compute')
   stageView.value = 'canvas'
   activeMode.value = 'simulate'
   resultsCollapsed.value = false
@@ -3992,7 +4071,7 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   clearNodeSelection()
   activeMode.value = 'expand'
   resultsCollapsed.value = true
-  leftTab.value = 'library'
+  selectLeftTab('library')
   stageView.value = 'canvas'
   expandMergeIntoCanvas.value = false
   replaceCanvas({ nodes: [], edges: [], truncated: false }, [], [], true)
@@ -4195,7 +4274,7 @@ async function submitGraphSave() {
       await openSubgraphInstance(saved.id, undefined, true)
       statusNotice.value = `已持久化保存子图实例「${saved.name} · v${saved.revision}」`
     } else {
-      leftTab.value = 'library'
+      selectLeftTab('library')
       statusNotice.value = `已保存参数化子图模板「${saved.name} · v${saved.revision}」`
     }
   } catch (err) {
@@ -4393,7 +4472,7 @@ function runSavedScenario(sc: GraphSavedScenario) {
   activeMode.value = 'simulate'
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
-  leftTab.value = 'compute'
+  selectLeftTab('compute')
   simulatedActionSpec.value = null
   shockMaxHops.value = sc.maxHops || 3
   if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
@@ -5002,7 +5081,7 @@ function switchMode(mode: GraphReasoningMode) {
   errorMsg.value = ''
   if (mode !== 'expand') {
     handoffDismissed.value = true
-    leftTab.value = 'compute'
+    selectLeftTab('compute')
   }
 }
 
@@ -5147,7 +5226,7 @@ function applyRouteQuerySelection() {
   if (linkedRouteSet.value) {
     expandSourceKind.value = 'set'
     selectedSetKey.value = `${linkedRouteSet.value.id}@${linkedRouteSet.value.revision}`
-    leftTab.value = 'compute'
+    selectLeftTab('compute')
   }
 }
 
@@ -5391,7 +5470,7 @@ function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandid
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
-  leftTab.value = 'compute'
+  selectLeftTab('compute')
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
     shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
@@ -6224,7 +6303,7 @@ onBeforeUnmount(() => {
   min-height: 0;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 312px;
+  grid-template-columns: auto minmax(0, 1fr) 312px;
   min-width: 0;
 }
 
@@ -6233,35 +6312,126 @@ onBeforeUnmount(() => {
   background: var(--gr-surface);
   border-right: 1px solid var(--gr-border);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   height: 100%;
   min-height: 0;
   overflow: hidden;
   min-width: 0;
 }
 
-.gr-rail-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.gr-rail-icons {
+  flex: 0 0 52px;
+  width: 52px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  border-right: 1px solid var(--gr-border);
+  background: var(--gr-surface);
+
+  .gr-left-rail.is-collapsed & {
+    border-right: 0;
+  }
+}
+
+.gr-rail-tablist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gr-rail-icon-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 0;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--gr-muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+
+  svg {
+    display: block;
+  }
+
+  &:hover {
+    color: var(--gr-primary);
+    background: var(--gr-surface-low);
+  }
+
+  &.active {
+    color: var(--gr-primary);
+    border-left-color: var(--gr-primary);
+    background: var(--gr-surface-low);
+  }
+}
+
+.gr-rail-collapse {
+  margin-top: auto;
+  width: 100%;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--gr-faint);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--gr-primary);
+    background: var(--gr-surface-low);
+  }
+}
+
+.gr-rail-panel {
+  width: 268px;
+  flex: 0 0 268px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--gr-surface);
+}
+
+.gr-rail-panel-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 10px 10px 12px;
   border-bottom: 1px solid var(--gr-border);
-  background: var(--gr-surface-low);
 
-  button {
-    height: 36px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: var(--gr-muted);
-    font: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
+  h2 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gr-ink);
+  }
+}
 
-    &.active {
-      background: var(--gr-surface);
-      border-bottom-color: var(--gr-primary);
-      color: var(--gr-primary-deep);
-    }
+.gr-rail-panel-close {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gr-muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--gr-primary);
+    background: var(--gr-surface-low);
   }
 }
 
@@ -8526,7 +8696,12 @@ onBeforeUnmount(() => {
 /* Container Queries */
 @container (max-width: 1180px) {
   .gr-workbench {
-    grid-template-columns: 238px minmax(0, 1fr) 248px;
+    grid-template-columns: auto minmax(0, 1fr) 248px;
+  }
+
+  .gr-rail-panel {
+    width: 236px;
+    flex-basis: 236px;
   }
 }
 
@@ -8547,6 +8722,11 @@ onBeforeUnmount(() => {
   .gr-left-rail {
     border-right: 0;
     border-bottom: 1px solid var(--gr-border);
+  }
+
+  .gr-rail-panel {
+    flex: 1 1 auto;
+    width: auto;
   }
 
   .gr-rail-scroll {

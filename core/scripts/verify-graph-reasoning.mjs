@@ -389,7 +389,7 @@ try {
     if (acceptTempDiscard) await dlg.accept()
   }
   page.on('dialog', onTempDialog)
-  await page.getByRole('tab', { name: /子图库/ }).click()
+  await page.getByRole('tab', { name: /底稿/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
   await page.getByText('v1 · 已保存').waitFor()
   acceptTempDiscard = false
@@ -451,7 +451,7 @@ try {
   await page.getByRole('button', { name: '保存版本', exact: true }).click()
   await page.getByText(/已保存子图「青川专案核查分支底稿」新版本 v2/).waitFor()
 
-  await page.getByRole('tab', { name: /子图库/ }).click()
+  await page.getByRole('tab', { name: /底稿/ }).click()
   await page.locator('#gr-inst-rev').selectOption('1')
   await page.getByText('v1 · 历史快照 (最新 v2)').waitFor()
   assert.equal(await page.getByRole('button', { name: '保存版本', exact: true }).count(), 0, '保存版本 must be hidden on historical revision')
@@ -464,7 +464,7 @@ try {
   assert.deepEqual(guardedMutations, [], 'Reloading /#/cognitive/graph must be strictly GET-only')
   guardGetOnly = false
 
-  await page.getByRole('tab', { name: /子图库/ }).click()
+  await page.getByRole('tab', { name: /底稿/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川专案核查分支底稿' }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"] .gr-node-note-icon').waitFor()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
@@ -660,7 +660,7 @@ try {
   assert.equal(restoredFocusText, '查看原件证据', 'Expected focus to return to 查看原件证据 button after Escape')
 
   // Archive user-created subgraph branch with confirmation dialog
-  await page.getByRole('tab', { name: /子图库/ }).click()
+  await page.getByRole('tab', { name: /底稿/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川专案核查分支底稿' }).click()
   await page.getByRole('button', { name: '归档此子图', exact: true }).click()
   await page.getByText(/已归档子图「青川专案核查分支底稿」/).waitFor()
