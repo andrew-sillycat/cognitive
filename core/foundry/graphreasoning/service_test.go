@@ -4,8 +4,12 @@ import (
 	"database/sql"
 	"fmt"
 	"maps"
+	"reflect"
 	"slices"
 	"testing"
+
+	"dintal.io/ontology/loader"
+	"dintal.io/ontology/schema"
 )
 
 func TestScalarProperties(t *testing.T) {
@@ -73,6 +77,17 @@ func TestPathsOrderBeforeTruncation(t *testing.T) {
 	}
 }
 
+func legacySpec(t *testing.T, id string) *searchSpec {
+	t.Helper()
+	for _, preset := range legacyPresets() {
+		if preset.ID == id {
+			return newSearchSpec(preset)
+		}
+	}
+	t.Fatalf("unknown legacy preset %s", id)
+	return nil
+}
+
 func TestDirectedCycles(t *testing.T) {
 	data := testGraph(
 		Edge{ID: "ab", From: "A", To: "B", RelationType: guarantee, Properties: map[string]any{"guarantee_amount_fen": int64(15)}},
@@ -81,7 +96,7 @@ func TestDirectedCycles(t *testing.T) {
 		Edge{ID: "bc", From: "B", To: "C", RelationType: guarantee},
 		Edge{ID: "ca", From: "C", To: "A", RelationType: guarantee})
 	result := &QueryResponse{}
-	data.search(t.Context(), QueryRequest{Mode: "cycles", MaxHops: 2, Relations: []string{guarantee}}, result)
+	data.search(t.Context(), QueryRequest{Mode: "cycles", MaxHops: 2, Relations: []string{guarantee}, Spec: legacySpec(t, "guarantee_cycles")}, result)
 	if len(result.Cycles) != 1 || !slices.Equal(result.Cycles[0].NodeIDs, []string{"A", "B", "A"}) || result.Cycles[0].TotalAmountFen != 35 || result.Cycles[0].MinAmountFen != 15 {
 		t.Fatalf("%+v", result)
 	}
@@ -95,7 +110,7 @@ func TestPenetrationFallbackAndMissingWeight(t *testing.T) {
 		Edge{ID: "control", From: "P", To: "A", RelationType: "actual_control", Properties: map[string]any{"beneficial_bps": int64(5000)}},
 		Edge{ID: "missing", From: "Q", To: "A", RelationType: "actual_control"})
 	result := &QueryResponse{}
-	data.search(t.Context(), QueryRequest{Mode: "penetrate", TargetID: "A", MaxHops: 3}, result)
+	data.search(t.Context(), QueryRequest{Mode: "penetrate", TargetID: "A", MaxHops: 3, Spec: legacySpec(t, "equity_penetration")}, result)
 	if len(result.Penetration.Holders) != 1 || !result.Penetration.Holders[0].ExceedsControlThreshold || len(result.Warnings) != 1 || len(result.Graph.Edges) != 1 {
 		t.Fatalf("%+v", result)
 	}
@@ -105,9 +120,96 @@ func TestPenetrationFallbackAndMissingWeight(t *testing.T) {
 		data.nodes[ids[index]] = Node{ID: ids[index]}
 	}
 	result = &QueryResponse{}
-	data.search(t.Context(), QueryRequest{Mode: "penetrate", SourceID: "P", TargetID: "A", WeightField: "custom_bps", MaxHops: 3}, result)
+	data.search(t.Context(), QueryRequest{Mode: "penetrate", SourceID: "P", TargetID: "A", WeightField: "custom_bps", MaxHops: 3, Spec: legacySpec(t, "equity_penetration")}, result)
 	if len(result.Penetration.Holders) != 1 || result.Penetration.Holders[0].IndirectBps != 999 || len(result.Graph.Edges) != 3 {
 		t.Fatalf("%+v", result.Penetration)
+	}
+}
+
+func TestModelDrivenReasoningPresets(t *testing.T) {
+	model := &schema.OntologyModel{
+		Relations: []schema.RelationDef{
+			{Type: "contributes_to", Properties: []schema.RelationPropDef{{Name: "load_share_bps", Type: "rate_bps"}}},
+			{Type: "derived_from"},
+		},
+		GraphReasoning: &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{
+			{ID: "load_trace", Label: "负荷溯源", Algorithm: schema.GraphReasoningAlgorithmPenetrate, Relations: []string{"contributes_to"}, WeightFields: []string{"load_share_bps"}, ThresholdBps: 2500},
+			{ID: "reasoning_loop", Label: "指标循环论证", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}},
+			{ID: "ghost", Label: "关系未入模型", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"missing_relation"}},
+			{ID: "bad_algorithm", Label: "未知算法", Algorithm: "centrality", Relations: []string{"derived_from"}},
+		}},
+	}
+	offered := offeredPresets(model)
+	if len(offered) != 2 || offered[0].ID != "load_trace" || offered[1].ID != "reasoning_loop" {
+		t.Fatalf("%+v", offered)
+	}
+	data := testGraph(
+		Edge{ID: "xy", From: "X", To: "Y", RelationType: "contributes_to", Properties: map[string]any{"load_share_bps": int64(5000)}},
+		Edge{ID: "yz", From: "Y", To: "Z", RelationType: "contributes_to", Properties: map[string]any{"load_share_bps": int64(6000)}},
+		Edge{ID: "zy", From: "Z", To: "Y", RelationType: "derived_from"},
+		Edge{ID: "yx", From: "Y", To: "X", RelationType: "derived_from"},
+		Edge{ID: "xz", From: "X", To: "Z", RelationType: "derived_from"})
+	req := QueryRequest{Mode: "penetrate", TargetID: "Z", MaxHops: 3}
+	if err := resolveSearchSpec(model, &req); err != nil || req.Spec.Algorithm != "penetrate" || req.Spec.Direction != "inbound" {
+		t.Fatalf("%v %+v", err, req.Spec)
+	}
+	result := &QueryResponse{}
+	data.search(t.Context(), req, result)
+	holder := result.Penetration.Holders
+	if len(holder) != 2 || holder[0].HolderID != "X" || holder[0].IndirectBps != 3000 || holder[0].VerificationState != "unverified_candidate" || holder[1].HolderID != "Y" || holder[1].DirectBps != 6000 || result.Penetration.ThresholdBps != 2500 || len(holder[0].Paths) != 1 || holder[0].Paths[0].Formula != "50.00% × 60.00% = 30.00%" {
+		t.Fatalf("%+v", result.Penetration)
+	}
+	req = QueryRequest{Mode: "cycles", Preset: "reasoning_loop", MaxHops: 3}
+	if err := resolveSearchSpec(model, &req); err != nil {
+		t.Fatal(err)
+	}
+	result = &QueryResponse{}
+	data.search(t.Context(), req, result)
+	if len(result.Cycles) != 1 || !slices.Equal(result.Cycles[0].NodeIDs, []string{"X", "Z", "Y", "X"}) || result.Cycles[0].RiskLevel != "medium" || result.Cycles[0].MinAmountFen != 0 {
+		t.Fatalf("%+v", result.Cycles)
+	}
+	req = QueryRequest{Mode: "cycles", Relations: []string{"contributes_to"}, MaxHops: 3}
+	if err := resolveSearchSpec(model, &req); err != nil {
+		t.Fatal(err)
+	}
+	result = &QueryResponse{}
+	data.search(t.Context(), req, result)
+	if len(result.Cycles) != 0 {
+		t.Fatalf("request relations must override the preset: %+v", result.Cycles)
+	}
+	for _, bad := range []QueryRequest{{Mode: "cycles", Preset: "ghost"}, {Mode: "cycles", Preset: "load_trace"}, {Mode: "expand", Preset: "reasoning_loop"}} {
+		if err := resolveSearchSpec(model, &bad); err == nil {
+			t.Fatalf("expected rejection: %+v", bad)
+		}
+	}
+	undeclared := &schema.OntologyModel{Relations: model.Relations}
+	if presets := offeredPresets(undeclared); len(presets) != 0 {
+		t.Fatalf("a model without credit relations must offer no reasoning preset: %+v", presets)
+	}
+	if err := resolveSearchSpec(undeclared, &QueryRequest{Mode: "penetrate", TargetID: "Z"}); err == nil {
+		t.Fatal("penetrate must be unavailable without a declared preset")
+	}
+}
+
+func TestDeclaredCreditPresetsMatchLegacy(t *testing.T) {
+	model, err := loader.LoadYAML("../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if model.GraphReasoning == nil || len(model.GraphReasoning.Presets) != 2 {
+		t.Fatalf("the credit sample pack must declare its reasoning presets: %+v", model.GraphReasoning)
+	}
+	offered := offeredPresets(model)
+	if len(offered) != 2 {
+		t.Fatalf("%+v", offered)
+	}
+	if !reflect.DeepEqual(offered, legacyPresets()) {
+		t.Fatalf("declared credit presets drifted from the legacy defaults:\n%+v\n%+v", offered, legacyPresets())
+	}
+	withoutDeclaration := *model
+	withoutDeclaration.GraphReasoning = nil
+	if !reflect.DeepEqual(offeredPresets(&withoutDeclaration), legacyPresets()) {
+		t.Fatal("legacy presets must serve credit packs that predate the declaration")
 	}
 }
 

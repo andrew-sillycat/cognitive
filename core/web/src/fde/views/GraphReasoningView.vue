@@ -978,7 +978,7 @@
             <div class="gr-verify-group" role="group" aria-label="关系查证">
               <button
                 v-for="btn in verifyButtons"
-                :key="btn.mode"
+                :key="btn.presetId || btn.mode"
                 type="button"
                 class="gr-tool-pill verify"
                 :class="{ active: activeMode === btn.mode }"
@@ -1249,11 +1249,10 @@
             </div>
 
             <div v-else class="gr-pb-row">
-              <label class="gr-pb-field narrow">
+              <label v-if="cycleVariants.length > 1" class="gr-pb-field narrow">
                 <span class="gr-pb-label">预设</span>
-                <select id="gr-pb-cycle-preset" :value="activeCyclePreset" @change="selectCyclePreset(($event.target as HTMLSelectElement).value as 'guarantee' | 'control')">
-                  <option value="guarantee">担保互保环</option>
-                  <option value="control">股权与实控循环</option>
+                <select id="gr-pb-cycle-preset" :value="activeCyclePreset" @change="selectCyclePreset(($event.target as HTMLSelectElement).value)">
+                  <option v-for="variant in cycleVariants" :key="variant.id" :value="variant.id">{{ variant.label }}</option>
                 </select>
               </label>
               <span class="gr-pb-group" role="group" aria-label="最大节点数">
@@ -1817,13 +1816,13 @@
             <template v-else-if="activeMode === 'cycles'">
               <header class="gr-results-head">
                 <div>
-                  <h3>互保环与循环控制检出结果</h3>
-                  <small>自动按环内最小单笔担保额计算风险锁定下界，消除重复旋转环</small>
+                  <h3>{{ reasoningLabel('cycles', 'title', `${reasoningPresetFor('cycles')?.label ?? ''}检出结果`) }}</h3>
+                  <small>{{ reasoningLabel('cycles', 'subtitle', '自动按环内最小单笔计量值估计风险下界，消除重复旋转环') }}</small>
                 </div>
                 <div class="gr-head-actions">
                   <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('cycles') }}</span>
                   <span class="gr-meta-pill" :class="{ warn: visibleCycleResults.length > 0 }">
-                    {{ visibleCycleResults.length }} 个闭环
+                    {{ visibleCycleResults.length }} {{ reasoningLabel('cycles', 'unit', '个闭环') }}
                   </span>
                   <button
                     v-if="cycleUnmergedCount > 0"
@@ -1839,13 +1838,13 @@
                     class="gr-action-btn compact"
                     @click="openExportBar('cycle')"
                   >
-                    另存环内主体为对象集
+                    {{ reasoningLabel('cycles', 'export', '另存环内对象为对象集') }}
                   </button>
                 </div>
               </header>
 
               <p v-if="!visibleCycleResults.length" class="gr-empty-note">
-                {{ currentModeResponse ? '所选关系类型下未检出有向闭环。' : '点击画布工具条「互保闭环」识别连环互保或循环持股结构。' }}
+                {{ currentModeResponse ? reasoningLabel('cycles', 'emptyResult', '所选关系类型下未检出有向闭环。') : reasoningLabel('cycles', 'emptyIdle', `点击画布工具条「${reasoningPresetFor('cycles')?.label ?? ''}」检出所选关系下的有向闭环。`) }}
               </p>
               <div v-else class="gr-card-list">
                 <article
@@ -1859,15 +1858,15 @@
                 >
                   <div class="gr-result-top">
                     <div class="gr-title-inline">
-                      <span class="gr-badge warn">{{ c.minAmountFen > 0 ? '连环互保环' : '有向风险闭环' }}</span>
+                      <span class="gr-badge warn">{{ c.minAmountFen > 0 ? reasoningLabel('cycles', 'measured', '带计量值闭环') : reasoningLabel('cycles', 'unmeasured', '有向闭环') }}</span>
                       <strong>闭环 #{{ idx + 1 }} · {{ c.length }} 节点成环</strong>
                     </div>
                     <div class="gr-metric-badges">
                       <span v-if="c.minAmountFen" class="gr-meta-pill warn">
-                        环内最小锁定敞口 {{ formatFenToWan(c.minAmountFen) }}
+                        {{ reasoningLabel('cycles', 'minAmount', '环内最小计量值') }} {{ formatFenToWan(c.minAmountFen) }}
                       </span>
                       <span v-if="c.totalAmountFen" class="gr-meta-pill">
-                        环内累计担保额 {{ formatFenToWan(c.totalAmountFen) }}
+                        {{ reasoningLabel('cycles', 'totalAmount', '环内累计计量值') }} {{ formatFenToWan(c.totalAmountFen) }}
                       </span>
                     </div>
                   </div>
@@ -1891,14 +1890,14 @@
               <header class="gr-results-head">
                 <div>
                   <h3>
-                    股权与受益控制人穿透表
+                    {{ reasoningLabel('penetrate', 'title', `${reasoningPresetFor('penetrate')?.label ?? ''}结果表`) }}
                     <template v-if="penetrationReport">
                       · 目标 <code>{{ penetrationReport.targetId }}</code>
                     </template>
                   </h3>
                   <small>
-                    实控认定阈值：<code>{{ formatBps(penetrationReport?.thresholdBps ?? validPenetrateThresholdBps) }}</code>
-                    · 多层股权路径乘积与分支累加核验
+                    {{ reasoningLabel('penetrate', 'threshold', '认定阈值') }}：<code>{{ formatBps(penetrationReport?.thresholdBps ?? validPenetrateThresholdBps) }}</code>
+                    · {{ reasoningLabel('penetrate', 'subtitle', '多层路径权重乘积与分支累加核验') }}
                   </small>
                 </div>
                 <div class="gr-head-actions">
@@ -1917,25 +1916,25 @@
                     class="gr-action-btn compact"
                     @click="openExportBar('penetration')"
                   >
-                    另存穿透股东为对象集
+                    {{ reasoningLabel('penetrate', 'export', '另存穿透来源为对象集') }}
                   </button>
                 </div>
               </header>
 
               <p v-if="!penetrationHolders.length" class="gr-empty-note">
-                {{ currentModeResponse ? '目标主体在当前范围内无上游股权或实际控制关系。' : '选择目标企业并点击画布工具条「股权穿透」查看直接与间接持股汇总。' }}
+                {{ currentModeResponse ? reasoningLabel('penetrate', 'emptyResult', '目标对象在当前范围内无上游所选关系。') : reasoningLabel('penetrate', 'emptyIdle', `选择目标对象并点击画布工具条「${reasoningPresetFor('penetrate')?.label ?? ''}」查看直接与间接权重汇总。`) }}
               </p>
               <div v-else class="gr-table-box">
-                <table class="gr-table" aria-label="股权穿透计算结果表">
-                    <thead>
+                <table class="gr-table" :aria-label="reasoningLabel('penetrate', 'title', '穿透计算结果表')">
+                  <thead>
                     <tr>
-                      <th>上游股东 / 控制人</th>
+                      <th>{{ reasoningLabel('penetrate', 'holder', '来源主体') }}</th>
                       <th>主体类型</th>
-                      <th class="num">直接持股</th>
-                      <th class="num">间接穿透</th>
-                      <th class="num">合计受益比例</th>
-                      <th>股权穿透与人工实控交叉核验</th>
-                      <th>穿透路径拆解</th>
+                      <th class="num">{{ reasoningLabel('penetrate', 'direct', '直接权重') }}</th>
+                      <th class="num">{{ reasoningLabel('penetrate', 'indirect', '间接权重') }}</th>
+                      <th class="num">{{ reasoningLabel('penetrate', 'total', '合计权重') }}</th>
+                      <th>{{ reasoningLabel('penetrate', 'verification', '权重与人工认定交叉核验') }}</th>
+                      <th>{{ reasoningLabel('penetrate', 'paths', '路径拆解') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1960,15 +1959,15 @@
                       <td>
                         <div class="gr-verdict-cell">
                           <span v-if="h.verificationState === 'verified_match'" class="gr-badge controller">
-                            穿透达阈值 · 与人工实控一致
+                            {{ reasoningLabel('penetrate', 'verifiedMatch', '达阈值 · 与人工认定一致') }}
                           </span>
                           <span v-else-if="h.verificationState === 'verified_human_only'" class="gr-badge controller">
-                            人工已核准实控
+                            {{ reasoningLabel('penetrate', 'verifiedOnly', '人工已认定') }}
                           </span>
                           <span v-else-if="h.exceedsControlThreshold" class="gr-badge warn">
-                            穿透达阈值 · 待人工认定
+                            {{ reasoningLabel('penetrate', 'aboveThreshold', '达阈值 · 待人工认定') }}
                           </span>
-                          <span v-else class="gr-badge muted">参股 / 受益关联</span>
+                          <span v-else class="gr-badge muted">{{ reasoningLabel('penetrate', 'belowThreshold', '未达阈值关联') }}</span>
                           <small v-if="h.humanControlBasis" class="bps-sub">{{ h.humanControlBasis }}</small>
                         </div>
                       </td>
@@ -1979,7 +1978,7 @@
                             <span class="mono">{{ p.formula || formatPenetrationFormula(p) }}</span>
                           </li>
                         </ul>
-                        <span v-else>直接登记</span>
+                        <span v-else>{{ reasoningLabel('penetrate', 'noPath', '无中间路径') }}</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2559,7 +2558,7 @@
     <div ref="verifyFoldMenu" popover="manual" @focusout="closeVerifyFoldOnBlur" class="gr-verify-menu" aria-label="查证">
       <button
         v-for="btn in verifyButtons"
-        :key="btn.mode"
+        :key="btn.presetId || btn.mode"
         type="button"
         :class="{ active: activeMode === btn.mode }"
         :aria-pressed="activeMode === btn.mode"
@@ -2657,7 +2656,9 @@ import {
   type GraphPenetrationHolder,
   type GraphPenetrationPath,
   type GraphQueryResponse,
+  type GraphReasoningLabels,
   type GraphReasoningMode,
+  type GraphReasoningPreset,
   type GraphRuleTransition,
   type GraphSavedScenario,
   type GraphSimulationStageSnapshot,
@@ -2898,8 +2899,8 @@ const pathRelations = ref<string[]>([])
 const selectedPathIndex = ref(0)
 
 // Cycle controls
-const activeCyclePreset = ref<'guarantee' | 'control'>('guarantee')
-const cycleRelations = ref<string[]>(['external_guarantee'])
+const activeCyclePreset = ref('')
+const cycleRelations = ref<string[]>([])
 const cycleMaxLen = ref(5)
 const selectedCycleIndex = ref(0)
 const cycleAnchorId = ref('')
@@ -2939,11 +2940,28 @@ let pickingEndpointBackup: {
 const verifyHint = ref('')
 let verifyHintTimer: ReturnType<typeof setTimeout> | null = null
 const cycleScope = ref<'anchor' | 'all'>('all')
-const verifyButtons: { mode: VerifyMode; label: string }[] = [
-  { mode: 'paths', label: '查找路径' },
-  { mode: 'penetrate', label: '股权穿透' },
-  { mode: 'cycles', label: '互保闭环' }
-]
+const reasoningPresets = computed<GraphReasoningPreset[]>(() => overview.value?.reasoningPresets ?? [])
+function reasoningPresetFor(mode: string) {
+  return reasoningPresets.value.find(preset => preset.algorithm === mode)
+}
+function reasoningLabel(mode: string, key: keyof GraphReasoningLabels, fallback: string) {
+  return reasoningPresetFor(mode)?.labels?.[key] || fallback
+}
+const cycleVariants = computed(() =>
+  (reasoningPresetFor('cycles')?.variants ?? []).map(variant => ({
+    id: variant.id,
+    label: variant.label,
+    relations: variant.relations ?? []
+  }))
+)
+const verifyButtons = computed<{ mode: VerifyMode; label: string; presetId: string }[]>(() => [
+  { mode: 'paths' as VerifyMode, label: '查找路径', presetId: '' },
+  ...reasoningPresets.value.map(preset => ({
+    mode: preset.algorithm as VerifyMode,
+    label: preset.label,
+    presetId: preset.id
+  }))
+])
 
 // Simulation controls
 const activeShockPreset = ref<'collateral_haircut' | 'guarantor_distress'>('collateral_haircut')
@@ -3048,13 +3066,7 @@ const verifyParamMode = computed<VerifyMode | ''>(() => {
   return mode === 'paths' || mode === 'cycles' || mode === 'penetrate' ? mode : ''
 })
 const verifyModeLabel = computed(() =>
-  verifyParamMode.value === 'paths'
-    ? '查找路径'
-    : verifyParamMode.value === 'cycles'
-      ? '互保闭环'
-      : verifyParamMode.value === 'penetrate'
-        ? '股权穿透'
-        : ''
+  verifyParamMode.value === 'paths' ? '查找路径' : reasoningPresetFor(verifyParamMode.value)?.label ?? ''
 )
 const currentVerifyMode = computed<VerifyMode | ''>(() => verifyParamMode.value)
 const currentVerifyHasResult = computed(() => {
@@ -3128,7 +3140,7 @@ const pickingHintText = computed(() => {
       ? '单击画布中的对象作为起点 · 也可在上方搜索 · Esc 取消'
       : '单击画布中的对象作为终点 · 也可在上方搜索 · Esc 取消'
   }
-  return flow.notice || '单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消'
+  return flow.notice || penetratePickHint()
 })
 
 function clearVerifyHint() {
@@ -3404,7 +3416,7 @@ const penetrationHolders = computed<GraphPenetrationHolder[]>(
   () => penetrationReport.value?.holders ?? []
 )
 const unmergedVerifyGroups = computed(() =>
-  verifyButtons
+  verifyButtons.value
     .map(b => ({ ...b, ...unmergedCountsForGraph(mergeableGraphForMode(b.mode)) }))
     .filter(g => g.nodes > 0 || g.edges > 0)
 )
@@ -5437,10 +5449,10 @@ function mergeCurrentVerifyResultIntoCanvas() {
 }
 
 function mergeAllUnmergedVerifyResults() {
-  for (const b of verifyButtons) {
-    const counts = unmergedCountsForGraph(mergeableGraphForMode(b.mode))
+  for (const mode of new Set(verifyButtons.value.map(b => b.mode))) {
+    const counts = unmergedCountsForGraph(mergeableGraphForMode(mode))
     if (counts.nodes === 0 && counts.edges === 0) continue
-    const graph = mergeableGraphForMode(b.mode)
+    const graph = mergeableGraphForMode(mode)
     if (graph) mergeIntoCanvas(graph)
   }
 }
@@ -6372,11 +6384,9 @@ function hydrateDefaults(data: GraphOverview) {
   if (!pathRelations.value.length) {
     pathRelations.value = allRels.slice()
   }
-  if (allRels.includes('external_guarantee')) {
-    cycleRelations.value = ['external_guarantee']
-  } else if (allRels.length) {
-    cycleRelations.value = allRels.slice()
-  }
+  const firstCycleVariant = cycleVariants.value[0]
+  activeCyclePreset.value = firstCycleVariant?.id ?? ''
+  cycleRelations.value = firstCycleVariant ? firstCycleVariant.relations.slice() : allRels.slice()
   if (data.skeleton?.interfaces?.[0]) {
     templateRootSpec.value = `iface:${data.skeleton.interfaces[0].name}`
   } else if (data.entityTypes?.[0]) {
@@ -6395,7 +6405,7 @@ function hydrateDefaults(data: GraphOverview) {
   }
   if (!pathSourceId.value) pathSourceId.value = persons[0]?.id || orgs[1]?.id || nodes[0]?.id || ''
   if (!pathTargetId.value) pathTargetId.value = facilities[0]?.id || orgs[0]?.id || nodes[1]?.id || ''
-  if (!penetrateTargetId.value) penetrateTargetId.value = orgs[0]?.id || ''
+  if (!penetrateTargetId.value) penetrateTargetId.value = nodes.find(isPenetrateTarget)?.id || ''
   if (!shockEntityId.value) {
     shockEntityId.value = collaterals[0]?.id || ''
     syncShockPropertyForEntity()
@@ -6640,6 +6650,7 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
   if (mode === 'cycles') {
     return {
       mode: 'cycles',
+      preset: reasoningPresetFor('cycles')?.id,
       relations: cycleRelations.value,
       maxHops: cycleMaxLen.value
     }
@@ -6648,6 +6659,7 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
     if (!isPenetrateThresholdValid.value) return null
     return {
       mode: 'penetrate',
+      preset: reasoningPresetFor('penetrate')?.id,
       targetId: penetrateTargetId.value,
       thresholdBps: validPenetrateThresholdBps.value,
       maxHops: penetrateMaxHops.value
@@ -6815,8 +6827,8 @@ function handlePickNode(id: string) {
     return
   }
   const node = resolveNode(id)
-  if (!node || node.entityType !== 'Organization') {
-    flashVerifyHint('请选择一家企业作为穿透目标')
+  if (!isPenetrateTarget(node)) {
+    flashVerifyHint(penetrateTargetHint())
     return
   }
   penetrateTargetId.value = id
@@ -6898,9 +6910,32 @@ function handlePathsClick() {
   startPathFlow(selected ? [selected] : [])
 }
 
+function penetrateTargetTypes() {
+  return reasoningPresetFor('penetrate')?.targetTypes ?? []
+}
+function isPenetrateTarget(node: GraphNode | undefined) {
+  const targetTypes = penetrateTargetTypes()
+  return Boolean(node) && (!targetTypes.length || targetTypes.includes(node!.entityType))
+}
+function penetrateTargetHint() {
+  const types = penetrateTargetTypes()
+    .map(entityTypeLabel)
+    .filter(Boolean)
+    .join('、')
+  return `请选择${types || '画布中的对象'}作为穿透目标`
+}
+function penetratePickHint() {
+  return (
+    reasoningPresetFor('penetrate')?.labels?.pickHint ??
+    '单击画布中的对象作为目标 · 也可在上方搜索 · Esc 取消'
+  )
+}
+
 function handlePenetrateClick() {
+  const targetTypes = penetrateTargetTypes()
+  const pickHint = penetratePickHint()
   const selected = selectedNode.value
-  if (selected && selected.entityType === 'Organization') {
+  if (selected && (!targetTypes.length || targetTypes.includes(selected.entityType))) {
     penetrateTargetId.value = selected.id
     executePenetrateRequest()
     return
@@ -6908,11 +6943,7 @@ function handlePenetrateClick() {
   snapshotPickingEndpoints()
   activeMode.value = 'penetrate'
   if (selected) {
-    beginPicking(
-      'penetrate',
-      'company',
-      `当前选中的是${entityTypeLabel(selected.entityType)}，请单击一家企业作为穿透目标`
-    )
+    beginPicking('penetrate', 'company', `当前选中的是${entityTypeLabel(selected.entityType)}，${pickHint}`)
     return
   }
   if (modeResponses.penetrate) {
@@ -7004,10 +7035,10 @@ function setQueryScope(withinCanvas: boolean) {
       }
     } else if (mode === 'penetrate') {
       const node = canvasGraph.value.nodes.find(n => n.id === prevPenTarget)
-      if (!node || node.entityType !== 'Organization') {
+      if (!isPenetrateTarget(node)) {
         clearVerifyModeResult('penetrate')
         penetrateTargetId.value = ''
-        beginPicking('penetrate', 'company', '已切换至「仅画布对象」，请单击画布中的企业作为穿透目标')
+        beginPicking('penetrate', 'company', `已切换至「仅画布对象」，${penetratePickHint()}`)
         return
       }
     }
@@ -7025,17 +7056,11 @@ function recomputeCurrent() {
   else void executeCyclesRequest()
 }
 
-function selectCyclePreset(kind: 'guarantee' | 'control') {
-  activeCyclePreset.value = kind
-  const available = new Set(relationCatalog.value.map(r => r.key))
-  if (kind === 'guarantee') {
-    cycleRelations.value = available.has('external_guarantee')
-      ? ['external_guarantee']
-      : Array.from(available)
-  } else {
-    const picks = ['equity_ownership', 'equity_holding', 'actual_control'].filter(k => available.has(k))
-    cycleRelations.value = picks.length ? picks : Array.from(available)
-  }
+function selectCyclePreset(id: string) {
+  const variant = cycleVariants.value.find(item => item.id === id)
+  if (!variant) return
+  activeCyclePreset.value = variant.id
+  cycleRelations.value = variant.relations.slice()
 }
 
 function scheduleComboSearch(key: ComboKey) {
@@ -7048,12 +7073,12 @@ function scheduleComboSearch(key: ComboKey) {
 async function runComboSearch(key: ComboKey) {
   const state = searchFields[key]
   const query = state.query.trim()
-  const entityType = key === 'penTarget' ? 'Organization' : ''
+  const entityTypes = key === 'penTarget' ? penetrateTargetTypes() : []
   comboAbort[key]?.abort()
   if (queryWithinSubgraph.value) {
     const qLower = query.toLowerCase()
     state.results = canvasGraph.value.nodes
-      .filter(n => (!entityType || n.entityType === entityType))
+      .filter(n => (!entityTypes.length || entityTypes.includes(n.entityType)))
       .filter(
         n =>
           !qLower ||
@@ -7070,9 +7095,11 @@ async function runComboSearch(key: ComboKey) {
   comboAbort[key] = controller
   state.loading = true
   try {
-    const res = await graphSearchNodes(query, entityType, '', controller.signal)
+    const res = await graphSearchNodes(query, entityTypes[0] ?? '', '', controller.signal)
     if (controller.signal.aborted) return
-    state.results = (res.nodes ?? []).slice(0, 8)
+    state.results = (res.nodes ?? [])
+      .filter(n => !entityTypes.length || entityTypes.includes(n.entityType))
+      .slice(0, 8)
     state.activeIndex = state.results.length ? 0 : -1
     state.open = true
   } catch {
@@ -7159,8 +7186,8 @@ function selectComboNode(key: ComboKey, node: GraphNode) {
     if (pathSourceId.value) executePathRequest()
     return
   }
-  if (node.entityType !== 'Organization') {
-    flashVerifyHint('请选择一家企业作为穿透目标')
+  if (!isPenetrateTarget(node)) {
+    flashVerifyHint(penetrateTargetHint())
     return
   }
   penetrateTargetId.value = node.id
@@ -7489,9 +7516,9 @@ watch(
     if (!has(pathTargetId.value) || pathTargetId.value === pathSourceId.value) {
       pathTargetId.value = candidates.find(n => n.id !== pathSourceId.value)?.id ?? candidates[0]!.id
     }
-    const orgs = candidates.filter(n => n.entityType === 'Organization')
-    if (orgs.length && !orgs.some(n => n.id === penetrateTargetId.value)) {
-      penetrateTargetId.value = orgs[0]!.id
+    const penetrateTargets = candidates.filter(isPenetrateTarget)
+    if (penetrateTargets.length && !penetrateTargets.some(n => n.id === penetrateTargetId.value)) {
+      penetrateTargetId.value = penetrateTargets[0]!.id
     } else if (!has(penetrateTargetId.value)) {
       penetrateTargetId.value = candidates[0]!.id
     }

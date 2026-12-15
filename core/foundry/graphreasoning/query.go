@@ -9,15 +9,10 @@ import (
 	"strings"
 
 	"dintal.io/ontology/query"
+	"dintal.io/ontology/schema"
 )
 
 const guarantee = "external_guarantee"
-
-var controlKindLabels = map[string]string{
-	"equity_and_voting": "股权与表决权实控（人工核准）",
-	"agreement":         "一致行动/协议控制（人工核准）",
-	"board_majority":    "董事会多数席位实控（人工核准）",
-}
 
 func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([]string, bool, error) {
 	limit := maxSeeds
@@ -88,9 +83,19 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 	if err != nil {
 		return nil, err
 	}
+	if isReasoningMode(req.Mode) {
+		if err := resolveSearchSpec(model, &req); err != nil {
+			return nil, err
+		}
+		req.MaxHops = cmp.Or(req.MaxHops, req.Spec.MaxHops)
+	}
 	req.MaxHops = cmp.Or(req.MaxHops, 3)
 	req.Direction = cmp.Or(req.Direction, "both")
-	if req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > 10000 ||
+	basis := int64(defaultWeightBasisBps)
+	if req.Spec != nil {
+		basis = req.Spec.WeightBasisBps
+	}
+	if req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > basis ||
 		(req.Direction != "both" && req.Direction != "inbound" && req.Direction != "outbound") ||
 		((req.Shock != nil || len(req.DisabledEdgeIDs) > 0 || req.ActionSimulation != nil) && req.Mode != "simulate") ||
 		(req.ObjectSet != nil && req.Mode != "simulate" && req.Mode != "expand") {
@@ -116,9 +121,6 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 			required = append(required, req.SourceID)
 		}
 	case "cycles":
-		if len(req.Relations) == 0 {
-			req.Relations = []string{guarantee}
-		}
 	default:
 		return nil, query.ErrInvalid
 	}
@@ -309,43 +311,43 @@ func (data *graph) paths(ctx context.Context, req QueryRequest, out *QueryRespon
 	out.Graph = data.subgraph(nodes, edges)
 }
 
-func (data *graph) humanActualControllers(targetID string) map[string]string {
+func (data *graph) verifiedBy(verification *schema.GraphReasoningVerification, targetID string) map[string]string {
 	verified := map[string]string{}
+	if verification == nil || verification.Relation == "" {
+		return verified
+	}
 	for _, edge := range data.edges {
-		if edge.RelationType == "actual_control" && edge.To == targetID {
-			basis := ""
-			if kind, ok := edge.Properties["control_kind"].(string); ok && kind != "" {
-				basis = cmp.Or(controlKindLabels[kind], kind)
-			}
-			if rawBasis, ok := edge.Properties["control_basis"].(string); ok && rawBasis != "" {
-				if basis != "" {
-					basis += " · " + rawBasis
-				} else {
-					basis = rawBasis
-				}
-			}
-			if basis == "" {
-				basis = "人工核准实控关系"
-			}
-			verified[edge.From] = basis
+		if edge.RelationType != verification.Relation || edge.To != targetID {
+			continue
 		}
+		basis := ""
+		if kind, ok := edge.Properties[verification.BasisField].(string); ok && kind != "" {
+			basis = cmp.Or(verification.BasisLabels[kind], kind)
+		}
+		if detail, ok := edge.Properties[verification.DetailField].(string); ok && detail != "" {
+			basis = cmp.Or(basis+" · "+detail, detail)
+		}
+		verified[edge.From] = cmp.Or(basis, verification.DefaultBasis)
 	}
 	return verified
 }
 
 func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryResponse) {
-	switch req.Mode {
-	case "paths":
+	if req.Mode == "paths" {
 		data.paths(ctx, req, out)
 		return
-	case "cycles":
-		req.Direction = "outbound"
-	case "penetrate":
-		req.Direction = "inbound"
-		req.Relations = data.ownershipRelations(req)
-		out.Penetration = &PenetrationReport{TargetID: req.TargetID, TargetLabel: data.nodes[req.TargetID].Label, ThresholdBps: cmp.Or(req.ThresholdBps, 5000), Holders: []PenetrationHolder{}}
 	}
-	adj := data.adjacency(req.Relations, req.Direction)
+	spec := req.Spec
+	if spec == nil {
+		return
+	}
+	relations, target := spec.Relations, ""
+	if spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate {
+		target = req.TargetID
+		out.Penetration = &PenetrationReport{TargetID: req.TargetID, TargetLabel: data.nodes[req.TargetID].Label, ThresholdBps: cmp.Or(req.ThresholdBps, spec.ThresholdBps), Holders: []PenetrationHolder{}}
+	}
+	relations = spec.resolveRelations(data, req.Relations, target)
+	adj := data.adjacency(relations, spec.Direction)
 	nodes, edges := map[string]bool{}, map[string]bool{}
 	holders := map[string]*PenetrationHolder{}
 	remaining := maxSearchSteps
@@ -358,20 +360,20 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 			if remaining < 0 || ctx.Err() != nil {
 				return false
 			}
-			closing := req.Mode == "cycles" && link.next == path[0] && len(links) > 0
-			if req.Mode == "cycles" && link.next < path[0] || !closing && slices.Contains(path, link.next) {
+			closing := spec.Algorithm == schema.GraphReasoningAlgorithmCycles && link.next == path[0] && len(links) > 0
+			if spec.Algorithm == schema.GraphReasoningAlgorithmCycles && link.next < path[0] || !closing && slices.Contains(path, link.next) {
 				continue
 			}
-			if req.Mode == "penetrate" {
-				if _, ok := weight(link.edge, req.WeightField); !ok {
+			if spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate {
+				if _, ok := spec.edgeWeight(link.edge, req.WeightField); !ok {
 					if len(out.Warnings) == 0 {
-						out.Warnings = append(out.Warnings, "部分股权/控制边未标注比例，未纳入定量穿透")
+						out.Warnings = append(out.Warnings, spec.Labels.MissingWeight)
 					}
 					continue
 				}
 			}
 			next, route := append(path, link.next), append(links, link.edge)
-			found := closing || req.Mode == "penetrate" && (req.SourceID == "" || link.next == req.SourceID)
+			found := closing || spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate && (req.SourceID == "" || link.next == req.SourceID)
 			if found {
 				if results >= maxScannedEdges {
 					return false
@@ -383,19 +385,18 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 				for _, edge := range route {
 					edges[edge.ID] = true
 				}
-				switch req.Mode {
-				case "cycles":
-					c, missingAmt := cycle(next, route)
+				if closing {
+					c, missingAmt := cycle(next, route, spec.AmountFields)
 					if missingAmt && !warnedMissingCycleAmount {
 						warnedMissingCycleAmount = true
-						out.Warnings = append(out.Warnings, "闭环中部分关系边未标注金额，最小锁定敞口仅按已标注正金额边统计")
+						out.Warnings = append(out.Warnings, spec.Labels.MissingAmount)
 					}
 					out.Cycles = append(out.Cycles, c)
-				case "penetrate":
-					data.addHolding(holders, next, route, req.WeightField)
+				} else {
+					data.addHolding(holders, next, route, spec, req.WeightField)
 				}
 			}
-			if closing || len(route) >= depth || req.Mode == "penetrate" && link.next == req.SourceID {
+			if closing || len(route) >= depth || spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate && link.next == req.SourceID {
 				continue
 			}
 			if !walk(next, route, depth) {
@@ -404,23 +405,23 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 		}
 		return true
 	}
-	switch req.Mode {
-	case "cycles":
+	switch spec.Algorithm {
+	case schema.GraphReasoningAlgorithmCycles:
 		for _, start := range slices.Sorted(maps.Keys(adj)) {
 			if !walk([]string{start}, nil, req.MaxHops) {
 				data.truncated = true
 				break
 			}
 		}
-	case "penetrate":
+	case schema.GraphReasoningAlgorithmPenetrate:
 		if !walk([]string{req.TargetID}, nil, req.MaxHops) {
 			data.truncated = true
 		}
-		humanVerified := data.humanActualControllers(req.TargetID)
+		humanVerified := data.verifiedBy(spec.Verification, req.TargetID)
 		for _, id := range slices.Sorted(maps.Keys(holders)) {
 			holder := holders[id]
-			if holder.TotalBps > 10000 {
-				out.Warnings = append(out.Warnings, fmt.Sprintf("%s 的多路径比例之和超过 100%%，按原值展示", holder.HolderID))
+			if holder.TotalBps > spec.WeightBasisBps {
+				out.Warnings = append(out.Warnings, fmt.Sprintf("%s 的多路径权重之和超过 %d%%，按原值展示", holder.HolderID, spec.WeightBasisBps/100))
 			}
 			holder.ExceedsControlThreshold = holder.TotalBps >= out.Penetration.ThresholdBps
 			if basis, ok := humanVerified[holder.HolderID]; ok {

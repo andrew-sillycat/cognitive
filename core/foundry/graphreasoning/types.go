@@ -6,6 +6,7 @@ import (
 
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/objectset"
+	"dintal.io/ontology/schema"
 )
 
 var ErrConflict = errors.New("子图实例已变更，请刷新后重试")
@@ -20,20 +21,21 @@ type Evaluator interface {
 }
 
 type Overview struct {
-	Domain         string             `json:"domain"`
-	DomainLabel    string             `json:"domainLabel"`
-	ModelVersion   string             `json:"modelVersion"`
-	Base           string             `json:"base"`
-	Sample         bool               `json:"sample"`
-	CanWriteSets   bool               `json:"canWriteSets"`
-	CanWriteGraphs bool               `json:"canWriteGraphs"`
-	EntityTypes    []EntityTypeMeta   `json:"entityTypes"`
-	RelationTypes  []RelationTypeMeta `json:"relationTypes"`
-	Skeleton       OntologySkeleton   `json:"skeleton"`
-	ObjectSets     []objectset.Asset  `json:"objectSets"`
-	Graphs         []GraphInstance    `json:"graphs"`
-	SeedNodes      []Node             `json:"seedNodes"`
-	InitialGraph   Subgraph           `json:"initialGraph"`
+	Domain           string                        `json:"domain"`
+	DomainLabel      string                        `json:"domainLabel"`
+	ModelVersion     string                        `json:"modelVersion"`
+	Base             string                        `json:"base"`
+	Sample           bool                          `json:"sample"`
+	CanWriteSets     bool                          `json:"canWriteSets"`
+	CanWriteGraphs   bool                          `json:"canWriteGraphs"`
+	EntityTypes      []EntityTypeMeta              `json:"entityTypes"`
+	RelationTypes    []RelationTypeMeta            `json:"relationTypes"`
+	ReasoningPresets []schema.GraphReasoningPreset `json:"reasoningPresets"`
+	Skeleton         OntologySkeleton              `json:"skeleton"`
+	ObjectSets       []objectset.Asset             `json:"objectSets"`
+	Graphs           []GraphInstance               `json:"graphs"`
+	SeedNodes        []Node                        `json:"seedNodes"`
+	InitialGraph     Subgraph                      `json:"initialGraph"`
 }
 
 type EntityTypeMeta struct {
@@ -315,6 +317,7 @@ type ActionSimulationSpec struct {
 
 type QueryRequest struct {
 	Mode             string                `json:"mode"`
+	Preset           string                `json:"preset,omitempty"`
 	SeedIDs          []string              `json:"seedIds,omitempty"`
 	ScopeNodeIDs     []string              `json:"scopeNodeIds,omitempty"`
 	ObjectSet        *ObjectSetRef         `json:"objectSet,omitempty"`
@@ -328,6 +331,7 @@ type QueryRequest struct {
 	Shock            *ShockSpec            `json:"shock,omitempty"`
 	DisabledEdgeIDs  []string              `json:"disabledEdgeIds,omitempty"`
 	ActionSimulation *ActionSimulationSpec `json:"actionSimulation,omitempty"`
+	Spec             *searchSpec           `json:"-"`
 }
 
 type QueryResponse struct {

@@ -299,6 +299,85 @@ entity_types:
             - gov_platform
 governance:
   risk_tier: L3_HIGH_RISK_DECISION
+graph_reasoning:
+  presets:
+    - id: equity_penetration
+      label: 股权穿透
+      algorithm: penetrate
+      description: 沿股权出资与实际控制关系向上游逐层穿透，按路径比例乘积汇总直接与间接受益比例，并与人工核准的实际控制关系交叉核验。
+      direction: inbound
+      relations:
+        - equity_ownership
+        - actual_control
+      relation_mode: exclusive
+      target_types:
+        - Organization
+      weight_fields:
+        - share_bps
+        - beneficial_bps
+      weight_basis_bps: 10000
+      threshold_bps: 5000
+      verification:
+        relation: actual_control
+        basis_field: control_kind
+        detail_field: control_basis
+        basis_labels:
+          equity_and_voting: 股权与表决权实控（人工核准）
+          agreement: 一致行动/协议控制（人工核准）
+          board_majority: 董事会多数席位实控（人工核准）
+        default_basis: 人工核准实控关系
+      labels:
+        title: 股权与受益控制人穿透表
+        subtitle: 多层股权路径乘积与分支累加核验
+        threshold: 实控认定阈值
+        export: 另存穿透股东为对象集
+        empty_idle: 选择目标企业并点击画布工具条「股权穿透」查看直接与间接持股汇总。
+        empty_result: 目标主体在当前范围内无上游股权或实际控制关系。
+        pick_hint: 单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消
+        holder: 上游股东 / 控制人
+        direct: 直接持股
+        indirect: 间接穿透
+        total: 合计受益比例
+        verification: 股权穿透与人工实控交叉核验
+        paths: 穿透路径拆解
+        verified_match: 穿透达阈值 · 与人工实控一致
+        verified_only: 人工已核准实控
+        above_threshold: 穿透达阈值 · 待人工认定
+        below_threshold: 参股 / 受益关联
+        no_path: 直接登记
+        missing_weight: 部分股权/控制边未标注比例，未纳入定量穿透
+    - id: guarantee_cycles
+      label: 互保闭环
+      algorithm: cycles
+      description: 在有向担保与控制关系上检出闭环，按环内最小单笔金额估计风险锁定下界。
+      direction: outbound
+      relations:
+        - external_guarantee
+      amount_fields:
+        - amount_fen
+        - guarantee_amount_fen
+      variants:
+        - id: guarantee
+          label: 担保互保环
+          relations:
+            - external_guarantee
+        - id: control
+          label: 股权与实控循环
+          relations:
+            - equity_ownership
+            - actual_control
+      labels:
+        title: 互保环与循环控制检出结果
+        subtitle: 自动按环内最小单笔担保额计算风险锁定下界，消除重复旋转环
+        unit: 个闭环
+        export: 另存环内主体为对象集
+        empty_idle: 点击画布工具条「互保闭环」识别连环互保或循环持股结构。
+        empty_result: 所选关系类型下未检出有向闭环。
+        measured: 连环互保环
+        unmeasured: 有向风险闭环
+        min_amount: 环内最小锁定敞口
+        total_amount: 环内累计担保额
+        missing_amount: 闭环中部分关系边未标注金额，最小锁定敞口仅按已标注正金额边统计
 interfaces:
   - alias: 授信关联主体
     implementations:

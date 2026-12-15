@@ -115,6 +115,14 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if len(overview.Skeleton.EntityTypes) != 5 || len(overview.Skeleton.Interfaces) != 2 || len(overview.Skeleton.Relations) != 12 || len(overview.Skeleton.Functions) != 3 || len(overview.Skeleton.Rules) != 4 || len(overview.Skeleton.Actions) != 3 {
 		t.Fatalf("unexpected ontology skeleton: %+v", overview.Skeleton)
 	}
+	if len(overview.ReasoningPresets) != 2 || overview.ReasoningPresets[0].ID != "equity_penetration" || overview.ReasoningPresets[0].Label != "股权穿透" || len(overview.ReasoningPresets[0].Verification.BasisLabels) != 3 || overview.ReasoningPresets[1].ID != "guarantee_cycles" || len(overview.ReasoningPresets[1].Variants) != 2 {
+		t.Fatalf("unexpected reasoning presets: %+v", overview.ReasoningPresets)
+	}
+	for _, fragment := range []string{`"targetTypes":["Organization"]`, `"relationMode":"exclusive"`, `"weightFields":["share_bps","beneficial_bps"]`, `"amountFields":["amount_fen","guarantee_amount_fen"]`, `"verifiedMatch":"穿透达阈值 · 与人工实控一致"`, `"pickHint":"单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消"`, `"measured":"连环互保环"`} {
+		if !strings.Contains(first, fragment) {
+			t.Fatalf("overview must expose the reasoning preset contract %s: %.600s", fragment, first)
+		}
+	}
 	findSeed := func(id string) graphreasoning.Node {
 		for _, n := range overview.SeedNodes {
 			if n.ID == id {
@@ -168,7 +176,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	send(spoofedDemo, "", "", 401, nil)
 	const media = "application/json"
 	send(alice, `{"mode":"cycles"}`, "text/plain", 415, nil)
-	for _, body := range []string{`{"mode":"cycles","tenant":"other"}`, `{"mode":"cycles"} {}`, `{"mode":"paths","targetId":"ORG-A"}`, `{"mode":"expand","seedIds":["ORG-A"],"maxHops":5}`, `{"mode":"cycles","maxHops":7}`, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-10001}}`} {
+	for _, body := range []string{`{"mode":"cycles","tenant":"other"}`, `{"mode":"cycles"} {}`, `{"mode":"paths","targetId":"ORG-A"}`, `{"mode":"expand","seedIds":["ORG-A"],"maxHops":5}`, `{"mode":"cycles","maxHops":7}`, `{"mode":"penetrate","targetId":"ORG-A","preset":"guarantee_cycles"}`, `{"mode":"cycles","preset":"missing"}`, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-10001}}`} {
 		send(alice, body, media, 400, nil)
 	}
 	send(other, `{"mode":"paths","sourceId":"PER-A","targetId":"ORG-A"}`, media, 404, nil)
@@ -176,7 +184,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if len(paths.Paths) != 1 || paths.Paths[0].Hops != 3 || !strings.Contains(paths.Paths[0].Summary, "←[") || len(paths.Graph.Nodes) != 4 || len(paths.Graph.Edges) != 3 {
 		t.Fatalf("path: %+v", paths)
 	}
-	for _, body := range []string{`{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A"}`, `{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A","relations":["equity_ownership","actual_control"]}`} {
+	for _, body := range []string{`{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A"}`, `{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A","relations":["equity_ownership","actual_control"]}`, `{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A","preset":"equity_penetration"}`} {
 		result := run(body)
 		if result.Penetration == nil || len(result.Penetration.Holders) != 1 {
 			t.Fatalf("penetration: %+v", result)

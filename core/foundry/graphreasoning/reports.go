@@ -11,7 +11,7 @@ func describe(path []string, links []*Edge) PathResult {
 	for index, edge := range links {
 		result.EdgeIDs = append(result.EdgeIDs, edge.ID)
 		if edge.From == path[index] {
-			result.Summary += " —[" + edge.Label + "]→ " + path[index+1]
+			result.Summary += " —[" + edge.Label + "→ " + path[index+1]
 		} else {
 			result.Summary += " ←[" + edge.Label + "]— " + path[index+1]
 		}
@@ -19,7 +19,16 @@ func describe(path []string, links []*Edge) PathResult {
 	return result
 }
 
-func cycle(path []string, links []*Edge) (CycleResult, bool) {
+func edgeAmount(edge *Edge, fields []string) (int64, bool) {
+	for _, key := range fields {
+		if amount, ok := edge.Properties[key].(int64); ok {
+			return amount, true
+		}
+	}
+	return 0, false
+}
+
+func cycle(path []string, links []*Edge, amountFields []string) (CycleResult, bool) {
 	detail := describe(path, links)
 	result := CycleResult{
 		Length:    detail.Hops,
@@ -33,10 +42,7 @@ func cycle(path []string, links []*Edge) (CycleResult, bool) {
 	missingAmount := false
 	for _, edge := range links {
 		result.Relations = append(result.Relations, edge.RelationType)
-		amount, ok := edge.Properties["amount_fen"].(int64)
-		if !ok {
-			amount, ok = edge.Properties["guarantee_amount_fen"].(int64)
-		}
+		amount, ok := edgeAmount(edge, amountFields)
 		if !ok || amount <= 0 {
 			missingAmount = true
 			continue
@@ -57,52 +63,33 @@ func cycle(path []string, links []*Edge) (CycleResult, bool) {
 	return result, hasPositive && missingAmount
 }
 
-func (data *graph) ownershipRelations(req QueryRequest) []string {
-	const equity, control = "equity_ownership", "actual_control"
-	if len(req.Relations) > 0 && !(slices.Contains(req.Relations, equity) && slices.Contains(req.Relations, control)) {
-		return req.Relations
-	}
-	preferred := control
-	for _, edge := range data.edges {
-		if edge.To == req.TargetID && edge.RelationType == equity {
-			preferred = equity
-			break
-		}
-	}
-	selected := []string{preferred}
-	for _, key := range req.Relations {
-		if key != equity && key != control {
-			selected = append(selected, key)
-		}
-	}
-	return selected
-}
-
-func weight(edge *Edge, field string) (int64, bool) {
-	value, ok := edge.Properties[field].(int64)
+func (spec *searchSpec) edgeWeight(edge *Edge, field string) (int64, bool) {
+	fields := []string{field}
 	if field == "" {
-		value, ok = edge.Properties["share_bps"].(int64)
-		if !ok {
-			value, ok = edge.Properties["beneficial_bps"].(int64)
+		fields = spec.WeightFields
+	}
+	for _, key := range fields {
+		if value, ok := edge.Properties[key].(int64); ok && value >= 0 && value <= spec.WeightBasisBps {
+			return value, true
 		}
 	}
-	return value, ok && value >= 0 && value <= 10000
+	return 0, false
 }
 
 func percent(bps int64) string {
 	return fmt.Sprintf("%d.%02d%%", bps/100, bps%100)
 }
 
-func (data *graph) addHolding(holders map[string]*PenetrationHolder, path []string, links []*Edge, field string) {
-	result := PenetrationPath{NodeIDs: slices.Clone(path), EdgeIDs: []string{}, StepWeightsBps: []int64{}, EffectiveBps: 10000}
+func (data *graph) addHolding(holders map[string]*PenetrationHolder, path []string, links []*Edge, spec *searchSpec, field string) {
+	result := PenetrationPath{NodeIDs: slices.Clone(path), EdgeIDs: []string{}, StepWeightsBps: []int64{}, EffectiveBps: spec.WeightBasisBps}
 	slices.Reverse(result.NodeIDs)
 	parts := []string{}
 	for index := len(links) - 1; index >= 0; index-- {
 		edge := links[index]
-		bps, _ := weight(edge, field)
+		bps, _ := spec.edgeWeight(edge, field)
 		result.EdgeIDs = append(result.EdgeIDs, edge.ID)
 		result.StepWeightsBps = append(result.StepWeightsBps, bps)
-		result.EffectiveBps = result.EffectiveBps * bps / 10000
+		result.EffectiveBps = result.EffectiveBps * bps / spec.WeightBasisBps
 		parts = append(parts, percent(bps))
 	}
 	result.Formula = strings.Join(parts, " × ") + " = " + percent(result.EffectiveBps)

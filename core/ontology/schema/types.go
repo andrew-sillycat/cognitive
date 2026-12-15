@@ -52,6 +52,7 @@ type OntologyModel struct {
 	HarnessBindings        []HarnessBinding          `yaml:"harness_bindings,omitempty" json:"harness_bindings,omitempty"`
 	DeliveryManifests      []DeliveryManifest        `yaml:"delivery_manifests,omitempty" json:"delivery_manifests,omitempty"`
 	EvaluationSuites       []EvaluationSuite         `yaml:"evaluation_suites,omitempty" json:"evaluation_suites,omitempty"`
+	GraphReasoning         *GraphReasoningDef        `yaml:"graph_reasoning,omitempty" json:"graph_reasoning,omitempty"`
 }
 
 // ModelSourceDef records the immutable declarative source compiled into a

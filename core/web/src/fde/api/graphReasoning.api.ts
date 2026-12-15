@@ -263,6 +263,59 @@ export interface HydratedGraphResponse {
   staleScenarioIds?: string[]
 }
 
+export interface GraphReasoningLabels {
+  title?: string
+  subtitle?: string
+  unit?: string
+  export?: string
+  emptyIdle?: string
+  emptyResult?: string
+  pickHint?: string
+  measured?: string
+  unmeasured?: string
+  minAmount?: string
+  totalAmount?: string
+  missingAmount?: string
+  missingWeight?: string
+  threshold?: string
+  holder?: string
+  direct?: string
+  indirect?: string
+  total?: string
+  verification?: string
+  paths?: string
+  verifiedMatch?: string
+  verifiedOnly?: string
+  aboveThreshold?: string
+  belowThreshold?: string
+  noPath?: string
+}
+
+export interface GraphReasoningPreset {
+  id: string
+  label: string
+  algorithm: GraphReasoningMode
+  description?: string
+  direction?: GraphDirection
+  relations?: string[]
+  relationMode?: 'all' | 'exclusive' | string
+  maxHops?: number
+  targetTypes?: string[]
+  variants?: { id: string; label: string; relations?: string[] }[]
+  weightFields?: string[]
+  weightBasisBps?: number
+  thresholdBps?: number
+  amountFields?: string[]
+  verification?: {
+    relation: string
+    basisField?: string
+    detailField?: string
+    basisLabels?: Record<string, string>
+    defaultBasis?: string
+  }
+  labels?: GraphReasoningLabels
+}
+
 export interface GraphOverview {
   domain: string
   domainLabel?: string
@@ -273,6 +326,7 @@ export interface GraphOverview {
   canWriteGraphs: boolean
   entityTypes: GraphEntityTypeSummary[]
   relationTypes: GraphRelationTypeSummary[]
+  reasoningPresets?: GraphReasoningPreset[]
   skeleton?: OntologySkeleton
   objectSets: ObjectSetAsset[]
   graphs: GraphInstance[]
@@ -442,6 +496,7 @@ export interface GraphSimulationReport {
 
 export interface GraphQueryRequest {
   mode: GraphReasoningMode
+  preset?: string
   seedIds?: string[]
   scopeNodeIds?: string[]
   objectSet?: {

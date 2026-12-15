@@ -596,19 +596,20 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 		return nil, err
 	}
 	out := &Overview{
-		Domain:         model.Domain,
-		DomainLabel:    cmp.Or(model.DomainLabel(model.Domain), strings.TrimSpace(model.Description), model.Domain),
-		ModelVersion:   model.Version,
-		Base:           model.Version,
-		Sample:         scope.Tenant != scope.DataTenant,
-		CanWriteSets:   canWrite,
-		CanWriteGraphs: canWrite,
-		EntityTypes:    []EntityTypeMeta{},
-		RelationTypes:  []RelationTypeMeta{},
-		Skeleton:       emptySkeleton(),
-		ObjectSets:     assets,
-		Graphs:         graphs,
-		SeedNodes:      []Node{},
+		Domain:           model.Domain,
+		DomainLabel:      cmp.Or(model.DomainLabel(model.Domain), strings.TrimSpace(model.Description), model.Domain),
+		ModelVersion:     model.Version,
+		Base:             model.Version,
+		Sample:           scope.Tenant != scope.DataTenant,
+		CanWriteSets:     canWrite,
+		CanWriteGraphs:   canWrite,
+		EntityTypes:      []EntityTypeMeta{},
+		RelationTypes:    []RelationTypeMeta{},
+		ReasoningPresets: offeredPresets(model),
+		Skeleton:         emptySkeleton(),
+		ObjectSets:       assets,
+		Graphs:           graphs,
+		SeedNodes:        []Node{},
 	}
 	data, entityCounts, relCounts, err := svc.load(ctx, scope.DataTenant, model, nil, out)
 	if err != nil {
