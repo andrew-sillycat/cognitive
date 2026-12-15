@@ -309,7 +309,8 @@ try {
 
   // Instant redraw on ▷ 执行邻域构图 when changing seed & hops + Undo restore
   await page.locator('#gr-expand-seed').selectOption('FIN-A')
-  await page.getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '1 跳', exact: true }).click()
+  await page.locator('.gr-left-rail').getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '1 跳', exact: true }).click()
+  await page.locator('.gr-left-rail').getByRole('button', { name: '按条件重绘', exact: true }).click()
   await expandBtn.click()
   await page.getByText(/邻域构图已重绘（起点 FIN-A · 1 跳/).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 4, 'FIN-A 1-hop redraw should yield 4 nodes')
@@ -405,7 +406,7 @@ try {
 
   // 2. Vertex Incremental Canvas Operations: Right-Click / Toolbar Search Around merge, Histogram Filter, Undo / Redo
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
-  await page.getByRole('button', { name: '探索关联 ▾', exact: true }).click()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).click()
   await page.locator('.gr-around button span').first().click()
   await page.getByText('v1 · 已修改').waitFor()
   assert.ok((await page.locator('.gr-svg .gr-node-card').count()) >= 7, 'Expected >=7 nodes after Search Around incremental merge')
@@ -495,6 +496,66 @@ try {
   await page.locator('.gr-lib-card', { hasText: '青川集团担保圈与实控核查底稿' }).click()
   await page.getByText('v1 · 已保存').waitFor()
   assert.ok(observedDialogs.some(m => m.includes('未保存')), `Expected unsaved changes confirmation dialog, got ${JSON.stringify(observedDialogs)}`)
+
+  // 4b. Unified 探索关联 entry: toolbar, expand parameter bar, right inspector, detail table (S2b step 4)
+  const toolbarExplore = page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true })
+
+  // No selection: forced click keeps the menu closed and shows a reason hint below the toolbar
+  const seededBox = await page.locator('.gr-svg-scroll').boundingBox()
+  assert.ok(seededBox, 'Expected SVG scroll container before explore entry checks')
+  await page.mouse.click(seededBox.x + 14, seededBox.y + 14)
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Explore entry checks must start with no selected node')
+  await toolbarExplore.click({ force: true })
+  await page.locator('#gr-verify-hint', { hasText: '请先在画布上单击选中一个对象' }).waitFor()
+  assert.equal(await page.locator('.gr-around').isVisible(), false, '探索关联 must not open its menu without a selected node')
+
+  // Selected FIN-A: 按关系与跳数展开… opens the expand parameter bar and merges explored neighbors into the canvas
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  await toolbarExplore.click()
+  await page.locator('.gr-around').getByRole('button', { name: '按关系与跳数展开…', exact: true }).click()
+  const exploreParamBar = page.locator('.gr-param-bar')
+  await exploreParamBar.getByRole('group', { name: '展开跳数上限' }).waitFor()
+  await exploreParamBar.getByRole('group', { name: '展开跳数上限' }).getByRole('button', { name: '4', exact: true }).click()
+  assert.equal(await exploreParamBar.getByRole('button', { name: '并入画布', exact: true }).getAttribute('aria-pressed'), 'true', 'Expand parameter bar must default to 并入画布')
+  const beforeExploreIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  const beforeExploreCount = beforeExploreIds.length
+  await exploreParamBar.getByRole('button', { name: '▷ 展开', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card').nth(beforeExploreCount).waitFor()
+  const afterExploreIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  assert.ok(afterExploreIds.length > beforeExploreCount, `Explore parameter bar must merge nodes by default (${beforeExploreCount} -> ${afterExploreIds.length})`)
+  for (const id of beforeExploreIds) {
+    assert.ok(afterExploreIds.includes(id), `Original node ${id} must remain after merging explored neighbors`)
+  }
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+  await exploreParamBar.getByRole('button', { name: '关闭探索参数', exact: true }).click()
+  await exploreParamBar.waitFor({ state: 'hidden' })
+
+  // Right inspector 探索关联 ▾ opens the same menu and 展开全部直接关联 still expands direct neighbors
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  const rightExplore = page.locator('aside.gr-right-rail').getByRole('button', { name: '探索关联 ▾', exact: true })
+  await rightExplore.waitFor()
+  const beforeRightCount = await page.locator('.gr-svg .gr-node-card').count()
+  await rightExplore.click()
+  await page.locator('.gr-around').getByRole('button', { name: '展开全部直接关联', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card').nth(beforeRightCount).waitFor()
+  assert.ok((await page.locator('.gr-svg .gr-node-card').count()) > beforeRightCount, 'Right inspector explore menu must expand direct neighbors')
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+
+  // Detail table 增量展开 opens the shared 探索关联 menu for that row instead of expanding immediately
+  const beforeTableOpenIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '明细清单', exact: true }).click()
+  const queryCountBeforeTableOpen = queryRequestCount
+  const exploreTableRow = page.locator('.gr-table tbody tr', { hasText: 'FIN-A' }).first()
+  await exploreTableRow.getByRole('button', { name: '增量展开', exact: true }).click()
+  await page.locator('.gr-around').waitFor()
+  assert.equal(await page.locator('.gr-around').isVisible(), true, '增量展开 must open the 探索关联 menu')
+  assert.equal(await page.locator('.gr-around').getByRole('button', { name: '按关系与跳数展开…', exact: true }).count(), 1, '增量展开 must open the shared 探索关联 menu')
+  assert.equal(queryRequestCount, queryCountBeforeTableOpen, 'Opening the 探索关联 menu from a detail row must not issue a query request')
+  await page.keyboard.press('Escape')
+  await page.locator('.gr-around').waitFor({ state: 'hidden' })
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '关系画布', exact: true }).click()
+  const afterTableOpenIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  assert.deepEqual(afterTableOpenIds, beforeTableOpenIds, 'Opening the 探索关联 menu from a detail row must not change canvas nodes')
 
   // 5. Left-Rail What-Is 2x2 Switcher (ArrowRight) + Deterministic Modes + Per-Mode Response Preservation
   await page.getByRole('tab', { name: '分析', exact: true }).click()
@@ -679,6 +740,13 @@ try {
     'Baseline fact attributes should default to collapsed while viewing Sandbox impact'
   )
 
+  // S2b: During simulation the right inspector 探索关联 ▾ must be blocked with a hint, must not open the menu, and must keep the sandbox banner
+  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+  await page.locator('aside.gr-right-rail').getByRole('button', { name: '探索关联 ▾', exact: true }).click()
+  await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
+  assert.equal(await page.locator('.gr-around').isVisible(), false, '情景推演中探索关联菜单不得打开')
+  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+
   // Changing slider without executing must NOT falsify the executed shock badge on canvas
   await page.locator('#gr-sim-delta').fill('-50')
   assert.equal(await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -50%' }).count(), 0, 'Un-executed slider change must not alter canvas shock badge')
@@ -788,7 +856,7 @@ try {
     (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
     'Left rail must be expanded for toolbar layout check'
   )
-  await page.getByRole('button', { name: '探索关联 ▾', exact: true }).waitFor()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).waitFor()
   for (const vp of [
     { width: 1366, height: 768 },
     { width: 1440, height: 900 }
@@ -796,7 +864,7 @@ try {
     await page.setViewportSize(vp)
     await delay(150)
     assert.ok(
-      await page.getByRole('button', { name: '探索关联 ▾', exact: true }).isVisible(),
+      await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).isVisible(),
       `Toolbar layout check must run with a node selected at ${vp.width}x${vp.height}`
     )
     await assertToolbarSingleRow(`${vp.width}x${vp.height}`)

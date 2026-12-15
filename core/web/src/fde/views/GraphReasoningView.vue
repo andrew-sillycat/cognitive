@@ -1215,7 +1215,7 @@
               v-else-if="activeMode === 'paths'"
               type="button"
               class="gr-primary-btn"
-              :disabled="runningQuery || !pathSourceId || !pathTargetId || pathSourceId === pathTargetId"
+              :disabled="runningQuery || Boolean(picking) || !pathSourceId || !pathTargetId || pathSourceId === pathTargetId"
               @click="executePaths"
             >
               {{ runningQuery ? '正在搜索链路…' : '▷ 查找多跳路径' }}
@@ -1224,7 +1224,7 @@
               v-else-if="activeMode === 'cycles'"
               type="button"
               class="gr-primary-btn"
-              :disabled="runningQuery || !cycleRelations.length"
+              :disabled="runningQuery || Boolean(picking) || !cycleRelations.length"
               @click="executeCycles"
             >
               {{ runningQuery ? '正在扫描闭环…' : '▷ 扫描闭环与互保环' }}
@@ -1233,7 +1233,7 @@
               v-else-if="activeMode === 'penetrate'"
               type="button"
               class="gr-primary-btn"
-              :disabled="runningQuery || !penetrateTargetId || !isPenetrateThresholdValid"
+              :disabled="runningQuery || Boolean(picking) || !penetrateTargetId || !isPenetrateThresholdValid"
               @click="executePenetrate"
             >
               {{ runningQuery ? '正在计算穿透…' : '▷ 计算穿透持股比例' }}
@@ -1305,8 +1305,18 @@
               <button type="button" v-if="displayGraph.nodes.length || stageView !== 'canvas'" class="gr-primary-btn compact" :disabled="runningQuery" @click="openPicker()">
                 ＋ 添加对象
               </button>
-              <button v-if="selectedNode" type="button" class="gr-tool-pill" :disabled="runningQuery"
-                @click="showAround($event, selectedNode.id)">探索关联 ▾</button>
+              <button
+                type="button"
+                class="gr-tool-pill"
+                aria-label="探索关联"
+                aria-haspopup="menu"
+                :aria-disabled="expandUnavailableReason ? 'true' : undefined"
+                :aria-describedby="verifyHint ? 'gr-verify-hint' : undefined"
+                :disabled="runningQuery"
+                @click="onExploreClick($event)"
+              >
+                探索关联 ▾
+              </button>
               <span v-if="stageView === 'table'" class="gr-toolbar-count" aria-label="明细计数">
                 {{ displayGraph.nodes.length }} 主体 · {{ displayGraph.edges.length }} 关系<em v-if="isGraphTruncated">已截断</em>
               </span>
@@ -1373,12 +1383,52 @@
           <p v-if="verifyHint" id="gr-verify-hint" class="gr-verify-hint" role="status">{{ verifyHint }}</p>
 
           <div
-            v-if="!isSandboxMode && verifyParamMode"
+            v-if="!isSandboxMode && (verifyParamMode || expandParamOpen)"
             class="gr-param-bar"
             role="region"
-            :aria-label="`${verifyModeLabel}参数`"
+            :aria-label="expandParamOpen ? '展开参数' : `${verifyModeLabel}参数`"
           >
-            <div v-if="verifyParamMode === 'paths'" class="gr-pb-row">
+            <div v-if="expandParamOpen" class="gr-pb-row">
+              <span class="gr-pb-group" role="group" aria-label="展开来源">
+                <span class="gr-pb-label">来源</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="expandSourceKind === 'seeds'" :class="{ active: expandSourceKind === 'seeds' }" @click="expandSourceKind = 'seeds'">选中对象</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="expandSourceKind === 'set'" :class="{ active: expandSourceKind === 'set' }" @click="expandSourceKind = 'set'">对象集</button>
+              </span>
+              <span v-if="expandSourceKind === 'seeds'" class="gr-pb-field">
+                <span class="gr-pb-label">起点</span>
+                <code class="gr-val-pill" aria-label="展开起点">{{ expandParamSeedText }}</code>
+              </span>
+              <label v-else class="gr-pb-field">
+                <span class="gr-pb-label">对象集</span>
+                <select id="gr-pb-expand-set" v-model="selectedSetKey">
+                  <option value="">请选择对象集…</option>
+                  <option v-for="a in availableSets" :key="`${a.id}@${a.revision}`" :value="`${a.id}@${a.revision}`">
+                    {{ a.name }} · v{{ a.revision }} ({{ entityTypeLabel(a.output) }})
+                  </option>
+                </select>
+              </label>
+              <span class="gr-pb-group" role="group" aria-label="展开跳数上限">
+                <span class="gr-pb-label">跳数</span>
+                <button v-for="h in [1, 2, 3, 4]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="maxHops === h" :class="{ active: maxHops === h }" @click="maxHops = h">{{ h }}</button>
+              </span>
+              <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
+                <span class="gr-pb-label">关系</span>
+                <label v-for="rel in relationCatalog" :key="rel.key" class="gr-pb-rel">
+                  <input v-model="selectedRelations" type="checkbox" :value="rel.key" />
+                  <span>{{ rel.label || rel.key }}</span>
+                </label>
+              </span>
+              <span class="gr-pb-group" role="group" aria-label="画布合成策略">
+                <span class="gr-pb-label">方式</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="expandMergeIntoCanvas" :class="{ active: expandMergeIntoCanvas }" @click="expandMergeIntoCanvas = true">并入画布</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="!expandMergeIntoCanvas" :class="{ active: !expandMergeIntoCanvas }" @click="expandMergeIntoCanvas = false">按条件重绘</button>
+              </span>
+              <span class="gr-pb-actions gr-pb-expand-actions">
+                <button type="button" class="gr-pb-btn primary" :disabled="runningQuery || !selectedRelations.length || (expandSourceKind === 'set' && !selectedSetAsset)" @click="executeExpand">▷ 展开</button>
+                <button type="button" class="gr-pb-btn" aria-label="关闭探索参数" @click="expandParamOpen = false">×</button>
+              </span>
+            </div>
+            <div v-else-if="verifyParamMode === 'paths'" class="gr-pb-row">
               <label class="gr-pb-field">
                 <span class="gr-pb-label">起点</span>
                 <span class="gr-pb-combo">
@@ -1534,12 +1584,12 @@
               </span>
             </div>
 
-            <div class="gr-pb-picking" :class="{ 'is-idle': !picking }">
+            <div v-if="!expandParamOpen && verifyParamMode" class="gr-pb-picking" :class="{ 'is-idle': !picking }">
               <span role="status">{{ pickingHintText }}</span>
               <button v-if="picking" type="button" class="gr-pb-btn" @click="cancelPicking">取消选点</button>
             </div>
 
-            <div class="gr-pb-actions">
+            <div v-if="!expandParamOpen && verifyParamMode" class="gr-pb-actions">
               <span v-if="currentVerifyHasResult && currentVerifyParamsDirty" class="gr-pb-dirty">● 参数已修改，未生效</span>
               <span v-if="verifyParamMode === 'cycles' && modeResponses.cycles?.truncated" class="gr-pb-trunc" role="status">闭环结果已截断</span>
               <button
@@ -1820,7 +1870,7 @@
                   </td>
                   <td>{{ annotationByNodeId(n.id)?.label || '—' }}</td>
                   <td class="num">
-                    <button type="button" class="gr-text-btn" @click.stop="searchAroundNode(n.id)">
+                    <button type="button" class="gr-text-btn" @click.stop="openAroundForNode($event, n.id)">
                       增量展开
                     </button>
                   </td>
@@ -2496,9 +2546,9 @@
               type="button"
               class="gr-mini-btn accent-fill"
               :disabled="runningQuery"
-              @click="incrementalExpandSelectedNode"
+              @click="showAround($event, selectedNode.id)"
             >
-              展开一跳
+              探索关联 ▾
             </button>
             <router-link
               v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
@@ -2699,6 +2749,7 @@
           :disabled="runningQuery" @click="aroundMenu?.hidePopover(); mergeRelationGroup(group.relationType)">
           {{ group.label }} <span>{{ group.edges.length }} 条</span>
         </button>
+        <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); openExpandParam()">按关系与跳数展开…</button>
         <button v-if="canvasGraph.nodes.length > 1 && canvasGraph.nodes.some(n => n.id === selectedNodeId)"
           @click="aroundMenu?.hidePopover(); removeSelectedNodeFromSubgraph()">移出子图</button>
       </template>
@@ -2997,8 +3048,8 @@ const neighborFailed = ref(false)
 // Histogram Selection
 const selectedHistogramBuckets = ref<string[]>([])
 
-// Expand controls (default to false = 按条件重绘 so changing seed/hops/relations immediately redraws the graph!)
-const expandMergeIntoCanvas = ref(false)
+// Expand controls (default merge into canvas; left rail can switch to redraw)
+const expandMergeIntoCanvas = ref(true)
 const expandSourceKind = ref<'seeds' | 'set'>('seeds')
 const primarySeedId = ref('')
 const expandSeedIds = ref<string[]>([])
@@ -3006,6 +3057,7 @@ const selectedSetKey = ref('')
 const maxHops = ref(2)
 const direction = ref<GraphDirection>('both')
 const selectedRelations = ref<string[]>([])
+const expandParamOpen = ref(false)
 
 // Path controls
 const pathSourceId = ref('')
@@ -3193,6 +3245,21 @@ const verifyUnavailableReason = computed(() => {
   if (isSandboxMode.value) return '情景推演中不可查证，请先退出'
   if (!canvasGraph.value.nodes.length) return '画布为空，请先添加对象'
   return ''
+})
+function expandBlockReason(id?: string) {
+  if (isSandboxMode.value) return '情景推演中不可展开关联，请先退出情景推演'
+  if (!canvasGraph.value.nodes.length) return '画布为空，请先添加对象'
+  if (!(id || selectedNodeId.value)) return '请先在画布上单击选中一个对象'
+  return ''
+}
+const expandUnavailableReason = computed(() => expandBlockReason())
+const expandParamSeedText = computed(() => {
+  const ids = expandSeedIds.value.length
+    ? expandSeedIds.value
+    : selectedNodeId.value
+      ? [selectedNodeId.value]
+      : []
+  return ids.length ? ids.map(id => nodeDisplayLabel(id)).join('、') : '未选择'
 })
 const pickingHintText = computed(() => {
   const flow = picking.value
@@ -4355,6 +4422,7 @@ function enterSandboxMode() {
   selectLeftTab('compute')
   stageView.value = 'canvas'
   activeMode.value = 'simulate'
+  expandParamOpen.value = false
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   errorMsg.value = ''
@@ -4501,6 +4569,7 @@ async function openSubgraphInstance(id: string, revision?: number, skipDirtyConf
     clearModeResponses()
     activeMode.value = 'expand'
     resultsCollapsed.value = true
+    expandParamOpen.value = false
     replaceCanvas(
       res.hydrated,
       res.instance.annotations ?? [],
@@ -4560,7 +4629,8 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   resultsCollapsed.value = true
   selectLeftTab('library')
   stageView.value = 'canvas'
-  expandMergeIntoCanvas.value = false
+  expandMergeIntoCanvas.value = true
+  expandParamOpen.value = false
   replaceCanvas({ nodes: [], edges: [], truncated: false }, [], [], true)
 }
 
@@ -4585,6 +4655,11 @@ function closeAroundOnBlur(event: FocusEvent) {
 
 function showAround(event: MouseEvent, id: string) {
   if (picking.value) return
+  const reason = expandBlockReason(id)
+  if (reason) {
+    flashVerifyHint(reason)
+    return
+  }
   if (id !== selectedNodeId.value) selectNode(id)
   else if (neighborFailed.value || overview.value?.initialGraph?.truncated) void probeSelectedNodeNeighbors(id)
   const menu = aroundMenu.value
@@ -4596,6 +4671,25 @@ function showAround(event: MouseEvent, id: string) {
   menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - 320))}px`
   if (!menu.matches(':popover-open')) menu.showPopover()
   void nextTick(() => menu.querySelector('button')?.focus())
+}
+
+function onExploreClick(event: MouseEvent) {
+  if (runningQuery.value) return
+  showAround(event, selectedNodeId.value)
+}
+
+function openExpandParam() {
+  if (isSandboxMode.value) return
+  if (selectedNodeId.value) {
+    primarySeedId.value = selectedNodeId.value
+    expandSeedIds.value = [selectedNodeId.value]
+    expandSourceKind.value = 'seeds'
+  }
+  expandParamOpen.value = true
+}
+
+function openAroundForNode(event: MouseEvent, nodeId: string) {
+  showAround(event, nodeId)
 }
 
 function interfaceLabelByName(name: string): string {
@@ -5577,6 +5671,7 @@ function switchMode(mode: GraphReasoningMode) {
   if (mode !== 'simulate') {
     clearSandboxState()
   }
+  if (mode !== 'expand') expandParamOpen.value = false
   activeMode.value = mode
   resultsCollapsed.value = mode === 'expand'
   errorMsg.value = ''
@@ -5816,6 +5911,7 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
   runningQuery.value = true
   errorMsg.value = ''
   let succeeded = false
+  const mergeExpandIntoCanvas = expandMergeIntoCanvas.value
 
   try {
     const payload = buildPayload(req)
@@ -5841,7 +5937,7 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
           }
     }
     if (req.mode === 'expand') {
-      if (expandMergeIntoCanvas.value) {
+      if (mergeExpandIntoCanvas) {
         const { addedNodes, addedEdges } = mergeIntoCanvas(resp.graph)
         if (addedNodes === 0 && addedEdges === 0) {
           statusNotice.value = `增量查询完成：命中的 ${resp.graph.nodes.length} 节点 / ${resp.graph.edges.length} 边均已在当前子图中（如需按新条件收缩画布请选「按条件重绘」）`
@@ -6004,6 +6100,19 @@ function snapshotPickingEndpoints() {
   }
 }
 
+function syncComboQueriesFromEndpoints() {
+  const sync = (key: ComboKey, id: string) => {
+    const state = searchFields[key]
+    state.query = id ? nodeDisplayLabel(id) : ''
+    state.open = false
+    state.results = []
+    state.activeIndex = -1
+  }
+  sync('pathSource', pathSourceId.value)
+  sync('pathTarget', pathTargetId.value)
+  sync('penTarget', penetrateTargetId.value)
+}
+
 function resetPickingState() {
   if (!picking.value) return
   picking.value = null
@@ -6012,6 +6121,7 @@ function resetPickingState() {
     pathTargetId.value = pickingEndpointBackup.pathTarget
     penetrateTargetId.value = pickingEndpointBackup.penetrateTarget
     pickingEndpointBackup = null
+    syncComboQueriesFromEndpoints()
   }
 }
 
@@ -6193,6 +6303,7 @@ async function handleCyclesClick() {
 }
 
 function onVerifyClick(mode: VerifyMode) {
+  expandParamOpen.value = false
   const reason = verifyUnavailableReason.value
   if (reason) {
     flashVerifyHint(reason)
@@ -6354,6 +6465,8 @@ function selectComboNode(key: ComboKey, node: GraphNode) {
 }
 
 function executeExpand() {
+  activeMode.value = 'expand'
+  stageView.value = 'canvas'
   if (expandSourceKind.value === 'set' && selectedSetAsset.value) {
     void runQuery({
       mode: 'expand',
@@ -6382,15 +6495,11 @@ function runLinkedObjectSetExpand() {
   if (!linkedRouteSet.value) return
   handoffDismissed.value = true
   activeMode.value = 'expand'
-  expandMergeIntoCanvas.value = false
   expandSourceKind.value = 'set'
   selectedSetKey.value = `${linkedRouteSet.value.id}@${linkedRouteSet.value.revision}`
+  expandMergeIntoCanvas.value = false
   executeExpand()
-}
-
-function searchAroundNode(nodeId: string) {
-  selectNode(nodeId)
-  void incrementalExpandSelectedNode()
+  expandMergeIntoCanvas.value = true
 }
 
 function executePaths() {
@@ -6419,6 +6528,7 @@ function clearSimulatedAction() {
 
 function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandidate) {
   activeMode.value = 'simulate'
+  expandParamOpen.value = false
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
@@ -8412,6 +8522,10 @@ onBeforeUnmount(() => {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.gr-pb-expand-actions {
+  margin-left: auto;
 }
 
 .gr-pb-dirty {
