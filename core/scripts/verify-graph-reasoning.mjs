@@ -581,10 +581,13 @@ try {
   assert.equal(await page.getByRole('button', { name: '↶ 撤销', exact: true }).count(), 0, 'Clean saved subgraph should have empty undo stack before sandbox')
   await page.getByRole('button', { name: /开启冲击沙箱推演/ }).click()
 
-  // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately
+  // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately; entering sandbox must NOT auto-run the simulation, user must click a scenario explicitly
   await page.locator('.gr-canvas-area.is-sandbox').waitFor()
   await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
-  await page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).waitFor()
+  assert.equal(await page.locator('table[aria-label="授信设施抵质押率重算表"]').count(), 0, 'Entering sandbox must not auto-run the simulation')
+  const firstScenario = page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ })
+  await firstScenario.waitFor()
+  await firstScenario.click()
   const finImpactRow = page.locator('table[aria-label="授信设施抵质押率重算表"] tbody tr', { hasText: 'FIN-A' })
   await finImpactRow.waitFor()
   const finImpactText = await finImpactRow.textContent()
