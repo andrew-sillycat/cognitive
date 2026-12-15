@@ -1308,12 +1308,12 @@
               <button v-if="selectedNode" type="button" class="gr-tool-pill" :disabled="runningQuery"
                 @click="showAround($event, selectedNode.id)">探索关联 ▾</button>
               <button v-if="activeMode !== 'expand'" type="button" class="gr-tool-pill" @click="exitToFactCanvas">返回画布</button>
-              <div v-if="undoStack.length || redoStack.length" class="gr-undo-group" role="group" aria-label="撤销与重做">
-                <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" @click="undoCanvas">
-                  ↶ 撤销
+              <div class="gr-undo-group" role="group" aria-label="撤销与重做">
+                <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" aria-label="撤销" @click="undoCanvas">
+                  ↶
                 </button>
-                <button type="button" :disabled="!redoStack.length" title="重做画布变更" @click="redoCanvas">
-                  ↷ 重做
+                <button type="button" :disabled="!redoStack.length" title="重做画布变更" aria-label="重做" @click="redoCanvas">
+                  ↷
                 </button>
               </div>
               <button
@@ -1327,56 +1327,33 @@
             </div>
 
             <div class="gr-canvas-view-group">
-              <div v-if="displayGraph.nodes.length" class="gr-stats-pill">
-                <span><strong>{{ displayGraph.nodes.length }}</strong> 主体</span>
-                <i>·</i>
-                <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
-                <template v-if="isSandboxMode && currentModeResponse?.simulation">
-                  <i>·</i>
-                  <span class="breach-stat">红线突破 <strong>{{ redlineBreachCount }}</strong></span>
-                </template>
-                <span v-if="isGraphTruncated" class="trunc-stat">已截断</span>
-              </div>
-
               <div class="gr-view-toggle" role="group" aria-label="画布展示形式">
                 <button
                   type="button"
+                  aria-label="关系画布"
+                  title="关系画布"
                   :aria-pressed="stageView === 'canvas'"
                   :class="{ active: stageView === 'canvas' }"
                   @click="stageView = 'canvas'"
                 >
-                  关系画布
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <rect x="2.2" y="2.2" width="6.6" height="6.6" rx="1.6" />
+                    <rect x="11.2" y="2.2" width="6.6" height="6.6" rx="1.6" />
+                    <rect x="2.2" y="11.2" width="6.6" height="6.6" rx="1.6" />
+                    <rect x="11.2" y="11.2" width="6.6" height="6.6" rx="1.6" />
+                  </svg>
                 </button>
                 <button
                   type="button"
+                  aria-label="明细清单"
+                  title="明细清单"
                   :aria-pressed="stageView === 'table'"
                   :class="{ active: stageView === 'table' }"
                   @click="stageView = 'table'"
                 >
-                  明细清单
-                </button>
-              </div>
-
-              <button
-                v-if="stageView === 'canvas' && displayGraph.nodes.length && !isSandboxMode"
-                type="button"
-                class="gr-risk-toggle"
-                :class="{ active: showRiskMarkers }"
-                :aria-pressed="showRiskMarkers"
-                @click="showRiskMarkers = !showRiskMarkers"
-              >
-                <i aria-hidden="true" />
-                风险角标
-              </button>
-
-              <div v-if="stageView === 'canvas' && displayGraph.nodes.length" class="gr-zoom-pill">
-                <button type="button" aria-label="缩小画布" @click="adjustZoom(-0.15)">−</button>
-                <button type="button" aria-label="重置画布缩放与平移" @click="resetCanvasViewport">
-                  {{ Math.round(zoom * 100) }}%
-                </button>
-                <button type="button" aria-label="放大画布" @click="adjustZoom(0.15)">＋</button>
-                <button type="button" title="居中复位画布与节点排布" aria-label="复位画布视图" @click="resetCanvasAndLayout">
-                  ⊡ 复位
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M3 5h14M3 10h14M3 15h14" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -1646,7 +1623,42 @@
                 实控 / 授信关联
               </span>
             </div>
-            <span class="gr-legend-tip">空白处拖拽平移 · 滚轮缩放 · 节点按住可自由拖拽</span>
+            <div class="gr-legend-right">
+              <span class="gr-legend-tip">空白处拖拽平移 · 滚轮缩放 · 节点按住可自由拖拽</span>
+              <div class="gr-legend-actions">
+                <div v-if="displayGraph.nodes.length" class="gr-stats-pill">
+                  <span><strong>{{ displayGraph.nodes.length }}</strong> 主体</span>
+                  <i>·</i>
+                  <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
+                  <template v-if="isSandboxMode && currentModeResponse?.simulation">
+                    <i>·</i>
+                    <span class="breach-stat">红线突破 <strong>{{ redlineBreachCount }}</strong></span>
+                  </template>
+                  <span v-if="isGraphTruncated" class="trunc-stat">已截断</span>
+                </div>
+                <button
+                  v-if="stageView === 'canvas' && displayGraph.nodes.length && !isSandboxMode"
+                  type="button"
+                  class="gr-risk-toggle"
+                  :class="{ active: showRiskMarkers }"
+                  :aria-pressed="showRiskMarkers"
+                  @click="showRiskMarkers = !showRiskMarkers"
+                >
+                  <i aria-hidden="true" />
+                  风险角标
+                </button>
+                <div v-if="stageView === 'canvas' && displayGraph.nodes.length" class="gr-zoom-pill">
+                  <button type="button" aria-label="缩小画布" @click="adjustZoom(-0.15)">−</button>
+                  <button type="button" aria-label="重置画布缩放与平移" @click="resetCanvasViewport">
+                    {{ Math.round(zoom * 100) }}%
+                  </button>
+                  <button type="button" aria-label="放大画布" @click="adjustZoom(0.15)">＋</button>
+                  <button type="button" title="居中复位画布与节点排布" aria-label="复位画布视图" @click="resetCanvasAndLayout">
+                    ⊡ 复位
+                  </button>
+                </div>
+              </div>
+            </div>
           </footer>
         </div>
 
@@ -2740,6 +2752,7 @@ const redoStack = ref<CanvasSnapshot[]>([])
 
 // Per-mode query responses (fixes P2-1: switching modes preserves each mode's last response)
 const modeResponses = reactive<Partial<Record<GraphReasoningMode, GraphQueryResponse>>>({})
+const lastRequestKeys = reactive<Partial<Record<GraphReasoningMode, string>>>({})
 const executedShockBadgeSuffix = ref('')
 const activeSavedScenarioId = ref('')
 const queryWithinSubgraph = ref(false)
@@ -2776,6 +2789,7 @@ const pathSourceId = ref('')
 const pathTargetId = ref('')
 const pathMaxHops = ref(3)
 const pathDirection = ref<GraphDirection>('both')
+const pathRelations = ref<string[]>([])
 const selectedPathIndex = ref(0)
 
 // Cycle controls
@@ -2783,6 +2797,7 @@ const activeCyclePreset = ref<'guarantee' | 'control'>('guarantee')
 const cycleRelations = ref<string[]>(['external_guarantee'])
 const cycleMaxLen = ref(5)
 const selectedCycleIndex = ref(0)
+const cycleAnchorId = ref('')
 
 // Penetration controls
 const penetrateTargetId = ref('')
@@ -4069,6 +4084,11 @@ function clearModeResponses() {
   delete modeResponses.paths
   delete modeResponses.cycles
   delete modeResponses.penetrate
+  delete lastRequestKeys.expand
+  delete lastRequestKeys.paths
+  delete lastRequestKeys.cycles
+  delete lastRequestKeys.penetrate
+  delete lastRequestKeys.simulate
   clearSandboxState()
 }
 
@@ -5311,6 +5331,9 @@ function hydrateDefaults(data: GraphOverview) {
   if (!selectedRelations.value.length) {
     selectedRelations.value = allRels
   }
+  if (!pathRelations.value.length) {
+    pathRelations.value = allRels.slice()
+  }
   if (allRels.includes('external_guarantee')) {
     cycleRelations.value = ['external_guarantee']
   } else if (allRels.length) {
@@ -5450,6 +5473,7 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     const resp = await graphQuery(payload, queryAbort.signal)
     if (seq !== querySeq) return
     modeResponses[req.mode] = resp
+    lastRequestKeys[req.mode] = JSON.stringify(req)
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
       simulatedActionSpec.value = payload.actionSimulation ?? null
@@ -5500,6 +5524,7 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     selectedPathIndex.value = 0
     selectedCycleIndex.value = 0
     if (
+      (req.mode === 'expand' || req.mode === 'simulate') &&
       selectedNodeId.value &&
       resp.graph?.nodes?.length &&
       !resp.graph.nodes.some(n => n.id === selectedNodeId.value)
@@ -5513,6 +5538,100 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     if (seq === querySeq) runningQuery.value = false
   }
 }
+
+function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0] | null {
+  if (mode === 'expand') {
+    if (expandSourceKind.value === 'set' && selectedSetAsset.value) {
+      return {
+        mode: 'expand',
+        objectSet: { id: selectedSetAsset.value.id, revision: selectedSetAsset.value.revision },
+        relations: selectedRelations.value,
+        direction: direction.value,
+        maxHops: maxHops.value
+      }
+    }
+    const seeds = expandSeedIds.value.length
+      ? expandSeedIds.value
+      : primarySeedId.value
+        ? [primarySeedId.value]
+        : []
+    return {
+      mode: 'expand',
+      seedIds: seeds,
+      relations: selectedRelations.value,
+      direction: direction.value,
+      maxHops: maxHops.value
+    }
+  }
+  if (mode === 'paths') {
+    return {
+      mode: 'paths',
+      sourceId: pathSourceId.value,
+      targetId: pathTargetId.value,
+      relations: pathRelations.value,
+      direction: pathDirection.value,
+      maxHops: pathMaxHops.value
+    }
+  }
+  if (mode === 'cycles') {
+    return {
+      mode: 'cycles',
+      relations: cycleRelations.value,
+      maxHops: cycleMaxLen.value
+    }
+  }
+  if (mode === 'penetrate') {
+    if (!isPenetrateThresholdValid.value) return null
+    return {
+      mode: 'penetrate',
+      targetId: penetrateTargetId.value,
+      thresholdBps: validPenetrateThresholdBps.value,
+      maxHops: penetrateMaxHops.value
+    }
+  }
+  if (mode === 'simulate') {
+    if (shockKind.value === 'collateral') {
+      return {
+        mode: 'simulate',
+        maxHops: shockMaxHops.value,
+        shock: {
+          entityId: shockEntityId.value,
+          property: shockPropertyKey.value || 'appraised_value_fen',
+          deltaPctBps: Math.round(shockDeltaPct.value * 100)
+        }
+      }
+    }
+    if (shockSetAsset.value && !queryWithinSubgraph.value) {
+      return {
+        mode: 'simulate',
+        maxHops: shockMaxHops.value,
+        objectSet: { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision }
+      }
+    }
+    return {
+      mode: 'simulate',
+      maxHops: shockMaxHops.value,
+      seedIds: [shockContagionEntityId.value]
+    }
+  }
+  return null
+}
+
+function runVerification(mode: GraphReasoningMode) {
+  const req = buildRequest(mode)
+  if (!req) return
+  void req
+}
+
+function startPathFlow(ids: string[]) {
+  if (ids.length < 2) return
+  pathSourceId.value = ids[0]!
+  pathTargetId.value = ids[1]!
+}
+
+void runVerification
+void startPathFlow
+void cycleAnchorId
 
 function executeExpand() {
   if (expandSourceKind.value === 'set' && selectedSetAsset.value) {
@@ -5559,7 +5678,7 @@ function executePaths() {
     mode: 'paths',
     sourceId: pathSourceId.value,
     targetId: pathTargetId.value,
-    relations: selectedRelations.value,
+    relations: pathRelations.value,
     direction: pathDirection.value,
     maxHops: pathMaxHops.value
   })
@@ -7329,20 +7448,22 @@ onBeforeUnmount(() => {
 }
 
 .gr-canvas-toolbar {
-  padding: 9px 12px 4px;
+  padding: 6px 12px 4px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
 }
 
 .gr-canvas-edit-group,
 .gr-canvas-view-group {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .gr-tool-pill {
@@ -7395,13 +7516,17 @@ onBeforeUnmount(() => {
 
   button {
     height: 26px;
+    min-width: 32px;
     padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 0;
     border-right: 1px solid var(--gr-border);
     background: transparent;
     color: var(--gr-ink);
     font: inherit;
-    font-size: 11.5px;
+    font-size: 13px;
     cursor: pointer;
     white-space: nowrap;
 
@@ -7455,21 +7580,39 @@ onBeforeUnmount(() => {
 
 .gr-view-toggle {
   display: inline-flex;
-  padding: 2px;
+  padding: 0;
   border-radius: 6px;
   background: var(--gr-surface);
   border: 1px solid var(--gr-border-strong);
+  overflow: hidden;
 
   button {
-    padding: 2px 8px;
-    border-radius: 4px;
+    width: 28px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0;
     border: 0;
     background: transparent;
     color: var(--gr-muted);
     font: inherit;
-    font-size: 11.5px;
-    font-weight: 550;
     cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    svg rect,
+    svg path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     &.active {
       background: #eff6ff;
@@ -7691,6 +7834,21 @@ onBeforeUnmount(() => {
   font-family: var(--gr-mono);
   font-size: 11px;
   color: var(--gr-faint);
+}
+
+.gr-legend-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.gr-legend-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .gr-legend-section {

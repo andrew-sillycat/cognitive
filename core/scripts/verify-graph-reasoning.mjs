@@ -312,7 +312,7 @@ try {
   await page.getByText(/邻域构图已重绘（起点 FIN-A · 1 跳/).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 4, 'FIN-A 1-hop redraw should yield 4 nodes')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-expand-redraw.png'), animations: 'disabled' })
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 6, 'Undo should restore 6-node subgraph')
   await page.getByRole('button', { name: '收起详情面板', exact: true }).click()
 
@@ -378,8 +378,8 @@ try {
   await page.screenshot({ path: join(screenshotDir, 'graph-around.png') })
   await page.locator('.gr-around button span').first().click()
   assert.ok((await page.locator('.gr-svg .gr-edge-group').count()) > 0)
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
   await page.locator('.gr-seed-quick-chip').first().click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1, 'Quick root chip should drop exactly 1 node onto blank canvas')
 
@@ -410,15 +410,15 @@ try {
   await relation.click()
   await page.getByRole('button', { name: '仅保留', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), endpointCount)
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
   await page.locator('.gr-hist-row', { hasText: '自然人' }).click()
   await page.getByRole('button', { name: '移出画布', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').count(), 0, 'PER-A should be filtered out')
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
-  await page.getByRole('button', { name: '↷ 重做', exact: true }).click()
+  await page.getByRole('button', { name: '重做', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').count(), 0)
-  await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
 
   // 3. CE-8 Polymorphic Interface Search + Progressive Research Annotation + Save Subgraph Copy & v2 + Historical Revision Guard + Reload
@@ -578,7 +578,7 @@ try {
   await page.getByRole('tab', { name: '画布探索', exact: true }).click()
 
   // 7. Explicit What-If Stress Sandbox Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
-  assert.equal(await page.getByRole('button', { name: '↶ 撤销', exact: true }).count(), 0, 'Clean saved subgraph should have empty undo stack before sandbox')
+  assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Clean saved subgraph should have empty undo stack before sandbox')
   await page.getByRole('button', { name: /开启冲击沙箱推演/ }).click()
 
   // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately; entering sandbox must NOT auto-run the simulation, user must click a scenario explicitly
@@ -630,7 +630,7 @@ try {
 
   // CE-7: Read-only sandbox shock & action simulation must NEVER pollute canvas dirty state or undoStack
   await page.getByText('v1 · 已保存').waitFor()
-  assert.equal(await page.getByRole('button', { name: '↶ 撤销', exact: true }).count(), 0, 'Sandbox simulation must never push temporary shocks onto undoStack')
+  assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Sandbox simulation must never push temporary shocks onto undoStack')
 
   // Verify database was NOT mutated by read-only simulation or simulated action
   const afterSimRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/overview`)
@@ -675,6 +675,49 @@ try {
   await checkNoOverflow('1366-copilot-docked')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-copilot.png'), animations: 'disabled' })
   await page.getByRole('button', { name: '收起全局助手', exact: true }).click()
+
+  // CE-1: Canvas toolbar must stay single-line with vertically aligned buttons at desktop widths
+  const assertToolbarSingleRow = async label => {
+    const report = await page.evaluate(() => {
+      const toolbar = document.querySelector('.gr-canvas-toolbar')
+      if (!toolbar) return { ok: false, reason: 'toolbar missing' }
+      const tbRect = toolbar.getBoundingClientRect()
+      const tops = []
+      for (const btn of Array.from(toolbar.querySelectorAll('button'))) {
+        const r = btn.getBoundingClientRect()
+        if (r.width > 0 && r.height > 0 && btn.offsetParent !== null) tops.push(r.top)
+      }
+      const spread = tops.length ? Math.max(...tops) - Math.min(...tops) : 999
+      return {
+        ok: true,
+        buttons: tops.length,
+        spread: Math.round(spread * 10) / 10,
+        height: Math.round(tbRect.height * 10) / 10
+      }
+    })
+    assert.ok(
+      report.ok && report.buttons >= 4,
+      `Toolbar probe found too few visible buttons at ${label}: ${JSON.stringify(report)}`
+    )
+    assert.ok(report.spread <= 2, `Toolbar button top edges must align within 2px at ${label}: ${JSON.stringify(report)}`)
+    assert.ok(report.height <= 40, `Toolbar height must not exceed 40px at ${label}: ${JSON.stringify(report)}`)
+  }
+
+  await page.goto(`${uiOrigin}/#/cognitive/graph`)
+  await page.locator('.gr-svg .gr-node-card').first().waitFor()
+  await page.locator('.gr-svg .gr-node-card').first().click()
+  assert.ok(
+    (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
+    'Left rail must be expanded for toolbar layout check'
+  )
+  for (const vp of [
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 }
+  ]) {
+    await page.setViewportSize(vp)
+    await delay(150)
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}`)
+  }
 
   await page.setViewportSize({ width: 800, height: 1100 })
   await delay(150)
