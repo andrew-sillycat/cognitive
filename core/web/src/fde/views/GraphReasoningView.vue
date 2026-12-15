@@ -59,7 +59,7 @@
             v-if="currentInstance?.mine && !isViewingHistoricalRevision"
             type="button"
             class="gr-doc-btn primary"
-            :disabled="savingGraph || !canvasGraph.nodes.length || !isCanvasDirty"
+            :disabled="savingGraph || !canvasGraph.nodes.length || (!isCanvasDirty && !hasAnyUnmergedVerifyResults)"
             @click="quickSaveCurrentVersion"
           >
             {{ savingGraph ? '保存中…' : '保存版本' }}
@@ -239,6 +239,10 @@
           <input v-model="graphFormShared" type="checkbox" />
           <span>组织共享</span>
         </label>
+        <label v-if="graphSaveMergeResultsAvailable" class="gr-export-share">
+          <input v-model="graphSaveMergeResults" type="checkbox" />
+          <span>保存时一并并入查证结果（{{ saveMergeResultsSummary }}）</span>
+        </label>
       </div>
       <div class="gr-export-actions">
         <small v-if="graphSaveMode === 'template'">
@@ -255,6 +259,34 @@
           @click="submitGraphSave"
         >
           {{ savingGraph ? '保存中…' : graphSaveMode === 'template' ? '确认保存模板' : '确认保存子图' }}
+        </button>
+      </div>
+    </div>
+
+    <div
+      v-if="saveConfirmOpen"
+      class="gr-save-confirm"
+      role="region"
+      aria-label="保存前确认"
+    >
+      <div class="gr-save-confirm-body">
+        <strong>保存前确认</strong>
+        <span>{{ saveConfirmSummary }}</span>
+      </div>
+      <div class="gr-save-confirm-actions">
+        <button
+          ref="saveConfirmPrimaryBtn"
+          type="button"
+          class="gr-primary-btn compact"
+          @click="confirmMergeAndQuickSave"
+        >
+          并入并保存
+        </button>
+        <button type="button" class="gr-action-btn compact" @click="confirmSaveCanvasOnly">
+          仅保存底稿
+        </button>
+        <button type="button" class="gr-action-btn compact" @click="cancelSaveConfirm">
+          取消
         </button>
       </div>
     </div>
@@ -1610,12 +1642,12 @@
                 重新计算
               </button>
               <button
-                v-if="hasUnmergedQueryNodes"
+                v-if="currentVerifyUnmergedCount > 0"
                 type="button"
                 class="gr-pb-btn primary"
-                @click="mergeQueryGraphIntoCanvas"
+                @click="mergeCurrentVerifyResultIntoCanvas"
               >
-                ＋ 补入画布 ({{ unmergedQueryNodeCount }})
+                并入底稿（{{ currentVerifyUnmergedCount }}）
               </button>
               <button type="button" class="gr-pb-btn" @click="exitToFactCanvas">返回画布</button>
             </div>
@@ -2030,7 +2062,17 @@
                   <h3>多跳路径检出清单</h3>
                   <small>点击任一路径可在上方拓扑画布高亮完整传导链条</small>
                 </div>
-                <span class="gr-meta-pill">{{ pathResults.length }} 条路径</span>
+                <div class="gr-head-actions">
+                  <span class="gr-meta-pill">{{ pathResults.length }} 条路径</span>
+                  <button
+                    v-if="pathUnmergedCount > 0"
+                    type="button"
+                    class="gr-action-btn compact"
+                    @click="mergeVerifyResultIntoCanvas('paths')"
+                  >
+                    并入底稿（{{ pathUnmergedCount }}）
+                  </button>
+                </div>
               </header>
 
               <p v-if="!pathResults.length" class="gr-empty-note">
@@ -2075,6 +2117,14 @@
                   <span class="gr-meta-pill" :class="{ warn: visibleCycleResults.length > 0 }">
                     {{ visibleCycleResults.length }} 个闭环
                   </span>
+                  <button
+                    v-if="cycleUnmergedCount > 0"
+                    type="button"
+                    class="gr-action-btn compact"
+                    @click="mergeVerifyResultIntoCanvas('cycles')"
+                  >
+                    并入底稿（{{ cycleUnmergedCount }}）
+                  </button>
                   <button
                     v-if="overview.canWriteSets && activeCycle"
                     type="button"
@@ -2145,12 +2195,12 @@
                 </div>
                 <div class="gr-head-actions">
                   <button
-                    v-if="hasUnmergedQueryNodes"
+                    v-if="penetrateUnmergedCount > 0"
                     type="button"
                     class="gr-action-btn compact"
-                    @click="mergeQueryGraphIntoCanvas"
+                    @click="mergeVerifyResultIntoCanvas('penetrate')"
                   >
-                    ＋ 补入未展开股东 ({{ unmergedQueryNodeCount }})
+                    并入底稿（{{ penetrateUnmergedCount }}）
                   </button>
                   <button
                     v-if="overview.canWriteSets && penetrationHolders.length"
@@ -2545,6 +2595,7 @@
             <button
               type="button"
               class="gr-mini-btn accent-fill"
+              aria-haspopup="menu"
               :disabled="runningQuery"
               @click="showAround($event, selectedNode.id)"
             >
@@ -3037,6 +3088,9 @@ const graphSaveMode = ref<'branch' | 'template'>('branch')
 const graphFormName = ref('')
 const graphFormDesc = ref('')
 const graphFormShared = ref(false)
+const graphSaveMergeResults = ref(true)
+const saveConfirmOpen = ref(false)
+const saveConfirmPrimaryBtn = ref<HTMLButtonElement>()
 const templateRootSpec = ref('iface:CreditSubject')
 const templateMaxHops = ref(3)
 const templateTargetMap = reactive<Record<string, string>>({})
@@ -3350,24 +3404,19 @@ const displayGraph = computed<GraphData>(() => {
   return canvasGraph.value
 })
 
-const hasUnmergedQueryNodes = computed(() => {
-  if (activeMode.value === 'expand' || !currentModeResponse.value?.graph?.nodes?.length) return false
-  const existing = new Set(canvasGraph.value.nodes.map(n => n.id))
-  const existingEdges = new Set(canvasGraph.value.edges.map(e => e.id))
-  return (
-    currentModeResponse.value.graph.nodes.some(n => !existing.has(n.id)) ||
-    currentModeResponse.value.graph.edges.some(e => !existingEdges.has(e.id))
-  )
-})
-
-const unmergedQueryNodeCount = computed(() => {
-  if (!currentModeResponse.value?.graph) return 0
+function unmergedCountsForGraph(graph?: GraphData): { nodes: number; edges: number } {
+  if (!graph) return { nodes: 0, edges: 0 }
   const existingNodes = new Set(canvasGraph.value.nodes.map(n => n.id))
-  const newNodes = currentModeResponse.value.graph.nodes.filter(n => !existingNodes.has(n.id)).length
-  if (newNodes > 0) return newNodes
   const existingEdges = new Set(canvasGraph.value.edges.map(e => e.id))
-  return currentModeResponse.value.graph.edges.filter(e => !existingEdges.has(e.id)).length
-})
+  return {
+    nodes: graph.nodes.filter(n => !existingNodes.has(n.id)).length,
+    edges: graph.edges.filter(e => !existingEdges.has(e.id)).length
+  }
+}
+
+function unmergedDisplayCount(counts: { nodes: number; edges: number }): number {
+  return counts.nodes > 0 ? counts.nodes : counts.edges
+}
 
 const isGraphTruncated = computed(() =>
   Boolean(currentModeResponse.value?.truncated || displayGraph.value.truncated)
@@ -3503,6 +3552,39 @@ const activeCycle = computed<GraphCycleResult | undefined>(
 const penetrationReport = computed(() => modeResponses.penetrate?.penetration)
 const penetrationHolders = computed<GraphPenetrationHolder[]>(
   () => penetrationReport.value?.holders ?? []
+)
+const unmergedVerifyGroups = computed(() =>
+  verifyButtons
+    .map(b => ({ ...b, ...unmergedCountsForGraph(mergeableGraphForMode(b.mode)) }))
+    .filter(g => g.nodes > 0 || g.edges > 0)
+)
+const hasAnyUnmergedVerifyResults = computed(() => unmergedVerifyGroups.value.length > 0)
+const pathUnmergedCount = computed(() =>
+  unmergedDisplayCount(unmergedCountsForGraph(mergeableGraphForMode('paths')))
+)
+const cycleUnmergedCount = computed(() =>
+  unmergedDisplayCount(unmergedCountsForGraph(mergeableGraphForMode('cycles')))
+)
+const penetrateUnmergedCount = computed(() =>
+  unmergedDisplayCount(unmergedCountsForGraph(mergeableGraphForMode('penetrate')))
+)
+const currentVerifyUnmergedCount = computed(() => {
+  const mode = currentVerifyMode.value
+  return mode ? unmergedDisplayCount(unmergedCountsForGraph(mergeableGraphForMode(mode))) : 0
+})
+const saveMergeResultsSummary = computed(() =>
+  unmergedVerifyGroups.value
+    .map(g => `${g.label} ${g.nodes} 个对象${g.edges ? `、${g.edges} 条关系` : ''}`)
+    .join('、')
+)
+const saveConfirmSummary = computed(() => {
+  const groups = unmergedVerifyGroups.value
+  if (!groups.length) return ''
+  return `有 ${groups.length} 项查证结果尚未并入底稿：${saveMergeResultsSummary.value}。`
+})
+const graphSaveMergeResultsAvailable = computed(
+  () =>
+    graphSaveMode.value === 'branch' && !isSandboxMode.value && unmergedVerifyGroups.value.length > 0
 )
 const simulationReport = computed(() => modeResponses.simulate?.simulation)
 const simulationFacilities = computed(() => simulationReport.value?.facilityImpacts ?? [])
@@ -4544,7 +4626,12 @@ function clearSelectedNodeAnnotation() {
 }
 
 // Subgraph Instance Lifecycle Operations
-async function openSubgraphInstance(id: string, revision?: number, skipDirtyConfirm = false) {
+async function openSubgraphInstance(
+  id: string,
+  revision?: number,
+  skipDirtyConfirm = false,
+  preserveResults = false
+) {
   if (!skipDirtyConfirm && !confirmDiscardDirty('切换子图或版本')) return
   const switchingGraph = currentInstance.value?.id !== id
   cancelInFlightCanvasRequests()
@@ -4566,9 +4653,15 @@ async function openSubgraphInstance(id: string, revision?: number, skipDirtyConf
     instanceHistory.value = res.history
     staleNodeIds.value = res.staleNodeIds ?? []
     staleEdgeIds.value = res.staleEdgeIds ?? []
-    clearModeResponses()
-    activeMode.value = 'expand'
-    resultsCollapsed.value = true
+    const keepResults = preserveResults && activeMode.value !== 'simulate'
+    if (keepResults) {
+      cancelPicking()
+      clearSandboxState()
+    } else {
+      clearModeResponses()
+      activeMode.value = 'expand'
+      resultsCollapsed.value = true
+    }
     expandParamOpen.value = false
     replaceCanvas(
       res.hydrated,
@@ -4770,6 +4863,7 @@ function openGraphSaveModal(mode: 'branch' | 'template') {
     graphFormName.value = `${templateRootDisplayLabel.value.split(' ')[0]} ${templateMaxHops.value} 跳研判模板`
     graphFormDesc.value = '基于本体类型/多态接口与关系骨架的参数化多跳排查模板'
   } else {
+    graphSaveMergeResults.value = true
     graphFormName.value = currentInstance.value
       ? `${currentInstance.value.name} · 副本`
       : draftGraphTitle.value
@@ -4778,6 +4872,20 @@ function openGraphSaveModal(mode: 'branch' | 'template') {
 }
 
 async function quickSaveCurrentVersion() {
+  if (!currentInstance.value?.mine || isViewingHistoricalRevision.value) {
+    openGraphSaveModal('branch')
+    return
+  }
+  if (!isSandboxMode.value && unmergedVerifyGroups.value.length) {
+    saveConfirmOpen.value = true
+    await nextTick()
+    saveConfirmPrimaryBtn.value?.focus()
+    return
+  }
+  await performQuickSaveCurrentVersion()
+}
+
+async function performQuickSaveCurrentVersion() {
   if (!currentInstance.value?.mine || isViewingHistoricalRevision.value) {
     openGraphSaveModal('branch')
     return
@@ -4799,7 +4907,7 @@ async function quickSaveCurrentVersion() {
       scenarios: canvasScenarios.value
     })
     await refreshGraphsList()
-    await openSubgraphInstance(saved.id, undefined, true)
+    await openSubgraphInstance(saved.id, undefined, true, true)
     statusNotice.value = `已保存子图「${saved.name}」新版本 v${saved.revision}`
   } catch (err) {
     reportError('保存子图版本失败', err)
@@ -4808,11 +4916,33 @@ async function quickSaveCurrentVersion() {
   }
 }
 
+async function confirmMergeAndQuickSave() {
+  saveConfirmOpen.value = false
+  mergeAllUnmergedVerifyResults()
+  await performQuickSaveCurrentVersion()
+}
+
+async function confirmSaveCanvasOnly() {
+  saveConfirmOpen.value = false
+  await performQuickSaveCurrentVersion()
+}
+
+function cancelSaveConfirm() {
+  saveConfirmOpen.value = false
+}
+
 async function submitGraphSave() {
   if (!graphFormName.value) return
   savingGraph.value = true
   errorMsg.value = ''
   try {
+    if (
+      graphSaveMode.value === 'branch' &&
+      graphSaveMergeResults.value &&
+      !isSandboxMode.value
+    ) {
+      mergeAllUnmergedVerifyResults()
+    }
     const payload =
       graphSaveMode.value === 'template'
         ? {
@@ -4853,7 +4983,7 @@ async function submitGraphSave() {
     graphSaveBarOpen.value = false
     await refreshGraphsList()
     if (saved.kind === 'instance') {
-      await openSubgraphInstance(saved.id, undefined, true)
+      await openSubgraphInstance(saved.id, undefined, true, true)
       statusNotice.value = `已持久化保存子图实例「${saved.name} · v${saved.revision}」`
     } else {
       selectLeftTab('library')
@@ -5001,10 +5131,46 @@ function removeSelectedNodeFromSubgraph() {
   restoreSelection()
 }
 
-function mergeQueryGraphIntoCanvas() {
-  if (!currentModeResponse.value?.graph) return
-  mergeIntoCanvas(currentModeResponse.value.graph)
-  statusNotice.value = `已将本次检出的节点与关联边增量并入当前子图（现共 ${canvasGraph.value.nodes.length} 节点）`
+function cycleMergeGraph(): GraphData | undefined {
+  const graph = modeResponses.cycles?.graph
+  if (!graph) return undefined
+  if (cycleScope.value !== 'anchor' || !cycleAnchorId.value) return graph
+  const nodeIds = new Set<string>()
+  const edgeIds = new Set<string>()
+  for (const c of visibleCycleResults.value) {
+    c.nodeIds.forEach(id => nodeIds.add(id))
+    c.edgeIds?.forEach(id => edgeIds.add(id))
+  }
+  const nodes = graph.nodes.filter(n => nodeIds.has(n.id))
+  const edges = edgeIds.size
+    ? graph.edges.filter(e => edgeIds.has(e.id))
+    : graph.edges.filter(e => nodeIds.has(e.from) && nodeIds.has(e.to))
+  return { nodes, edges, truncated: graph.truncated }
+}
+
+function mergeableGraphForMode(mode: VerifyMode): GraphData | undefined {
+  if (mode === 'cycles') return cycleMergeGraph()
+  return modeResponses[mode]?.graph
+}
+
+function mergeVerifyResultIntoCanvas(mode: VerifyMode) {
+  const graph = mergeableGraphForMode(mode)
+  if (!graph) return
+  const { addedNodes, addedEdges } = mergeIntoCanvas(graph)
+  statusNotice.value = `已并入底稿：新增 ${addedNodes} 个对象、${addedEdges} 条关系（保存后生效）`
+}
+
+function mergeCurrentVerifyResultIntoCanvas() {
+  if (currentVerifyMode.value) mergeVerifyResultIntoCanvas(currentVerifyMode.value)
+}
+
+function mergeAllUnmergedVerifyResults() {
+  for (const b of verifyButtons) {
+    const counts = unmergedCountsForGraph(mergeableGraphForMode(b.mode))
+    if (counts.nodes === 0 && counts.edges === 0) continue
+    const graph = mergeableGraphForMode(b.mode)
+    if (graph) mergeIntoCanvas(graph)
+  }
 }
 
 function toggleHistogramBucket(id: string) {
@@ -5937,6 +6103,8 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
           }
     }
     if (req.mode === 'expand') {
+      activeMode.value = 'expand'
+      stageView.value = 'canvas'
       if (mergeExpandIntoCanvas) {
         const { addedNodes, addedEdges } = mergeIntoCanvas(resp.graph)
         if (addedNodes === 0 && addedEdges === 0) {
@@ -6465,8 +6633,6 @@ function selectComboNode(key: ComboKey, node: GraphNode) {
 }
 
 function executeExpand() {
-  activeMode.value = 'expand'
-  stageView.value = 'canvas'
   if (expandSourceKind.value === 'set' && selectedSetAsset.value) {
     void runQuery({
       mode: 'expand',
@@ -6497,9 +6663,10 @@ function runLinkedObjectSetExpand() {
   activeMode.value = 'expand'
   expandSourceKind.value = 'set'
   selectedSetKey.value = `${linkedRouteSet.value.id}@${linkedRouteSet.value.revision}`
+  const previousMergeIntoCanvas = expandMergeIntoCanvas.value
   expandMergeIntoCanvas.value = false
   executeExpand()
-  expandMergeIntoCanvas.value = true
+  expandMergeIntoCanvas.value = previousMergeIntoCanvas
 }
 
 function executePaths() {
@@ -7273,6 +7440,40 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.gr-save-confirm {
+  padding: 10px 16px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fcd34d;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gr-save-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 320px;
+
+  strong {
+    font-size: 12.5px;
+    color: #92400e;
+  }
+
+  span {
+    font-size: 12px;
+    color: #78350f;
+  }
+}
+
+.gr-save-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .gr-export-fields {

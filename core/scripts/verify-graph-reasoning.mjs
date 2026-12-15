@@ -3,7 +3,7 @@
 // 2. Progressive 3-section business inspector (clean Chinese banking terms, zero fx/Interface/bps/INT64/分/双签审批 leaks, state reset across nodes, blank-canvas click collapse)
 // 3. Vertex incremental canvas editing: right-click Search Around merge, Histogram Filter, Undo / Redo, draggable splitter, canvas pan & node drag
 // 4. Progressive research annotation editor + Save Subgraph Branch & v2 to SQLite + historical revision guard + GET-only reload persistence + polymorphic interface template (CreditSubject)
-// 5. Left-rail What-Is dichotomy (2x2 global verification modes: 画布探索 / 多跳寻径 / 股权穿透 / 互保闭环) + idempotent "+ 补入画布" + cross-app OSS Object Set roundtrip
+// 5. Left-rail What-Is dichotomy (2x2 global verification modes: 画布探索 / 多跳寻径 / 股权穿透 / 互保闭环) + idempotent "并入底稿" + cross-app OSS Object Set roundtrip
 // 6. Explicit What-If Stress Sandbox boundary (amber dashed frame + watermark banner + before->after delta capsules + action remediation loop + undo stack isolation + 100% zero residual bleed on exit)
 // 7. Slide-over SceneViewPanel evidence drawer (inert + Escape focus return) + 4-viewport bounding-box & toolbar non-collision checks (1366, 1366+Copilot, 800, 390)
 import assert from 'node:assert/strict'
@@ -605,7 +605,7 @@ try {
   await page.getByRole('button', { name: '载入对象集构图', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-C"]').waitFor()
 
-  // Start from 1-node canvas (ORG-A only) to verify CE-5: Global Penetration discovers unmerged upstream shareholders and "+ 补入画布" merges idempotently!
+  // Start from 1-node canvas (ORG-A only) to verify CE-5: Global Penetration discovers unmerged upstream shareholders and "并入底稿" merges idempotently!
   await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
   await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
   await picker.getByLabel('检索本体实体').fill('ORG-A')
@@ -624,14 +624,71 @@ try {
     perText.includes('73.00%') && !perText.includes('bps') && perText.includes('穿透达阈值 · 与人工实控一致'),
     `Expected clean 73.00% penetration row without raw bps leak: ${perText}`
   )
-  const mergeBtn = page.locator('.gr-param-bar').getByRole('button', { name: /＋ 补入画布/ })
+  const mergeBtn = page.locator('.gr-param-bar').getByRole('button', { name: /并入底稿/ })
   await mergeBtn.waitFor()
   await mergeBtn.click()
-  assert.equal(await mergeBtn.count(), 0, 'After merging global query nodes into canvas, + 补入画布 button must disappear')
+  assert.equal(
+    await page.getByRole('button', { name: /并入底稿/ }).count(),
+    0,
+    'After merging global query nodes into canvas, 并入底稿 buttons must disappear'
+  )
   await page.getByRole('button', { name: '返回画布', exact: true }).click()
   const mergedIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
   assert.equal(new Set(mergedIds).size, mergedIds.length, `Merged canvas node IDs must be strictly deduplicated: ${JSON.stringify(mergedIds)}`)
   assert.ok(mergedIds.includes('ORG-A') && mergedIds.includes('PER-A'), 'Merged canvas must contain both ORG-A and discovered PER-A')
+
+  await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.getByLabel('检索本体实体').fill('ORG-A')
+  await picker.getByRole('checkbox', { name: /ORG-A/ }).check()
+  await picker.getByRole('button', { name: '添加到图谱（1）' }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1, '保存前确认用例必须从单节点画布开始')
+  await page.getByRole('button', { name: '保存子图', exact: true }).click()
+  await page.getByLabel('子图名称').fill('闪光并入底稿查证底稿')
+  await page.getByRole('button', { name: '确认保存子图', exact: true }).click()
+  await page.getByText(/已持久化保存子图实例「闪光并入底稿查证底稿 · v1」/).waitFor()
+
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
+  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
+  await page.locator('#gr-pen-target').selectOption('ORG-A')
+  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
+
+  const saveConfirm = page.locator('[aria-label="保存前确认"]')
+  await page.getByRole('button', { name: '保存版本', exact: true }).click()
+  await saveConfirm.waitFor()
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === '并入并保存')
+  await saveConfirm.getByRole('button', { name: '并入并保存', exact: true }).click()
+  await page.getByText(/已保存子图「闪光并入底稿查证底稿」新版本 v2/).waitFor()
+  assert.equal(await saveConfirm.count(), 0, '并入并保存完成后保存前确认提示必须关闭')
+  await page.getByRole('button', { name: '返回画布', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
+  assert.ok(
+    (await page.locator('.gr-svg .gr-node-card').count()) > 1,
+    '并入并保存后重新打开的底稿画布必须包含查出的股东节点'
+  )
+
+  await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.getByLabel('检索本体实体').fill('ORG-A')
+  await picker.getByRole('checkbox', { name: /ORG-A/ }).check()
+  await picker.getByRole('button', { name: '添加到图谱（1）' }).click()
+  await page.getByRole('button', { name: '保存子图', exact: true }).click()
+  await page.getByLabel('子图名称').fill('闪光仅存底稿查证底稿')
+  await page.getByRole('button', { name: '确认保存子图', exact: true }).click()
+  await page.getByText(/已持久化保存子图实例「闪光仅存底稿查证底稿 · v1」/).waitFor()
+
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
+  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
+  await page.locator('#gr-pen-target').selectOption('ORG-A')
+  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
+  await page.getByRole('button', { name: '保存版本', exact: true }).click()
+  await saveConfirm.waitFor()
+  await saveConfirm.getByRole('button', { name: '仅保存底稿', exact: true }).click()
+  await page.getByText(/已保存子图「闪光仅存底稿查证底稿」新版本 v2/).waitFor()
+  await page.locator('.gr-results tbody tr', { hasText: 'PER-A' }).waitFor()
+  assert.equal(await saveConfirm.count(), 0, '仅保存底稿完成后保存前确认提示必须关闭')
 
   // Re-open seeded 6-node subgraph for Penetration screenshot & Explicit What-If Stress Sandbox verification
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
@@ -746,6 +803,19 @@ try {
   await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
   assert.equal(await page.locator('.gr-around').isVisible(), false, '情景推演中探索关联菜单不得打开')
   await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click({ button: 'right' })
+  await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
+  assert.equal(await page.locator('.gr-around').isVisible(), false, '情景推演中右键节点不得打开探索关联菜单')
+  assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 1, '右键拦截后推演虚线框必须保留')
+
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '明细清单', exact: true }).click()
+  const sandboxRow = page.locator('.gr-table tbody tr', { hasText: 'FIN-A' }).first()
+  await sandboxRow.getByRole('button', { name: '增量展开', exact: true }).click()
+  await page.locator('#gr-verify-hint', { hasText: '情景推演中不可展开关联' }).waitFor()
+  assert.equal(await page.locator('.gr-around').isVisible(), false, '情景推演中明细清单行不得打开探索关联菜单')
+  assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 1, '明细行拦截后推演虚线框必须保留')
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '关系画布', exact: true }).click()
 
   // Changing slider without executing must NOT falsify the executed shock badge on canvas
   await page.locator('#gr-sim-delta').fill('-50')
